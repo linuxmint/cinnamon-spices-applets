@@ -629,5 +629,13 @@
         "expand-width": true
       }
     ]
+  },
+  "settingsWindowWidth": {
+    "type": "generic",
+    "default": 800
+  },
+  "settingsWindowX": {
+    "type": "generic",
+    "default": 200
   }
 }

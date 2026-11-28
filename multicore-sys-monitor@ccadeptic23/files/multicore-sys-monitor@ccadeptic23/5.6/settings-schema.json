@@ -142,6 +142,9 @@
         "tooltipFontSize",
         "tooltipBorderRadiusTopLeft",
         "tooltipBorderRadiusTopRight",
+        "tooltipIncreaseTopBottom",
+        "tooltipSpaceAtEndOfBox",
+        "tooltipIncreaseLeftRight",
         "tooltipChangeBackgroundColor",
         "tooltipBackgroundColor",
         "RefreshAll_btn"
@@ -737,6 +740,33 @@
     "step": 1,
     "units": "px",
     "description": "Border Radius Top-Right and Bottom-Left"
+  },
+  "tooltipIncreaseTopBottom": {
+    "type": "spinbutton",
+    "default": 0,
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "units": "rows",
+    "description": "Increase Top and Bottom sides"
+  },
+  "tooltipSpaceAtEndOfBox": {
+    "type": "spinbutton",
+    "default": 0,
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "units": "rows",
+    "description": "Space at the end of each box"
+  },
+  "tooltipIncreaseLeftRight": {
+    "type": "spinbutton",
+    "default": 0,
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "units": "columns",
+    "description": "Increase Left and Right sides"
   },
   "tooltipChangeBackgroundColor": {
     "type": "switch",

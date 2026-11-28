@@ -1,3 +1,8 @@
+### v3.20.0~20261128
+  * Change findProgramInPath script.
+  * Ability to adjust manually the size of the tooltip.
+  * Fixes [#9373](https://github.com/linuxmint/cinnamon-spices-applets/issues/9373)
+
 ### v3.19.1~20261111
   * Shrink the Right and Left Sides of the Tooltip to make it more Compact.
   * Ready for Cinnamon 6.8.

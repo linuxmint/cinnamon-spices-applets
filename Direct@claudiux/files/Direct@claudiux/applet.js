@@ -35,12 +35,10 @@ function _require(relPath) {
   }
 }
 
-var {find_program_in_path} = _require("./lib/findProgramInPath");
+var { find_program_in_path, findProgramViaWhich } = _require("./lib/findProgramInPath");
 
 const HOME_DIR = GLib.get_home_dir();
 const MENU_ITEM_TEXT_LENGTH = 25;
-
-const ICONBROWSER_PROGRAM = "yad-icon-browser";
 
 var TEXTSIZE = 0;
 var MENU_ITEM_ICON_SIZE = 22;
@@ -292,6 +290,8 @@ class DirectApplet extends Applet.TextIconApplet {
             this.appSystem = Cinnamon.AppSystem.get_default();
             this.appFavorites = getAppFavorites();
 
+            this.ICONBROWSER_PROGRAM = "yad-icon-browser";
+
             // copy the section names, translating them
             this.sectionNames = [];
             this.sectionNames.push(orig_user_name);
@@ -368,7 +368,6 @@ class DirectApplet extends Applet.TextIconApplet {
     }
 
     on_applet_added_to_panel() {
-        this.iconBrowserIsPresent = find_program_in_path(ICONBROWSER_PROGRAM) != null;
         if (this.signals.isConnected("enter-event", this.actor)) {
             this.signals.disconnect("enter-event", this.actor);
             this.signals.disconnect("leave-event", this.actor);
@@ -408,6 +407,18 @@ class DirectApplet extends Applet.TextIconApplet {
             Main.keybindingManager.removeHotKey(this.keyId);
             this.keyId = null;
         }
+        if ( this.trashUpdateId ) {
+            GLib.source_remove(this.trashUpdateId);
+            this.trashUpdateId = 0;
+        }
+        if ( this.trashMonitor ) {
+            this.trashMonitor.cancel();
+            this.trashMonitor = null;
+        }
+        if ( this.trashCancellable ) {
+            this.trashCancellable.cancel();
+            this.trashCancellable = null;
+        }
     }
 
     on_orientation_changed(orientation) {
@@ -428,6 +439,7 @@ class DirectApplet extends Applet.TextIconApplet {
 
     bindSettings() {
         this.settings.bind("iconBrowserIsPresent", "iconBrowserIsPresent");
+        findProgramViaWhich(this.ICONBROWSER_PROGRAM, (result) => { this.iconBrowserIsPresent = result != null; });
         this.settings.bind("noIconOnPanel", "noIconOnPanel", this.setPanelIcon);
         this.settings.bind("panelIcon", "panelIcon", this.setPanelIcon);
         this.settings.bind("panelText", "panelText", this.setPanelText);
@@ -471,6 +483,8 @@ class DirectApplet extends Applet.TextIconApplet {
         this.settings.bind("showCustomSettingsAccessIcon", "showCustomSettingsAccessIcon");
         this.settings.bind("listCustomDocuments", "listCustomDocuments");
         this.settings.bind("openHoveringOver", "openHoveringOver");
+        this.settings.bind("settingsWindowWidth", "settingsWindowWidth");
+        this.settings.bind("settingsWindowX", "settingsWindowX");
         this.settings.bind("keyOpen", "keyOpen", this.setKeybinding);
         let recentSizeLimit = this.recentSizeLimit;
         if ( recentSizeLimit % 5 !== 0 ) this.recentSizeLimit = Math.ceil(recentSizeLimit / 5) * 5;
@@ -1234,6 +1248,18 @@ class DirectApplet extends Applet.TextIconApplet {
         this.buildUserSection();
     }
 
+    queueTrashUpdate() {
+        // The trash monitor can emit hundreds of events in a burst (e.g. when
+        // gvfsd-trash scans a large trash at login), so coalesce them into a
+        // single refresh instead of rebuilding the item for every event.
+        if ( this.trashUpdateId ) return;
+        this.trashUpdateId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
+            this.trashUpdateId = 0;
+            this.buildTrashItem();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
     buildTrashItem() {
         if ( this.showTrash == 0 ) return;
         if ( this.trashItem != null ) {
@@ -1241,31 +1267,48 @@ class DirectApplet extends Applet.TextIconApplet {
             this.trashItem = null;
         }
 
+        if ( this.trashCancellable != null ) {
+            this.trashCancellable.cancel();
+            this.trashCancellable = null;
+        }
+
         let uri = "trash:///";
         let _trash = Gio.File.new_for_uri(uri);
         if ( !this.trashMonitor ) {
             this.trashMonitor = _trash.monitor_directory(0, null);
-            this.trashMonitor.connect("changed", () => this.buildTrashItem());
+            //~ this.trashMonitor.connect("changed", () => this.buildTrashItem());
+            this.trashMonitor.connect("changed", () => this.queueTrashUpdate());
         }
 
         let enumerator = _trash.enumerate_children("standard::name", 0, null);
         let trashcanEmpty = enumerator.next_file(null) == null;
-        enumerator.close(null);
-
-        if ( this.showTrash == 2 && trashcanEmpty ) return;
-
-        let iName = ( trashcanEmpty ) ? "trashcan_empty" : "trashcan_full";
-
-        let trashItemAlreadyAdded = false;
-        if (this.trashItem != null) {
-            trashItemAlreadyAdded = true;
-            this.trashItem.destroy();
-            this.trashItem = null;
-        }
-        this.trashItem = new PlaceMenuItem(uri, _("Trash"), iName);
-        if (!trashItemAlreadyAdded) {
-            try { this.userSection.addMenuItem(this.trashItem) } catch(e) {};
-        }
+        let cancellable = new Gio.Cancellable();
+        this.trashCancellable = cancellable;
+        _trash.query_info_async("trash::item-count", Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, cancellable, (file, res) => {
+            let trashcanEmpty = false;
+            try {
+                let info = file.query_info_finish(res);
+                trashcanEmpty = info.get_attribute_uint32("trash::item-count") == 0;
+            } catch (e) {
+                if ( e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED) ) return;
+                global.logError("placesCenter@scollins: could not query the trash: " + e);
+            }
+            if ( this.trashCancellable !== cancellable ) return;
+            this.trashCancellable = null;
+            if ( this.showTrash == 2 && trashcanEmpty ) return;
+            let iName = ( trashcanEmpty ) ? "trashcan_empty" : "trashcan_full";
+            let trashItemAlreadyAdded = false;
+            if (this.trashItem != null) {
+                trashItemAlreadyAdded = true;
+                this.trashItem.destroy();
+                this.trashItem = null;
+            }
+            this.trashItem = new PlaceMenuItem(uri, _("Trash"), iName);
+            if (!trashItemAlreadyAdded) {
+                try { this.userSection.addMenuItem(this.trashItem) } catch(e) {};
+            }
+            enumerator.close(null);
+        });
     }
 
     setPanelIcon() {
@@ -1346,12 +1389,15 @@ class DirectApplet extends Applet.TextIconApplet {
     }
 
     on_btnIconBrowser_pressed() {
-        Util.spawnCommandLineAsync(ICONBROWSER_PROGRAM);
+        Util.spawn_async([this.ICONBROWSER_PROGRAM]);
     }
 
     closeSettingsWindow() {
+        var width, height;
         if (this.settingsWindow != undefined) {
             try {
+                this.settingsWindow.get_size(width, height);
+                this.settingsWindowWidth = width;
                 this.settingsWindow.delete(300);
             } catch(e) {}
         }
@@ -1359,7 +1405,6 @@ class DirectApplet extends Applet.TextIconApplet {
     }
 
     configureApplet(tab=0) {
-        this.iconBrowserIsPresent = find_program_in_path(ICONBROWSER_PROGRAM) != null;
         const maximize_vertically = true;
         const VERTICAL = 2;
         this._applet_context_menu.close(false);
@@ -1376,12 +1421,29 @@ class DirectApplet extends Applet.TextIconApplet {
                 app = windowTracker.get_app_from_pid(pid);
                 if (app != null) {
                     let window = app.get_windows()[0];
+                    let window_width = Math.min(this.settingsWindowWidth, global.screen_width);
+                    let window_x = Math.min(this.settingsWindowX, global.screen_width - window_width);
                     this.settingsTab = tab;
-
+                    window.move_resize_frame(null, window_x, 0, window_width, 800);
                     window.maximize(VERTICAL);
                     window.activate(300);
                     this.settingsWindow = window;
-                    app.connect("windows-changed", () => { this.settingsWindow = undefined; });
+                    app.connect("windows-changed", () => {
+                        var w = 800, x = Math.trunc(global.screen_width / 2);
+                        let wins = global.get_window_actors();
+                        wins.forEach( (win) => {
+                        if (win.meta_window.get_title() == _("Direct")) {
+                            w = win.get_width() - 20;
+                            x = win.get_x() + 10;
+                        }
+                        });
+                        //~ for (let prop of Object.keys(window)) {
+                            //~ global.log("window - key: " + prop);
+                        //~ }
+                        this.settingsWindowWidth = w;
+                        this.settingsWindowX = x;
+                        this.settingsWindow = undefined;
+                    });
                     this._removeEnlightenment();
                 }
             }, 1800);
