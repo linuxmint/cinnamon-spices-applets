@@ -47,20 +47,32 @@ function findBatteryPath(fileutil, source) {
   return null;
 }
 
-function readBatteryTemp(fileutil) {
+// hwmon dir that carries the battery temperature (fallback when the
+// power_supply `temp` attribute is missing), or null. Only reads the static
+// `name` files.
+function findBatteryTempHwmon(fileutil) {
   for (let i = 0; i < 20; i++) {
     const base = `/sys/class/hwmon/hwmon${i}`;
     const name = (fileutil.readFile(`${base}/name`) || '').trim();
-    if (name === 'BAT0' || name === 'acpi-BAT0') {
-      const raw = parseInt(fileutil.readFile(`${base}/temp1_input`) || '0');
-      return raw > 0 ? raw / 1000 : null;
-    }
+    if (name === 'BAT0' || name === 'acpi-BAT0') return base;
   }
   return null;
 }
 
-function readSys(fileutil, path) {
-  const rd  = f => (fileutil.readFile(`${path}/${f}`) || '').trim();
+function readBatteryTemp(fileutil) {
+  const base = findBatteryTempHwmon(fileutil);
+  if (!base) return null;
+  const raw = parseInt(fileutil.readFile(`${base}/temp1_input`) || '0');
+  return raw > 0 ? raw / 1000 : null;
+}
+
+// Every power_supply attribute parseSys() may look at.
+const BATTERY_FILES = ['status', 'capacity', 'voltage_now', 'voltage_min_design',
+  'energy_now', 'energy_full', 'energy_full_design', 'power_now',
+  'current_now', 'charge_now', 'charge_full', 'charge_full_design', 'temp'];
+
+// rd(name) -> trimmed attribute text, '' when missing.
+function parseSys(rd) {
   const num = (f, div) => { const v = parseInt(rd(f)); return isNaN(v) ? 0 : v / div; };
 
   const status      = rd('status');
@@ -111,6 +123,10 @@ function readSys(fileutil, path) {
   };
 }
 
+function readSys(fileutil, path) {
+  return parseSys(f => (fileutil.readFile(`${path}/${f}`) || '').trim());
+}
+
 function read(fileutil, source) {
   const path = findBatteryPath(fileutil, source);
   if (!path) return null;
@@ -120,6 +136,34 @@ function read(fileutil, source) {
   return data;
 }
 
+// Resolve (once) where to read: {path, tempHwmon}, or null if no battery.
+function resolveTarget(fileutil, source) {
+  const path = findBatteryPath(fileutil, source);
+  return path ? { path, tempHwmon: findBatteryTempHwmon(fileutil) } : null;
+}
+
+// Non-blocking read of one battery. All attributes are requested at once and
+// parsed when the last one arrives; cb(data|null). null = battery gone/unreadable,
+// so the caller should re-resolve the target.
+function readAsync(fileutil, target, cb) {
+  const names = BATTERY_FILES.slice();
+  const hw    = target.tempHwmon ? `${target.tempHwmon}/temp1_input` : null;
+  const got   = {};
+  let pending = names.length + (hw ? 1 : 0), hwRaw = null;
+  const done = () => {
+    if (--pending > 0) return;
+    if (got.capacity === undefined || got.capacity === null) { cb(null); return; }
+    const data    = parseSys(f => (got[f] || '').trim());
+    const tempRaw = parseInt(got.temp || '0');
+    const hwTemp  = parseInt(hwRaw || '0');
+    data.tempC = tempRaw > 0 ? tempRaw / 10 : (hwTemp > 0 ? hwTemp / 1000 : null);
+    cb(data);
+  };
+  for (const f of names) fileutil.readFileAsync(`${target.path}/${f}`, txt => { got[f] = txt; done(); });
+  if (hw) fileutil.readFileAsync(hw, txt => { hwRaw = txt; done(); });
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { formatTimeHours, formatPanel, formatTooltip, findBatteryPath, read };
+  module.exports = { formatTimeHours, formatPanel, formatTooltip, findBatteryPath, read,
+                     parseSys, resolveTarget, readAsync, BATTERY_FILES };
 }

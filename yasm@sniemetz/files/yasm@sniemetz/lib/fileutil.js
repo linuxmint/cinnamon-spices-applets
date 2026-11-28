@@ -12,6 +12,33 @@ function readFile(path) {
   }
 }
 
+// Names of the entries in a directory; [] if it is missing/unreadable.
+function listDir(path) {
+  const names = [];
+  try {
+    const en = Gio.File.new_for_path(path)
+      .enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null);
+    let info;
+    while ((info = en.next_file(null)) !== null) names.push(info.get_name());
+    en.close(null);
+  } catch(e) {}
+  return names;
+}
+
+// Non-blocking read: GIO runs the I/O on its thread pool, so a slow sysfs
+// attribute (ACPI/EC battery data can take 10-30 ms) never stalls the shell
+// main loop. cb(string|null).
+function readFileAsync(path, cb) {
+  try {
+    Gio.File.new_for_path(path).load_contents_async(null, (file, res) => {
+      try {
+        const [ok, bytes] = file.load_contents_finish(res);
+        cb(ok ? ByteArray.toString(bytes) : null);
+      } catch(e) { cb(null); }
+    });
+  } catch(e) { cb(null); }
+}
+
 function appendFile(path, text) {
   try {
     const file   = Gio.File.new_for_path(path);

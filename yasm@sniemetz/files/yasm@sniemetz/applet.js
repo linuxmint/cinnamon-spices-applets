@@ -49,6 +49,12 @@ const ProcessMetric = imports.lib.metrics.processes;
 const GpuMetric     = imports.lib.metrics.gpu;
 const StripModule   = imports.lib.strip;
 
+// set_text that skips the relayout when the text is unchanged (polling
+// re-sends mostly identical strings every tick).
+function setTextIfChanged(actor, text) {
+  if (actor.get_text() !== text) actor.set_text(text);
+}
+
 var LaptopTooltip = class LaptopTooltip {
   constructor(owner, orientation) {
     this._owner       = owner;
@@ -120,7 +126,7 @@ var LaptopTooltip = class LaptopTooltip {
       lbl.clutter_text.line_wrap      = true;
       lbl.clutter_text.line_wrap_mode = Pango.WrapMode.WORD_CHAR;
       try { lbl.clutter_text.set_markup(item.html || ''); } catch(e) { lbl.set_text(item.html || ''); }
-      return { type: 'text', actor: lbl, lbl };
+      return { type: 'text', actor: lbl, lbl, html: item.html || '' };
     }
     // type === 'graph' — horizontal row: [leftLbl] [canvas] [rightLbl]
     const hbox = new St.BoxLayout({ vertical: false });
@@ -158,12 +164,15 @@ var LaptopTooltip = class LaptopTooltip {
 
   _updateRow(rw, item) {
     if (item.type === 'text') {
-      try { rw.lbl.clutter_text.set_markup(item.html || ''); }
-      catch(e) { rw.lbl.set_text(item.html || ''); }
+      const html = item.html || '';
+      if (rw.html === html) return;
+      rw.html = html;
+      try { rw.lbl.clutter_text.set_markup(html); }
+      catch(e) { rw.lbl.set_text(html); }
     } else {
-      rw.leftLbl.set_text(item.left || '');
+      setTextIfChanged(rw.leftLbl, item.left || '');
       if (item.left) { rw.leftLbl.show(); } else { rw.leftLbl.hide(); }
-      rw.rightLbl.set_text(item.right || '');
+      setTextIfChanged(rw.rightLbl, item.right || '');
       if (item.right) { rw.rightLbl.show(); } else { rw.rightLbl.hide(); }
       rw.sh.series    = item.series || [];
       rw.sh.mode      = item.mode || 'up';
@@ -923,7 +932,7 @@ class YasmApplet extends Applet.Applet {
 
   _restartManager() {
     // Abandon the old manager cleanly: its in-flight async subprocess
-    // callbacks (df / nvtop / nvidia-smi) still fire, but they can no
+    // callbacks (df / nvidia-smi) still fire, but they can no
     // longer trigger UI updates against the live applet. Without this,
     // every battery/hwmon/net-list edit leaks a MetricsManager instance
     // + its circular buffers + any pending subprocess closures until
@@ -949,7 +958,7 @@ class YasmApplet extends Applet.Applet {
 
   _setSection(key, panelText, tooltipText) {
     const s = this._sections[key];
-    s.label.set_text(this._buildText(key, panelText));
+    setTextIfChanged(s.label, this._buildText(key, panelText));
     s.tooltip.set_text(tooltipText);
   }
 
@@ -960,7 +969,7 @@ class YasmApplet extends Applet.Applet {
     for (const { key } of SECTIONS) {
       const enabled = !!this[`_${key}Enabled`];
       const s = this._sections[key];
-      s.sep.set_text(sepStr);
+      setTextIfChanged(s.sep, sepStr);
 
       let hasData = false;
       if (enabled) {
@@ -1001,9 +1010,9 @@ class YasmApplet extends Applet.Applet {
     const loadLevel = normLoad >= ((this._loadAlert || 90) / 100) ? 'alert'
                     : normLoad >= ((this._loadWarn  || 70) / 100) ? 'warn' : 'ok';
     this._applyThreshold(s.tile, loadLevel);
-    s.label.set_text(this._buildText('uptime', UptimeMetric.formatUptimeOnly(data.uptime.uptime)));
+    setTextIfChanged(s.label, this._buildText('uptime', UptimeMetric.formatUptimeOnly(data.uptime.uptime)));
     if (s.loadLabel)
-      s.loadLabel.set_text(UptimeMetric.formatLoadOnly(
+      setTextIfChanged(s.loadLabel, UptimeMetric.formatLoadOnly(
         data.uptime.load, this._loadDisplay ? '' : this._uptimeLoadLabel));
     // Build uptime+load text manually so numCores sits right under Load:
     const up = data.uptime.uptime;
@@ -1056,7 +1065,7 @@ class YasmApplet extends Applet.Applet {
     if (isCharging)     tileWatt = bat.usageW != null ? `≈${Math.round(bat.usageW)}W` : `+${bat.powerW.toFixed(1)}W`;
     else if (isFull)    tileWatt = bat.usageW != null ? `≈${Math.round(bat.usageW)}W` : `AC`;
     else                tileWatt = `-${bat.powerW.toFixed(1)}W`;
-    s.label.set_text(this._buildText('battery', `${pct}% | ${tileWatt}`));
+    setTextIfChanged(s.label, this._buildText('battery', `${pct}% | ${tileWatt}`));
 
     const { pctVals, avgDrawW, drawVals, chargeVals } = this._manager.getBatSparklines();
     const pctToLbl = ` ${String(pct).padStart(3)}% `;
@@ -1132,7 +1141,7 @@ class YasmApplet extends Applet.Applet {
     } else if (tempLevel !== 'alert') {
       this._rateLimitReset('cpuTempAlert');
     }
-    s.label.set_text(this._buildText('cpu', CpuMetric.formatPanel(data.cpu.cpuPct, data.cpu.packageC)));
+    setTextIfChanged(s.label, this._buildText('cpu', CpuMetric.formatPanel(data.cpu.cpuPct, data.cpu.packageC)));
     // Build core table inline so graphs can be placed above it
     const coreHdr = CpuMetric.coreHeader();
     const nTemps  = (data.cpu.coresC || []).length;
@@ -1161,7 +1170,7 @@ class YasmApplet extends Applet.Applet {
 
   _updateMemorySection(s, data, history) {
     if (!data.memory) return false;
-    s.label.set_text(this._buildText('memory', MemoryMetric.formatPanel(data.memory)));
+    setTextIfChanged(s.label, this._buildText('memory', MemoryMetric.formatPanel(data.memory)));
     const usedVals = history.memPct.values();
     const freeVals = usedVals.map(v => 100 - v);
     // Structure: [stacked graph] [memory text]
@@ -1192,7 +1201,7 @@ class YasmApplet extends Applet.Applet {
     const nvmeTemps   = DiskMetric.readNvmeTemps(fileutil);
     const parentRates = diskRates.filter(r => DiskMetric.parentDevice(r.name) === r.name);
     const totalBps    = parentRates.reduce((sum, r) => sum + r.readBytesPerSec + r.writeBytesPerSec, 0);
-    s.label.set_text(this._buildText('disk', DiskMetric.formatPanel(dfDisks, diskRates)));
+    setTextIfChanged(s.label, this._buildText('disk', DiskMetric.formatPanel(dfDisks, diskRates)));
     // Structure: [I/O graph] [disk text]
     s.tooltip.setContent([
       { type: 'text', html: `<b>${_("Disks")}</b>` },
@@ -1206,7 +1215,7 @@ class YasmApplet extends Applet.Applet {
 
   _updateFanSection(s, data, _history) {
     if (!data.fan) return false;
-    s.label.set_text(this._buildText('fan', FanMetric.formatPanel(data.fan)));
+    setTextIfChanged(s.label, this._buildText('fan', FanMetric.formatPanel(data.fan)));
     s.tooltip.setContent([
       { type: 'text', html: FanMetric.formatTooltip(data.fan) },
     ]);
@@ -1230,7 +1239,7 @@ class YasmApplet extends Applet.Applet {
       this._rateLimitReset('gpuTempAlert');
     }
     const igpu = primary.type !== 'intel' ? data.gpu.find(g => g.type === 'intel') : null;
-    s.label.set_text(this._buildText('gpu', GpuMetric.formatPanelMulti(primary, igpu, {
+    setTextIfChanged(s.label, this._buildText('gpu', GpuMetric.formatPanelMulti(primary, igpu, {
       showIgpu: !!this._gpuShowIgpu, useCustom: !!this._gpuCustomLabels,
       labelI: this._gpuLabelIgpu || '', labelD: this._gpuLabelDgpu || '' })));
     const hasDiscrete = data.gpu.some(g => g.type !== 'intel');
@@ -1259,7 +1268,7 @@ class YasmApplet extends Applet.Applet {
     if (rates.length === 0) return false;
     const totalTx = rates.reduce((sum, r) => sum + r.txBytesPerSec, 0);
     const totalRx = rates.reduce((sum, r) => sum + r.rxBytesPerSec, 0);
-    s.label.set_text(this._buildText('network', NetworkMetric.formatPanel(rates)));
+    setTextIfChanged(s.label, this._buildText('network', NetworkMetric.formatPanel(rates)));
     // Structure: [TX↑/RX↓ bidir graph] [per-interface text]
     s.tooltip.setContent([
       { type: 'text', html: `<b>${_("Network")}</b>` },
