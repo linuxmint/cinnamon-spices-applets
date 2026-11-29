@@ -39,7 +39,7 @@ _init:
 
             this.gtop = new GTop.glibtop_mem();
 
-            this.defaultStyle = 'min-width: 2.5em; text-align: left;';
+            this.defaultStyle = 'min-width: 2.5em; text-align: center;';
             this.warningStyle = this.defaultStyle + ' color: red;'
             this.toggleStyle = false;
             this._applet_label.set_style(this.defaultStyle);
