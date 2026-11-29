@@ -1741,10 +1741,10 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             let deviceName = device.get_device_name().toLowerCase();
 
             // Vérifier s'il s'agit d'un pavé tactile
-            if (deviceType === Clutter.InputDeviceType.TOUCHPAD_DEVICE || 
-                deviceName.includes('touchpad') || 
+            if (deviceType === Clutter.InputDeviceType.TOUCHPAD_DEVICE ||
+                deviceName.includes('touchpad') ||
                 deviceName.includes('synaptics')) {
-                
+
                 //~ global.log("Utilisation du touchpad détectée !");
                 touchpad_used = true;
             }
@@ -2060,7 +2060,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this._applet_icon.set_gicon(new Gio.FileIcon({
                 file: file
             }));
-            this._applet_icon.set_icon_type(St.IconType.FULLCOLOR);
+            //~ this._applet_icon.set_icon_type(St.IconType.FULLCOLOR);
+            this._applet_icon.set_icon_type(St.IconType.SYMBOLIC);
             this._setStyle();
             this._applet_icon.actor.style = "object-fit: fill; ";
         } catch (e) {

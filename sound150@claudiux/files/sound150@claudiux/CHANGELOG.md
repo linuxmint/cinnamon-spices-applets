@@ -1,3 +1,6 @@
+### v16.7.0~20261129
+  * Refactor icons (Cinnamon 6.6+).
+
 ### v16.6.0~20261128
   * Improvements for Cinnamon 6.8.
   * Change findProgramInPath script.
