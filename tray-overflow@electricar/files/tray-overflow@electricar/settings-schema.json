@@ -1,0 +1,152 @@
+{
+    "head-behaviour": {
+        "type": "header",
+        "description": "Behaviour"
+    },
+    "hide-new-icons": {
+        "type": "switch",
+        "default": false,
+        "description": "Send new tray icons to the overflow automatically (like Windows 11)",
+        "tooltip": "When on, every icon you haven't decided about yet goes into the ^ popup. Pin the ones you want in the panel."
+    },
+    "head-button": {
+        "type": "header",
+        "description": "Panel button"
+    },
+    "use-custom-icon": {
+        "type": "switch",
+        "default": false,
+        "description": "Use a custom icon"
+    },
+    "button-icon": {
+        "type": "combobox",
+        "default": "arrow",
+        "description": "Icon",
+        "options": {
+            "Arrow (points to the popup)": "arrow",
+            "Three dots": "dots",
+            "Grid": "grid"
+        },
+        "dependency": "!use-custom-icon"
+    },
+    "button-custom-icon": {
+        "type": "iconfilechooser",
+        "default": "",
+        "description": "Custom icon",
+        "dependency": "use-custom-icon"
+    },
+    "show-count": {
+        "type": "switch",
+        "default": false,
+        "description": "Show the number of hidden icons next to it"
+    },
+    "open-on-hover": {
+        "type": "switch",
+        "default": false,
+        "description": "Open the popup when the mouse is over the button",
+        "tooltip": "The popup closes again when the mouse leaves it (not while an app's menu from the popup is open)."
+    },
+    "hover-delay": {
+        "type": "spinbutton",
+        "default": 300,
+        "min": 0,
+        "max": 1500,
+        "step": 50,
+        "units": "milliseconds",
+        "description": "Delay before opening",
+        "dependency": "open-on-hover"
+    },
+    "close-delay": {
+        "type": "spinbutton",
+        "default": 500,
+        "min": 100,
+        "max": 3000,
+        "step": 100,
+        "units": "milliseconds",
+        "description": "Delay before closing when the mouse leaves",
+        "dependency": "open-on-hover"
+    },
+    "head-attention": {
+        "type": "header",
+        "description": "Icons that come back when they change"
+    },
+    "attention-delay-in": {
+        "type": "spinbutton",
+        "default": 0.5,
+        "min": 0,
+        "max": 30,
+        "step": 0.5,
+        "units": "seconds",
+        "description": "Wait before moving an icon into the panel",
+        "tooltip": "The new look must stay this long. 0 = immediately."
+    },
+    "attention-delay-out": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 0,
+        "max": 60,
+        "step": 0.5,
+        "units": "seconds",
+        "description": "Wait before moving it back to the overflow",
+        "tooltip": "Prevents flickering when an app briefly shows its normal icon in between."
+    },
+    "head-look": {
+        "type": "header",
+        "description": "Overflow popup"
+    },
+    "columns": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "units": "icons",
+        "description": "Icons per row"
+    },
+    "overflow-icon-size": {
+        "type": "spinbutton",
+        "default": 22,
+        "min": 16,
+        "max": 48,
+        "step": 2,
+        "units": "px",
+        "description": "Icon size"
+    },
+    "show-list-in-popup": {
+        "type": "switch",
+        "default": true,
+        "description": "Show \"Icons shown in the panel\" in the popup",
+        "tooltip": "When off, the popup only shows the hidden icons. The list is always available by right-clicking the button."
+    },
+    "head-troubleshooting": {
+        "type": "header",
+        "description": "Troubleshooting"
+    },
+    "debug-log": {
+        "type": "switch",
+        "default": false,
+        "description": "Write details to the log (Looking Glass)",
+        "tooltip": "Logs which app each tray icon belongs to and when icons move. Useful for bug reports."
+    },
+    "head-reset": {
+        "type": "header",
+        "description": "Reset"
+    },
+    "show-all-button": {
+        "type": "button",
+        "description": "Show all icons in the panel again",
+        "callback": "on_show_all_clicked"
+    },
+    "hidden-list": {
+        "type": "generic",
+        "default": []
+    },
+    "shown-list": {
+        "type": "generic",
+        "default": []
+    },
+    "attention-rules": {
+        "type": "generic",
+        "default": {}
+    }
+}
