@@ -176,7 +176,8 @@
       "type": "section",
       "title": "Scrolling",
       "keys": [
-        "reverseScrolling"
+        "reverseScrolling",
+        "reverseScrollingTouchpad"
       ]
     },
     "sectionSound1": {
@@ -729,6 +730,12 @@
   "reverseScrolling": {
     "type": "switch",
     "description": "Reverse scrolling effect",
+    "tooltip": "",
+    "default": false
+  },
+  "reverseScrollingTouchpad": {
+    "type": "switch",
+    "description": "Reverse scrolling effect using Touchpad",
     "tooltip": "",
     "default": false
   },

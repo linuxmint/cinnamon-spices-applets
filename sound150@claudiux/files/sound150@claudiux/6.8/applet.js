@@ -458,6 +458,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.settings.bind("color116_130", "color116_130", () => this._on_sound_settings_change());
         this.settings.bind("color131_150", "color131_150", () => this._on_sound_settings_change());
         this.settings.bind("reverseScrolling", "reverseScrolling");
+        this.settings.bind("reverseScrollingTouchpad", "reverseScrollingTouchpad");
 
 
         this.settings.bind("tooltipShowVolume", "tooltipShowVolume", () => {
@@ -1736,6 +1737,22 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     _onScrollEvent(actor, event) {
         //~ this._applet_tooltip.show();
         let _event = event;
+        let _event_type = _event.type();
+        var touchpad_used = false;
+        let device = event.get_source_device();
+        if (device) {
+            let deviceType = device.get_device_type();
+            let deviceName = device.get_device_name().toLowerCase();
+
+            // Vérifier s'il s'agit d'un pavé tactile
+            if (deviceType === Clutter.InputDeviceType.TOUCHPAD_DEVICE || 
+                deviceName.includes('touchpad') || 
+                deviceName.includes('synaptics')) {
+                
+                //~ global.log("Utilisation du touchpad détectée !");
+                touchpad_used = true;
+            }
+        }
         let modifiers = Cinnamon.get_event_state(event);
         let shiftPressed = (modifiers & Clutter.ModifierType.SHIFT_MASK);
         let ctrlPressed = (modifiers & Clutter.ModifierType.CONTROL_MASK);
@@ -1745,7 +1762,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         }
         //~ this._applet_tooltip.show();
         let direction = event.get_scroll_direction();
-        if (this.reverseScrolling) {
+        var reverseScrolling = touchpad_used ? this.reverseScrollingTouchpad : this.reverseScrolling;
+        if (reverseScrolling) {
             if (direction == Clutter.ScrollDirection.DOWN)
                 direction = Clutter.ScrollDirection.UP;
             else if (direction == Clutter.ScrollDirection.UP)
