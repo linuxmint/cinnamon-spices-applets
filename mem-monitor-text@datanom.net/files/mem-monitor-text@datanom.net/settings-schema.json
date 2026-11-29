@@ -7,7 +7,7 @@
         ,
 "description" : "Text:"
         ,
-"tooltip" : "Enter custom text to show in the panel."
+"tooltip" : "Enter custom text to show in the panel. Leave empty to show only the percentage."
     },
 "warning-usage" :
     {

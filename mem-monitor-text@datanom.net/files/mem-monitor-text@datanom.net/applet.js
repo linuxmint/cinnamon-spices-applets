@@ -74,7 +74,8 @@ _update:
             this.user = this.gtop.user;
 
             let percent = Math.round((this.user * 100) / this.maxmem);
-            this.set_applet_label(this.mem_label + " " + percent.toString().slice(-3) + "%");
+            let label = this.mem_label.trim();
+            this.set_applet_label((label ? label + " " : "") + percent.toString().slice(-3) + "%");
 
             // Warning high memory usage
             if (percent > parseInt(this.warn_label)) {
