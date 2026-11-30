@@ -20,18 +20,19 @@ class OWWorkspaceSwitcher extends Applet.Applet {
     constructor(metadata, orientation, panel_height, instance_id) {
         super(orientation, panel_height, instance_id);
         this.setAllowedLayout(Applet.AllowedLayout.BOTH);
+        this.refreshIdleId = 0;
 
         // Bind Settings
         this.settings = new Settings.AppletSettings(this, metadata.uuid, instance_id);
-        this.settings.bind("theme", "theme", this.refreshApplet);
-        this.settings.bind("overview_mode", "overview_mode", this.refreshApplet);
-        this.settings.bind("show_indicator", "show_indicator", this.refreshApplet);
-        this.settings.bind("indicator_style", "indicator_style", this.refreshApplet);
-        this.settings.bind("use_custom_size", "use_custom_size", this.refreshApplet);
-        this.settings.bind("custom_height", "custom_height", this.refreshApplet);
-        this.settings.bind("custom_width", "custom_width", this.refreshApplet);
-        this.settings.bind("use_custom_opacity", "use_custom_opacity", this.refreshApplet);
-        this.settings.bind("custom_opacity", "custom_opacity", this.refreshApplet);
+        this.settings.bind("theme", "theme", this._queueRefreshApplet);
+        this.settings.bind("overview_mode", "overview_mode", this._queueRefreshApplet);
+        this.settings.bind("show_indicator", "show_indicator", this._queueRefreshApplet);
+        this.settings.bind("indicator_style", "indicator_style", this._queueRefreshApplet);
+        this.settings.bind("use_custom_size", "use_custom_size", this._queueRefreshApplet);
+        this.settings.bind("custom_height", "custom_height", this._queueRefreshApplet);
+        this.settings.bind("custom_width", "custom_width", this._queueRefreshApplet);
+        this.settings.bind("use_custom_opacity", "use_custom_opacity", this._queueRefreshApplet);
+        this.settings.bind("custom_opacity", "custom_opacity", this._queueRefreshApplet);
         
         // Bind Custom Wallpapers (1 to 10 dynamically)
         this.settings.bind("enable_custom_wallpapers", "enable_custom_wallpapers", this._onWallpaperChanged);
@@ -41,9 +42,10 @@ class OWWorkspaceSwitcher extends Applet.Applet {
 
         // Listen to Desktop Background changes
         this.bgSettings = new Gio.Settings({ schema_id: 'org.cinnamon.desktop.background' });
-        this.bgSettingsId = this.bgSettings.connect('changed::picture-uri', () => this.refreshApplet());
+        this.bgSettingsId = this.bgSettings.connect('changed::picture-uri', () => this._queueRefreshApplet());
 
         this.wm = global.workspace_manager;
+        this.windowTracker = Cinnamon.WindowTracker.get_default();
         
         this.wmSignals = [];
         this.displaySignals = [];
@@ -63,11 +65,11 @@ class OWWorkspaceSwitcher extends Applet.Applet {
         this.wmSignals.push(this.wm.connect('notify::n-workspaces', () => this._onWorkspacesChanged()));
         this.wmSignals.push(this.wm.connect('workspace-switched', () => {
             this._updateDesktopBackground();
-            this.refreshApplet();
+            this._queueRefreshApplet();
         }));
         
-        this.displaySignals.push(global.display.connect('notify::focus-window', () => this.refreshApplet()));
-        this.displaySignals.push(global.display.connect('restacked', () => this.refreshApplet()));
+        this.displaySignals.push(global.display.connect('notify::focus-window', () => this._queueRefreshApplet()));
+        this.displaySignals.push(global.display.connect('restacked', () => this._queueRefreshApplet()));
 
         this._connectWorkspaceSignals();
     }
@@ -76,8 +78,8 @@ class OWWorkspaceSwitcher extends Applet.Applet {
         this._disconnectWorkspaceSignals();
         for (let i = 0; i < this.wm.n_workspaces; i++) {
             let ws = this.wm.get_workspace_by_index(i);
-            this.wsSignals.push({ ws: ws, id: ws.connect('window-added', () => this.refreshApplet()) });
-            this.wsSignals.push({ ws: ws, id: ws.connect('window-removed', () => this.refreshApplet()) });
+            this.wsSignals.push({ ws: ws, id: ws.connect('window-added', () => this._queueRefreshApplet()) });
+            this.wsSignals.push({ ws: ws, id: ws.connect('window-removed', () => this._queueRefreshApplet()) });
         }
     }
 
@@ -92,12 +94,22 @@ class OWWorkspaceSwitcher extends Applet.Applet {
 
     _onWorkspacesChanged() {
         this._connectWorkspaceSignals();
-        this.refreshApplet();
+        this._queueRefreshApplet();
     }
 
     _onWallpaperChanged() {
         this._updateDesktopBackground();
-        this.refreshApplet();
+        this._queueRefreshApplet();
+    }
+
+    _queueRefreshApplet() {
+        if (this.refreshIdleId) return;
+
+        this.refreshIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this.refreshIdleId = 0;
+            this.refreshApplet();
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     _getWorkspaceWallpaper(index) {
@@ -125,17 +137,23 @@ class OWWorkspaceSwitcher extends Applet.Applet {
     }
 
     refreshApplet() {
-        this.mainBox.style_class = `ow-workspace-switcher ow-workspace-switcher-${this.theme}`;
+        let styleClass = `ow-workspace-switcher ow-workspace-switcher-${this.theme}`;
+        if (this.mainBox.style_class !== styleClass) {
+            this.mainBox.style_class = styleClass;
+        }
 
+        let mainBoxStyle = '';
         if (this.use_custom_opacity) {
             let alpha = this.custom_opacity / 100;
             if (this.theme === 'dark') {
-                this.mainBox.set_style(`background-color: rgba(45, 48, 56, ${alpha}); border: 1px solid rgba(20, 22, 26, ${alpha});`);
+                mainBoxStyle = `background-color: rgba(45, 48, 56, ${alpha}); border: 1px solid rgba(20, 22, 26, ${alpha});`;
             } else {
-                this.mainBox.set_style(`background-color: rgba(235, 238, 242, ${alpha}); border: 1px solid rgba(180, 185, 190, ${alpha});`);
+                mainBoxStyle = `background-color: rgba(235, 238, 242, ${alpha}); border: 1px solid rgba(180, 185, 190, ${alpha});`;
             }
-        } else {
-            this.mainBox.set_style('');
+        }
+        if (this._mainBoxStyle !== mainBoxStyle) {
+            this._mainBoxStyle = mainBoxStyle;
+            this.mainBox.set_style(mainBoxStyle);
         }
 
         let globalBgUri = this.bgSettings.get_string('picture-uri');
@@ -144,6 +162,7 @@ class OWWorkspaceSwitcher extends Applet.Applet {
         while (this.workspaceButtons.length > this.wm.n_workspaces) {
             let entry = this.workspaceButtons.pop();
             this.mainBox.remove_child(entry.button);
+            entry.tooltip.destroy();
             entry.button.destroy();
         }
 
@@ -184,12 +203,42 @@ class OWWorkspaceSwitcher extends Applet.Applet {
             return Clutter.EVENT_PROPAGATE;
         });
 
+        let wrapper = new St.BoxLayout({ vertical: true, style_class: 'ow-ws-wrapper' });
+        let box = new St.Bin();
+        let dimmerBin = new St.Bin({ x_fill: true, y_fill: true });
+        let centerBin = new St.Bin({ x_align: St.Align.MIDDLE, y_align: St.Align.MIDDLE, x_fill: true, y_fill: true });
+        let indicatorArea = new St.Bin({ style_class: 'ow-ws-indicator-area', x_align: St.Align.MIDDLE, y_align: St.Align.MIDDLE });
+        let label = new St.Label({ text: (index + 1).toString() });
+
+        dimmerBin.set_child(centerBin);
+        box.set_child(dimmerBin);
+        wrapper.add_child(box);
+        wrapper.add_child(indicatorArea);
+        button.set_child(wrapper);
+
         let tooltip = new Tooltips.Tooltip(button, '');
-        return { button: button, tooltip: tooltip, tooltipText: '' };
+        return {
+            button: button,
+            tooltip: tooltip,
+            tooltipText: '',
+            box: box,
+            boxStyle: null,
+            dimmerBin: dimmerBin,
+            dimmerEnabled: null,
+            centerBin: centerBin,
+            centerContent: undefined,
+            label: label,
+            labelTheme: null,
+            contentApp: null,
+            icon: null,
+            indicatorArea: indicatorArea,
+            indicatorKey: null,
+            indicatorWidget: null,
+            indicatorAttached: false
+        };
     }
 
     _updateWorkspaceItem(entry, index, isActive, globalBgUri) {
-        let button = entry.button;
         let tooltipText = '';
         if (!isActive) {
             let workspaceName = null;
@@ -210,20 +259,14 @@ class OWWorkspaceSwitcher extends Applet.Applet {
             entry.tooltip.set_text(tooltipText);
         }
 
-        let wrapper = new St.BoxLayout({ vertical: true, style_class: 'ow-ws-wrapper' });
-        
-        let box = new St.Bin({ style_class: `ow-ws-box ow-ws-box-${this.theme}` });
-        if (isActive) box.add_style_class_name('ow-ws-box-active');
-
-        if (!this.show_indicator) {
-            box.add_style_class_name('ow-ws-box-no-indicator');
+        let boxStyleClass = `ow-ws-box ow-ws-box-${this.theme}`;
+        if (isActive) boxStyleClass += ' ow-ws-box-active';
+        if (!this.show_indicator) boxStyleClass += ' ow-ws-box-no-indicator';
+        if (entry.box.style_class !== boxStyleClass) {
+            entry.box.style_class = boxStyleClass;
         }
 
-        let dimmerBin = new St.Bin({ style_class: 'ow-ws-dimmer', x_fill: true, y_fill: true });
-        let centerBin = new St.Bin({ x_align: St.Align.MIDDLE, y_align: St.Align.MIDDLE, x_fill: true, y_fill: true });
-
         let boxStyle = "";
-
         if (this.use_custom_size) {
             boxStyle += `height: ${this.custom_height}px; width: ${this.custom_width}px; `;
         }
@@ -231,74 +274,116 @@ class OWWorkspaceSwitcher extends Applet.Applet {
         let boxBgUri = this.enable_custom_wallpapers
             ? (this._getWorkspaceWallpaper(index) || globalBgUri)
             : null;
+        if (this.overview_mode && boxBgUri) {
+            boxStyle += `background-image: url("${boxBgUri}"); background-size: cover; background-position: center;`;
+        }
+        if (entry.boxStyle !== boxStyle) {
+            entry.boxStyle = boxStyle;
+            entry.box.set_style(boxStyle);
+        }
 
-        if (this.overview_mode) {
-            if (boxBgUri) {
-                boxStyle += `background-image: url("${boxBgUri}"); background-size: cover; background-position: center;`;
+        let dimmerEnabled = this.overview_mode && !!boxBgUri;
+        if (entry.dimmerEnabled !== dimmerEnabled) {
+            entry.dimmerEnabled = dimmerEnabled;
+            if (dimmerEnabled) {
+                entry.dimmerBin.add_style_class_name('ow-ws-dimmer');
             } else {
-                dimmerBin.remove_style_class_name('ow-ws-dimmer');
+                entry.dimmerBin.remove_style_class_name('ow-ws-dimmer');
             }
-            
+        }
+
+        let desiredContent = null;
+        if (this.overview_mode) {
             let ws = this.wm.get_workspace_by_index(index);
             let windows = ws.list_windows();
-            
-            let validWindows = windows.filter(w => 
-                !w.is_skip_taskbar() && 
+
+            let validWindows = windows.filter(w =>
+                !w.is_skip_taskbar() &&
                 w.window_type !== Meta.WindowType.DESKTOP && 
                 !w.minimized
             );
-            
+
             // Exclude windows that are on all workspaces (sticky) if there are other local windows,
             // or prioritize native workspace windows so sticky windows don't duplicate icons across all workspaces.
             let localWindows = validWindows.filter(w => !w.is_on_all_workspaces());
             let targetWindows = localWindows.length > 0 ? localWindows : validWindows;
-            
+
             if (targetWindows.length > 0) {
-                let sortedWindows = global.display.sort_windows_by_stacking(targetWindows);
-                let topmostWin = sortedWindows[sortedWindows.length - 1]; 
-                
-                let tracker = Cinnamon.WindowTracker.get_default();
-                let app = tracker.get_window_app(topmostWin);
-                if (app) {
-                    let icon = app.create_icon_texture(16); 
-                    centerBin.set_child(icon);
+                let topmostWin = targetWindows[0];
+                if (targetWindows.length > 1) {
+                    let sortedWindows = global.display.sort_windows_by_stacking(targetWindows);
+                    topmostWin = sortedWindows[sortedWindows.length - 1];
                 }
+
+                let app = this.windowTracker.get_window_app(topmostWin);
+                if (app) {
+                    if (entry.contentApp !== app || !entry.icon) {
+                        entry.contentApp = app;
+                        entry.icon = app.create_icon_texture(16);
+                    }
+                    desiredContent = entry.icon;
+                } else {
+                    entry.contentApp = null;
+                    entry.icon = null;
+                }
+            } else {
+                entry.contentApp = null;
+                entry.icon = null;
             }
         } else {
-            dimmerBin.remove_style_class_name('ow-ws-dimmer');
-            let label = new St.Label({ text: (index + 1).toString(), style_class: `ow-ws-label ow-ws-label-${this.theme}` });
-            centerBin.set_child(label);
-        }
-
-        if (boxStyle !== "") {
-            box.set_style(boxStyle);
-        }
-
-        dimmerBin.set_child(centerBin);
-        box.set_child(dimmerBin);
-        wrapper.add_child(box);
-
-        if (this.show_indicator) {
-            let indicatorArea = new St.Bin({ style_class: 'ow-ws-indicator-area', x_align: St.Align.MIDDLE, y_align: St.Align.MIDDLE });
-            
-            if (isActive) {
-                let indicatorWidget;
-                if (this.indicator_style === 'triangle') {
-                    indicatorWidget = new St.Label({ text: '▲', style_class: `ow-ws-triangle-${this.theme}` });
-                } else if (this.indicator_style === 'circle_filled') {
-                    indicatorWidget = new St.Bin({ style_class: `ow-ws-circle-filled-${this.theme}` });
-                } else if (this.indicator_style === 'circle_empty') {
-                    indicatorWidget = new St.Bin({ style_class: `ow-ws-circle-empty-${this.theme}` });
-                }
-                indicatorArea.set_child(indicatorWidget);
+            entry.contentApp = null;
+            entry.icon = null;
+            let labelStyleClass = `ow-ws-label ow-ws-label-${this.theme}`;
+            if (entry.labelTheme !== this.theme) {
+                entry.labelTheme = this.theme;
+                entry.label.set_style_class_name(labelStyleClass);
             }
-            wrapper.add_child(indicatorArea);
+            desiredContent = entry.label;
         }
 
-        button.set_child(wrapper);
+        if (entry.centerContent !== desiredContent) {
+            entry.centerContent = desiredContent;
+            entry.centerBin.set_child(desiredContent);
+        }
+
+        entry.indicatorArea.visible = this.show_indicator;
+        if (this.show_indicator) {
+            let indicatorKey = `${this.theme}:${this.indicator_style}`;
+            if (entry.indicatorKey !== indicatorKey) {
+                if (entry.indicatorAttached) {
+                    entry.indicatorArea.set_child(null);
+                    entry.indicatorAttached = false;
+                }
+                entry.indicatorKey = indicatorKey;
+                if (this.indicator_style === 'triangle') {
+                    entry.indicatorWidget = new St.Label({ text: '▲', style_class: `ow-ws-triangle-${this.theme}` });
+                } else if (this.indicator_style === 'circle_filled') {
+                    entry.indicatorWidget = new St.Bin({ style_class: `ow-ws-circle-filled-${this.theme}` });
+                } else if (this.indicator_style === 'circle_empty') {
+                    entry.indicatorWidget = new St.Bin({ style_class: `ow-ws-circle-empty-${this.theme}` });
+                }
+            }
+            if (isActive) {
+                if (!entry.indicatorAttached) {
+                    entry.indicatorArea.set_child(entry.indicatorWidget);
+                    entry.indicatorAttached = true;
+                }
+            } else if (entry.indicatorAttached) {
+                entry.indicatorArea.set_child(null);
+                entry.indicatorAttached = false;
+            }
+        } else if (entry.indicatorAttached) {
+            entry.indicatorArea.set_child(null);
+            entry.indicatorAttached = false;
+        }
     }
 
     on_applet_removed_from_panel() {
+        if (this.refreshIdleId) {
+            GLib.source_remove(this.refreshIdleId);
+            this.refreshIdleId = 0;
+        }
+
         for (let entry of this.workspaceButtons) {
             entry.tooltip.destroy();
         }
@@ -314,6 +399,7 @@ class OWWorkspaceSwitcher extends Applet.Applet {
             global.display.disconnect(s);
         }
         this._disconnectWorkspaceSignals();
+        this.settings.finalize();
     }
 }
 
