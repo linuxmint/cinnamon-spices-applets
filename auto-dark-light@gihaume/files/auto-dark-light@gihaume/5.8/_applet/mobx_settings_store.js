@@ -18,12 +18,24 @@ export function create_settings_store(settings) {
         ),
         { deep: false },
     );
+    // A received value is not written back: before Cinnamon 6, the applet settings always see a reloaded object as changed and save it, which loops through their file monitor
+    let is_receiving = false;
     const disposers = settings.keys.map(key => {
         settings.subscribe(
             key,
-            value => void mobx.runInAction(() => void (store[key] = value)),
+            value =>
+                void mobx.runInAction(() => {
+                    // Inside the action, so that the reactions run once it is lowered
+                    is_receiving = true;
+                    try {
+                        store[key] = value;
+                    } finally {
+                        is_receiving = false;
+                    }
+                }),
         );
         return mobx.intercept(store, key, change => {
+            if (is_receiving) return change;
             try {
                 settings.set(key, change.newValue);
             } catch (error) {

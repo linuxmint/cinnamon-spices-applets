@@ -1,6 +1,6 @@
 # AUTOMATIC DARK/LIGHT APPEARANCE
 # This file is put in the public domain.
-# guillaume-mueller, 2024
+# guillaume-mueller, 2026
 #
 #, fuzzy
 msgid ""
@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: auto-dark-light@gihaume 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 13:35+0100\n"
+"POT-Creation-Date: 2026-11-30 18:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -130,7 +130,7 @@ msgstr ""
 msgid "Failed to set the keyboard shortcut"
 msgstr ""
 
-#. 5.8/_applet/mobx_settings_store.js:31
+#. 5.8/_applet/mobx_settings_store.js:43
 msgid "Failed to change a setting"
 msgstr ""
 
