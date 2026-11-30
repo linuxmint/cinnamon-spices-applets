@@ -162,7 +162,9 @@ class OWWorkspaceSwitcher extends Applet.Applet {
             boxStyle += `height: ${this.custom_height}px; width: ${this.custom_width}px; `;
         }
 
-        let boxBgUri = this._getWorkspaceWallpaper(index) || globalBgUri;
+        let boxBgUri = this.enable_custom_wallpapers
+            ? (this._getWorkspaceWallpaper(index) || globalBgUri)
+            : null;
 
         if (this.overview_mode) {
             if (boxBgUri) {

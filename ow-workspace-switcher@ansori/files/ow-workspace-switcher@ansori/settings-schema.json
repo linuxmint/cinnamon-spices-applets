@@ -1,4 +1,50 @@
 {
+  "layout": {
+    "type": "layout",
+    "pages": ["general_page", "wallpaper_page"],
+    "general_page": {
+      "type": "page",
+      "title": "General",
+      "sections": ["general_settings"]
+    },
+    "wallpaper_page": {
+      "type": "page",
+      "title": "Custom Wallpaper",
+      "sections": ["wallpaper_settings"]
+    },
+    "general_settings": {
+      "type": "section",
+      "title": "",
+      "keys": [
+        "theme",
+        "overview_mode",
+        "show_indicator",
+        "indicator_style",
+        "use_custom_size",
+        "custom_height",
+        "custom_width",
+        "use_custom_opacity",
+        "custom_opacity"
+      ]
+    },
+    "wallpaper_settings": {
+      "type": "section",
+      "title": "",
+      "keys": [
+        "enable_custom_wallpapers",
+        "bg_file_1",
+        "bg_file_2",
+        "bg_file_3",
+        "bg_file_4",
+        "bg_file_5",
+        "bg_file_6",
+        "bg_file_7",
+        "bg_file_8",
+        "bg_file_9",
+        "bg_file_10"
+      ]
+    }
+  },
   "theme": {
     "type": "combobox",
     "default": "dark",

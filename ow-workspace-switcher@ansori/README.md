@@ -29,7 +29,20 @@ A sleek, highly customizable workspace switcher applet for the Cinnamon desktop 
 3. Go back to the **Manage** tab, select **OW Workspace Switcher**, and click the `+` button at the bottom to add it to your panel.
 4. Right-click on the applet in your panel and select **Configure...** to customize settings to your liking.
 
+### Manual Installation
+
+From this applet's directory in the cloned repository, run:
+
+```bash
+mkdir -p ~/.local/share/cinnamon/applets
+cp -r files/ow-workspace-switcher@ansori ~/.local/share/cinnamon/applets/
+```
+
+Then restart Cinnamon and enable **OW Workspace Switcher** from **System Settings > Applets > Manage**.
+
 ## ⚙️ Configuration Options
+
+Settings are organized into **General** and **Custom Wallpaper** tabs.
 
 * **Theme:** Choose between Dark and Light mode.
 * **Overview Window:** Toggle the wallpaper and app icon preview on or off (if disabled, displays workspace numbers).
@@ -37,7 +50,7 @@ A sleek, highly customizable workspace switcher applet for the Cinnamon desktop 
 * **Indicator Shape:** Choose the style of the active workspace indicator (Triangle, Circle Filled, Circle Empty).
 * **Manual set workspace box size:** Enable to unlock custom height and width dimensions.
 * **Enable custom transparency:** Toggle and adjust opacity percentage.
-* **Enable Custom Wallpaper per Workspace:** Set unique background wallpapers for up to 10 workspaces.
+* **Enable Custom Wallpaper per Workspace:** Set unique background wallpapers for up to 10 workspaces. When disabled, workspace previews do not show the desktop wallpaper.
 
 ## 🤝 Contributing
 
