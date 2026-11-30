@@ -1,3 +1,16 @@
+### v2.6.1~20261127
+  * Minor bug fix.
+
+### v2.6.0~20261121
+  * Improves dependency checking.
+
+### v2.5.4~20261115
+  * Compatible with Cinnamon 6.8.
+  * Fixes [#9305](https://github.com/linuxmint/cinnamon-spices-applets/issues/9305).
+
+### v2.5.3~20261113
+  * Update checkDependencies.js script.
+
 ### v2.5.2~20260508
   * Installing dependencies: Use pkgcli when available.
 

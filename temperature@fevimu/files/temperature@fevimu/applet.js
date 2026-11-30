@@ -8,13 +8,24 @@ const Mainloop = imports.mainloop;
 const Applet = imports.ui.applet;
 const Settings = imports.ui.settings;
 const Gettext = imports.gettext;
-const { readFileAsync } = require('./lib/readFileAsync');
+const Extension = imports.ui.extension;
+function _require(relPath) {
+  if (Extension.getCurrentExtension) {
+    var Me = Extension.getCurrentExtension();
+    return Me.imports[relPath];
+  } else {
+    return require(relPath);
+  }
+}
+const { readFileAsync } = _require('./lib/readFileAsync');
 
 const UUID = "temperature@fevimu";
 
 const HOME_DIR = GLib.get_home_dir();
+const USER_DATA_DIR = GLib.get_user_data_dir();
+
 // ++ DEBUG is true only if the DEBUG file is present in this applet directory ($ touch DEBUG)
-var _debug = Gio.file_new_for_path(HOME_DIR + "/.local/share/cinnamon/applets/" + UUID + "/DEBUG");
+var _debug = Gio.file_new_for_path(USER_DATA_DIR + "/cinnamon/applets/" + UUID + "/DEBUG");
 const DEBUG = _debug.query_exists(null);
 
 const sensorRegex = /^([\sA-z\w]+[\s|:|\d]{1,4})(?:\s+\+)(\d+\.\d+)°[FC]|(?:\s+\()([a-z]+)(?:[\s=+]+)(\d+\.\d)°[FC],\s([a-z]+)(?:[\s=+]+)(\d+\.\d)/gm;
@@ -48,10 +59,15 @@ CPUTemperatureApplet.prototype = {
 
     this.isLooping = true;
     this.waitForCmd = false;
+
+ this._addedToPanel = false;
+ this._startupId = 0;
+ this._firstLayoutPending = true;
+ this.loopId = 0;
     this.menuItems = [];
     this.state = {};
     this.settings = new Settings.AppletSettings(this.state, metadata.uuid, instance_id);
-    
+
     this.settings.bindProperty(Settings.BindingDirection.IN, "keep_size", "keep_size", null, null);
     this.settings.bindProperty(Settings.BindingDirection.IN, 'use-fahrenheit', 'useFahrenheit', () => this.on_settings_changed(), null);
     this.settings.bindProperty(Settings.BindingDirection.IN, 'only-integer-part', 'onlyIntegerPart', () => this.on_settings_changed(), null);
@@ -82,19 +98,25 @@ CPUTemperatureApplet.prototype = {
     Util.spawn_async(['which', 'sensors'], Lang.bind(this, this._detectSensors));
 
     this.set_applet_tooltip(_('Temperature'));
+ },
 
-    this.updateTemperature();
-    this.loopId = Mainloop.timeout_add(this.state.interval, () => this.updateTemperature());
-  },
+ on_settings_changed: function() {
+  if (!this._addedToPanel) {
+   return;
+  }
 
-  on_settings_changed: function() {
-    if (this.loopId > 0) {
-        Mainloop.source_remove(this.loopId);
-    }
-    this.loopId = 0;
-    this.updateTemperature();
-    this.loopId = Mainloop.timeout_add(this.state.interval, () => this.updateTemperature());
-  },
+  if (this.loopId > 0) {
+   Mainloop.source_remove(this.loopId);
+   this.loopId = 0;
+  }
+
+  this.updateTemperature();
+
+  this.loopId = Mainloop.timeout_add(
+   this.state.interval,
+   () => this.updateTemperature()
+  );
+ },
 
   on_orientation_changed: function (orientation) {
     this.orientation = orientation;
@@ -136,13 +158,54 @@ CPUTemperatureApplet.prototype = {
       this.updateTemperature();
     }
   },
+ on_applet_added_to_panel: function() {
+  this._addedToPanel = true;
 
-  on_applet_removed_from_panel: function() {
+  if (this._startupId > 0) {
+   Mainloop.source_remove(this._startupId);
+   this._startupId = 0;
+  }
+
+  // Wait until Cinnamon has completed the panel layout.
+  this._startupId = Mainloop.timeout_add(1500, () => {
+   this._startupId = 0;
+
+   if (!this.isLooping || !this._addedToPanel) {
+    return false;
+   }
+
+   this.updateTemperature();
+
+   if (this.loopId > 0) {
     Mainloop.source_remove(this.loopId);
     this.loopId = 0;
-    this.isLooping = false;
-    this.settings.finalize();
-  },
+   }
+
+   this.loopId = Mainloop.timeout_add(
+    this.state.interval,
+    () => this.updateTemperature()
+   );
+
+   return false;
+  });
+ },
+
+ on_applet_removed_from_panel: function() {
+  this._addedToPanel = false;
+  this.isLooping = false;
+
+  if (this._startupId > 0) {
+   Mainloop.source_remove(this._startupId);
+   this._startupId = 0;
+  }
+
+  if (this.loopId > 0) {
+   Mainloop.source_remove(this.loopId);
+   this.loopId = 0;
+  }
+
+  this.settings.finalize();
+ },
 
   _detectSensors: function(ret) {
     // detect if sensors is installed
@@ -189,7 +252,6 @@ CPUTemperatureApplet.prototype = {
 
     let _monospace = (this.state.keep_size === true) ? "temp-monospace" : "applet-box";
     this.actor.set_style_class_name(`${_monospace}`);
-
 
     // Reading the CPU hwmon files is enough for the panel label. Spawning `sensors` every few
     // seconds forks the whole Cinnamon process and also polls every other chip: NVMe drives and
@@ -365,6 +427,20 @@ CPUTemperatureApplet.prototype = {
 
     if (this._applet_label.text !== this.title) {
       this.set_applet_label(this.title);
+      if (this._firstLayoutPending) {
+        this._firstLayoutPending = false;
+        Mainloop.idle_add(() => {
+          if (!this._addedToPanel || !this.actor) {
+            return false;
+          }
+          let actor = this.actor;
+          while (actor) {
+            actor.queue_relayout();
+            actor = actor.get_parent();
+          }
+          return false;
+        });
+      }
     }
 
     if (this.menu.isOpen) {

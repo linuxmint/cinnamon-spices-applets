@@ -1,3 +1,20 @@
+###  v1.9.0~20261127
+* Change Suspend and Hibernate icons.
+* Fixes [#9365](https://github.com/linuxmint/cinnamon-spices-applets/issues/9365)
+
+### v1.8.9~20261126
+* Use system-defined sound when the system restarts.
+* Make separators configurable and/or removable.
+* Fixes [#9356](https://github.com/linuxmint/cinnamon-spices-applets/issues/9356)
+* Fixes [#9357](https://github.com/linuxmint/cinnamon-spices-applets/issues/9357)
+
+### v1.8.8~20261125
+* Use system-defined sound when the system shuts down.
+
+### v1.8.7~20261125
+* An audible signal sounds when the system shuts down.
+* Fixes [#9344](https://github.com/linuxmint/cinnamon-spices-applets/issues/9344)
+
 ### v1.8.6~20260527
 * Ready for Linux Mint 23.
 

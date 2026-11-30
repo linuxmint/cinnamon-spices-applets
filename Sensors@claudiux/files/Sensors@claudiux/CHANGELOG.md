@@ -1,3 +1,14 @@
+### v5.11.11~20261121
+  * Fix empty sensor values with Cinnamon 6.8: Cinnamon.find_program_in_path is asynchronous (callback-based), it is now used accordingly, falling back to GLib.find_program_in_path on older versions.
+
+### v5.11.10~20261113
+  * Update checkDependencies.js script.
+
+### v5.11.9~20261111
+  * Ready for Cinnamon 6.8.
+  * Fixes [#9256](https://github.com/linuxmint/cinnamon-spices-applets/issues/9256)
+  * Fixes [#9223](https://github.com/linuxmint/cinnamon-spices-applets/issues/9223)
+
 ### v5.11.8~20261103
   * Avoid nvidia-smi process storm and desktop stutter.
   * Ready for Linux Mint 23.
