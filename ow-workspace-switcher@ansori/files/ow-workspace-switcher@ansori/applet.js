@@ -1,4 +1,5 @@
 const Applet = imports.ui.applet;
+const Clutter = imports.gi.Clutter;
 const St = imports.gi.St;
 const Gio = imports.gi.Gio;
 const Meta = imports.gi.Meta;
@@ -48,8 +49,10 @@ class OWWorkspaceSwitcher extends Applet.Applet {
         this.displaySignals = [];
         this.wsSignals = [];
         
+        this.actor.set_style_class_name('ow-workspace-switcher-applet');
         this.mainBox = new St.BoxLayout();
         this.actor.add(this.mainBox);
+        this.workspaceButtons = [];
 
         this._connectSignals();
         this._updateDesktopBackground();
@@ -122,8 +125,6 @@ class OWWorkspaceSwitcher extends Applet.Applet {
     }
 
     refreshApplet() {
-        this.mainBox.destroy_all_children();
-        
         this.mainBox.style_class = `ow-workspace-switcher ow-workspace-switcher-${this.theme}`;
 
         if (this.use_custom_opacity) {
@@ -140,17 +141,28 @@ class OWWorkspaceSwitcher extends Applet.Applet {
         let globalBgUri = this.bgSettings.get_string('picture-uri');
         let activeIndex = this.wm.get_active_workspace_index();
 
+        while (this.workspaceButtons.length > this.wm.n_workspaces) {
+            let entry = this.workspaceButtons.pop();
+            this.mainBox.remove_child(entry.button);
+            entry.button.destroy();
+        }
+
         for (let i = 0; i < this.wm.n_workspaces; i++) {
+            if (!this.workspaceButtons[i]) {
+                let entry = this._createWorkspaceItem(i);
+                this.workspaceButtons.push(entry);
+                this.mainBox.add_child(entry.button);
+            }
+
             let isActive = (i === activeIndex);
-            let item = this._createWorkspaceItem(i, isActive, globalBgUri);
-            this.mainBox.add_child(item);
+            this._updateWorkspaceItem(this.workspaceButtons[i], i, isActive, globalBgUri);
         }
     }
 
-    _createWorkspaceItem(index, isActive, globalBgUri) {
-        let button = new St.Button({
+    _createWorkspaceItem(index) {
+        let button = new St.Bin({
             reactive: true,
-            can_focus: true,
+            track_hover: false,
             style_class: 'ow-ws-button'
         });
         button.set_style(
@@ -163,11 +175,22 @@ class OWWorkspaceSwitcher extends Applet.Applet {
             'padding: 0px; ' +
             'margin: 0px'
         );
-        button.connect('clicked', () => {
-            let ws = this.wm.get_workspace_by_index(index);
-            if (ws) ws.activate(global.get_current_time());
+        button.connect('button-release-event', (actor, event) => {
+            if (event.get_button() === 1) {
+                let ws = this.wm.get_workspace_by_index(index);
+                if (ws) ws.activate(global.get_current_time());
+                return Clutter.EVENT_STOP;
+            }
+            return Clutter.EVENT_PROPAGATE;
         });
 
+        let tooltip = new Tooltips.Tooltip(button, '');
+        return { button: button, tooltip: tooltip, tooltipText: '' };
+    }
+
+    _updateWorkspaceItem(entry, index, isActive, globalBgUri) {
+        let button = entry.button;
+        let tooltipText = '';
         if (!isActive) {
             let workspaceName = null;
             try {
@@ -180,10 +203,11 @@ class OWWorkspaceSwitcher extends Applet.Applet {
                 workspaceName = (index + 1).toString();
             }
 
-            new Tooltips.Tooltip(
-                button,
-                _("Click to Workspace %s").format(workspaceName)
-            );
+            tooltipText = _("Click to %s").format(workspaceName);
+        }
+        if (entry.tooltipText !== tooltipText) {
+            entry.tooltipText = tooltipText;
+            entry.tooltip.set_text(tooltipText);
         }
 
         let wrapper = new St.BoxLayout({ vertical: true, style_class: 'ow-ws-wrapper' });
@@ -272,10 +296,14 @@ class OWWorkspaceSwitcher extends Applet.Applet {
         }
 
         button.set_child(wrapper);
-        return button;
     }
 
     on_applet_removed_from_panel() {
+        for (let entry of this.workspaceButtons) {
+            entry.tooltip.destroy();
+        }
+        this.workspaceButtons = [];
+
         if (this.bgSettingsId) {
             this.bgSettings.disconnect(this.bgSettingsId);
         }

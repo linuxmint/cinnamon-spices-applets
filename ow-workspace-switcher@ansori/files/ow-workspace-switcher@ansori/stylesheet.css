@@ -18,11 +18,10 @@
     spacing: 1px; 
 }
 
-StButton.ow-ws-button,
-StButton.ow-ws-button:hover,
-StButton.ow-ws-button:active,
-StButton.ow-ws-button:checked,
-StButton.ow-ws-button:focus,
+.ow-ws-button,
+.ow-ws-button:hover,
+.ow-ws-button:active,
+.ow-ws-button:focus,
 .ow-ws-button:hover > .ow-ws-wrapper,
 .ow-ws-button:active > .ow-ws-wrapper {
     background-color: transparent;
