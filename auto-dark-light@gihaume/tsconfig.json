@@ -1,0 +1,20 @@
+{
+    "files": [],
+    "references": [
+        { "path": "./tsconfig.cjs.json" },
+        { "path": "./tsconfig.node.json" },
+    ],
+    "compilerOptions": {
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "checkJs": true,
+        "skipLibCheck": true, // To not check `node_modules`, ⚠️ also skips our own `.d.ts`
+        "importJsonAsConst": true, // From patch described in pnpm-workspace.yaml
+        "paths": {
+            "@vendor/*": ["./src/_vendor/*", "./files/auto-dark-light@gihaume/5.8/_vendor/*"], // Types first, then the code for vitest
+            "@platform/*": ["./src/_platform/*"],
+            "@settings-schema.json": ["./files/auto-dark-light@gihaume/5.8/settings-schema.json"],
+            "@metadata.json": ["./files/auto-dark-light@gihaume/metadata.json"],
+        },
+    },
+}

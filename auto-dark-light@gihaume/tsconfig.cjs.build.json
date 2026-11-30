@@ -1,0 +1,17 @@
+{
+    "extends": "./tsconfig.cjs.json",
+    "compilerOptions": {
+        "moduleDetection": "legacy", // To not add `export {};` in applet.js
+        "composite": false,
+        "emitDeclarationOnly": false,
+        "outDir": "files/auto-dark-light@gihaume/5.8",
+        "removeComments": false,
+        "noEmitOnError": true,
+    },
+    "exclude": [ // Overrides the extended config's, to also exclude the manual tests
+        "src/**/*.test.ts",
+        "src/**/*.node.ts",
+        "src/_platform/**/*.test.js",
+        "src/_platform/_testing_framework.js",
+    ],
+}

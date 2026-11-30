@@ -1,0 +1,3 @@
+patchedDependencies:
+  mobx@7.1.8: patches/mobx@7.1.8/remove-es2025-set-methods.patch
+  typescript@6.0.3: patches/typescript@6.0.3/json-as-const.patch # Based on https://gist.githubusercontent.com/james-pre/0764bf9c64428612454d63799dffacc0/raw/95906a8b477ed78b97425891032f324a510c1750/typescript+6.0.3.patch, TODO: remove once https://github.com/microsoft/TypeScript/issues/32063 is resolved

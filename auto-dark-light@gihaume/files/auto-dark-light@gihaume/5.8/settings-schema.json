@@ -1,421 +1,623 @@
 {
     "layout": {
         "type": "layout",
-        "pages": ["settings", "light-mode", "dark-mode"],
-        "settings": {
+        "pages": [
+            "page_control",
+            "page_themes",
+            "page_backgrounds",
+            "page_commands"
+        ],
+        "page_control": {
             "type": "page",
-            "title": "Settings",
-            "sections": [
-                "settings_state",
-                "settings_control",
-                "settings_location"
-            ]
-        },
-        "light-mode": {
-            "type": "page",
-            "title": "Light mode",
-            "sections": [
-                "light-mode_themes",
-                "light-mode_others",
-                "light-mode_background",
-                "light-mode_commands"
-            ]
-        },
-        "dark-mode": {
-            "type": "page",
-            "title": "Dark mode",
-            "sections": [
-                "dark-mode_themes",
-                "dark-mode_others",
-                "dark-mode_background",
-                "dark-mode_commands"
-            ]
-        },
-
-        "settings_state": {
-            "type": "section",
-            "title": "State",
-            "keys": ["settings_state_switch_dark-mode"]
-        },
-        "settings_control": {
-            "type": "section",
             "title": "Control",
-            "keys": ["settings_control_switch_auto-mode"]
+            "sections": [
+                "section_appearance",
+                "section_twilights",
+                "section_location"
+            ]
         },
-        "settings_location": {
-            "dependency": "settings_control_switch_auto-mode=true",
+        "section_appearance": {
+            "type": "section",
+            "title": "Appearance",
+            "keys": [
+                "is_appearance_dark",
+                "appearance_keybinding",
+                "is_appearance_auto",
+                "is_appearance_unsynced",
+                "next_update"
+            ]
+        },
+        "section_twilights": {
+            "dependency": "is_appearance_auto",
+            "type": "section",
+            "title": "Twilights",
+            "keys": [
+                "auto_twilights_level",
+                "is_sunrise_auto",
+                "manual_sunrise",
+                "auto_sunrise",
+                "is_sunset_auto",
+                "manual_sunset",
+                "auto_sunset"
+            ]
+        },
+        "section_location": {
+            "dependency": "is_appearance_auto",
             "type": "section",
             "title": "Location",
             "keys": [
-                "settings_location_switch_sync-from-timezone",
-                "settings_location_button_open-os-settings",
-                "settings_location_entry_latitude",
-                "settings_location_entry_longitude",
-                "settings_location_button_show-twilight-times"
+                "is_location_auto",
+                "open_location_system_settings",
+                "auto_latitude",
+                "auto_longitude",
+                "manual_latitude",
+                "manual_longitude"
             ]
         },
-        "light-mode_themes": {
-            "type": "section",
+        "page_themes": {
+            "type": "page",
             "title": "Themes",
-            "keys": [
-                "light-mode_themes_button_open-os-settings",
-                "light-mode_themes_button_detect",
-                "light-mode_themes_entry_mouse-pointer",
-                "light-mode_themes_entry_applications",
-                "light-mode_themes_entry_icons",
-                "light-mode_themes_entry_desktop",
-                "light-mode_themes_button_apply"
+            "sections": [
+                "section_themes_common",
+                "section_themes_light_preset",
+                "section_themes_dark_preset"
             ]
         },
-        "light-mode_others": {
+        "section_themes_common": {
             "type": "section",
-            "title": "Others",
+            "title": "Common",
             "keys": [
-                "both-modes_background_switch_enable",
-                "light-mode_commands_switch_enable"
+                "are_themes_applied_on_change",
+                "are_themes_saved_on_change",
+                "open_themes_system_settings"
             ]
         },
-        "light-mode_background": {
-            "dependency": "both-modes_background_switch_enable=true",
+        "section_themes_light_preset": {
+            "dependency": "are_themes_applied_on_change",
             "type": "section",
-            "title": "Desktop background",
+            "title": "Light preset",
             "keys": [
-                "light-mode_background_button_open-os-settings",
-                "light-mode_background_button_detect",
-                "light-mode_background_switch_slideshow",
-                "light-mode_background_filechooser_file",
-                "light-mode_background_filechooser_folder",
-                "light-mode_background_button_apply"
+                "save_light_themes_from_system",
+                "light_themes_last_save",
+                "apply_light_themes",
+                "copy_light_themes_to_dark"
             ]
         },
-        "light-mode_commands": {
-            "dependency": "light-mode_commands_switch_enable=true",
+        "section_themes_dark_preset": {
+            "dependency": "are_themes_applied_on_change",
             "type": "section",
-            "title": "Custom commands",
+            "title": "Dark preset",
             "keys": [
-                "light-mode_commands_list",
-                "light-mode_commands_button_launch"
+                "save_dark_themes_from_system",
+                "dark_themes_last_save",
+                "apply_dark_themes",
+                "copy_dark_themes_to_light"
             ]
         },
-        "dark-mode_themes": {
-            "type": "section",
-            "title": "Themes",
-            "keys": [
-                "dark-mode_themes_button_open-os-settings",
-                "dark-mode_themes_button_detect",
-                "dark-mode_themes_entry_mouse-pointer",
-                "dark-mode_themes_entry_applications",
-                "dark-mode_themes_entry_icons",
-                "dark-mode_themes_entry_desktop",
-                "dark-mode_themes_button_apply"
+        "page_backgrounds": {
+            "type": "page",
+            "title": "Backgrounds",
+            "sections": [
+                "section_backgrounds_common",
+                "section_backgrounds_light_preset",
+                "section_backgrounds_dark_preset"
             ]
         },
-        "dark-mode_others": {
+        "section_backgrounds_common": {
             "type": "section",
-            "title": "Others",
+            "title": "Common",
             "keys": [
-                "both-modes_background_switch_enable",
-                "dark-mode_commands_switch_enable"
+                "are_backgrounds_applied_on_change",
+                "are_backgrounds_saved_on_change",
+                "open_backgrounds_system_settings"
             ]
         },
-        "dark-mode_background": {
-            "dependency": "both-modes_background_switch_enable=true",
+        "section_backgrounds_light_preset": {
+            "dependency": "are_backgrounds_applied_on_change",
             "type": "section",
-            "title": "Desktop background",
+            "title": "Light preset",
             "keys": [
-                "dark-mode_background_button_open-os-settings",
-                "dark-mode_background_button_detect",
-                "dark-mode_background_switch_slideshow",
-                "dark-mode_background_filechooser_file",
-                "dark-mode_background_filechooser_folder",
-                "dark-mode_background_button_apply"
+                "save_light_backgrounds_from_system",
+                "light_backgrounds_last_save",
+                "apply_light_backgrounds",
+                "copy_light_backgrounds_to_dark"
             ]
         },
-        "dark-mode_commands": {
-            "dependency": "dark-mode_commands_switch_enable=true",
+        "section_backgrounds_dark_preset": {
+            "dependency": "are_backgrounds_applied_on_change",
             "type": "section",
-            "title": "Custom commands",
+            "title": "Dark preset",
             "keys": [
-                "dark-mode_commands_list",
-                "dark-mode_commands_button_launch"
+                "save_dark_backgrounds_from_system",
+                "dark_backgrounds_last_save",
+                "apply_dark_backgrounds",
+                "copy_dark_backgrounds_to_light"
             ]
+        },
+        "page_commands": {
+            "type": "page",
+            "title": "Commands",
+            "sections": [
+                "section_commands_common",
+                "section_commands_light_preset",
+                "section_commands_dark_preset"
+            ]
+        },
+        "section_commands_common": {
+            "type": "section",
+            "title": "Common",
+            "keys": ["are_commands_run_on_change"]
+        },
+        "section_commands_light_preset": {
+            "dependency": "are_commands_run_on_change",
+            "type": "section",
+            "title": "Light preset",
+            "keys": ["light_commands", "run_light_commands"]
+        },
+        "section_commands_dark_preset": {
+            "dependency": "are_commands_run_on_change",
+            "type": "section",
+            "title": "Dark preset",
+            "keys": ["dark_commands", "run_dark_commands"]
         }
     },
 
-    "settings_control_switch_auto-mode": {
+    "is_appearance_dark": {
         "type": "switch",
         "default": false,
-        "description": "Automatically switch modes",
-        "tooltip": "Automatically switch between light and dark modes based on the location and time of day"
+        "description": "Light/dark",
+        "tooltip": "Applies the light or dark settings presets when changed"
     },
-    "settings_state_switch_dark-mode": {
-        "type": "switch",
-        "default": false,
-        "description": "Light/dark mode",
-        "tooltip": "Toggle light or dark mode manually"
+    "appearance_keybinding": {
+        "type": "keybinding",
+        "default": "",
+        "description": "Toggle shortcut",
+        "tooltip": "Keyboard shortcut that alternates the appearance between light and dark"
     },
-    "settings_state_is-auto-mode-inverted": {
-        "type": "generic",
-        "default": false
-    },
-    "settings_location_switch_sync-from-timezone": {
+    "is_appearance_auto": {
         "type": "switch",
         "default": true,
-        "description": "Sync from the system",
-        "tooltip": "Dynamically sync the location coordinates from the region and city defined in the system using a local database"
+        "description": "Auto mode",
+        "tooltip": "Sets the appearance to light at sunrise and to dark at sunset"
     },
-    "settings_location_button_open-os-settings": {
-        "dependency": "settings_location_switch_sync-from-timezone=true",
-        "type": "button",
-        "callback": "on_button_open_os_date_time_settings",
-        "description": "Open the system settings",
-        "tooltip": "Open the system's settings window to select the region and city for the time zone"
-    },
-    "settings_location_entry_latitude": {
-        "dependency": "settings_location_switch_sync-from-timezone!=true",
-        "type": "entry",
-        "default": "0.0",
-        "description": "Latitude",
-        "tooltip": "Geographical latitude in decimal degrees"
-    },
-    "settings_location_entry_longitude": {
-        "dependency": "settings_location_switch_sync-from-timezone!=true",
-        "type": "entry",
-        "default": "0.0",
-        "description": "Longitude",
-        "tooltip": "Geographical longitude in decimal degrees"
-    },
-    "settings_location_button_show-twilight-times": {
-        "type": "button",
-        "callback": "on_button_show_start_times",
-        "description": "Show switch times in a notification",
-        "tooltip": "Show today's switch times for light and dark modes based on the current location via a system notification message"
-    },
-    "light-mode_themes_button_open-os-settings": {
-        "type": "button",
-        "callback": "on_button_open_os_themes_settings",
-        "description": "Open the system settings",
-        "tooltip": "Open the system's settings window to select the themes"
-    },
-    "light-mode_themes_button_detect": {
-        "type": "button",
-        "callback": "on_button_detect_themes_light",
-        "description": "Detect from the system",
-        "tooltip": "Detect the system's themes currently set and assign them to the light mode"
-    },
-    "light-mode_themes_entry_mouse-pointer": {
-        "type": "entry",
-        "default": "",
-        "description": "Mouse pointer",
-        "tooltip": "Name of the mouse pointer theme"
-    },
-    "light-mode_themes_entry_applications": {
-        "type": "entry",
-        "default": "",
-        "description": "Applications",
-        "tooltip": "Name of the applications theme (GTK theme)"
-    },
-    "light-mode_themes_entry_icons": {
-        "type": "entry",
-        "default": "",
-        "description": "Icons",
-        "tooltip": "Name of the icons theme"
-    },
-    "light-mode_themes_entry_desktop": {
-        "type": "entry",
-        "default": "",
-        "description": "Desktop",
-        "tooltip": "Name of the desktop theme (Cinnamon theme)"
-    },
-    "light-mode_themes_button_apply": {
-        "type": "button",
-        "callback": "on_button_apply_themes_light",
-        "description": "Test applying to the system",
-        "tooltip": "Apply the light mode themes to the system manually"
-    },
-    "both-modes_background_switch_enable": {
-        "type": "switch",
+    "is_appearance_unsynced": {
+        "dependency": "is_appearance_auto",
+        "type": "custom",
+        "file": "./widgets/Switch_read_only.py",
+        "widget": "Switch",
         "default": false,
-        "description": "Set desktop background",
-        "tooltip": "Enable setting the desktop backgrounds for light and dark modes"
+        "description": "Unsynced with daylight",
+        "tooltip": "Dark by day or light by night, will even out at next twilight"
     },
-    "light-mode_commands_switch_enable": {
-        "type": "switch",
-        "default": false,
-        "description": "Launch custom commands",
-        "tooltip": "Enable setting commands to be launched when switching to light mode"
-    },
-    "light-mode_background_button_open-os-settings": {
-        "type": "button",
-        "callback": "on_button_open_os_background_settings",
-        "description": "Open the system settings",
-        "tooltip": "Open the system's settings window to set the background settings"
-    },
-    "light-mode_background_button_detect": {
-        "type": "button",
-        "callback": "on_button_detect_background_light",
-        "description": "Detect from the system",
-        "tooltip": "Detect the system's background settings currently set and assign them to the light mode"
-    },
-    "light-mode_background_switch_slideshow": {
-        "type": "switch",
-        "default": false,
-        "description": "Slideshow",
-        "tooltip": "Set the desktop background to be a slideshow"
-    },
-    "light-mode_background_filechooser_file": {
-        "dependency": "light-mode_background_switch_slideshow!=true",
-        "type": "filechooser",
-        "default": "",
-        "description": "Image file",
-        "tooltip": "Image file to be set as the desktop background"
-    },
-    "light-mode_background_filechooser_folder": {
-        "dependency": "light-mode_background_switch_slideshow=true",
-        "type": "filechooser",
-        "select-dir": true,
-        "default": "",
-        "description": "Images folder",
-        "tooltip": "Folder containing images to be set for the desktop background slideshow"
-    },
-    "light-mode_background_button_apply": {
-        "type": "button",
-        "callback": "on_button_apply_background_light",
-        "description": "Test applying to the system",
-        "tooltip": "Apply the light mode background settings to the system manually"
-    },
-    "light-mode_commands_list": {
-        "type" : "list",
-        "columns" : [
-            {"id": "name", "title": "Name", "type": "string", "default": "unnamed"},
-            {"id": "active", "title": "Active", "type": "boolean", "default": true},
-            {"id": "expiry", "title": "Expiry (s)", "type": "integer", "align": 1, "default": 10, "min": 0, "max": 1000},
-            {"id": "command", "title": "Command", "type": "string"}
-        ],
-        "default" : [],
-        "tooltip" : "List of commands to be executed when switching to this mode\n\nNotes:\n- the name's purpose is for error messages\n- the expiry time terminates the command's process early\n- an expiry of 0 second means never\n- a process refusing to terminate 10 seconds after the expiry is killed\n- the path is in the user's home directory (~/)\n- the error messages are displayed in a notification and reports stderr"
-    },
-    "light-mode_commands_button_launch": {
-        "type": "button",
-        "callback": "on_button_launch_commands_light",
-        "description": "Test commands launch",
-        "tooltip": "Test launching the commands set for the light mode"
-    },
-    "dark-mode_themes_button_open-os-settings": {
-        "type": "button",
-        "callback": "on_button_open_os_themes_settings",
-        "description": "Open the system settings",
-        "tooltip": "Open the system's settings window to select the themes"
-    },
-    "dark-mode_themes_button_detect": {
-        "type": "button",
-        "callback": "on_button_detect_themes_dark",
-        "description": "Detect from the system",
-        "tooltip": "Detect the system's themes currently set and assign them to the dark mode"
-    },
-    "dark-mode_themes_entry_mouse-pointer": {
-        "type": "entry",
-        "default": "",
-        "description": "Mouse pointer",
-        "tooltip": "Name of the mouse pointer theme"
-    },
-    "dark-mode_themes_entry_applications": {
-        "type": "entry",
-        "default": "",
-        "description": "Applications",
-        "tooltip": "Name of the applications theme (GTK theme)"
-    },
-    "dark-mode_themes_entry_icons": {
-        "type": "entry",
-        "default": "",
-        "description": "Icons",
-        "tooltip": "Name of the icons theme"
-    },
-    "dark-mode_themes_entry_desktop": {
-        "type": "entry",
-        "default": "",
-        "description": "Desktop",
-        "tooltip": "Name of the desktop theme (Cinnamon theme)"
-    },
-    "dark-mode_themes_button_apply": {
-        "type": "button",
-        "callback": "on_button_apply_themes_dark",
-        "description": "Test applying to the system",
-        "tooltip": "Apply the dark mode themes to the system manually"
-    },
-    "dark-mode_commands_switch_enable": {
-        "type": "switch",
-        "default": false,
-        "description": "Launch custom commands",
-        "tooltip": "Enable setting commands to be launched when switching to dark mode"
-    },
-    "dark-mode_background_button_open-os-settings": {
-        "type": "button",
-        "callback": "on_button_open_os_background_settings",
-        "description": "Open the system settings",
-        "tooltip": "Open the system's settings window to set the background settings"
-    },
-    "dark-mode_background_button_detect": {
-        "type": "button",
-        "callback": "on_button_detect_background_dark",
-        "description": "Detect from the system",
-        "tooltip": "Detect the system's background settings currently set and assign them to the dark mode"
-    },
-    "dark-mode_background_switch_slideshow": {
-        "type": "switch",
-        "default": false,
-        "description": "Slideshow",
-        "tooltip": "Set the desktop background to be a slideshow"
-    },
-    "dark-mode_background_filechooser_file": {
-        "dependency": "dark-mode_background_switch_slideshow!=true",
-        "type": "filechooser",
-        "default": "",
-        "description": "Image file",
-        "tooltip": "Image file to be set as the desktop background"
-    },
-    "dark-mode_background_filechooser_folder": {
-        "dependency": "dark-mode_background_switch_slideshow=true",
-        "type": "filechooser",
-        "select-dir": true,
-        "default": "",
-        "description": "Images folder",
-        "tooltip": "Folder containing images to be set for the desktop background slideshow"
-    },
-    "dark-mode_background_button_apply": {
-        "type": "button",
-        "callback": "on_button_apply_background_dark",
-        "description": "Test applying to the system",
-        "tooltip": "Apply the dark mode background settings to the system manually"
-    },
-    "dark-mode_commands_list": {
-        "type" : "list",
-        "columns" : [
-            {"id": "name", "title": "Name", "type": "string", "default": "unnamed"},
-            {"id": "active", "title": "Active", "type": "boolean", "default": true},
-            {"id": "expiry", "title": "Expiry (s)", "type": "integer", "align": 1, "default": 10, "min": 0, "max": 1000},
-            {"id": "command", "title": "Command", "type": "string"}
-        ],
-        "default" : [],
-        "tooltip" : "List of commands to be executed when switching to this mode\n\nNotes:\n- the name's purpose is for error messages\n- the expiry time kills the command's process\n- an expiry of 0 seconds means never\n- any child process won't be able to expire\n- the path is in the ~ directory\n- the error messages reports stderr when the return status is not 0 and will appear in a notification"
-    },
-    "dark-mode_commands_button_launch": {
-        "type": "button",
-        "callback": "on_button_launch_commands_dark",
-        "description": "Test commands launch",
-        "tooltip": "Test launching the commands set for the dark mode"
+    "next_update": {
+        "dependency": "is_appearance_auto",
+        "type": "custom",
+        "file": "./widgets/Button_read_only.py",
+        "widget": "Button",
+        "default": "unknown",
+        "description": "Next update",
+        "tooltip": "Time of the next automatic refresh of the appearance"
     },
 
-    "has-detected-themes-light": {
+    "is_any_twilight_auto": { "type": "generic", "default": true },
+    "auto_twilights_level": {
+        "dependency": "is_any_twilight_auto",
+        "type": "combobox",
+        "default": "Half",
+        "options": {
+            "Half below horizon": "Half",
+            "Just below horizon": "Below",
+            "6° below horizon (civil)": "Civil",
+            "12° below horizon (nautical)": "Nautical"
+        },
+        "description": "Sun level",
+        "tooltip": "Sun position that marks sunrise and sunset, for the twilight times computed from the location"
+    },
+    "is_sunrise_auto": {
+        "type": "switch",
+        "default": true,
+        "description": "Sync sunrise from location",
+        "tooltip": "Automatically computes the twilight time from the location and the chosen sun level"
+    },
+    "manual_sunrise": {
+        "dependency": "!is_sunrise_auto",
+        "type": "timechooser",
+        "default": { "h": 6, "m": 0, "s": 0 },
+        "description": "Sunrise",
+        "tooltip": "Same time every day"
+    },
+    "auto_sunrise": {
+        "dependency": "is_sunrise_auto",
+        "type": "custom",
+        "file": "./widgets/Button_read_only.py",
+        "widget": "Button",
+        "default": "unknown",
+        "description": "Next sunrise",
+        "tooltip": "Can be several days away in polar regions"
+    },
+    "is_sunset_auto": {
+        "type": "switch",
+        "default": true,
+        "description": "Sync sunset from location",
+        "tooltip": "Automatically computes the twilight time from the location and the chosen sun level"
+    },
+    "manual_sunset": {
+        "dependency": "!is_sunset_auto",
+        "type": "timechooser",
+        "default": { "h": 18, "m": 0, "s": 0 },
+        "description": "Sunset",
+        "tooltip": "Same time every day"
+    },
+    "auto_sunset": {
+        "dependency": "is_sunset_auto",
+        "type": "custom",
+        "file": "./widgets/Button_read_only.py",
+        "widget": "Button",
+        "default": "unknown",
+        "description": "Next sunset",
+        "tooltip": "Can be several days away in polar regions"
+    },
+
+    "is_location_auto": {
+        "type": "switch",
+        "default": true,
+        "description": "Sync from system",
+        "tooltip": "Automatically gets the coordinates from the system's region and city (timezone), using a local database"
+    },
+    "open_location_system_settings": {
+        "dependency": "is_location_auto",
+        "type": "button",
+        "callback": "on_open_location_system_settings",
+        "description": "Open system settings"
+    },
+    "auto_latitude": {
+        "dependency": "is_location_auto",
+        "type": "custom",
+        "file": "./widgets/Button_read_only.py",
+        "widget": "Button",
+        "default": "unknown",
+        "description": "Latitude",
+        "tooltip": "Geographical latitude in decimal degrees (°N)"
+    },
+    "auto_longitude": {
+        "dependency": "is_location_auto",
+        "type": "custom",
+        "file": "./widgets/Button_read_only.py",
+        "widget": "Button",
+        "default": "unknown",
+        "description": "Longitude",
+        "tooltip": "Geographical longitude in decimal degrees (°E)"
+    },
+    "manual_latitude": {
+        "dependency": "!is_location_auto",
+        "type": "spinbutton",
+        "min": -80,
+        "max": 80,
+        "step": 0.001,
+        "default": 0,
+        "wrap": false,
+        "description": "Latitude",
+        "tooltip": "Geographical latitude in decimal degrees (°N)"
+    },
+    "manual_longitude": {
+        "dependency": "!is_location_auto",
+        "type": "spinbutton",
+        "min": -180,
+        "max": 180,
+        "step": 0.001,
+        "default": 0,
+        "wrap": true,
+        "description": "Longitude",
+        "tooltip": "Geographical longitude in decimal degrees (°E)"
+    },
+
+    "are_themes_applied_on_change": {
+        "type": "switch",
+        "default": true,
+        "description": "Apply on appearance change",
+        "tooltip": "Automatically applies a preset each time the appearance changes"
+    },
+    "are_themes_saved_on_change": {
+        "dependency": "are_themes_applied_on_change",
+        "type": "switch",
+        "default": true,
+        "description": "Save on system changes",
+        "tooltip": "Automatically saves the current appearance's preset each time the system settings change"
+    },
+    "open_themes_system_settings": {
+        "dependency": "are_themes_applied_on_change",
+        "type": "button",
+        "callback": "on_open_themes_system_settings",
+        "description": "Open system settings"
+    },
+
+    "save_light_themes_from_system": {
+        "dependency": "!are_themes_saved_on_change",
+        "type": "button",
+        "callback": "on_save_light_themes_from_system",
+        "description": "Save from system"
+    },
+    "light_themes_last_save": {
+        "type": "custom",
+        "file": "./widgets/Button_read_only.py",
+        "widget": "Button",
+        "default": "never",
+        "description": "Last save",
+        "tooltip": "When the preset was last copied from the system settings"
+    },
+    "light_themes_color_scheme": {
+        "type": "generic",
+        "default": "prefer-light"
+    },
+    "light_themes_mouse_pointer": {
+        "type": "generic",
+        "default": "Bibata-Modern-Classic"
+    },
+    "light_themes_applications": {
+        "type": "generic",
+        "default": "Mint-Y-Aqua"
+    },
+    "light_themes_icons": { "type": "generic", "default": "Mint-Y-Sand" },
+    "light_themes_desktop": { "type": "generic", "default": "Mint-Y-Aqua" },
+    "apply_light_themes": {
+        "dependency": "!are_themes_saved_on_change",
+        "type": "button",
+        "callback": "on_apply_light_themes",
+        "description": "Apply to system"
+    },
+    "can_copy_light_themes": { "type": "generic", "default": false },
+    "copy_light_themes_to_dark": {
+        "dependency": "can_copy_light_themes",
+        "type": "button",
+        "callback": "on_copy_light_themes_to_dark",
+        "description": "Copy to dark preset"
+    },
+
+    "save_dark_themes_from_system": {
+        "dependency": "!are_themes_saved_on_change",
+        "type": "button",
+        "callback": "on_save_dark_themes_from_system",
+        "description": "Save from system"
+    },
+    "dark_themes_last_save": {
+        "type": "custom",
+        "file": "./widgets/Button_read_only.py",
+        "widget": "Button",
+        "default": "never",
+        "description": "Last save",
+        "tooltip": "When the preset was last copied from the system settings"
+    },
+    "dark_themes_color_scheme": { "type": "generic", "default": "prefer-dark" },
+    "dark_themes_mouse_pointer": {
+        "type": "generic",
+        "default": "Bibata-Modern-Classic"
+    },
+    "dark_themes_applications": {
+        "type": "generic",
+        "default": "Mint-Y-Dark-Aqua"
+    },
+    "dark_themes_icons": { "type": "generic", "default": "Mint-Y-Sand" },
+    "dark_themes_desktop": { "type": "generic", "default": "Mint-Y-Dark-Aqua" },
+    "apply_dark_themes": {
+        "dependency": "!are_themes_saved_on_change",
+        "type": "button",
+        "callback": "on_apply_dark_themes",
+        "description": "Apply to system"
+    },
+    "can_copy_dark_themes": { "type": "generic", "default": false },
+    "copy_dark_themes_to_light": {
+        "dependency": "can_copy_dark_themes",
+        "type": "button",
+        "callback": "on_copy_dark_themes_to_light",
+        "description": "Copy to light preset"
+    },
+
+    "are_backgrounds_applied_on_change": {
+        "type": "switch",
+        "default": false,
+        "description": "Apply on appearance change",
+        "tooltip": "Automatically applies a preset each time the appearance changes"
+    },
+    "are_backgrounds_saved_on_change": {
+        "dependency": "are_backgrounds_applied_on_change",
+        "type": "switch",
+        "default": true,
+        "description": "Save on system changes",
+        "tooltip": "Automatically saves the current appearance's preset each time the system settings change"
+    },
+    "open_backgrounds_system_settings": {
+        "dependency": "are_backgrounds_applied_on_change",
+        "type": "button",
+        "callback": "on_open_backgrounds_system_settings",
+        "description": "Open system settings"
+    },
+
+    "save_light_backgrounds_from_system": {
+        "dependency": "!are_backgrounds_saved_on_change",
+        "type": "button",
+        "callback": "on_save_light_backgrounds_from_system",
+        "description": "Save from system"
+    },
+    "light_backgrounds_last_save": {
+        "type": "custom",
+        "file": "./widgets/Button_read_only.py",
+        "widget": "Button",
+        "default": "never",
+        "description": "Last save",
+        "tooltip": "When the preset was last copied from the system settings"
+    },
+    "light_backgrounds_is_slideshow": { "type": "generic", "default": false },
+    "light_backgrounds_slideshow_source": { "type": "generic", "default": "" },
+    "light_backgrounds_slideshow_delay": { "type": "generic", "default": 15 },
+    "light_backgrounds_is_slideshow_random": {
         "type": "generic",
         "default": false
     },
-    "has-detected-themes-dark": {
+    "light_backgrounds_picture_file": { "type": "generic", "default": "" },
+    "light_backgrounds_picture_aspect": {
+        "type": "generic",
+        "default": "zoom"
+    },
+    "light_backgrounds_color_shading": {
+        "type": "generic",
+        "default": "solid"
+    },
+    "light_backgrounds_primary_color": {
+        "type": "generic",
+        "default": "#000000"
+    },
+    "light_backgrounds_secondary_color": {
+        "type": "generic",
+        "default": "#000000"
+    },
+    "apply_light_backgrounds": {
+        "dependency": "!are_backgrounds_saved_on_change",
+        "type": "button",
+        "callback": "on_apply_light_backgrounds",
+        "description": "Apply to system"
+    },
+    "can_copy_light_backgrounds": { "type": "generic", "default": false },
+    "copy_light_backgrounds_to_dark": {
+        "dependency": "can_copy_light_backgrounds",
+        "type": "button",
+        "callback": "on_copy_light_backgrounds_to_dark",
+        "description": "Copy to dark preset"
+    },
+
+    "save_dark_backgrounds_from_system": {
+        "dependency": "!are_backgrounds_saved_on_change",
+        "type": "button",
+        "callback": "on_save_dark_backgrounds_from_system",
+        "description": "Save from system"
+    },
+    "dark_backgrounds_last_save": {
+        "type": "custom",
+        "file": "./widgets/Button_read_only.py",
+        "widget": "Button",
+        "default": "never",
+        "description": "Last save",
+        "tooltip": "When the preset was last copied from the system settings"
+    },
+    "dark_backgrounds_is_slideshow": { "type": "generic", "default": false },
+    "dark_backgrounds_slideshow_source": { "type": "generic", "default": "" },
+    "dark_backgrounds_slideshow_delay": { "type": "generic", "default": 15 },
+    "dark_backgrounds_is_slideshow_random": {
         "type": "generic",
         "default": false
     },
-    "timer-absolute-set-timeout": {
+    "dark_backgrounds_picture_file": { "type": "generic", "default": "" },
+    "dark_backgrounds_picture_aspect": { "type": "generic", "default": "zoom" },
+    "dark_backgrounds_color_shading": { "type": "generic", "default": "solid" },
+    "dark_backgrounds_primary_color": {
         "type": "generic",
-        "default": 0
+        "default": "#000000"
+    },
+    "dark_backgrounds_secondary_color": {
+        "type": "generic",
+        "default": "#000000"
+    },
+    "apply_dark_backgrounds": {
+        "dependency": "!are_backgrounds_saved_on_change",
+        "type": "button",
+        "callback": "on_apply_dark_backgrounds",
+        "description": "Apply to system"
+    },
+    "can_copy_dark_backgrounds": { "type": "generic", "default": false },
+    "copy_dark_backgrounds_to_light": {
+        "dependency": "can_copy_dark_backgrounds",
+        "type": "button",
+        "callback": "on_copy_dark_backgrounds_to_light",
+        "description": "Copy to light preset"
+    },
+
+    "are_commands_run_on_change": {
+        "type": "switch",
+        "default": false,
+        "description": "Run on appearance change",
+        "tooltip": "Automatically runs the commands presets each time the appearance changes"
+    },
+
+    "light_commands": {
+        "type": "list",
+        "columns": [
+            { "id": "name", "title": "Name", "type": "string", "default": "" },
+            {
+                "id": "active",
+                "title": "Active",
+                "type": "boolean",
+                "default": true
+            },
+            {
+                "id": "timeout",
+                "title": "Timeout (s)",
+                "type": "integer",
+                "align": 1,
+                "default": 10,
+                "min": 0,
+                "max": 1000
+            },
+            {
+                "id": "command",
+                "title": "Command",
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "default": [
+            {
+                "name": "",
+                "active": true,
+                "timeout": 10,
+                "command": "notify-send -i dialog-information 'Info' 'The sun has risen'"
+            }
+        ],
+        "tooltip": "Shell commands (run by sh), all launched simultaneously\n\nNotes:\n- the working directory is the user's home directory (~/)\n- a command exiting with a non-zero status triggers a warning notification reporting its Name and stderr\n- if the Name is empty, warning notifications report the Command instead\n- the timeout terminates (SIGTERM) the command's process early\n- a process still running 10 seconds after the timeout is killed (SIGKILL)\n- a timed-out command triggers a warning notification reporting its Name\n- a Timeout of 0 seconds is infinite"
+    },
+    "run_light_commands": {
+        "type": "button",
+        "callback": "on_run_light_commands",
+        "description": "Run now"
+    },
+
+    "dark_commands": {
+        "type": "list",
+        "columns": [
+            { "id": "name", "title": "Name", "type": "string", "default": "" },
+            {
+                "id": "active",
+                "title": "Active",
+                "type": "boolean",
+                "default": true
+            },
+            {
+                "id": "timeout",
+                "title": "Timeout (s)",
+                "type": "integer",
+                "align": 1,
+                "default": 10,
+                "min": 0,
+                "max": 1000
+            },
+            {
+                "id": "command",
+                "title": "Command",
+                "type": "string",
+                "default": ""
+            }
+        ],
+        "default": [
+            {
+                "name": "",
+                "active": true,
+                "timeout": 10,
+                "command": "notify-send -i dialog-information 'Info' 'The sun has set'"
+            }
+        ],
+        "tooltip": "Shell commands (run by sh), all launched simultaneously\n\nNotes:\n- the working directory is the user's home directory (~/)\n- a command exiting with a non-zero status triggers a warning notification reporting its Name and stderr\n- if the Name is empty, warning notifications report the Command instead\n- the timeout terminates (SIGTERM) the command's process early\n- a process still running 10 seconds after the timeout is killed (SIGKILL)\n- a timed-out command triggers a warning notification reporting its Name\n- a Timeout of 0 seconds is infinite"
+    },
+    "run_dark_commands": {
+        "type": "button",
+        "callback": "on_run_dark_commands",
+        "description": "Run now"
     }
 }
