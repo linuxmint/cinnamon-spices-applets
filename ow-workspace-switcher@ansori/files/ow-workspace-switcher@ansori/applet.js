@@ -10,7 +10,7 @@ const Tooltips = imports.ui.tooltips;
 const GLib = imports.gi.GLib;
 const Gettext = imports.gettext;
 
-Gettext.bindtextdomain("ow-workspace-switcher@ansori", GLib.get_home_dir() + "/.local/share/locale");
+Gettext.bindtextdomain("ow-workspace-switcher@ansori", GLib.get_user_data_dir() + "/locale");
 
 function _(text) {
     return Gettext.dgettext("ow-workspace-switcher@ansori", text);
