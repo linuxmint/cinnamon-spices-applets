@@ -4,6 +4,16 @@ const Gio = imports.gi.Gio;
 const Meta = imports.gi.Meta;
 const Settings = imports.ui.settings;
 const Cinnamon = imports.gi.Cinnamon;
+const Main = imports.ui.main;
+const Tooltips = imports.ui.tooltips;
+const GLib = imports.gi.GLib;
+const Gettext = imports.gettext;
+
+Gettext.bindtextdomain("ow-workspace-switcher@ansori", GLib.get_home_dir() + "/.local/share/locale");
+
+function _(text) {
+    return Gettext.dgettext("ow-workspace-switcher@ansori", text);
+}
 
 class OWWorkspaceSwitcher extends Applet.Applet {
     constructor(metadata, orientation, panel_height, instance_id) {
@@ -138,11 +148,43 @@ class OWWorkspaceSwitcher extends Applet.Applet {
     }
 
     _createWorkspaceItem(index, isActive, globalBgUri) {
-        let button = new St.Button({ reactive: true, can_focus: true });
+        let button = new St.Button({
+            reactive: true,
+            can_focus: true,
+            style_class: 'ow-ws-button'
+        });
+        button.set_style(
+            'background: transparent; ' +
+            'background-color: transparent; ' +
+            'background-image: none; ' +
+            'border: none; ' +
+            'border-image: none; ' +
+            'box-shadow: none; ' +
+            'padding: 0px; ' +
+            'margin: 0px'
+        );
         button.connect('clicked', () => {
             let ws = this.wm.get_workspace_by_index(index);
             if (ws) ws.activate(global.get_current_time());
         });
+
+        if (!isActive) {
+            let workspaceName = null;
+            try {
+                workspaceName = Main.getWorkspaceName(index);
+            } catch (e) {
+                workspaceName = null;
+            }
+
+            if (typeof workspaceName !== 'string' || workspaceName.trim() === '') {
+                workspaceName = (index + 1).toString();
+            }
+
+            new Tooltips.Tooltip(
+                button,
+                _("Click to Workspace %s").format(workspaceName)
+            );
+        }
 
         let wrapper = new St.BoxLayout({ vertical: true, style_class: 'ow-ws-wrapper' });
         

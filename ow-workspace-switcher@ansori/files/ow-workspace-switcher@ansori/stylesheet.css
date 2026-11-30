@@ -18,6 +18,23 @@
     spacing: 1px; 
 }
 
+StButton.ow-ws-button,
+StButton.ow-ws-button:hover,
+StButton.ow-ws-button:active,
+StButton.ow-ws-button:checked,
+StButton.ow-ws-button:focus,
+.ow-ws-button:hover > .ow-ws-wrapper,
+.ow-ws-button:active > .ow-ws-wrapper {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-image: none;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 0px;
+    margin: 0px;
+}
+
 .ow-ws-box {
     width: 34px;
     height: 18px; 
