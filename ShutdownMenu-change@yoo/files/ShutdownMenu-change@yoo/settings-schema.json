@@ -6,7 +6,8 @@
             "page-menu",
             "page-custom",
             "page-grid",
-            "page-scenes"
+            "page-scenes",
+            "page-help"
         ],
         "page-settings": {
             "type": "page",
@@ -145,6 +146,40 @@
                 "show_default_in_context",
                 "scene_nav_count",
                 "scene_manager_widget"
+            ]
+        },
+        "page-help": {
+            "type": "page",
+            "title": "Help",
+            "sections": [
+                "section-help-usage",
+                "section-help-scenes",
+                "section-help-docs"
+            ]
+        },
+        "section-help-usage": {
+            "type": "section",
+            "title": "Basic Usage",
+            "keys": [
+                "help_usage_menu",
+                "help_usage_effective"
+            ]
+        },
+        "section-help-scenes": {
+            "type": "section",
+            "title": "Scenes",
+            "keys": [
+                "help_scenes_entries",
+                "help_scenes_dirty",
+                "help_scenes_file"
+            ]
+        },
+        "section-help-docs": {
+            "type": "section",
+            "title": "Documentation",
+            "keys": [
+                "help_docs_hint",
+                "open_readme"
             ]
         }
     },
@@ -452,6 +487,37 @@
         "max": 50,
         "step": 1,
         "description": "Grid label max chars",
-        "dependency": "custom_grid_mode"        
+        "dependency": "custom_grid_mode"
+    },
+
+    "help_usage_menu": {
+        "type": "label",
+        "description": "Left-click the panel icon to open the menu. Right-click it to switch scenes (Scenes submenu) or open this settings window. Changes take effect immediately - no restart needed."
+    },
+    "help_usage_effective": {
+        "type": "label",
+        "description": "After installing or updating the applet code, press Alt+F2, type r and press Enter to reload Cinnamon."
+    },
+    "help_scenes_entries": {
+        "type": "label",
+        "description": "Scenes save the whole configuration (panel icon, built-in items, custom items, grid options). Scroll/middle-click behavior is global and not part of scenes. Switch scenes from the capsule bar, the right-click Scenes submenu, or the Apply button on the Scenes page."
+    },
+    "help_scenes_dirty": {
+        "type": "label",
+        "description": "Unsaved changes are detected before switching: choose Save and switch to write them into the active scene, Discard and switch to abandon them, or Cancel. On the virtual Default scene there is nothing to save into."
+    },
+    "help_scenes_file": {
+        "type": "label",
+        "description": "Scenes are stored in ~/.local/share/ShutdownMenu-change@yoo/scenes.json (mode 0600). Copy this file to back up or migrate all scenes."
+    },
+    "help_docs_hint": {
+        "type": "label",
+        "description": "Click the button below to open the full README (rendered) in your default web browser. The Chinese and English pages are cross-linked inside the rendered documents."
+    },
+    "open_readme": {
+        "type": "custom",
+        "file": "widgets.py",
+        "widget": "ReadmeButton",
+        "description": "Open README"
     }
 }

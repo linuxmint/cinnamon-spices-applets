@@ -1,10 +1,3 @@
-// name： ShutdownMenu-change
-// description： Offers a shutdown menu with scroll workspace switching, middle-click actions, custom menu items, grid layout, and scene presets — unlocking more ways to play.
-// version: 1.5.3 (17-09-2026)
-// License: GPLv3
-// Copyright © 2026 yoo
-
-
 const Gettext = imports.gettext;
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
@@ -17,6 +10,7 @@ const Applet = imports.ui.applet;
 const PopupMenu = imports.ui.popupMenu;
 const Settings = imports.ui.settings;
 const Main = imports.ui.main;
+const ModalDialog = imports.ui.modalDialog;
 
 const UUID = "ShutdownMenu-change@yoo";
 
@@ -53,11 +47,10 @@ const DEFAULT_CUSTOM_ITEM = {
 };
 
 // 与 widgets.py 的 DEFAULT_SNAPSHOT 保持一致；应用"默认场景"时使用
+// scroll_switch / middle_click_action 是全局设置，不进场景
 const DEFAULT_SNAPSHOT = {
     'panel_icon': 'system-shutdown-symbolic',
     'icon_size': 0,
-    'scroll_switch': false,
-    'middle_click_action': 'nothing',
     'quit': true,
     'quit_icon': 'system-shutdown',
     'quit_cmd': 'cinnamon-session-quit --power-off',
@@ -83,6 +76,38 @@ const DEFAULT_SNAPSHOT = {
     'custom_grid_show_label': false,
     'custom_grid_icon_size': 40,
     'custom_grid_label_spacing': 6,
+};
+
+// 场景快照键 → applet 类属性名映射（保存 / 应用 / 脏检查共用）
+// scroll_switch / middle_click_action 是全局设置，不进场景，故不在此表内
+const SCENE_PROP_MAP = {
+    'quit': 'quit_enable',
+    'quit_icon': 'quit_icon',
+    'quit_cmd': 'quit_cmd',
+    'show_separator': 'show_separator',
+    'log_out': 'log_out_enable',
+    'log_out_icon': 'log_out_icon',
+    'log_out_cmd': 'log_out_cmd',
+    'screen_lock': 'screen_lock_enable',
+    'screen_lock_icon': 'screen_lock_icon',
+    'screen_lock_cmd': 'screen_lock_cmd',
+    'custom_items': 'custom_items',
+    'custom_position': 'custom_position',
+    'show_custom_separator': 'show_custom_separator',
+    'menu_text_size': 'menu_text_size',
+    'menu_icon_size': 'menu_icon_size',
+    'menu_label_max_chars': 'menu_label_max_chars',
+    'grid_label_max_chars': 'grid_label_max_chars',
+    'custom_grid_mode': 'custom_grid_mode',
+    'custom_grid_columns': 'custom_grid_columns',
+    'custom_grid_show_label': 'custom_grid_show_label',
+    'custom_grid_icon_size': 'custom_grid_icon_size',
+    'custom_grid_hide_builtin': 'custom_grid_hide_builtin',
+    'custom_grid_label_spacing': 'custom_grid_label_spacing',
+    'custom_grid_cell_width': 'custom_grid_cell_width',
+    'custom_grid_cell_height': 'custom_grid_cell_height',
+    'panel_icon': 'panel_icon',
+    'icon_size': 'icon_size',
 };
 
 // 国际化：翻译文件位于 ~/.local/share/locale/<lang>/LC_MESSAGES/<UUID>.mo
@@ -134,7 +159,6 @@ MyApplet.prototype = {
             this.menu = new Applet.AppletPopupMenu(this, orientation);
             this.menuManager.addMenu(this.menu);
 
-            // 加载自定义 CSS 样式
             this._loadStylesheet();
 
             this.settings = new Settings.AppletSettings(this, UUID, instanceId);
@@ -171,7 +195,6 @@ MyApplet.prototype = {
 
             this.actor.connect('scroll-event', this._on_scroll_event.bind(this));
 
-            // 监控场景文件变化，实现实时更新胶囊
             this._scenesMonitor = null;
             this._setupScenesFileMonitor();
         }
@@ -194,7 +217,6 @@ MyApplet.prototype = {
             try { this._sceneSubmenu.destroy(); } catch (e) {}
             this._sceneSubmenu = null;
         }
-        // 卸载自定义 CSS
         try {
             let cssFile = Gio.file_new_for_path(
                 this.metadata.path + '/applet.css');
@@ -394,9 +416,7 @@ MyApplet.prototype = {
     // 场景胶囊导航栏
     // ============================================================
 
-    // 单个胶囊居中，内部分段显示场景名，当前场景高亮
-    // 切换场景时不关闭菜单，只局部更新自定义项部分
-    // 监控场景文件，变化时清缓存并刷新胶囊
+    // 胶囊导航栏：分段显示场景名，点击切换时保持菜单打开
     _setupScenesFileMonitor: function() {
         try {
             let path = GLib.get_user_data_dir() + SCENES_REL_PATH;
@@ -433,10 +453,9 @@ MyApplet.prototype = {
         let count = parseInt(this.scene_nav_count, 10);
         if (isNaN(count) || count <= 0) return;
 
-        // removeAll() 会销毁旧 section，清理失效引用
+        // removeAll() 会销毁旧 section，引用一并清理
         this._sceneCapsuleSection = null;
 
-        // 每次清缓存，确保读到最新文件（场景顺序/数目可能已变）
         this._scenesFileMtime = 0;
         this._scenesCache = null;
 
@@ -462,13 +481,12 @@ MyApplet.prototype = {
         }
         if (scenes.length === 0) return;
 
-        // 只取前 N 个
         scenes = scenes.slice(0, count);
 
         let textSize = parseInt(this.menu_text_size, 10);
         if (isNaN(textSize) || textSize <= 0) textSize = 0;
 
-        // 检测当前激活的场景（从 settings 读取，确保设置界面应用场景后也能正确高亮）
+        // 从 settings 读激活场景名，保证设置界面切换后高亮正确
         let activeIdx = -1;
         try {
             this._activeSceneName = this._active_scene_name || null;
@@ -482,12 +500,9 @@ MyApplet.prototype = {
             }
         }
 
-        // 胶囊宽度根据场景数动态计算：基数 + 每段约 55px
         let capsuleWidth = Math.max(180, 100 + scenes.length * 55);
-        // 圆角半径：胶囊高度约 34px 的一半 = 14px
         let capsuleRadius = 14;
 
-        // 外层容器：圆角胶囊背景，居中显示
         let outerBox = new St.BoxLayout({
             vertical: false,
             x_expand: true,
@@ -502,7 +517,6 @@ MyApplet.prototype = {
             'background-color: rgba(0,0,0,0.15); ' +
             'background-image: none;'
         );
-        // 横向等宽排列
         let hbox = new St.BoxLayout({
             vertical: false,
             x_expand: true,
@@ -546,18 +560,16 @@ MyApplet.prototype = {
             }
             btn.set_child(label);
 
-            // wrapper 背景色函数：所有段全圆角
+            // wrapper 背景色函数（全圆角：clip 只能裁矩形，圆角靠各段自身实现）
             function wrapperStyle(bg) {
                 let br = 'border-radius: ' + capsuleRadius + 'px;';
                 return 'background-image: none; border: none; min-height: 30px;' +
                     ' background-color: ' + bg + ';' + br;
             }
 
-            // 初始化背景
             wrapper.set_style(wrapperStyle(
                 isActive ? 'rgba(255,255,255,0.3)' : 'transparent'));
 
-            // 悬停高亮
             btn._enterId = btn.connect('enter-event', () => {
                 wrapper.set_style(wrapperStyle(
                     isActive ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.1)'));
@@ -567,11 +579,8 @@ MyApplet.prototype = {
                     isActive ? 'rgba(255,255,255,0.3)' : 'transparent'));
             });
 
-            // 点击切换场景
             btn.connect('clicked', () => {
-                this._activeSceneName = preset.name || null;
-                // _applyScene 内部已处理 _suppressRebuild 和胶囊高亮更新
-                this._applyScene(preset);
+                this._confirmSceneSwitch(preset);
             });
 
             wrapper.add_child(btn);
@@ -605,7 +614,6 @@ MyApplet.prototype = {
         if (!this._segWrappers || !this._segBtns) return;
         let r = this._capsuleRadius || 14;
 
-        // 检查 _activeSceneName 是否在当前胶囊展示范围内
         let foundInCapsule = false;
         if (this._activeSceneName) {
             for (let j = 0; j < scenes.length; j++) {
@@ -620,7 +628,6 @@ MyApplet.prototype = {
             let isActive = foundInCapsule &&
                 (scenes[i] && scenes[i].name === this._activeSceneName);
 
-            // 圆角：所有段全圆角
             let br = 'border-radius: ' + r + 'px;';
 
             let bg = isActive ? 'rgba(255,255,255,0.3)' : 'transparent';
@@ -630,7 +637,7 @@ MyApplet.prototype = {
                 ' background-color: ' + bg + ';' + br
             );
 
-            // 更新悬停闭包中的 isActive
+            // 闭包捕获的是旧 isActive，重连悬停事件才能刷新
             let w = wrapper;
             let a = isActive;
             let btn = this._segBtns[i];
@@ -660,13 +667,17 @@ MyApplet.prototype = {
             try {
                 let snapshot = JSON.parse(preset.data);
                 let match = true;
-                // 先快速比对 custom_items 长度
                 let curItems = this.custom_items || [];
                 let savItems = snapshot['custom_items'] || [];
                 if (curItems.length !== savItems.length) {
                     match = false;
                 } else {
                     for (let key in snapshot) {
+                        // 交互行为是全局设置，不参与场景匹配
+                        if (key === 'scroll_switch' ||
+                            key === 'middle_click_action') {
+                            continue;
+                        }
                         if (key === 'custom_items') {
                             // 长度已比过，逐项比 name + command 避免完整 JSON 序列化
                             for (let j = 0; j < curItems.length; j++) {
@@ -718,14 +729,12 @@ MyApplet.prototype = {
     // 构建主菜单
     // 结构： [胶囊导航栏] [间距] [自定义项 section] [分隔线] [内置项 section] [分隔线]
     // 自定义项可在内置项之上或之下，由 custom_position 决定
-    // section 存储引用，供 _updateMenuSections 局部重建
     createMenu: function() {
         if (!this.menu) return;
         this.menu.removeAll();
         // 菜单宽度始终大于胶囊，留出边距
         this.menu.actor.set_style('min-width: 320px;');
 
-        // 胶囊导航栏：始终在自定义项上方
         this._addSceneNavBar();
 
         // 胶囊与自定义项之间的间距（场景切换时仅显隐，不重建）
@@ -813,7 +822,6 @@ MyApplet.prototype = {
             let customAbove = (this.custom_position === 0);
             let showSep = this.show_custom_separator && hasBuiltin;
 
-            // 重建两 section 内容
             this._rebuildSection(this._customSection,
                 () => this._addCustomItems(this._customSection));
             this._rebuildSection(this._builtinSection,
@@ -837,15 +845,12 @@ MyApplet.prototype = {
             ];
             order.forEach(a => { try { box.add_child(a); } catch (e) {} });
 
-            // 显隐（必须在重排之后：add_child 会重置 visible）
             this._builtinSection.actor.visible = hasBuiltin;
             this._groupSepAbove.actor.visible = !!(customAbove && hasCustom && showSep);
             this._groupSepBelow.actor.visible = !!(!customAbove && hasCustom && showSep);
 
-            // 菜单末尾如果是分隔线则不显示
             this._hideTrailingSeparator();
 
-            // 胶囊下间距
             if (this._capsuleSpacer) {
                 this._capsuleSpacer.actor.visible =
                     this.scene_nav_count > 0 && (hasCustom || !hideBuiltin);
@@ -891,7 +896,6 @@ MyApplet.prototype = {
             last.visible = false;
             return;
         }
-        // 自定义区在末尾且以分隔线结尾：隐藏该分隔线
         if (last === this._customSection.actor && this._trailingCustomSep) {
             try {
                 this._trailingCustomSep.visible = false;
@@ -941,8 +945,7 @@ MyApplet.prototype = {
     },
 
     // 普通列表：标准菜单项，支持键盘导航
-    // 用 PopupMenuSection 包裹所有项，与网格模式一致
-    // _updateMenuSections 销毁 section.actor 时一次性销毁，不触发逐个 mouse-leave
+    // section 整体销毁时不逐个触发 mouse-leave，避免菜单收起
     _addCustomItemsListPlain: function(items, parent) {
         let section = new PopupMenu.PopupMenuSection();
 
@@ -989,11 +992,9 @@ MyApplet.prototype = {
             let textSize = parseInt(this.menu_text_size, 10);
             let labelLimit = this.menu_label_max_chars;
 
-            // 内部 BoxLayout：装所有自定义项
             let innerBox = new St.BoxLayout({ vertical: true });
 
             items.forEach(item => {
-                // 分隔线
                 if (item.name === SEPARATOR_ROW_NAME && !item.command) {
                     let holder = this._newSeparatorItem();
                     innerBox.add(holder.actor, { x_fill: true });
@@ -1003,8 +1004,7 @@ MyApplet.prototype = {
                 if (!item.command) return;
                 if (item.pinned === false) return;
 
-                // 每项：带 popup-menu-item 样式的 Button
-                // x_align: FILL + x_expand: true 保证按钮横跨整行
+                // 横跨整行：x_align + x_expand 需同时设置
                 let button = new St.Button({
                     style_class: 'popup-menu-item',
                     can_focus: true,
@@ -1017,14 +1017,12 @@ MyApplet.prototype = {
                     style: 'spacing: 8px; padding: 4px 8px;'
                 });
 
-                // 图标
                 let gicon = this._resolveGIcon(item.icon || DEFAULT_CUSTOM_ICON);
                 let icon = gicon
                     ? new St.Icon({ gicon: gicon, icon_size: iconSize })
                     : new St.Icon({ icon_name: FALLBACK_ICON, icon_size: iconSize });
                 hbox.add_child(icon);
 
-                // 文字：截断过长名称 + 启用省略号
                 let label = new St.Label({
                     text: truncateLabel(item.name, labelLimit,
                                         DEFAULT_MENU_LABEL_MAX_CHARS),
@@ -1045,7 +1043,6 @@ MyApplet.prototype = {
                     this.menu.close();
                 });
 
-                // 悬停高亮
                 button.connect('enter-event', () => {
                     if (!button.has_style_pseudo_class('active')) {
                         button.add_style_pseudo_class('active');
@@ -1057,12 +1054,10 @@ MyApplet.prototype = {
                     }
                 });
 
-                // x_fill: true 让按钮撑满 innerBox 的整行宽度，左对齐
                 innerBox.add(button, { x_fill: true });
                 this._trailingCustomSep = null;
             });
 
-            // ScrollView 包装
             let scrollView = this._wrapInScrollView(innerBox, maxHeight);
 
             let section = new PopupMenu.PopupMenuSection();
@@ -1078,9 +1073,7 @@ MyApplet.prototype = {
     // 网格模式
     // ============================================================
 
-    // 网格模式：图标 + 可选文字，用 Clutter.GridLayout 布局
-    // 网格模式忽略分隔线
-    // 只有"项数超过阈值 且 启用了滚动"时才包 ScrollView
+    // 网格模式忽略分隔线；项数超阈值且启用滚动时才包 ScrollView
     _addCustomItemsGrid: function(parent) {
         let items = this.custom_items.filter(item =>
             item && item.name && item.command && item.pinned !== false
@@ -1109,7 +1102,6 @@ MyApplet.prototype = {
                 x_fill: true,
                 y_expand: true
             });
-            // column_homogeneous: 所有列等宽，末行自动对齐
             let gridLayout = new Clutter.Actor({
                 layout_manager: new Clutter.GridLayout({
                     column_homogeneous: true,
@@ -1188,7 +1180,6 @@ MyApplet.prototype = {
                 }
             });
 
-            // ---- 判断是否需要滚动 ----
             let enableScroll = this.custom_list_scroll_enable !== false;
             let maxHeight = parseInt(this.custom_list_max_height, 10);
             if (isNaN(maxHeight) || maxHeight < 100) maxHeight = 0;
@@ -1225,8 +1216,6 @@ MyApplet.prototype = {
     // 通用菜单项
     // ============================================================
 
-    // 通用菜单项：图标 + 文字 + 命令
-    // 文字过长时截断并加省略号
     _createMenuItem: function(displayName, iconName, command, parent) {
         let menuItem = new PopupMenu.PopupBaseMenuItem();
         let size = this.menu_icon_size || 24;
@@ -1401,8 +1390,7 @@ MyApplet.prototype = {
         }
     },
 
-    // 销毁旧子菜单并重建
-    // 必须先 removeMenuItem 再 destroy，否则 menuItems 数组会残留引用
+    // 销毁旧子菜单并重建（先 removeMenuItem 再 destroy，否则残留引用）
     // 子菜单内容 = [默认场景（可选）] + 已保存的场景
     _buildSceneSubmenu: function() {
         if (this._sceneSubmenu) {
@@ -1418,7 +1406,6 @@ MyApplet.prototype = {
         this._sceneSubmenu = new PopupMenu.PopupSubMenuMenuItem(_("Scenes"));
 
         let entries = [];
-        // 默认场景项（可用设置关闭）
         if (this.show_default_in_context !== false) {
             entries.push({ name: _("Default"), _isDefault: true });
         }
@@ -1433,7 +1420,7 @@ MyApplet.prototype = {
         } else {
             entries.forEach(p => {
                 let item = new PopupMenu.PopupMenuItem(p.name);
-                item.connect('activate', () => this._applyScene(p));
+                item.connect('activate', () => this._confirmSceneSwitch(p));
                 this._sceneSubmenu.menu.addMenuItem(item);
             });
         }
@@ -1446,11 +1433,202 @@ MyApplet.prototype = {
         }
     },
 
-    // 应用场景：
-    // - preset._isDefault 为真 → 使用内置的 DEFAULT_SNAPSHOT
-    // - 否则从 preset.data 反序列化
-    // 先更新类属性（IN 方向不会自动同步），再写盘
-    // 最后只局部更新自定义项部分，不重建整个菜单，保持菜单打开
+    // 从当前类属性构造场景快照对象（键与场景文件一致）
+    _currentSnapshot: function() {
+        let snap = {};
+        for (let key in SCENE_PROP_MAP) {
+            snap[key] = this[SCENE_PROP_MAP[key]];
+        }
+        return snap;
+    },
+
+    // 只遍历 ref（已保存场景）的键，忽略 ref 中不存在的键，避免老场景文件误判
+    // custom_items 逐项比 name/icon/command/pinned，其余键直接比
+    _snapshotEquals: function(ref, cur) {
+        for (let key in ref) {
+            if (key === 'scroll_switch' || key === 'middle_click_action') continue;
+            if (key === 'custom_items') {
+                let r = ref[key] || [];
+                let c = cur[key] || [];
+                if (r.length !== c.length) return false;
+                for (let j = 0; j < r.length; j++) {
+                    let ri = r[j] || {};
+                    let ci = c[j] || {};
+                    if (ri.name !== ci.name || ri.command !== ci.command ||
+                        ri.icon !== ci.icon || ri.pinned !== ci.pinned) {
+                        return false;
+                    }
+                }
+            } else if (cur[key] !== ref[key]) {
+                return false;
+            }
+        }
+        return true;
+    },
+
+    // 当前设置是否与"当前激活场景"的快照不一致（即存在未保存的修改）
+    // 激活场景名为空时以 DEFAULT_SNAPSHOT 为基准；激活场景已不存在则视为不脏
+    _isSceneDirty: function() {
+        let activeName = '';
+        try { activeName = this._active_scene_name || ''; } catch (e) {}
+        let ref;
+        if (!activeName) {
+            ref = DEFAULT_SNAPSHOT;
+        } else {
+            let scenes = this._readScenesFile();
+            let found = null;
+            for (let i = 0; i < scenes.length; i++) {
+                if (scenes[i] && scenes[i].name === activeName) {
+                    found = scenes[i];
+                    break;
+                }
+            }
+            if (!found) return false;
+            try {
+                ref = JSON.parse(found.data || '{}');
+            } catch (e) {
+                return false;
+            }
+        }
+        return !this._snapshotEquals(ref, this._currentSnapshot());
+    },
+
+    // 把当前设置覆盖保存到"当前激活场景"；无激活场景或找不到对应场景时返回 false
+    _saveCurrentToActiveScene: function() {
+        let activeName = '';
+        try { activeName = this._active_scene_name || ''; } catch (e) {}
+        if (!activeName) return false;
+
+        let scenes = this._readScenesFile();
+        let idx = -1;
+        for (let i = 0; i < scenes.length; i++) {
+            if (scenes[i] && scenes[i].name === activeName) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx < 0) return false;
+
+        try {
+            scenes[idx].data = JSON.stringify(this._currentSnapshot());
+            if (!this._writeScenesFile(scenes)) return false;
+            this._scenesCache = null;
+            return true;
+        } catch (e) {
+            global.logError('ShutdownMenu-change: save to active scene failed: ' + e.message);
+            return false;
+        }
+    },
+
+    // 覆盖写入场景文件（UTF-8），返回是否成功
+    // TextEncoder 需 GJS >= 1.58，老环境回退到 byteArray，与读取侧回退方式对齐
+    _writeScenesFile: function(scenes) {
+        let path = GLib.get_user_data_dir() + SCENES_REL_PATH;
+        let file = Gio.file_new_for_path(path);
+        let text = JSON.stringify(scenes);
+        let bytes;
+        try {
+            bytes = new TextEncoder().encode(text);
+        } catch (e) {
+            bytes = imports.byteArray.ByteArray.fromString(text);
+        }
+        try {
+            let [ok] = file.replace_contents(bytes, null, false,
+                Gio.FileCreateFlags.REPLACE_DESTINATION, null);
+            if (!ok) {
+                global.logError('ShutdownMenu-change: failed to write scenes file: ' + path);
+                return false;
+            }
+        } catch (e) {
+            global.logError('ShutdownMenu-change: failed to write scenes file: ' + e.message);
+            return false;
+        }
+        // 与 Python 侧一致：场景文件仅用户可读写（目录 0700 由 Python 侧保证）
+        try {
+            file.set_attribute_uint32(Gio.FILE_ATTRIBUTE_UNIX_MODE, 0o600,
+                Gio.FileQueryInfoFlags.NONE, null);
+        } catch (e) {}
+        return true;
+    },
+
+    // 用文件中的最新内容替换传入的 preset
+    // 胶囊按钮 / 右键子菜单会把场景数据快照在构建菜单时，保存后不会自动刷新，
+    // 必须在使用前重新读盘，否则会应用旧快照（表现为"保存了但切回来修改又没了"）
+    _resolveSceneData: function(preset) {
+        if (!preset || !preset.name || preset._isDefault) return preset;
+        let scenes = this._readScenesFile();
+        for (let i = 0; i < scenes.length; i++) {
+            if (scenes[i] && scenes[i].name === preset.name) return scenes[i];
+        }
+        return preset;
+    },
+
+    // 切换场景入口：检测到未保存修改时先弹确认框
+    // 选项：保存并切换（仅当有激活场景）/ 放弃修改并切换 / 取消
+    _confirmSceneSwitch: function(preset) {
+        preset = this._resolveSceneData(preset);
+        if (!this._isSceneDirty()) {
+            this._applyScene(preset);
+            return;
+        }
+
+        let activeName = '';
+        try { activeName = this._active_scene_name || ''; } catch (e) {}
+        let targetName = (preset && preset.name) ? preset.name : _("Default");
+
+        // 先收起弹出菜单，避免与模态框冲突
+        try { this.menu.close(); } catch (e) {}
+
+        let dialog = new ModalDialog.ModalDialog();
+        let dismiss = () => { try { dialog.close(); } catch (e) {} };
+
+        let content = new St.BoxLayout({
+            vertical: true,
+            style: 'padding: 8px 12px; spacing: 6px; max-width: 360px;'
+        });
+        content.add_child(new St.Label({
+            text: _("Current settings have unsaved changes."),
+            style: 'font-weight: bold;'
+        }));
+        content.add_child(new St.Label({
+            text: _("Switching scenes will discard them.") + ' → ' + targetName,
+            style: 'color: rgba(255,255,255,0.7);'
+        }));
+        dialog.contentLayout.add_child(content);
+
+        let buttons = [];
+        if (activeName) {
+            buttons.push({
+                label: _("Save and switch"),
+                action: () => {
+                    dismiss();
+                    if (!this._saveCurrentToActiveScene()) {
+                        global.logError('ShutdownMenu-change: failed to save settings to scene "' + activeName + '"');
+                    }
+                    this._applyScene(preset);
+                },
+                focused: true
+            });
+        }
+        buttons.push({
+            label: _("Discard and switch"),
+            action: () => {
+                dismiss();
+                this._applyScene(preset);
+            }
+        });
+        buttons.push({
+            label: _("Cancel"),
+            action: () => dismiss(),
+            key: Clutter.KEY_Escape
+        });
+        dialog.setButtons(buttons);
+
+        dialog.open();
+    },
+
+    // 应用场景：先同步类属性与设置值，再局部更新菜单（保持打开）
+    // 注意 IN 方向绑定不会自动同步类属性，必须手动赋值
     _applyScene: function(preset) {
         let snapshot;
         if (preset && preset._isDefault) {
@@ -1466,38 +1644,12 @@ MyApplet.prototype = {
         let wasSuppressed = this._suppressRebuild;
         this._suppressRebuild = true;
         try {
-            let propMap = {
-                'quit': 'quit_enable',
-                'quit_icon': 'quit_icon',
-                'quit_cmd': 'quit_cmd',
-                'show_separator': 'show_separator',
-                'log_out': 'log_out_enable',
-                'log_out_icon': 'log_out_icon',
-                'log_out_cmd': 'log_out_cmd',
-                'screen_lock': 'screen_lock_enable',
-                'screen_lock_icon': 'screen_lock_icon',
-                'screen_lock_cmd': 'screen_lock_cmd',
-                'custom_items': 'custom_items',
-                'custom_position': 'custom_position',
-                'show_custom_separator': 'show_custom_separator',
-                'menu_text_size': 'menu_text_size',
-                'menu_icon_size': 'menu_icon_size',
-                'menu_label_max_chars': 'menu_label_max_chars',
-                'grid_label_max_chars': 'grid_label_max_chars',
-                'custom_grid_mode': 'custom_grid_mode',
-                'custom_grid_columns': 'custom_grid_columns',
-                'custom_grid_show_label': 'custom_grid_show_label',
-                'custom_grid_icon_size': 'custom_grid_icon_size',
-                'custom_grid_hide_builtin': 'custom_grid_hide_builtin',
-                'custom_grid_label_spacing': 'custom_grid_label_spacing',
-                'custom_grid_cell_width': 'custom_grid_cell_width',
-                'custom_grid_cell_height': 'custom_grid_cell_height',
-                'scroll_switch': 'scroll_switch',
-                'middle_click_action': 'middle_click_action',
-                'panel_icon': 'panel_icon',
-                'icon_size': 'icon_size',
-            };
+            let propMap = SCENE_PROP_MAP;
             for (let key in snapshot) {
+                // 兼容老场景文件：交互行为键不再应用（现为全局设置）
+                if (key === 'scroll_switch' || key === 'middle_click_action') {
+                    continue;
+                }
                 let prop = propMap[key];
                 if (prop) {
                     this[prop] = snapshot[key];
@@ -1512,12 +1664,11 @@ MyApplet.prototype = {
                 this._panelIconSizeCache = 0;
             }
             this._updatePanelIcon();
-            // 记录当前激活的场景名，用于胶囊高亮
             this._activeSceneName = preset.name || null;
             try {
                 this.settings.setValue('_active_scene_name', preset.name || '');
             } catch (e) {}
-            // 局部更新菜单分区（自定义项 + 内置项），不重建整个菜单，保持菜单打开
+            // 局部更新菜单分区，不重建整个菜单
             this._updateMenuSections();
             // 显式刷新胶囊高亮（callback 可能有异步延迟，这里兜底）
             if (this._segScenes) {
@@ -1553,6 +1704,7 @@ MyApplet.prototype = {
         }
         this._rebuildMenuId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, REBUILD_DEBOUNCE_MS, () => {
             this._rebuildMenuId = 0;
+            // 触发时可能已进入抑制（如场景应用中途），二次检查
             if (this._suppressRebuild) return GLib.SOURCE_REMOVE;
             this.createMenu();
             return GLib.SOURCE_REMOVE;
@@ -1561,6 +1713,5 @@ MyApplet.prototype = {
 };
 
 function main(metadata, orientation, panel_height, instanceId) {
-    var myApplet = new MyApplet(metadata, orientation, panel_height, instanceId);
-    return myApplet;
+    return new MyApplet(metadata, orientation, panel_height, instanceId);
 }

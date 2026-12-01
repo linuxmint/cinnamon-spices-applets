@@ -267,8 +267,40 @@ msgid "Edit item"
 msgstr "编辑项目"
 
 #: widgets.py
-msgid "Add application from .desktop"
-msgstr "从 .desktop 添加应用"
+msgid "Add application (.desktop or AppImage)"
+msgstr "添加应用（.desktop 或 AppImage）"
+
+#: widgets.py
+msgid "AppImage files (*.AppImage)"
+msgstr "AppImage 文件（*.AppImage）"
+
+#: widgets.py
+msgid "Program files (*.desktop, *.AppImage)"
+msgstr "程序文件（*.desktop、*.AppImage）"
+
+#: widgets.py
+msgid "Some AppImage files are not executable. Add execute permission for all of them?"
+msgstr "部分 AppImage 文件没有执行权限，是否为它们统一添加？"
+
+#: widgets.py
+msgid "Add complete"
+msgstr "添加完成"
+
+#: widgets.py
+msgid "Added: %d"
+msgstr "已添加：%d"
+
+#: widgets.py
+msgid "Skipped: %d"
+msgstr "已跳过：%d"
+
+#: widgets.py
+msgid "This AppImage is not executable. Add execute permission?"
+msgstr "该 AppImage 没有执行权限，是否添加？"
+
+#: widgets.py
+msgid "Failed to add execute permission"
+msgstr "添加执行权限失败"
 
 #: widgets.py
 msgid "Add custom command"
@@ -351,8 +383,8 @@ msgid "Delete"
 msgstr "删除"
 
 #: widgets.py
-msgid "Save the current settings as a scene, or apply a saved scene. Scenes include the panel icon, interaction behavior, built-in items, custom items, and grid options."
-msgstr "将当前设置保存为场景，或应用已保存的场景。场景包含面板图标、交互行为、内置菜单项、自定义菜单项和网格选项。"
+msgid "Save the current settings as a scene, or apply a saved scene. Scenes include the panel icon, built-in items, custom items, and grid options."
+msgstr "将当前设置保存为场景，或应用已保存的场景。场景包含面板图标、内置菜单项、自定义菜单项和网格选项。"
 
 #: widgets.py
 msgid "An item with this name already exists"
@@ -415,9 +447,141 @@ msgid "Deselect All"
 msgstr "取消全选"
 
 #: widgets.py
+msgid "Invert Selection"
+msgstr "反选"
+
+#: widgets.py
+msgid "Pin to Top"
+msgstr "置顶选中项"
+
+#: widgets.py
+msgid "Refresh List"
+msgstr "刷新列表"
+
+#: widgets.py
+msgid "Delete Unchecked"
+msgstr "删除未勾选项"
+
+#: widgets.py
+msgid "Clear List"
+msgstr "清空列表"
+
+#: widgets.py
+msgid "Delete all unchecked items?"
+msgstr "删除所有未勾选项？"
+
+#: widgets.py
+msgid "Clear all custom items?"
+msgstr "清空所有自定义项？"
+
+#: widgets.py
+msgid "This cannot be undone."
+msgstr "此操作不可撤销。"
+
+#: widgets.py
 msgid "Search..."
 msgstr "搜索..."
 
 #: settings-schema.json
 msgid "Show"
 msgstr "显示"
+
+#: applet.js settings_widgets/scene_manager.py
+msgid "Current settings have unsaved changes."
+msgstr "当前设置有未保存的修改。"
+
+#: applet.js settings_widgets/scene_manager.py
+msgid "Switching scenes will discard them."
+msgstr "切换场景将丢弃这些修改。"
+
+#: applet.js settings_widgets/scene_manager.py
+msgid "Save and switch"
+msgstr "保存并切换"
+
+#: applet.js settings_widgets/scene_manager.py
+msgid "Discard and switch"
+msgstr "放弃修改并切换"
+
+#: settings-schema.json
+msgid "Help"
+msgstr "帮助"
+
+#: settings-schema.json
+msgid "Basic Usage"
+msgstr "基本使用"
+
+#: settings-schema.json
+msgid "Documentation"
+msgstr "文档"
+
+#: settings-schema.json
+msgid ""
+"Left-click the panel icon to open the menu. Right-click it to switch scenes "
+"(Scenes submenu) or open this settings window. Changes take effect "
+"immediately - no restart needed."
+msgstr ""
+"左键点击面板图标打开菜单；右键点击可切换场景（Scenes 子菜单）或打开本设置窗"
+"口。所有更改即时生效，无需重启。"
+
+#: settings-schema.json
+msgid ""
+"After installing or updating the applet code, press Alt+F2, type r and "
+"press Enter to reload Cinnamon."
+msgstr "安装或更新小程序代码后，请按 Alt+F2，输入 r 并回车以重载 Cinnamon。"
+
+#: settings-schema.json
+msgid ""
+"Scenes save the whole configuration (panel icon, built-in items, custom "
+"items, grid options). Scroll/middle-click behavior is global and not part "
+"of scenes. Switch scenes from the capsule bar, the right-click Scenes "
+"submenu, or the Apply button on the Scenes page."
+msgstr ""
+"场景保存整套配置（面板图标、内置项、自定义项、网格选项）；滚轮/中键行为是全"
+"局设置，不属于场景。可通过胶囊导航栏、右键 Scenes 子菜单或 Scenes 页的「应用"
+"选中场景」按钮切换场景。"
+
+#: settings-schema.json
+msgid ""
+"Unsaved changes are detected before switching: choose Save and switch to "
+"write them into the active scene, Discard and switch to abandon them, or "
+"Cancel. On the virtual Default scene there is nothing to save into."
+msgstr ""
+"切换前会检测未保存的修改：选择「保存并切换」把修改写回当前激活场景，「放弃修"
+"改并切换」丢弃修改，或「取消」。虚拟的 Default 场景没有可写回的目标。"
+
+#: settings-schema.json
+msgid ""
+"Scenes are stored in ~/.local/share/ShutdownMenu-change@yoo/scenes.json "
+"(mode 0600). Copy this file to back up or migrate all scenes."
+msgstr ""
+"场景保存在 ~/.local/share/ShutdownMenu-change@yoo/scenes.json（权限 "
+"0600）。备份或迁移场景时直接复制该文件即可。"
+
+#: settings-schema.json
+msgid ""
+"Click the button below to open the full README (rendered) in your default "
+"web browser. The Chinese and English pages are cross-linked inside the "
+"rendered documents."
+msgstr ""
+"点击下方按钮，用默认网页浏览器打开排版后的完整 README。渲染后的页面内可互相"
+"切换中英文版本。"
+
+#: settings_widgets/readme_button.py
+msgid "Open README"
+msgstr "打开 README"
+
+#: settings_widgets/readme_button.py
+msgid "Cannot read README: %s"
+msgstr "无法读取 README：%s"
+
+#: settings_widgets/readme_button.py
+msgid "Cannot write README: %s"
+msgstr "无法写入 README：%s"
+
+#: settings_widgets/readme_button.py
+msgid "Failed to open README"
+msgstr "打开 README 失败"
+
+#: settings_widgets/readme_button.py
+msgid "Failed to launch browser. Rendered file: %s"
+msgstr "浏览器启动失败。渲染文件位于：%s"

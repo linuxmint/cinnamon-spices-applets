@@ -1,204 +1,222 @@
-# 关机菜单（修改版） | Shutdown Menu - change
+# 关机菜单（修改版）ShutdownMenu-change
 
-一个小巧实用的 Cinnamon 面板小工具。  
-A small and practical Cinnamon panel applet.
+一款 Cinnamon 面板 Applet：关机 / 注销 / 锁屏 + 自定义快速启动器，支持网格布局与场景预设。
 
-## 📖 简介 | Introduction
-
-这个小程序会在 Cinnamon 面板上添加一个图标，点击后可以快速访问以下系统功能：  
-This applet adds an icon to the Cinnamon panel. Clicking it provides quick access to the following system functions:
-
-- **关机**：弹出系统确认对话框  
-  **Shut down**: Shows the system confirmation dialog
-- **注销**：弹出系统确认对话框  
-  **Log out**: Shows the system confirmation dialog
-- **锁屏**：立即锁定屏幕（无确认提示）  
-  **Lock screen**: Locks the screen immediately (no confirmation)
-
-此外，还提供了一些额外便捷操作：  
-In addition, it offers extra handy interactions:
-
-- **鼠标滚轮**：悬停滚动，循环切换工作区（默认关闭）  
-  **Mouse wheel**: Hover and scroll to cycle through workspaces (disabled by default)
-- **鼠标中键**：显示桌面、呼出工作区选择器（Expo）、窗口选择器（Scale），或切换桌面图标的显示与隐藏  
-  **Middle click**: Show the desktop, open workspace selector (Expo) or window selector (Scale), or toggle desktop icons visibility
-- **自定义菜单项**：可自由添加任意数量的菜单项，支持从 `.desktop` 文件选择应用或手动添加命令  
-  **Custom menu items**: Freely add any number of items, from `.desktop` files or custom commands
-- **网格布局**：可将自定义项以图标网格形式展示，适合作为快速启动面板  
-  **Grid layout**: Display custom items as an icon grid, ideal as a quick launcher
-- **场景预设**：保存整套配置为命名场景，右键菜单或胶囊导航栏一键切换  
-  **Scene presets**: Save the whole configuration as named scenes and switch from the right-click menu or capsule navigation bar
+English documentation: [README.en.md](README.en.md)
 
 ---
 
-## ⚙️ 设置 | Settings
+## 目录
 
-### 面板图标 | Panel Icon
-
-- 可自由选择图标（支持系统图标或自定义图片路径）  
-  Freely choose an icon (system icons or custom image path supported)
-- 可调整图标大小（16–64 像素）  
-  Adjust icon size (16–64 pixels)
-
-### 全局设置 | Global Settings
-
-- **菜单项文字大小**：可调整菜单内所有项的文字大小（0 表示使用主题默认值）  
-  **Menu item text size**: Adjust the text size of all items in the menu (0 = theme default)
-- **菜单项图标大小**：统一调整菜单内所有项的图标大小（16–48 像素）  
-  **Menu item icon size**: Uniformly adjust the icon size of all items in the menu (16–48 pixels)
-- **菜单项标签最大字符数**：超出部分自动截断并显示省略号  
-  **Menu label max chars**: Labels longer than this are truncated with an ellipsis
-
-### 内置菜单项 | Built-in Menu Items
-
-- 勾选对应复选框以添加项目  
-  Check the corresponding checkboxes to add items
-- **图标可自定义**：为每项输入图标名或通过文件选择器挑选图片，右侧有实时预览图  
-  **Custom icon**: Enter an icon name or pick an image file for each item; a live preview is shown next to the picker
-- **命令可自定义**：替换默认命令以改变行为  
-  **Custom command**: Replace the default command to change behavior
-- 支持为关机项下方单独设置分隔线  
-  Separately toggle a separator below the shutdown item
-- **隐藏内置菜单项**：隐藏关机/注销/锁屏，菜单变为纯启动器  
-  **Hide built-in menu items**: Hide Quit/Logout/Lock so the menu becomes a pure launcher
-
-### 自定义菜单项 | Custom Menu Items
-
-- **搜索**：工具栏右侧的搜索框支持按名称实时过滤列表（不区分大小写）  
-  **Search**: The search box in the toolbar filters the list by name in real time (case-insensitive)
-- **从 `.desktop` 添加应用**：点击列表工具栏的 **+** 按钮，打开文件选择器（默认路径 `/usr/share/applications`），选择任意 `.desktop` 文件即可自动提取名称、图标和启动命令  
-  **Add from `.desktop`**: Click the **+** button in the list toolbar, choose any `.desktop` file (file chooser opens `/usr/share/applications` by default); name, icon and launch command are auto-extracted
-- **一键导入所有应用**：点击全选图标按钮，一键导入系统开始菜单中的所有应用程序（跳过已存在的同名项）。导入的项默认**不勾选**，方便你逐个勾选想显示的程序  
-  **Import all apps**: Click the select-all icon button to import all applications from the start menu at once (duplicates are skipped). Imported items are **unchecked by default** so you can selectively enable the ones you want
-- **添加自定义命令**：点击文本图标按钮，手动填写名称、图标和命令  
-  **Add custom command**: Click the text icon button to manually enter name, icon and command
-- **勾选框（Show）**：列表最左侧的勾选框控制该项是否在面板菜单中显示。勾选的项会自动置顶排列，方便查看和管理  
-  **Checkbox (Show)**: The checkbox on the leftmost column controls whether the item appears in the panel menu. Checked items are automatically pinned to the top for easy access
-- **全选 / 取消全选**：列表下方提供「全选」和「取消全选」按钮，一键切换所有项的勾选状态  
-  **Select All / Deselect All**: "Select All" and "Deselect All" buttons below the list toggle all items at once
-- **编辑 / 删除 / 上移 / 下移**：工具栏按钮操作选中项  
-  **Edit / Remove / Move up / Move down**: Toolbar buttons operate on the selected item
-- **分隔线**：将某项的 **名称设为 `-`** 且 **命令留空**，该行即渲染为分隔线（网格模式忽略分隔线）  
-  **Separator**: Set an item's **Name to `-`** with an **empty Command**; that row renders as a separator (grid mode ignores separators)
-- **位置可选**：自定义项可显示在内置项的上方或下方  
-  **Position**: Choose whether custom items appear above or below built-in items
-- **分隔线可选**：可控制自定义项与内置项之间是否显示分隔线  
-  **Separator between groups**: Toggle whether a separator is shown between custom and built-in items
-- **溢出滚动**：打开"自定义项过多时启用滚动"后，超高列表可滚动查看；滚动条悬浮于内容上层，不占位，静止时自动隐藏  
-  **Overflow scrolling**: Enable "Enable scrolling when custom items overflow" to scroll long lists; the scrollbar floats above content without taking space and auto-hides when idle
-- **首次运行时自动注入**：默认会添加一个 "Neofetch" 项作为示例，可以随时删除；删除后不会再次自动添加  
-  **First-run injection**: A "Neofetch" item is added by default as a sample; it can be deleted and won't come back
-
-### 网格布局 | Grid Layout
-
-- **启用网格模式**：自定义项以图标网格形式显示  
-  **Enable grid mode**: Display custom items as an icon grid
-- **网格列数**：2–8 列  
-  **Grid columns**: 2–8
-- **单元格宽度 / 高度**：分别控制每格尺寸，0 表示自动  
-  **Cell width / height**: Control each cell's size individually; 0 = auto
-- **显示文字标签**：在图标下方显示名称  
-  **Show labels**: Display names below icons
-- **图标大小**：独立于内置项的网格图标尺寸  
-  **Grid icon size**: Independent icon size for grid mode
-- **文字间距**：图标与文字之间的间距  
-  **Label spacing**: Gap between icon and label
-
-### 场景胶囊导航栏 | Scene Capsule Navigation Bar
-
-在全局设置中将"场景快捷切换按钮数"设为 1–5，菜单顶部会显示胶囊导航栏，分段显示各场景名称，当前激活的场景高亮显示。  
-Set "Scene quick-switch capsule" to 1–5 in global settings to show a segmented capsule bar at the top of the menu. Each segment displays a scene name; the active scene is highlighted.
-
-- **分段式显示**：每个场景占一个分段，所有分段共享圆角胶囊外框  
-  **Segmented display**: Each scene occupies one segment; all segments share a rounded capsule border
-- **动态宽度**：胶囊宽度根据场景数量自动调整  
-  **Dynamic width**: Capsule width adjusts automatically based on the number of scenes
-- **点击切换**：点击任意场景分段即可切换，菜单保持打开状态  
-  **Click to switch**: Click any segment to switch scenes; the menu stays open
-- **悬停高亮**：鼠标悬停时显示半透明背景  
-  **Hover highlight**: A semi-transparent background appears on hover
-
-### 场景预设 | Scene Presets
-
-位于 **Scenes** 页，用来保存或切换整套配置（含面板图标、交互行为、内置项、自定义项、网格选项）。  
-Located on the **Scenes** page; used to save or switch the whole configuration (panel icon, interactions, built-in items, custom items, grid options).
-
-- **Default（默认）**：列表中的虚拟项，不写入文件。选中并应用后恢复所有默认值（包括首次注入的 Neofetch 项）  
-  **Default**: A virtual entry not written to disk. Applying it resets everything to the defaults (including the initial Neofetch item)
-- **保存为新场景**：在名称框输入名字并点击"保存为新场景"，同名则覆盖  
-  **Save as new**: Type a name and click "Save as new"; existing scene with the same name is overwritten
-- **覆盖保存当前**：选中一个已保存场景，点击 💾 按钮，用当前设置覆盖它  
-  **Save current scene**: Select a saved scene and click the 💾 button to overwrite it with the current settings
-- **复制**：选中任意场景（含 Default），点击 📋 生成一份副本  
-  **Duplicate**: Select any scene (including Default) and click 📋 to create a copy
-- **重命名**：选中已保存场景，点击 ✏ 修改名字  
-  **Rename**: Select a saved scene and click ✏ to change its name
-- **上移 / 下移 / 删除**：调整顺序或删除  
-  **Move up / Move down / Delete**: Reorder or delete
-- **在右键菜单中显示默认场景**：勾选后，右键菜单的 Scenes 子菜单中会显示"默认"项  
-  **Show default scene in context menu**: When enabled, a "Default" entry appears in the right-click "Scenes" submenu
-
-> 💡 场景保存在 `~/.local/share/ShutdownMenu-change@yoo/scenes.json`，可直接备份或迁移。  
-> **Scenes** are stored in `~/.local/share/ShutdownMenu-change@yoo/scenes.json`; you can back them up or move them to another machine.
-
-### 交互行为 | Interaction Behavior
-
-- **滚轮切换工作区**：勾选"使用鼠标滚轮切换工作区"后，悬停滚动滚轮即可循环切换工作区（默认关闭）。菜单打开时滚轮自动禁用，避免误操作。  
-  **Scroll to switch workspaces**: Enable `Switch workspace with mouse scroll` to cycle through workspaces (disabled by default). Scroll is automatically disabled while the menu is open.
-- **鼠标中键单击动作**：可选择中键点击时执行的动作：  
-  **Middle click action**: Choose an action to perform:
-  - `无` — 不执行任何操作  
-    `Nothing` — Does nothing
-  - `显示桌面` — 最小化所有窗口显示桌面，再次触发则恢复  
-    `Show desktop` — Minimizes all windows to show the desktop; trigger again to restore
-  - `显示工作区选择器 (Expo)` — 打开工作区选择器  
-    `Show workspace selector (Expo)` — Opens the workspace selector
-  - `显示窗口选择器 (Scale)` — 打开窗口选择器  
-    `Show window selector (Scale)` — Opens the window selector
-  - `显示/隐藏桌面图标` — 切换桌面图标的显示与隐藏  
-    `Toggle desktop icons visibility` — Toggles desktop icons on/off
-
-> 💡 **所有更改都会立即生效，无需重启 Cinnamon。**  
-> **All changes take effect immediately – no need to restart Cinnamon.**
-
-> ℹ️ **注意**：使用动态壁纸（如 Hidamari 等）时，切换"显示/隐藏桌面图标"可能无法正常显示图标，建议在动态壁纸工具中开启"将桌面图标显示在视频之上"之类的选项。  
-> **Note**: When using a live wallpaper (such as Hidamari), toggling "desktop icons visibility" may not work correctly. Please enable an option like "Show desktop icons on top of the video" in your live wallpaper tool.
+- [简介](#简介)
+- [安装与卸载](#安装与卸载)
+- [使用方法](#使用方法)
+- [设置详解](#设置详解)
+  - [面板图标](#面板图标)
+  - [全局设置](#全局设置)
+  - [内置菜单项](#内置菜单项)
+  - [自定义菜单项](#自定义菜单项)
+  - [网格布局](#网格布局)
+  - [场景预设](#场景预设)
+  - [交互行为](#交互行为)
+- [场景与未保存修改提醒](#场景与未保存修改提醒)
+- [使用技巧](#使用技巧)
+- [限制](#限制)
+- [注意事项](#注意事项)
+- [开发信息](#开发信息)
 
 ---
 
-## 🧩 使用技巧 | Tips
+## 📖 简介
 
-- 自定义菜单项支持 **手动添加命令**，不一定非要选择 `.desktop` 文件。例如可以添加一行：
-  - Name: `重启`
-  - Icon: `system-reboot`
-  - Command: `cinnamon-session-quit --reboot`
+这个小程序会在 Cinnamon 面板上添加一个图标，点击后可以快速访问以下系统功能：
+
+- **关机**：弹出系统确认对话框
+- **注销**：弹出系统确认对话框
+- **锁屏**：立即锁定屏幕（无确认提示）
+
+此外，还提供了一些额外便捷操作：
+
+- **鼠标滚轮**：悬停滚动，循环切换工作区（默认关闭）
+- **鼠标中键**：显示桌面、呼出工作区选择器（Expo）、窗口选择器（Scale），或切换桌面图标的显示与隐藏
+- **自定义菜单项**：可自由添加任意数量的菜单项，支持从 `.desktop` 文件选择应用或手动添加命令
+- **网格布局**：可将自定义项以图标网格形式展示，适合作为快速启动面板
+- **场景预设**：保存整套配置为命名场景，右键菜单或胶囊导航栏一键切换
+
+---
+
+## 📦 安装与卸载
+
+### 安装
+
+1. 将整个 `ShutdownMenu-change@yoo` 文件夹复制到 `~/.local/share/cinnamon/applets/`：
+
+   也可以在 **系统设置 → 小程序** 中点击"从文件安装"，选择打包好的 zip 压缩包。
+
+2. 添加到面板：右键点击面板空白处 → **小程序** → 找到 **ShutdownMenu-change** → 添加到面板。
+
+3. 安装或更新 JS 代码后，需要重载 Cinnamon 才能生效：按 `Alt+F2`，输入 `r`，回车。
+
+### 卸载
+
+1. 右键点击面板图标 → 从面板移除；
+2. 在 **系统设置 → 小程序** 中选中本工具点击卸载；
+3. 如需彻底清理，可删除场景数据目录 `~/.local/share/ShutdownMenu-change@yoo/`。
+
+---
+
+## 🖱 使用方法
+
+- **左键点击面板图标**：弹出关机菜单。
+- **右键点击面板图标**：打开 Scenes 子菜单快速切换场景（可含"默认"项），或点击 **Configure** 打开设置窗口。
+- **打开设置**：也可以在 **系统设置 → 小程序** 中选中本工具进入设置。设置共六页：Settings（面板图标/全局/交互）、System（内置项）、Custom（自定义项）、Grid Layout（网格）、Scenes（场景）、Help（使用说明）。
+- **菜单内交互**：在菜单项上悬停滚动滚轮可切换工作区（需先在设置中开启"使用鼠标滚轮切换工作区"）；菜单打开时该功能自动禁用，避免误操作。
+
+> 💡 所有设置更改都会立即生效，无需重启 Cinnamon；只有安装 / 更新 / 修改代码本身才需要 `Alt+F2` → `r` 重载。
+
+---
+
+## ⚙️ 设置详解
+
+### 面板图标
+
+- 可自由选择图标（支持系统图标名或自定义图片路径）
+- 可调整图标大小（16–64 像素，0 表示跟随面板设置）
+
+### 全局设置
+
+- **菜单项文字大小**：可调整菜单内所有项的文字大小（0 表示使用主题默认值）
+- **菜单项图标大小**：统一调整菜单内所有项的图标大小（16–48 像素）
+- **菜单项标签最大字符数**：超出部分自动截断并显示省略号
+
+### 内置菜单项
+
+- 勾选对应复选框以添加项目
+- **图标可自定义**：为每项输入图标名或通过文件选择器挑选图片，右侧有实时预览图
+- **命令可自定义**：替换默认命令以改变行为
+- 支持为关机项下方单独设置分隔线
+- **隐藏内置菜单项**：隐藏关机/注销/锁屏，菜单变为纯启动器
+
+### 自定义菜单项
+
+- **搜索**：工具栏右侧的搜索框支持按名称实时过滤列表（不区分大小写）
+- **从 `.desktop` / AppImage 添加应用**：点击列表工具栏的 **+** 按钮，文件框默认显示"程序文件"（含 `.desktop` 和 AppImage），也可选"所有文件"；支持一次多选，批量直接添加（重名/无效跳过并汇总，无执行权限的 AppImage 统一询问一次）；`.desktop` 文件自动提取名称、图标和启动命令；单个 AppImage 文件会自动清洗名称、用 `--appimage-extract` 从包内提取图标（存到 `~/.local/share/icons`）并弹出确认框，无执行权限时会询问是否授权，同目录下的同名图标会被优先采用
+- **一键导入所有应用**：点击全选图标按钮，一键导入系统开始菜单中的所有应用程序（跳过已存在的同名项）。导入的项默认**不勾选**，方便你逐个勾选想显示的程序
+- **添加自定义命令**：点击文本图标按钮，手动填写名称、图标和命令
+- **勾选框（Show）**：列表最左侧的勾选框控制该项是否在面板菜单中显示。勾选的项会自动置顶排列，方便查看和管理
+- **全选 / 取消全选 / 反选**：列表下方按钮一键切换所有项的勾选状态
+- **置顶选中项 / 刷新列表**：将选中项移到顶部，或按勾选状态重新排序（勾选的不再自动置顶，点刷新才排序；下次打开设置也会自动排好）
+- **删除未勾选项 / 清空列表**：批量删除未勾选的项或清空整个列表，均需二次确认
+- **编辑 / 删除 / 上移 / 下移**：工具栏按钮操作选中项
+- **分隔线**：将某项的 **名称设为 `-`** 且 **命令留空**，该行即渲染为分隔线（网格模式忽略分隔线）
+- **位置可选**：自定义项可显示在内置项的上方或下方
+- **分隔线可选**：可控制自定义项与内置项之间是否显示分隔线
+- **溢出滚动**：打开"自定义项过多时启用滚动"后，超高列表可滚动查看；滚动条悬浮于内容上层，不占位，静止时自动隐藏
+- **首次运行时自动注入**：默认会添加一个 "Neofetch" 项作为示例，可以随时删除；删除后不会再次自动添加
+
+### 网格布局
+
+- **启用网格模式**：自定义项以图标网格形式显示
+- **网格列数**：2–8 列
+- **单元格宽度 / 高度**：分别控制每格尺寸，0 表示自动
+- **显示文字标签**：在图标下方显示名称
+- **图标大小**：独立于内置项的网格图标尺寸
+- **文字间距**：图标与文字之间的间距
+
+### 场景预设
+
+- **Default（默认）**：列表中的虚拟项，不写入文件。选中并应用后恢复所有默认值（包括首次注入的 Neofetch 项）
+- **保存为新场景**：在名称框输入名字并点击"保存为新场景"，同名则覆盖
+- **覆盖保存当前**：选中一个已保存场景，点击 💾 按钮，用当前设置覆盖它
+- **复制**：选中任意场景（含 Default），点击 📋 生成一份副本
+- **重命名**：选中已保存场景，点击 ✏ 修改名字
+- **上移 / 下移 / 删除**：调整顺序或删除
+- **在右键菜单中显示默认场景**：勾选后，右键菜单的 Scenes 子菜单中会显示"默认"项
+- **场景胶囊导航栏**：将"场景快捷切换按钮数"设为 1–5，菜单顶部会显示胶囊导航栏，分段显示各场景名称，当前激活的场景高亮显示；点击分段即可切换，菜单保持打开状态
+
+### 交互行为
+
+- **滚轮切换工作区**：勾选"使用鼠标滚轮切换工作区"后，悬停滚动滚轮即可循环切换工作区（默认关闭）
+- **鼠标中键单击动作**：可选择中键点击时执行的动作：
+
+| 选项 | 执行的行为 |
+| --- | --- |
+| `无` | 不执行任何操作 |
+| `显示桌面` | 最小化所有窗口显示桌面，再次触发则恢复 |
+| `显示工作区选择器 (Expo)` | 打开工作区选择器 |
+| `显示窗口选择器 (Scale)` | 打开窗口选择器 |
+| `显示/隐藏桌面图标` | 切换桌面图标的显示与隐藏 |
+
+---
+
+## 💾 场景与未保存修改提醒
+
+场景可以理解为一整套设置的"存档"，保存内容含面板图标、内置项、自定义项、网格选项；**滚轮/中键交互行为是全局设置，不随场景保存**。
+
+场景有三个切换入口：设置窗口 Scenes 页的 **应用选中场景** 按钮、面板右键 Scenes 子菜单、菜单顶部的场景胶囊导航栏。
+
+**未保存修改保护**：切换场景前，工具会将当前设置与激活场景的快照逐项比对。若存在未保存的修改，会弹出确认对话框，提供三个选择：
+
+- **保存并切换**：把当前修改覆盖写回当前激活的场景，然后再切换（仅当存在激活场景时显示）
+- **放弃修改并切换**：不保存，直接应用目标场景
+- **取消**：留在当前状态
+
+> ℹ️ 处于 **Default**（未激活任何具体场景）时，修改没有可写回的目标场景，因此弹窗中不会出现"保存并切换"，只有"放弃修改并切换"和"取消"。需要保留修改请先在 Scenes 页将其"保存为新场景"。
+
+---
+
+## 🧩 使用技巧
+
+- 自定义菜单项支持 **手动添加命令**，不一定非要选择 `.desktop` 文件。例如添加一个"重启"菜单项，一行由三段内容组成：
+
+```
+Name: 重启
+Icon: system-reboot
+Command: cinnamon-session-quit --reboot
+```
 - **一键导入 + 勾选框工作流**：先点击全选按钮导入所有应用，再使用底部的「全选」/「取消全选」按钮批量管理勾选状态，未勾选的不会出现在菜单中，已勾选的自动置顶，非常方便管理大量应用。
 - **搜索过滤**：在自定义菜单项列表的搜索框中输入关键词，可按名称实时过滤，快速定位目标应用。
-- **场景胶囊导航栏**：在全局设置中将"场景快捷切换按钮数"设为 1–5，菜单顶部会显示胶囊导航栏，点击分段即可即时切换场景，菜单保持打开。
+- **场景分区管理**：保存一个"工作"场景只显示办公相关应用；保存一个"娱乐"场景展示游戏和媒体；配合胶囊导航栏一键切换。
 - 网格模式下配合"隐藏内置菜单项"，可以将菜单变成类似 Dock 的应用启动器。
-- 图标输入框支持两种形式：
-  - **系统图标名**（如 `firefox`、`system-shutdown`）
-  - **图片绝对路径**（如 `/usr/share/icons/my-icon.png`）
-- 场景可以理解为一整套设置的"存档"。例如：
-  - 保存一个"工作"场景，只显示办公相关应用；
-  - 保存一个"娱乐"场景，展示游戏和媒体。
-  - 右键点击面板图标 → Scenes → 选择某个场景，即可切换。
+- 图标输入框支持两种形式：**系统图标名**（如 `firefox`、`system-shutdown`）或**图片绝对路径**（如 `/usr/share/icons/my-icon.png`）。
 
 ---
 
-## 🔧 开发信息 | Development Information
+## ⚠️ 限制
 
-- 代码基于 `ShutdownMenuWithIcons@LLOBERA` 重构，网格化代码参考 `Cinnamenu@json`  
-  The code is refactored based on `ShutdownMenuWithIcons@LLOBERA`; the grid-based code refers to `Cinnamenu@json`
-- 扩展了交互功能、自定义菜单项、网格布局与场景预设  
-  Extended with interaction features, custom menu items, grid layout, and scene presets
-- 自定义菜单项和场景预设的 UI 由独立的 Python 组件（`widgets.py`）提供：  
-  - `CustomAppList`：解析 `.desktop` 文件并管理列表，支持按名称搜索过滤  
-  - `SceneManager`：管理场景的保存 / 应用 / 复制 / 重命名 / 排序  
-  - `IconPickerRow`：带预览的图标选择行  
-  The UI for custom menu items and scenes is provided by a standalone Python widget (`widgets.py`):
-  - `CustomAppList`: parse `.desktop` files and manage the list, with name-based search filtering
-  - `SceneManager`: save / apply / duplicate / rename / reorder scenes
-  - `IconPickerRow`: icon chooser row with live preview
-- 许可证：GPLv3  
-  License: GPLv3
+- 仅支持 **Cinnamon 桌面**（Linux Mint 20+ 或同等版本；MATE / Xfce 不可用）。设置界面依赖 GTK3 的 cinnamon-settings。
+- **滚轮切换、中键动作**是全局设置，不参与场景的保存与恢复。
+- **Default 是虚拟场景**：它不写入文件，也不能被"保存并切换"覆盖。
+- **AppImage 图标提取**依赖该 AppImage 自带 `--appimage-extract` 功能，且提取过程会实际运行该 AppImage 文件（仅用于解包）。不支持的 AppImage 无法自动提取图标，需手动指定图标。
+- **系统级安装**（如 `/usr/share/cinnamon/applets/`，目录只读）时，README 渲染产物会写入 `~/.cache/ShutdownMenu-change@yoo/`。
+- 未安装 `python3-markdown` 时，README 渲染使用内置简易转换器，支持的语法为：标题、表格、列表、代码块、粗体、行内代码、链接、引用、分隔线。
+
+---
+
+## 📌 注意事项
+
+- **动态壁纸**：使用动态壁纸（如 Hidamari 等）时，切换"显示/隐藏桌面图标"可能无法正常显示图标，建议在动态壁纸工具中开启"将桌面图标显示在视频之上"之类的选项。
+- **场景文件**：所有场景保存在 `~/.local/share/ShutdownMenu-change@yoo/scenes.json`（文件权限 0600，仅当前用户可读写）。该文件包含你的自定义命令，备份或迁移机器时直接复制即可。
+- **确认弹窗**：切换场景时的"保存并切换"会把当前**全部**场景相关设置覆盖写回激活场景，请注意这不是增量保存。
+- **图标大小建议**：面板图标设为 0（跟随面板大小）可获得与系统图标一致的效果；菜单内图标建议 16–32。
+- **多显示器**：场景切换后菜单会自动重新打开，若菜单在高分屏上尺寸异常，可尝试调整菜单文字/图标大小。
+
+---
+
+## 🔧 开发信息
+
+- 代码基于 `ShutdownMenuWithIcons@LLOBERA` 重构，网格化代码参考 `Cinnamenu@json`
+- 扩展了交互功能、自定义菜单项、网格布局与场景预设
+- 自定义菜单项和场景预设的 UI 由独立的 Python 组件（`widgets.py` 入口，实现在 `settings_widgets/` 包内）提供：
+
+| 模块 | 职责 |
+| --- | --- |
+| `custom_app_list.py`（`CustomAppList`） | 解析 `.desktop` 文件并管理列表，支持按名称搜索过滤 |
+| `scene_manager.py`（`SceneManager`） | 管理场景的保存 / 应用 / 复制 / 重命名 / 排序与未保存修改确认 |
+| `icon_picker.py`（`IconPickerRow`） | 带预览的图标选择行 |
+| `edit_dialog.py`（`EditDialog`） | 添加/编辑对话框，含重名实时检查 |
+| `app_data.py` / `ui_helpers.py` | 共享的场景默认快照、路径与 GTK 辅助函数 |
+| `appimage_utils.py` | 纯函数模块（无 Gtk 依赖），负责 `.desktop` 解析与 AppImage 图标提取 |
+| `readme_button.py`（`ReadmeButton`） | 设置 Help 页的"打开 README"按钮，现场渲染 Markdown 并用默认浏览器打开 |
+
+- 许可证：GPLv3
