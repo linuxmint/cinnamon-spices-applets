@@ -73,10 +73,9 @@ def getFeed(url, username, password):
     credentials = ("%s:%s" % (username, password)).encode('utf-8')
     authorization = base64.b64encode(credentials).decode('ascii')
     request.add_unredirected_header('Authorization', 'Basic ' + authorization)
-    page = urlopen(request)
-    contents = page.read().decode('utf-8')
-    feed=feedparser.parse(contents)
-    return feed
+    with urlopen(request, timeout=15) as page:
+        contents = page.read().decode('utf-8')
+    return feedparser.parse(contents)
 
 def printElemInFeed(feed):
     for elem in feed["entries"]:
