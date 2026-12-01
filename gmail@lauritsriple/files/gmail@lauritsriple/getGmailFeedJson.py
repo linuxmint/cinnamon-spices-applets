@@ -7,9 +7,9 @@ except:
     exit()
 
 try:
-    from urllib.request import FancyURLopener
+    from urllib.request import Request, urlopen
 except:
-    print(json.dumps({"error":"Python can't import FancyURLopener from urllib.request","info":"Search the web or create issue on git"}))
+    print(json.dumps({"error":"Python can't import Request or urlopen from urllib.request","info":"Search the web or create issue on git"}))
     exit()
 
 try:
@@ -26,6 +26,7 @@ except:
 
 import sys
 import time
+import base64
 
 def feedToJson(feed):
     if feed==None:
@@ -67,9 +68,12 @@ def feedToJson(feed):
     result["entries"].reverse()
     return json.dumps(result)
 
-def getFeed(url):
-    opener = FancyURLopener()
-    page = opener.open(url)
+def getFeed(url, username, password):
+    request = Request(url)
+    credentials = ("%s:%s" % (username, password)).encode('utf-8')
+    authorization = base64.b64encode(credentials).decode('ascii')
+    request.add_unredirected_header('Authorization', 'Basic ' + authorization)
+    page = urlopen(request)
     contents = page.read().decode('utf-8')
     feed=feedparser.parse(contents)
     return feed
@@ -90,10 +94,10 @@ def main():
     except:
         print(json.dumps({"error":"Could not get password from keyring","info":"Check settings for applet"}))
         exit()
-    url = 'https://%s:%s@mail.google.com/mail/feed/atom' % (username, password)
+    url = 'https://mail.google.com/mail/feed/atom'
     feed=""
     try:
-        feed=getFeed(url)
+        feed=getFeed(url, username, password)
     except:
         print(json.dumps({"error":"Probably no internet connection. Or python feedparser not installed","info":"Check the readme on github"}))
         exit()
