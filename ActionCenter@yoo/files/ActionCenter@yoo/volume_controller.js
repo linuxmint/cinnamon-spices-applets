@@ -20,6 +20,21 @@ VolumeController.prototype = {
 
         this._connectControlSignals();
         this._reattachOutput();
+        // Cvc 才就绪 → 音量行设回可见（重启时可能被 600ms 延迟检查提前藏掉），
+        // 但仍尊重 show-section-sliders / show-volume 设置开关
+        try {
+            if (applet._volumeItem) {
+                let sliders = true, vol = true;
+                try {
+                    let s = applet._settings;
+                    if (s) {
+                        sliders = !!s.getValue('show-section-sliders');
+                        vol = !!s.getValue('show-volume');
+                    }
+                } catch (e) {}
+                applet._volumeItem.actor.visible = sliders && vol;
+            }
+        } catch (e) {}
     },
 
     // 默认输出切换（插拔耳机/USB 声卡）时重绑；Cinnamon 的 Cvc 信号叫

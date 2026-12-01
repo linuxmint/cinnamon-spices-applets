@@ -3,8 +3,11 @@
         "type": "layout",
         "pages": [
             "page-basic",
+            "page-topbtn",
             "page-toggles",
+            "page-switch-settings",
             "page-context",
+            "page-sections",
             "page-deps"
         ],
         "page-basic": {
@@ -12,17 +15,68 @@
             "title": "Basic",
             "sections": [
                 "sec-icon",
-                "sec-shot",
-                "sec-power",
-                "sec-player",
+                "sec-sect-manager",
                 "sec-smooth"
+            ]
+        },
+        "sec-sect-manager": {
+            "type": "section",
+            "title": "Sections",
+            "keys": [
+                "section-manager"
+            ]
+        },
+        "page-sections": {
+            "type": "page",
+            "title": "Section Settings",
+            "sections": [
+                "sec-sliders",
+                "sec-resource",
+                "sec-notif-extra"
+            ]
+        },
+        "sec-sliders": {
+            "type": "section",
+            "title": "Sliders",
+            "keys": [
+                "show-brightness",
+                "show-volume",
+                "slider-background"
+            ]
+        },
+        "sec-resource": {
+            "type": "section",
+            "title": "Resource Overview",
+            "keys": [
+                "res-cpu",
+                "res-ram",
+                "res-disk",
+                "res-gpu",
+                "res-net",
+                "res-sep",
+                "res-uptime"
+            ]
+        },
+        "sec-notif-extra": {
+            "type": "section",
+            "title": "Notifications",
+            "keys": [
+                "show-notif-clear",
+                "notifcenter-max-height"
             ]
         },
         "page-toggles": {
             "type": "page",
             "title": "Toggle Switches",
             "sections": [
-                "sec-toggles",
+                "sec-toggles"
+            ]
+        },
+        "page-switch-settings": {
+            "type": "page",
+            "title": "Switch Settings",
+            "sections": [
+                "sec-refresh",
                 "sec-theme"
             ]
         },
@@ -32,16 +86,41 @@
             "sections": [
                 "sec-ctx-sound",
                 "sec-ctx-net",
-                "sec-ctx-printer"
+                "sec-ctx-printer",
+                "sec-ctx-notif"
             ]
         },
         "page-deps": {
             "type": "page",
-            "title": "Dependencies",
+            "title": "Notes",
             "sections": [
                 "sec-dep-display",
-                "sec-dep-printer",
-                "sec-dep-system"
+                "sec-dep-system",
+                "sec-dep-readme"
+            ]
+        },
+        "page-topbtn": {
+            "type": "page",
+            "title": "Top Buttons",
+            "sections": [
+                "sec-topbtn-items",
+                "sec-topbtn-submenu",
+                "sec-other"
+            ]
+        },
+        "sec-topbtn-submenu": {
+            "type": "section",
+            "title": "Submenus",
+            "keys": [
+                "submenu-position",
+                "submenu-max-height"
+            ]
+        },
+        "sec-topbtn-items": {
+            "type": "section",
+            "title": "Visible Buttons",
+            "keys": [
+                "topbar-manager"
             ]
         },
         "sec-icon": {
@@ -52,46 +131,40 @@
                 "panel-icon-height"
             ]
         },
-        "sec-shot": {
+        "sec-other": {
             "type": "section",
-            "title": "Screenshot",
+            "title": "Other",
             "keys": [
-                "screenshot-command"
-            ]
-        },
-        "sec-power": {
-            "type": "section",
-            "title": "Power Menu",
-            "keys": [
+                "screenshot-command",
                 "power-mode"
-            ]
-        },
-        "sec-player": {
-            "type": "section",
-            "title": "Player Module",
-            "keys": [
-                "show-player",
-                "player-auto-switch"
             ]
         },
         "sec-toggles": {
             "type": "section",
             "title": "Toggle Switches",
             "keys": [
-                "show-toggle-performance",
-                "show-toggle-nightlight",
-                "show-toggle-darkmode",
-                "show-toggle-airplane"
+                "toggle-icon-mode",
+                "toggle-icon-cols",
+                "toggle-manager"
+            ]
+        },
+        "sec-refresh": {
+            "type": "section",
+            "title": "Refresh Rate",
+            "keys": [
+                "refresh-rate-normal",
+                "refresh-rate-high"
             ]
         },
         "sec-theme": {
             "type": "section",
-            "title": "Dark Style Theme",
+            "title": "Dark Mode",
             "keys": [
                 "dark-gtk-theme",
                 "dark-icon-theme",
                 "dark-cursor-theme",
                 "dark-cinnamon-theme",
+                "use-light-mode",
                 "light-gtk-theme",
                 "light-icon-theme",
                 "light-cursor-theme",
@@ -125,6 +198,13 @@
                 "show-context-printer"
             ]
         },
+        "sec-ctx-notif": {
+            "type": "section",
+            "title": "Notifications",
+            "keys": [
+                "show-context-notif-settings"
+            ]
+        },
         "sec-dep-display": {
             "type": "section",
             "title": "Display Brightness",
@@ -132,18 +212,18 @@
                 "deps-display"
             ]
         },
-        "sec-dep-printer": {
-            "type": "section",
-            "title": "Printer",
-            "keys": [
-                "deps-printer"
-            ]
-        },
         "sec-dep-system": {
             "type": "section",
             "title": "System Tools",
             "keys": [
                 "deps-system"
+            ]
+        },
+        "sec-dep-readme": {
+            "type": "section",
+            "title": "Documentation",
+            "keys": [
+                "open-readme"
             ]
         },
         "sec-smooth": {
@@ -156,9 +236,9 @@
     },
     "panel-icon": {
         "type": "iconfilechooser",
-        "default": "icons/panel-icon-dark.png",
+        "default": "",
         "description": "Panel Icon",
-        "tooltip": "Custom panel icon image"
+        "tooltip": "Leave empty to use the built-in symbolic icon that follows the theme; or pick a custom image file"
     },
     "panel-icon-height": {
         "type": "spinbutton",
@@ -171,7 +251,7 @@
     },
     "screenshot-command": {
         "type": "entry",
-        "default": "gnome-screenshot",
+        "default": "gnome-screenshot --interactive",
         "description": "Screenshot Command",
         "tooltip": "Command to run when clicking the screenshot button"
     },
@@ -180,12 +260,6 @@
         "default": true,
         "description": "Show Player Module",
         "tooltip": "Show/hide the MPRIS media player module"
-    },
-    "player-auto-switch": {
-        "type": "switch",
-        "default": false,
-        "description": "Auto-switch to Playing Player",
-        "tooltip": "Automatically switch to the player that starts playing"
     },
     "show-toggle-performance": {
         "type": "switch",
@@ -200,12 +274,120 @@
     "show-toggle-darkmode": {
         "type": "switch",
         "default": true,
-        "description": "Show Dark Style Toggle"
+        "description": "Show Dark Mode Toggle"
     },
     "show-toggle-airplane": {
         "type": "switch",
         "default": true,
         "description": "Show Airplane Mode Toggle"
+    },
+    "show-toggle-focus": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Do Not Disturb Toggle",
+        "tooltip": "While enabled, notifications no longer pop up banners or play sounds, but are still collected into the notification list."
+    },
+    "focus-mode-active": {
+        "type": "switch",
+        "default": false,
+        "description": "Do Not Disturb state (internal)"
+    },
+    "show-toggle-refresh": {
+        "type": "switch",
+        "default": true,
+        "description": "Show High Refresh Mode Toggle",
+        "tooltip": "Switches the active output between the two rates below. X11 only (xrandr); hidden on Wayland."
+    },
+    "refresh-rate-normal": {
+        "type": "combobox",
+        "default": "60",
+        "description": "Normal Mode",
+        "tooltip": "Target rate for the normal state; the nearest rate actually supported by the current resolution is used",
+        "options": {
+            "50 Hz": "50",
+            "56 Hz": "56",
+            "60 Hz": "60",
+            "70 Hz": "70",
+            "72 Hz": "72",
+            "73 Hz": "73",
+            "75 Hz": "75",
+            "120 Hz": "120",
+            "144 Hz": "144",
+            "165 Hz": "165",
+            "180 Hz": "180"
+        }
+    },
+    "refresh-rate-high": {
+        "type": "combobox",
+        "default": "120",
+        "description": "High Refresh Mode",
+        "tooltip": "Target rate for the high-refresh state; the nearest rate actually supported by the current resolution is used",
+        "options": {
+            "50 Hz": "50",
+            "56 Hz": "56",
+            "60 Hz": "60",
+            "70 Hz": "70",
+            "72 Hz": "72",
+            "73 Hz": "73",
+            "75 Hz": "75",
+            "120 Hz": "120",
+            "144 Hz": "144",
+            "165 Hz": "165",
+            "180 Hz": "180"
+        }
+    },
+    "toggle-icon-mode": {
+        "type": "switch",
+        "default": false,
+        "description": "Icon Button Style",
+        "tooltip": "Show Power Mode, Night Light, Dark Mode, Airplane Mode (plus Do Not Disturb and High Refresh when available) as icon-only buttons stretched evenly across the full row width. Network and Bluetooth keep their wide rows."
+    },
+    "toggle-icon-cols": {
+        "type": "spinbutton",
+        "default": 6,
+        "min": 3,
+        "max": 8,
+        "step": 1,
+        "dependency": "toggle-icon-mode",
+        "description": "Icon Buttons Per Row",
+        "tooltip": "How many icon buttons to fit in one row when Icon Button Style is enabled (3–8)."
+    },
+    "toggle-manager": {
+        "type": "custom",
+        "file": "toggle_manager_widget.py",
+        "widget": "ToggleManager",
+        "description": "Arrange quick toggles"
+    },
+    "toggle-order": {
+        "type": "list",
+        "default": [
+            [
+                "performance"
+            ],
+            [
+                "nightlight"
+            ],
+            [
+                "darkmode"
+            ],
+            [
+                "airplane"
+            ],
+            [
+                "focus"
+            ],
+            [
+                "refresh"
+            ]
+        ],
+        "description": "Quick Toggle Order",
+        "columns": [
+            {
+                "id": "token",
+                "title": "Toggle",
+                "type": "string"
+            }
+        ]
     },
     "power-mode": {
         "type": "switch",
@@ -217,7 +399,7 @@
         "type": "combobox",
         "default": "",
         "description": "GTK Theme (dark mode)",
-        "tooltip": "GTK theme when Dark Style is enabled",
+        "tooltip": "GTK theme when Dark Mode is enabled",
         "options": {
             "(None)": "",
             "Adwaita": "Adwaita",
@@ -299,7 +481,7 @@
         "type": "combobox",
         "default": "",
         "description": "Icon Theme (dark mode)",
-        "tooltip": "Icon theme when Dark Style is enabled",
+        "tooltip": "Icon theme when Dark Mode is enabled",
         "options": {
             "(None)": "",
             "Adwaita": "Adwaita",
@@ -307,6 +489,7 @@
             "Bibata-Modern-Ice": "Bibata-Modern-Ice",
             "Bibata-Original-Classic": "Bibata-Original-Classic",
             "Bibata-Original-Ice": "Bibata-Original-Ice",
+            "Breeze_Snow": "Breeze_Snow",
             "DMZ-Black": "DMZ-Black",
             "DMZ-White": "DMZ-White",
             "GoogleDot-Black": "GoogleDot-Black",
@@ -383,6 +566,9 @@
             "Yaru-sage-dark": "Yaru-sage-dark",
             "Yaru-viridian": "Yaru-viridian",
             "Yaru-viridian-dark": "Yaru-viridian-dark",
+            "breeze": "breeze",
+            "breeze-dark": "breeze-dark",
+            "breeze_cursors": "breeze_cursors",
             "default": "default",
             "ePapirus": "ePapirus",
             "ePapirus-Dark": "ePapirus-Dark",
@@ -395,7 +581,7 @@
         "type": "combobox",
         "default": "",
         "description": "Cursor Theme (dark mode)",
-        "tooltip": "Cursor theme when Dark Style is enabled",
+        "tooltip": "Cursor theme when Dark Mode is enabled",
         "options": {
             "(None)": "",
             "Adwaita": "Adwaita",
@@ -403,25 +589,25 @@
             "Bibata-Modern-Ice": "Bibata-Modern-Ice",
             "Bibata-Original-Classic": "Bibata-Original-Classic",
             "Bibata-Original-Ice": "Bibata-Original-Ice",
+            "Breeze_Snow": "Breeze_Snow",
             "DMZ-Black": "DMZ-Black",
             "DMZ-White": "DMZ-White",
             "GoogleDot-Black": "GoogleDot-Black",
             "GoogleDot-White": "GoogleDot-White",
             "XCursor-Pro-Dark": "XCursor-Pro-Dark",
             "XCursor-Pro-Light": "XCursor-Pro-Light",
-            "Yaru": "Yaru"
+            "Yaru": "Yaru",
+            "breeze_cursors": "breeze_cursors"
         }
     },
     "dark-cinnamon-theme": {
         "type": "combobox",
         "default": "",
         "description": "Desktop Theme (dark mode)",
-        "tooltip": "Cinnamon desktop theme when Dark Style is enabled",
+        "tooltip": "Cinnamon desktop theme when Dark Mode is enabled",
         "options": {
             "(None)": "",
             "Aura-Glass-Dark": "Aura-Glass-Dark",
-            "Eleganse": "Eleganse",
-            "Eleganse-Updated": "Eleganse-Updated",
             "Mint-L": "Mint-L",
             "Mint-L-Aqua": "Mint-L-Aqua",
             "Mint-L-Blue": "Mint-L-Blue",
@@ -484,11 +670,18 @@
             "Orchidea": "Orchidea"
         }
     },
+    "use-light-mode": {
+        "type": "switch",
+        "default": true,
+        "description": "Use Light Mode Themes",
+        "tooltip": "When on, the Dark Mode button switches between the configured dark and light themes. When off, it switches between the dark theme and the theme that was active before entering dark mode."
+    },
     "light-gtk-theme": {
         "type": "combobox",
         "default": "",
         "description": "GTK Theme (light mode)",
-        "tooltip": "GTK theme when Dark Style is disabled",
+        "tooltip": "GTK theme when Dark Mode is disabled",
+        "dependency": "use-light-mode",
         "options": {
             "(None)": "",
             "Adwaita": "Adwaita",
@@ -570,7 +763,8 @@
         "type": "combobox",
         "default": "",
         "description": "Icon Theme (light mode)",
-        "tooltip": "Icon theme when Dark Style is disabled",
+        "tooltip": "Icon theme when Dark Mode is disabled",
+        "dependency": "use-light-mode",
         "options": {
             "(None)": "",
             "Adwaita": "Adwaita",
@@ -578,6 +772,7 @@
             "Bibata-Modern-Ice": "Bibata-Modern-Ice",
             "Bibata-Original-Classic": "Bibata-Original-Classic",
             "Bibata-Original-Ice": "Bibata-Original-Ice",
+            "Breeze_Snow": "Breeze_Snow",
             "DMZ-Black": "DMZ-Black",
             "DMZ-White": "DMZ-White",
             "GoogleDot-Black": "GoogleDot-Black",
@@ -654,6 +849,9 @@
             "Yaru-sage-dark": "Yaru-sage-dark",
             "Yaru-viridian": "Yaru-viridian",
             "Yaru-viridian-dark": "Yaru-viridian-dark",
+            "breeze": "breeze",
+            "breeze-dark": "breeze-dark",
+            "breeze_cursors": "breeze_cursors",
             "default": "default",
             "ePapirus": "ePapirus",
             "ePapirus-Dark": "ePapirus-Dark",
@@ -666,7 +864,8 @@
         "type": "combobox",
         "default": "",
         "description": "Cursor Theme (light mode)",
-        "tooltip": "Cursor theme when Dark Style is disabled",
+        "tooltip": "Cursor theme when Dark Mode is disabled",
+        "dependency": "use-light-mode",
         "options": {
             "(None)": "",
             "Adwaita": "Adwaita",
@@ -674,25 +873,26 @@
             "Bibata-Modern-Ice": "Bibata-Modern-Ice",
             "Bibata-Original-Classic": "Bibata-Original-Classic",
             "Bibata-Original-Ice": "Bibata-Original-Ice",
+            "Breeze_Snow": "Breeze_Snow",
             "DMZ-Black": "DMZ-Black",
             "DMZ-White": "DMZ-White",
             "GoogleDot-Black": "GoogleDot-Black",
             "GoogleDot-White": "GoogleDot-White",
             "XCursor-Pro-Dark": "XCursor-Pro-Dark",
             "XCursor-Pro-Light": "XCursor-Pro-Light",
-            "Yaru": "Yaru"
+            "Yaru": "Yaru",
+            "breeze_cursors": "breeze_cursors"
         }
     },
     "light-cinnamon-theme": {
         "type": "combobox",
         "default": "",
         "description": "Desktop Theme (light mode)",
-        "tooltip": "Cinnamon desktop theme when Dark Style is disabled",
+        "tooltip": "Cinnamon desktop theme when Dark Mode is disabled",
+        "dependency": "use-light-mode",
         "options": {
             "(None)": "",
             "Aura-Glass-Dark": "Aura-Glass-Dark",
-            "Eleganse": "Eleganse",
-            "Eleganse-Updated": "Eleganse-Updated",
             "Mint-L": "Mint-L",
             "Mint-L-Aqua": "Mint-L-Aqua",
             "Mint-L-Blue": "Mint-L-Blue",
@@ -801,17 +1001,342 @@
         "default": true,
         "description": "Show Printer Settings Item"
     },
+    "show-context-notif-settings": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Notification Settings Item"
+    },
+    "show-section-topbar": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Top Bar",
+        "tooltip": "When off, the battery pill, shortcut buttons and power menu are all hidden"
+    },
+    "show-section-sliders": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Sliders"
+    },
+    "show-brightness": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Brightness"
+    },
+    "show-volume": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Volume"
+    },
+    "slider-background": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Slider Background",
+        "tooltip": "Turn off to drop the background highlight and vertical padding, making the two slider rows compact"
+    },
+    "show-section-toggles": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Quick Toggles"
+    },
+    "show-section-resource": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Resource Overview",
+        "tooltip": "CPU, RAM, Disk usage and network rates"
+    },
+    "res-cpu": {
+        "type": "switch",
+        "default": true,
+        "description": "Show CPU"
+    },
+    "res-ram": {
+        "type": "switch",
+        "default": true,
+        "description": "Show RAM"
+    },
+    "res-disk": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Disk"
+    },
+    "res-gpu": {
+        "type": "switch",
+        "default": true,
+        "description": "Show GPU"
+    },
+    "res-net": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Network"
+    },
+    "res-sep": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Separator"
+    },
+    "res-uptime": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Uptime"
+    },
+    "section-manager": {
+        "type": "custom",
+        "file": "section_manager.py",
+        "widget": "SectionManager",
+        "description": "Arrange menu sections"
+    },
+    "notifcenter-max-height": {
+        "type": "spinbutton",
+        "default": 200,
+        "min": 120,
+        "max": 600,
+        "step": 10,
+        "description": "Notification Center Max Height (px)",
+        "tooltip": "Notification cards scroll inside this height"
+    },
+    "show-notif-clear": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Clear Button (Notification Center)"
+    },
+    "order-topbar": {
+        "type": "spinbutton",
+        "default": 1,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "order-player": {
+        "type": "spinbutton",
+        "default": 2,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "order-sliders": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "order-resource": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "order-toggles": {
+        "type": "spinbutton",
+        "default": 4,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "order-notif": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "topbar-manager": {
+        "type": "custom",
+        "file": "topbar_manager.py",
+        "widget": "TopbarManager",
+        "description": "Arrange top bar buttons"
+    },
+    "custom-buttons": {
+        "type": "list",
+        "default": [],
+        "description": "Custom Buttons",
+        "columns": [
+            {
+                "id": "uid",
+                "title": "ID",
+                "type": "string"
+            },
+            {
+                "id": "name",
+                "title": "Name",
+                "type": "string"
+            },
+            {
+                "id": "icon",
+                "title": "Icon (name or path)",
+                "type": "string"
+            },
+            {
+                "id": "command",
+                "title": "Command",
+                "type": "string"
+            },
+            {
+                "id": "show",
+                "title": "Show",
+                "type": "boolean",
+                "default": true
+            }
+        ]
+    },
+    "topbar-order": {
+        "type": "list",
+        "default": [
+            [
+                "notifications"
+            ],
+            [
+                "removable"
+            ],
+            [
+                "favorites"
+            ],
+            [
+                "screenshot"
+            ],
+            [
+                "colorpicker"
+            ],
+            [
+                "spacer"
+            ],
+            [
+                "lock"
+            ],
+            [
+                "power"
+            ]
+        ],
+        "description": "Top Bar Button Order",
+        "columns": [
+            {
+                "id": "token",
+                "title": "Button",
+                "type": "string"
+            }
+        ]
+    },
+    "submenu-position": {
+        "type": "combobox",
+        "default": "below",
+        "description": "Submenu Position",
+        "tooltip": "Whether inline submenus open below or above the top bar buttons",
+        "options": {
+            "Below buttons": "below",
+            "Above buttons": "above"
+        }
+    },
+    "submenu-max-height": {
+        "type": "spinbutton",
+        "default": 200,
+        "min": 120,
+        "max": 600,
+        "step": 10,
+        "description": "Submenu Max Height (px)",
+        "tooltip": "Variable options scroll inside this height"
+    },
+    "show-topbtn-notifications": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Notifications Button"
+    },
+    "show-notif-section": {
+        "type": "switch",
+        "default": false,
+        "description": "Use Notification Center",
+        "tooltip": "Phone-style notification list placed by Order below"
+    },
+    "show-topbtn-removable": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Removable Drives Button"
+    },
+    "show-topbtn-favorites": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Favorites Button"
+    },
+    "show-topbtn-screenshot": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Screenshot Button"
+    },
+    "show-topbtn-colorpicker": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Color Picker (X11) Button"
+    },
+    "show-topbtn-settings": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Settings Button"
+    },
+    "show-topbtn-lock": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Lock Button"
+    },
+    "show-topbtn-power": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Power Button"
+    },
+    "show-topbtn-battery": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Battery Button"
+    },
+    "show-topbtn-spacer": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Flexible Space"
+    },
+    "show-topbtn-neofetch": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Neofetch Button"
+    },
+    "show-topbtn-recent": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Recent Files Button"
+    },
+    "show-topbtn-updates": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Update Manager Button"
+    },
+    "has-battery": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Internal: battery detected (do not edit)"
+    },
     "deps-display": {
         "type": "label",
-        "description": "Built-in display brightness prefers the system backlight service (CSD Screen D-Bus, no extra package needed), falling back to brightnessctl. External monitors need ddcutil. If none is available, the brightness slider is hidden automatically.\n\nsudo apt install brightnessctl ddcutil\n\nNOTE: ddcutil needs i2c access. After installing, run: sudo usermod -aG i2c $USER\nand log out and back in."
-    },
-    "deps-printer": {
-        "type": "label",
-        "description": "The Printer Settings context menu item opens system-config-printer.\n\nsudo apt install system-config-printer"
+        "description": "Built-in display uses the system backlight service (CSD D-Bus) first, falling back to brightnessctl. External monitors need ddcutil (after install: sudo usermod -aG i2c $USER, then re-login). The brightness slider hides automatically when no backend is available."
     },
     "deps-system": {
         "type": "label",
-        "description": "Network (nmcli/NM D-Bus), Bluetooth (bluetoothctl/BlueZ D-Bus), Power Mode (powerprofilesctl), battery (UPower D-Bus) and the default screenshot command (gnome-screenshot) are preinstalled on Linux Mint. Status updates are event-driven via system D-Bus signals. If a toggle appears disabled, install the missing tool:\n\nsudo apt install network-manager bluez rfkill power-profiles-daemon gnome-screenshot"
+        "description": "Network (nmcli), Bluetooth (bluetoothctl), Power Mode (powerprofilesctl), battery (UPower) and the default screenshot command (gnome-screenshot) all use tools built into the system. Status updates are event-driven via system D-Bus signals."
+    },
+    "open-readme": {
+        "type": "custom",
+        "file": "readme_button.py",
+        "widget": "ReadmeButton",
+        "description": "Open the formatted project documentation (README) in your web browser"
     },
     "smooth-animation": {
         "type": "switch",
@@ -823,7 +1348,7 @@
         "type": "switch",
         "default": false,
         "description": "Show Output Selector With Single Device",
-        "tooltip": "Still show the output device submenu when only one device exists",
+        "tooltip": "Show the output device submenu when only one device exists",
         "dependency": "show-context-sound"
     }
 }

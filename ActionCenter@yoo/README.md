@@ -1,295 +1,366 @@
 # ActionCenter
 
-> **一个功能齐全的 Cinnamon 面板快捷设置中心**
+> 一个功能齐全的 Cinnamon 面板快捷设置中心
 
-[![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Cinnamon](https://img.shields.io/badge/Cinnamon-5.4%2B-green.svg)](https://github.com/linuxmint/Cinnamon)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![Cinnamon](https://img.shields.io/badge/Cinnamon-5.4%E2%80%936.8-blue.svg)](https://cinnamon-spices.linuxmint.com/)
+[![Version](https://img.shields.io/badge/version-1.3.0-green.svg)](metadata.json)
 
----
-
-## 目录
-
-- [功能特性](#功能特性)
-- [配置说明](#配置说明)
-- [模块说明](#模块说明)
-- [依赖说明](#依赖说明)
+[English](README.en.md)
 
 ---
 
-## 功能特性
+## 📑 目录
 
-**ActionCenter** 是一款为 Linux Mint / Cinnamon 桌面环境设计的综合面板小程序，将多个系统控制模块整合到一个统一的弹出菜单中，让你无需打开多个设置窗口即可快速管理系统。
-
-### 核心模块
-
-| 模块 | 功能描述 |
-|------|---------|
-| 🎵 媒体播放器控制 | 基于 MPRIS 协议监听系统媒体播放器，支持切歌/暂停/上一首/进度拖拽，显示专辑封面、歌曲名、艺术家信息 |
-| 🔆 亮度调节 | 内屏优先系统背光服务（CSD Screen D-Bus，免安装），失败回退 `brightnessctl`，外屏用 `ddcutil`；写后回读校验，未生效自动换后端；三者皆无则滑块自动隐藏 |
-| 🔊 音量控制 | 基于 `Cvc MixerControl` 的音量调节与静音切换 |
-| 🔘 快捷开关 | 网络、蓝牙、性能模式、夜间模式、深色主题、飞行模式一键开关 |
-| ⚡ 电源菜单 | 关机 / 重启 / 注销 / 挂起，支持系统对话框模式 |
-| 🎨 主题切换 | 深色/浅色模式一键切换，支持 GTK 主题、图标主题、光标主题分别配置 |
-| 📋 右键菜单 | 右键面板图标弹出快捷菜单：声音控制、静音、输出设备选择、网络连接管理、打印机设置 |
-| 📊 系统状态 | 电池（UPower）、网络（NM）、蓝牙（BlueZ）、主题（gsettings）走系统信号事件驱动即时更新，12 秒轮询只当兜底 |
+- [💡 简介](#-简介)
+- [✨ 功能特性](#-功能特性)
+- [📖 使用说明](#-使用说明)
+- [⚙️ 配置说明](#-配置说明)
+- [🧩 模块说明](#-模块说明)
+- [📦 依赖说明](#-依赖说明)
+- [⚠️ 功能限制与已知问题](#-功能限制与已知问题)
+- [📄 许可证](#-许可证)
 
 ---
 
-## 配置说明
+## 💡 简介
 
-右键面板图标 → **设置**，可配置以下四个页面：
+ActionCenter 是一个仿 Ubuntu 风格「快捷设置」面板的 Cinnamon Applet。点击面板图标即可
+弹出快捷面板，主菜单聚合媒体播放、音量与亮度滑块、网络/蓝牙状态、系统开关、资源概览、
+通知中心与电池状态；顶栏提供电源菜单按钮，右键面板图标可打开网络与声音的完整菜单。
 
-### 基础设置
+- **左键**面板图标 → 快捷设置主菜单
+- **右键**面板图标 → 声音输出/输入设备、有线/无线/WWAN 开关与 Wi-Fi 列表
+- 所有状态（网络、蓝牙、电池、播放器、音量、亮度）持续刷新，事件驱动优先、轮询兜底
 
-| 设置项 | 说明 |
-|--------|------|
-| 面板图标 | 自定义面板图标图片 |
-| 面板图标高度 | 图标高度（像素），0 表示自动匹配面板 |
-| 截图命令 | 点击截图按钮时执行的命令（默认 `gnome-screenshot`） |
-| 电源模式 | 开启后使用系统对话框进行关机/重启等操作 |
-| 显示播放器模块 | 显示/隐藏媒体播放器控制模块 |
-| 自动切换播放器 | 自动切换到正在播放的播放器 |
-| 启用动画效果 | 子菜单展开/收起的平滑动画，低端机器可关 |
+当前版本 **1.3.0**，适配 Cinnamon 5.4–6.8。
 
-### 快捷开关
+---
 
-| 设置项 | 说明 |
-|--------|------|
-| 显示性能模式开关 | 显示/隐藏性能模式开关 |
-| 显示夜间模式开关 | 显示/隐藏夜间模式开关 |
-| 显示深色主题开关 | 显示/隐藏深色主题开关 |
-| 显示飞行模式开关 | 显示/隐藏飞行模式开关 |
-| 深色 GTK 主题 | 深色模式下使用的 GTK 主题 |
-| 深色图标主题 | 深色模式下使用的图标主题 |
-| 深色光标主题 | 深色模式下使用的光标主题 |
-| 深色桌面主题 | 深色模式下使用的 Cinnamon 桌面主题（开关跟随切换） |
-| 浅色 GTK 主题 | 浅色模式下使用的 GTK 主题 |
-| 浅色图标主题 | 浅色模式下使用的图标主题 |
-| 浅色光标主题 | 浅色模式下使用的光标主题 |
-| 浅色桌面主题 | 浅色模式下使用的 Cinnamon 桌面主题（开关跟随切换） |
+## ✨ 功能特性
 
-### 右键菜单
-
-| 设置项 | 说明 |
-|--------|------|
-| 显示声音控制 | 右键菜单中显示音量控制 |
-| 显示输出静音开关 | 右键菜单中显示输出静音开关 |
-| 显示输入静音开关 | 右键菜单中显示输入静音开关 |
-| 单设备时也显示输出选择器 | 只有一个输出设备时仍显示输出设备子菜单（多设备时必显） |
-| 显示网络连接 | 右键菜单中显示网络连接选项 |
-| 显示有线网络 | 右键菜单中显示有线网络选项 |
-| 显示无线网络 | 右键菜单中显示无线网络扫描与连接 |
-| 显示移动网络 | 右键菜单中显示移动网络（WWAN）选项 |
-| 显示打印机设置项 | 右键菜单中显示打印机设置（打开 `system-config-printer`） |
-
-### 依赖说明页
-
-新增 **Dependencies** 页面，用 label 形式列出本工具所需的外部依赖及安装命令，无需记忆：
-
-| 分区 | 内容 |
+| 功能 | 说明 |
 |------|------|
-| 显示器亮度 | 内屏优先 CSD（免安装）、回退 brightnessctl，外屏 ddcutil 说明、`apt` 安装命令及 ddcutil 的 i2c 用户组注意事项 |
-| 打印机 | `system-config-printer` 说明及安装命令 |
-| 系统工具 | `nmcli`/NM D-Bus、`bluez`/BlueZ D-Bus、`rfkill`、`power-profiles-daemon`、`gnome-screenshot`（Mint 预装，状态走 D-Bus 信号事件驱动，开关变灰时按需补装） |
+| 🎵 媒体播放控制 | 封面、标题、艺术家、可点击进度条；播放/暂停、上一曲/下一曲、播放器选择器 |
+| 🔊 音量控制 | 主输出音量滑块，静音状态感知，图标随音量变化；点击图标切换静音 |
+| ☀️ 亮度控制（三后端） | 内屏优先 CSD D-Bus → brightnessctl 兜底，外屏 ddcutil；多显示器二级菜单 |
+| 🌐 网络与蓝牙 | 状态行显示连接状态与信号强度；点击开关 Wi-Fi/蓝牙，右侧箭头进设置页 |
+| 🎛️ 系统开关网格 | 性能模式、夜灯、深色模式、飞行模式；可选勿扰模式、高刷模式（X11） |
+| ⏻ 电源菜单 | 两种模式：系统关机对话框 / 完整模式（挂起、切换用户、注销、重启、关机） |
+| 🎨 深浅色主题适配 | 读取 GTK、图标、光标、Cinnamon 四类主题实测深浅色，菜单自动换肤 |
+| 📊 资源概览 | CPU、内存、磁盘、GPU、网速、开机时长；低调悬浮窗可独立常驻桌面 |
+| 🔔 通知中心 | 通知按钮展开紧凑列表，或切换为常驻版块内的卡片式通知中心；支持清空 |
+| 🔝 顶栏按钮 | 电池、截图、锁屏、设置、可移动磁盘、收藏、取色、分隔符、自定义命令 |
+| 🖼️ 面板图标三形态 | 跟随主题着色（tint）/ 系统图标名 / 自定义图片文件 |
+| 🗂️ 版块排序 | 六个版块自由显示/隐藏与排序，无需重启 Cinnamon |
+| 🌈 屏幕取色 | 全屏取色并复制色值，X11 专属，Wayland 下自动隐藏入口 |
+| 💾 可移动磁盘 | 列出已挂载的可移动磁盘，一键在文件管理器中打开或弹出 |
+| ⭐ 收藏应用 | XApp 收藏列表一键启动 |
+| 1️⃣ 单实例 | `max-instances: 1`，不会出现多个面板重叠 |
 
 ---
 
-## 模块说明
+## 📖 使用说明
 
-### MPRIS 媒体播放器控制
+### 🖥️ 面板与主菜单
 
-通过后台 Python 守护进程（`mpris_monitor.py`）监听 D-Bus MPRIS 事件，维护所有已连接播放器的状态。Applet 通过读取 JSON 状态文件和写入命令文件与守护进程通信，实现播放器控制。
+点击面板图标打开主菜单。菜单内容从上到下依次为（可在设置中排序或隐藏）：
 
-**支持的操作：**
+1. **顶栏按钮行**：快捷开关图标（电池、截图、锁屏、设置、通知、磁盘、收藏等）
+2. **媒体播放器**：当前活跃播放器（无播放器时整块隐藏）
+3. **音量 / 亮度滑块**：亮度图标可点开多显示器二级菜单
+4. **资源概览**（默认关闭）：CPU / 内存 / 磁盘 / GPU / 网速 / 开机时长
+5. **状态与开关**：网络行、蓝牙行、开关网格（默认四宫格，可启用勿扰模式与高刷模式）
+6. **通知**：顶栏通知按钮展开紧凑列表，或通知中心版块内的卡片列表
 
-- ⏯ 播放/暂停
-- ⏭ 下一首
-- ⏮ 上一首
+电池按钮点击会打开 Cinnamon 电源设置；顶栏的齿轮按钮进入 Applet 设置（默认隐藏），
+右键面板图标则打开声音/网络/打印机/通知设置菜单。
 
-### 亮度控制
+### 🎵 媒体控制
 
-内屏优先 `org.cinnamon.SettingsDaemon.Power.Screen` D-Bus（免 root、走系统背光驱动），失败回退 `brightnessctl`；外接显示器用 `ddcutil`。支持多显示器检测和主显示器自动识别，写后回读校验、未生效自动换后端（最多一次，不打乒乓）。
+- 通过 Python 守护进程（`scripts/mpris_monitor.py`）经 MPRIS 读取播放器状态，写入
+  `~/.cache/ActionCenter@yoo/players.json`，Applet 只读缓存文件，进程间不直连 D-Bus
+- 支持多个播放器：点击播放器选择器的标题行展开列表，切换当前控制目标
+- 进度条点击可跳转播放位置；封面从播放器提供的 URL 下载并缓存
+- 播放器退出或超过 12 秒无心跳时自动隐藏模块；守护进程异常退出后会自动重新拉起
+  （连续失败 5 次则放弃，直到 Applet 重载）
 
-### 主题切换
+### 🔊 音量与亮度
 
-通过修改 `gsettings` 中的 `gtk-theme`、`icon-theme`、`cursor-theme` 实现主题切换。支持分别配置深色和浅色两套主题方案。
+- **音量**：拖动滑块即时生效，静音时图标显示为静音；点击图标切换静音
+- **亮度**：拖动 250ms 防抖合并写入；内屏按 CSD → brightnessctl 顺序自动降级，
+  CSD 写入后回读校验，未生效自动换后端；外屏使用 ddcutil
+- 亮度图标点击展开二级菜单，逐一调节每台显示器；无可用后端时整行自动隐藏
+- 外屏 ddcutil 在部分固件上会挂起：读操作 3 秒超时，失败后本会话不再尝试该显示器
+  （使用缓存值），避免每次开菜单都卡顿
 
-### 电源菜单
+### 🌐 网络与蓝牙
 
-支持两种模式：
+- 网络行显示 Wi-Fi/有线连接状态与信号强度；已连 Wi-Fi 时标题直接显示网络名
+  （如 “MyHome_5G”，过长结尾省略），状态行显示“已连接 · 信号：80%”；点击整行开关
+  Wi-Fi，点击右侧箭头打开网络设置
+- 蓝牙行显示开关与连接状态；已连接设备时标题直接显示设备名（如 “耳机”，过长结尾
+  省略），设备上报电量时状态行显示“已连接 · 电量：60%”；点击整行开关蓝牙，点击
+  右侧箭头打开蓝牙设置
+- 在面板图标的右键菜单中打开 Wi-Fi 列表，可重新扫描并连接附近网络；需要密码的
+  网络会转到 Cinnamon 网络设置界面完成认证
+- 系统缺少 `nmcli` / `bluetoothctl` 时对应行降级提示，不会静默失败
 
-- **系统对话框模式**：调用 `cinnamon-session-quit` 弹出系统确认对话框
-- **直接执行模式**：直接调用 `systemctl` 执行关机/重启/注销/挂起
+### 📊 资源概览
 
----
+默认关闭，可在「设置 → 基础设置 → 版块排序」中开启。开启后：
 
-## 依赖说明
+- 仅当主菜单打开时轮询（CPU/内存/网络 2 秒、磁盘 30 秒、开机时长 1 秒），菜单关闭即停止
+- GPU 行仅在有 AMD（sysfs）或 NVIDIA（`nvidia-smi`）后端时显示，Intel 核显不支持
+- 点击版块右侧的图表按钮打开独立悬浮窗（独立 GTK 进程，原生标题栏，可拖动、关闭）
 
-### 运行时依赖
+### 🔔 通知中心
 
-- **Cinnamon 5.4+**
-- **Python 3**（用于 MPRIS 守护进程）
-- **brightnessctl** 或 **ddcutil**（内屏优先系统 CSD 背光服务，免安装；三者皆无则亮度滑块自动隐藏；ddcutil 还需 `sudo usermod -aG i2c $USER` 并重登）
-- **nmcli** / NM D-Bus（网络连接管理与事件）
-- **bluez / rfkill**（蓝牙）、**power-profiles-daemon**（性能模式）、UPower D-Bus（电池，均为事件驱动）
-- **gnome-screenshot** 或其他截图工具（截图功能）
-- **system-config-printer**（右键菜单打印机设置项）
-- **curl**（媒体封面下载）
+通知数据来自 Cinnamon 的 MessageTray。默认通过顶栏的通知按钮查看：点击展开紧凑列表
+（最新在前，标题 + 正文），可逐条清除、全部清除或跳转通知设置。
 
-### Python 依赖
+在「基础设置 → 版块排序」中把通知版块切换为**通知中心模式**后，通知会以卡片形式常驻
+主菜单版块内；「版块设置 → 通知」可控制「清除全部」按钮与列表最大高度。
 
-- `dbus-python` — D-Bus 通信
-- `PyGObject` — GLib 主循环绑定
+### 🌈 屏幕取色（X11）
 
-### 可选依赖
+点击顶栏取色按钮进入取色模式，鼠标变为十字，点击任意位置复制色值到剪贴板：
 
-- `cinnamon-session-quit` — 用于系统对话框模式的电源管理
+- `Esc` 取消；取色过程中再次点击取色按钮也会取消并重新开始
+- 若鼠标被其他程序独占，会提示「另一个应用正在占用鼠标」，不会静默卡住
+- 仅支持 X11（Wayland 会话下按钮自动隐藏）
 
----
+### 💾 可移动磁盘与收藏
 
-## ActionCenter
+- 可移动磁盘：列出已挂载的可移动设备，点击在文件管理器中打开，右侧按钮弹出；
+  无设备时显示「无可移动磁盘」，并提供「打开文件管理器」入口
+- 收藏：读取 XApp 收藏的应用列表，点击直接启动
 
-> **An all-in-one Quick Settings panel for Cinnamon desktop**
+### ⭐ 自定义按钮
 
-[![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Cinnamon](https://img.shields.io/badge/Cinnamon-5.4%2B-green.svg)](https://github.com/linuxmint/Cinnamon)
+在「设置 → 顶栏按钮」中添加自定义命令按钮（最多 8 个槽位）：
 
----
+- 名称与图标可自定义，图标可为主题图标名或绝对路径图片
+- 命令通过 `sh -c` 执行，支持参数与管道，请自行确保命令安全
+- 可随时编辑或删除
 
-## Table of Contents
+### 🗂️ 版块排序
 
-- [Features](#features)
-- [Configuration](#configuration)
-- [Module Details](#module-details)
-- [Dependencies](#dependencies)
-
----
-
-## Features
-
-**ActionCenter** is a comprehensive panel applet for the Linux Mint / Cinnamon desktop environment that integrates multiple system control modules into a single unified popup menu, allowing you to quickly manage your system without opening multiple settings windows.
-
-### Core Modules
-
-| Module | Description |
-|--------|-------------|
-| 🎵 Media Player Control | MPRIS protocol-based media player control — play/pause/next/previous/seek, album art display, track info |
-| 🔆 Brightness Control | Built-in display prefers the system backlight service (CSD Screen D-Bus, nothing to install), falls back to `brightnessctl`, external monitors use `ddcutil` (write-only: no read-back for VCP writes); built-in writes are verified by read-back with automatic backend fallback; slider auto-hides when nothing is available |
-| 🔊 Volume Control | Volume adjustment and mute toggle via `Cvc MixerControl` |
-| 🔘 Quick Toggles | One-click toggles for network, Bluetooth, performance mode, night light, dark mode, airplane mode |
-| ⚡ Power Menu | Shutdown / reboot / logoff / suspend, with system dialog mode support |
-| 🎨 Theme Switcher | One-click dark/light mode switching with separate GTK, icon, and cursor theme configuration |
-| 📋 Context Menu | Right-click popup menu with sound controls, mute button, output device selector, network management, and printer settings |
-| 📊 System Status | Battery (UPower), network (NM), Bluetooth (BlueZ) and theme (gsettings) update instantly via system signals, 12-second polling kept as backstop |
-
----
-
-## Configuration
-
-Right-click the panel icon → **Settings** to configure four pages:
-
-### Basic Settings
-
-| Setting | Description |
-|---------|-------------|
-| Panel Icon | Custom panel icon image |
-| Panel Icon Height | Icon height in pixels, 0 = auto-match panel size |
-| Screenshot Command | Command to run when clicking the screenshot button (default: `gnome-screenshot`) |
-| Power Mode | Use system dialog for shutdown/reboot operations |
-| Show Player Module | Show/hide the media player control module |
-| Auto-switch Player | Automatically switch to the player that is currently playing |
-| Enable Animation Effects | Smooth submenu expand/collapse animations, turn off on low-end machines |
-
-### Toggle Switches
-
-| Setting | Description |
-|---------|-------------|
-| Show Performance Mode Toggle | Show/hide performance mode toggle |
-| Show Night Light Toggle | Show/hide night light toggle |
-| Show Dark Mode Toggle | Show/hide dark mode toggle |
-| Show Airplane Mode Toggle | Show/hide airplane mode toggle |
-| Dark GTK Theme | GTK theme used when dark mode is enabled |
-| Dark Icon Theme | Icon theme used when dark mode is enabled |
-| Dark Cursor Theme | Cursor theme used when dark mode is enabled |
-| Dark Desktop Theme | Cinnamon desktop theme used when dark mode is enabled (toggle follows) |
-| Light GTK Theme | GTK theme used when dark mode is disabled |
-| Light Icon Theme | Icon theme used when dark mode is disabled |
-| Light Cursor Theme | Cursor theme used when dark mode is disabled |
-| Light Desktop Theme | Cinnamon desktop theme used when dark mode is disabled (toggle follows) |
-
-### Context Menu
-
-| Setting | Description |
-|---------|-------------|
-| Show Sound Control | Show volume control in context menu |
-| Show Output Mute Switch | Show output mute switch in context menu |
-| Show Input Mute Switch | Show input mute switch in context menu |
-| Show Output Selector With Single Device | Still show the output device submenu with a single device (always shown with multiple) |
-| Show Network Connection | Show network connection options in context menu |
-| Show Wired Network | Show wired network options in context menu |
-| Show Wireless Network | Show wireless network scan and connect in context menu |
-| Show WWAN | Show mobile network (WWAN) options in context menu |
-| Show Printer Settings Item | Show printer settings in context menu (opens `system-config-printer`) |
-
-### Dependencies Page
-
-The **Dependencies** page lists required external tools and their install commands as labels, so you don't have to remember them:
-
-| Section | Content |
-|---------|---------|
-| Display Brightness | Built-in display prefers CSD (nothing to install), falls back to brightnessctl, external uses ddcutil; `apt` install command and the ddcutil i2c group requirement |
-| Printer | `system-config-printer` notes and install command |
-| System Tools | `nmcli`/NM D-Bus, `bluez`/BlueZ D-Bus, `rfkill`, `power-profiles-daemon`, `gnome-screenshot` (preinstalled on Mint, status is event-driven via D-Bus signals, install if a toggle appears disabled) |
+「设置 → 基础设置 → 版块排序」中可对六个版块（顶栏、播放器、滑块、资源、开关、
+通知）启用/停用并调整顺序，保存后无需重启 Cinnamon，下次打开菜单即生效。
 
 ---
 
-## Module Details
+## ⚙️ 配置说明
 
-### MPRIS Media Player Control
+设置窗口分为 7 个页面：
 
-Uses a background Python daemon (`mpris_monitor.py`) to listen to D-Bus MPRIS events and maintain state for all connected players. The applet communicates with the daemon via JSON state files and command files.
+### 🧰 基础设置（Basic）
 
-**Supported operations:**
+| 选项 | 说明 | 默认值 |
+|------|------|--------|
+| 面板图标 | 留空跟随主题着色；可填系统图标名或图片绝对路径 | 空 |
+| 面板图标高度 | 图标高度（像素），0 表示自动 | 0 |
+| 版块排序 | 六个版块的显示开关与顺序 | 全部默认顺序 |
+| 启用动画效果 | 二级菜单展开/收起动画 | 开启 |
 
-- ⏯ Play/Pause
-- ⏭ Next
-- ⏮ Previous
+### 🔝 顶栏按钮（Top Buttons）
 
-### Brightness Control
+| 选项 | 说明 | 默认值 |
+|------|------|--------|
+| 顶栏按钮管理 | 左右两栏管理启用按钮顺序、增删自定义命令 | 见下 |
+| 子菜单显示位置 | 内联二级菜单在顶栏按钮下方（顶部面板）或上方（底部面板）展开 | 下方 |
+| 子菜单最大高度 | 内联二级菜单最大高度（120–600 像素） | 200 |
+| 截图命令 | 点击截图按钮时执行的命令 | `gnome-screenshot --interactive` |
+| 电源模式 | 开启：使用系统关机对话框；关闭：完整电源菜单 | 关闭 |
 
-Built-in display prefers the `org.cinnamon.SettingsDaemon.Power.Screen` D-Bus service (no root needed, system backlight driver), falling back to `brightnessctl`; external monitors use `ddcutil`. Multi-monitor detection with primary display auto-identification; writes are verified by read-back with automatic one-time backend fallback.
+默认启用的顶栏按钮（按默认顺序）：通知、可移动磁盘、收藏、截图、分隔符、锁屏、电源；
+默认隐藏：电池、设置、取色。按钮槽位上限 8 个（分隔符不占槽位，电池占 2 个）。
 
-### Theme Switcher
+### 🎛️ 快捷开关（Toggle Switches）
 
-Switches themes by modifying `gsettings` for `gtk-theme`, `icon-theme`, and `cursor-theme`. Supports separate dark and light theme schemes.
+| 选项 | 说明 | 默认值 |
+|------|------|--------|
+| 图标按钮样式 | 性能/夜灯/深色/飞行（含可用的勿扰、高刷）改为仅图标的长方形按钮，一行最多六个、均分整行宽度；网络与蓝牙保持整行样式 | 关闭 |
+| 显示性能模式开关 | 夜灯/深色/性能/飞行四宫格中的性能开关 | 开启 |
+| 显示夜灯开关 | 同上 | 开启 |
+| 显示深色模式开关 | 同上 | 开启 |
+| 显示飞行模式开关 | 同上 | 开启 |
+| 显示勿扰模式开关 | 开启后通知不弹横幅、不响提示音，但仍收录进通知列表 | 开启 |
+| 显示高刷模式开关 | 在「普通模式/高刷模式」两档刷新率间切换当前活动输出（仅 X11） | 开启 |
 
-### Power Menu
+### 🔧 开关设置（Switch Settings）
 
-Two modes available:
+| 选项 | 说明 | 默认值 |
+|------|------|--------|
+| 普通模式 | 普通状态的目标刷新率（下拉项按显示器实际支持的档位生成） | 60 Hz |
+| 高刷模式 | 高刷状态的目标刷新率（同上） | 120 Hz |
+| GTK 浅色主题 / GTK 深色主题 | 深色模式切换时使用的两套 GTK 主题 | 空（自动） |
+| 图标浅色主题 / 图标深色主题 | 同上（图标主题） | 空（自动） |
+| 光标浅色主题 / 光标深色主题 | 同上（光标主题） | 空（自动） |
+| Cinnamon 浅色主题 / Cinnamon 深色主题 | 同上（Cinnamon 主题） | 空（自动） |
 
-- **System Dialog Mode**: Uses `cinnamon-session-quit` to show system confirmation dialog
-- **Direct Execution Mode**: Directly calls `systemctl` for shutdown/reboot/logoff/suspend
+主题留空时自动适配当前系统主题；填写的主题名需与「主题」设置中的名称一致。
+
+### 🖱️ 右键菜单（Context Menu）
+
+| 选项 | 说明 | 默认值 |
+|------|------|--------|
+| 显示声音菜单 | 右键菜单中的输出/输入设备列表 | 开启 |
+| 显示静音输出 / 显示静音输入 | 声音菜单中的静音勾选项 | 关闭 |
+| 只显示当前输出设备 | 仅有一个输出设备时也显示设备选择器 | 关闭 |
+| 显示网络菜单 | 右键菜单中的网络开关与 Wi-Fi 列表 | 开启 |
+| 显示有线 / 显示无线 | 网络菜单中的对应开关 | 开启 |
+| 显示 WWAN 开关 | 移动宽带开关（设备不存在时自动禁用） | 关闭 |
+| 显示打印机菜单 | 右键菜单中的打印机入口 | 开启 |
+| 显示通知设置 | 右键菜单中的通知设置入口 | 开启 |
+
+### 🧩 版块设置（Section Settings）
+
+| 选项 | 说明 | 默认值 |
+|------|------|--------|
+| 显示亮度滑块 / 显示音量滑块 | 控制滑块版块内的两行 | 开启 |
+| 显示滑块背景 | 关闭后去掉滑块背景高亮与上下留白，两行滑块更紧凑 | 开启 |
+| 资源：CPU / 内存 / 磁盘 / GPU / 网速 | 资源概览中各行的显示开关 | 开启 |
+| 资源：分隔线 / 开机时长 | 资源概览中的分隔线与开机时长行 | 开启 |
+| 清空按钮 | 通知版块显示「清除全部」按钮（开启通知中心时有效） | 关闭 |
+| 通知中心最大高度 | 通知版块高度上限（120–600 像素） | 200 |
+
+> 版块总开关（`显示资源概览`、`通知中心模式`、`显示播放器` 等）在「基础设置 → 版块排序」中管理。
+
+### 📝 说明页（Notes）
+
+分「显示亮度」「打印机」「系统工具」三节列出各项依赖说明，并提供「打开 README」按钮
+（在浏览器中渲染打开本文档，中英文两版互链）。
 
 ---
 
-## Dependencies
+## 🧩 模块说明
 
-### Runtime Dependencies
+| 模块 | 职责 |
+|------|------|
+| `applet.js` | 编排入口：模块装配、设置绑定、菜单构建、子进程封装（`_runCmd` / `_spawnDetached`） |
+| `constants.js` | 常量唯一真相源（UUID、菜单宽度、缓存路径、顶栏槽位数） |
+| `platform.js` | 运行环境能力层：会话类型、命令可用性（含 sbin 回退）、环境变量注入、图标回退链 |
+| `mpris_controller.js` | 媒体：守护进程启停与看门狗、`players.json` 监视、命令写入、封面下载 |
+| `brightness_controller.js` | 亮度三后端探测/读写（全程异步）、写后回验、防抖、多显示器 |
+| `volume_controller.js` | Cvc 音量封装（滑块、静音、图标、输出设备列表） |
+| `system_state.js` | 网络/蓝牙/电池状态：D-Bus 事件优先 + 12 秒轮询兜底 |
+| `theme_switcher.js` | 深色/夜灯/飞行/性能：gsettings + rfkill + powerprofilesctl |
+| `focus_mode.js` | 勿扰模式：接管通知显示，静默但保留收录 |
+| `refresh_rate.js` | 高刷切换：解析 xrandr 当前输出与档位，切到最近支持档 |
+| `toggle_manager.js` | 开关网格与网络/蓝牙状态行的构建与状态同步 |
+| `power_menu.js` | 关机二级菜单（系统对话框 / 完整模式） |
+| `context_menu.js` | 右键菜单：声音设备、网络开关、Wi-Fi 列表、打印机 |
+| `top_buttons.js` | 顶栏状态行构建与二级菜单装配 |
+| `notif_center.js` | 通知中心（MessageTray 对接、通知条目与数量、清空） |
+| `resource_monitor.js` | 资源概览（procfs + GIO + AMD sysfs / NVIDIA） |
+| `color_picker.js` | 屏幕取色（Python 子进程，X11 专用） |
+| `drives_menu.js` | 可移动磁盘列表（打开/弹出） |
+| `favorites_menu.js` | XApp 收藏列表 |
+| `panel_icon.js` | 面板图标三形态（tint / 系统图标 / 文件） |
+| `menu_order.js` | 菜单版块定点插入排序（rank 算法） |
+| `theme_options.js` | 启动扫描已装主题，异步更新设置中的主题下拉项 |
+| `submenu_kit.js` | 内联二级菜单公共套件（互斥、动画、滚动高度） |
+| `section_manager.py` | 设置窗口的版块排序部件 |
+| `topbar_manager.py` | 设置窗口的顶栏按钮管理与自定义命令编辑 |
+| `custom_command_dialog.py` | 自定义命令编辑对话框 |
+| `readme_button.py` | 设置说明页的「打开 README」按钮（渲染 Markdown） |
+| `scripts/mpris_monitor.py` | MPRIS 守护进程：播放中每秒写状态（进度实时）、暂停 4 秒心跳、0.5 秒轮询命令文件 |
+| `scripts/res_monitor_window.py` | 资源监控独立悬浮窗（独立 GTK 进程） |
+| `scripts/scan_themes.py` | 扫描已安装主题供设置下拉项使用 |
+| `scripts/pick_point.py` | 取色光标进程（X11） |
 
-- **Cinnamon 5.4+**
-- **Python 3** (for MPRIS daemon)
-- **brightnessctl** or **ddcutil** (built-in display prefers the system CSD backlight service, nothing to install; slider auto-hides when nothing is available; ddcutil also needs `sudo usermod -aG i2c $USER` + relogin)
-- **nmcli** / NM D-Bus (network management and events)
-- **bluez / rfkill** (Bluetooth), **power-profiles-daemon** (performance mode), UPower D-Bus (battery, all event-driven)
-- **gnome-screenshot** or alternative (screenshot functionality)
-- **system-config-printer** (printer settings context menu item)
-- **curl** (media cover art download)
+运行时缓存位于 `~/.cache/ActionCenter@yoo/`（播放器状态、命令队列、Wi-Fi 缓存等），
+可随时删除，Applet 会自行重建。
 
-### Python Dependencies
+---
 
-- `dbus-python` — D-Bus communication
-- `PyGObject` — GLib mainloop bindings
+## 📦 依赖说明
 
-### Optional Dependencies
+### 🚀 运行时
 
-- `cinnamon-session-quit` — for system dialog mode power management
+| 依赖 | 用途 | 必需 |
+|------|------|------|
+| Cinnamon 5.4–6.8 | 运行环境 | 是 |
+| Python 3 + `dbus-python` + PyGObject | MPRIS 守护进程、取色、悬浮窗、设置部件 | 是 |
+| `python3-gi`（GTK 3） | 取色窗口、资源悬浮窗、设置窗口部件 | 是 |
+| `brightnessctl` | 内屏亮度兜底 | 推荐 |
+| `ddcutil` | 外接显示器亮度（需 i2c 权限） | 可选 |
+| NetworkManager / `nmcli` | 网络状态与 Wi-Fi 扫描连接 | 推荐 |
+| BlueZ / `bluetoothctl` | 蓝牙状态与控制 | 推荐 |
+| UPower | 电池状态 | 可选 |
+| `rfkill` | 飞行模式 | 可选 |
+| `power-profiles-daemon` | 性能模式开关 | 可选 |
+| `curl` | 播放器封面下载 | 推荐 |
+| XApp（`gir1.2-xapp-1.0`） | 收藏列表（Mint 默认预装） | 推荐 |
+| `cinnamon-settings` | 点击状态行跳转对应设置页 | 推荐 |
+
+### 🧰 可选
+
+| 依赖 | 用途 |
+|------|------|
+| `gnome-screenshot` | 默认截图命令（可在设置中替换） |
+| `system-config-printer` | 打印机菜单 |
+| `cinnamon-session-quit` | 完整电源模式的注销/重启/关机 |
+| `loginctl`（systemd） | 挂起（优先），缺失时回退 `systemctl suspend` |
+| `dm-tool` | 切换用户，缺失时如实降级为锁屏 |
+| `cinnamon-screensaver-command` | 锁屏 |
+| `python3-markdown` | 说明页「打开 README」渲染（缺失时用内置简易渲染器，效果接近） |
+| `nvidia-smi` | NVIDIA GPU 资源行 |
+| AMD GPU（内核 sysfs） | AMD GPU 资源行，无需额外安装 |
+
+### 🖥️ 亮度后端安装命令（Mint / Ubuntu / Debian）
+
+内屏兜底后端（推荐安装）：
+
+```bash
+sudo apt install brightnessctl
+```
+
+外接显示器（DDC/CI）所需依赖与权限配置：
+
+```bash
+# 1. 安装 ddcutil（i2c-tools 会一并装上，提供 i2c 用户组）
+sudo apt install ddcutil
+
+# 2. 把当前用户加入 i2c 组，免 sudo 读写外接显示器
+sudo usermod -aG i2c $USER
+
+# 3. 加载 i2c-dev 内核模块，并设为开机自动加载
+sudo modprobe i2c-dev
+echo i2c-dev | sudo tee /etc/modules-load.d/i2c-dev.conf
+```
+
+执行完后**注销并重新登录**使 i2c 组生效，可用 `ddcutil detect` 验证外接显示器
+是否被识别。识别成功后，点击本工具的亮度滑块图标即可展开各显示器独立调节。
+
+---
+
+## ⚠️ 功能限制与已知问题
+
+- **屏幕取色仅 X11**：依赖 X11 选点，Wayland 会话下取色按钮自动隐藏；多显示器缩放比
+  不一致时，取到的坐标可能偏向相邻屏幕
+- **外接显示器亮度**：依赖 ddcutil 与 i2c 权限，部分固件会挂起或拒绝写入；读取失败后
+  本会话禁用该显示器（使用缓存值），重启 Applet 后重试
+- **飞行模式**：只控制 Wi-Fi 与蓝牙，不会处理硬件开关的硬阻塞状态
+- **勿扰模式**：接管通知的显示环节——有通知时不弹横幅、不响提示音，但仍会被正常
+  收录进通知列表（含本面板的通知中心）；状态跨重启保持，卸载后不会自动关闭
+- **刷新率切换**：仅 X11（`xrandr`），只作用于第一个活动输出（优先 primary），
+  Wayland 下整项不出现；下拉选项在启动/打开设置时按该输出实际支持的刷新率生成，
+  设置值是目标档，实际取当前分辨率下最接近的已有档位
+- **完整电源模式**：注销/重启/关机调用 `cinnamon-session-quit --no-prompt`，会跳过确认；
+  挂起优先 `loginctl`，无 systemd 时回退 `systemctl`；无 `dm-tool` 时「切换用户」如实
+  降级为锁屏
+- **资源概览**：仅菜单打开时轮询；GPU 支持 AMD/NVIDIA，Intel 核显不支持；NVIDIA 需
+  `nvidia-smi` 且存在轮询开销
+- **通知中心**：基于 Cinnamon 内部 MessageTray，非标准 D-Bus 通知，不显示历史通知
+- **自定义按钮**：命令经 `sh -c` 执行，请自行负责命令安全与执行时长
+- **顶栏槽位**：最多 8 个（电池占 2，分隔符不占），超出部分不会显示
+- **单实例**：同一时间只能运行一个 ActionCenter 实例
+
+---
+
+## 📄 许可证
+
+本项目采用 [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) 许可证。

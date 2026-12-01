@@ -21,7 +21,10 @@ bus = None
 players = {}  # owner -> {bus_name, static, static_time, position}
 _last_state_hash = ""
 _last_state_write = 0
-HEARTBEAT_SEC = 4  # 心跳间隔：必须小于 applet 的 6 秒过期判定
+_last_playing = False  # 上次写盘时是否有播放器在播：决定 1 秒轮询里要不要真写
+_ticks = 0
+HEARTBEAT_SEC = 4  # 非播放时的心跳间隔：必须小于 applet 的 12 秒过期判定
+PLAYING_TICK_SEC = 1  # 播放中的写盘间隔：进度条/时间要按秒跟进
 STATIC_TTL_SEC = 60  # 静态元数据最长缓存，超时强制重读（信号兜底）
 
 
@@ -37,8 +40,8 @@ def get_static_info(bus_name):
             "org.freedesktop.DBus.Properties"
         )
 
-        md = props.Get("org.mpris.MediaPlayer2.Player", "PlaybackStatus")
-        meta = props.Get("org.mpris.MediaPlayer2.Player", "Metadata")
+        md = props.Get("org.mpris.MediaPlayer2.Player", "PlaybackStatus", timeout=3)
+        meta = props.Get("org.mpris.MediaPlayer2.Player", "Metadata", timeout=3)
 
         title = str(meta.get("xesam:title", ""))
         artist_list = meta.get("xesam:artist", dbus.Array())
@@ -48,7 +51,7 @@ def get_static_info(bus_name):
 
         identity = ""
         try:
-            identity = str(props.Get("org.mpris.MediaPlayer2", "Identity"))
+            identity = str(props.Get("org.mpris.MediaPlayer2", "Identity", timeout=3))
         except Exception:
             pass
 
@@ -85,29 +88,63 @@ def get_position(bus_name):
             bus.get_object(service_name, obj_path),
             "org.freedesktop.DBus.Properties"
         )
-        return int(props.Get("org.mpris.MediaPlayer2.Player", "Position"))
+        return int(props.Get("org.mpris.MediaPlayer2.Player", "Position", timeout=3))
     except Exception:
         return 0
 
 
 def get_cover_path(art_url):
-    """下载封面到本地缓存"""
+    """下载封面到本地缓存。
+
+    四处加固（原来都是坑）：
+    - file:// 不做 percent-decode，含 %20 的路径打不开；
+    - curl 没有总超时，慢服务器/挂连接会长期占着进程；
+    - Popen 不 wait，子进程不回收，异常时既泄漏进程又占槽位；
+    - 直接写目标文件，中断会留下半截图片，下次见"文件存在"就当成功，再也不重试。
+    现在：先下到 .part 临时文件，curl 成功且非空才原子改名；失败清临时文件返回空串。
+    """
     if not art_url:
         return ""
     if art_url.startswith("file://"):
-        return art_url[7:]
+        try:
+            from urllib.parse import unquote, urlparse
+            return unquote(urlparse(art_url).path)
+        except Exception:
+            return art_url[7:]
     # 协议白名单：只接受 http(s)，其他（ftp/smb/data…）一律丢弃
     if not (art_url.startswith("http://") or art_url.startswith("https://")):
         return ""
     cache_path = os.path.join(CACHE_DIR, "cover_%s.jpg" % hashlib.md5(art_url.encode()).hexdigest()[:8])
-    if os.path.exists(cache_path):
+    if os.path.exists(cache_path) and os.path.getsize(cache_path) > 0:
         return cache_path
+    tmp_path = cache_path + ".part"
     try:
-        # 限大小：恶意服务可能返回超大图片，10MB 封顶
-        subprocess.Popen(
-            ["curl", "-sL", "--max-filesize", "10485760", "-o", cache_path, art_url],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+        # 限大小：恶意服务可能返回超大图片，10MB 封顶；
+        # 连接/总超时封顶：不设的话慢服务能把进程拖住不放
+        subprocess.run(
+            ["curl", "-sL", "--max-filesize", "10485760",
+             "--connect-timeout", "5", "--max-time", "20",
+             "-o", tmp_path, art_url],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            timeout=25
         )
+    except Exception:
+        # 含 subprocess.TimeoutExpired：进程由 run 负责杀掉回收
+        try:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+        except Exception:
+            pass
+        return ""
+    try:
+        if os.path.exists(tmp_path) and os.path.getsize(tmp_path) > 0:
+            os.replace(tmp_path, cache_path)
+            return cache_path
+    except Exception:
+        pass
+    try:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
     except Exception:
         pass
     return ""
@@ -158,12 +195,19 @@ def payload_hash(payload):
 
 def write_state(force=False):
     """写入播放器状态到 JSON（带版本号，供 applet 判断 daemon 新旧）。
-    元数据没变且心跳未到就跳过，笔记本省唤醒。"""
-    global _last_state_hash, _last_state_write
+
+    播放中：每秒都写——Position 在 MPRIS 里不推送，只有写进状态文件
+    applet 才能跟上进度（指纹刻意不含 position，所以这里不能按指纹跳过）。
+    暂停/停止：元数据没变且心跳未到就跳过，笔记本省唤醒。
+    """
+    global _last_state_hash, _last_state_write, _last_playing
     payload = build_payload()
     h = payload_hash(payload)
     now = time.time()
-    if not force and h == _last_state_hash and (now - _last_state_write) < HEARTBEAT_SEC:
+    playing = any(p.get("status") == "Playing" for p in payload)
+    _last_playing = playing
+    if not force and not playing and h == _last_state_hash and \
+            (now - _last_state_write) < HEARTBEAT_SEC:
         return
     _last_state_hash = h
     _last_state_write = now
@@ -210,8 +254,11 @@ def handle_properties_changed(interface, changed, invalidated, path=None):
 
 
 def poll_players():
-    """心跳兜底（4 秒）：信号漏接时补写，平时靠信号即时写"""
-    write_state()
+    """心跳：播放中每秒写，闲置时只在每 HEARTBEAT_SEC 秒打一次（省唤醒）"""
+    global _ticks
+    _ticks = (_ticks + 1) % HEARTBEAT_SEC
+    if _last_playing or _ticks == 0:
+        write_state()
     return True  # 继续定时器
 
 
@@ -267,7 +314,7 @@ def check_commands():
                 props = dbus.Interface(
                     bus.get_object(players[owner]["bus_name"], "/org/mpris/MediaPlayer2"),
                     "org.freedesktop.DBus.Properties")
-                meta = props.Get("org.mpris.MediaPlayer2.Player", "Metadata")
+                meta = props.Get("org.mpris.MediaPlayer2.Player", "Metadata", timeout=3)
                 trackid = meta.get("mpris:trackid", "/org/mpris/MediaPlayer2/TrackList/NoTrack")
                 length = int(meta.get("mpris:length", 0) or 0)
             except Exception:
@@ -288,13 +335,7 @@ def check_commands():
 def main():
     global bus
 
-    # 版本戳：供 applet 判断驻留进程是否过时
-    try:
-        with open(os.path.join(CACHE_DIR, "daemon.version"), "w") as f:
-            f.write(str(DAEMON_VERSION))
-    except Exception:
-        pass
-
+    # 版本戳不再写单独文件：直接进状态 JSON 的 v 字段，applet 只认那一个源
     dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
     bus = dbus.SessionBus()
 
@@ -329,8 +370,9 @@ def main():
 
     write_state()
 
-    # 定时器：4 秒心跳写状态 + 每 0.5 秒检查命令
-    GLib.timeout_add(4000, poll_players)
+    # 定时器：1 秒轮询（播放中每秒写状态，暂停时 write_state 内部按 4 秒节流）
+    # + 每 0.5 秒检查命令
+    GLib.timeout_add(int(PLAYING_TICK_SEC * 1000), poll_players)
     GLib.timeout_add(500, check_commands)
 
     signal.signal(signal.SIGTERM, lambda s, f: sys.exit(0))

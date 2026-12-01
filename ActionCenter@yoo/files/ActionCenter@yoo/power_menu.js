@@ -1,120 +1,87 @@
-const St = imports.gi.St;
-const Clutter = imports.gi.Clutter;
-const PopupMenu = imports.ui.popupMenu;
-const Mainloop = imports.mainloop;
-const Util = imports.misc.util;
+const GLib = imports.gi.GLib;
 const C = require('./constants');
-const { UUID, _ } = C;
-
-// 内联盒子模式（同选择器）：固定宽度，不参与主菜单宽度计算
-// St 实测为 content-box（box-sizing 无效）：style width = 内容宽，总占宽 = width + padding
-// 外盒总宽 344 = 内容 336 + padding 8；行总宽 336 = 内容 312 + padding 24
-const POWER_ROW_WIDTH = 312;
-const POWER_BOX_WIDTH = 336;
-const POWER_BTN_WIDTH = 336;
+const SubmenuKit = require('./submenu_kit');
+const { _ } = C;
 
 function PowerMenu(applet) {
     this._applet = applet;
+    this._kit = new SubmenuKit(applet);
 }
 
 // 关机二级菜单：两种模式（完整菜单 / 系统对话框）由 power-mode 设置切换，改设置后重建。
 PowerMenu.prototype = {
     buildPowerMenu: function() {
         let applet = this._applet;
+        let kit = this._kit;
 
-        // 外盒：圆角底色（对应原 .quick-settings-power-section）
-        let box = new St.BoxLayout({
-            vertical: true,
-            style: 'margin: 4px 6px; padding: 4px; border-radius: 10px; width: ' + POWER_BOX_WIDTH + 'px; max-width: ' + POWER_BOX_WIDTH + 'px;'
-        });
-        box.add_style_class_name('ac-box');
+        // 总开关：关则关机菜单不建（顶部按钮整行同隐）
+        if (applet._settings && !applet._settings.getValue('show-section-topbar')) {
+            applet._powerSection = null;
+            applet._powerMenuVisible = false;
+            return;
+        }
 
-        // 头部：透明底（对应原 .quick-settings-power-header）
-        let headerBox = new St.BoxLayout({
-            vertical: false,
-            style: 'spacing: 10px; padding: 6px 12px; width: ' + POWER_ROW_WIDTH + 'px; max-width: ' + POWER_ROW_WIDTH + 'px;'
-        });
-        headerBox.add_child(new St.Icon({
-            icon_name: 'system-shutdown-symbolic',
-            icon_size: 20,
-            style_class: 'ac-icon',
-            y_align: Clutter.ActorAlign.CENTER
-        }));
-        headerBox.add_child(new St.Label({
-            text: _("Power Off"),
-            style: 'font-weight: bold; font-size: 14px;',
-            style_class: 'ac-text',
-            y_align: Clutter.ActorAlign.CENTER
-        }));
-        box.add_child(headerBox);
+        let box = kit.box();
+        kit.header(box, 'system-shutdown-symbolic', _("Power Off"), 20);
 
         let useSystemDialog = applet._settings && applet._settings.getValue('power-mode');
 
         if (useSystemDialog) {
             // 系统对话框模式：Power Off + 分隔线 + Log Out
             this._addRow(box, _("Power Off"), function() {
-                Util.spawn(['cinnamon-session-quit', '--power-off']);
+                applet._spawnDetached(['cinnamon-session-quit', '--power-off']);
             });
-            box.add_child(new St.Widget({
-                style: 'height: 1px; width: ' + (POWER_BTN_WIDTH - 24) + 'px; max-width: ' + (POWER_BTN_WIDTH - 24) + 'px; margin: 4px 12px;',
-                style_class: 'ac-sep'
-            }));
+            kit.separator(box);
             this._addRow(box, _("Log Out"), function() {
-                Util.spawn(['cinnamon-session-quit', '--logout']);
+                applet._spawnDetached(['cinnamon-session-quit', '--logout']);
+            });
+            this._addRow(box, _("Lock Screen"), function() {
+                applet._spawnDetached(['cinnamon-screensaver-command', '--lock']);
             });
         } else {
-            // 完整菜单模式
+            // 完整菜单模式。
+            // 关机/重启不再 systemctl 直调：那会绕过 Cinnamon 会话管理（不询问
+            // 未保存文档、不走会话抑制），与紧凑模式的 cinnamon-session-quit 双标。
+            // suspend 优先 loginctl（logind 挂起，无需会话参与），缺则回退 systemctl。
             applet._powerItems = {};
 
-            applet._powerItems.suspend = this._addRow(box, _("Suspend"), function() { Util.spawn(['systemctl', 'suspend']); });
-            applet._powerItems.reboot = this._addRow(box, _("Reboot"), function() { Util.spawn(['systemctl', 'reboot']); });
-            applet._powerItems.off = this._addRow(box, _("Power Off"), function() { Util.spawn(['systemctl', 'poweroff']); });
+            let suspendCmd = GLib.find_program_in_path('loginctl')
+                ? ['loginctl', 'suspend'] : ['systemctl', 'suspend'];
+            applet._powerItems.suspend = this._addRow(box, _("Suspend"), function() {
+                applet._spawnDetached(suspendCmd);
+            });
+            applet._powerItems.reboot = this._addRow(box, _("Reboot"), function() {
+                applet._spawnDetached(['cinnamon-session-quit', '--reboot', '--no-prompt']);
+            });
+            applet._powerItems.off = this._addRow(box, _("Power Off"), function() {
+                applet._spawnDetached(['cinnamon-session-quit', '--power-off', '--no-prompt']);
+            });
 
-            box.add_child(new St.Widget({
-                style: 'height: 1px; width: ' + (POWER_BTN_WIDTH - 24) + 'px; max-width: ' + (POWER_BTN_WIDTH - 24) + 'px; margin: 4px 12px;',
-                style_class: 'ac-sep'
-            }));
+            kit.separator(box);
 
-            applet._powerItems.logout = this._addRow(box, _("Log Out"), function() { Util.spawn(['cinnamon-session-quit', '--logout', '--no-prompt']); });
-            applet._powerItems.switchuser = this._addRow(box, _("Switch User"), function() { Util.spawn(['cinnamon-screensaver-command', '--lock']); });
+            applet._powerItems.logout = this._addRow(box, _("Log Out"), function() { applet._spawnDetached(['cinnamon-session-quit', '--logout', '--no-prompt']); });
+            if (GLib.find_program_in_path('dm-tool')) {
+                // LightDM：真正切回 greeter 换用户登录
+                applet._powerItems.switchuser = this._addRow(box, _("Switch User"), function() {
+                    applet._spawnDetached(['dm-tool', 'switch-to-greeter']);
+                });
+            } else {
+                // 非 LightDM 无 dm-tool：无法真正切换用户，退化为锁屏并如实命名
+                //（原来是挂"Switch User"名实际只锁屏）
+                applet._powerItems.switchuser = this._addRow(box, _("Lock Screen"), function() {
+                    applet._spawnDetached(['cinnamon-screensaver-command', '--lock']);
+                });
+            }
         }
 
         // 无响应 wrapper 塞进菜单；_powerSection 仍指向 wrapper，外部调用兼容
-        let wrapper = new PopupMenu.PopupBaseMenuItem({ reactive: false });
-        wrapper.addActor(box, { span: -1 });
-        wrapper.actor.hide();
-        applet.menu.addMenuItem(wrapper, 1);
+        let wrapper = kit.wrapSubmenu(box);
         applet._powerSection = wrapper;
-        applet._powerBox = box; // 调试测量用
     },
 
-    // 内联行按钮（对应原 .popup-menu-item：320px / 8px 12px / 圆角6px + 悬浮高亮走 CSS）
+    // 关机行：点后关主菜单再 idle 执行（套 kit 纯文本行，closeMenu 模式）
     _addRow: function(box, label, onActivate) {
-        let applet = this._applet;
-        let rowStyle = 'spacing: 6px; padding: 8px 12px; border-radius: 6px; width: ' + POWER_ROW_WIDTH + 'px; max-width: ' + POWER_ROW_WIDTH + 'px;';
-
-        let row = new St.BoxLayout({
-            vertical: false,
-            style: rowStyle,
-            style_class: 'ac-prow'
-        });
-        row.add_child(new St.Label({
-            text: label,
-            style: 'font-size: 13px;',
-            style_class: 'ac-text',
-            y_align: Clutter.ActorAlign.CENTER
-        }));
-
-        let btn = new St.Button({ reactive: true, can_focus: true, x_expand: true,
-            style: 'padding: 0; border-width: 0; width: ' + POWER_BTN_WIDTH + 'px; max-width: ' + POWER_BTN_WIDTH + 'px;' });
-        btn.set_child(row);
-        btn.connect('clicked', function() {
-            applet._ignoreClose = false;
-            applet.menu.close();
-            Mainloop.idle_add(onActivate);
-        });
-        box.add_child(btn);
-        return btn;
+        return this._kit.row(box, label, onActivate, { closeMenu: true });
     },
 
     rebuildPowerMenu: function() {
@@ -133,6 +100,8 @@ PowerMenu.prototype = {
     togglePowerMenu: function() {
         let applet = this._applet;
 
+        // 总开关关时无 section，直接忽略
+        if (!applet._powerSection) return;
         applet._startIgnoreClose();
 
         applet._powerMenuVisible = !applet._powerMenuVisible;
@@ -141,6 +110,7 @@ PowerMenu.prototype = {
                 applet._brightnessVisible = false;
                 applet._brightnessSection.actor.hide();
             }
+            if (applet._topBtns) applet._topBtns.hideOtherSubmenus('power');
             if (applet._mprisController) applet._mprisController._collapseChooser();
             applet._animateSubmenu(applet._powerSection.actor, true);
         } else {

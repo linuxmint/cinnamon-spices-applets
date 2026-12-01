@@ -2,7 +2,7 @@ const Mainloop = imports.mainloop;
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 const C = require('./constants');
-const { UUID, _, POLL_INTERVAL_SEC } = C;
+const { _, POLL_INTERVAL_SEC } = C;
 
 // UPower 事件源（同官方 power applet 思路）：
 // DisplayDevice 代替原来每 12 秒一次的 upower -d 文本解析。
@@ -16,7 +16,20 @@ const PROPS_IFACE = 'org.freedesktop.DBus.Properties';
 const UP_STATE_CHARGING = 1;
 const UP_STATE_FULLY_CHARGED = 4;
 
-// 系统状态轮询：电池 / 网络 / 蓝牙，查到结果后推给开关 UI
+// nmcli -t 转义规则：'\\' 转 '\\\\'、':' 转 '\:'。SSID 里带冒号很常见，
+// 直接 split(':') 会把名字切成两半，这里按转义逐字符切分
+function splitTerse(line) {
+    let out = [], cur = '';
+    for (let i = 0; i < line.length; i++) {
+        let ch = line.charAt(i);
+        if (ch === '\\' && i + 1 < line.length) { cur += line.charAt(++i); continue; }
+        if (ch === ':') { out.push(cur); cur = ''; continue; }
+        cur += ch;
+    }
+    out.push(cur);
+    return out;
+}
+
 function SystemState(applet) {
     this._applet = applet;
     this._pollTimeoutId = 0;
@@ -116,9 +129,13 @@ SystemState.prototype = {
         let self = this;
         try {
             let sys = Gio.bus_get_sync(Gio.BusType.SYSTEM, null);
+            // object_path 传 null = 订阅**所有对象**（GIO 没有"前缀匹配"这回事，
+            // 传 '/org/bluez' 是精确匹配，而适配器属性变化发自 /org/bluez/hci0、
+            // 设备连断发自 /org/bluez/hci0/dev_XX_YY_ZZ_…，永远匹配不上，
+            // 于是"事件驱动刷新"实际从未生效，只剩 12 秒轮询）。
             this._bluezSubs.push(sys.signal_subscribe('org.bluez',
                 'org.freedesktop.DBus.Properties', 'PropertiesChanged',
-                '/org/bluez', null, Gio.DBusSignalFlags.NONE,
+                null, null, Gio.DBusSignalFlags.NONE,
                 function() {
                     try {
                         self.queryBluetoothAsync(function() { self.applyBluetoothButtonUI(); });
@@ -239,21 +256,38 @@ SystemState.prototype = {
                 }
             }
             if (!blk) {
-                self.setBatteryText(_("No Battery"), 'battery-missing-symbolic');
+                self._setHasBattery(false);
+                self.setBatteryText(_("No Battery"), 'battery-empty-symbolic');
                 return;
             }
             if (/(^|\n)\s*present:\s+no\b/.test(blk)) {
-                self.setBatteryText(_("No Battery"), 'battery-missing-symbolic');
+                self._setHasBattery(false);
+                self.setBatteryText(_("No Battery"), 'battery-empty-symbolic');
                 return;
             }
             let m = blk.match(/percentage:\s+(\d+)%/);
             if (!m) {
-                self.setBatteryText(_("No Battery"), 'battery-missing-symbolic');
+                self.setBatteryText(_("No Battery"), 'battery-empty-symbolic');
                 return;
             }
+            self._setHasBattery(true);
             let percent = parseInt(m[1]);
             self.setBatteryText(percent + "%", self.batteryIconFor(percent, blk));
         });
+    },
+
+    // 电池有无上报（顶栏电池按钮/版块表格置灰用）：只在翻转时写设置+重建顶栏，
+    // 避免每轮 poll 重写文件。读不到设备信息时保持上次状态，不瞎报。
+    _setHasBattery: function(v) {
+        if (this._hasBattery === v) return;
+        this._hasBattery = v;
+        try {
+            let s = this._applet._settings;
+            if (s) s.setValue('has-battery', !!v);
+        } catch (e) {}
+        try {
+            if (this._applet._topBtns) this._applet._topBtns.rebuild();
+        } catch (e) {}
     },
 
     // D-Bus 读电池：先枚举确认有真电池（路径含 /battery_，沿用文本版语义，
@@ -274,7 +308,8 @@ SystemState.prototype = {
             if (paths[i].indexOf('/battery_') !== -1) { hasBattery = true; break; }
         }
         if (!hasBattery) {
-            this.setBatteryText(_("No Battery"), 'battery-missing-symbolic');
+            this._setHasBattery(false);
+            this.setBatteryText(_("No Battery"), 'battery-empty-symbolic');
             return true;
         }
         let propsProxy = Gio.DBusProxy.new_sync(conn,
@@ -287,9 +322,11 @@ SystemState.prototype = {
         let props = res.deep_unpack()[0];
         if (!props) return false;
         if (props['IsPresent'] === false) {
-            this.setBatteryText(_("No Battery"), 'battery-missing-symbolic');
+            this._setHasBattery(false);
+            this.setBatteryText(_("No Battery"), 'battery-empty-symbolic');
             return true;
         }
+        this._setHasBattery(true);
         let percent = Math.round(props['Percentage']);
         if (isNaN(percent)) return false;
         let state = props['State'];
@@ -326,12 +363,29 @@ SystemState.prototype = {
         }
     },
 
+    // 在途查询收尾后补跑挂起的回调（只留最后一个，避免风暴叠加）
+    _drainPending: function(which) {
+        let applet = this._applet;
+        let key = (which === 'bluetooth') ? '_bluetoothQueryPending' : '_networkQueryPending';
+        let cb = applet[key];
+        if (!cb) return;
+        applet[key] = null;
+        try { cb(); } catch (e) {}
+    },
+
     queryNetworkAsync: function(callback) {
         let applet = this._applet;
-        // 在途保护：nmcli 偶发卡住时丢掉并发查询（_runCmd 10 秒超时兜底后标志位会释放）
-        if (applet._networkQueryInFlight) return;
+        let self = this;
+        // 在途保护：nmcli 偶发卡住时合并并发查询（_runCmd 10 秒超时兜底后标志位会释放）。
+        // 原来直接 return 且不回调，事件触发的"查完刷新 UI"就静默丢了，只能等下一轮轮询。
+        if (applet._networkQueryInFlight) {
+            if (callback) applet._networkQueryPending = callback;
+            return;
+        }
         applet._networkQueryInFlight = true;
-        applet._runCmd(['nmcli', '-t', '-f', 'DEVICE,TYPE,STATE', 'device'], function(out1) {
+        // nmcli 输出跟随系统语言：STATE/TYPE 等按英文匹配，必须 LC_ALL=C 锁定
+        //（context_menu WiFi 连接同款处理）
+        applet._runCmd(['env', 'LC_ALL=C', 'nmcli', '-t', '-f', 'DEVICE,TYPE,STATE', 'device'], function(out1) {
             let s = { hasWired: false, hasWifi: false, wifiEnabled: false,
                       hasWiredDevice: false, wifiDevice: false, wwanDevice: false, wiredIface: '' };
             let lines = out1.split('\n');
@@ -351,30 +405,35 @@ SystemState.prototype = {
                     s.wwanDevice = true;
                 }
             }
-            applet._runCmd(['nmcli', '-t', '-f', 'WIFI', 'g'], function(out2) {
+            applet._runCmd(['env', 'LC_ALL=C', 'nmcli', '-t', '-f', 'WIFI', 'g'], function(out2) {
                 s.wifiEnabled = out2.trim() === 'enabled';
                 if (!s.hasWifi || !s.wifiEnabled) {
                     s.signal = null;
                     applet._cachedNetwork = s;
                     applet._networkQueryInFlight = false;
+                    self._drainPending('network');
                     if (callback) callback(s);
                     return;
                 }
-                // 已连 WiFi：读取当前连接的信号强度（0-100）
-                applet._runCmd(['nmcli', '-t', '-f', 'IN-USE,SIGNAL', 'device', 'wifi'], function(out3) {
+                // 已连 WiFi：读取当前连接的信号强度（0-100）与 SSID
+                applet._runCmd(['env', 'LC_ALL=C', 'nmcli', '-t', '-f', 'IN-USE,SIGNAL,SSID', 'device', 'wifi'], function(out3) {
                     s.signal = null;
+                    s.ssid = '';
                     let wlines = out3.split('\n');
                     for (let i = 0; i < wlines.length; i++) {
-                        let wp = wlines[i].split(':');
+                        // terse 模式会把 SSID 里的 ':' 转义成 '\:'，不能直接 split(':')
+                        let wp = splitTerse(wlines[i]);
                         // terse 下在用行首列为 '*'（老版本为 'yes'）
                         if ((wp[0] === '*' || wp[0] === 'yes') && wp.length >= 2) {
                             let sig = parseInt(wp[1]);
                             if (!isNaN(sig)) s.signal = Math.max(0, Math.min(100, sig));
+                            if (wp.length >= 3) s.ssid = wp[2];
                             break;
                         }
                     }
                     applet._cachedNetwork = s;
                     applet._networkQueryInFlight = false;
+                    self._drainPending('network');
                     if (callback) callback(s);
                 });
             });
@@ -387,6 +446,21 @@ SystemState.prototype = {
         if (!btn) return;
         let s = applet._cachedNetwork;
 
+        // 缺 nmcli（netplan/systemd-networkd、无 NM 的定制系统）：与其它工具一致，
+        // 直接标"无工具"置灰，而不是永远显示"关闭"还点得动（点了只是空跑子进程）。
+        if (applet._hasNmcli === false) {
+            if (btn._icon) btn._icon.set_icon_name('network-offline-symbolic');
+            if (btn._nameLabel) btn._nameLabel.set_text(_("Network"));
+            if (btn._statusLabel) {
+                btn._statusLabel.set_text(_("No tool"));
+                if (btn._statusBox) btn._statusBox.visible = true;
+                else btn._statusLabel.visible = true;
+            }
+            applet._toggleMgr.setToggleState('network', false);
+            applet._toggleMgr.setRowEnabled('network', false, _("No tool"));
+            return;
+        }
+
         let iconName, nameText, statusText, active;
         if (s.hasWired) {
             iconName = 'network-wired-symbolic';
@@ -396,13 +470,16 @@ SystemState.prototype = {
         } else if (s.hasWifi) {
             nameText = _("Wi-Fi");
             active = true;
+            // 已连 WiFi：标题直接显示 SSID，过长由标签省略号截断
+            if (s.ssid) nameText = s.ssid;
             if (s.signal !== null && s.signal !== undefined) {
-                // 按信号强度换图标 + 显示百分比
+                // 按信号强度换图标 + 显示百分比（只显示数值，"信号"标签省略）
                 iconName = s.signal >= 75 ? 'network-wireless-signal-excellent-symbolic'
                          : s.signal >= 50 ? 'network-wireless-signal-good-symbolic'
                          : s.signal >= 25 ? 'network-wireless-signal-ok-symbolic'
                          : 'network-wireless-signal-weak-symbolic';
-                statusText = s.signal === 0 ? _("No signal") : _("Connected") + " · " + s.signal + "%";
+                statusText = s.signal === 0 ? _("No signal")
+                    : _("Connected") + " · " + s.signal + "%";
             } else {
                 iconName = 'network-wireless-symbolic';
                 statusText = _("Connected");
@@ -421,38 +498,66 @@ SystemState.prototype = {
 
         if (btn._icon) btn._icon.set_icon_name(iconName);
         if (btn._nameLabel) btn._nameLabel.set_text(nameText);
+        // 网络行不带状态图标与数值（信号强弱已经体现在左侧大图标上）
+        if (btn._statusIcon) btn._statusIcon.visible = false;
+        if (btn._statusValue) btn._statusValue.visible = false;
         if (btn._statusLabel) {
             btn._statusLabel.set_text(statusText);
-            btn._statusLabel.visible = (statusText !== '');
+            if (btn._statusBox) btn._statusBox.visible = (statusText !== '');
+            else btn._statusLabel.visible = (statusText !== '');
         }
         applet._toggleMgr.setToggleState('network', active);
     },
 
     queryBluetoothAsync: function(callback) {
         let applet = this._applet;
+        let self = this;
         // 命令缺失：普查已禁用，不再空跑子进程
         if (applet._hasBtTool === false) {
             if (callback) callback(applet._cachedBluetooth);
             return;
         }
-        if (applet._bluetoothQueryInFlight) return;
+        if (applet._bluetoothQueryInFlight) {
+            if (callback) applet._bluetoothQueryPending = callback;
+            return;
+        }
         applet._bluetoothQueryInFlight = true;
         applet._runCmd(['bluetoothctl', 'show'], function(out1) {
             // 无适配器时输出 "No default controller available"，无 Controller MAC 行
             let hasAdapter = /Controller\s+[0-9A-Fa-f:]{17}/.test(out1);
-            let s = { powered: out1.indexOf('Powered: yes') !== -1, connected: false, hasAdapter: hasAdapter };
+            let s = { powered: out1.indexOf('Powered: yes') !== -1, connected: false,
+                      hasAdapter: hasAdapter, name: '', battery: null };
             if (!s.powered) {
                 applet._cachedBluetooth = s;
                 applet._bluetoothQueryInFlight = false;
+                self._drainPending('bluetooth');
                 if (callback) callback(s);
                 return;
             }
             applet._runCmd(['bluetoothctl', 'devices', 'Connected'], function(out2) {
                 let trimmed = out2.trim();
                 s.connected = trimmed.length > 0 && trimmed.indexOf('Device') === 0;
-                applet._cachedBluetooth = s;
-                applet._bluetoothQueryInFlight = false;
-                if (callback) callback(s);
+                // 取第一个已连接设备的 MAC 与名称："Device AA:BB:... My Headphones"
+                let dm = trimmed.match(/^Device\s+([0-9A-Fa-f:]{17})\s+(.+)$/m);
+                let mac = '';
+                if (dm) { mac = dm[1]; s.name = dm[2].trim(); }
+                let finish = function() {
+                    applet._cachedBluetooth = s;
+                    applet._bluetoothQueryInFlight = false;
+                    self._drainPending('bluetooth');
+                    if (callback) callback(s);
+                };
+                if (!mac) { finish(); return; }
+                // 设备电量：info 输出 "Battery Percentage: 0x3c (60)"。
+                // 部分设备（老耳机、键盘）不上报，读到才算，读不到保持 null
+                applet._runCmd(['bluetoothctl', 'info', mac], function(out3) {
+                    let bm = out3.match(/Battery Percentage:\s+0x[0-9a-fA-F]+\s+\((\d+)\)/);
+                    if (bm) {
+                        let b = parseInt(bm[1]);
+                        if (!isNaN(b)) s.battery = Math.max(0, Math.min(100, b));
+                    }
+                    finish();
+                });
             });
         });
     },
@@ -484,12 +589,23 @@ SystemState.prototype = {
         let iconName = 'bluetooth-symbolic';
         let nameText = _("Bluetooth");
         let statusText, active;
+        // 电量档位图标：有上报电量时按 "已连接 · [图标] 60%" 三段排布
+        //（复用顶栏电池同一套五档图标）
+        let statusIconName = null;
+        let statusValueText = '';
         if (!s.powered) {
             statusText = _("Off");
             active = false;
         } else if (s.connected) {
             statusText = _("Connected");
             active = true;
+            if (s.battery !== null && s.battery !== undefined) {
+                statusText += " ·";
+                statusValueText = s.battery + "%";
+                statusIconName = this._batteryIconForState(s.battery, false);
+            }
+            // 已连接设备：标题直接显示设备名，过长由省略号截断
+            if (s.name) nameText = s.name;
         } else {
             statusText = _("Not connected");
             active = true;
@@ -497,9 +613,22 @@ SystemState.prototype = {
 
         if (btn._icon) btn._icon.set_icon_name(iconName);
         if (btn._nameLabel) btn._nameLabel.set_text(nameText);
+        if (btn._statusIcon) {
+            if (statusIconName) {
+                btn._statusIcon.set_icon_name(statusIconName);
+                btn._statusIcon.visible = true;
+            } else {
+                btn._statusIcon.visible = false;
+            }
+        }
+        if (btn._statusValue) {
+            btn._statusValue.set_text(statusValueText);
+            btn._statusValue.visible = (statusValueText !== '');
+        }
         if (btn._statusLabel) {
             btn._statusLabel.set_text(statusText);
-            btn._statusLabel.visible = (statusText !== '');
+            if (btn._statusBox) btn._statusBox.visible = (statusText !== '');
+            else btn._statusLabel.visible = (statusText !== '');
         }
         applet._toggleMgr.setToggleState('bluetooth', active);
     }

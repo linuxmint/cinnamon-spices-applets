@@ -7,7 +7,7 @@ const Mainloop = imports.mainloop;
 const Cvc = imports.gi.Cvc;
 const ByteArray = imports.byteArray;
 const C = require('./constants');
-const { UUID, _, WIFI_CACHE_FILE } = C;
+const { _, WIFI_CACHE_FILE } = C;
 
 // 右键菜单：声音 + 网络（静态骨架 init 时建，动态项每次打开时刷新）
 function ContextMenu(applet) {
@@ -105,6 +105,18 @@ ContextMenu.prototype = {
         menu.addMenuItem(printerSettings);
         this._printerSettingsItem = printerSettings;
 
+        // 通知设置单独一组：和上面（打印机/网络）之间加一条分隔线
+        this._sepNotifSettings = new PopupMenu.PopupSeparatorMenuItem();
+        menu.addMenuItem(this._sepNotifSettings);
+
+        // 通知设置（直接打开系统通知设置页）
+        let notifSettings = new PopupMenu.PopupMenuItem(_("Notification Settings"));
+        notifSettings.connect('activate', function() {
+            applet._spawnDetached(['cinnamon-settings', 'notifications']);
+        });
+        menu.addMenuItem(notifSettings);
+        this._notifSettingsItem = notifSettings;
+
         // 每次打开右键菜单时刷新动态项
         this._openStateId = menu.connect('open-state-changed', function(m, open) {
             if (open) self.refresh();
@@ -115,6 +127,7 @@ ContextMenu.prototype = {
     },
 
     destroy: function() {
+        this._destroyed = true;
         let menu = this._applet ? this._applet._applet_context_menu : null;
         if (this._openStateId && menu) {
             try { menu.disconnect(this._openStateId); } catch(e) {}
@@ -185,6 +198,7 @@ ContextMenu.prototype = {
         let showWwan = showNet && this._getShow('show-context-wwan', false);
         let showPrinter = this._getShow('show-context-printer', true) &&
                           this._applet._hasPrinterTool !== false;
+        let showNotif = this._getShow('show-context-notif-settings', true);
 
         this._muteOutItem.actor.visible = showMuteOut;
         this._muteInItem.actor.visible = showMuteIn;
@@ -199,8 +213,14 @@ ContextMenu.prototype = {
         this._netConnectionsItem.actor.visible = showNet;
         if (this._printerSettingsItem)
             this._printerSettingsItem.actor.visible = showPrinter;
+        if (this._notifSettingsItem)
+            this._notifSettingsItem.actor.visible = showNotif;
         if (this._sepNetPrinter)
-            this._sepNetPrinter.actor.visible = showNet && showPrinter;
+            this._sepNetPrinter.actor.visible = showNet && (showPrinter || showNotif);
+        // 通知设置上面的分隔线：上面还有内容（打印机/网络设置）才画，
+        // 否则通知设置就是第一项，不用分隔线
+        if (this._sepNotifSettings)
+            this._sepNotifSettings.actor.visible = showNotif && (showNet || showPrinter);
 
         let anyNetChild = showWired || showWireless || showWwan;
         this._sepSoundNet.actor.visible = showSound && (showNet && anyNetChild);
@@ -299,6 +319,7 @@ ContextMenu.prototype = {
 
     // ==================== 网络开关（顺序同官方） ====================
     _refreshNetSwitches: function() {
+        if (this._destroyed) return;
         let applet = this._applet;
         let self = this;
         let net = applet._cachedNetwork;
@@ -372,11 +393,30 @@ ContextMenu.prototype = {
         } catch (e) {}
     },
 
-    // WiFi 列表占位行
+    // 重建内容后对菜单盒子所有孩子逐项 queue_relayout：
+    // Clutter 会缓存每个 actor 的尺寸请求，WiFi 列表宽窄变化时，
+    // 常驻行（开关等，从不销毁）拿着过期缓存，菜单背景都缩了它们还按旧宽度画，
+    // 看起来就是"选项伸出菜单外"。core 自己的 _menuQueueRelayout 只在有背景图时才跑，
+    // 兜不住，只能这里手动来一遍（已实测：不做必现，做了收敛）。
+    _relayoutMenuItems: function() {
+        try {
+            let menu = this._applet._applet_context_menu;
+            if (!menu || !menu.box) return;
+            let kids = menu.box.get_children();
+            for (let i = 0; i < kids.length; i++) {
+                try { kids[i].queue_relayout(); } catch (e) {}
+            }
+            try { menu.actor.queue_relayout(); } catch (e2) {}
+        } catch (e) {}
+    },
+
+    // WiFi 列表占位行（applet 已移除就直接返回，延时回调里调它防野指针）
     _showWifiPlaceholder: function(label) {
+        if (this._destroyed) return;
         this._pinMenuFocus();
         this._wifiSection.removeAll();
         this._wifiSection.addMenuItem(new PopupMenu.PopupMenuItem(label, { reactive: false }));
+        this._relayoutMenuItems();
     },
 
     _setWwan: function(enabled) {
@@ -405,32 +445,73 @@ ContextMenu.prototype = {
             return false;
         });
     },
-    // 先渲染缓存快照，活数据到了再原地重绘（只动 section 内容，菜单不收起）
+    // 先验证 WiFi 能力（网卡是否还在 + 射频是否开），再决定是否展示缓存快照：
+    // USB 网卡拔掉后 nmcli 返回空列表，旧实现直接画缓存 → 菜单里一直留着上一次的网络。
     _rebuildWifi: function() {
         let self = this;
-        let net = this._applet._cachedNetwork;
-        // 有硬件但射频关着：直接占位，不跑扫描
-        if (net && net.wifiDevice && !net.wifiEnabled) {
-            this._showWifiPlaceholder(_("Wi-Fi is off"));
-            return;
-        }
-        let cached = this._loadWifiCache();
-        if (cached.rows.length > 0) {
-            this._renderWifiRows(cached.rows);
-        } else {
-            this._pinMenuFocus();
-            this._wifiSection.removeAll();
-            this._wifiSection.addMenuItem(
-                new PopupMenu.PopupMenuItem(_("Scanning…"), { reactive: false }));
-        }
-        this._wifiRetries = 0;
-        this._fetchAndRenderWifi();
+        this._checkWifiReady(function(hasDevice, enabled) {
+            if (self._destroyed) return;
+            if (!hasDevice) {
+                self._showWifiPlaceholder(_("No Wi-Fi adapter"));
+                return;
+            }
+            if (!enabled) {
+                self._showWifiPlaceholder(_("Wi-Fi is off"));
+                return;
+            }
+            let cached = self._loadWifiCache();
+            if (cached.rows.length > 0) {
+                self._renderWifiRows(cached.rows);
+            } else {
+                self._pinMenuFocus();
+                self._wifiSection.removeAll();
+                self._wifiSection.addMenuItem(
+                    new PopupMenu.PopupMenuItem(_("Scanning…"), { reactive: false }));
+                self._relayoutMenuItems();
+            }
+            self._wifiRetries = 0;
+            self._fetchAndRenderWifi();
+        });
     },
 
-    // 拉活数据并渲染；空结果 + 菜单还开着 → 3 秒后重试（射频刚开扫描滞后），最多 4 次
+    // 能力探测：DEVICE,TYPE 里还有没有无线网卡 + 射频开关是否 enabled。
+    // 两个查询无依赖并发跑；查询失败（超时/缺 nmcli）按无能力处理，不展示缓存。
+    _checkWifiReady: function(callback) {
+        let applet = this._applet;
+        let hasDevice = false, enabled = false, done = 0;
+        let join = function() {
+            if (++done < 2) return;
+            callback(hasDevice, enabled);
+        };
+        applet._runCmd(['env', 'LC_ALL=C', 'nmcli', '-t', '-f', 'DEVICE,TYPE', 'device'], function(out) {
+            let lines = (out || '').split('\n');
+            for (let i = 0; i < lines.length; i++) {
+                let idx = lines[i].lastIndexOf(':');
+                if (idx > 0 && lines[i].substr(idx + 1).trim() === 'wifi') {
+                    hasDevice = true;
+                    break;
+                }
+            }
+            join();
+        });
+        applet._runCmd(['env', 'LC_ALL=C', 'nmcli', '-t', '-f', 'WIFI', 'g'], function(out) {
+            enabled = (out || '').trim() === 'enabled';
+            join();
+        });
+    },
+
+    // 拉活数据并渲染；无网卡直接占位；空结果 + 菜单还开着 → 3 秒后重试
+    //（射频刚开扫描滞后），最多 4 次
     _fetchAndRenderWifi: function() {
         let self = this;
-        this._fetchWifiLive(function(rows) {
+        this._fetchWifiLive(function(rows, hasWifiDevice) {
+            if (self._destroyed) return;
+            // 探测与拉取之间网卡被拔掉：立即换成占位，不进重试、不落缓存
+            if (!hasWifiDevice) {
+                self._wifiRetries = 0;
+                self._showWifiPlaceholder(_("No Wi-Fi adapter"));
+                return;
+            }
             if (rows.length > 0) {
                 self._wifiRetries = 0;
                 self._saveWifiCache(rows);
@@ -475,53 +556,66 @@ ContextMenu.prototype = {
         } catch(e) {}
     },
 
-    // 活数据：当前扫描列表 + 独立查激活 WiFi 的 SSID（扫描的 * 标记不可靠）
+    // 活数据：当前扫描列表 + WiFi 设备真实状态决定"已连接"。
+    // 不能用 connection show --active：正在激活/等待密码的连接也在其中，
+    // 密码还没输列表就误显示"已连接"；扫描的 IN-USE * 在关联中（握手未完成）
+    // 同样会打出来。只有设备 STATE=connected（激活完成）才可信。
     // 读上次扫描缓存（--rescan no）：快且稳，重扫中的空表不会污染显示。
     // 前两步无依赖，并发跑（原来串行最坏 30 秒超时叠加）
     _fetchWifiLive: function(callback) {
         let applet = this._applet;
         let self = this;
-        let listOut = null, activeOut = null, done = 0;
+        let listOut = null, devOut = null, done = 0;
         let join = function() {
             if (++done < 2) return;
             let rows = self._parseWifiList(listOut || '');
-            // 独立查激活连接，避免扫描快照里的在用标记滞后/缺失
+            // 设备列表：DEVICE:TYPE:STATE:CONNECTION（terse，连接名中的冒号转义为 \:）
+            // 只认 TYPE=wifi 且 STATE=connected 的行
             let profile = '';
-            let alines = (activeOut || '').split('\n');
-            for (let i = 0; i < alines.length; i++) {
-                let line = alines[i];
+            let hasWifiDevice = false;
+            let dlines = (devOut || '').split('\n');
+            for (let i = 0; i < dlines.length; i++) {
+                let line = dlines[i];
                 if (!line.trim()) continue;
                 let tmp = line.replace(/\\:/g, '\x00');
                 let parts = tmp.split(':');
-                if (parts.length < 2) continue;
-                let type = parts[parts.length - 1].replace(/\x00/g, ':');
-                if (type.indexOf('802-11-wireless') === 0) {
-                    profile = parts.slice(0, parts.length - 1).join(':').replace(/\x00/g, ':').trim();
+                if (parts.length < 4) continue;
+                let type = parts[1].replace(/\x00/g, ':');
+                let state = parts[2].replace(/\x00/g, ':');
+                if (type !== 'wifi') continue;
+                hasWifiDevice = true;
+                if (state === 'connected') {
+                    profile = parts.slice(3).join(':').replace(/\x00/g, ':').trim();
                     break;
                 }
             }
-            if (!profile) { callback(rows); return; }
+            // 设备没真正连上：清掉扫描里的 * 标记，一律显示未连接
+            if (!profile) {
+                for (let i = 0; i < rows.length; i++) rows[i].inUse = false;
+                callback(rows, hasWifiDevice);
+                return;
+            }
             applet._runCmd(['nmcli', '-t', '-f', '802-11-wireless.ssid', 'connection', 'show', profile], function(ssidOut) {
                 let m = ssidOut.match(/^802-11-wireless\.ssid:(.*)$/m);
                 let activeSsid = m ? m[1].trim() : '';
-                if (activeSsid) {
-                    // 以激活连接为准，覆盖扫描标记
-                    for (let i = 0; i < rows.length; i++) {
-                        rows[i].inUse = (rows[i].ssid === activeSsid);
-                    }
+                // 配置查不到 SSID 时也宁可不标，不回退到扫描的 *
+                for (let i = 0; i < rows.length; i++) {
+                    rows[i].inUse = (activeSsid !== '' && rows[i].ssid === activeSsid);
                 }
-                callback(rows);
+                callback(rows, hasWifiDevice);
             });
         };
         applet._runCmd(['nmcli', '-t', '-f', 'IN-USE,SSID,SIGNAL,SECURITY', 'device', 'wifi', 'list', '--rescan', 'no'], function(out) {
             listOut = out; join();
         });
-        applet._runCmd(['nmcli', '-t', '-f', 'NAME,TYPE', 'connection', 'show', '--active'], function(out) {
-            activeOut = out; join();
+        // STATE 是 NM 枚举值不随语言变化，仍统一锁 LC_ALL=C 防万一
+        applet._runCmd(['env', 'LC_ALL=C', 'nmcli', '-t', '-f', 'DEVICE,TYPE,STATE,CONNECTION', 'device'], function(out) {
+            devOut = out; join();
         });
     },
 
     _renderWifiRows: function(rows) {
+        if (this._destroyed) return;
         let self = this;
         let sectionActor = this._wifiSection.actor;
         this._pinMenuFocus();
@@ -574,6 +668,7 @@ ContextMenu.prototype = {
         } catch(e) {
             try { sectionActor.opacity = 255; sectionActor.translation_y = 0; } catch(e2) {}
         }
+        this._relayoutMenuItems();
     },
 
     // 解析 nmcli terse 输出；SSID 中的冒号被转义为 \:，从右往左切分

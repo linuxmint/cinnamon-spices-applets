@@ -9,11 +9,11 @@ const Slider = imports.ui.slider;
 const Pango = imports.gi.Pango;
 const ByteArray = imports.byteArray;
 const C = require('./constants');
-const { UUID, _, MPRIS_CONTENT_WIDTH, CHOOSER_CONTENT_WIDTH, PLAYER_CONTENT_WIDTH } = C;
+const { _, MPRIS_CONTENT_WIDTH, CHOOSER_CONTENT_WIDTH, PLAYER_CONTENT_WIDTH } = C;
 const { MPRIS_STATE_FILE: STATE_FILE, MPRIS_CMD_FILE: CMD_FILE, CACHE_DIR } = C;
 // 本侧"当前版本"期望值：与状态文件里的 v 比对；
 // daemon 侧见 scripts/_config.py DAEMON_VERSION（两边随包一起发版）
-const EXPECTED_DAEMON_VERSION = 2;
+const EXPECTED_DAEMON_VERSION = 3;
 
 // 开关某 actor 上的单个 style class（动态 active 态用，不碰 inline 布局样式）
 function setCls(actor, cls, on) {
@@ -34,7 +34,7 @@ function MprisController(applet) {
     this._players = [];
     this._activeIdx = 0;
     this._pollId = 0;
-    this._daemonStarted = false;
+    this._spawnedAt = 0;
     this._lastListSig = '';
     this._scriptPath = applet._appletMetadata.path + "/scripts/mpris_monitor.py";
 
@@ -96,19 +96,33 @@ MprisController.prototype = {
     _ensureDaemon: function() {
         try {
             let running = this._isDaemonRunning();
-            // 版本过时也重拉：Cinnamon 重启不杀旧 daemon，否则旧代码永久驻留
-            if (running && this._daemonVersion() !== EXPECTED_DAEMON_VERSION) {
+            let outdated = running && this._daemonVersion() !== EXPECTED_DAEMON_VERSION;
+            // 刚 spawn 的宽限期内不按"旧版本"杀：daemon 启动时会对每个现存播放器
+            // 做最多 3×3s 的 D-Bus 同步调用，首个 v2 状态文件可能几秒后才落盘，
+            // 这期间读到的还是上一代的文件 → 误判 → 把刚拉起的新 daemon 杀掉再重拉，
+            // 反复循环（最多 5 次后彻底放弃播放器功能）。
+            let inGrace = this._spawnedAt
+                && (GLib.get_monotonic_time() - this._spawnedAt) < 15 * 1000 * 1000;
+            if (running && outdated && !inGrace) {
                 global.log("QS daemon: outdated, restarting");
-                try { GLib.spawn_command_line_sync("pkill -f mpris_monitor.py"); } catch(e) {}
+                try {
+                    GLib.spawn_command_line_sync(
+                        'pkill -f -u ' + GLib.get_user_name() + ' mpris_monitor.py');
+                } catch(e) {}
                 running = false;
+                outdated = false;
+            }
+            if (running && outdated) {
+                // 宽限期内：先不动它，等这轮查完下轮再判
+                return;
             }
             if (!running) {
                 this._daemonFailCount = 0;
                 this._daemonGiveUp = false;
+                this._spawnedAt = GLib.get_monotonic_time();
                 Util.spawn(['python3', this._scriptPath]);
                 global.log("QS daemon: spawned");
             }
-            this._daemonStarted = true;
         } catch(e) {
             global.logError("QS daemon start: " + e);
         }
@@ -126,9 +140,12 @@ MprisController.prototype = {
     },
 
     init: function() {
+        // 重开（如设置里重新启用）必须清失败计数，否则之前给过 up 就永不再拉 daemon
+        this._daemonFailCount = 0;
+        this._daemonGiveUp = false;
         this._ensureDaemon();
 
-        // 状态文件监视（inotify）：daemon 一写就 _poll，1 秒轮询只当兜底
+        // 状态文件监视（inotify）：daemon 一写就 _poll，30 秒轮询只当兜底
         try { this._watchStateFile(); } catch (e) {
             global.logError("QS mpris watch: " + e.message);
         }
@@ -167,21 +184,25 @@ MprisController.prototype = {
                 if (this._noteDaemonSpawned()) this._ensureDaemon();
                 return;
             }
-            // 状态文件过期（daemon 已死）→ 清空播放器（隐藏模块）并尝试拉起 daemon
-            // 避免一直显示冻结的缓存信息
+            // 状态文件过期 → 先尝试拉起 daemon；UI 清空要连续两次过期才执行，
+            // 否则浏览器忙导致 daemon 一次写超时（写间隔抖一下超 6 秒），
+            // 播放器就会"消失一下又回来"地闪。阈值 12 秒容下两次心跳。
+            // 之前是 6 秒一次就清，播视频时必闪。
             try {
                 let info = file.query_info('time::modified', Gio.FileQueryInfoFlags.NONE, null);
                 let mtime = info.get_modification_date_time().to_unix();
                 let now = GLib.get_real_time() / 1000000;
-                if (now - mtime > 6) {
+                if (now - mtime > 12) {
                     if (this._noteDaemonSpawned()) this._ensureDaemon();
-                    if (this._players.length !== 0) {
+                    this._staleWipes = (this._staleWipes || 0) + 1;
+                    if (this._staleWipes >= 2 && this._players.length !== 0) {
                         this._players = [];
                         this._lastListSig = '';
-                        this._applet._updateMprisUI();
+                        this.updateUI();
                     }
                     return;
                 }
+                this._staleWipes = 0;
             } catch(e) {}
             let [ok, content] = file.load_contents(null);
             if (!ok || !content) return;
@@ -249,16 +270,13 @@ MprisController.prototype = {
             if (this._activeIdx >= this._players.length) {
                 this._activeIdx = Math.max(0, this._players.length - 1);
             }
-            this._applet._updateMprisUI();
+            this.updateUI();
         } catch(e) {
             global.logError("QS _commitPendingList: " + e);
         }
     },
 
     _updateInPlace: function() {
-        // 自动跟随：开启时，若当前播放器没在播、而有别的在播，切过去
-        if (this._autoSwitchToPlaying()) return;
-
         let p = this._players[this._activeIdx];
         if (!p) return;
 
@@ -285,26 +303,6 @@ MprisController.prototype = {
         this._updateChooserActive();
     },
 
-    // player-auto-switch：返回 true 表示发生了切换（调用方直接 return，下一轮 poll 更新新播放器）
-    _autoSwitchToPlaying: function() {
-        try {
-            let s = this._applet._settings;
-            if (!s || !s.getValue('player-auto-switch')) return false;
-            if (this._players.length < 2) return false;
-            let cur = this._players[this._activeIdx];
-            if (cur && cur.status === 'Playing') return false;
-            for (let i = 0; i < this._players.length; i++) {
-                if (this._players[i].status === 'Playing') {
-                    this._activeIdx = i;
-                    this._rebuildPlayerOnly();
-                    this._updateChooserActive();
-                    return true;
-                }
-            }
-        } catch(e) {}
-        return false;
-    },
-
     _refreshCover: function(path) {
         if (!this._coverBin) return;
         if (path && GLib.file_test(path, GLib.FileTest.EXISTS)) {
@@ -318,11 +316,14 @@ MprisController.prototype = {
                     if (!self._coverBin) return;
                     let children = self._coverBin.get_children();
                     for (let i = 0; i < children.length; i++) {
-                        self._coverBin.remove_actor(children[i]);
+                        try { self._coverBin.remove_actor(children[i]); } catch (e2) {}
                     }
                     if (actor) {
                         actor.set_size(70, 70);
                         self._coverBin.add_actor(actor);
+                    } else if (self._coverIcon && !self._coverIcon.get_parent()) {
+                        // 加载失败：兜底放回通用图标，别留空洞
+                        self._coverBin.add_actor(self._coverIcon);
                     }
                 });
             } catch(e) {}
@@ -407,6 +408,7 @@ MprisController.prototype = {
                     self._applet._brightnessVisible = false;
                     self._applet._brightnessSection.actor.hide();
                 }
+                if (self._applet._topBtns) self._applet._topBtns.hideOtherSubmenus('chooser');
                 self._applet._animateSubmenu(self._optionsBox, true);
                 self._arrowIcon.set_icon_name('pan-up-symbolic');
             } else {
@@ -517,8 +519,12 @@ MprisController.prototype = {
                     let self = this;
                     cache.load_image_from_file_async(player.coverPath, 70, 70, function(c, handle, actor) {
                         if (myVersion !== self._coverVersion) return;
-                        if (actor) {
-                            self._coverBin.remove_actor(self._coverIcon);
+                        if (actor && self._coverBin) {
+                            try {
+                                if (self._coverIcon.get_parent()) {
+                                    self._coverBin.remove_actor(self._coverIcon);
+                                }
+                            } catch (e2) {}
                             actor.set_size(70, 70);
                             self._coverBin.add_actor(actor);
                         }
@@ -603,10 +609,59 @@ MprisController.prototype = {
             timeBox.add_child(new St.Widget({ x_expand: true }));
             timeBox.add_child(this._totalTimeLabel);
             this._playerContainer.add_child(this._seeker.actor);
+            this._applet._markSliderFallback(this._seeker);
             this._playerContainer.add_child(timeBox);
         }
 
         return this._playerContainer;
+    },
+
+    updateUI: function() {
+        // 纵深防御：show-player 关闭时不画播放器 UI（daemon 由 applet 侧管）
+        try {
+            let st = this._applet._settings;
+            if (st && !st.getValue('show-player')) {
+                let had = this._playerWrapper || this._chooserWrapper;
+                if (!had) return;
+            }
+        } catch (e) {}
+        if (this._playerWrapper) {
+            try {
+                let pw = this._playerWrapper;
+                if (pw.actor.get_parent()) pw.actor.get_parent().remove_child(pw.actor);
+                pw.destroy();
+            } catch(e) {}
+            this._playerWrapper = null;
+        }
+
+        if (this._chooserWrapper) {
+            try {
+                let cw = this._chooserWrapper;
+                if (cw.actor.get_parent()) cw.actor.get_parent().remove_child(cw.actor);
+                cw.destroy();
+            } catch(e) {}
+            this._chooserWrapper = null;
+        }
+        this._chooserBox = null;
+
+        if (this._players.length === 0) return;
+
+        if (this._players.length > 1) {
+            let chooserBox = this._buildChooserBox();
+            this._refreshChooser();
+            let chooserWrapper = new PopupMenu.PopupBaseMenuItem({ reactive: false });
+            chooserWrapper.addActor(chooserBox, { span: -1 });
+            this._applet._menuOrder.insertOrdered('chooser', chooserWrapper);
+            this._chooserWrapper = chooserWrapper;
+        }
+
+        let actor = this._buildPlayerActor();
+        if (actor) {
+            this._playerWrapper = new PopupMenu.PopupBaseMenuItem({ reactive: false });
+            this._playerWrapper.addActor(actor, { span: -1 });
+            actor.show();
+            this._applet._menuOrder.insertOrdered('player', this._playerWrapper);
+        }
     },
 
     _rebuildPlayerOnly: function() {
@@ -616,6 +671,9 @@ MprisController.prototype = {
                     this._playerWrapper.actor.get_parent().remove_child(this._playerWrapper.actor);
                 this._playerWrapper.destroy();
             } catch(e) {}
+            // 立即置空：销毁到新 wrapper 赋值之间引用悬空，
+            // 期间任何 posForKey/锚点计算读到已销毁实例会误判
+            this._playerWrapper = null;
         }
 
         let actor = this._buildPlayerActor();
@@ -624,7 +682,7 @@ MprisController.prototype = {
             this._playerWrapper.addActor(actor, { span: -1 });
             actor.show();
             // 定点回插：切歌/自动跟随只重建播放器本体，关机二级之后、音量之前，位置不动
-            if (this._applet._insertOrdered) this._applet._insertOrdered('player', this._playerWrapper);
+            if (this._applet._menuOrder) this._applet._menuOrder.insertOrdered('player', this._playerWrapper);
             else this._applet.menu.addMenuItem(this._playerWrapper);
         }
     },
