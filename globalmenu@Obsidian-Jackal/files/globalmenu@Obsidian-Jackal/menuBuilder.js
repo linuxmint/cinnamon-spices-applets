@@ -21,14 +21,14 @@ if (!Me || !Me.imports) {
 
 const menuSource = Me.imports.menuSource;
 
-function _variantToString(v) {
-    if (!v)
+function _variantToString(variant) {
+    if (!variant)
         return null;
     try {
-        return v.get_string()[0];
+        return variant.get_string()[0];
     } catch (err) {
         try {
-            return v.unpack();
+            return variant.unpack();
         } catch (innerErr) {
             return null;
         }
@@ -37,8 +37,8 @@ function _variantToString(v) {
 
 function _getAttr(model, index, name, typeStr) {
     try {
-        let v = model.get_item_attribute_value(index, name, GLib.VariantType.new(typeStr));
-        return v;
+        let attributeValue = model.get_item_attribute_value(index, name, GLib.VariantType.new(typeStr));
+        return attributeValue;
     } catch (err) {
         return null;
     }
@@ -50,9 +50,9 @@ function _activateAction(actionName, targetVariant, actionGroups) {
     let dot = actionName.indexOf(".");
     if (dot < 0)
         return;
-    let ns = actionName.substring(0, dot);
+    let actionNamespace = actionName.substring(0, dot);
     let name = actionName.substring(dot + 1);
-    let group = actionGroups[ns];
+    let group = actionGroups[actionNamespace];
     let has = false;
     if (group) {
         try { has = group.has_action(name); } catch (err) { has = false; }
@@ -61,9 +61,9 @@ function _activateAction(actionName, targetVariant, actionGroups) {
         try {
             let acts = group.list_actions();
             let compact = name.replace(/-/g, "").toLowerCase();
-            for (let i = 0; i < acts.length; i++) {
-                if (acts[i].replace(/-/g, "").toLowerCase() === compact) {
-                    name = acts[i];
+            for (let actionIndex = 0; actionIndex < acts.length; actionIndex++) {
+                if (acts[actionIndex].replace(/-/g, "").toLowerCase() === compact) {
+                    name = acts[actionIndex];
                     has = true;
                     break;
                 }
@@ -74,11 +74,11 @@ function _activateAction(actionName, targetVariant, actionGroups) {
     let gtk = actionGroups && actionGroups._gtk;
     let dbusPath = null;
     if (gtk && gtk.busName) {
-        if (ns === "win")
+        if (actionNamespace === "win")
             dbusPath = gtk.winPath;
-        else if (ns === "app")
+        else if (actionNamespace === "app")
             dbusPath = gtk.appPath;
-        else if (ns === "unity")
+        else if (actionNamespace === "unity")
             dbusPath = gtk.unityPath;
     }
 
@@ -126,16 +126,16 @@ function _activateAction(actionName, targetVariant, actionGroups) {
                 Gio.DBusCallFlags.NONE,
                 1000,
                 null,
-                (conn, res) => {
+                (connection, asyncResult) => {
                     let resolvedName = name;
                     try {
-                        let desc = conn.call_finish(res);
+                        let desc = connection.call_finish(asyncResult);
                         let map = desc.deep_unpack()[0];
                         let keys = Object.keys(map);
                         let compact = name.replace(/-/g, "").toLowerCase();
-                        for (let i = 0; i < keys.length; i++) {
-                            if (keys[i].replace(/-/g, "").toLowerCase() === compact) {
-                                resolvedName = keys[i];
+                        for (let keyIndex = 0; keyIndex < keys.length; keyIndex++) {
+                            if (keys[keyIndex].replace(/-/g, "").toLowerCase() === compact) {
+                                resolvedName = keys[keyIndex];
                                 break;
                             }
                         }
@@ -151,7 +151,7 @@ function _activateAction(actionName, targetVariant, actionGroups) {
 
     if (!group) {
         group = actionGroups["unity"] || actionGroups["dbusmenu"] || actionGroups["app"] || actionGroups["win"];
-        if (group && ns !== "dbusmenu" && ns !== "unity") {
+        if (group && actionNamespace !== "dbusmenu" && actionNamespace !== "unity") {
             try {
                 group.activate_action(actionName, targetVariant);
                 return;
@@ -174,6 +174,99 @@ function _stripMnemonic(label) {
 }
 
 /**
+ * @param {any} item
+ * @param {string} kind "check" or "radio"
+ * @param {boolean} isActive
+ */
+function _applyOrnament(item, kind, isActive) {
+    if (!item || typeof item.setOrnament !== "function" || !PopupMenu.OrnamentType)
+        return;
+    try {
+        item.setOrnament(
+            kind === "radio" ? PopupMenu.OrnamentType.DOT : PopupMenu.OrnamentType.CHECK,
+            !!isActive
+        );
+    } catch (err) {}
+}
+
+function _matchActionName(group, name) {
+    try {
+        if (group.has_action(name))
+            return name;
+        let acts = group.list_actions();
+        let compact = name.replace(/-/g, "").toLowerCase();
+        for (let actionIndex = 0; actionIndex < acts.length; actionIndex++) {
+            if (acts[actionIndex].replace(/-/g, "").toLowerCase() === compact)
+                return acts[actionIndex];
+        }
+    } catch (err) {}
+    return null;
+}
+
+/**
+ * Stateful action -> check (boolean state) or radio (state equals menu target).
+ * @returns {{kind: string, isActive: boolean}|null}
+ */
+function _readToggle(group, name, targetVar) {
+    let state = null;
+    try {
+        state = group.get_action_state(name);
+    } catch (err) {
+        return null;
+    }
+    if (!state)
+        return null;
+    try {
+        if (targetVar)
+            return { kind: "radio", isActive: state.equal(targetVar) };
+        if (state.get_type_string() === "b")
+            return { kind: "check", isActive: state.get_boolean() };
+    } catch (err) {}
+    return null;
+}
+
+/**
+ * Show check/radio state for a GMenu item and keep it current while the item lives.
+ */
+function _bindToggleState(item, actionName, targetVar, actionGroups) {
+    if (!actionName || !actionGroups)
+        return;
+    let dot = actionName.indexOf(".");
+    if (dot < 0)
+        return;
+    let group = actionGroups[actionName.substring(0, dot)];
+    if (!group || typeof group.get_action_state !== "function")
+        return;
+    let baseName = actionName.substring(dot + 1);
+
+    let refresh = () => {
+        let name = _matchActionName(group, baseName);
+        if (!name)
+            return;
+        let toggle = _readToggle(group, name, targetVar);
+        if (toggle)
+            _applyOrnament(item, toggle.kind, toggle.isActive);
+    };
+    refresh();
+
+    let signalIds = [];
+    let signalNames = ["action-added", "action-state-changed"];
+    for (let signalIndex = 0; signalIndex < signalNames.length; signalIndex++) {
+        try {
+            signalIds.push(group.connect(signalNames[signalIndex], () => {
+                try { refresh(); } catch (err) {}
+            }));
+        } catch (err) {}
+    }
+    item.connect("destroy", () => {
+        for (let idIndex = 0; idIndex < signalIds.length; idIndex++) {
+            try { group.disconnect(signalIds[idIndex]); } catch (err) {}
+        }
+        signalIds = [];
+    });
+}
+
+/**
  * Lazy-fill a popup from a Gio.DBusMenuModel submenu link.
  */
 function _attachLazyGtkSubmenuFill(menu, parentModel, itemIndex, fallbackSubmenu, actionGroups, label, submenuAction) {
@@ -188,16 +281,16 @@ function _attachLazyGtkSubmenuFill(menu, parentModel, itemIndex, fallbackSubmenu
         if (parentChangedId && parentModel) {
             try { parentModel.disconnect(parentChangedId); } catch (err) {}
         }
-        for (let s = 0; s < sectionWatches.length; s++) {
-            try { sectionWatches[s].model.disconnect(sectionWatches[s].id); } catch (err) {}
+        for (let watchIndex = 0; watchIndex < sectionWatches.length; watchIndex++) {
+            try { sectionWatches[watchIndex].model.disconnect(sectionWatches[watchIndex].id); } catch (err) {}
         }
         subChangedId = 0;
         parentChangedId = 0;
         sectionWatches = [];
         watchedSub = null;
     };
-    menu.connect("open-state-changed", (m, open) => {
-        if (!open) {
+    menu.connect("open-state-changed", (popupMenu, isOpen) => {
+        if (!isOpen) {
             clearWatches();
             return;
         }
@@ -218,23 +311,23 @@ function _attachLazyGtkSubmenuFill(menu, parentModel, itemIndex, fallbackSubmenu
                 });
             };
             let watchSections = (live) => {
-                for (let s = 0; s < sectionWatches.length; s++) {
-                    try { sectionWatches[s].model.disconnect(sectionWatches[s].id); } catch (err) {}
+                for (let watchIndex = 0; watchIndex < sectionWatches.length; watchIndex++) {
+                    try { sectionWatches[watchIndex].model.disconnect(sectionWatches[watchIndex].id); } catch (err) {}
                 }
                 sectionWatches = [];
                 if (!live)
                     return;
-                let sn = 0;
-                try { sn = live.get_n_items(); } catch (err) { sn = 0; }
-                for (let j = 0; j < sn; j++) {
-                    let sec = null;
-                    try { sec = live.get_item_link(j, Gio.MENU_LINK_SECTION); } catch (err) { sec = null; }
-                    if (!sec)
+                let sectionCount = 0;
+                try { sectionCount = live.get_n_items(); } catch (err) { sectionCount = 0; }
+                for (let sectionIndex = 0; sectionIndex < sectionCount; sectionIndex++) {
+                    let sectionModel = null;
+                    try { sectionModel = live.get_item_link(sectionIndex, Gio.MENU_LINK_SECTION); } catch (err) { sectionModel = null; }
+                    if (!sectionModel)
                         continue;
-                    let id = sec.connect("items-changed", () => {
+                    let id = sectionModel.connect("items-changed", () => {
                         try { sync(); } catch (err) {}
                     });
-                    sectionWatches.push({ model: sec, id: id });
+                    sectionWatches.push({ model: sectionModel, id: id });
                 }
             };
             let sync = () => {
@@ -244,8 +337,8 @@ function _attachLazyGtkSubmenuFill(menu, parentModel, itemIndex, fallbackSubmenu
                 } catch (err) { live = null; }
                 if (!live)
                     live = fallbackSubmenu;
-                m.removeAll();
-                fillPopupFromModel(m, live, actionGroups);
+                popupMenu.removeAll();
+                fillPopupFromModel(popupMenu, live, actionGroups);
                 if (live !== watchedSub)
                     bindSub(live);
                 watchSections(live);
@@ -275,10 +368,10 @@ function fillPopupFromModel(menu, model, actionGroups) {
     if (!model)
         return;
 
-    let n = model.get_n_items();
-    for (let i = 0; i < n; i++) {
-        let section = model.get_item_link(i, Gio.MENU_LINK_SECTION);
-        let submenu = model.get_item_link(i, Gio.MENU_LINK_SUBMENU);
+    let itemCount = model.get_n_items();
+    for (let itemIndex = 0; itemIndex < itemCount; itemIndex++) {
+        let section = model.get_item_link(itemIndex, Gio.MENU_LINK_SECTION);
+        let submenu = model.get_item_link(itemIndex, Gio.MENU_LINK_SUBMENU);
 
         if (section) {
             if (menu._getMenuItems && menu._getMenuItems().length > 0)
@@ -287,44 +380,44 @@ function fillPopupFromModel(menu, model, actionGroups) {
             continue;
         }
 
-        let labelVar = _getAttr(model, i, Gio.MENU_ATTRIBUTE_LABEL, "s");
+        let labelVar = _getAttr(model, itemIndex, Gio.MENU_ATTRIBUTE_LABEL, "s");
         let label = _stripMnemonic(_variantToString(labelVar)) || "";
 
         if (submenu) {
             let subItem = new PopupMenu.PopupSubMenuMenuItem(label);
-            let submenuAction = _variantToString(_getAttr(model, i, "submenu-action", "s"));
+            let submenuAction = _variantToString(_getAttr(model, itemIndex, "submenu-action", "s"));
             _attachLazyGtkSubmenuFill(
-                subItem.menu, model, i, submenu, actionGroups, label, submenuAction
+                subItem.menu, model, itemIndex, submenu, actionGroups, label, submenuAction
             );
             menu.addMenuItem(subItem);
             continue;
         }
 
-        let actionVar = _getAttr(model, i, Gio.MENU_ATTRIBUTE_ACTION, "s");
+        let actionVar = _getAttr(model, itemIndex, Gio.MENU_ATTRIBUTE_ACTION, "s");
         let actionName = _variantToString(actionVar);
         let targetVar = null;
         try {
             targetVar = model.get_item_attribute_value(
-                i, Gio.MENU_ATTRIBUTE_TARGET, GLib.VariantType.new("*")
+                itemIndex, Gio.MENU_ATTRIBUTE_TARGET, GLib.VariantType.new("*")
             );
         } catch (err) {
             targetVar = null;
         }
 
-        let hiddenVar = _getAttr(model, i, "hidden-when", "s");
+        let hiddenVar = _getAttr(model, itemIndex, "hidden-when", "s");
         let hiddenWhen = _variantToString(hiddenVar);
         if (hiddenWhen === "action-missing" && actionName) {
-            let d = actionName.indexOf(".");
-            let nsp = d >= 0 ? actionName.substring(0, d) : null;
-            let an = d >= 0 ? actionName.substring(d + 1) : actionName;
-            let grp = (nsp && actionGroups[nsp]) || actionGroups["dbusmenu"];
+            let dotIndex = actionName.indexOf(".");
+            let actionNamespace = dotIndex >= 0 ? actionName.substring(0, dotIndex) : null;
+            let localActionName = dotIndex >= 0 ? actionName.substring(dotIndex + 1) : actionName;
+            let actionGroup = (actionNamespace && actionGroups[actionNamespace]) || actionGroups["dbusmenu"];
             let gtk = actionGroups && actionGroups._gtk;
             let canDbus = gtk && gtk.busName && (
-                (nsp === "win" && gtk.winPath) ||
-                (nsp === "app" && gtk.appPath) ||
-                (nsp === "unity" && gtk.unityPath)
+                (actionNamespace === "win" && gtk.winPath) ||
+                (actionNamespace === "app" && gtk.appPath) ||
+                (actionNamespace === "unity" && gtk.unityPath)
             );
-            if (!canDbus && grp && !grp.has_action(an) && !grp.has_action(actionName))
+            if (!canDbus && actionGroup && !actionGroup.has_action(localActionName) && !actionGroup.has_action(actionName))
                 continue;
         }
 
@@ -332,7 +425,8 @@ function fillPopupFromModel(menu, model, actionGroups) {
             continue;
 
         let item = new PopupMenu.PopupMenuItem(label || actionName || "");
-        let enabledVar = _getAttr(model, i, "action-enabled", "b");
+        _bindToggleState(item, actionName, targetVar, actionGroups);
+        let enabledVar = _getAttr(model, itemIndex, "action-enabled", "b");
         if (enabledVar) {
             try {
                 item.setSensitive(enabledVar.get_boolean());
@@ -360,9 +454,9 @@ function buildPanelMenus(parentActor, menuManager, orientation, model, actionGro
     if (!model)
         return entries;
 
-    let n = model.get_n_items();
-    for (let i = 0; i < n; i++) {
-        let section = model.get_item_link(i, Gio.MENU_LINK_SECTION);
+    let itemCount = model.get_n_items();
+    for (let itemIndex = 0; itemIndex < itemCount; itemIndex++) {
+        let section = model.get_item_link(itemIndex, Gio.MENU_LINK_SECTION);
         if (section) {
             entries = entries.concat(
                 buildPanelMenus(parentActor, menuManager, orientation, section, actionGroups)
@@ -370,8 +464,8 @@ function buildPanelMenus(parentActor, menuManager, orientation, model, actionGro
             continue;
         }
 
-        let submenu = model.get_item_link(i, Gio.MENU_LINK_SUBMENU);
-        let labelVar = _getAttr(model, i, Gio.MENU_ATTRIBUTE_LABEL, "s");
+        let submenu = model.get_item_link(itemIndex, Gio.MENU_LINK_SUBMENU);
+        let labelVar = _getAttr(model, itemIndex, Gio.MENU_ATTRIBUTE_LABEL, "s");
         let label = _stripMnemonic(_variantToString(labelVar));
         if (!label)
             continue;
@@ -392,19 +486,19 @@ function buildPanelMenus(parentActor, menuManager, orientation, model, actionGro
 
         try {
             let keys = ["app", "win", "unity", "dbusmenu"];
-            for (let k = 0; k < keys.length; k++) {
-                if (actionGroups && actionGroups[keys[k]])
-                    menu.actor.insert_action_group(keys[k], actionGroups[keys[k]]);
+            for (let keyIndex = 0; keyIndex < keys.length; keyIndex++) {
+                if (actionGroups && actionGroups[keys[keyIndex]])
+                    menu.actor.insert_action_group(keys[keyIndex], actionGroups[keys[keyIndex]]);
             }
         } catch (err) {}
 
         if (submenu) {
-            let submenuAction = _variantToString(_getAttr(model, i, "submenu-action", "s"));
+            let submenuAction = _variantToString(_getAttr(model, itemIndex, "submenu-action", "s"));
             _attachLazyGtkSubmenuFill(
-                menu, model, i, submenu, actionGroups, label, submenuAction
+                menu, model, itemIndex, submenu, actionGroups, label, submenuAction
             );
         } else {
-            let actionVar = _getAttr(model, i, Gio.MENU_ATTRIBUTE_ACTION, "s");
+            let actionVar = _getAttr(model, itemIndex, Gio.MENU_ATTRIBUTE_ACTION, "s");
             let actionName = _variantToString(actionVar);
             let item = new PopupMenu.PopupMenuItem(label);
             item.connect("activate", () => {
@@ -438,49 +532,49 @@ function buildPanelMenus(parentActor, menuManager, orientation, model, actionGro
 function _dbusProp(props, key, fallback) {
     if (!props || props[key] === undefined || props[key] === null)
         return fallback;
-    let v = props[key];
+    let propValue = props[key];
     try {
-        if (v instanceof GLib.Variant)
-            return v.deep_unpack();
+        if (propValue instanceof GLib.Variant)
+            return propValue.deep_unpack();
     } catch (err) {}
-    return v;
+    return propValue;
 }
 
 function fillPopupFromDbusChildren(menu, proxy, children) {
     if (!menu || !children)
         return;
-    for (let i = 0; i < children.length; i++) {
-        let node = children[i];
+    for (let childIndex = 0; childIndex < children.length; childIndex++) {
+        let node = children[childIndex];
         if (!node || node.length < 2)
             continue;
         let id = node[0];
         let props = node[1] || {};
-        let kids = node[2] || [];
+        let nodeChildren = node[2] || [];
         if (_dbusProp(props, "visible", true) === false)
             continue;
-        let typ = _dbusProp(props, "type", "standard");
-        if (typ === "separator") {
+        let nodeType = _dbusProp(props, "type", "standard");
+        if (nodeType === "separator") {
             menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             continue;
         }
         let label = _stripMnemonic(_dbusProp(props, "label", "") || "");
-        let childDisp = _dbusProp(props, "children-display", "");
+        let childrenDisplay = _dbusProp(props, "children-display", "");
         let enabled = _dbusProp(props, "enabled", true) !== false;
 
-        if (childDisp === "submenu" || (kids && kids.length)) {
+        if (childrenDisplay === "submenu" || (nodeChildren && nodeChildren.length)) {
             let subItem = new PopupMenu.PopupSubMenuMenuItem(label || " ");
             if (!enabled)
                 subItem.setSensitive(false);
-            if (kids && kids.length)
-                fillPopupFromDbusChildren(subItem.menu, proxy, kids);
+            if (nodeChildren && nodeChildren.length)
+                fillPopupFromDbusChildren(subItem.menu, proxy, nodeChildren);
             else {
-                subItem.menu.connect("open-state-changed", (m, open) => {
-                    if (!open)
+                subItem.menu.connect("open-state-changed", (popupMenu, isOpen) => {
+                    if (!isOpen)
                         return;
-                    m.removeAll();
+                    popupMenu.removeAll();
                     menuSource.fetchDbusMenuLayoutAsync(proxy, id, -1, (layout) => {
                         if (layout && layout.children)
-                            fillPopupFromDbusChildren(m, proxy, layout.children);
+                            fillPopupFromDbusChildren(popupMenu, proxy, layout.children);
                     });
                 });
             }
@@ -491,6 +585,11 @@ function fillPopupFromDbusChildren(menu, proxy, children) {
         if (!label)
             continue;
         let item = new PopupMenu.PopupMenuItem(label);
+        let toggleType = _dbusProp(props, "toggle-type", "");
+        if (toggleType === "checkmark" || toggleType === "radio") {
+            let toggleState = _dbusProp(props, "toggle-state", -1);
+            _applyOrnament(item, toggleType === "radio" ? "radio" : "check", toggleState === 1);
+        }
         if (!enabled)
             item.setSensitive(false);
         item.connect("activate", () => {
@@ -522,8 +621,8 @@ function buildPanelFromDbusmenu(parentActor, menuManager, orientation, proxy, on
             return;
         }
 
-        for (let i = 0; i < layout.children.length; i++) {
-            let node = layout.children[i];
+        for (let childIndex = 0; childIndex < layout.children.length; childIndex++) {
+            let node = layout.children[childIndex];
             if (!node || node.length < 2)
                 continue;
             let id = node[0];
@@ -551,13 +650,13 @@ function buildPanelFromDbusmenu(parentActor, menuManager, orientation, proxy, on
             menuManager.addMenu(menu);
 
             let itemId = id;
-            menu.connect("open-state-changed", (m, open) => {
-                if (!open)
+            menu.connect("open-state-changed", (popupMenu, isOpen) => {
+                if (!isOpen)
                     return;
-                m.removeAll();
+                popupMenu.removeAll();
                 menuSource.fetchDbusMenuLayoutAsync(proxy, itemId, -1, (sub) => {
                     if (sub && sub.children)
-                        fillPopupFromDbusChildren(m, proxy, sub.children);
+                        fillPopupFromDbusChildren(popupMenu, proxy, sub.children);
                 });
             });
 

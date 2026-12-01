@@ -177,8 +177,8 @@ function _probeFromRegistrar(reg, windowIds) {
 function _cachedRegistrar(windowIds) {
     if (!windowIds || !windowIds.length)
         return undefined;
-    for (let i = 0; i < windowIds.length; i++) {
-        let id = windowIds[i];
+    for (let windowIndex = 0; windowIndex < windowIds.length; windowIndex++) {
+        let id = windowIds[windowIndex];
         if (Object.prototype.hasOwnProperty.call(_registrarCache, id))
             return _registrarCache[id];
     }
@@ -205,8 +205,8 @@ function tryRegistrarAsync(windowIds, callback) {
     let idx = 0;
     let tryNext = () => {
         if (idx >= windowIds.length) {
-            for (let i = 0; i < windowIds.length; i++)
-                _registrarCache[windowIds[i]] = null;
+            for (let windowIndex = 0; windowIndex < windowIds.length; windowIndex++)
+                _registrarCache[windowIds[windowIndex]] = null;
             callback(null);
             return;
         }
@@ -221,9 +221,9 @@ function tryRegistrarAsync(windowIds, callback) {
             Gio.DBusCallFlags.NONE,
             1000,
             null,
-            (conn, res) => {
+            (connection, asyncResult) => {
                 try {
-                    let reply = conn.call_finish(res);
+                    let reply = connection.call_finish(asyncResult);
                     let unpacked = reply.deep_unpack();
                     let service = unpacked[0];
                     let path = unpacked[1];
@@ -343,13 +343,13 @@ function fetchUnityObjectPath(xid, callback) {
             ["xprop", "-id", String(xid >>> 0), "_UNITY_OBJECT_PATH"],
             Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE
         );
-        proc.communicate_utf8_async(null, null, (p, res) => {
+        proc.communicate_utf8_async(null, null, (subprocess, asyncResult) => {
             try {
-                let [, stdout] = p.communicate_utf8_finish(res);
-                let m = stdout && stdout.match(/=\s*"([^"]+)"/);
-                if (!m)
-                    m = stdout && stdout.match(/=\s*(\/\S+)/);
-                callback(m ? m[1] : null);
+                let [, stdout] = subprocess.communicate_utf8_finish(asyncResult);
+                let pathMatch = stdout && stdout.match(/=\s*"([^"]+)"/);
+                if (!pathMatch)
+                    pathMatch = stdout && stdout.match(/=\s*(\/\S+)/);
+                callback(pathMatch ? pathMatch[1] : null);
             } catch (err) {
                 callback(null);
             }
@@ -374,9 +374,9 @@ function createDbusMenuProxyAsync(service, path, callback) {
             path,
             "com.canonical.dbusmenu",
             null,
-            (obj, res) => {
+            (sourceObject, asyncResult) => {
                 try {
-                    callback(Gio.DBusProxy.new_finish(res));
+                    callback(Gio.DBusProxy.new_finish(asyncResult));
                 } catch (err) {
                     global.logWarning("globalmenu: dbusmenu proxy failed: " + err);
                     callback(null);
@@ -406,10 +406,10 @@ function aboutToShowDbusMenuAsync(proxy, id, callback) {
             Gio.DBusCallFlags.NONE,
             500,
             null,
-            (p, res) => {
+            (sourceProxy, asyncResult) => {
                 try {
-                    let ret = p.call_finish(res);
-                    callback(!!ret.deep_unpack()[0]);
+                    let reply = sourceProxy.call_finish(asyncResult);
+                    callback(!!reply.deep_unpack()[0]);
                 } catch (err) {
                     callback(false);
                 }
@@ -420,48 +420,48 @@ function aboutToShowDbusMenuAsync(proxy, id, callback) {
     }
 }
 
-function _variantToPlain(v) {
-    if (v === null || v === undefined)
-        return v;
+function _variantToPlain(variant) {
+    if (variant === null || variant === undefined)
+        return variant;
     try {
-        if (v instanceof GLib.Variant) {
-            let t = v.get_type_string();
-            if (t === "v")
-                return _variantToPlain(v.get_variant());
-            if (t === "s")
-                return v.get_string()[0];
-            if (t === "b")
-                return v.get_boolean();
-            if (t === "i" || t === "u")
-                return v.get_int32();
-            if (t.indexOf("a{sv}") === 0 || t === "a{sv}") {
+        if (variant instanceof GLib.Variant) {
+            let typeString = variant.get_type_string();
+            if (typeString === "v")
+                return _variantToPlain(variant.get_variant());
+            if (typeString === "s")
+                return variant.get_string()[0];
+            if (typeString === "b")
+                return variant.get_boolean();
+            if (typeString === "i" || typeString === "u")
+                return variant.get_int32();
+            if (typeString.indexOf("a{sv}") === 0 || typeString === "a{sv}") {
                 let out = {};
-                let n = v.n_children();
-                for (let i = 0; i < n; i++) {
-                    let entry = v.get_child_value(i);
+                let entryCount = variant.n_children();
+                for (let entryIndex = 0; entryIndex < entryCount; entryIndex++) {
+                    let entry = variant.get_child_value(entryIndex);
                     let key = entry.get_child_value(0).get_string()[0];
                     out[key] = _variantToPlain(entry.get_child_value(1));
                 }
                 return out;
             }
-            return v.deep_unpack();
+            return variant.deep_unpack();
         }
     } catch (err) {}
-    return v;
+    return variant;
 }
 
 function _unpackDbusNode(nodeVariant) {
-    let v = nodeVariant;
-    if (v instanceof GLib.Variant) {
-        if (v.get_type_string() === "v")
-            v = v.get_variant();
-        let id = v.get_child_value(0).get_int32();
-        let props = _variantToPlain(v.get_child_value(1)) || {};
-        let kidsV = v.get_child_value(2);
+    let nodeContent = nodeVariant;
+    if (nodeContent instanceof GLib.Variant) {
+        if (nodeContent.get_type_string() === "v")
+            nodeContent = nodeContent.get_variant();
+        let id = nodeContent.get_child_value(0).get_int32();
+        let props = _variantToPlain(nodeContent.get_child_value(1)) || {};
+        let childrenVariant = nodeContent.get_child_value(2);
         let children = [];
-        let kn = kidsV.n_children();
-        for (let i = 0; i < kn; i++)
-            children.push(_unpackDbusNode(kidsV.get_child_value(i)));
+        let childCount = childrenVariant.n_children();
+        for (let childIndex = 0; childIndex < childCount; childIndex++)
+            children.push(_unpackDbusNode(childrenVariant.get_child_value(childIndex)));
         return [id, props, children];
     }
     if (nodeVariant && nodeVariant.length >= 2)
@@ -489,22 +489,22 @@ function fetchDbusMenuLayoutAsync(proxy, parentId, depth, callback) {
                     new GLib.Variant("(iias)", [
                         parentId,
                         depth,
-                        ["label", "type", "children-display", "enabled", "visible"]
+                        ["label", "type", "children-display", "enabled", "visible", "toggle-type", "toggle-state"]
                     ]),
                     Gio.DBusCallFlags.NONE,
                     2000,
                     null,
-                    (p, res) => {
+                    (sourceProxy, asyncResult) => {
                         try {
-                            let ret = p.call_finish(res);
-                            let rev = ret.get_child_value(0).get_uint32();
-                            let root = _unpackDbusNode(ret.get_child_value(1));
+                            let reply = sourceProxy.call_finish(asyncResult);
+                            let revision = reply.get_child_value(0).get_uint32();
+                            let root = _unpackDbusNode(reply.get_child_value(1));
                             if (!root) {
                                 callback(null);
                                 return;
                             }
                             callback({
-                                rev: rev,
+                                rev: revision,
                                 id: root[0],
                                 props: root[1] || {},
                                 children: root[2] || []
@@ -534,8 +534,8 @@ function fetchDbusMenuLayoutAsync(proxy, parentId, depth, callback) {
             Gio.DBusCallFlags.NONE,
             300,
             null,
-            (_p, res) => {
-                try { _p.call_finish(res); } catch (err) {}
+            (eventProxy, asyncResult) => {
+                try { eventProxy.call_finish(asyncResult); } catch (err) {}
                 afterOpened();
             }
         );

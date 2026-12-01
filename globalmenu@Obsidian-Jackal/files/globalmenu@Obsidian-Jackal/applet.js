@@ -142,7 +142,7 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
         if (!proxy)
             return;
         try {
-            this._proxySignals.connect(proxy, "g-signal", (p, sender, signalName, params) => {
+            this._proxySignals.connect(proxy, "g-signal", (signalProxy, sender, signalName, params) => {
                 if (signalName === "LayoutUpdated" || signalName === "ItemsPropertiesUpdated")
                     this._queueRebuild();
             });
@@ -208,9 +208,9 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
     }
 
     _isAnyMenuOpen() {
-        for (let i = 0; i < this._menuEntries.length; i++) {
+        for (let entryIndex = 0; entryIndex < this._menuEntries.length; entryIndex++) {
             try {
-                if (this._menuEntries[i].menu && this._menuEntries[i].menu.isOpen)
+                if (this._menuEntries[entryIndex].menu && this._menuEntries[entryIndex].menu.isOpen)
                     return true;
             } catch (err) {}
         }
@@ -222,15 +222,15 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
             return "";
         try {
             let parts = [];
-            let n = model.get_n_items();
-            for (let i = 0; i < n; i++) {
-                let section = model.get_item_link(i, Gio.MENU_LINK_SECTION);
+            let itemCount = model.get_n_items();
+            for (let itemIndex = 0; itemIndex < itemCount; itemIndex++) {
+                let section = model.get_item_link(itemIndex, Gio.MENU_LINK_SECTION);
                 if (section) {
                     parts.push("S:" + this._modelSignature(section));
                     continue;
                 }
                 let labelVar = model.get_item_attribute_value(
-                    i, Gio.MENU_ATTRIBUTE_LABEL, GLib.VariantType.new("s")
+                    itemIndex, Gio.MENU_ATTRIBUTE_LABEL, GLib.VariantType.new("s")
                 );
                 let label = labelVar ? labelVar.get_string()[0] : "";
                 parts.push(label || "#");
@@ -326,9 +326,9 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
             }
         } catch (err) {}
 
-        for (let i = 0; i < GTK_PROP_SIGNALS.length; i++) {
+        for (let signalIndex = 0; signalIndex < GTK_PROP_SIGNALS.length; signalIndex++) {
             try {
-                this._signals.connect(metaWindow, GTK_PROP_SIGNALS[i], () => {
+                this._signals.connect(metaWindow, GTK_PROP_SIGNALS[signalIndex], () => {
                     this._queueRebuild();
                 }, null, true);
             } catch (err) {}
@@ -360,14 +360,14 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
 
     _insertActionGroups(actionGroups) {
         let keys = ["app", "win", "unity", "dbusmenu"];
-        for (let i = 0; i < keys.length; i++) {
-            let ns = keys[i];
+        for (let keyIndex = 0; keyIndex < keys.length; keyIndex++) {
+            let actionNamespace = keys[keyIndex];
             try {
-                this.actor.remove_action_group(ns);
+                this.actor.remove_action_group(actionNamespace);
             } catch (err) {}
-            if (actionGroups && actionGroups[ns]) {
+            if (actionGroups && actionGroups[actionNamespace]) {
                 try {
-                    this.actor.insert_action_group(ns, actionGroups[ns]);
+                    this.actor.insert_action_group(actionNamespace, actionGroups[actionNamespace]);
                 } catch (err) {}
             }
         }
@@ -380,9 +380,9 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
     }
 
     _clearMenus() {
-        for (let i = 0; i < this._menuEntries.length; i++) {
+        for (let entryIndex = 0; entryIndex < this._menuEntries.length; entryIndex++) {
             try {
-                let entry = this._menuEntries[i];
+                let entry = this._menuEntries[entryIndex];
                 if (entry.menu) {
                     try { entry.menu.close(false); } catch (closeErr) {}
                 }
@@ -406,9 +406,9 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
         }, null, true);
 
         try {
-            let n = model.get_n_items();
-            for (let i = 0; i < n; i++) {
-                let section = model.get_item_link(i, Gio.MENU_LINK_SECTION);
+            let itemCount = model.get_n_items();
+            for (let itemIndex = 0; itemIndex < itemCount; itemIndex++) {
+                let section = model.get_item_link(itemIndex, Gio.MENU_LINK_SECTION);
                 if (!section)
                     continue;
                 this._modelSignals.connect(section, "items-changed", () => {
@@ -434,14 +434,14 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
         if (!focus)
             return true;
         try {
-            let wt = focus.get_window_type();
-            if (wt === Meta.WindowType.DESKTOP ||
-                wt === Meta.WindowType.DOCK ||
-                wt === Meta.WindowType.TOOLBAR ||
-                wt === Meta.WindowType.MENU ||
-                wt === Meta.WindowType.POPUP_MENU ||
-                wt === Meta.WindowType.DROPDOWN_MENU ||
-                wt === Meta.WindowType.TOOLTIP) {
+            let windowType = focus.get_window_type();
+            if (windowType === Meta.WindowType.DESKTOP ||
+                windowType === Meta.WindowType.DOCK ||
+                windowType === Meta.WindowType.TOOLBAR ||
+                windowType === Meta.WindowType.MENU ||
+                windowType === Meta.WindowType.POPUP_MENU ||
+                windowType === Meta.WindowType.DROPDOWN_MENU ||
+                windowType === Meta.WindowType.TOOLTIP) {
                 return true;
             }
         } catch (err) {}
@@ -580,13 +580,13 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
             this._currentModel = null;
             this._insertActionGroups({});
             let proxy = resolved._dbusProxy || this._currentDbusProxy;
-            let afterProxy = (p) => {
-                this._watchDbusProxy(p);
+            let afterProxy = (menuProxy) => {
+                this._watchDbusProxy(menuProxy);
                 menuBuilder.buildPanelFromDbusmenu(
                     this.box,
                     this.menuManager,
                     this.orientation,
-                    p,
+                    menuProxy,
                     (entries) => {
                         this._menuEntries = entries;
                         this._modelSig = "dm:" + this._menuEntries.length;
@@ -602,9 +602,9 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
                 return;
             }
             if (resolved.busName && resolved.objectPath) {
-                menuSource.createDbusMenuProxyAsync(resolved.busName, resolved.objectPath, (p) => {
-                    resolved._dbusProxy = p;
-                    afterProxy(p);
+                menuSource.createDbusMenuProxyAsync(resolved.busName, resolved.objectPath, (createdProxy) => {
+                    resolved._dbusProxy = createdProxy;
+                    afterProxy(createdProxy);
                 });
                 return;
             }
@@ -643,8 +643,8 @@ class CinnamonGlobalMenuApplet extends Applet.Applet {
     }
 
     _armMenuCloseHandler() {
-        for (let i = 0; i < this._menuEntries.length; i++) {
-            let entry = this._menuEntries[i];
+        for (let entryIndex = 0; entryIndex < this._menuEntries.length; entryIndex++) {
+            let entry = this._menuEntries[entryIndex];
             if (!entry.menu || entry._closeArmed)
                 continue;
             entry._closeArmed = true;
