@@ -10,7 +10,16 @@ const appletName = __dirname.split('/').slice(-1)[0]
 /** @type {import('webpack').Configuration} */
 module.exports = {
     mode: 'production',
-    entry: './src/3_8/applet.ts',
+    entry: {
+        applet: {
+            import: './src/3_8/bootstrap.ts',
+            library: { name: 'main', type: 'var', export: 'main' },
+        },
+        'weather-applet': {
+            import: './src/3_8/applet.ts',
+            library: { name: 'weatherApplet', type: 'var' },
+        },
+    },
     //devtool: "eval-source-map",
     target: 'node', // without webpack renames 'global'
     optimization: {
@@ -71,7 +80,6 @@ module.exports = {
     },
     output: {
         path: path.resolve(__dirname, `files/${appletName}/${cinnamonVersion}/`),
-        filename: 'weather-applet.js',
-        library: "weatherApplet",
+        filename: '[name].js',
     },
 };

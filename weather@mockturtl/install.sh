@@ -45,6 +45,7 @@ if [ "$errors" -eq 0 ]; then
       cd $path
       echo "Installing applet..."
       cp --verbose files/weather@mockturtl/${VERSION}/weather-applet.js ~/.local/share/cinnamon/applets/weather\@mockturtl/${VERSION}/weather-applet.js
+      cp --verbose files/weather@mockturtl/${VERSION}/applet.js ~/.local/share/cinnamon/applets/weather\@mockturtl/${VERSION}/applet.js
       echo "Restarting Cinnamon..."
       # Restart Cinnamon in the background without terminating the script
       cinnamon-dbus-command RestartCinnamon 0
