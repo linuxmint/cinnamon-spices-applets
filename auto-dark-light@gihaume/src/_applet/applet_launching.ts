@@ -8,7 +8,7 @@ import { Applet_settings } from "@platform/applet_settings.js";
 import * as cinnamon_version from "@platform/cinnamon_version.js";
 import { convert_unix_to_local_datetime } from "@platform/datetime.js";
 import * as keybinding from "@platform/keybinding.js";
-import * as session_lock from "@platform/session_lock.js";
+import { create_session_lock } from "@platform/session_lock.js";
 import { create_system_backgrounds } from "@platform/system_backgrounds.js";
 import { create_system_themes } from "@platform/system_themes.js";
 import * as system_timezone from "@platform/system_timezone.js";
@@ -570,16 +570,15 @@ function _launch(
         ),
     );
 
+    const wait_until_allowed = _MUST_DEFER_APPLY_WHEN_LOCKED
+        ? create_session_lock().wait_if_locked
+        : () => Promise.resolve();
     // After `App` exists, so that at launch the mode is already aligned with the twilights and applied only once.
     // Asynchronous, so its errors are caught here, as MobX no longer sees them
-    const apply_when_allowed = (apply: () => void | Promise<void>) => {
-        const allowed = _MUST_DEFER_APPLY_WHEN_LOCKED
-            ? session_lock.wait_if_locked()
-            : Promise.resolve();
-        allowed
+    const apply_when_allowed = (apply: () => void | Promise<void>) =>
+        void wait_until_allowed()
             .then(apply)
             .catch(error => void fail(_("Failed to react to a change"), error));
-    };
     disposers.push(
         mobx.reaction(
             () => ui.is_appearance_dark,

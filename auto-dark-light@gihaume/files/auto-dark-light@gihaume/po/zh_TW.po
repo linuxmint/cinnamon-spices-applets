@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: auto-dark-light@gihaume 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-03 08:31+0100\n"
+"POT-Creation-Date: 2026-12-03 09:11+0100\n"
 "PO-Revision-Date: 2025-04-24 00:59+0800\n"
 "Last-Translator: Peter Dave Hello <hsu@peterdavehello.org>\n"
 "Language-Team: \n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. _applet.js:5593 _applet.js:8308 _applet.js:8309
+#. _applet.js:5593 _applet.js:8312 _applet.js:8313
 msgid ":"
 msgstr "："
 
@@ -29,48 +29,48 @@ msgstr ""
 msgid "Open error log"
 msgstr ""
 
-#. _applet.js:7415
+#. _applet.js:7420
 msgid "Failed to change a setting"
 msgstr ""
 
-#. _applet.js:7505
+#. _applet.js:7510
 #, javascript-format
 msgid "Failed to run the command '%s'."
 msgstr ""
 
-#. _applet.js:7520
+#. _applet.js:7525
 #, javascript-format
 msgid "It exited with status %d."
 msgstr ""
 
-#. _applet.js:7525
+#. _applet.js:7530
 msgid "It exceeded its timeout and was terminated (SIGTERM)."
 msgstr ""
 
-#. _applet.js:7529
+#. _applet.js:7534
 #, javascript-format
 msgid ""
 "It exceeded its timeout and was killed (SIGKILL), as it was still running %d "
 "seconds after the termination request (SIGTERM)."
 msgstr ""
 
-#. _applet.js:7534
+#. _applet.js:7539
 msgid "Its exit status is unknown."
 msgstr ""
 
-#. _applet.js:7589
+#. _applet.js:7594
 msgid "Click to open the error log…"
 msgstr ""
 
-#. _applet.js:7597 _applet.js:8082
+#. _applet.js:7602 _applet.js:8087
 msgid "Failed to react to a change"
 msgstr ""
 
-#. _applet.js:7606
+#. _applet.js:7611
 msgid "Failed to start the applet"
 msgstr ""
 
-#. _applet.js:7662
+#. _applet.js:7667
 msgid ""
 "The themes preset was empty: set up the look you want in the system, it is "
 "saved automatically."
@@ -79,93 +79,93 @@ msgstr ""
 #. settings-schema.json->open_location_system_settings->description
 #. settings-schema.json->open_themes_system_settings->description
 #. settings-schema.json->open_backgrounds_system_settings->description
-#. _applet.js:7666 _applet.js:7710 _applet.js:8253
+#. _applet.js:7671 _applet.js:7715 _applet.js:8257
 #, fuzzy
 msgid "Open system settings"
 msgstr "開啟系統設定"
 
-#. _applet.js:7678
+#. _applet.js:7683
 msgid ""
 "Failed to apply the themes preset: it is empty. Set up the look you want in "
 "the system, then save it in the applet's settings."
 msgstr ""
 
-#. _applet.js:7682 _applet.js:7726
+#. _applet.js:7687 _applet.js:7731
 #, fuzzy
 msgid "Open settings"
 msgstr "開啟系統設定"
 
-#. _applet.js:7706
+#. _applet.js:7711
 msgid ""
 "The backgrounds preset was empty: set up the backgrounds you want in the "
 "system, they are saved automatically."
 msgstr ""
 
-#. _applet.js:7722
+#. _applet.js:7727
 msgid ""
 "Failed to apply the backgrounds preset: it is empty. Save it from the system "
 "in the applet's settings."
 msgstr ""
 
-#. _applet.js:8257
+#. _applet.js:8261
 #, fuzzy
 msgid "Open applet settings"
 msgstr "開啟系統設定"
 
-#. _applet.js:8263
+#. _applet.js:8267
 msgid ""
 "Failed to compute the twilights: the system's timezone has no known "
 "location. Set the region and city in the system settings, or set the "
 "location manually in the applet settings."
 msgstr ""
 
-#. _applet.js:8272
+#. _applet.js:8276
 msgid ""
 "Failed to compute the twilights: none occurs within a year at the location. "
 "Set the location or the twilights manually in the applet settings."
 msgstr ""
 
-#. _applet.js:8278
+#. _applet.js:8282
 msgid ""
 "Failed to compute the twilights: the system's timezone is unknown. Set the "
 "region and city in the system settings."
 msgstr ""
 
-#. _applet.js:8308
+#. _applet.js:8312
 msgid "Click"
 msgstr ""
 
-#. _applet.js:8308
+#. _applet.js:8312
 #, fuzzy
 msgid "toggle light/dark appearance"
 msgstr "點選：切換深色／淺色模式"
 
-#. _applet.js:8309
+#. _applet.js:8313
 msgid "Middle-click"
 msgstr ""
 
-#. _applet.js:8309
+#. _applet.js:8313
 msgid "toggle auto mode"
 msgstr ""
 
-#. _applet.js:8316
+#. _applet.js:8320
 msgid "Auto mode overridden"
 msgstr ""
 
 #. settings-schema.json->is_appearance_auto->description
-#. _applet.js:8317
+#. _applet.js:8321
 msgid "Auto mode"
 msgstr ""
 
-#. _applet.js:8319
+#. _applet.js:8323
 msgid "Manual dark"
 msgstr ""
 
-#. _applet.js:8320
+#. _applet.js:8324
 msgid "Manual light"
 msgstr ""
 
-#. _applet.js:8352
+#. _applet.js:8356
 msgid "Failed to set the keyboard shortcut"
 msgstr ""
 

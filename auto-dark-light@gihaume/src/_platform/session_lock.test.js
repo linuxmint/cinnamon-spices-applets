@@ -6,7 +6,10 @@
 
 // @ts-expect-error: `imports.searchPath` exists in GJS
 imports.searchPath.push("/usr/share/cinnamon/js");
-const session_lock = await import("./session_lock.js");
+const { create_session_lock } = await import("./session_lock.js");
+
+// Before the locking, as the lock state is only learned from the changes signaled after the creation
+const session_lock = create_session_lock();
 
 const MILLISECONDS_PER_SECOND = 1e3;
 const DURATION = 5; // seconds
