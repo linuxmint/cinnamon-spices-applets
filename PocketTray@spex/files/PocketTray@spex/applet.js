@@ -15,6 +15,7 @@
 //   lib/pocketButton.js the button in the panel and its icon
 //   lib/pocket.js       the popup holding the hidden icons, click/hover
 //   lib/iconMenu.js     context menu: one switch per icon
+//   lib/appInfo.js      launcher entry, name, icon and tooltip text of an app
 //   lib/rivalGuard.js   steps back when another tray applet is enabled
 //   lib/i18n.js         translations
 //
@@ -26,6 +27,7 @@
 const St = imports.gi.St;
 const GLib = imports.gi.GLib;
 const Applet = imports.ui.applet;
+const Main = imports.ui.main;
 const Settings = imports.ui.settings;
 const Mainloop = imports.mainloop;
 const SignalManager = imports.misc.signalManager;
@@ -45,6 +47,17 @@ const RivalGuard = require('./lib/rivalGuard');
 
 // Value of the "pocket-position" setting that puts the button first.
 const BUTTON_BEFORE_ICONS = "left";
+// Value of the "pocket-layout" setting for rows with name and status text.
+const STATUS_LAYOUT = "status";
+// Value of "pocket-layout" that shows application names next to the icons.
+const NAMES_LAYOUT = "names";
+// Free space next to each icon in the name rows, on top of the icon size.
+const NAME_ROW_ICON_PADDING = 8;
+// Values of "pocket-order"; any other value keeps the order of appearance.
+const ORDER_BY_NAME = "name";
+const ORDER_BY_LIST = "list";
+// Name of the keyboard shortcut registered with Cinnamon.
+const SHORTCUT_NAME = "toggle-pocket";
 
 class PocketTrayApplet extends Applet.Applet {
     constructor(metadata, orientation, panelHeight, instanceId) {
@@ -60,8 +73,11 @@ class PocketTrayApplet extends Applet.Applet {
         this._uuid = metadata.uuid;
         this._instanceId = instanceId;
         this._retired = false;
+        this._shortcutActive = false;
         this._signals = new SignalManager.SignalManager(null);
         this._scaleUpdateId = 0;
+        // icon actor -> { id, name }, for sorting the pocket
+        this._iconInfo = new WeakMap();
 
         this._bindSettings();
 
@@ -74,6 +90,7 @@ class PocketTrayApplet extends Applet.Applet {
         this._updateButtonPosition();
 
         this.pocket = new Pocket(this, this.config, this.pocketButton);
+        this.pocket.setVertical(this._pocketVertical());
 
         this.hiddenList = new HiddenList(this.settings, () => this._onHiddenListChanged());
         this._xembed = new XEmbedHost(this);
@@ -81,8 +98,8 @@ class PocketTrayApplet extends Applet.Applet {
         this._iconMenu = new IconMenuSection(this._applet_context_menu, [this._xembed, this._xapp], this.hiddenList);
     }
 
-    // All settings except "hidden-apps" (see HiddenList) end up in
-    // this.config, which PocketButton and Pocket read from.
+    // Settings about the hidden icons are bound in HiddenList; all others end
+    // up in this.config, which PocketButton and Pocket read from.
     _bindSettings() {
         this.settings = new Settings.AppletSettings(this, this._uuid, this._instanceId);
         this.config = {};
@@ -95,6 +112,13 @@ class PocketTrayApplet extends Applet.Applet {
         bind("pocket-position", "pocketPosition", () => this._updateButtonPosition());
         bind("pocket-icon", "pocketIcon", () => this.pocketButton.update());
         bind("custom-icon", "customIcon", () => this.pocketButton.update());
+        bind("pocket-shortcut", "pocketShortcut", () => this._updateShortcut());
+        bind("surface-on-change", "surfaceOnChange", () => {
+            if (!this.config.surfaceOnChange) this._xapp.endSurfacing();
+        });
+        bind("surface-duration", "surfaceDuration");
+        bind("pocket-layout", "pocketLayout", () => this._applyPocketLayout());
+        bind("pocket-order", "pocketOrder", () => this._sortPocket());
     }
 
     // ------------------------------------------------------------------
@@ -107,8 +131,18 @@ class PocketTrayApplet extends Applet.Applet {
     // Puts an icon actor into the pocket or the panel, depending on the
     // hidden list; moves it if it is in the wrong one. Returns true for the
     // pocket.
-    placeIcon(actor, id, atStart) {
-        const toPocket = this.hiddenList.has(id);
+    // options.name:          display name, used to sort the pocket
+    // options.atStart:       insert as first icon instead of last
+    // options.provisionalId: the id is not final yet (see XAppStatusIcon);
+    //                        don't record it as a known icon
+    // options.surfaced:      belongs into the pocket, but is shown in the
+    //                        panel for a while because it changed (XAppHost)
+    placeIcon(actor, id, { name = id, atStart = false, provisionalId = false, surfaced = false } = {}) {
+        if (!provisionalId) {
+            this.hiddenList.noticeIcon(id);
+        }
+        this._iconInfo.set(actor, { id, name });
+        const toPocket = this.hiddenList.has(id) && !surfaced;
         const target = toPocket ? this.pocket.box : this.panelBox;
         const parent = actor.get_parent();
 
@@ -120,7 +154,25 @@ class PocketTrayApplet extends Applet.Applet {
                 target.add_child(actor);
             }
         }
+        if (toPocket) {
+            this._sortPocket();   // also when only the name changed
+        }
         return toPocket;
+    }
+
+    // Whether an icon actor is shown as a name row: only in the pocket, and
+    // only with a layout that has names.
+    showsNames(actor) {
+        return this._nameRows() && actor.get_parent() === this.pocket.box;
+    }
+
+    // Width of the icon slot in the name rows, in physical pixels like all
+    // actor sizes (getPanelIconSize() is in logical pixels). One size for
+    // every icon type, so the names start in the same column.
+    statusSlotSize() {
+        const symbolic = this.getPanelIconSize(St.IconType.SYMBOLIC);
+        const fullColor = this.getPanelIconSize(St.IconType.FULLCOLOR);
+        return (Math.max(symbolic, fullColor) + NAME_ROW_ICON_PADDING) * global.ui_scale;
     }
 
     // Icons were added, removed, moved or hidden.
@@ -141,6 +193,9 @@ class PocketTrayApplet extends Applet.Applet {
 
         this._xembed.start();
         this._xapp.start();
+
+        this._shortcutActive = true;
+        this._updateShortcut();
 
         this._signals.connect(global, "scale-changed", this._onUiScaleChanged, this);
         this._signals.connect(global.settings, "changed::panel-edit-mode", this.on_panel_edit_mode_changed, this);
@@ -166,7 +221,7 @@ class PocketTrayApplet extends Applet.Applet {
     on_orientation_changed(orientation) {
         this.orientation = orientation;
         this.panelBox.set_vertical(this.isVertical());
-        this.pocket.setVertical(this.isVertical());
+        this.pocket.setVertical(this._pocketVertical());
         this.pocketButton.update();
         this._xembed.updateOrientation();
         this._xapp.refresh();
@@ -177,7 +232,9 @@ class PocketTrayApplet extends Applet.Applet {
     }
 
     on_panel_edit_mode_changed() {
-        this._xapp.setReactive(!global.settings.get_boolean("panel-edit-mode"));
+        const reactive = !global.settings.get_boolean("panel-edit-mode");
+        this._xapp.setReactive(reactive);
+        this._xembed.setReactive(reactive);
         this._resizeIcons();
     }
 
@@ -193,6 +250,57 @@ class PocketTrayApplet extends Applet.Applet {
         if (!this.pocketButton) return;   // settings callback during construction
         const index = this.config.pocketPosition === BUTTON_BEFORE_ICONS ? 0 : this.actor.get_n_children() - 1;
         this.actor.set_child_at_index(this.pocketButton.actor, index);
+    }
+
+    // (Re-)registers the keyboard shortcut; an empty setting removes it.
+    _updateShortcut() {
+        if (!this._shortcutActive) return;   // not on the panel (yet), or retired
+        Main.keybindingManager.addXletHotKey(this, SHORTCUT_NAME, this.config.pocketShortcut,
+            () => this.pocket.toggle());
+    }
+
+    // Rows with application names (and optionally status text) are stacked;
+    // plain icons follow the panel orientation.
+    _nameRows() {
+        const layout = this.config.pocketLayout;
+        return layout === NAMES_LAYOUT || layout === STATUS_LAYOUT;
+    }
+
+    // Whether the rows also carry the tooltip text.
+    showsStatusText() {
+        return this.config.pocketLayout === STATUS_LAYOUT;
+    }
+
+    _pocketVertical() {
+        return this._nameRows() || this.isVertical();
+    }
+
+    // Sorts the pocket by name or by the hidden-icons list, if chosen.
+    // Otherwise new icons keep their place: X11 icons in front, XApp icons
+    // behind (as the hosts insert them). Switching back to that order takes
+    // effect when the icons appear again, e.g. after a restart.
+    _sortPocket() {
+        const order = this.config.pocketOrder;
+        if (order !== ORDER_BY_NAME && order !== ORDER_BY_LIST) return;
+
+        const box = this.pocket.box;
+        const info = (actor) => this._iconInfo.get(actor) || { id: "", name: "" };
+        const byName = (a, b) => GLib.utf8_collate(info(a).name.toLowerCase(), info(b).name.toLowerCase());
+        const byList = (a, b) =>
+            this.hiddenList.position(info(a).id) - this.hiddenList.position(info(b).id) || byName(a, b);
+
+        const sorted = box.get_children().sort(order === ORDER_BY_LIST ? byList : byName);
+        sorted.forEach((actor, index) => {
+            if (box.get_child_at_index(index) !== actor) {
+                box.set_child_at_index(actor, index);
+            }
+        });
+    }
+
+    _applyPocketLayout() {
+        this.pocket.setVertical(this._pocketVertical());
+        this._xapp.updateNameRows();
+        this._xembed.redisplay();   // X11 rows are rebuilt with or without name
     }
 
     _resizeIcons() {
@@ -241,6 +349,10 @@ class PocketTrayApplet extends Applet.Applet {
             this._scaleUpdateId = 0;
         }
         this._signals.disconnectAllSignals();
+        if (this._shortcutActive) {
+            Main.keybindingManager.removeXletHotKey(this, SHORTCUT_NAME);
+            this._shortcutActive = false;
+        }
         this.pocket.close();
         this._xembed.stop();
         this._xapp.stop();

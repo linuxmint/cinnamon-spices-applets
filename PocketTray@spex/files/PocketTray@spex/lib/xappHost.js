@@ -10,18 +10,37 @@
 // Unlike X11 icons, these icons are drawn by PocketTray itself
 // (XAppStatusIcon), so they can be moved between panel and pocket directly.
 //
+// Surfacing (setting "surface-on-change", off by default): when an icon that
+// lives in the pocket reports activity, it is shown in the panel for
+// "surface-duration" seconds; every further activity restarts the time, a
+// click ends it. The hidden list itself is never changed.
+//
 // Owner interface (implemented by PocketTrayApplet):
 //   owner.panel, owner.orientation, owner.getPanelIconSize(), owner.isVertical()
-//   owner.panelBox, owner.pocket
-//   owner.placeIcon(actor, id, atStart) -> true if it went into the pocket
+//   owner.panelBox, owner.pocket, owner.hiddenList
+//   owner.config.surfaceOnChange, owner.config.surfaceDuration
+//   owner.placeIcon(actor, id, options) -> true if it went into the pocket
+//   owner.showsNames(actor) -> whether the actor is shown as a name row
+//   owner.statusSlotSize() -> width of the icon slot in name rows
 //   owner.iconsChanged()
 
 const Gtk = imports.gi.Gtk;
+const GLib = imports.gi.GLib;
 const XApp = imports.gi.XApp;
 const Main = imports.ui.main;
+const Mainloop = imports.mainloop;
 const SignalManager = imports.misc.signalManager;
 const { XAppStatusIcon, RecorderIcon } = require('./lib/xappStatusIcon');
-const { makeIconFromName } = require('./lib/iconMenu');
+const { appName, makeIconFromName, tooltipLines, sameName, menuLabel } = require('./lib/appInfo');
+
+// Longer status texts are cut off in the pocket's status layout.
+const STATUS_MAX_CHARS = 60;
+// Names taken from a tooltip line are cut off after this many characters.
+const NAME_MAX_CHARS = 40;
+
+// After a click on a surfaced icon it goes back into the pocket, slightly
+// delayed so the application can open its menu at the icon's position first.
+const SURFACE_END_AFTER_CLICK_MS = 1000;
 
 class XAppHost {
     constructor(owner) {
@@ -34,6 +53,9 @@ class XAppHost {
         // by _key(proxy).
         this._proxies = new Map();
         this._icons = new Map();
+        // key -> timeout id, for icons currently shown in the panel because
+        // of activity although they belong into the pocket
+        this._surfaced = new Map();
     }
 
     // --- Facade for XAppStatusIcon / RecorderIcon ----------------------
@@ -71,6 +93,7 @@ class XAppHost {
     // Safe to call more than once.
     stop() {
         this._signals.disconnectAllSignals();
+        this._clearSurfacing();
         for (const icon of this._icons.values()) {
             icon.destroy();
         }
@@ -132,6 +155,44 @@ class XAppHost {
         }
     }
 
+    // Name of an icon in the pocket rows, the context menu and for sorting:
+    // the launcher name, or the first tooltip line for unnamed
+    // StatusNotifierItems (it usually is the application's name), else the id.
+    displayName(icon) {
+        return this._nameAndTooltip(icon).name;
+    }
+
+    // Name and status line for the pocket's name rows. The status line is
+    // the tooltip without what only repeats the name, and only in the status
+    // layout.
+    statusTexts(icon) {
+        const { name, lines } = this._nameAndTooltip(icon);
+        const first = lines.length > 0 ? lines[0] : "";
+        if (first && (sameName(first, name) || name.toLowerCase().includes(first.toLowerCase()))) {
+            lines.shift();   // "Vorta" for Vorta
+        } else if (first.toLowerCase().startsWith(name.toLowerCase())) {
+            // "Mumble — 1.5.517" for Mumble: keep "1.5.517"
+            const rest = first.slice(name.length).replace(/^[\s\-–—:·|]+/, "");
+            if (rest) lines[0] = rest; else lines.shift();
+        }
+        let status = this._owner.showsStatusText() ? lines.join(" · ") : "";
+        if (status.length > STATUS_MAX_CHARS) {
+            status = status.slice(0, STATUS_MAX_CHARS - 1) + "…";
+        }
+        return { name, status };
+    }
+
+    // Pocket layout changed: show or hide the names and status texts.
+    updateNameRows() {
+        for (const icon of this._icons.values()) {
+            icon.setNameVisible(this._owner.showsNames(icon.actor));
+        }
+    }
+
+    statusSlotSize() {
+        return this._owner.statusSlotSize();
+    }
+
     // Entries for the context menu: [{ id, label, makeIcon }].
     menuEntries() {
         const entries = [];
@@ -140,7 +201,7 @@ class XAppHost {
             const iconName = icon.proxy ? icon.proxy.icon_name : null;
             entries.push({
                 id: icon.id,
-                label: this._menuLabel(icon),
+                label: menuLabel(this.displayName(icon), icon.id),
                 makeIcon: (size) => makeIconFromName(iconName, [icon.id], size)
             });
         }
@@ -158,7 +219,31 @@ class XAppHost {
 
     // A click is about to be forwarded to the application.
     onIconActivated(icon) {
-        this._owner.pocket.closeIfContains(icon.actor);
+        this._owner.pocket.releaseIfContains(icon.actor);
+        const key = this._key(icon.proxy);
+        if (this._surfaced.has(key)) {
+            this._surface(key, SURFACE_END_AFTER_CLICK_MS);
+        }
+    }
+
+    // The icon got a new picture or label.
+    onIconActivity(icon) {
+        const key = this._key(icon.proxy);
+        if (!this._owner.config.surfaceOnChange || this._icons.get(key) !== icon) return;
+        if (!this._owner.hiddenList.has(icon.id)) return;   // already in the panel
+
+        if (!this._surfaced.has(key)) {
+            global.log("PocketTray: XApp icon '" + icon.id + "' changed, showing it in the panel");
+        }
+        this._surface(key, this._owner.config.surfaceDuration * 1000);
+        this._place(icon);
+        this._owner.iconsChanged();
+    }
+
+    // Ends all surfacing, e.g. when the setting was switched off.
+    endSurfacing() {
+        this._clearSurfacing();
+        this.sync();
     }
 
     // --- Internals -----------------------------------------------------
@@ -174,6 +259,7 @@ class XAppHost {
     _onProxyRemoved(monitor, proxy) {
         const key = this._key(proxy);
         this._proxies.delete(key);
+        this._unsurface(key);
         const icon = this._icons.get(key);
         if (icon) {
             global.log("PocketTray: removing XApp icon '" + icon.id + "'");
@@ -188,23 +274,57 @@ class XAppHost {
         return Main.systrayManager.getRoles().indexOf((proxy.name || "").toLowerCase()) !== -1;
     }
 
-    _place(icon) {
-        const parent = icon.actor.get_parent();
-        const toPocket = this._owner.placeIcon(icon.actor, icon.id, false);
-        if (icon.actor.get_parent() !== parent) {
-            global.log("PocketTray: XApp icon '" + icon.id + "' -> " + (toPocket ? "pocket" : "panel"));
+    // (Re)starts the time an icon stays surfaced in the panel.
+    _surface(key, ms) {
+        this._unsurface(key);
+        const id = Mainloop.timeout_add(ms, () => {
+            this._surfaced.delete(key);
+            const icon = this._icons.get(key);
+            if (icon) {
+                this._place(icon);
+                this._owner.iconsChanged();
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+        this._surfaced.set(key, id);
+    }
+
+    _unsurface(key) {
+        const id = this._surfaced.get(key);
+        if (id) {
+            Mainloop.source_remove(id);
+            this._surfaced.delete(key);
         }
     }
 
-    // Unnamed StatusNotifierItems are listed by process name; their first
-    // tooltip line is usually the application's name, so show both. Named
-    // icons keep their name: their tooltip often carries status text.
-    _menuLabel(icon) {
-        if (!icon.anonymous || !icon.proxy) return icon.id;
-        const tip = (icon.proxy.tooltip_text || "")
-            .replace(/<[^>]*>/g, "")         // strip markup
-            .split(/\n|\\n/)[0].trim().slice(0, 40);
-        return (tip && tip.toLowerCase() !== icon.id) ? tip + "  (" + icon.id + ")" : icon.id;
+    _clearSurfacing() {
+        for (const key of [...this._surfaced.keys()]) {
+            this._unsurface(key);
+        }
+    }
+
+    _place(icon) {
+        const parent = icon.actor.get_parent();
+        const toPocket = this._owner.placeIcon(icon.actor, icon.id, {
+            name: this.displayName(icon),
+            provisionalId: icon.idIsProvisional,
+            surfaced: this._surfaced.has(this._key(icon.proxy))
+        });
+        if (icon.actor.get_parent() !== parent) {
+            global.log("PocketTray: XApp icon '" + icon.id + "' -> " + (toPocket ? "pocket" : "panel"));
+        }
+        icon.setNameVisible(this._owner.showsNames(icon.actor));
+    }
+
+    // See displayName(). The tooltip lines are returned for statusTexts().
+    _nameAndTooltip(icon) {
+        const lines = tooltipLines(icon.proxy ? icon.proxy.tooltip_text : "");
+        const first = lines.length > 0 ? lines[0] : "";
+        let name = appName([icon.id]);
+        if (!name && first && (icon.anonymous || sameName(first, icon.id))) {
+            name = first.slice(0, NAME_MAX_CHARS);   // e.g. "Microsoft Teams"
+        }
+        return { name: name || icon.id, lines };
     }
 }
 

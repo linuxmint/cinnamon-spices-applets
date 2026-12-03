@@ -1,13 +1,14 @@
-# POCKETTRAY
-# This file is put in the public domain.
-# Bert Speckels, 2026
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PocketTray@spex 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
-"POT-Creation-Date: 2026-11-02 20:38+0100\n"
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-03 00:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,19 +17,24 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: lib/iconMenu.js:112
+#: lib/iconMenu.js:65
 msgid "Show in panel:"
 msgstr ""
 
-#: lib/iconMenu.js:112
+#: lib/iconMenu.js:65
 msgid "No tray icons"
 msgstr ""
 
-#: lib/rivalGuard.js:63
+#. settings-schema.json->hide-new-icons->description
+#: lib/iconMenu.js:74
+msgid "Put new icons into the pocket"
+msgstr ""
+
+#: lib/rivalGuard.js:60
 msgid "PocketTray has been removed from the panel"
 msgstr ""
 
-#: lib/rivalGuard.js:64
+#: lib/rivalGuard.js:61
 #, javascript-format
 msgid ""
 "PocketTray replaces these applets, which already show tray icons: %s. "
@@ -41,13 +47,44 @@ msgid "PocketTray"
 msgstr ""
 
 #. metadata.json->description
-msgid ""
-"System tray with a pocket: tuck away the tray icons you rarely need and keep"
-" the panel tidy. Works with legacy and modern (XApp/StatusNotifier) icons."
+msgid "System tray with a pocket for rarely used icons – by be-spex"
 msgstr ""
 
-#. settings-schema.json->head-general->description
-msgid "Pocket behaviour"
+#. settings-schema.json->page-pocket->title
+#. settings-schema.json->pocket-icon->options
+msgid "Pocket"
+msgstr ""
+
+#. settings-schema.json->page-button->title
+msgid "Pocket button"
+msgstr ""
+
+#. settings-schema.json->page-icons->title
+msgid "Icons"
+msgstr ""
+
+#. settings-schema.json->section-opening->title
+msgid "Opening"
+msgstr ""
+
+#. settings-schema.json->section-appearance->title
+msgid "Appearance"
+msgstr ""
+
+#. settings-schema.json->section-position-icon->title
+msgid "Position and icon"
+msgstr ""
+
+#. settings-schema.json->section-new-icons->title
+msgid "New icons"
+msgstr ""
+
+#. settings-schema.json->section-hidden-icons->title
+msgid "Hidden icons"
+msgstr ""
+
+#. settings-schema.json->section-surface->title
+msgid "Showing changed icons"
 msgstr ""
 
 #. settings-schema.json->open-trigger->description
@@ -77,17 +114,61 @@ msgstr ""
 msgid "Hover delay before opening"
 msgstr ""
 
-#. settings-schema.json->hover-delay->tooltip
-#. settings-schema.json->close-delay->tooltip
-msgid "Only used when the pocket opens on hover."
-msgstr ""
-
 #. settings-schema.json->close-delay->description
-msgid "Delay before closing after the mouse left"
+msgid "Delay before closing after the mouse leaves"
 msgstr ""
 
-#. settings-schema.json->head-icon->description
-msgid "Pocket button"
+#. settings-schema.json->pocket-shortcut->description
+msgid "Keyboard shortcut to open the pocket"
+msgstr ""
+
+#. settings-schema.json->pocket-shortcut->tooltip
+msgid "Opens or closes the pocket while it holds icons."
+msgstr ""
+
+#. settings-schema.json->pocket-layout->description
+msgid "Pocket layout"
+msgstr ""
+
+#. settings-schema.json->pocket-layout->tooltip
+msgid ""
+"With names, the pocket shows one row per icon with the application name. "
+"With status text, the current tooltip follows the name, so all states can be"
+" read at a glance. Legacy X11 icons have no tooltip."
+msgstr ""
+
+#. settings-schema.json->pocket-layout->options
+msgid "Icons only"
+msgstr ""
+
+#. settings-schema.json->pocket-layout->options
+msgid "Icons and application name"
+msgstr ""
+
+#. settings-schema.json->pocket-layout->options
+msgid "Icons with status text (incl. name)"
+msgstr ""
+
+#. settings-schema.json->pocket-order->description
+msgid "Order of the icons in the pocket"
+msgstr ""
+
+#. settings-schema.json->pocket-order->tooltip
+msgid ""
+"Alphabetical sorts by application name. List order follows the list of "
+"hidden icons on the Icons tab."
+msgstr ""
+
+#. settings-schema.json->pocket-order->options
+msgid "Order of appearance"
+msgstr ""
+
+#. settings-schema.json->pocket-order->options
+msgid "Alphabetical"
+msgstr ""
+
+#. settings-schema.json->pocket-order->options
+msgid "List order"
 msgstr ""
 
 #. settings-schema.json->pocket-position->description
@@ -131,10 +212,6 @@ msgid "Drawer"
 msgstr ""
 
 #. settings-schema.json->pocket-icon->options
-msgid "Pocket"
-msgstr ""
-
-#. settings-schema.json->pocket-icon->options
 msgid "Three dots"
 msgstr ""
 
@@ -158,8 +235,10 @@ msgstr ""
 msgid "An icon name from your theme or an image file. Not rotated."
 msgstr ""
 
-#. settings-schema.json->head-list->description
-msgid "Hidden icons"
+#. settings-schema.json->hide-new-icons->tooltip
+msgid ""
+"Icons of applications PocketTray has not seen before go straight into the "
+"pocket. Icons it already knows keep their place."
 msgstr ""
 
 #. settings-schema.json->hidden-apps->description
@@ -175,4 +254,27 @@ msgstr ""
 
 #. settings-schema.json->hidden-apps->columns->title
 msgid "Program or icon name"
+msgstr ""
+
+#. settings-schema.json->surface-on-change->description
+msgid "Briefly show changed pocket icons in the panel"
+msgstr ""
+
+#. settings-schema.json->surface-on-change->tooltip
+msgid ""
+"When an application in the pocket changes its icon (for example a new "
+"message or a running backup), the icon appears in the panel for a while. "
+"Clicking it puts it back. Legacy X11 icons can't report changes."
+msgstr ""
+
+#. settings-schema.json->surface-duration->units
+msgid "s"
+msgstr ""
+
+#. settings-schema.json->surface-duration->description
+msgid "How long such an icon stays in the panel"
+msgstr ""
+
+#. settings-schema.json->surface-duration->tooltip
+msgid "Every further change starts this time again."
 msgstr ""
