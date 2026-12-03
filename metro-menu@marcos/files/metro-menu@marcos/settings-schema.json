@@ -1,0 +1,506 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "geral",
+            "aparencia",
+            "widgets",
+            "busca",
+            "sobre"
+        ],
+        "geral": {
+            "type": "page",
+            "title": "General",
+            "sections": [
+                "g-menu",
+                "g-perfil",
+                "g-backup",
+                "g-diag"
+            ]
+        },
+        "g-menu": {
+            "type": "section",
+            "title": "Menu",
+            "keys": [
+                "pickStyle",
+                "showFrequent",
+                "hotkey"
+            ]
+        },
+        "g-perfil": {
+            "type": "section",
+            "title": "Greeting",
+            "keys": [
+                "userNickname"
+            ]
+        },
+        "aparencia": {
+            "type": "page",
+            "title": "Appearance",
+            "sections": [
+                "a-cores",
+                "a-forma",
+                "a-tamanho",
+                "a-tela-cheia",
+                "p-icone"
+            ]
+        },
+        "a-cores": {
+            "type": "section",
+            "title": "Tile colors",
+            "keys": [
+                "colorMode",
+                "monoUseTheme",
+                "monoCustomColor"
+            ]
+        },
+        "a-forma": {
+            "type": "section",
+            "title": "Shape and transparency",
+            "keys": [
+                "tileShape",
+                "menuOpacity"
+            ]
+        },
+        "a-tamanho": {
+            "type": "section",
+            "title": "Size",
+            "keys": [
+                "columns",
+                "tileSize",
+                "viewWidth",
+                "viewHeight"
+            ]
+        },
+        "a-tela-cheia": {
+            "type": "section",
+            "title": "Windows 8.1 mode (full screen)",
+            "keys": [
+                "fsBackground"
+            ]
+        },
+        "widgets": {
+            "type": "page",
+            "title": "Widgets",
+            "sections": [
+                "w-ativos",
+                "w-clima",
+                "w-fotos"
+            ]
+        },
+        "w-ativos": {
+            "type": "section",
+            "title": "Widgets on the tiles (turn on to add, turn off to remove)",
+            "keys": [
+                "widgetClock",
+                "widgetNotes",
+                "widgetTasks",
+                "widgetWeather",
+                "widgetMusic",
+                "widgetPhotos"
+            ]
+        },
+        "w-clima": {
+            "type": "section",
+            "title": "Weather (uses the internet)",
+            "keys": [
+                "weatherNote1",
+                "weatherNote2",
+                "weatherCity",
+                "weatherUnit",
+                "weatherTileBg",
+                "weatherAnimate"
+            ]
+        },
+        "w-fotos": {
+            "type": "section",
+            "title": "Rotating photos",
+            "keys": [
+                "photosFolder",
+                "photosInterval",
+                "photosShuffle"
+            ]
+        },
+        "p-icone": {
+            "type": "section",
+            "title": "Panel button icon",
+            "keys": [
+                "iconStyle",
+                "useCustomIcon",
+                "menuIcon"
+            ]
+        },
+        "busca": {
+            "type": "page",
+            "title": "Search",
+            "sections": [
+                "b-busca"
+            ]
+        },
+        "b-busca": {
+            "type": "section",
+            "title": "Search",
+            "keys": [
+                "searchFolders",
+                "searchWeb"
+            ]
+        },
+        "sobre": {
+            "type": "page",
+            "title": "About",
+            "sections": [
+                "s-creditos"
+            ]
+        },
+        "s-creditos": {
+            "type": "section",
+            "title": "Credits",
+            "keys": [
+                "aboutTitle",
+                "aboutIdea"
+            ]
+        },
+        "g-backup": {
+            "type": "section",
+            "title": "Settings backup",
+            "keys": [
+                "exportCfg",
+                "importCfg"
+            ]
+        },
+        "g-diag": {
+            "type": "section",
+            "title": "Diagnostics",
+            "keys": [
+                "perfLog"
+            ]
+        }
+    },
+    "hotkey": {
+        "type": "keybinding",
+        "default": "Super_L::",
+        "description": "Keyboard shortcut to open the menu"
+    },
+    "userNickname": {
+        "type": "entry",
+        "default": "",
+        "description": "Nickname in the \"Hello, ...\" greeting (empty = system name)"
+    },
+    "iconStyle": {
+        "type": "combobox",
+        "default": "default",
+        "description": "Panel button icon (applet templates)",
+        "options": {
+            "Default (dot grid)": "default",
+            "Windows – modern": "janelas-moderno",
+            "Windows – classic (flag)": "janelas-classico",
+            "Metro – mosaic": "metro-mosaico",
+            "Menu – three bars": "metro-menu",
+            "App grid": "grade-apps",
+            "Magnifier with apps": "lupa-apps",
+            "Orb (ring)": "orbe",
+            "Solid orb": "orbe-solido",
+            "Solid square": "quadrado-solido",
+            "Diamonds": "losangos"
+        }
+    },
+    "useCustomIcon": {
+        "type": "switch",
+        "default": false,
+        "description": "Use a custom icon (instead of the templates above)"
+    },
+    "menuIcon": {
+        "type": "iconfilechooser",
+        "default": "view-app-grid-symbolic",
+        "size": 24,
+        "description": "Custom icon (choose a theme icon or an image file)"
+    },
+    "avatarMode": {
+        "type": "combobox",
+        "default": "top",
+        "description": "Profile photo",
+        "options": {
+            "On top, half outside (Vista style)": "top",
+            "Bottom left (Windows 10 style)": "bottom",
+            "Hidden": "none"
+        }
+    },
+    "layoutMode": {
+        "type": "combobox",
+        "default": "metro",
+        "description": "Menu style",
+        "options": {
+            "Metro – tiles only (default)": "metro",
+            "Windows 10 – list + tiles": "win10",
+            "Classic – 1 column": "classic1",
+            "Classic – 2 columns": "classic2",
+            "Windows 7": "win7"
+        }
+    },
+    "pickStyle": {
+        "type": "button",
+        "description": "Menu appearance: style, colors and photo…",
+        "callback": "openStylePicker",
+        "tooltip": "Opens the window with the style thumbnails, the colors and the profile photo"
+    },
+    "showFrequent": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the most used applications"
+    },
+    "colorMode": {
+        "type": "combobox",
+        "default": "vivid",
+        "description": "Tile colors",
+        "options": {
+            "Vivid (variations from the theme color)": "vivid",
+            "Shades of the theme color": "accent",
+            "Monochrome (a single color, the theme's)": "mono",
+            "Gray (colored icons)": "gray",
+            "Everything in grayscale (tiles and icons)": "grayscale"
+        }
+    },
+    "monoUseTheme": {
+        "type": "switch",
+        "default": true,
+        "description": "Monochrome mode: use the theme color (turn off to pick another)"
+    },
+    "monoCustomColor": {
+        "type": "colorchooser",
+        "default": "rgb(31,111,235)",
+        "description": "Monochrome mode: tile color (click to open the palette)"
+    },
+    "searchFolders": {
+        "type": "switch",
+        "default": true,
+        "description": "Also search folders and files (Nemo/Tracker index, locate or direct search)"
+    },
+    "searchWeb": {
+        "type": "switch",
+        "default": true,
+        "description": "Show \"Search the web\" at the end of the results"
+    },
+    "columns": {
+        "type": "spinbutton",
+        "default": 4,
+        "min": 2,
+        "max": 10,
+        "step": 1,
+        "description": "Tile columns (automatic size)"
+    },
+    "tileSize": {
+        "type": "spinbutton",
+        "default": 110,
+        "min": 70,
+        "max": 180,
+        "step": 5,
+        "units": "px",
+        "description": "Base tile size"
+    },
+    "viewWidth": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 2000,
+        "step": 10,
+        "units": "px",
+        "description": "Width of the tiles area (0 = automatic; drag the right edge of the menu)"
+    },
+    "viewHeight": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 1400,
+        "step": 10,
+        "units": "px",
+        "description": "Height of the list/tiles (0 = automatic; drag the top edge of the menu)"
+    },
+    "pinned": {
+        "type": "generic",
+        "default": [
+            "nemo.desktop",
+            "firefox.desktop",
+            "org.gnome.Terminal.desktop",
+            "cinnamon-settings.desktop",
+            "xed.desktop",
+            "mintinstall.desktop"
+        ]
+    },
+    "wideTiles": {
+        "type": "generic",
+        "default": []
+    },
+    "largeTiles": {
+        "type": "generic",
+        "default": []
+    },
+    "tileColors": {
+        "type": "generic",
+        "default": {}
+    },
+    "tileGroups": {
+        "type": "generic",
+        "default": {}
+    },
+    "aboutTitle": {
+        "type": "label",
+        "description": "Metro Menu 1.0"
+    },
+    "aboutIdea": {
+        "type": "label",
+        "description": "Idea, design and testing: Marcos."
+    },
+    "usage": {
+        "type": "generic",
+        "default": {}
+    },
+    "skins": {
+        "type": "generic",
+        "default": []
+    },
+    "exportCfg": {
+        "type": "button",
+        "description": "Export the settings to a file (Documents/metro-menu-backup.json)",
+        "callback": "exportConfig",
+        "tooltip": "Saves the style, colors, tiles, skins and the rest in a file in the Documents folder"
+    },
+    "importCfg": {
+        "type": "button",
+        "description": "Import the settings from Documents/metro-menu-backup.json",
+        "callback": "importConfig",
+        "tooltip": "Reads the backup file and applies it; invalid values are ignored"
+    },
+    "tileShape": {
+        "type": "combobox",
+        "default": "flat",
+        "description": "Tile shape",
+        "options": {
+            "Flat (square corners)": "flat",
+            "Rounded": "rounded"
+        }
+    },
+    "menuOpacity": {
+        "type": "scale",
+        "default": 100,
+        "min": 30,
+        "max": 100,
+        "step": 5,
+        "show-value": true,
+        "description": "Menu background opacity (%)"
+    },
+    "widgetClock": {
+        "type": "switch",
+        "default": false,
+        "description": "Clock and calendar (click opens the month)"
+    },
+    "widgetNotes": {
+        "type": "switch",
+        "default": false,
+        "description": "Quick notes"
+    },
+    "widgetTasks": {
+        "type": "switch",
+        "default": false,
+        "description": "Tasks"
+    },
+    "widgetNotesText": {
+        "type": "generic",
+        "default": ""
+    },
+    "widgetTasksList": {
+        "type": "generic",
+        "default": []
+    },
+    "widgetWeather": {
+        "type": "switch",
+        "default": false,
+        "description": "Weather (needs a city, see the section below)"
+    },
+    "weatherNote1": {
+        "type": "label",
+        "description": "The weather only uses the internet with the widget on and a city chosen. Before that, nothing is sent."
+    },
+    "weatherNote2": {
+        "type": "label",
+        "description": "Sends the city name to geocoding-api.open-meteo.com and the coordinates to api.open-meteo.com (via curl, at most every 30 minutes, with the menu open). The service sees your IP address."
+    },
+    "weatherCity": {
+        "type": "entry",
+        "default": "",
+        "description": "City (e.g. London)"
+    },
+    "weatherUnit": {
+        "type": "combobox",
+        "default": "c",
+        "description": "Temperature unit",
+        "options": {
+            "Celsius (°C, km/h)": "c",
+            "Fahrenheit (°F, mph)": "f"
+        }
+    },
+    "weatherAnimate": {
+        "type": "switch",
+        "default": true,
+        "description": "Animate the weather (tile and window background)"
+    },
+    "weatherData": {
+        "type": "generic",
+        "default": {}
+    },
+    "perfLog": {
+        "type": "switch",
+        "default": false,
+        "description": "Record the menu opening times in ~/.cache/metro-menu/tempos.txt"
+    },
+    "weatherTileBg": {
+        "type": "combobox",
+        "default": "sky",
+        "description": "Weather tile background",
+        "options": {
+            "Current sky (gradient with animation)": "sky",
+            "Color of the other tiles, with stars, clouds and rain": "color",
+            "Color of the other tiles, no effects": "plain"
+        }
+    },
+    "widgetMusic": {
+        "type": "switch",
+        "default": false,
+        "description": "Music player (controls Spotify, Rhythmbox, VLC... through MPRIS)"
+    },
+    "widgetPhotos": {
+        "type": "switch",
+        "default": false,
+        "description": "Rotating photos (from a folder on your computer)"
+    },
+    "photosFolder": {
+        "type": "filechooser",
+        "select-dir": true,
+        "default": "",
+        "description": "Photo folder (empty = Pictures)"
+    },
+    "photosInterval": {
+        "type": "combobox",
+        "default": 30,
+        "description": "Change photo every",
+        "options": {
+            "10 seconds": 10,
+            "30 seconds": 30,
+            "1 minute": 60,
+            "5 minutes": 300
+        }
+    },
+    "photosShuffle": {
+        "type": "switch",
+        "default": true,
+        "description": "Random order"
+    },
+    "fsBackground": {
+        "type": "combobox",
+        "default": "accent",
+        "description": "Full-screen mode background",
+        "options": {
+            "Theme color (dark gradient)": "accent",
+            "Desktop wallpaper": "wallpaper"
+        }
+    }
+}
