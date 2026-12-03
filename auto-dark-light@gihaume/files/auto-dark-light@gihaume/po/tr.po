@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: auto-dark-light@gihaume 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 18:48+0100\n"
+"POT-Creation-Date: 2026-12-03 07:30+0100\n"
 "PO-Revision-Date: 2025-04-20 19:00+0300\n"
 "Last-Translator: @cevheri\n"
 "Language-Team: \n"
@@ -17,19 +17,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. 5.8/_applet/applet_launching.js:46
+#. 5.8/_applet/applet_launching.js:47
 msgid "Click to open the error log…"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:54 5.8/_applet/applet_launching.js:540
+#. 5.8/_applet/applet_launching.js:55 5.8/_applet/applet_launching.js:543
 msgid "Failed to react to a change"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:63
+#. 5.8/_applet/applet_launching.js:64
 msgid "Failed to start the applet"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:122
+#. 5.8/_applet/applet_launching.js:123
 msgid ""
 "The themes preset was empty: set up the look you want in the system, it is "
 "saved automatically."
@@ -38,99 +38,99 @@ msgstr ""
 #. 5.8->settings-schema.json->open_location_system_settings->description
 #. 5.8->settings-schema.json->open_themes_system_settings->description
 #. 5.8->settings-schema.json->open_backgrounds_system_settings->description
-#. 5.8/_applet/applet_launching.js:126 5.8/_applet/applet_launching.js:169
-#. 5.8/_applet/applet_launching.js:711
+#. 5.8/_applet/applet_launching.js:127 5.8/_applet/applet_launching.js:171
+#. 5.8/_applet/applet_launching.js:714
 #, fuzzy
 msgid "Open system settings"
 msgstr "Sistem ayarlarını açın"
 
-#. 5.8/_applet/applet_launching.js:137
+#. 5.8/_applet/applet_launching.js:139
 msgid ""
 "Failed to apply the themes preset: it is empty. Set up the look you want in "
 "the system, then save it in the applet's settings."
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:141 5.8/_applet/applet_launching.js:184
+#. 5.8/_applet/applet_launching.js:143 5.8/_applet/applet_launching.js:187
 #, fuzzy
 msgid "Open settings"
 msgstr "Sistem ayarlarını açın"
 
-#. 5.8/_applet/applet_launching.js:165
+#. 5.8/_applet/applet_launching.js:167
 msgid ""
 "The backgrounds preset was empty: set up the backgrounds you want in the "
 "system, they are saved automatically."
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:180
+#. 5.8/_applet/applet_launching.js:183
 msgid ""
 "Failed to apply the backgrounds preset: it is empty. Save it from the system "
 "in the applet's settings."
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:716
+#. 5.8/_applet/applet_launching.js:718
 #, fuzzy
 msgid "Open applet settings"
 msgstr "Sistem ayarlarını açın"
 
-#. 5.8/_applet/applet_launching.js:722
+#. 5.8/_applet/applet_launching.js:724
 msgid ""
 "Failed to compute the twilights: the system's timezone has no known "
 "location. Set the region and city in the system settings, or set the "
 "location manually in the applet settings."
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:731
+#. 5.8/_applet/applet_launching.js:733
 msgid ""
 "Failed to compute the twilights: none occurs within a year at the location. "
 "Set the location or the twilights manually in the applet settings."
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:737
+#. 5.8/_applet/applet_launching.js:739
 msgid ""
 "Failed to compute the twilights: the system's timezone is unknown. Set the "
 "region and city in the system settings."
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:767
+#. 5.8/_applet/applet_launching.js:769
 msgid "Click"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:767 5.8/_applet/applet_launching.js:768
-#. 5.8/_platform/logger.js:31
+#. 5.8/_applet/applet_launching.js:769 5.8/_applet/applet_launching.js:770
+#. 5.8/_platform/logger.js:32
 msgid ":"
 msgstr ":"
 
-#. 5.8/_applet/applet_launching.js:767
+#. 5.8/_applet/applet_launching.js:769
 #, fuzzy
 msgid "toggle light/dark appearance"
 msgstr "Tıkla: karanlık/aydınlık modu değiştir"
 
-#. 5.8/_applet/applet_launching.js:768
+#. 5.8/_applet/applet_launching.js:770
 msgid "Middle-click"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:768
+#. 5.8/_applet/applet_launching.js:770
 msgid "toggle auto mode"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:775
+#. 5.8/_applet/applet_launching.js:777
 msgid "Auto mode overridden"
 msgstr ""
 
 #. 5.8->settings-schema.json->is_appearance_auto->description
-#. 5.8/_applet/applet_launching.js:776
+#. 5.8/_applet/applet_launching.js:778
 msgid "Auto mode"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:778
+#. 5.8/_applet/applet_launching.js:780
 msgid "Manual dark"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:779
+#. 5.8/_applet/applet_launching.js:781
 msgid "Manual light"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:814
+#. 5.8/_applet/applet_launching.js:816
 msgid "Failed to set the keyboard shortcut"
 msgstr ""
 
@@ -163,11 +163,11 @@ msgstr ""
 msgid "Its exit status is unknown."
 msgstr ""
 
-#. 5.8/_platform/logger.js:115
+#. 5.8/_platform/logger.js:116
 msgid "Report the issue"
 msgstr ""
 
-#. 5.8/_platform/logger.js:123
+#. 5.8/_platform/logger.js:124
 msgid "Open error log"
 msgstr ""
 

@@ -1,6 +1,7 @@
 "use strict";
 const { Gio, GLib } = imports.gi;
 const { IconApplet } = imports.ui.applet;
+const Util = imports.misc.util;
 /** Entry point called by Cinnamon */
 function main(metadata, orientation, panel_height, instance_id) {
     const applet = new IconApplet(orientation, panel_height, instance_id);
@@ -20,7 +21,7 @@ function main(metadata, orientation, panel_height, instance_id) {
             else global.logError(`${uuid}:\n${String(error)}`);
             applet.on_applet_clicked = () =>
                 // @ts-expect-error: Cinnamon ignores the return value
-                void GLib.spawn_command_line_async("cinnamon-looking-glass");
+                void Util.spawn(["cinnamon-looking-glass"]);
             applet.set_applet_tooltip(
                 `Error loading '${uuid}', click to open error log…`,
             );

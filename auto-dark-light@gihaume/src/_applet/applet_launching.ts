@@ -20,6 +20,8 @@ import { run_commands } from "./_commands_running/commands_running.js";
 import { get_datetime_as_fancy_locale_string } from "./_datetime.js";
 import { fold_mobx_frames } from "./_mobx_stack_logs_formatting.js";
 
+const Util = imports.misc.util;
+
 /** As the default value of the read-only fields in `settings-schema.json` */
 const _DISPLAY_FIELD_NULL_PLACEHOLDER = "unknown";
 
@@ -51,7 +53,7 @@ export function launch(
         applet.set_applet_icon_symbolic_name("on-error-symbolic");
         applet.on_applet_clicked = () =>
             // @ts-expect-error: Cinnamon ignores the return value
-            void GLib.spawn_command_line_async("cinnamon-looking-glass");
+            void Util.spawn(["cinnamon-looking-glass"]);
         // @ts-expect-error: Cinnamon ignores the return value
         applet.on_applet_middle_clicked = () => {};
         applet.set_applet_tooltip(
@@ -150,9 +152,10 @@ function _launch(
                         {
                             label: _("Open system settings"),
                             on_click: () =>
-                                void GLib.spawn_command_line_async(
-                                    "cinnamon-settings themes",
-                                ),
+                                void Util.spawn([
+                                    "cinnamon-settings",
+                                    "themes",
+                                ]),
                         },
                     ],
                 );
@@ -193,9 +196,10 @@ function _launch(
                         {
                             label: _("Open system settings"),
                             on_click: () =>
-                                void GLib.spawn_command_line_async(
-                                    "cinnamon-settings backgrounds",
-                                ),
+                                void Util.spawn([
+                                    "cinnamon-settings",
+                                    "backgrounds",
+                                ]),
                         },
                     ],
                 );
@@ -770,8 +774,7 @@ function _launch(
 
     const open_location_system_settings_button = {
         label: _("Open system settings"),
-        on_click: () =>
-            void GLib.spawn_command_line_async("cinnamon-settings calendar"),
+        on_click: () => void Util.spawn(["cinnamon-settings", "calendar"]),
     };
     const open_applet_settings_button = {
         label: _("Open applet settings"),
@@ -883,16 +886,15 @@ function _launch(
 
     settings.subscribe_to_button(
         "on_open_location_system_settings",
-        () => void GLib.spawn_command_line_async("cinnamon-settings calendar"),
+        () => void Util.spawn(["cinnamon-settings", "calendar"]),
     );
     settings.subscribe_to_button(
         "on_open_themes_system_settings",
-        () => void GLib.spawn_command_line_async("cinnamon-settings themes"),
+        () => void Util.spawn(["cinnamon-settings", "themes"]),
     );
     settings.subscribe_to_button(
         "on_open_backgrounds_system_settings",
-        () =>
-            void GLib.spawn_command_line_async("cinnamon-settings backgrounds"),
+        () => void Util.spawn(["cinnamon-settings", "backgrounds"]),
     );
 
     settings.subscribe_to_button(

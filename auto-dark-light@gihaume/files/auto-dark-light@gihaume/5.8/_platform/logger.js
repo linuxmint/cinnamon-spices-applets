@@ -3,6 +3,7 @@ import { metadata } from "./_applet_metadata.js";
 import { _ } from "./gettext.js";
 const Main = imports.ui.main;
 const MessageTray = imports.ui.messageTray;
+const Util = imports.misc.util;
 const { PACKAGE_VERSION } = imports.misc.config;
 const { Gio, GLib, St } = imports.gi;
 const _ICONS_SIZE = 24;
@@ -121,10 +122,7 @@ export function exception(failure, error, format_stack = stack => stack) {
             },
             {
                 label: _("Open error log"),
-                on_click: () =>
-                    void GLib.spawn_command_line_async(
-                        "cinnamon-looking-glass",
-                    ),
+                on_click: () => void Util.spawn(["cinnamon-looking-glass"]),
             },
         ],
         "error",

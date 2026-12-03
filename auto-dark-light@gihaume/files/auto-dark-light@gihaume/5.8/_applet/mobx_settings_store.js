@@ -18,7 +18,7 @@ export function create_settings_store(settings) {
         ),
         { deep: false },
     );
-    // A received value is not written back: before Cinnamon 6, the applet settings always see a reloaded object as changed and save it, which loops through their file monitor
+    // A received value is not written back, as its source already has it, or a newer one by now
     let is_receiving = false;
     const disposers = settings.keys.map(key => {
         settings.subscribe(
