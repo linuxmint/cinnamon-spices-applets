@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-11-24 22:38-0100\n"
-"PO-Revision-Date: 2026-04-29 17:18+0200\n"
+"PO-Revision-Date: 2026-12-03 08:42+0100\n"
 "Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
 "Language-Team: \n"
 "Language: da\n"
@@ -420,9 +420,8 @@ msgid "Optimizations"
 msgstr "Optimeringer"
 
 #. 6.2->settings-schema.json->flame-section->title
-#, fuzzy
 msgid "Sauron Eye"
-msgstr "Cinnamon-øjne"
+msgstr "Saurons øje"
 
 #. 6.2->settings-schema.json->mode->description
 msgid "Eye Mode"
@@ -430,7 +429,7 @@ msgstr "Øjeform"
 
 #. 6.2->settings-schema.json->mode->options
 msgid "Sauron"
-msgstr ""
+msgstr "Sauron"
 
 #. 6.2->settings-schema.json->pupil-shape->description
 msgid "Pupil Shape"
@@ -501,40 +500,40 @@ msgstr ""
 "en reduktion af afstanden øger øjets radius."
 
 #. 6.2->settings-schema.json->flame-speed->units
-#, fuzzy
 msgid "x"
-msgstr "px"
+msgstr "x"
 
 #. 6.2->settings-schema.json->flame-speed->description
 msgid "Flame Speed"
-msgstr ""
+msgstr "Flammehastighed"
 
 #. 6.2->settings-schema.json->flame-speed->tooltip
-#, fuzzy
 msgid "This setting controls how fast the flames move."
-msgstr ""
-"Denne indstilling bestemmer tidsintervallet mellem to på hinanden følgende "
-"blink."
+msgstr "Denne indstilling bestemmer, hvor hurtigt flammerne bevæger sig.."
 
 #. 6.2->settings-schema.json->flame-turbulence->description
 msgid "Flame Turbulence"
-msgstr ""
+msgstr "Flammeturbulens"
 
 #. 6.2->settings-schema.json->flame-turbulence->tooltip
 msgid ""
 "This setting controls how wild the flames are, from a calm glowing eye to a "
 "raging fire."
 msgstr ""
+"Denne indstilling bestemmer, hvor voldsomme flammerne skal være – fra et "
+"roligt, glødende øje til en rasende ild."
 
 #. 6.2->settings-schema.json->flame-glow->description
 msgid "Glow"
-msgstr ""
+msgstr "Skær"
 
 #. 6.2->settings-schema.json->flame-glow->tooltip
 msgid ""
 "This setting controls the brightness of the glow around the eye. The glow "
 "can only spread within the padding and width around the eye."
 msgstr ""
+"Denne indstilling styrer lysstyrken på skæret omkring øjet. Skæret kan kun "
+"brede sig inden for udfyldningen og bredden omkring øjet."
 
 #. 6.2->settings-schema.json->use-alternative-colors->description
 msgid "Use Alternative Colors for the Eye"
