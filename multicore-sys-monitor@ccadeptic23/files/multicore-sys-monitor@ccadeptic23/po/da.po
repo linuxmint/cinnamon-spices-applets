@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-11-05 22:42+0100\n"
-"PO-Revision-Date: 2026-08-03 08:48+0200\n"
+"PO-Revision-Date: 2026-12-03 09:06+0100\n"
 "Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
 "Language-Team: \n"
 "Language: da\n"
@@ -479,9 +479,8 @@ msgid "Custom translations in tooltip"
 msgstr "Brugerdefinerede oversættelser i værktøjstip"
 
 #. 5.6->settings-schema.json->sectionSystemMonitor->title
-#, fuzzy
 msgid "System Monitor"
-msgstr "GNOME Systemovervågning"
+msgstr "Systemovervågning"
 
 #. 5.6->settings-schema.json->sectionCPUTemperature->title
 msgid "CPU Temperature"
@@ -493,7 +492,7 @@ msgstr "Gennemsnitlig belastning"
 
 #. 5.6->settings-schema.json->sectionCPUStuckProcess->title
 msgid "Detection of Stuck Processes"
-msgstr ""
+msgstr "Registrering af fastlåste processer"
 
 #. 5.6->settings-schema.json->sectionCPULabel->title
 #. 5.6->settings-schema.json->sectionMemoryLabel->title
@@ -673,17 +672,16 @@ msgstr "Skriftstørrelse (px)"
 
 #. 5.6->settings-schema.json->tooltipBorderRadiusTopLeft->units
 #. 5.6->settings-schema.json->tooltipBorderRadiusTopRight->units
-#, fuzzy
 msgid "px"
-msgstr "1px"
+msgstr "px"
 
 #. 5.6->settings-schema.json->tooltipBorderRadiusTopLeft->description
 msgid "Border Radius Top-Left and Bottom-Right"
-msgstr ""
+msgstr "Rammeradius øverst-venstre og nederst-højre"
 
 #. 5.6->settings-schema.json->tooltipBorderRadiusTopRight->description
 msgid "Border Radius Top-Right and Bottom-Left"
-msgstr ""
+msgstr "Rammeradius øverst-højre og nederst-venstre"
 
 #. 5.6->settings-schema.json->tooltipChangeBackgroundColor->description
 msgid "Change Tooltip Background Color"
@@ -1152,60 +1150,68 @@ msgid ""
 "- through either method; the response time depends on how the stuck process "
 "was detected."
 msgstr ""
+"Der findes flere måder at registrere fastlåste processer på:\n"
+"- via kernen; dette rapporteres straks.\n"
+"- via analyse af hver enkelt CPU’s aktivitet; dette rapporteres, når mindst "
+"én CPU overskrider den angivne aktivitetstærskel i den indstillede "
+"tidsgrænse.\n"
+"- via en af de to metoder; responstiden afhænger af, hvordan den fastlåste "
+"proces blev opdaget."
 
 #. 5.6->settings-schema.json->CPU_alertWhenStuckProcess->description
 msgid "Change the background color when at least one process is stuck"
-msgstr ""
+msgstr "Ændr baggrundsfarven, når mindst en proces er fastlåst"
 
 #. 5.6->settings-schema.json->CPU_stuckMethod->description
 msgid "Method used to detect stuck processes"
-msgstr ""
+msgstr "Metode anvendt til registrering af fastlåste processer"
 
 #. 5.6->settings-schema.json->CPU_stuckMethod->options
 msgid "Only from the kernel"
-msgstr ""
+msgstr "Kun fra kernen"
 
 #. 5.6->settings-schema.json->CPU_stuckMethod->options
 msgid "Only by checking the activity of each processor"
-msgstr ""
+msgstr "Kun ved at tjekke hver processors aktivitet"
 
 #. 5.6->settings-schema.json->CPU_stuckMethod->options
 msgid "Both methods"
-msgstr ""
+msgstr "Begge metoder"
 
 #. 5.6->settings-schema.json->CPU_minLoadStuckProcess->description
 msgid "Consider a process to be stuck when core's load exceeds (%)"
 msgstr ""
+"Anse an proces for at være fastlåst, når kernens belastning overstiger (%)"
 
 #. 5.6->settings-schema.json->CPU_minLoadStuckProcess->tooltip
 #. 5.6->settings-schema.json->CPU_durationStuckProcess->tooltip
 #. 5.6->settings-schema.json->CPU_unitStuckProcess->tooltip
 msgid "Does not concern stuck processes detected by the kernel."
-msgstr ""
+msgstr "Gælder ikke fastlåste processer, der er registreret af kernen."
 
 #. 5.6->settings-schema.json->CPU_durationStuckProcess->description
 msgid "Consider a process to be stuck after (in Selected Unit)"
-msgstr ""
+msgstr "Anse en proces for at være fastlåst efter (i valgt enhed)"
 
 #. 5.6->settings-schema.json->CPU_unitStuckProcess->description
 msgid "Selected Unit"
-msgstr ""
+msgstr "Valgt enhed"
 
 #. 5.6->settings-schema.json->CPU_unitStuckProcess->options
 msgid "seconds"
-msgstr ""
+msgstr "sekunder"
 
 #. 5.6->settings-schema.json->CPU_unitStuckProcess->options
 msgid "minutes"
-msgstr ""
+msgstr "minutter"
 
 #. 5.6->settings-schema.json->CPU_unitStuckProcess->options
 msgid "hours"
-msgstr ""
+msgstr "timer"
 
 #. 5.6->settings-schema.json->CPU_bgColorStuckProcess->description
 msgid "Background Color when a process is stuck"
-msgstr ""
+msgstr "Baggrundsfarve når en proces er fastlåst"
 
 #. 5.6->settings-schema.json->CPU_tempColor->description
 msgid "Normal Temperature Color"
@@ -1780,22 +1786,20 @@ msgid "Data marked with ⚠️ must not be changed!"
 msgstr "Data markeret med ⚠️ må ikke ændres!"
 
 #. 5.6->settings-schema.json->SysMonWhichOne->description
-#, fuzzy
 msgid "Which System Monitor"
-msgstr "GNOME Systemovervågning"
+msgstr "Hvilken systemovervågning"
 
 #. 5.6->settings-schema.json->SysMonWhichOne->options
 msgid "System Default"
-msgstr ""
+msgstr "Systemstandard"
 
 #. 5.6->settings-schema.json->SysMonWhichOne->options
-#, fuzzy
 msgid "Custom"
-msgstr "Brugerdefineret etiket"
+msgstr "Brugerdefineret"
 
 #. 5.6->settings-schema.json->SysMonPath->description
 msgid "Complete name of a .desktop file or a flatpak id"
-msgstr ""
+msgstr "Hele navnet på en .desktop-fil eller flatpak-id"
 
 #. 5.6->settings-schema.json->SysMonPath->tooltip
 msgid ""
@@ -1804,18 +1808,22 @@ msgid ""
 "org.gnome.SystemMonitor.desktop\n"
 "io.github.hakandundar34coding.system-monitoring-center"
 msgstr ""
+"EKSEMPLER:\n"
+"gnome-system-monitor.desktop\n"
+"org.gnome.SystemMonitor.desktop\n"
+"io.github.hakandundar34coding.system-monitoring-center"
 
 #. 5.6->settings-schema.json->SysMonMouseButton->description
 msgid "Which mouse button opens your System Monitor"
-msgstr ""
+msgstr "Hvilken museknap åbner systemovervågning"
 
 #. 5.6->settings-schema.json->SysMonMouseButton->options
 msgid "Middle"
-msgstr ""
+msgstr "Midterste"
 
 #. 5.6->settings-schema.json->SysMonMouseButton->options
 msgid "Both"
-msgstr ""
+msgstr "Begge"
 
 #. 3.0/prefsui.glade:49 3.2/prefsui.glade:49 3.4/prefsui.glade:49
 #. 4.0/prefsui.glade:56
