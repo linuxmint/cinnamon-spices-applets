@@ -1,5 +1,5 @@
 import * as wall_clock from "@platform/wall_clock.js";
-import type * as mobx from "@vendor/mobx.js";
+import type * as mobx from "mobx";
 import type { Mobx_clock } from "./_mobx_clock.js";
 import { schedule_ticks } from "./_mobx_tick_scheduling.js";
 

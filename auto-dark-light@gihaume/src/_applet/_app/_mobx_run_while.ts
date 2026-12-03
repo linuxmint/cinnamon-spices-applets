@@ -1,4 +1,4 @@
-import * as mobx from "@vendor/mobx.js";
+import * as mobx from "mobx";
 
 /**
  * Calls `start` each time `condition` becomes true, and the disposer it returned each time `condition` becomes false.

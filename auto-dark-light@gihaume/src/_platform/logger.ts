@@ -129,8 +129,10 @@ export function exception(
             cause = "Unknown error, whose value cannot be displayed.";
         }
     const message = `${failure}\n\n${cause}`;
-    // @ts-expect-error: `GLib.Error` has `stack` at runtime
-    const stack: string | undefined = is_error ? error.stack : undefined;
+    const stack: string | undefined = is_error
+        ? // @ts-expect-error: `GLib.Error` has `stack` at runtime
+          error.stack.trimEnd()
+        : undefined;
     global.logError(
         `${_get_log_prefix()}${failure}\n${cause}${stack === undefined ? "" : `\n${stack}`}`,
     );

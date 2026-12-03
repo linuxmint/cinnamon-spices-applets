@@ -1,9 +1,9 @@
-import * as mobx from "@vendor/mobx.js";
+import * as mobx from "mobx";
 
 import { _ } from "@platform/gettext.js";
 import * as logger from "@platform/logger.js";
 
-import { fold_mobx_frames } from "./_mobx_stack_logs_formatting.js";
+import { shorten_applet_paths } from "./_stack_logs_formatting.js";
 
 /**
  * Creates a MobX store kept in sync both ways with settings, one property per key. A value refused by the settings is logged and the property left unchanged.
@@ -53,7 +53,7 @@ export function create_settings_store<V>(settings: {
                 logger.exception(
                     _("Failed to change a setting"),
                     error,
-                    fold_mobx_frames,
+                    shorten_applet_paths,
                 );
                 return null;
             }

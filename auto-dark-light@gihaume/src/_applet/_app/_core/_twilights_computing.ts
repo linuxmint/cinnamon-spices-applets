@@ -1,4 +1,4 @@
-import * as suncalc from "@vendor/suncalc.js";
+import * as suncalc from "suncalc";
 
 import type { Geo_location } from "@platform/timezone_location/timezone_location.js";
 

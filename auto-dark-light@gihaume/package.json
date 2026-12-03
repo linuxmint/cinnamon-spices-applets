@@ -1,20 +1,19 @@
 {
     "type": "module",
     "scripts": {
-        "_format:src": "prettier --write --cache src '!src/_vendor/**' files/auto-dark-light@gihaume/2.2 files/auto-dark-light@gihaume/metadata.json files/auto-dark-light@gihaume/5.8/settings-schema.json",
-        "_format:vendor": "prettier --write --cache src/_vendor files/auto-dark-light@gihaume/5.8/_vendor",
-        "_format:build": "prettier --write --cache files/auto-dark-light@gihaume/5.8",
-        "format": "pnpm _format:src && pnpm _format:vendor && pnpm _format:build",
-        "vendor": "rollup -c && pnpm _format:vendor",
-        "build:clean": "bash -O extglob -O dotglob -c 'rm -rf files/auto-dark-light@gihaume/5.8/!(_vendor|icons|widgets|settings-schema.json)'",
+        "_format:src": "prettier --write --cache src",
+        "_format:files": "prettier --write --cache files",
+        "format": "pnpm _format:src && pnpm _format:files",
+        "build:clean": "rm -rf build files/auto-dark-light@gihaume/applet.js files/auto-dark-light@gihaume/_applet.js",
         "_build:tsc": "tsc -p tsconfig.cjs.build.json",
         "_build:alias": "tsc-alias -p tsconfig.cjs.build.json",
-        "build": "pnpm build:clean && pnpm _build:tsc && pnpm _build:alias && pnpm _format:build",
-        "build:watch": "pnpm build && concurrently --names tsc,tsc-alias 'pnpm _build:tsc --watch' 'pnpm _build:alias --watch'",
+        "_build:bundle": "rollup -c",
+        "_build:copy-entry": "cp build/applet.js files/auto-dark-light@gihaume/applet.js",
+        "build": "pnpm build:clean && pnpm _build:tsc && pnpm _build:alias && pnpm _build:bundle && pnpm _build:copy-entry && pnpm _format:files",
+        "build:watch": "pnpm build && concurrently --names tsc,tsc-alias,rollup 'pnpm _build:tsc --watch' 'pnpm _build:alias --watch' 'pnpm _build:bundle --watch'",
         "translate": "cd .. && ./cinnamon-spices-makepot auto-dark-light@gihaume",
         "_check:node": "tsc -b --force tsconfig.node.json",
-        "_test:format": "prettier --check src '!src/_vendor/**' files/auto-dark-light@gihaume/2.2 files/auto-dark-light@gihaume/metadata.json files/auto-dark-light@gihaume/5.8/settings-schema.json",
-        "test": "concurrently --group --names tsc,vitest,prettier 'pnpm _check:node' 'vitest run' 'pnpm _test:format'",
+        "test": "concurrently --group --names tsc,vitest 'pnpm _check:node' 'vitest run'",
         "test:watch": "concurrently --names tsc,vitest 'pnpm _check:node --watch' vitest",
         "all": "pnpm format && pnpm build && pnpm translate && pnpm test",
         "update:node": "pnpm runtime set node lts"
@@ -28,6 +27,7 @@
         "@girs/gio-2.0": "5.6.0",
         "@girs/gjs": "5.6.0",
         "@girs/glib-2.0": "5.6.0",
+        "@rollup/plugin-node-resolve": "16.0.3",
         "@types/luxon": "3.7.6",
         "@types/node": "^26.6.11",
         "@types/shell-quote": "1.7.5",
@@ -35,7 +35,6 @@
         "luxon": "3.7.2",
         "prettier": "3.10.1",
         "rollup": "4.68.9",
-        "rollup-plugin-dts": "6.5.1",
         "shell-quote": "1.12.0",
         "tsc-alias": "1.9.12",
         "typescript": "6.0.3",
@@ -44,7 +43,7 @@
     "devEngines": {
         "packageManager": {
             "name": "pnpm",
-            "version": "12.23.0",
+            "version": "12.25.1",
             "onFail": "download"
         },
         "runtime": {

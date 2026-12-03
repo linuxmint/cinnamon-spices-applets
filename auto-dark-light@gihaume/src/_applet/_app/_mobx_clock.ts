@@ -1,4 +1,4 @@
-import * as mobx from "@vendor/mobx.js";
+import * as mobx from "mobx";
 import * as wall_clock from "@platform/wall_clock.js";
 
 /** The wall time as a MobX observable, to be refreshed by `tick`. */

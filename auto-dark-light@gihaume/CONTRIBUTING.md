@@ -59,13 +59,13 @@
   - To get the correct inline type checking in real-time in VS Code, use the workspace TypeScript version:
     - VS Code prompts for it, as set in [`.vscode/settings.json`](./.vscode/settings.json),
     - otherwise, open a `.ts` file or `tsconfig.json` in the editor and use the command palette (`Ctrl`+`Shift`+`P`) to select `TypeScript: Select TypeScript Version...` and choose `Use Workspace Version`.
-- Launch the TypeScript compilation:
+- Launch the TypeScript compilation and the Rollup bundling:
   ```shell
   pnpm build
   ```
-  - Alternatively, `pnpm build:watch` keeps running and recompiles incrementally on each file change.
-    - Note that it leaves the output of deleted or renamed files behind, which a later `pnpm build` will clean.
-- Reset Cinnamon with `Ctrl`+`Alt`+`Esc` and test the new version.
+  - Alternatively, `pnpm build:watch` keeps running and rebuilds incrementally on each file change.
+    - Note that it does not update `applet.js`, which only a later `pnpm build` will.
+- Reload the applet, most simply by resetting Cinnamon with `Ctrl`+`Alt`+`Esc`, and test the new version.
   - If needed, debug with:
     - Looking Glass logs (`Alt`+`F2`, type `lg`, `Enter`),
     - `~/.xsession-errors` logs file.
@@ -79,13 +79,12 @@
     - `_app`: reactive shell forming the whole app, testable without UI
       - `_core`: functional core of platform-agnostic computations
   - `_platform`: system adapters, as minimal primitives
-  - `_vendor`: types of the third-party libraries
+- `build`: TypeScript compilation output, to be bundled by Rollup into the distributed files
 - `files/auto-dark-light@gihaume`: distributed files, to be run by Cinnamon
-  - `5.8`: TypeScript compilation output
-    - `_vendor`: third-party libraries runtimes, written by Rollup
-    - `icons`, `widgets` and `settings-schema.json`: written by hand in place
-  - `2.2`: stub telling users of older Cinnamon releases that the applet is not compatible
-  - `po`: translations
+  - `applet.js`: entry point, copied from the compilation output
+  - `_applet.js`: ES module of the compilation output, bundled by Rollup
+  - `po`: translations, synced with the other distributed files by `pnpm translate`
+  - the rest: written by hand in place
 - `scripts`: development tools
 - `assets`: source files of published resources
 - `patches`: fixes to dependencies
@@ -94,7 +93,7 @@
 
 - Relative imports never go up the tree.
   - A `_` prefix marks a file or folder as private: nothing outside its parent folder imports it.
-- `@platform` and `@vendor` are global aliases, meant to be imported from anywhere.
+- `@platform` is a global alias, meant to be imported from anywhere.
 
 ## 4. Style
 
@@ -146,7 +145,7 @@ The versions are defined in `package.json`. They are carefully updated manually.
 
 Most versions are pinned to a specific value and not meant to be updatable automatically with such flags as `^`, especially non typing-only dependencies.
 
-Runtime dependencies (`dependencies` in `package.json`) are vendored using Rollup, by `pnpm vendor`, to be run after any change of them. Such a new dependency also needs its own entry in [`rollup.config.ts`](./rollup.config.ts).
+Runtime dependencies (`dependencies` in `package.json`) are bundled into `_applet.js` by Rollup on each build, as configured in [`rollup.config.ts`](./rollup.config.ts).
 
 Some dependencies are patched, as listed in `patchedDependencies` of [`pnpm-workspace.yaml`](./pnpm-workspace.yaml), with their diffs in [`patches/`](./patches). A patch only applies to an exact version, so bumping requires porting it to the new version with `pnpm patch` and `pnpm patch-commit`.
 

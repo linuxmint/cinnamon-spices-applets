@@ -4,5 +4,5 @@
     "description": "Automatically set the appearance to dark or light at twilight times.",
     "version": "2.0.0",
     "max-instances": "1",
-    "multiversion": true
+    "cinnamon-version": ["5.8.0"]
 }

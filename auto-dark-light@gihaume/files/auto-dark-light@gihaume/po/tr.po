@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: auto-dark-light@gihaume 1.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-03 07:30+0100\n"
+"POT-Creation-Date: 2026-12-03 08:31+0100\n"
 "PO-Revision-Date: 2025-04-20 19:00+0300\n"
 "Last-Translator: @cevheri\n"
 "Language-Team: \n"
@@ -17,163 +17,156 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. 5.8/_applet/applet_launching.js:47
-msgid "Click to open the error log…"
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:55 5.8/_applet/applet_launching.js:543
-msgid "Failed to react to a change"
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:64
-msgid "Failed to start the applet"
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:123
-msgid ""
-"The themes preset was empty: set up the look you want in the system, it is "
-"saved automatically."
-msgstr ""
-
-#. 5.8->settings-schema.json->open_location_system_settings->description
-#. 5.8->settings-schema.json->open_themes_system_settings->description
-#. 5.8->settings-schema.json->open_backgrounds_system_settings->description
-#. 5.8/_applet/applet_launching.js:127 5.8/_applet/applet_launching.js:171
-#. 5.8/_applet/applet_launching.js:714
-#, fuzzy
-msgid "Open system settings"
-msgstr "Sistem ayarlarını açın"
-
-#. 5.8/_applet/applet_launching.js:139
-msgid ""
-"Failed to apply the themes preset: it is empty. Set up the look you want in "
-"the system, then save it in the applet's settings."
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:143 5.8/_applet/applet_launching.js:187
-#, fuzzy
-msgid "Open settings"
-msgstr "Sistem ayarlarını açın"
-
-#. 5.8/_applet/applet_launching.js:167
-msgid ""
-"The backgrounds preset was empty: set up the backgrounds you want in the "
-"system, they are saved automatically."
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:183
-msgid ""
-"Failed to apply the backgrounds preset: it is empty. Save it from the system "
-"in the applet's settings."
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:718
-#, fuzzy
-msgid "Open applet settings"
-msgstr "Sistem ayarlarını açın"
-
-#. 5.8/_applet/applet_launching.js:724
-msgid ""
-"Failed to compute the twilights: the system's timezone has no known "
-"location. Set the region and city in the system settings, or set the "
-"location manually in the applet settings."
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:733
-msgid ""
-"Failed to compute the twilights: none occurs within a year at the location. "
-"Set the location or the twilights manually in the applet settings."
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:739
-msgid ""
-"Failed to compute the twilights: the system's timezone is unknown. Set the "
-"region and city in the system settings."
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:769
-msgid "Click"
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:769 5.8/_applet/applet_launching.js:770
-#. 5.8/_platform/logger.js:32
+#. _applet.js:5593 _applet.js:8308 _applet.js:8309
 msgid ":"
 msgstr ":"
 
-#. 5.8/_applet/applet_launching.js:769
-#, fuzzy
-msgid "toggle light/dark appearance"
-msgstr "Tıkla: karanlık/aydınlık modu değiştir"
-
-#. 5.8/_applet/applet_launching.js:770
-msgid "Middle-click"
+#. _applet.js:5672
+msgid "Report the issue"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:770
-msgid "toggle auto mode"
+#. _applet.js:5680
+msgid "Open error log"
 msgstr ""
 
-#. 5.8/_applet/applet_launching.js:777
-msgid "Auto mode overridden"
-msgstr ""
-
-#. 5.8->settings-schema.json->is_appearance_auto->description
-#. 5.8/_applet/applet_launching.js:778
-msgid "Auto mode"
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:780
-msgid "Manual dark"
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:781
-msgid "Manual light"
-msgstr ""
-
-#. 5.8/_applet/applet_launching.js:816
-msgid "Failed to set the keyboard shortcut"
-msgstr ""
-
-#. 5.8/_applet/mobx_settings_store.js:43
+#. _applet.js:7415
 msgid "Failed to change a setting"
 msgstr ""
 
-#. 5.8/_applet/_commands_running/commands_running.js:5
+#. _applet.js:7505
 #, javascript-format
 msgid "Failed to run the command '%s'."
 msgstr ""
 
-#. 5.8/_applet/_commands_running/commands_running.js:20
+#. _applet.js:7520
 #, javascript-format
 msgid "It exited with status %d."
 msgstr ""
 
-#. 5.8/_applet/_commands_running/commands_running.js:25
+#. _applet.js:7525
 msgid "It exceeded its timeout and was terminated (SIGTERM)."
 msgstr ""
 
-#. 5.8/_applet/_commands_running/commands_running.js:29
+#. _applet.js:7529
 #, javascript-format
 msgid ""
 "It exceeded its timeout and was killed (SIGKILL), as it was still running %d "
 "seconds after the termination request (SIGTERM)."
 msgstr ""
 
-#. 5.8/_applet/_commands_running/commands_running.js:34
+#. _applet.js:7534
 msgid "Its exit status is unknown."
 msgstr ""
 
-#. 5.8/_platform/logger.js:116
-msgid "Report the issue"
+#. _applet.js:7589
+msgid "Click to open the error log…"
 msgstr ""
 
-#. 5.8/_platform/logger.js:124
-msgid "Open error log"
+#. _applet.js:7597 _applet.js:8082
+msgid "Failed to react to a change"
 msgstr ""
 
-#. 2.2/applet.js:17
-#, javascript-format
-msgid "Critical error: this applet requires Cinnamon %s or later."
+#. _applet.js:7606
+msgid "Failed to start the applet"
+msgstr ""
+
+#. _applet.js:7662
+msgid ""
+"The themes preset was empty: set up the look you want in the system, it is "
+"saved automatically."
+msgstr ""
+
+#. settings-schema.json->open_location_system_settings->description
+#. settings-schema.json->open_themes_system_settings->description
+#. settings-schema.json->open_backgrounds_system_settings->description
+#. _applet.js:7666 _applet.js:7710 _applet.js:8253
+#, fuzzy
+msgid "Open system settings"
+msgstr "Sistem ayarlarını açın"
+
+#. _applet.js:7678
+msgid ""
+"Failed to apply the themes preset: it is empty. Set up the look you want in "
+"the system, then save it in the applet's settings."
+msgstr ""
+
+#. _applet.js:7682 _applet.js:7726
+#, fuzzy
+msgid "Open settings"
+msgstr "Sistem ayarlarını açın"
+
+#. _applet.js:7706
+msgid ""
+"The backgrounds preset was empty: set up the backgrounds you want in the "
+"system, they are saved automatically."
+msgstr ""
+
+#. _applet.js:7722
+msgid ""
+"Failed to apply the backgrounds preset: it is empty. Save it from the system "
+"in the applet's settings."
+msgstr ""
+
+#. _applet.js:8257
+#, fuzzy
+msgid "Open applet settings"
+msgstr "Sistem ayarlarını açın"
+
+#. _applet.js:8263
+msgid ""
+"Failed to compute the twilights: the system's timezone has no known "
+"location. Set the region and city in the system settings, or set the "
+"location manually in the applet settings."
+msgstr ""
+
+#. _applet.js:8272
+msgid ""
+"Failed to compute the twilights: none occurs within a year at the location. "
+"Set the location or the twilights manually in the applet settings."
+msgstr ""
+
+#. _applet.js:8278
+msgid ""
+"Failed to compute the twilights: the system's timezone is unknown. Set the "
+"region and city in the system settings."
+msgstr ""
+
+#. _applet.js:8308
+msgid "Click"
+msgstr ""
+
+#. _applet.js:8308
+#, fuzzy
+msgid "toggle light/dark appearance"
+msgstr "Tıkla: karanlık/aydınlık modu değiştir"
+
+#. _applet.js:8309
+msgid "Middle-click"
+msgstr ""
+
+#. _applet.js:8309
+msgid "toggle auto mode"
+msgstr ""
+
+#. _applet.js:8316
+msgid "Auto mode overridden"
+msgstr ""
+
+#. settings-schema.json->is_appearance_auto->description
+#. _applet.js:8317
+msgid "Auto mode"
+msgstr ""
+
+#. _applet.js:8319
+msgid "Manual dark"
+msgstr ""
+
+#. _applet.js:8320
+msgid "Manual light"
+msgstr ""
+
+#. _applet.js:8352
+msgid "Failed to set the keyboard shortcut"
 msgstr ""
 
 #. metadata.json->name
@@ -188,165 +181,165 @@ msgstr ""
 "Alacakaranlık(gün doğumu/batımı) zamanlarında karanlık ve aydınlık temalar "
 "arasında otomatik geçiş yapın."
 
-#. 5.8->settings-schema.json->page_control->title
+#. settings-schema.json->page_control->title
 msgid "Control"
 msgstr ""
 
-#. 5.8->settings-schema.json->section_appearance->title
+#. settings-schema.json->section_appearance->title
 msgid "Appearance"
 msgstr ""
 
-#. 5.8->settings-schema.json->section_twilights->title
+#. settings-schema.json->section_twilights->title
 msgid "Twilights"
 msgstr ""
 
-#. 5.8->settings-schema.json->section_location->title
+#. settings-schema.json->section_location->title
 msgid "Location"
 msgstr "Konum"
 
-#. 5.8->settings-schema.json->page_themes->title
+#. settings-schema.json->page_themes->title
 msgid "Themes"
 msgstr "Temalar"
 
-#. 5.8->settings-schema.json->section_themes_common->title
-#. 5.8->settings-schema.json->section_backgrounds_common->title
-#. 5.8->settings-schema.json->section_commands_common->title
+#. settings-schema.json->section_themes_common->title
+#. settings-schema.json->section_backgrounds_common->title
+#. settings-schema.json->section_commands_common->title
 #, fuzzy
 msgid "Common"
 msgstr "Komut"
 
-#. 5.8->settings-schema.json->section_themes_light_preset->title
-#. 5.8->settings-schema.json->section_backgrounds_light_preset->title
-#. 5.8->settings-schema.json->section_commands_light_preset->title
+#. settings-schema.json->section_themes_light_preset->title
+#. settings-schema.json->section_backgrounds_light_preset->title
+#. settings-schema.json->section_commands_light_preset->title
 msgid "Light preset"
 msgstr ""
 
-#. 5.8->settings-schema.json->section_themes_dark_preset->title
-#. 5.8->settings-schema.json->section_backgrounds_dark_preset->title
-#. 5.8->settings-schema.json->section_commands_dark_preset->title
+#. settings-schema.json->section_themes_dark_preset->title
+#. settings-schema.json->section_backgrounds_dark_preset->title
+#. settings-schema.json->section_commands_dark_preset->title
 msgid "Dark preset"
 msgstr ""
 
-#. 5.8->settings-schema.json->page_backgrounds->title
+#. settings-schema.json->page_backgrounds->title
 #, fuzzy
 msgid "Backgrounds"
 msgstr "Masaüstü arka planı"
 
-#. 5.8->settings-schema.json->page_commands->title
+#. settings-schema.json->page_commands->title
 #, fuzzy
 msgid "Commands"
 msgstr "Komut"
 
-#. 5.8->settings-schema.json->is_appearance_dark->description
+#. settings-schema.json->is_appearance_dark->description
 #, fuzzy
 msgid "Light/dark"
 msgstr "Aydınlık/karanlık mod"
 
-#. 5.8->settings-schema.json->is_appearance_dark->tooltip
+#. settings-schema.json->is_appearance_dark->tooltip
 msgid "Applies the light or dark settings presets when changed"
 msgstr ""
 
-#. 5.8->settings-schema.json->appearance_keybinding->description
+#. settings-schema.json->appearance_keybinding->description
 msgid "Toggle shortcut"
 msgstr ""
 
-#. 5.8->settings-schema.json->appearance_keybinding->tooltip
+#. settings-schema.json->appearance_keybinding->tooltip
 msgid "Keyboard shortcut that alternates the appearance between light and dark"
 msgstr ""
 
-#. 5.8->settings-schema.json->is_appearance_auto->tooltip
+#. settings-schema.json->is_appearance_auto->tooltip
 msgid "Sets the appearance to light at sunrise and to dark at sunset"
 msgstr ""
 
-#. 5.8->settings-schema.json->is_appearance_unsynced->description
+#. settings-schema.json->is_appearance_unsynced->description
 msgid "Unsynced with daylight"
 msgstr ""
 
-#. 5.8->settings-schema.json->is_appearance_unsynced->tooltip
+#. settings-schema.json->is_appearance_unsynced->tooltip
 msgid "Dark by day or light by night, will even out at next twilight"
 msgstr ""
 
-#. 5.8->settings-schema.json->next_update->description
+#. settings-schema.json->next_update->description
 msgid "Next update"
 msgstr ""
 
-#. 5.8->settings-schema.json->next_update->tooltip
+#. settings-schema.json->next_update->tooltip
 msgid "Time of the next automatic refresh of the appearance"
 msgstr ""
 
-#. 5.8->settings-schema.json->auto_twilights_level->options
+#. settings-schema.json->auto_twilights_level->options
 msgid "Half below horizon"
 msgstr ""
 
-#. 5.8->settings-schema.json->auto_twilights_level->options
+#. settings-schema.json->auto_twilights_level->options
 msgid "Just below horizon"
 msgstr ""
 
-#. 5.8->settings-schema.json->auto_twilights_level->options
+#. settings-schema.json->auto_twilights_level->options
 msgid "6° below horizon (civil)"
 msgstr ""
 
-#. 5.8->settings-schema.json->auto_twilights_level->options
+#. settings-schema.json->auto_twilights_level->options
 msgid "12° below horizon (nautical)"
 msgstr ""
 
-#. 5.8->settings-schema.json->auto_twilights_level->description
+#. settings-schema.json->auto_twilights_level->description
 msgid "Sun level"
 msgstr ""
 
-#. 5.8->settings-schema.json->auto_twilights_level->tooltip
+#. settings-schema.json->auto_twilights_level->tooltip
 msgid ""
 "Sun position that marks sunrise and sunset, for the twilight times computed "
 "from the location"
 msgstr ""
 
-#. 5.8->settings-schema.json->is_sunrise_auto->description
+#. settings-schema.json->is_sunrise_auto->description
 msgid "Sync sunrise from location"
 msgstr ""
 
-#. 5.8->settings-schema.json->is_sunrise_auto->tooltip
-#. 5.8->settings-schema.json->is_sunset_auto->tooltip
+#. settings-schema.json->is_sunrise_auto->tooltip
+#. settings-schema.json->is_sunset_auto->tooltip
 msgid ""
 "Automatically computes the twilight time from the location and the chosen "
 "sun level"
 msgstr ""
 
-#. 5.8->settings-schema.json->manual_sunrise->description
+#. settings-schema.json->manual_sunrise->description
 msgid "Sunrise"
 msgstr ""
 
-#. 5.8->settings-schema.json->manual_sunrise->tooltip
-#. 5.8->settings-schema.json->manual_sunset->tooltip
+#. settings-schema.json->manual_sunrise->tooltip
+#. settings-schema.json->manual_sunset->tooltip
 msgid "Same time every day"
 msgstr ""
 
-#. 5.8->settings-schema.json->auto_sunrise->description
+#. settings-schema.json->auto_sunrise->description
 msgid "Next sunrise"
 msgstr ""
 
-#. 5.8->settings-schema.json->auto_sunrise->tooltip
-#. 5.8->settings-schema.json->auto_sunset->tooltip
+#. settings-schema.json->auto_sunrise->tooltip
+#. settings-schema.json->auto_sunset->tooltip
 msgid "Can be several days away in polar regions"
 msgstr ""
 
-#. 5.8->settings-schema.json->is_sunset_auto->description
+#. settings-schema.json->is_sunset_auto->description
 msgid "Sync sunset from location"
 msgstr ""
 
-#. 5.8->settings-schema.json->manual_sunset->description
+#. settings-schema.json->manual_sunset->description
 msgid "Sunset"
 msgstr ""
 
-#. 5.8->settings-schema.json->auto_sunset->description
+#. settings-schema.json->auto_sunset->description
 msgid "Next sunset"
 msgstr ""
 
-#. 5.8->settings-schema.json->is_location_auto->description
+#. settings-schema.json->is_location_auto->description
 #, fuzzy
 msgid "Sync from system"
 msgstr "Sistemden senkronize edin"
 
-#. 5.8->settings-schema.json->is_location_auto->tooltip
+#. settings-schema.json->is_location_auto->tooltip
 #, fuzzy
 msgid ""
 "Automatically gets the coordinates from the system's region and city "
@@ -355,122 +348,122 @@ msgstr ""
 "Yerel bir veritabanı kullanarak sistemde tanımlanan bölge ve şehirden konum "
 "koordinatlarını dinamik olarak senkronize eder"
 
-#. 5.8->settings-schema.json->auto_latitude->description
-#. 5.8->settings-schema.json->manual_latitude->description
+#. settings-schema.json->auto_latitude->description
+#. settings-schema.json->manual_latitude->description
 msgid "Latitude"
 msgstr "Enlem"
 
-#. 5.8->settings-schema.json->auto_latitude->tooltip
-#. 5.8->settings-schema.json->manual_latitude->tooltip
+#. settings-schema.json->auto_latitude->tooltip
+#. settings-schema.json->manual_latitude->tooltip
 #, fuzzy
 msgid "Geographical latitude in decimal degrees (°N)"
 msgstr "Ondalık derece cinsinden coğrafi enlem"
 
-#. 5.8->settings-schema.json->auto_longitude->description
-#. 5.8->settings-schema.json->manual_longitude->description
+#. settings-schema.json->auto_longitude->description
+#. settings-schema.json->manual_longitude->description
 msgid "Longitude"
 msgstr "Boylam"
 
-#. 5.8->settings-schema.json->auto_longitude->tooltip
-#. 5.8->settings-schema.json->manual_longitude->tooltip
+#. settings-schema.json->auto_longitude->tooltip
+#. settings-schema.json->manual_longitude->tooltip
 #, fuzzy
 msgid "Geographical longitude in decimal degrees (°E)"
 msgstr "Ondalık derece cinsinden coğrafi boylam"
 
-#. 5.8->settings-schema.json->are_themes_applied_on_change->description
-#. 5.8->settings-schema.json->are_backgrounds_applied_on_change->description
+#. settings-schema.json->are_themes_applied_on_change->description
+#. settings-schema.json->are_backgrounds_applied_on_change->description
 msgid "Apply on appearance change"
 msgstr ""
 
-#. 5.8->settings-schema.json->are_themes_applied_on_change->tooltip
-#. 5.8->settings-schema.json->are_backgrounds_applied_on_change->tooltip
+#. settings-schema.json->are_themes_applied_on_change->tooltip
+#. settings-schema.json->are_backgrounds_applied_on_change->tooltip
 msgid "Automatically applies a preset each time the appearance changes"
 msgstr ""
 
-#. 5.8->settings-schema.json->are_themes_saved_on_change->description
-#. 5.8->settings-schema.json->are_backgrounds_saved_on_change->description
+#. settings-schema.json->are_themes_saved_on_change->description
+#. settings-schema.json->are_backgrounds_saved_on_change->description
 #, fuzzy
 msgid "Save on system changes"
 msgstr "Sistemden senkronize edin"
 
-#. 5.8->settings-schema.json->are_themes_saved_on_change->tooltip
-#. 5.8->settings-schema.json->are_backgrounds_saved_on_change->tooltip
+#. settings-schema.json->are_themes_saved_on_change->tooltip
+#. settings-schema.json->are_backgrounds_saved_on_change->tooltip
 msgid ""
 "Automatically saves the current appearance's preset each time the system "
 "settings change"
 msgstr ""
 
-#. 5.8->settings-schema.json->save_light_themes_from_system->description
-#. 5.8->settings-schema.json->save_dark_themes_from_system->description
-#. 5.8->settings-schema.json->save_light_backgrounds_from_system->description
-#. 5.8->settings-schema.json->save_dark_backgrounds_from_system->description
+#. settings-schema.json->save_light_themes_from_system->description
+#. settings-schema.json->save_dark_themes_from_system->description
+#. settings-schema.json->save_light_backgrounds_from_system->description
+#. settings-schema.json->save_dark_backgrounds_from_system->description
 #, fuzzy
 msgid "Save from system"
 msgstr "Sistemden senkronize edin"
 
-#. 5.8->settings-schema.json->light_themes_last_save->description
-#. 5.8->settings-schema.json->dark_themes_last_save->description
-#. 5.8->settings-schema.json->light_backgrounds_last_save->description
-#. 5.8->settings-schema.json->dark_backgrounds_last_save->description
+#. settings-schema.json->light_themes_last_save->description
+#. settings-schema.json->dark_themes_last_save->description
+#. settings-schema.json->light_backgrounds_last_save->description
+#. settings-schema.json->dark_backgrounds_last_save->description
 msgid "Last save"
 msgstr ""
 
-#. 5.8->settings-schema.json->light_themes_last_save->tooltip
-#. 5.8->settings-schema.json->dark_themes_last_save->tooltip
-#. 5.8->settings-schema.json->light_backgrounds_last_save->tooltip
-#. 5.8->settings-schema.json->dark_backgrounds_last_save->tooltip
+#. settings-schema.json->light_themes_last_save->tooltip
+#. settings-schema.json->dark_themes_last_save->tooltip
+#. settings-schema.json->light_backgrounds_last_save->tooltip
+#. settings-schema.json->dark_backgrounds_last_save->tooltip
 msgid "When the preset was last copied from the system settings"
 msgstr ""
 
-#. 5.8->settings-schema.json->apply_light_themes->description
-#. 5.8->settings-schema.json->apply_dark_themes->description
-#. 5.8->settings-schema.json->apply_light_backgrounds->description
-#. 5.8->settings-schema.json->apply_dark_backgrounds->description
+#. settings-schema.json->apply_light_themes->description
+#. settings-schema.json->apply_dark_themes->description
+#. settings-schema.json->apply_light_backgrounds->description
+#. settings-schema.json->apply_dark_backgrounds->description
 #, fuzzy
 msgid "Apply to system"
 msgstr "Sisteme uygula"
 
-#. 5.8->settings-schema.json->copy_light_themes_to_dark->description
-#. 5.8->settings-schema.json->copy_light_backgrounds_to_dark->description
+#. settings-schema.json->copy_light_themes_to_dark->description
+#. settings-schema.json->copy_light_backgrounds_to_dark->description
 msgid "Copy to dark preset"
 msgstr ""
 
-#. 5.8->settings-schema.json->copy_dark_themes_to_light->description
-#. 5.8->settings-schema.json->copy_dark_backgrounds_to_light->description
+#. settings-schema.json->copy_dark_themes_to_light->description
+#. settings-schema.json->copy_dark_backgrounds_to_light->description
 msgid "Copy to light preset"
 msgstr ""
 
-#. 5.8->settings-schema.json->are_commands_run_on_change->description
+#. settings-schema.json->are_commands_run_on_change->description
 msgid "Run on appearance change"
 msgstr ""
 
-#. 5.8->settings-schema.json->are_commands_run_on_change->tooltip
+#. settings-schema.json->are_commands_run_on_change->tooltip
 msgid ""
 "Automatically runs the commands presets each time the appearance changes"
 msgstr ""
 
-#. 5.8->settings-schema.json->light_commands->columns->title
-#. 5.8->settings-schema.json->dark_commands->columns->title
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
 msgid "Name"
 msgstr "Adı"
 
-#. 5.8->settings-schema.json->light_commands->columns->title
-#. 5.8->settings-schema.json->dark_commands->columns->title
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
 msgid "Active"
 msgstr "Aktif"
 
-#. 5.8->settings-schema.json->light_commands->columns->title
-#. 5.8->settings-schema.json->dark_commands->columns->title
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
 msgid "Timeout (s)"
 msgstr ""
 
-#. 5.8->settings-schema.json->light_commands->columns->title
-#. 5.8->settings-schema.json->dark_commands->columns->title
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
 msgid "Command"
 msgstr "Komut"
 
-#. 5.8->settings-schema.json->light_commands->tooltip
-#. 5.8->settings-schema.json->dark_commands->tooltip
+#. settings-schema.json->light_commands->tooltip
+#. settings-schema.json->dark_commands->tooltip
 msgid ""
 "Shell commands (run by sh), all launched simultaneously\n"
 "\n"
@@ -485,7 +478,7 @@ msgid ""
 "- a Timeout of 0 seconds is infinite"
 msgstr ""
 
-#. 5.8->settings-schema.json->run_light_commands->description
-#. 5.8->settings-schema.json->run_dark_commands->description
+#. settings-schema.json->run_light_commands->description
+#. settings-schema.json->run_dark_commands->description
 msgid "Run now"
 msgstr ""

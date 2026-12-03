@@ -16,3 +16,10 @@ type WidenLiterals<T> = T extends string
 
 /** The keys of `V`. An interface rather than `readonly (keyof V)[]`, so that TypeScript can infer `V` from it, which it cannot do from generic methods. */
 interface KeysOf<V> extends ReadonlyArray<keyof V> {}
+
+declare namespace imports.ui.applet {
+    interface AppletMetadata {
+        /** Unix time written by the Spices installers, absent in a development install */
+        "last-edited"?: number;
+    }
+}

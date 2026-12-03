@@ -4,7 +4,7 @@
         "moduleDetection": "legacy", // To not add `export {};` in applet.js
         "composite": false,
         "emitDeclarationOnly": false,
-        "outDir": "files/auto-dark-light@gihaume/5.8",
+        "outDir": "build",
         "removeComments": false,
         "noEmitOnError": true,
     },

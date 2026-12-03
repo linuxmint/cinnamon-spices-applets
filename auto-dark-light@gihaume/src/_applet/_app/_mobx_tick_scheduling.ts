@@ -1,4 +1,4 @@
-import * as mobx from "@vendor/mobx.js";
+import * as mobx from "mobx";
 import { Single_shot_event_scheduler } from "./_single_shot_event_scheduler.js";
 
 const _SCHEDULER_MIN_DELAY = 1;

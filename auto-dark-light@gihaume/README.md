@@ -27,27 +27,27 @@ Requires Cinnamon 5.8 or later.
 ## Panel icon
 
 <div style="display: flex; align-items: center; margin-top: 20px; margin-bottom: 20px;">
-    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/5.8/icons/light-symbolic.svg" alt="Light" width="75" height="75" style="margin-right: 20px;">
+    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/icons/light-symbolic.svg" alt="Light" width="75" height="75" style="margin-right: 20px;">
     <span><b>Manual mode, light</b>: will stay as is</span>
 </div>
 <div style="display: flex; align-items: center; margin-top: 20px; margin-bottom: 20px;">
-    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/5.8/icons/dark-symbolic.svg" alt="Dark" width="75" height="75" style="margin-right: 20px;">
+    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/icons/dark-symbolic.svg" alt="Dark" width="75" height="75" style="margin-right: 20px;">
     <span><b>Manual mode, dark</b>: will stay as is</span>
 </div>
 <div style="display: flex; align-items: center; margin-top: 20px; margin-bottom: 20px;">
-    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/5.8/icons/auto-symbolic.svg" alt="Auto" width="75" height="75" style="margin-right: 20px;">
+    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/icons/auto-symbolic.svg" alt="Auto" width="75" height="75" style="margin-right: 20px;">
     <span><b>Auto mode</b>: will switch at twilights</span>
 </div>
 <div style="display: flex; align-items: center; margin-top: 20px; margin-bottom: 20px;">
-    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/5.8/icons/auto-inverted-symbolic.svg" alt="Auto unsynced" width="75" height="75" style="margin-right: 20px;">
+    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/icons/auto-inverted-symbolic.svg" alt="Auto unsynced" width="75" height="75" style="margin-right: 20px;">
     <span><b>Auto mode, unsynced with daylight</b>: will even out at next twilight</span>
 </div>
 <div style="display: flex; align-items: center; margin-top: 20px; margin-bottom: 20px;">
-    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/5.8/icons/on-warning-symbolic.svg" alt="Warning" width="75" height="75" style="margin-right: 20px;">
+    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/icons/on-warning-symbolic.svg" alt="Warning" width="75" height="75" style="margin-right: 20px;">
     <span><b>Warning</b>: identified issue, notified with help</span>
 </div>
 <div style="display: flex; align-items: center; margin-top: 20px; margin-bottom: 20px;">
-    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/5.8/icons/on-error-symbolic.svg" alt="Error" width="75" height="75" style="margin-right: 20px;">
+    <img src="https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/auto-dark-light@gihaume/files/auto-dark-light@gihaume/icons/on-error-symbolic.svg" alt="Error" width="75" height="75" style="margin-right: 20px;">
     <span><b>Error</b>: unexpected issue, won't work, notified with one-click report button</span>
 </div>
 

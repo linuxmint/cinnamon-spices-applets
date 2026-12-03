@@ -1,6 +1,6 @@
 import GLib from "gi://GLib";
 
-import * as mobx from "@vendor/mobx.js";
+import * as mobx from "mobx";
 
 import { _ } from "@platform/gettext.js";
 import * as logger from "@platform/logger.js";
@@ -15,10 +15,10 @@ import * as system_timezone from "@platform/system_timezone.js";
 import * as wall_clock from "@platform/wall_clock.js";
 
 import { App } from "./_app/app.js";
-import { create_settings_store } from "./mobx_settings_store.js";
+import { create_settings_store } from "./_mobx_settings_store.js";
 import { run_commands } from "./_commands_running/commands_running.js";
 import { get_datetime_as_fancy_locale_string } from "./_datetime.js";
-import { fold_mobx_frames } from "./_mobx_stack_logs_formatting.js";
+import { shorten_applet_paths } from "./_stack_logs_formatting.js";
 
 const Util = imports.misc.util;
 
@@ -48,7 +48,7 @@ export function launch(
 
     // Terminal: writes the panel only after everything else is disposed
     const fail = (failure: string, error: unknown) => {
-        logger.exception(failure, error, fold_mobx_frames);
+        logger.exception(failure, error, shorten_applet_paths);
         dispose(); // So that nothing keeps running halfway
         applet.set_applet_icon_symbolic_name("on-error-symbolic");
         applet.on_applet_clicked = () =>
@@ -878,7 +878,7 @@ function _launch(
                     logger.exception(
                         _("Failed to set the keyboard shortcut"),
                         error,
-                        fold_mobx_frames,
+                        shorten_applet_paths,
                     );
                 }
         }),

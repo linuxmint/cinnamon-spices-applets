@@ -1,6 +1,6 @@
-// @ts-nocheck
-// mobx v7.1.8, automatically derived from NPM package by Rollup
 /*
+mobx
+
 The MIT License (MIT)
 
 Copyright (c) 2015 Michel Weststrate
@@ -23,6 +23,35 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
+/*
+suncalc
+
+Copyright (c) 2026, Volodymyr Agafonkin
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are
+permitted provided that the following conditions are met:
+
+   1. Redistributions of source code must retain the above copyright notice, this list of
+      conditions and the following disclaimer.
+
+   2. Redistributions in binary form must reproduce the above copyright notice, this list
+      of conditions and the following disclaimer in the documentation and/or other materials
+      provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
+TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
+
+import GLib$1 from "gi://GLib";
+import Gio$1 from "gi://Gio";
 
 const niceErrors = {
     0: `Invalid value for configuration 'enforceActions', expected 'never', 'always' or 'observed'`,
@@ -410,15 +439,8 @@ function createAtom(
     }
     return atom;
 }
-
-function compareIdentity(a, b) {
-    return a === b;
-}
 function compareStructural(a, b) {
     return deepEqual(a, b);
-}
-function compareShallow(a, b) {
-    return deepEqual(a, b, 1);
 }
 const compareDefault = Object.is;
 
@@ -453,36 +475,6 @@ function deepEnhancer(v, _, name) {
     }
     return v;
 }
-function shallowEnhancer(v, _, name) {
-    if (v === undefined || v === null) {
-        return v;
-    }
-    if (
-        isObservableObject(v)
-        || isObservableArray(v)
-        || isObservableMap(v)
-        || isObservableSet(v)
-    ) {
-        return v;
-    }
-    if (isArray(v)) {
-        return observable.array(v, { name, deep: false });
-    }
-    if (isPlainObject(v)) {
-        return observable.object(v, undefined, { name, deep: false });
-    }
-    if (isES6Map(v)) {
-        return observable.map(v, { name, deep: false });
-    }
-    if (isES6Set(v)) {
-        return observable.set(v, { name, deep: false });
-    }
-    {
-        die(
-            "The shallow modifier / decorator can only used in combination with arrays, objects, maps and sets",
-        );
-    }
-}
 function referenceEnhancer(newValue) {
     // never turn into an observable
     return newValue;
@@ -498,33 +490,8 @@ function refStructEnhancer(v, oldValue) {
 }
 
 const OVERRIDE = "override";
-const override = {
-    annotationType_: OVERRIDE,
-    make_: make_$6,
-    extend_: extend_$5,
-};
 function isOverride(annotation) {
     return annotation.annotationType_ === OVERRIDE;
-}
-function make_$6(adm, key) {
-    // Must not be plain object
-    if (adm.isPlainObject_) {
-        die(
-            `Cannot apply '${this.annotationType_}' to '${adm.name_}.${key.toString()}':`
-                + `\n'${this.annotationType_}' cannot be used on plain objects.`,
-        );
-    }
-    // Must override something
-    if (!hasProp(adm.appliedAnnotations_, key)) {
-        die(
-            `'${adm.name_}.${key.toString()}' is annotated with '${this.annotationType_}', `
-                + `but no such annotated member was found on prototype.`,
-        );
-    }
-    return 0; /* MakeResult.Cancel */
-}
-function extend_$5(adm, key, descriptor, proxyTrap) {
-    die(44, this.annotationType_);
 }
 
 function createActionAnnotation(name, options) {
@@ -1157,7 +1124,6 @@ function createDecoratorAnnotation(annotation, decorate) {
 
 const OBSERVABLE = "observable";
 const OBSERVABLE_REF = "observableRef";
-const OBSERVABLE_SHALLOW = "observableShallow";
 const OBSERVABLE_STRUCT = "observableStruct";
 // Predefined bags of create observable options, to avoid allocating temporarily option objects
 // in the majority of cases
@@ -1175,10 +1141,6 @@ const observableAnnotation =
 const observableRefAnnotation = /*#__PURE__*/ createObservableAnnotation(
     OBSERVABLE_REF,
     { enhancer_: referenceEnhancer },
-);
-const observableShallowAnnotation = /*#__PURE__*/ createObservableAnnotation(
-    OBSERVABLE_SHALLOW,
-    { enhancer_: shallowEnhancer },
 );
 const observableStructAnnotation = /*#__PURE__*/ createObservableAnnotation(
     OBSERVABLE_STRUCT,
@@ -1296,11 +1258,6 @@ const observableFactories = {
 const observableRef = /*#__PURE__*/ createObservableDecoratorAnnotation(
     observableRefAnnotation,
 );
-const observableShallow = /*#__PURE__*/ createObservableDecoratorAnnotation(
-    observableShallowAnnotation,
-);
-const observableDeep =
-    /*#__PURE__*/ createObservableDecoratorAnnotation(observableAnnotation);
 const observableStruct = /*#__PURE__*/ createObservableDecoratorAnnotation(
     observableStructAnnotation,
 );
@@ -1606,10 +1563,6 @@ class ObservableValue extends Atom {
         return this.valueOf();
     }
 }
-const isObservableValue = /*#__PURE__*/ createInstanceofPredicate(
-    "ObservableValue",
-    ObservableValue,
-);
 
 class ComputedValue {
     /**
@@ -1951,9 +1904,6 @@ function shouldCompute(derivation) {
         }
     }
 }
-function isComputingDerivation() {
-    return globalState.trackingDerivation !== null; // filter out actions inside computations
-}
 function checkIfStateModificationsAreAllowed(atom) {
     const hasObservers = !!atom.observers_ && atom.observers_.size > 0;
     // Should not be possible to change observed state outside strict mode, except during initialization, see #563
@@ -2148,21 +2098,6 @@ function changeDependenciesStateTo0(derivation) {
 }
 
 const MOBX_GLOBALS_VERSION = 7;
-/**
- * These values will persist if global state is reset
- */
-const persistentKeys = [
-    "mobxGuid",
-    "spyListeners",
-    "enforceActions",
-    "computedRequiresReaction",
-    "reactionRequiresObservable",
-    "observableRequiresReaction",
-    "allowStateReads",
-    "disableErrorBoundaries",
-    "runId",
-    "UNCHANGED",
-];
 class MobXGlobals {
     constructor() {
         /**
@@ -2326,32 +2261,6 @@ function isolateGlobalState() {
         }
         globalState = new MobXGlobals();
     }
-}
-function getGlobalState() {
-    return globalState;
-}
-/**
- * For testing purposes only; this will break the internal state of existing observables,
- * but can be used to get back at a stable state after throwing errors
- */
-function resetGlobalState() {
-    const defaultGlobals = new MobXGlobals();
-    for (let key in defaultGlobals) {
-        if (persistentKeys.indexOf(key) === -1) {
-            globalState[key] = defaultGlobals[key];
-        }
-    }
-    globalState.allowStateChanges = !globalState.enforceActions;
-}
-
-function hasObservers(observable) {
-    return !!observable.observers_ && observable.observers_.size > 0;
-}
-function getObservers(observable) {
-    var _observable$observers;
-    return (_observable$observers = observable.observers_) != null
-        ? _observable$observers
-        : new Set();
 }
 // function invariantObservers(observable: IObservable) {
 //     const list = observable.observers
@@ -2900,15 +2809,10 @@ function spy(listener) {
 }
 
 const ACTION = "action";
-const ACTION_BOUND = "actionBound";
 const AUTOACTION = "autoAction";
 const AUTOACTION_BOUND = "autoActionBound";
 const DEFAULT_ACTION_NAME = "<unnamed action>";
 const actionAnnotation = /*#__PURE__*/ createActionAnnotation(ACTION);
-const actionBoundAnnotation = /*#__PURE__*/ createActionAnnotation(
-    ACTION_BOUND,
-    { bound: true },
-);
 const autoActionAnnotation = /*#__PURE__*/ createActionAnnotation(AUTOACTION, {
     autoAction: true,
 });
@@ -2959,9 +2863,6 @@ const action = /*#__PURE__*/ createActionFactory(false);
 assign(action, actionAnnotation);
 const autoAction = /*#__PURE__*/ createActionFactory(true);
 assign(autoAction, autoActionAnnotation);
-const actionBound = /*#__PURE__*/ createActionDecoratorAnnotation(
-    actionBoundAnnotation,
-);
 const autoActionBound = /*#__PURE__*/ createActionDecoratorAnnotation(
     autoActionBoundAnnotation,
 );
@@ -3045,13 +2946,13 @@ function autorun(view, opts = EMPTY_OBJECT) {
     }
     return reaction.getDisposer_(opts == null ? void 0 : opts.signal);
 }
-const run = f => f();
+const run$1 = f => f();
 function createSchedulerFromOptions(opts) {
     return opts.scheduler
         ? opts.scheduler
         : opts.delay
           ? f => setTimeout(f, opts.delay)
-          : run;
+          : run$1;
 }
 function reaction(expression, effect, opts = EMPTY_OBJECT) {
     var _opts$name2, _opts$signal2;
@@ -3128,39 +3029,10 @@ function wrapErrorHandler(errorHandler, baseFn) {
     };
 }
 
-const ON_BECOME_OBSERVED = "onBO";
-const ON_BECOME_UNOBSERVED = "onBUO";
-function onBecomeObserved(thing, arg2, arg3) {
-    return interceptHook(ON_BECOME_OBSERVED, thing, arg2, arg3);
-}
-function onBecomeUnobserved(thing, arg2, arg3) {
-    return interceptHook(ON_BECOME_UNOBSERVED, thing, arg2, arg3);
-}
-function interceptHook(hook, thing, arg2, arg3) {
-    const atom =
-        typeof arg3 === "function" ? getAtom(thing, arg2) : getAtom(thing);
-    const cb = isFunction(arg3) ? arg3 : arg2;
-    const listenersKey = `${hook}L`;
-    if (atom[listenersKey]) {
-        atom[listenersKey].add(cb);
-    } else {
-        atom[listenersKey] = new Set([cb]);
-    }
-    return function () {
-        const hookListeners = atom[listenersKey];
-        if (hookListeners) {
-            hookListeners.delete(cb);
-            if (hookListeners.size === 0) {
-                delete atom[listenersKey];
-            }
-        }
-    };
-}
-
 const ALWAYS = "always";
 const OBSERVED = "observed";
 function configure(options) {
-    if (options.isolateGlobalState === true) {
+    {
         isolateGlobalState();
     }
     const { enforceActions } = options;
@@ -3237,30 +3109,6 @@ function extendObservable(target, properties, annotations, options) {
     return target;
 }
 
-function getDependencyTree(thing, property) {
-    return nodeToDependencyTree(getAtom(thing, property));
-}
-function nodeToDependencyTree(node) {
-    const result = { name: node.name_ };
-    if (node.observing_ && node.observing_.length > 0) {
-        result.dependencies = unique(node.observing_).map(nodeToDependencyTree);
-    }
-    return result;
-}
-function getObserverTree(thing, property) {
-    return nodeToObserverTree(getAtom(thing, property));
-}
-function nodeToObserverTree(node) {
-    const result = { name: node.name_ };
-    if (hasObservers(node)) {
-        result.observers = arrayFrom(getObservers(node), nodeToObserverTree);
-    }
-    return result;
-}
-function unique(list) {
-    return arrayFrom(new Set(list));
-}
-
 let generatorId = 0;
 class FlowCancellationError extends Error {
     constructor() {
@@ -3271,9 +3119,6 @@ class FlowCancellationError extends Error {
     toString() {
         return `Error: ${this.message}`;
     }
-}
-function isFlowCancellationError(error) {
-    return error instanceof FlowCancellationError;
 }
 function createFlowDecoratorAnnotation(annotation) {
     return createDecoratorAnnotation(annotation, decorateFlow20223_);
@@ -3380,39 +3225,8 @@ function cancelPromise(promise) {
         promise.cancel();
     }
 }
-function flowResult(result) {
-    return result; // just tricking TypeScript :)
-}
 function isFlow(fn) {
     return (fn == null ? void 0 : fn.isMobXFlow) === true;
-}
-
-function interceptReads(thing, propOrHandler, handler) {
-    let target;
-    if (
-        isObservableMap(thing)
-        || isObservableArray(thing)
-        || isObservableValue(thing)
-    ) {
-        target = getAdministration(thing);
-    } else if (isObservableObject(thing)) {
-        if (!isStringish(propOrHandler)) {
-            return die(
-                `InterceptReads can only be used with a specific property, not with an object in general`,
-            );
-        }
-        target = getAdministration(thing, propOrHandler);
-    } else {
-        return die(`Expected observable map, object or array as first array`);
-    }
-    if (target.dehancer !== undefined) {
-        return die(`An intercept reader was already established`);
-    }
-    target.dehancer =
-        typeof propOrHandler === "function" ? propOrHandler : handler;
-    return () => {
-        target.dehancer = undefined;
-    };
 }
 
 function intercept(thing, propOrHandler, handler) {
@@ -3429,67 +3243,8 @@ function interceptProperty(thing, property, handler) {
     return registerInterceptor(getAdministration(thing, property), handler);
 }
 
-function _isComputed(value, property) {
-    var _adm$lazyComputedKeys;
-    if (property === undefined) {
-        return isComputedValue(value);
-    }
-    if (isObservableObject(value) === false) {
-        return false;
-    }
-    const adm = value[$mobx];
-    if (
-        (_adm$lazyComputedKeys = adm.lazyComputedKeys_) != null
-        && _adm$lazyComputedKeys.has(property)
-    ) {
-        return true;
-    }
-    if (!adm.values_.has(property)) {
-        return false;
-    }
-    const atom = getAtom(value, property);
-    return isComputedValue(atom);
-}
-function isComputed(value) {
-    if (arguments.length > 1) {
-        return die(
-            `isComputed expects only 1 argument. Use isComputedProp to inspect the observability of a property`,
-        );
-    }
-    return _isComputed(value);
-}
-function isComputedProp(value, propName) {
-    if (!isStringish(propName)) {
-        return die(`isComputed expected a property name as second argument`);
-    }
-    return _isComputed(value, propName);
-}
-
 function _isObservable(value, property) {
     if (!value) {
-        return false;
-    }
-    if (property !== undefined) {
-        if (isObservableMap(value) || isObservableArray(value)) {
-            return die(
-                "isObservable(object, propertyName) is not supported for arrays and maps. Use map.has or array.length instead.",
-            );
-        }
-        if (isObservableObject(value)) {
-            var _adm$lazyComputedKeys, _adm$lazyObservableKe;
-            const adm = value[$mobx];
-            return (
-                adm.values_.has(property)
-                || !!(
-                    (_adm$lazyComputedKeys = adm.lazyComputedKeys_) != null
-                    && _adm$lazyComputedKeys.has(property)
-                )
-                || !!(
-                    (_adm$lazyObservableKe = adm.lazyObservableKeys_) != null
-                    && _adm$lazyObservableKe.has(property)
-                )
-            );
-        }
         return false;
     }
     // For first check, see #701
@@ -3509,337 +3264,6 @@ function isObservable(value) {
     }
     return _isObservable(value);
 }
-function isObservableProp(value, propName) {
-    if (!isStringish(propName)) {
-        return die(`expected a property name as second argument`);
-    }
-    return _isObservable(value, propName);
-}
-
-function keys(obj) {
-    if (isObservableObject(obj)) {
-        return obj[$mobx].keys_();
-    }
-    if (isObservableMap(obj) || isObservableSet(obj)) {
-        return arrayFrom(obj.keys());
-    }
-    if (isObservableArray(obj)) {
-        return obj.map((_, index) => index);
-    }
-    die(5);
-}
-function values(obj) {
-    if (isObservableObject(obj)) {
-        return keys(obj).map(key => obj[key]);
-    }
-    if (isObservableMap(obj)) {
-        return keys(obj).map(key => obj.get(key));
-    }
-    if (isObservableSet(obj)) {
-        return arrayFrom(obj.values());
-    }
-    if (isObservableArray(obj)) {
-        return obj.slice();
-    }
-    die(6);
-}
-function entries(obj) {
-    if (isObservableObject(obj)) {
-        return keys(obj).map(key => [key, obj[key]]);
-    }
-    if (isObservableMap(obj)) {
-        return keys(obj).map(key => [key, obj.get(key)]);
-    }
-    if (isObservableSet(obj)) {
-        return arrayFrom(obj.entries());
-    }
-    if (isObservableArray(obj)) {
-        return obj.map((key, index) => [index, key]);
-    }
-    die(7);
-}
-function set(obj, key, value) {
-    if (arguments.length === 2 && !isObservableSet(obj)) {
-        startBatch();
-        const values = key;
-        try {
-            for (let _key in values) {
-                set(obj, _key, values[_key]);
-            }
-        } finally {
-            endBatch();
-        }
-        return;
-    }
-    if (isObservableObject(obj)) {
-        obj[$mobx].set_(key, value);
-    } else if (isObservableMap(obj)) {
-        obj.set(key, value);
-    } else if (isObservableSet(obj)) {
-        obj.add(key);
-    } else if (isObservableArray(obj)) {
-        if (typeof key !== "number") {
-            key = parseInt(key, 10);
-        }
-        if (key < 0) {
-            die(42, key);
-        }
-        startBatch();
-        if (key >= obj.length) {
-            obj.length = key + 1;
-        }
-        obj[key] = value;
-        endBatch();
-    } else {
-        die(8);
-    }
-}
-function remove(obj, key) {
-    if (isObservableObject(obj)) {
-        obj[$mobx].delete_(key);
-    } else if (isObservableMap(obj)) {
-        obj.delete(key);
-    } else if (isObservableSet(obj)) {
-        obj.delete(key);
-    } else if (isObservableArray(obj)) {
-        if (typeof key !== "number") {
-            key = parseInt(key, 10);
-        }
-        obj.splice(key, 1);
-    } else {
-        die(9);
-    }
-}
-function has(obj, key) {
-    if (isObservableObject(obj)) {
-        return obj[$mobx].has_(key);
-    } else if (isObservableMap(obj)) {
-        return obj.has(key);
-    } else if (isObservableSet(obj)) {
-        return obj.has(key);
-    } else if (isObservableArray(obj)) {
-        return key >= 0 && key < obj.length;
-    }
-    die(10);
-}
-function get(obj, key) {
-    if (!has(obj, key)) {
-        return undefined;
-    }
-    if (isObservableObject(obj)) {
-        return obj[$mobx].get_(key);
-    } else if (isObservableMap(obj)) {
-        return obj.get(key);
-    } else if (isObservableArray(obj)) {
-        return obj[key];
-    }
-    die(11);
-}
-function apiDefineProperty(obj, key, descriptor) {
-    if (isObservableObject(obj)) {
-        return obj[$mobx].defineProperty_(key, descriptor);
-    }
-    die(39);
-}
-function apiOwnKeys(obj) {
-    if (isObservableObject(obj)) {
-        return obj[$mobx].ownKeys_();
-    }
-    die(38);
-}
-
-function observe(thing, propOrCb, cbOrFire, fireImmediately) {
-    if (isFunction(cbOrFire)) {
-        return observeObservableProperty(
-            thing,
-            propOrCb,
-            cbOrFire,
-            fireImmediately,
-        );
-    } else {
-        return observeObservable(thing, propOrCb, cbOrFire);
-    }
-}
-function observeObservable(thing, listener, fireImmediately) {
-    const adm = getAdministration(thing);
-    if (isObservableArray(thing)) {
-        if (fireImmediately) {
-            listener({
-                observableKind: "array",
-                object: adm.proxy_,
-                debugObjectName: adm.atom_.name_,
-                type: "splice",
-                index: 0,
-                added: adm.values_.slice(),
-                addedCount: adm.values_.length,
-                removed: [],
-                removedCount: 0,
-            });
-        }
-    } else if (isObservableMap(thing)) {
-        if (fireImmediately === true) {
-            die(
-                "`observe` doesn't support fireImmediately=true in combination with maps.",
-            );
-        }
-    } else if (isObservableSet(thing)) {
-        if (fireImmediately === true) {
-            die(
-                "`observe` doesn't support fireImmediately=true in combination with sets.",
-            );
-        }
-    } else if (isObservableObject(thing)) {
-        if (fireImmediately === true) {
-            die(
-                "`observe` doesn't support the fire immediately property for observable objects.",
-            );
-        }
-    } else {
-        return observeValue(adm, listener, fireImmediately);
-    }
-    return registerListener(adm, listener);
-}
-function observeObservableProperty(thing, property, listener, fireImmediately) {
-    return observeValue(
-        getAdministration(thing, property),
-        listener,
-        fireImmediately,
-    );
-}
-function observeValue(adm, listener, fireImmediately) {
-    if (isComputedValue(adm)) {
-        let firstTime = true;
-        let prevValue = undefined;
-        return autorun(() => {
-            const newValue = adm.get();
-            if (!firstTime || fireImmediately) {
-                const prevU = untrackedStart();
-                listener({
-                    observableKind: "computed",
-                    debugObjectName: adm.name_,
-                    type: UPDATE,
-                    object: adm,
-                    newValue,
-                    oldValue: prevValue,
-                });
-                untrackedEnd(prevU);
-            }
-            firstTime = false;
-            prevValue = newValue;
-        });
-    }
-    if (fireImmediately) {
-        listener({
-            observableKind: "value",
-            debugObjectName: adm.name_,
-            object: adm,
-            type: UPDATE,
-            newValue: adm.value_,
-            oldValue: undefined,
-        });
-    }
-    return registerListener(adm, listener);
-}
-
-function cache(map, key, value) {
-    map.set(key, value);
-    return value;
-}
-function toJSHelper(source, __alreadySeen) {
-    if (
-        source == null
-        || typeof source !== "object"
-        || source instanceof Date
-        || !isObservable(source)
-    ) {
-        return source;
-    }
-    if (isObservableValue(source) || isComputedValue(source)) {
-        return toJSHelper(source.get(), __alreadySeen);
-    }
-    if (__alreadySeen.has(source)) {
-        return __alreadySeen.get(source);
-    }
-    if (isObservableArray(source)) {
-        const res = cache(__alreadySeen, source, new Array(source.length));
-        source.forEach((value, idx) => {
-            res[idx] = toJSHelper(value, __alreadySeen);
-        });
-        return res;
-    }
-    if (isObservableSet(source)) {
-        const res = cache(__alreadySeen, source, new Set());
-        source.forEach(value => {
-            res.add(toJSHelper(value, __alreadySeen));
-        });
-        return res;
-    }
-    if (isObservableMap(source)) {
-        const res = cache(__alreadySeen, source, new Map());
-        source.forEach((value, key) => {
-            res.set(key, toJSHelper(value, __alreadySeen));
-        });
-        return res;
-    } else {
-        // must be observable object
-        const res = cache(__alreadySeen, source, {});
-        apiOwnKeys(source).forEach(key => {
-            if (objectPrototype.propertyIsEnumerable.call(source, key)) {
-                res[key] = toJSHelper(source[key], __alreadySeen);
-            }
-        });
-        copyObservableAccessors(source, res, __alreadySeen);
-        return res;
-    }
-}
-/**
- * Copies `@observable accessor` fields, which are defined on the prototype, so they are neither own nor enumerable.
- * Their values live in the administration: in `values_` once read, and in `lazyObservableKeys_` until then.
- * Computed values and private accessors are left out.
- * Kept here instead of on the administration, so it is tree shaken away when `toJS` is not used.
- */
-function copyObservableAccessors(source, res, __alreadySeen) {
-    const adm = source[$mobx];
-    if (adm.lazyObservableKeys_ === undefined) {
-        // No `@observable accessor` field ever registered (it becomes `null`, not `undefined`, once all were read)
-        return;
-    }
-    const target = adm.target_;
-    // Own keys were already copied by `toJSHelper`, and `in` leaves out private `#field` keys
-    for (const [key, value] of adm.values_) {
-        if (
-            !hasProp(target, key)
-            && !(value instanceof ComputedValue)
-            && key in target
-        ) {
-            res[key] = toJSHelper(source[key], __alreadySeen);
-        }
-    }
-    // Fields that were never read have no entry in `values_` yet, reading them creates it
-    if (adm.lazyObservableKeys_) {
-        for (const key of adm.lazyObservableKeys_.keys()) {
-            if (
-                !adm.values_.has(key)
-                && !hasProp(target, key)
-                && key in target
-            ) {
-                res[key] = toJSHelper(source[key], __alreadySeen);
-            }
-        }
-    }
-}
-/**
- * Recursively converts an observable to it's non-observable native counterpart.
- * It does NOT recurse into non-observables, these are left as they are, even if they contain observables.
- * Computed and other non-enumerable properties are completely ignored, except for `@observable accessor` fields.
- * Complex scenarios require custom solution, eg implementing `toJSON` or using `serializr` lib.
- */
-function toJS(source, options) {
-    if (options) {
-        die("toJS no longer supports options");
-    }
-    return toJSHelper(source, new Map());
-}
 
 /**
  * During a transaction no views are updated until the end of the transaction.
@@ -3855,97 +3279,6 @@ function transaction(action, thisArg = undefined) {
     } finally {
         endBatch();
     }
-}
-
-function when(predicate, arg1, arg2) {
-    if (arguments.length === 1 || (arg1 && typeof arg1 === "object")) {
-        return whenPromise(predicate, arg1);
-    }
-    return _when(predicate, arg1, arg2 || {});
-}
-function _when(predicate, effect, opts) {
-    let timeoutHandle;
-    if (typeof opts.timeout === "number") {
-        const error = new Error("WHEN_TIMEOUT");
-        timeoutHandle = setTimeout(() => {
-            if (!disposer[$mobx].isDisposed) {
-                disposer();
-                if (opts.onError) {
-                    opts.onError(error);
-                } else {
-                    throw error;
-                }
-            }
-        }, opts.timeout);
-    }
-    opts.name = opts.name || "When@" + getNextId();
-    const effectAction = createAction(opts.name + "-effect", effect);
-    // eslint-disable-next-line
-    var disposer = autorun(r => {
-        // predicate should not change state
-        let cond = allowStateChanges(false, predicate);
-        if (cond) {
-            r.dispose();
-            if (timeoutHandle) {
-                clearTimeout(timeoutHandle);
-            }
-            effectAction();
-        }
-    }, opts);
-    return disposer;
-}
-function whenPromise(predicate, opts) {
-    var _opts$signal;
-    if (opts && opts.onError) {
-        return die(`the options 'onError' and 'promise' cannot be combined`);
-    }
-    if (
-        opts != null
-        && (_opts$signal = opts.signal) != null
-        && _opts$signal.aborted
-    ) {
-        return assign(Promise.reject(new Error("WHEN_ABORTED")), {
-            cancel: () => null,
-        });
-    }
-    let cancel;
-    let abort;
-    const res = new Promise((resolve, reject) => {
-        var _opts$signal2, _opts$signal3;
-        let disposer = _when(
-            predicate,
-            resolve,
-            assign({}, opts, { onError: reject }),
-        );
-        cancel = () => {
-            disposer();
-            reject(new Error("WHEN_CANCELLED"));
-        };
-        abort = () => {
-            disposer();
-            reject(new Error("WHEN_ABORTED"));
-        };
-        opts == null
-            || (_opts$signal2 = opts.signal) == null
-            || _opts$signal2.addEventListener == null
-            || _opts$signal2.addEventListener("abort", abort);
-        if (
-            opts != null
-            && (_opts$signal3 = opts.signal) != null
-            && _opts$signal3.aborted
-        ) {
-            abort();
-        }
-    }).finally(() => {
-        var _opts$signal4;
-        return opts == null
-            || (_opts$signal4 = opts.signal) == null
-            || _opts$signal4.removeEventListener == null
-            ? void 0
-            : _opts$signal4.removeEventListener("abort", abort);
-    });
-    res.cancel = cancel;
-    return res;
 }
 
 function getAdm(target) {
@@ -4053,21 +3386,6 @@ function hasListeners(listenable) {
         && listenable.changeListeners_.length > 0
     );
 }
-function registerListener(listenable, handler) {
-    let listeners = listenable.changeListeners_;
-    if (listeners) {
-        listeners.push(handler);
-    } else {
-        // Allocate at the exact size: pushing onto an empty array over-allocates its backing store
-        listeners = listenable.changeListeners_ = [handler];
-    }
-    return once(() => {
-        const idx = listeners.indexOf(handler);
-        if (idx !== -1) {
-            listeners.splice(idx, 1);
-        }
-    });
-}
 function notifyListeners(listenable, change) {
     const prevU = untrackedStart();
     let listeners = listenable.changeListeners_;
@@ -4079,15 +3397,6 @@ function notifyListeners(listenable, change) {
         listeners[i](change);
     }
     untrackedEnd(prevU);
-}
-
-function makeObservable(target, annotations, options) {
-    initObservable(() => {
-        const adm = asObservableObject(target, options)[$mobx];
-        // Annotate
-        ownKeys(annotations).forEach(key => make_(adm, key, annotations[key]));
-    });
-    return target;
 }
 // proto[keysSymbol] = new Set<PropertyKey>()
 const keysSymbol = /*#__PURE__*/ Symbol("mobx-keys");
@@ -6207,85 +5516,2914 @@ if (typeof __MOBX_DEVTOOLS_GLOBAL_HOOK__ === "object") {
     });
 }
 
-export {
-    $mobx,
-    FlowCancellationError,
-    ObservableMap,
-    ObservableSet,
-    Reaction,
-    allowStateChanges as _allowStateChanges,
-    runInAction as _allowStateChangesInsideComputed,
-    allowStateReadsEnd as _allowStateReadsEnd,
-    allowStateReadsStart as _allowStateReadsStart,
-    autoAction as _autoAction,
-    autoActionBound as _autoActionBound,
-    _endAction,
-    getAdministration as _getAdministration,
-    getGlobalState as _getGlobalState,
-    interceptReads as _interceptReads,
-    isComputingDerivation as _isComputingDerivation,
-    resetGlobalState as _resetGlobalState,
-    _startAction,
-    action,
-    actionBound,
-    autorun,
-    compareDefault,
-    compareIdentity,
-    compareShallow,
-    compareStructural,
-    computed,
-    computedStruct,
-    configure,
-    createAtom,
-    apiDefineProperty as defineProperty,
-    entries,
-    extendObservable,
-    flow,
-    flowBound,
-    flowResult,
-    get,
-    getAtom,
-    getDebugName,
-    getDependencyTree,
-    getObserverTree,
-    has,
-    intercept,
-    isAction,
-    isObservableValue as isBoxedObservable,
-    isComputed,
-    isComputedProp,
-    isFlow,
-    isFlowCancellationError,
-    isObservable,
-    isObservableArray,
-    isObservableMap,
-    isObservableObject,
-    isObservableProp,
-    isObservableSet,
-    keys,
-    makeAutoObservable,
-    makeObservable,
-    observable,
-    observableDeep,
-    observableRef,
-    observableShallow,
-    observableStruct,
-    observe,
-    onBecomeObserved,
-    onBecomeUnobserved,
-    onReactionError,
-    override,
-    apiOwnKeys as ownKeys,
-    reaction,
-    remove,
-    runInAction,
-    set,
-    spy,
-    toJS,
-    transaction,
-    untracked,
-    values,
-    when,
+configure({ isolateGlobalState: true });
+
+/** @import GLib from 'gi://GLib' */
+/**
+ * @param {string} uri
+ * @returns {Promise<string>} The file contents.
+ * @throws {GLib.Error} If the file cannot be read or contains invalid UTF-8 data.
+ */
+async function read_text_file(uri) {
+    const file = Gio$1.File.new_for_uri(uri);
+    /** @type {Promise<ReturnType<typeof file.load_contents_finish>[1]>} */
+    const promise = new Promise(
+        (resolve, reject) =>
+            void file.load_contents_async(null, (_, result) => {
+                try {
+                    const [, bytes] = file.load_contents_finish(result);
+                    resolve(bytes);
+                } catch (error) {
+                    reject(error);
+                }
+            }),
+    );
+    const bytes = await promise;
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+
+/** The applet's `metadata.json`, available at import time. Not to be passed to Cinnamon's applet built-ins, which get the `metadata` given to `main` instead. */
+const metadata = JSON.parse(
+    await read_text_file(
+        // Relative to the bundle, which sits next to `metadata.json`
+        GLib$1.Uri.resolve_relative(
+            import.meta.url,
+            "metadata.json",
+            GLib$1.UriFlags.NONE,
+        ),
+    ),
+);
+
+const Gettext = imports.gettext;
+Gettext.bindtextdomain(metadata.uuid, `${GLib$1.get_user_data_dir()}/locale`);
+/** Translates the given text in the currently set system language using the applet's gettext domain. */
+function _(text) {
+    return Gettext.dgettext(metadata.uuid, text);
+}
+
+/** A global logger for Cinnamon Looking Glass, which also notifies, except `debug` */
+const Main = imports.ui.main;
+const MessageTray = imports.ui.messageTray;
+const Util$1 = imports.misc.util;
+const { PACKAGE_VERSION } = imports.misc.config;
+const { Gio, GLib, St } = imports.gi;
+const _ICONS_SIZE = 24;
+/**
+ * As `Main.notify`, `Main.warningNotify` and `Main.criticalNotify`, except `info` kept in the history like the notifications of applications
+ * Source: /usr/share/cinnamon/js/ui/main.js on v6.6.9
+ */
+const _LEVELS = {
+    info: {
+        icon_name: null,
+        urgency: MessageTray.Urgency.NORMAL,
+        is_transient: false,
+    },
+    warning: {
+        icon_name: "dialog-warning",
+        urgency: MessageTray.Urgency.HIGH,
+        is_transient: false,
+    },
+    error: {
+        icon_name: "dialog-error",
+        urgency: MessageTray.Urgency.CRITICAL,
+        is_transient: false,
+    },
+};
+function _get_log_prefix() {
+    return `${_(metadata.name)}${_(":")} `;
+}
+/** Built here, as not all of `Main.notify`, `Main.warningNotify` and `Main.criticalNotify` return the notification to add the buttons to */
+function _notify(message, buttons, level) {
+    const { icon_name, urgency, is_transient } = _LEVELS[level];
+    // @ts-expect-error: `SystemNotificationSource` takes no argument
+    const source = new MessageTray.SystemNotificationSource();
+    Main.messageTray.add(source);
+    const notification = new MessageTray.Notification(
+        source,
+        _(metadata.name),
+        message,
+        icon_name === null
+            ? {}
+            : {
+                  icon: new St.Icon({
+                      icon_name,
+                      icon_type: St.IconType.SYMBOLIC,
+                      icon_size: _ICONS_SIZE,
+                  }),
+              },
+    );
+    notification.setTransient(is_transient);
+    notification.setUrgency(urgency);
+    notification.setResident(buttons.length > 1); // So that one button does not dismiss the others
+    for (const [index, { label }] of buttons.entries())
+        notification.addButton(String(index), label);
+    notification.connect(
+        "action-invoked",
+        (_notification, id) => void buttons[Number(id)].on_click(),
+    );
+    source.notify(notification);
+}
+function info(message, buttons = []) {
+    global.log(_get_log_prefix() + message);
+    _notify(message, buttons, "info");
+}
+function warn(message, buttons = []) {
+    global.logWarning(_get_log_prefix() + message);
+    _notify(message, buttons, "warning");
+}
+function exception(failure, error, format_stack = stack => stack) {
+    const is_error = error instanceof Error || error instanceof GLib.Error;
+    let cause;
+    if (is_error) cause = error.message;
+    else
+        try {
+            cause = String(error);
+        } catch {
+            cause = "Unknown error, whose value cannot be displayed.";
+        }
+    const message = `${failure}\n\n${cause}`;
+    const stack = is_error
+        ? // @ts-expect-error: `GLib.Error` has `stack` at runtime
+          error.stack.trimEnd()
+        : undefined;
+    global.logError(
+        `${_get_log_prefix()}${failure}\n${cause}${stack === undefined ? "" : `\n${stack}`}`,
+    );
+    const issue_fields = {
+        template: "01_bug_report.yml",
+        title: `${metadata.uuid}: ${failure}`,
+        applet_version: metadata.version,
+        cinnamon_version: PACKAGE_VERSION,
+        distribution: GLib.get_os_info("PRETTY_NAME") ?? "",
+        "what-happened":
+            stack === undefined
+                ? message
+                : `${message}\n\n\`\`\`\n${format_stack(stack)}\n\`\`\``,
+    };
+    const URL =
+        "https://github.com/linuxmint/cinnamon-spices-applets/issues/new";
+    const issue_query = Object.entries(issue_fields)
+        .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+        .join("&");
+    _notify(
+        message,
+        [
+            {
+                label: _("Report the issue"),
+                on_click: () =>
+                    void Gio.AppInfo.launch_default_for_uri(
+                        `${URL}?${issue_query}`,
+                        null,
+                    ),
+            },
+            {
+                label: _("Open error log"),
+                on_click: () => void Util$1.spawn(["cinnamon-looking-glass"]),
+            },
+        ],
+        "error",
+    );
+}
+
+const { AppletSettings } = imports.ui.settings;
+/** A wrapper for Cinnamon's `imports.ui.settings.AppletSettings`, providing full type-safety via its `settings-schema.json` mapping. */
+class Applet_settings {
+    /** The names of the settings handled by `get`, `set` and `subscribe`. */
+    keys;
+    _settings;
+    _applet;
+    _subscribed_buttons_callbacks = new Set();
+    /**
+     * @param applet - It cannot have a property named as a button callback of the schema.
+     * @param uuid - The UUID of the applet.
+     * @throws {Error} If Cinnamon failed to load the settings.
+     */
+    constructor(applet, uuid) {
+        this._applet = applet;
+        this._settings = new AppletSettings({}, uuid, applet.instance_id);
+        if (!this._settings.isReady)
+            throw new Error(
+                `Cinnamon failed to load the settings of ${uuid}, see its logs`,
+            );
+        const data = this._settings.settingsData;
+        this.keys = Object.keys(data).filter(
+            key =>
+                data[key] instanceof Object
+                && "type" in data[key]
+                && "default" in data[key],
+        );
+    }
+    /**
+     * Defines a function to be called when the setting value is modified via the UI widget.
+     * @param key - The name of the setting to subscribe to.
+     * @param callback - the function called with the new value.
+     */
+    subscribe(key, callback) {
+        this._settings.connect(
+            `changed::${key}`,
+            (_settings, _key, _old_value, value) => void callback(value),
+        );
+    }
+    /**
+     * @param key - The name of the setting to set.
+     * @param value - The new value.
+     */
+    set(key, value) {
+        this._settings.setValue(key, value);
+    }
+    /**
+     * @param key - The name of the setting to get.
+     * @returns The current value of the setting.
+     */
+    get(key) {
+        return this._settings.getValue(key);
+    }
+    /**
+     * Defines a function to be called when a settings button is clicked in the UI.
+     * @param key - The name of the button setting to bind to.
+     * @param callback - The function called when the button is clicked.
+     */
+    subscribe_to_button(key, callback) {
+        this._applet[key] = callback;
+        this._subscribed_buttons_callbacks.add(key);
+    }
+    /** Removes all subscriptions. */
+    dispose() {
+        for (const key of this._subscribed_buttons_callbacks)
+            delete this._applet[key];
+        this._settings.finalize();
+    }
+}
+
+const [_MAJOR, _MINOR, _PATCH] =
+    imports.misc.config.PACKAGE_VERSION.split(".").map(Number);
+/**
+ * @param {number} major
+ * @param {number} minor
+ * @param {number} patch
+ * @returns {boolean} `true` if the running Cinnamon is this version or a later one
+ */
+function is_at_least(major, minor, patch) {
+    if (_MAJOR !== major) return _MAJOR > major;
+    if (_MINOR !== minor) return _MINOR > minor;
+    return _PATCH >= patch;
+}
+
+/**
+ * All integers.
+ * @typedef {{
+ *     year: number,
+ *     month: number,
+ *     day: number,
+ * }} Calendar_date
+ *
+ * All integers.
+ * @typedef {{
+ *     hour: number,
+ *     minute: number,
+ *     second: number,
+ * }} Clock_time
+ *
+ * @typedef {{
+ *     date: Calendar_date,
+ *     time: Clock_time,
+ * }} Datetime
+ */
+/** @type {GLib.TimeZone | null} */
+let cached_timezone = null;
+/**
+ * @param {string} timezone
+ * @returns {GLib.TimeZone | null} `null` if unknown to GLib.
+ */
+function _get_glib_timezone(timezone) {
+    if (timezone !== cached_timezone?.get_identifier())
+        cached_timezone = GLib$1.TimeZone.new_identifier(timezone);
+    return cached_timezone;
+}
+const MILLISECONDS_PER_SECOND = 1e3;
+/**
+ * @param {number} time - Unix timestamp in integer seconds (s).
+ * @param {string} timezone - IANA.
+ * @returns {Datetime | null} Local time in the given timezone, `null` if the timezone is unknown to GLib.
+ */
+function convert_unix_to_local_datetime(time, timezone) {
+    const glib_timezone = _get_glib_timezone(timezone);
+    if (glib_timezone === null) return null;
+    const interval = glib_timezone.find_interval(
+        GLib$1.TimeType.UNIVERSAL,
+        time,
+    );
+    const offset = glib_timezone.get_offset(interval);
+    const date = new Date((time + offset) * MILLISECONDS_PER_SECOND);
+    return {
+        date: {
+            year: date.getUTCFullYear(),
+            month: date.getUTCMonth() + 1,
+            day: date.getUTCDate(),
+        },
+        time: {
+            hour: date.getUTCHours(),
+            minute: date.getUTCMinutes(),
+            second: date.getUTCSeconds(),
+        },
+    };
+}
+/**
+ * If the local time does not exist (typically daylight savings transition), the value is interpreted as universal time instead, landing at or before the transition instant, within a single daylight saving step of it (at most 60 min for any current IANA zone).
+ * If the local time happens twice (typically at the end of daylight saving time), the standard time one is taken.
+ * @param {Readonly<Datetime>} datetime - Local time in the given timezone.
+ * @param {string} timezone - IANA.
+ * @returns {number | null} Unix timestamp in integer seconds (s), `null` if the timezone is unknown to GLib.
+ */
+function convert_local_datetime_to_unix(datetime, timezone) {
+    const {
+        date: { year, month, day },
+        time: { hour, minute, second },
+    } = datetime;
+    const biased_unix =
+        Date.UTC(year, month - 1, day, hour, minute, second)
+        / MILLISECONDS_PER_SECOND;
+    const glib_tz = _get_glib_timezone(timezone);
+    if (glib_tz === null) return null;
+    let interval = glib_tz.find_interval(GLib$1.TimeType.STANDARD, biased_unix);
+    if (interval === -1)
+        interval = glib_tz.find_interval(
+            GLib$1.TimeType.UNIVERSAL,
+            biased_unix,
+        );
+    return biased_unix - glib_tz.get_offset(interval);
+}
+
+const { keybindingManager } = imports.ui.main;
+let names_count = 0;
+/**
+ * @param keybinding - Format of Cinnamon's keybinding setting (e.g. `<Super>F1`), several separated by `::`.
+ * @returns Disposer
+ * @throws {Error} If Cinnamon could not bind it, e.g. empty or already in use.
+ */
+function bind(keybinding, callback) {
+    const name = `${metadata.uuid}-${names_count++}`;
+    if (!keybindingManager.addHotKey(name, keybinding, callback))
+        throw new Error(`Keybinding "${keybinding}" could not be bound`);
+    return () => void keybindingManager.removeHotKey(name);
+}
+
+/**
+ * Source: /usr/share/cinnamon/js/misc/screenSaver.js
+ * @type {{ ScreenSaverProxy: () => {
+ *     screenSaverActive: boolean,
+ *     connectSignal: (
+ *         signal_name: 'ActiveChanged',
+ *         callback: (proxy: unknown, sender_name: string, args: [is_active: boolean]) => void,
+ *     ) => number,
+ *     disconnectSignal: (signal_id: number) => void,
+ *     g_name_owner: string | null,
+ *     connect: (signal_name: 'notify::g-name-owner', callback: () => void) => number,
+ *     disconnect: (handler_id: number) => void,
+ * } }}
+ */
+// @ts-expect-error: Cinnamon provides this module
+const { ScreenSaverProxy } = imports.misc.screenSaver;
+const proxy = ScreenSaverProxy();
+/** @returns {boolean} `true` if the screen is locked, `false` otherwise */
+function get$2() {
+    return proxy.screenSaverActive;
+}
+/**
+ * @param {(is_locked: boolean) => void} callback
+ * @returns {() => void} Disposer
+ */
+function subscribe$2(callback) {
+    const signal_id = proxy.connectSignal(
+        "ActiveChanged",
+        (_proxy, _sender_name, [is_active]) => void callback(is_active),
+    );
+    // A lock screen that crashes never signals its unlocking
+    const handler_id = proxy.connect("notify::g-name-owner", () => {
+        if (!proxy.g_name_owner) callback(false);
+    });
+    return () => {
+        proxy.disconnectSignal(signal_id);
+        proxy.disconnect(handler_id);
+    };
+}
+/**
+ * Resolves once the session is unlocked, immediately if it already is.
+ * @returns {Promise<void>}
+ */
+async function wait_if_locked() {
+    return new Promise(resolve => {
+        if (!get$2()) return void resolve();
+        const unsubscribe = subscribe$2(is_locked => {
+            if (is_locked) return;
+            unsubscribe();
+            resolve();
+        });
+    });
+}
+
+/**
+ * The keys of the system schemas used, with their value type.
+ * @typedef {{
+ *     'org.x.apps.portal': {
+ *         'color-scheme': string,
+ *     },
+ *     'org.cinnamon.desktop.interface': {
+ *         'cursor-theme': string,
+ *         'gtk-theme': string,
+ *         'icon-theme': string,
+ *     },
+ *     'org.cinnamon.theme': {
+ *         'name': string,
+ *     },
+ *     'org.cinnamon.desktop.background': {
+ *         'picture-uri': string,
+ *         'picture-options': string,
+ *         'color-shading-type': string,
+ *         'primary-color': string,
+ *         'secondary-color': string,
+ *     },
+ *     'org.cinnamon.desktop.background.slideshow': {
+ *         'slideshow-enabled': boolean,
+ *         'image-source': string,
+ *         'delay': number,
+ *         'random-order': boolean,
+ *     },
+ * }} Schemas
+ */
+/**
+ * @template M
+ * @typedef {{
+ *     [K in keyof M]: M[K] extends readonly [infer S extends keyof Schemas, infer G, unknown]
+ *         ? Schemas[S][G & keyof Schemas[S]]
+ *         : never
+ * }} Settings_types
+ */
+/**
+ * GSettings keys under names of our own.
+ * @template {Record<string, {
+ *     [S in keyof Schemas]: {
+ *         [G in keyof Schemas[S]]: readonly [
+ *             S,
+ *             G,
+ *             Schemas[S][G] extends string ? 's'
+ *                 : Schemas[S][G] extends boolean ? 'b'
+ *                 : Schemas[S][G] extends number ? 'i'
+ *                 : never,
+ *         ]
+ *     }[keyof Schemas[S]]
+ * }[keyof Schemas]>} M - Name → schema id, key, GVariant type
+ * @implements {Disposable}
+ */
+class Gsettings {
+    /**
+     * The names of the settings handled by `get`, `set` and `subscribe`.
+     * @readonly @type {KeysOf<Settings_types<M>>}
+     */
+    keys;
+    /** @private @readonly @type {M} */ _keys_mapping;
+    /** @private @readonly @type {Record<string, Gio.Settings>} */ _settings =
+        {};
+    /** @private @readonly @type {(() => void)[]} */ _disconnectors = [];
+    /** @param {M} keys_mapping */
+    constructor(keys_mapping) {
+        this._keys_mapping = keys_mapping;
+        this.keys = /** @type {(keyof M)[]} */ (Object.keys(keys_mapping));
+        for (const [schema_id] of Object.values(keys_mapping))
+            this._settings[schema_id] ??= Gio$1.Settings.new(schema_id);
+    }
+    /**
+     * @template {keyof M} K
+     * @param {K} key
+     * @returns {Settings_types<M>[K]}
+     * @throws {Error} If the setting is not available.
+     */
+    get(key) {
+        const [schema_id, gsettings_key] = this._keys_mapping[key];
+        return /** @type {Settings_types<M>[K]} */ (
+            this._settings[schema_id].get_value(gsettings_key).deepUnpack()
+        );
+    }
+    /**
+     * @template {keyof M} K
+     * @param {K} key
+     * @param {Settings_types<M>[K]} value
+     * @returns {void}
+     * @throws {Error} If the setting is not writable.
+     */
+    set(key, value) {
+        // Widens the type as the `GLib.Variant` typings cannot parse a generic signature
+        /** @type {readonly [string, string, 's' | 'b' | 'i']} */
+        const [schema_id, gsettings_key, variant_type] =
+            this._keys_mapping[key];
+        const success = this._settings[schema_id].set_value(
+            gsettings_key,
+            new GLib$1.Variant(variant_type, value),
+        );
+        if (!success)
+            throw new Error(`Setting "${gsettings_key}" is not writable`);
+    }
+    /**
+     * Calls back once the running code completes, with the value at that time, so never during a `set`. A call already pending may still happen after disposal.
+     * @template {keyof M} K
+     * @param {K} key
+     * @param {(value: Settings_types<M>[K]) => void} callback
+     * @returns {void}
+     */
+    subscribe(key, callback) {
+        const [schema_id, gsettings_key] = this._keys_mapping[key];
+        const settings = this._settings[schema_id];
+        const signal_id = settings.connect(
+            `changed::${gsettings_key}`,
+            () =>
+                void Promise.resolve().then(() => void callback(this.get(key))),
+        );
+        this._disconnectors.push(() => void settings.disconnect(signal_id));
+    }
+    /** Removes all subscriptions. */
+    dispose() {
+        for (const disconnect of this._disconnectors) disconnect();
+    }
+}
+
+const _KEYS_MAPPING$1 = /** @type {const} */ ({
+    is_slideshow: [
+        "org.cinnamon.desktop.background.slideshow",
+        "slideshow-enabled",
+        "b",
+    ],
+    slideshow_source: [
+        "org.cinnamon.desktop.background.slideshow",
+        "image-source",
+        "s",
+    ],
+    /** In minutes. */
+    slideshow_delay: [
+        "org.cinnamon.desktop.background.slideshow",
+        "delay",
+        "i",
+    ],
+    is_slideshow_random: [
+        "org.cinnamon.desktop.background.slideshow",
+        "random-order",
+        "b",
+    ],
+    /** While a slideshow plays, its current image, overwritten at its next one. */
+    picture_file: ["org.cinnamon.desktop.background", "picture-uri", "s"],
+    picture_aspect: ["org.cinnamon.desktop.background", "picture-options", "s"],
+    color_shading: [
+        "org.cinnamon.desktop.background",
+        "color-shading-type",
+        "s",
+    ],
+    primary_color: ["org.cinnamon.desktop.background", "primary-color", "s"],
+    secondary_color: [
+        "org.cinnamon.desktop.background",
+        "secondary-color",
+        "s",
+    ],
+});
+function create_system_backgrounds() {
+    return new Gsettings(_KEYS_MAPPING$1);
+}
+
+const _KEYS_MAPPING = /** @type {const} */ ({
+    color_scheme: ["org.x.apps.portal", "color-scheme", "s"],
+    mouse_pointer: ["org.cinnamon.desktop.interface", "cursor-theme", "s"],
+    applications: ["org.cinnamon.desktop.interface", "gtk-theme", "s"],
+    icons: ["org.cinnamon.desktop.interface", "icon-theme", "s"],
+    desktop: ["org.cinnamon.theme", "name", "s"],
+});
+function create_system_themes() {
+    return new Gsettings(_KEYS_MAPPING);
+}
+
+/** @returns {string} */
+function get$1() {
+    return GLib$1.TimeZone.new_local().get_identifier(); // DBus is slower
+}
+/**
+ * @param {(timezone: string) => void} callback
+ * @returns {() => void} Disposer
+ */
+function subscribe$1(callback) {
+    const subscription_id = Gio$1.DBus.system.signal_subscribe(
+        /** sender */ "org.freedesktop.timedate1",
+        /** interface_name */ "org.freedesktop.DBus.Properties",
+        /** member */ "PropertiesChanged",
+        /** object_path */ "/org/freedesktop/timedate1",
+        /** arg0 */ "org.freedesktop.timedate1",
+        /** flags */ Gio$1.DBusSignalFlags.NONE,
+        /** callback */ (
+            _connection,
+            _sender_name,
+            _object_path,
+            _interface_name,
+            _signal_name,
+            /** @type {GLib.Variant<'(sa{sv}as)'>} */ parameters,
+        ) => {
+            const changed_properties = parameters.deep_unpack()[1];
+            if (!("Timezone" in changed_properties)) return;
+            const timezone = /** @type {string} */ (
+                changed_properties.Timezone.deep_unpack()
+            );
+            callback(timezone);
+        },
+    );
+    return () => void Gio$1.DBus.system.signal_unsubscribe(subscription_id);
+}
+
+const { CinnamonDesktop } = imports.gi;
+const _MICROSECONDS_PER_SECOND = 1e6;
+/** In seconds (s), well above the gradual corrections of NTP (at most 0.5 ms per second) */
+const _JUMP_TOLERANCE = 1;
+/** @returns {number} Unix timestamp in seconds (s) */
+function get() {
+    return GLib$1.get_real_time() / _MICROSECONDS_PER_SECOND;
+}
+/** @returns {number} Time in seconds (s) since an arbitrary point, which never jumps and stands still during sleep */
+function _get_monotonic() {
+    return GLib$1.get_monotonic_time() / _MICROSECONDS_PER_SECOND;
+}
+/**
+ * Calls back immediately when the wall time is changed (set by user, network or sleep wake up).
+ * @param {() => void} callback
+ * @returns {() => void} Disposer
+ */
+function subscribe(callback) {
+    const wall_clock = new CinnamonDesktop.WallClock();
+    // The default format follows Cinnamon's "Display seconds" setting, which would call back every second.
+    wall_clock.set_format_string("%H:%M");
+    // It also calls back at each minute, ignored as only a change shifts the wall clock from the monotonic one
+    let offset = get() - _get_monotonic();
+    wall_clock.connect("notify::clock", () => {
+        const new_offset = get() - _get_monotonic();
+        if (Math.abs(new_offset - offset) > _JUMP_TOLERANCE) callback();
+        offset = new_offset;
+    });
+    return () => void wall_clock.run_dispose();
+}
+
+// shortcuts for easier to read formulas
+const { PI, sin, cos, asin, atan2: atan, acos, sqrt, abs, round } = Math;
+const rad = PI / 180;
+
+// date/time constants and conversions
+
+const dayMs = 1000 * 60 * 60 * 24;
+const J1970 = 2440588;
+const J2000 = 2451545;
+
+function fromJulian(j) {
+    return new Date((j + 0.5 - J1970) * dayMs);
+}
+function toDays(date) {
+    return date.valueOf() / dayMs - 0.5 + J1970 - J2000;
+}
+
+// ΔT = TT − UT in seconds (Espenak & Meeus polynomial fits, good ~1900–2150). The Meeus position
+// series are defined in Terrestrial Time, but SunCalc's input Dates are UT — so the position math
+// runs on days-since-J2000 shifted by deltaT, while sidereal time stays on UT. ~69 s today;
+// negligible for the Sun (<0.001°), real for the Moon. d only needs ~month accuracy here (ΔT
+// changes <1 s/yr), so the decimal year is derived arithmetically from d rather than from the Date.
+function deltaT(d) {
+    const y = 2000 + d / 365.2425;
+    let t;
+    if (y < 1920) {
+        t = y - 1900;
+        return (
+            -2.79
+            + t * (1.494119 + t * (-0.0598939 + t * (0.0061966 - t * 0.000197)))
+        );
+    }
+    if (y < 1941) {
+        t = y - 1920;
+        return 21.2 + t * (0.84493 + t * (-0.0761 + t * 0.0020936));
+    }
+    if (y < 1961) {
+        t = y - 1950;
+        return 29.07 + t * (0.407 + t * (-1 / 233 + t / 2547));
+    }
+    if (y < 1986) {
+        t = y - 1975;
+        return 45.45 + t * (1.067 + t * (-1 / 260 - t / 718));
+    }
+    if (y < 2005) {
+        t = y - 2000;
+        return (
+            63.86
+            + t
+                * (0.3345
+                    + t
+                        * (-0.060374
+                            + t
+                                * (0.0017275
+                                    + t * (0.000651814 + t * 0.00002373599))))
+        );
+    }
+    if (y < 2050) {
+        t = y - 2000;
+        return 62.92 + t * (0.32217 + t * 0.005589);
+    }
+    t = (y - 1820) / 100;
+    return -20 + 32 * t * t - 0.5628 * (2150 - y);
+}
+function toDaysTT(d) {
+    return d + deltaT(d) / 86400;
+}
+function altitude(H, phi, dec) {
+    return asin(sin(phi) * sin(dec) + cos(phi) * cos(dec) * cos(H));
+}
+
+// Greenwich mean sidereal time, formula 12.4 of Meeus (linear term; sub-arcsec T^2/T^3 dropped)
+function siderealTime(d, lw) {
+    return rad * (280.46061837 + 360.98564736629 * d) - lw;
+}
+
+// general sun calculations
+
+// Sun's apparent equatorial coordinates, Meeus ch. 25. d = days since J2000 (TT); t = Julian centuries.
+function sunCoords(d) {
+    const t = d / 36525;
+    const L0 = rad * (280.46646 + t * (36000.76983 + t * 0.0003032)); // 25.2 geometric mean longitude
+    const M = rad * (357.52911 + t * (35999.05029 - t * 0.0001537)); // 25.3 mean anomaly
+    const sinM = sin(M);
+    const cosM = cos(M);
+    const C =
+        rad
+        * ((1.914602 - t * (0.004817 + t * 0.000014)) * sinM // equation of center
+            + (0.019993 - 0.000101 * t) * 2 * sinM * cosM
+            + 0.000289 * sinM * (3 - 4 * sinM * sinM));
+    const Om = rad * (125.04 - 1934.136 * t); // longitude of the ascending node
+    const L = L0 + C - rad * (0.00569 + 0.00478 * sin(Om)); // apparent longitude (nutation + aberration)
+    // 22.2 mean obliquity + 25.8 correction for apparent position
+    const e =
+        rad * (23.439291 - t * (0.0130042 + t * (0.00000016 - t * 0.000000504)))
+        + rad * 0.00256 * cos(Om);
+
+    return {
+        ra: atan(cos(e) * sin(L), cos(L)), // 25.6
+        dec: asin(sin(e) * sin(L)), // 25.7
+        lon: L,
+    };
+}
+
+// sun times configuration (angle, morning name, evening name)
+const times = [
+    [-0.833, "sunrise", "sunset"],
+    [-0.3, "sunriseEnd", "sunsetStart"],
+    [-6, "dawn", "dusk"],
+    [-12, "nauticalDawn", "nauticalDusk"],
+    [-18, "nightEnd", "night"],
+    [6, "goldenHourEnd", "goldenHour"],
+];
+
+// calculations for sun times — Meeus ch.15 (rising, transit, setting), solving the Sun's
+// local hour angle directly off the same apparent coordinates (sunCoords) and sidereal time
+// used by getPosition. Day offsets d are in UT days since J2000; the position series run on TT.
+
+const J0 = 0.0009;
+
+function observerAngle(height) {
+    return (-2.076 * sqrt(height)) / 60;
+}
+
+// wrap an angle to (-PI, PI]
+function wrapPi(a) {
+    return a - 2 * PI * round(a / (2 * PI));
+}
+
+// refines a transit time so the Sun's local hour angle is zero (Meeus 15.2; dH/dd ~= 2*PI/day,
+// the sidereal excess and the Sun's own motion cancelling to one solar day).
+function solarTransit(dt, lw) {
+    for (let i = 0; i < 3; i++) {
+        const H = wrapPi(siderealTime(dt, lw) - sunCoords(toDaysTT(dt)).ra);
+        dt -= H / (2 * PI);
+    }
+    return dt;
+}
+
+// time the Sun reaches altitude h0 within the half day [a, b] between transit and nadir, given the
+// sine of its altitude at both ends; NaN if it doesn't cross h0 there (altitude is monotonic over the
+// half day, so a sign change means exactly one crossing). Seeds from the hour angle at transit
+// declination, then Newton on sin(h) kept inside a shrinking bracket, bisecting whenever a step leaves
+// it or fails to halve the previous step (as in rtsafe) — on near-grazing days the slope is tiny, so
+// plain Newton steps land days away or ping-pong inside the bracket, barely shrinking it.
+function getSetJ(h0, a, b, sa, sb, dt, lw, phi, decT) {
+    const s0 = sin(h0);
+    const rising = sa < sb;
+    if (!((sa - s0) * (sb - s0) <= 0)) return NaN; // stays above / below h0 all half day, or NaN input
+
+    const cosH0 = (s0 - sin(phi) * sin(decT)) / (cos(phi) * cos(decT));
+    const H0 = cosH0 <= -1 ? PI : cosH0 >= 1 ? 0 : acos(cosH0);
+    let d = dt + (rising ? -H0 : H0) / (2 * PI);
+    let dx = b - a;
+
+    for (;;) {
+        const c = sunCoords(toDaysTT(d));
+        const H = siderealTime(d, lw) - c.ra;
+        const k = cos(phi) * cos(c.dec);
+        const f = sin(phi) * sin(c.dec) + k * cos(H) - s0;
+        if (f < 0 === rising) a = d;
+        else b = d;
+
+        const step = f / (2 * PI * k * sin(H));
+        if (d + step > a && d + step < b && abs(step) <= abs(dx) / 2) {
+            dx = step;
+            d += step;
+            if (abs(step) < 1e-5) return d; // ~1 s step, so quadratic convergence leaves ~µs error
+        } else {
+            dx = (b - a) / 2;
+            d = a + dx;
+            if (b - a < 1e-8) return d;
+        }
+    }
+}
+
+// solar transit (days since J2000) anchoring the day shared by getTimes and getMoonTimes: the one
+// nearest the instant (the solar day containing it), or nearest civil noon when an offset is given
+function solarDayTransit(date, lw, utcOffset) {
+    const anchor = date.valueOf();
+    const lon = J0 + lw / (2 * PI);
+    return solarTransit(round(toDays(anchor) - lon) + lon, lw);
+}
+
+// calculates sun times for a given date, latitude/longitude, and, optionally, the observer height
+// (in meters) relative to the horizon and the UTC offset (in minutes) of the observer's time zone
+
+function getTimes(date, lat, lng, height = 0, utcOffset) {
+    const lw = rad * -lng;
+    const phi = rad * lat;
+    const dh = observerAngle(height);
+    const dt = solarDayTransit(date, lw);
+    const dec = sunCoords(toDaysTT(dt)).dec; // declination at transit, shared by every rise/set solve
+
+    // sine of the Sun's altitude at transit and at the nadirs either side (H = 0 and π), bracketing
+    // every rise and set; the nadirs use their own declination, which matters on regime-boundary days
+    const sNoon = cos(phi - dec);
+    const sNadir1 = -cos(phi + sunCoords(toDaysTT(dt - 0.5)).dec);
+    const sNadir2 = -cos(phi + sunCoords(toDaysTT(dt + 0.5)).dec);
+
+    // the window is the solar day [dt - 0.5, dt + 0.5), or with an offset the civil day, which is just as
+    // long but shifted by up to half a day: it then also takes in the evening of the previous solar day
+    // or the morning of the next one, where events cut off from this solar day are looked up instead
+    const start = dt - 0.5;
+    const end = start + 1;
+    const prev = start < dt - 0.5;
+    const next = end > dt + 0.5;
+    const dt2 = prev
+        ? solarTransit(dt - 1, lw)
+        : next
+          ? solarTransit(dt + 1, lw)
+          : dt;
+    const dec2 = dt2 === dt ? dec : sunCoords(toDaysTT(dt2)).dec;
+    const sNoon2 = cos(phi - dec2);
+
+    // solar days run up to ~30 s longer than 24 h, so a civil day can miss a nadir by seconds; keep
+    // this solar day's one then
+    const result = {
+        solarNoon: fromJulian(dt + J2000),
+        nadir: fromJulian((next && dt2 - 0.5 < end ? dt2 : dt) - 0.5 + J2000),
+    };
+
+    for (const [angle, riseName, setName] of times) {
+        const h0 = (angle + dh) * rad;
+        let jrise = getSetJ(h0, dt - 0.5, dt, sNadir1, sNoon, dt, lw, phi, dec);
+        let jset = getSetJ(h0, dt, dt + 0.5, sNoon, sNadir2, dt, lw, phi, dec);
+        if (next && !(jrise >= start))
+            jrise = getSetJ(
+                h0,
+                dt + 0.5,
+                dt2,
+                sNadir2,
+                sNoon2,
+                dt2,
+                lw,
+                phi,
+                dec2,
+            );
+        if (prev && !(jset < end))
+            jset = getSetJ(
+                h0,
+                dt2,
+                dt - 0.5,
+                sNoon2,
+                sNadir1,
+                dt2,
+                lw,
+                phi,
+                dec2,
+            );
+
+        // NaN (the Sun never reaches this altitude) or outside the window: report null, not Invalid Date
+        result[riseName] =
+            jrise >= start && jrise < end ? fromJulian(jrise + J2000) : null;
+        result[setName] =
+            jset >= start && jset < end ? fromJulian(jset + J2000) : null;
+    }
+
+    // polar day/night: when the Sun never crosses the standard rise/set altitude, flag which side it
+    // stays on by comparing its altitude at solar noon (its daily maximum) against that threshold.
+    if (result.sunrise === null && result.sunset === null) {
+        const noonAlt = altitude(0, phi, dec);
+        const riseSetAlt = (times[0][0] + dh) * rad;
+        result.alwaysUp = noonAlt > riseSetAlt;
+        result.alwaysDown = noonAlt <= riseSetAlt;
+    }
+
+    return result;
+}
+
+const TWILIGHTS_LEVELS = {
+    Half: { sunrise: "sunrise", sunset: "sunset" },
+    Below: { sunrise: "sunriseEnd", sunset: "sunsetStart" },
+    Civil: { sunrise: "dawn", sunset: "dusk" },
+    Nautical: { sunrise: "nauticalDawn", sunset: "nauticalDusk" },
+};
+const _MILLISECONDS_PER_SECOND$1 = 1e3;
+const _SECONDS_PER_MINUTE = 60;
+const _MINUTES_PER_HOUR = 60;
+const _HOURS_PER_DAY = 24;
+const _MILLISECONDS_PER_DAY$1 =
+    _MILLISECONDS_PER_SECOND$1
+    * _SECONDS_PER_MINUTE
+    * _MINUTES_PER_HOUR
+    * _HOURS_PER_DAY;
+/**
+ * @param time - Unix timestamp in decimal or integer days.
+ * @returns Unix timestamps in seconds (s), `null` when the event doesn't happen on that day (polar day/night).
+ */
+function _compute_day_twilights(time, location, level) {
+    const date = new Date(time * _MILLISECONDS_PER_DAY$1);
+    const { latitude, longitude } = location;
+    const {
+        [TWILIGHTS_LEVELS[level].sunrise]: sunrise,
+        [TWILIGHTS_LEVELS[level].sunset]: sunset,
+    } = getTimes(date, latitude, longitude);
+    return {
+        sunrise:
+            sunrise
+            && Math.round(sunrise.getTime() / _MILLISECONDS_PER_SECOND$1),
+        sunset:
+            sunset && Math.round(sunset.getTime() / _MILLISECONDS_PER_SECOND$1),
+    };
+}
+const _SECONDS_PER_DAY =
+    _SECONDS_PER_MINUTE * _MINUTES_PER_HOUR * _HOURS_PER_DAY;
+const _DAYS_PER_YEAR = 365;
+/**
+ * Days without events (polar day/night) are skipped by stepping one day
+ * forward until both times are found.
+ *
+ * A twilight happening exactly at `time` is considered over.
+ *
+ * @param time - Unix timestamp in seconds (s).
+ * @returns Unix timestamps in seconds (s), `null` if no twilight is found within one year.
+ */
+function compute_next_twilights(time, location, level) {
+    const time_in_days = time / _SECONDS_PER_DAY;
+    let sunrise = null,
+        sunset = null;
+    for (let day = 0; day < _DAYS_PER_YEAR; day++) {
+        const computed = _compute_day_twilights(
+            time_in_days + day,
+            location,
+            level,
+        );
+        if (
+            sunrise === null
+            && computed.sunrise !== null
+            && computed.sunrise > time
+        )
+            sunrise = computed.sunrise;
+        if (
+            sunset === null
+            && computed.sunset !== null
+            && computed.sunset > time
+        )
+            sunset = computed.sunset;
+        if (!(sunrise === null && sunset === null) && sunrise === sunset)
+            ((sunrise = null), (sunset = null));
+        if (sunrise !== null && sunset !== null) return { sunrise, sunset };
+    }
+    return null;
+}
+
+const _MILLISECONDS_PER_DAY = 1e3 * 60 * 60 * 24;
+/** @returns The date of the day after the given one. */
+function _get_next_day(date) {
+    const date_ = new Date(
+        Date.UTC(date.year, date.month - 1, date.day) + _MILLISECONDS_PER_DAY,
+    );
+    return {
+        year: date_.getUTCFullYear(),
+        month: date_.getUTCMonth() + 1,
+        day: date_.getUTCDate(),
+    };
+}
+/**
+ * The next occurrence of a clock time (time of day), strictly after a given instant, in a given timezone.
+ * @param time_of_day - The clock time for which to find the next occurrence.
+ * @param unix_time - The reference Unix timestamp in seconds (s) after which to find the next occurrence.
+ * @param timezone - IANA.
+ * @returns Unix timestamp in seconds (s), `null` if the timezone is unknown.
+ */
+function get_next_time_of_day_occurrence_in_unix(
+    time_of_day,
+    unix_time,
+    timezone,
+) {
+    const local_datetime = convert_unix_to_local_datetime(unix_time, timezone);
+    if (local_datetime === null) return null;
+    const { date } = local_datetime;
+    const same_day_occurrence = convert_local_datetime_to_unix(
+        { date, time: time_of_day },
+        timezone,
+    );
+    if (same_day_occurrence === null || same_day_occurrence > unix_time)
+        return same_day_occurrence;
+    const next_day_occurrence = convert_local_datetime_to_unix(
+        { date: _get_next_day(date), time: time_of_day },
+        timezone,
+    );
+    return next_day_occurrence;
+}
+
+// automatically generated
+/**
+ * `latitude` in 3-decimal degrees North (°N)
+ *
+ * `longitude` in 3-decimal degrees East (°E)
+ *
+ * @type {Record<string, [latitude: number, longitude: number]>}
+ */
+const database = {
+    "Africa/Abidjan": [5.317, -4.033],
+    "Africa/Accra": [5.55, -0.217],
+    "Africa/Addis_Ababa": [9.033, 38.7],
+    "Africa/Algiers": [36.783, 3.05],
+    "Africa/Asmara": [15.333, 38.883],
+    "Africa/Bamako": [12.65, -8],
+    "Africa/Bangui": [4.367, 18.583],
+    "Africa/Banjul": [13.467, -16.65],
+    "Africa/Bissau": [11.85, -15.583],
+    "Africa/Blantyre": [-15.783, 35.0],
+    "Africa/Brazzaville": [-4.267, 15.283],
+    "Africa/Bujumbura": [-3.383, 29.367],
+    "Africa/Cairo": [30.05, 31.25],
+    "Africa/Casablanca": [33.65, -7.583],
+    "Africa/Ceuta": [35.883, -5.317],
+    "Africa/Conakry": [9.517, -13.717],
+    "Africa/Dakar": [14.667, -17.433],
+    "Africa/Dar_es_Salaam": [-6.8, 39.283],
+    "Africa/Djibouti": [11.6, 43.15],
+    "Africa/Douala": [4.05, 9.7],
+    "Africa/El_Aaiun": [27.15, -13.2],
+    "Africa/Freetown": [8.5, -13.25],
+    "Africa/Gaborone": [-24.65, 25.917],
+    "Africa/Harare": [-17.833, 31.05],
+    "Africa/Johannesburg": [-26.25, 28.0],
+    "Africa/Juba": [4.85, 31.617],
+    "Africa/Kampala": [0.317, 32.417],
+    "Africa/Khartoum": [15.6, 32.533],
+    "Africa/Kigali": [-1.95, 30.067],
+    "Africa/Kinshasa": [-4.3, 15.3],
+    "Africa/Lagos": [6.45, 3.4],
+    "Africa/Libreville": [0.383, 9.45],
+    "Africa/Lome": [6.133, 1.217],
+    "Africa/Luanda": [-8.8, 13.233],
+    "Africa/Lubumbashi": [-11.667, 27.467],
+    "Africa/Lusaka": [-15.417, 28.283],
+    "Africa/Malabo": [3.75, 8.783],
+    "Africa/Maputo": [-25.967, 32.583],
+    "Africa/Maseru": [-29.467, 27.5],
+    "Africa/Mbabane": [-26.3, 31.1],
+    "Africa/Mogadishu": [2.067, 45.367],
+    "Africa/Monrovia": [6.3, -10.783],
+    "Africa/Nairobi": [-1.283, 36.817],
+    "Africa/Ndjamena": [12.117, 15.05],
+    "Africa/Niamey": [13.517, 2.117],
+    "Africa/Nouakchott": [18.1, -15.95],
+    "Africa/Ouagadougou": [12.367, -1.517],
+    "Africa/Porto-Novo": [6.483, 2.617],
+    "Africa/Sao_Tome": [0.333, 6.733],
+    "Africa/Tripoli": [32.9, 13.183],
+    "Africa/Tunis": [36.8, 10.183],
+    "Africa/Windhoek": [-22.567, 17.1],
+    "America/Adak": [51.88, -176.658],
+    "America/Anchorage": [61.218, -149.9],
+    "America/Anguilla": [18.2, -63.067],
+    "America/Antigua": [17.05, -61.8],
+    "America/Araguaina": [-7.2, -48.2],
+    "America/Argentina/Buenos_Aires": [-34.6, -58.45],
+    "America/Argentina/Catamarca": [-28.467, -65.783],
+    "America/Argentina/Cordoba": [-31.4, -64.183],
+    "America/Argentina/Jujuy": [-24.183, -65.3],
+    "America/Argentina/La_Rioja": [-29.433, -66.85],
+    "America/Argentina/Mendoza": [-32.883, -68.817],
+    "America/Argentina/Rio_Gallegos": [-51.633, -69.217],
+    "America/Argentina/Salta": [-24.783, -65.417],
+    "America/Argentina/San_Juan": [-31.533, -68.517],
+    "America/Argentina/San_Luis": [-33.317, -66.35],
+    "America/Argentina/Tucuman": [-26.817, -65.217],
+    "America/Argentina/Ushuaia": [-54.8, -68.3],
+    "America/Aruba": [12.5, -69.967],
+    "America/Asuncion": [-25.267, -57.667],
+    "America/Atikokan": [48.759, -91.622],
+    "America/Bahia": [-12.983, -38.517],
+    "America/Bahia_Banderas": [20.8, -105.25],
+    "America/Barbados": [13.1, -59.617],
+    "America/Belem": [-1.45, -48.483],
+    "America/Belize": [17.5, -88.2],
+    "America/Blanc-Sablon": [51.417, -57.117],
+    "America/Boa_Vista": [2.817, -60.667],
+    "America/Bogota": [4.6, -74.083],
+    "America/Boise": [43.614, -116.203],
+    "America/Cambridge_Bay": [69.114, -105.053],
+    "America/Campo_Grande": [-20.45, -54.617],
+    "America/Cancun": [21.083, -86.767],
+    "America/Caracas": [10.5, -66.933],
+    "America/Cayenne": [4.933, -52.333],
+    "America/Cayman": [19.3, -81.383],
+    "America/Chicago": [41.85, -87.65],
+    "America/Chihuahua": [28.633, -106.083],
+    "America/Ciudad_Juarez": [31.733, -106.483],
+    "America/Costa_Rica": [9.933, -84.083],
+    "America/Coyhaique": [-45.567, -72.067],
+    "America/Creston": [49.1, -116.517],
+    "America/Cuiaba": [-15.583, -56.083],
+    "America/Curacao": [12.183, -69],
+    "America/Danmarkshavn": [76.767, -18.667],
+    "America/Dawson": [64.067, -139.417],
+    "America/Dawson_Creek": [55.767, -120.233],
+    "America/Denver": [39.739, -104.984],
+    "America/Detroit": [42.331, -83.046],
+    "America/Dominica": [15.3, -61.4],
+    "America/Edmonton": [53.55, -113.467],
+    "America/Eirunepe": [-6.667, -69.867],
+    "America/El_Salvador": [13.7, -89.2],
+    "America/Fort_Nelson": [58.8, -122.7],
+    "America/Fortaleza": [-3.717, -38.5],
+    "America/Glace_Bay": [46.2, -59.95],
+    "America/Goose_Bay": [53.333, -60.417],
+    "America/Grand_Turk": [21.467, -71.133],
+    "America/Grenada": [12.05, -61.75],
+    "America/Guadeloupe": [16.233, -61.533],
+    "America/Guatemala": [14.633, -90.517],
+    "America/Guayaquil": [-2.167, -79.833],
+    "America/Guyana": [6.8, -58.167],
+    "America/Halifax": [44.65, -63.6],
+    "America/Havana": [23.133, -82.367],
+    "America/Hermosillo": [29.067, -110.967],
+    "America/Indiana/Indianapolis": [39.768, -86.158],
+    "America/Indiana/Knox": [41.296, -86.625],
+    "America/Indiana/Marengo": [38.376, -86.345],
+    "America/Indiana/Petersburg": [38.492, -87.279],
+    "America/Indiana/Tell_City": [37.953, -86.761],
+    "America/Indiana/Vevay": [38.748, -85.067],
+    "America/Indiana/Vincennes": [38.677, -87.529],
+    "America/Indiana/Winamac": [41.051, -86.603],
+    "America/Inuvik": [68.35, -133.717],
+    "America/Iqaluit": [63.733, -68.467],
+    "America/Jamaica": [17.968, -76.793],
+    "America/Juneau": [58.302, -134.42],
+    "America/Kentucky/Louisville": [38.254, -85.759],
+    "America/Kentucky/Monticello": [36.83, -84.849],
+    "America/Kralendijk": [12.151, -68.277],
+    "America/La_Paz": [-16.5, -68.15],
+    "America/Lima": [-12.05, -77.05],
+    "America/Los_Angeles": [34.052, -118.243],
+    "America/Lower_Princes": [18.051, -63.047],
+    "America/Maceio": [-9.667, -35.717],
+    "America/Managua": [12.15, -86.283],
+    "America/Manaus": [-3.133, -60.017],
+    "America/Marigot": [18.067, -63.083],
+    "America/Martinique": [14.6, -61.083],
+    "America/Matamoros": [25.833, -97.5],
+    "America/Mazatlan": [23.217, -106.417],
+    "America/Menominee": [45.108, -87.614],
+    "America/Merida": [20.967, -89.617],
+    "America/Metlakatla": [55.127, -131.576],
+    "America/Mexico_City": [19.4, -99.15],
+    "America/Miquelon": [47.05, -56.333],
+    "America/Moncton": [46.1, -64.783],
+    "America/Monterrey": [25.667, -100.317],
+    "America/Montevideo": [-34.909, -56.212],
+    "America/Montserrat": [16.717, -62.217],
+    "America/Nassau": [25.083, -77.35],
+    "America/New_York": [40.714, -74.006],
+    "America/Nome": [64.501, -165.406],
+    "America/Noronha": [-3.85, -32.417],
+    "America/North_Dakota/Beulah": [47.264, -101.778],
+    "America/North_Dakota/Center": [47.116, -101.299],
+    "America/North_Dakota/New_Salem": [46.845, -101.411],
+    "America/Nuuk": [64.183, -51.733],
+    "America/Ojinaga": [29.567, -104.417],
+    "America/Panama": [8.967, -79.533],
+    "America/Paramaribo": [5.833, -55.167],
+    "America/Phoenix": [33.448, -112.073],
+    "America/Port-au-Prince": [18.533, -72.333],
+    "America/Port_of_Spain": [10.65, -61.517],
+    "America/Porto_Velho": [-8.767, -63.9],
+    "America/Puerto_Rico": [18.468, -66.106],
+    "America/Punta_Arenas": [-53.15, -70.917],
+    "America/Rankin_Inlet": [62.817, -92.083],
+    "America/Recife": [-8.05, -34.9],
+    "America/Regina": [50.4, -104.65],
+    "America/Resolute": [74.696, -94.829],
+    "America/Rio_Branco": [-9.967, -67.8],
+    "America/Santarem": [-2.433, -54.867],
+    "America/Santiago": [-33.45, -70.667],
+    "America/Santo_Domingo": [18.467, -69.9],
+    "America/Sao_Paulo": [-23.533, -46.617],
+    "America/Scoresbysund": [70.483, -21.967],
+    "America/Sitka": [57.176, -135.302],
+    "America/St_Barthelemy": [17.883, -62.85],
+    "America/St_Johns": [47.567, -52.717],
+    "America/St_Kitts": [17.3, -62.717],
+    "America/St_Lucia": [14.017, -61],
+    "America/St_Thomas": [18.35, -64.933],
+    "America/St_Vincent": [13.15, -61.233],
+    "America/Swift_Current": [50.283, -107.833],
+    "America/Tegucigalpa": [14.1, -87.217],
+    "America/Thule": [76.567, -68.783],
+    "America/Tijuana": [32.533, -117.017],
+    "America/Toronto": [43.65, -79.383],
+    "America/Tortola": [18.45, -64.617],
+    "America/Vancouver": [49.267, -123.117],
+    "America/Whitehorse": [60.717, -135.05],
+    "America/Winnipeg": [49.883, -97.15],
+    "America/Yakutat": [59.547, -139.727],
+    "Antarctica/Casey": [-66.283, 110.517],
+    "Antarctica/Davis": [-68.583, 77.967],
+    "Antarctica/DumontDUrville": [-66.667, 140.017],
+    "Antarctica/Macquarie": [-54.5, 158.95],
+    "Antarctica/Mawson": [-67.6, 62.883],
+    "Antarctica/McMurdo": [-77.833, 166.6],
+    "Antarctica/Palmer": [-64.8, -64.1],
+    "Antarctica/Rothera": [-67.567, -68.133],
+    "Antarctica/Syowa": [-69.006, 39.59],
+    "Antarctica/Troll": [-72.011, 2.535],
+    "Antarctica/Vostok": [-78.4, 106.9],
+    "Arctic/Longyearbyen": [78.0, 16.0],
+    "Asia/Aden": [12.75, 45.2],
+    "Asia/Almaty": [43.25, 76.95],
+    "Asia/Amman": [31.95, 35.933],
+    "Asia/Anadyr": [64.75, 177.483],
+    "Asia/Aqtau": [44.517, 50.267],
+    "Asia/Aqtobe": [50.283, 57.167],
+    "Asia/Ashgabat": [37.95, 58.383],
+    "Asia/Atyrau": [47.117, 51.933],
+    "Asia/Baghdad": [33.35, 44.417],
+    "Asia/Bahrain": [26.383, 50.583],
+    "Asia/Baku": [40.383, 49.85],
+    "Asia/Bangkok": [13.75, 100.517],
+    "Asia/Barnaul": [53.367, 83.75],
+    "Asia/Beirut": [33.883, 35.5],
+    "Asia/Bishkek": [42.9, 74.6],
+    "Asia/Brunei": [4.933, 114.917],
+    "Asia/Chita": [52.05, 113.467],
+    "Asia/Colombo": [6.933, 79.85],
+    "Asia/Damascus": [33.5, 36.3],
+    "Asia/Dhaka": [23.717, 90.417],
+    "Asia/Dili": [-8.55, 125.583],
+    "Asia/Dubai": [25.3, 55.3],
+    "Asia/Dushanbe": [38.583, 68.8],
+    "Asia/Famagusta": [35.117, 33.95],
+    "Asia/Gaza": [31.5, 34.467],
+    "Asia/Hebron": [31.533, 35.095],
+    "Asia/Ho_Chi_Minh": [10.75, 106.667],
+    "Asia/Hong_Kong": [22.283, 114.15],
+    "Asia/Hovd": [48.017, 91.65],
+    "Asia/Irkutsk": [52.267, 104.333],
+    "Asia/Jakarta": [-6.167, 106.8],
+    "Asia/Jayapura": [-2.533, 140.7],
+    "Asia/Jerusalem": [31.781, 35.224],
+    "Asia/Kabul": [34.517, 69.2],
+    "Asia/Kamchatka": [53.017, 158.65],
+    "Asia/Karachi": [24.867, 67.05],
+    "Asia/Kathmandu": [27.717, 85.317],
+    "Asia/Khandyga": [62.656, 135.554],
+    "Asia/Kolkata": [22.533, 88.367],
+    "Asia/Krasnoyarsk": [56.017, 92.833],
+    "Asia/Kuala_Lumpur": [3.167, 101.7],
+    "Asia/Kuching": [1.55, 110.333],
+    "Asia/Kuwait": [29.333, 47.983],
+    "Asia/Macau": [22.197, 113.542],
+    "Asia/Magadan": [59.567, 150.8],
+    "Asia/Makassar": [-5.117, 119.4],
+    "Asia/Manila": [14.587, 120.968],
+    "Asia/Muscat": [23.6, 58.583],
+    "Asia/Nicosia": [35.167, 33.367],
+    "Asia/Novokuznetsk": [53.75, 87.117],
+    "Asia/Novosibirsk": [55.033, 82.917],
+    "Asia/Omsk": [55.0, 73.4],
+    "Asia/Oral": [51.217, 51.35],
+    "Asia/Phnom_Penh": [11.55, 104.917],
+    "Asia/Pontianak": [-0.033, 109.333],
+    "Asia/Pyongyang": [39.017, 125.75],
+    "Asia/Qatar": [25.283, 51.533],
+    "Asia/Qostanay": [53.2, 63.617],
+    "Asia/Qyzylorda": [44.8, 65.467],
+    "Asia/Riyadh": [24.633, 46.717],
+    "Asia/Sakhalin": [46.967, 142.7],
+    "Asia/Samarkand": [39.667, 66.8],
+    "Asia/Seoul": [37.55, 126.967],
+    "Asia/Shanghai": [31.233, 121.467],
+    "Asia/Singapore": [1.283, 103.85],
+    "Asia/Srednekolymsk": [67.467, 153.717],
+    "Asia/Taipei": [25.05, 121.5],
+    "Asia/Tashkent": [41.333, 69.3],
+    "Asia/Tbilisi": [41.717, 44.817],
+    "Asia/Tehran": [35.667, 51.433],
+    "Asia/Thimphu": [27.467, 89.65],
+    "Asia/Tokyo": [35.654, 139.745],
+    "Asia/Tomsk": [56.5, 84.967],
+    "Asia/Ulaanbaatar": [47.917, 106.883],
+    "Asia/Urumqi": [43.8, 87.583],
+    "Asia/Ust-Nera": [64.56, 143.227],
+    "Asia/Vientiane": [17.967, 102.6],
+    "Asia/Vladivostok": [43.167, 131.933],
+    "Asia/Yakutsk": [62.0, 129.667],
+    "Asia/Yangon": [16.783, 96.167],
+    "Asia/Yekaterinburg": [56.85, 60.6],
+    "Asia/Yerevan": [40.183, 44.5],
+    "Atlantic/Azores": [37.733, -25.667],
+    "Atlantic/Bermuda": [32.283, -64.767],
+    "Atlantic/Canary": [28.1, -15.4],
+    "Atlantic/Cape_Verde": [14.917, -23.517],
+    "Atlantic/Faroe": [62.017, -6.767],
+    "Atlantic/Madeira": [32.633, -16.9],
+    "Atlantic/Reykjavik": [64.15, -21.85],
+    "Atlantic/South_Georgia": [-54.267, -36.533],
+    "Atlantic/St_Helena": [-15.917, -5.7],
+    "Atlantic/Stanley": [-51.7, -57.85],
+    "Australia/Adelaide": [-34.917, 138.583],
+    "Australia/Brisbane": [-27.467, 153.033],
+    "Australia/Broken_Hill": [-31.95, 141.45],
+    "Australia/Darwin": [-12.467, 130.833],
+    "Australia/Eucla": [-31.717, 128.867],
+    "Australia/Hobart": [-42.883, 147.317],
+    "Australia/Lindeman": [-20.267, 149.0],
+    "Australia/Lord_Howe": [-31.55, 159.083],
+    "Australia/Melbourne": [-37.817, 144.967],
+    "Australia/Perth": [-31.95, 115.85],
+    "Australia/Sydney": [-33.867, 151.217],
+    "Europe/Amsterdam": [52.367, 4.9],
+    "Europe/Andorra": [42.5, 1.517],
+    "Europe/Astrakhan": [46.35, 48.05],
+    "Europe/Athens": [37.967, 23.717],
+    "Europe/Belgrade": [44.833, 20.5],
+    "Europe/Berlin": [52.5, 13.367],
+    "Europe/Bratislava": [48.15, 17.117],
+    "Europe/Brussels": [50.833, 4.333],
+    "Europe/Bucharest": [44.433, 26.1],
+    "Europe/Budapest": [47.5, 19.083],
+    "Europe/Busingen": [47.7, 8.683],
+    "Europe/Chisinau": [47.0, 28.833],
+    "Europe/Copenhagen": [55.667, 12.583],
+    "Europe/Dublin": [53.333, -6.25],
+    "Europe/Gibraltar": [36.133, -5.35],
+    "Europe/Guernsey": [49.455, -2.536],
+    "Europe/Helsinki": [60.167, 24.967],
+    "Europe/Isle_of_Man": [54.15, -4.467],
+    "Europe/Istanbul": [41.017, 28.967],
+    "Europe/Jersey": [49.184, -2.107],
+    "Europe/Kaliningrad": [54.717, 20.5],
+    "Europe/Kirov": [58.6, 49.65],
+    "Europe/Kyiv": [50.433, 30.517],
+    "Europe/Lisbon": [38.717, -9.133],
+    "Europe/Ljubljana": [46.05, 14.517],
+    "Europe/London": [51.508, -0.125],
+    "Europe/Luxembourg": [49.6, 6.15],
+    "Europe/Madrid": [40.4, -3.683],
+    "Europe/Malta": [35.9, 14.517],
+    "Europe/Mariehamn": [60.1, 19.95],
+    "Europe/Minsk": [53.9, 27.567],
+    "Europe/Monaco": [43.7, 7.383],
+    "Europe/Moscow": [55.756, 37.618],
+    "Europe/Oslo": [59.917, 10.75],
+    "Europe/Paris": [48.867, 2.333],
+    "Europe/Podgorica": [42.433, 19.267],
+    "Europe/Prague": [50.083, 14.433],
+    "Europe/Riga": [56.95, 24.1],
+    "Europe/Rome": [41.9, 12.483],
+    "Europe/Samara": [53.2, 50.15],
+    "Europe/San_Marino": [43.917, 12.467],
+    "Europe/Sarajevo": [43.867, 18.417],
+    "Europe/Saratov": [51.567, 46.033],
+    "Europe/Simferopol": [44.95, 34.1],
+    "Europe/Skopje": [41.983, 21.433],
+    "Europe/Sofia": [42.683, 23.317],
+    "Europe/Stockholm": [59.333, 18.05],
+    "Europe/Tallinn": [59.417, 24.75],
+    "Europe/Tirane": [41.333, 19.833],
+    "Europe/Ulyanovsk": [54.333, 48.4],
+    "Europe/Vaduz": [47.15, 9.517],
+    "Europe/Vatican": [41.902, 12.453],
+    "Europe/Vienna": [48.217, 16.333],
+    "Europe/Vilnius": [54.683, 25.317],
+    "Europe/Volgograd": [48.733, 44.417],
+    "Europe/Warsaw": [52.25, 21.0],
+    "Europe/Zagreb": [45.8, 15.967],
+    "Europe/Zurich": [47.383, 8.533],
+    "Indian/Antananarivo": [-18.917, 47.517],
+    "Indian/Chagos": [-7.333, 72.417],
+    "Indian/Christmas": [-10.417, 105.717],
+    "Indian/Cocos": [-12.167, 96.917],
+    "Indian/Comoro": [-11.683, 43.267],
+    "Indian/Kerguelen": [-49.353, 70.218],
+    "Indian/Mahe": [-4.667, 55.467],
+    "Indian/Maldives": [4.167, 73.5],
+    "Indian/Mauritius": [-20.167, 57.5],
+    "Indian/Mayotte": [-12.783, 45.233],
+    "Indian/Reunion": [-20.867, 55.467],
+    "Pacific/Apia": [-13.833, -171.733],
+    "Pacific/Auckland": [-36.867, 174.767],
+    "Pacific/Bougainville": [-6.217, 155.567],
+    "Pacific/Chatham": [-43.95, -176.55],
+    "Pacific/Chuuk": [7.417, 151.783],
+    "Pacific/Easter": [-27.15, -109.433],
+    "Pacific/Efate": [-17.667, 168.417],
+    "Pacific/Fakaofo": [-9.367, -171.233],
+    "Pacific/Fiji": [-18.133, 178.417],
+    "Pacific/Funafuti": [-8.517, 179.217],
+    "Pacific/Galapagos": [-0.9, -89.6],
+    "Pacific/Gambier": [-23.133, -134.95],
+    "Pacific/Guadalcanal": [-9.533, 160.2],
+    "Pacific/Guam": [13.467, 144.75],
+    "Pacific/Honolulu": [21.307, -157.858],
+    "Pacific/Kanton": [-2.783, -171.717],
+    "Pacific/Kiritimati": [1.867, -157.333],
+    "Pacific/Kosrae": [5.317, 162.983],
+    "Pacific/Kwajalein": [9.083, 167.333],
+    "Pacific/Majuro": [7.15, 171.2],
+    "Pacific/Marquesas": [-9, -139.5],
+    "Pacific/Midway": [28.217, -177.367],
+    "Pacific/Nauru": [-0.517, 166.917],
+    "Pacific/Niue": [-19.017, -169.917],
+    "Pacific/Norfolk": [-29.05, 167.967],
+    "Pacific/Noumea": [-22.267, 166.45],
+    "Pacific/Pago_Pago": [-14.267, -170.7],
+    "Pacific/Palau": [7.333, 134.483],
+    "Pacific/Pitcairn": [-25.067, -130.083],
+    "Pacific/Pohnpei": [6.967, 158.217],
+    "Pacific/Port_Moresby": [-9.5, 147.167],
+    "Pacific/Rarotonga": [-21.233, -159.767],
+    "Pacific/Saipan": [15.2, 145.75],
+    "Pacific/Tahiti": [-17.533, -149.567],
+    "Pacific/Tarawa": [1.417, 173.0],
+    "Pacific/Tongatapu": [-21.133, -175.2],
+    "Pacific/Wake": [19.283, 166.617],
+    "Pacific/Wallis": [-13.3, -176.167],
 };
 
-configure({ isolateGlobalState: true });
+/**
+ * @param timezone - IANA canonical zone, as listed in the system's `zone.tab` (aliases such as `UTC` are not).
+ * @returns `null` if the timezone is empty or not found in the database.
+ */
+function find_location(timezone) {
+    const entry = database[timezone];
+    if (entry === undefined) return null;
+    const [latitude, longitude] = entry;
+    return { latitude, longitude };
+}
+
+class Daylight_computer {
+    inputs;
+    /** @param inputs - Also controllable via `this.inputs` afterwards */
+    constructor(inputs) {
+        this.inputs = inputs;
+    }
+    /** `null` if the timezone has no known location */
+    get auto_location() {
+        return find_location(this.inputs.timezone);
+    }
+    /** `null` if neither set manually nor known from the timezone */
+    get location() {
+        return this.inputs.manual_location ?? this.auto_location;
+    }
+    /** `null` if it cannot be computed */
+    get location_twilights() {
+        if (this.location === null) return null;
+        return compute_next_twilights(
+            this.inputs.time,
+            this.location,
+            this.inputs.auto_twilights_level,
+        );
+    }
+    /** Unix timestamp in seconds (s), `null` if it cannot be computed */
+    get sunrise() {
+        const { manual_sunrise, time, timezone } = this.inputs;
+        return manual_sunrise === null
+            ? (this.location_twilights?.sunrise ?? null)
+            : get_next_time_of_day_occurrence_in_unix(
+                  manual_sunrise,
+                  time,
+                  timezone,
+              );
+    }
+    /** Unix timestamp in seconds (s), `null` if it cannot be computed */
+    get sunset() {
+        const { manual_sunset, time, timezone } = this.inputs;
+        return manual_sunset === null
+            ? (this.location_twilights?.sunset ?? null)
+            : get_next_time_of_day_occurrence_in_unix(
+                  manual_sunset,
+                  time,
+                  timezone,
+              );
+    }
+    /** Unix timestamp in seconds (s), `null` if it cannot be computed */
+    get next_twilight() {
+        if (this.sunrise === null || this.sunset === null) return null;
+        return Math.min(this.sunrise, this.sunset);
+    }
+    /** `false` if sunrise and sunset are equal, `null` if it cannot be computed */
+    get is_night() {
+        if (this.sunrise === null || this.sunset === null) return null;
+        return this.sunrise < this.sunset;
+    }
+    /** Why the computation failed, `null` if successful */
+    get failure() {
+        if (
+            this.inputs.manual_sunrise === null
+            || this.inputs.manual_sunset === null
+        ) {
+            if (this.location === null) return "unknown_location";
+            if (this.location_twilights === null) return "no_twilights";
+        }
+        if (this.inputs.manual_sunrise !== null) {
+            if (this.sunrise === null) return "unknown_timezone";
+        }
+        if (this.inputs.manual_sunset !== null) {
+            if (this.sunset === null) return "unknown_timezone";
+        }
+        return null;
+    }
+}
+
+/** The wall time as a MobX observable, to be refreshed by `tick`. */
+class Mobx_clock {
+    static _get_wall_time() {
+        return Math.floor(get());
+    }
+    _time = observable.box(Mobx_clock._get_wall_time());
+    /** Unix timestamp in integer seconds (s), as of the last refresh */
+    time = computed(() => this._time.get());
+    tick() {
+        runInAction(() => void this._time.set(Mobx_clock._get_wall_time()));
+    }
+}
+
+/**
+ * Calls `start` each time `condition` becomes true, and the disposer it returned each time `condition` becomes false.
+ * @param condition - Checked immediately.
+ * @param start - Starts what to run while `condition` is true, returns its disposer.
+ * @returns Disposer, also stopping what runs.
+ */
+function run_while(condition, start) {
+    let stop = null;
+    const dispose_reaction = reaction(
+        () => condition.get(),
+        is_true => {
+            stop?.();
+            stop = is_true ? start() : null;
+        },
+        { fireImmediately: true },
+    );
+    return () => {
+        dispose_reaction();
+        stop?.();
+    };
+}
+
+/**
+ * Sets a timeout to execute the callback after a specified delay.
+ * @param callback - The function to execute.
+ * @param delay - The delay in integer positive seconds (s).
+ * @returns An ID to clear it if needed.
+ */
+function set(callback, delay) {
+    return GLib$1.timeout_add_seconds(GLib$1.PRIORITY_DEFAULT, delay, () => {
+        callback();
+        return GLib$1.SOURCE_REMOVE;
+    });
+}
+/**
+ * Clears the timeout with the specified ID.
+ * @param id - The ID of the timeout to clear.
+ */
+function clear(id) {
+    GLib$1.source_remove(id);
+}
+
+class Single_shot_event_scheduler {
+    _timeout_id = null;
+    /**
+     * If the event is already scheduled, it is replaced.
+     * @param delay - In integer seconds (s) greater than 0.
+     * @param callback - The function to be executed when the event occurs.
+     */
+    set(delay, callback) {
+        this.unset();
+        this._timeout_id = set(() => {
+            this._timeout_id = null;
+            callback();
+        }, delay);
+    }
+    /** If the event is not already scheduled, nothing is done. */
+    unset() {
+        if (this._timeout_id === null) return;
+        clear(this._timeout_id);
+        this._timeout_id = null;
+    }
+    dispose() {
+        this.unset();
+    }
+}
+
+const _SCHEDULER_MIN_DELAY = 1;
+/**
+ * Calls `tick` at `next_tick_time` as measured by `time`, as soon as possible if already past.
+ * @param time - The current wall time.
+ * @param next_tick_time - The time at which to call `tick`, `null` for none.
+ * @param tick - Called when `time` should reach `next_tick_time`, must refresh `time`.
+ * @returns Disposer.
+ */
+function schedule_ticks(time, next_tick_time, tick) {
+    const scheduler = new Single_shot_event_scheduler();
+    const schedule = () => {
+        const next_time = next_tick_time.get();
+        if (next_time === null) {
+            scheduler.unset();
+            return;
+        }
+        const delay = next_time - time.get();
+        scheduler.set(Math.max(_SCHEDULER_MIN_DELAY, delay), () => {
+            tick();
+            schedule();
+        });
+    };
+    const dispose_reaction = autorun(schedule);
+    return () => {
+        dispose_reaction();
+        scheduler.dispose();
+    };
+}
+
+/**
+ * Ticks `clock` at start, at `next_tick_time` and after each time jump.
+ * @param clock - The clock to keep up to date.
+ * @param next_tick_time - The next time at which `clock` must tick, `null` for none.
+ * @returns Disposer.
+ */
+function drive_time(clock, next_tick_time) {
+    // Its time is stale if it was not driven before
+    clock.tick();
+    const unsubscribe_wall_clock = subscribe(() => void clock.tick());
+    const stop_ticks = schedule_ticks(
+        clock.time,
+        next_tick_time,
+        () => void clock.tick(),
+    );
+    return () => {
+        stop_ticks();
+        unsubscribe_wall_clock();
+    };
+}
+
+function _convert_to_local_datetime(unix_time, timezone) {
+    return unix_time === null
+        ? null
+        : convert_unix_to_local_datetime(unix_time, timezone);
+}
+class App {
+    _disposers = [];
+    dispose() {
+        while (this._disposers.length > 0) this._disposers.pop()();
+    }
+    _clock = new Mobx_clock();
+    _daylight;
+    /** `null` for auto */
+    set manual_location(value) {
+        this._clock.tick();
+        this._daylight.inputs.manual_location = value;
+    }
+    _is_appearance_auto;
+    set is_appearance_auto(value) {
+        this._clock.tick();
+        this._is_appearance_auto = value;
+    }
+    /** `null` outside auto, with the location set manually, or if the timezone has no known location */
+    get auto_location() {
+        return this._is_appearance_auto
+            && this._daylight.inputs.manual_location === null
+            ? this._daylight.auto_location
+            : null;
+    }
+    set auto_twilights_level(value) {
+        this._clock.tick();
+        this._daylight.inputs.auto_twilights_level = value;
+    }
+    /** `null` for auto */
+    set manual_sunrise(value) {
+        this._clock.tick();
+        this._daylight.inputs.manual_sunrise = value;
+    }
+    /** `null` for auto */
+    set manual_sunset(value) {
+        this._clock.tick();
+        this._daylight.inputs.manual_sunset = value;
+    }
+    /** Local time in the system's timezone, `null` outside auto, with the sunrise set manually, or if it or the timezone is unknown */
+    get auto_sunrise() {
+        return this._is_appearance_auto
+            && this._daylight.inputs.manual_sunrise === null
+            ? _convert_to_local_datetime(
+                  this._daylight.sunrise,
+                  this._timezone.get(),
+              )
+            : null;
+    }
+    /** Local time in the system's timezone, `null` outside auto, with the sunset set manually, or if it or the timezone is unknown */
+    get auto_sunset() {
+        return this._is_appearance_auto
+            && this._daylight.inputs.manual_sunset === null
+            ? _convert_to_local_datetime(
+                  this._daylight.sunset,
+                  this._timezone.get(),
+              )
+            : null;
+    }
+    /** Local time in the system's timezone of the next twilight, `null` outside auto or if it or the timezone is unknown */
+    get next_update() {
+        return this._is_appearance_auto
+            ? _convert_to_local_datetime(
+                  this._daylight.next_twilight,
+                  this._timezone.get(),
+              )
+            : null;
+    }
+    /** Why auto cannot follow the night, `null` if it can or outside auto */
+    get failure() {
+        if (this._is_appearance_auto) return this._daylight.failure;
+        return null;
+    }
+    _is_appearance_dark;
+    /** In auto, set to the night when auto starts and whenever the night changes */
+    get is_appearance_dark() {
+        return this._is_appearance_dark;
+    }
+    set is_appearance_dark(value) {
+        this._is_appearance_dark = value;
+    }
+    /** Whether the appearance is the opposite of the night, `null` outside auto or if the night is unknown */
+    get is_appearance_unsynced() {
+        if (!this._is_appearance_auto) return null;
+        const { is_night } = this._daylight;
+        return is_night === null ? null : this.is_appearance_dark !== is_night;
+    }
+    _timezone = observable.box(get$1());
+    constructor(initials) {
+        this._is_appearance_dark = initials.is_appearance_dark;
+        this._is_appearance_auto = initials.is_appearance_auto;
+        {
+            const app = this;
+            this._daylight = new Daylight_computer(
+                observable(
+                    {
+                        get time() {
+                            return app._clock.time.get();
+                        },
+                        get timezone() {
+                            return app._timezone.get();
+                        },
+                        manual_location: initials.manual_location,
+                        auto_twilights_level: initials.auto_twilights_level,
+                        manual_sunrise: initials.manual_sunrise,
+                        manual_sunset: initials.manual_sunset,
+                    },
+                    {
+                        manual_location: observableRef,
+                        manual_sunrise: observableRef,
+                        manual_sunset: observableRef,
+                    },
+                ),
+            );
+        }
+        makeAutoObservable(this._daylight, {
+            inputs: false, // Already observable
+            auto_location: computedStruct,
+            location: computedStruct,
+            location_twilights: computedStruct,
+        });
+        makeAutoObservable(this, {
+            _clock: false,
+            _daylight: false, // Already observable
+            _timezone: false, // Already observable
+            _disposers: false,
+            auto_sunrise: computedStruct,
+            auto_sunset: computedStruct,
+            next_update: computedStruct,
+        });
+        this._disposers.push(
+            subscribe$1(
+                timezone =>
+                    void runInAction(() => {
+                        this._clock.tick();
+                        this._timezone.set(timezone);
+                    }),
+            ),
+        );
+        // In auto only, so that nothing runs for the time in manual
+        this._disposers.push(
+            run_while(
+                computed(() => this._is_appearance_auto),
+                () =>
+                    drive_time(
+                        this._clock,
+                        computed(() => this._daylight.next_twilight),
+                    ),
+            ),
+        );
+        this._disposers.push(
+            autorun(() => {
+                if (!this._is_appearance_auto) return;
+                const { is_night } = this._daylight;
+                if (is_night === null) return;
+                runInAction(() => void (this.is_appearance_dark = is_night));
+            }),
+        );
+    }
+}
+
+const _BUNDLE_PATH = GLib$1.Uri.parse(
+    import.meta.url,
+    GLib$1.UriFlags.NONE,
+).get_path();
+const _BUNDLE_FILE_NAME = GLib$1.path_get_basename(_BUNDLE_PATH);
+const _APPLET_DIR_PATH = GLib$1.path_get_dirname(_BUNDLE_PATH);
+/** @returns The stack with each reference to the applet's files, which embeds the user's home path, cut down to the file name */
+function shorten_applet_paths(stack) {
+    return (
+        stack
+            // First, as the bundle's URL contains the folder path
+            .replaceAll(import.meta.url, _BUNDLE_FILE_NAME)
+            .replaceAll(`${_APPLET_DIR_PATH}/`, "")
+    );
+}
+
+/**
+ * Creates a MobX store kept in sync both ways with settings, one property per key. A value refused by the settings is logged and the property left unchanged.
+ * @param settings - Not taking ownership.
+ * @returns An object containing the MobX store and a dispose function to stop writing to the settings (to be called before `settings.dispose()`).
+ */
+function create_settings_store(settings) {
+    const entries = settings.keys.map(key => [key, settings.get(key)]);
+    const store = observable(
+        Object.fromEntries(entries),
+        Object.fromEntries(
+            entries
+                .filter(([_key, value]) => value instanceof Object)
+                .map(([key, _value]) => [key, observableStruct]),
+        ),
+        { deep: false },
+    );
+    // A received value is not written back, as its source already has it, or a newer one by now
+    let is_receiving = false;
+    const disposers = settings.keys.map(key => {
+        settings.subscribe(
+            key,
+            value =>
+                void runInAction(() => {
+                    // Inside the action, so that the reactions run once it is lowered
+                    is_receiving = true;
+                    try {
+                        store[key] = value;
+                    } finally {
+                        is_receiving = false;
+                    }
+                }),
+        );
+        return intercept(store, key, change => {
+            if (is_receiving) return change;
+            try {
+                settings.set(key, change.newValue);
+            } catch (error) {
+                exception(
+                    _("Failed to change a setting"),
+                    error,
+                    shorten_applet_paths,
+                );
+                return null;
+            }
+            return change;
+        });
+    });
+    return {
+        store,
+        dispose: () => {
+            for (const dispose of disposers) dispose();
+        },
+    };
+}
+
+/**
+ * @param {string[]} argv
+ * @returns {Promise<{exit_status: number | null, stdout: string, stderr: string}>} `exit_status` is `null` if the process has not exited normally, for example if it was killed by a signal.
+ * @throws {GLib.Error} If the process fails to launch or communicate.
+ */
+async function run(argv) {
+    const process = Gio$1.Subprocess.new(
+        argv,
+        Gio$1.SubprocessFlags.STDOUT_PIPE | Gio$1.SubprocessFlags.STDERR_PIPE,
+    );
+    return new Promise(
+        (resolve, reject) =>
+            void process.communicate_utf8_async(null, null, (_, result) => {
+                const exit_status = process.get_if_exited()
+                    ? process.get_exit_status()
+                    : null;
+                try {
+                    const [_success, stdout, stderr] =
+                        process.communicate_utf8_finish(result);
+                    resolve({ exit_status, stdout, stderr });
+                } catch (error) {
+                    reject(error);
+                }
+            }),
+    );
+}
+
+const _GNU_TIMEOUT_EXIT_STATUS_WHEN_SIGTERM = 124;
+const _GNU_TIMEOUT_EXIT_STATUS_WHEN_SIGKILL = 137;
+const _MILLISECONDS_PER_SECOND = 1e3;
+/**
+ * Launches a command line with a timeout and reports `stderr` on non-zero exit status. The timeout expiration sends a SIGTERM, then a SIGKILL `kill_delay` seconds later if the command is still running.
+ * @param timeout - In positive seconds (s), or 0 for infinite.
+ * @param kill_delay - In positive seconds (s), or 0 for infinite.
+ */
+async function run_command(command, timeout, kill_delay) {
+    const wrapped_command = [
+        "timeout",
+        `--kill-after=${kill_delay}s`,
+        `${timeout}s`,
+        "sh",
+        "-c",
+        command,
+    ];
+    const start_time = Date.now(); // milliseconds (ms)
+    let result;
+    try {
+        result = await run(wrapped_command);
+    } catch (error) {
+        const message = error.message;
+        return { case: "Failed to launch", message };
+    }
+    /** In seconds (s) */ const elapsed_time =
+        (Date.now() - start_time) / _MILLISECONDS_PER_SECOND;
+    const { exit_status, stdout: _stdout, stderr } = result;
+    switch (exit_status) {
+        case 0:
+            return { case: "OK" };
+        case _GNU_TIMEOUT_EXIT_STATUS_WHEN_SIGTERM:
+            return { case: "Timed out by SIGTERM" };
+        case _GNU_TIMEOUT_EXIT_STATUS_WHEN_SIGKILL:
+            return { case: "Timed out by SIGKILL", stderr };
+        case 1: // Workaround for SIGKILL not reported
+            if (timeout > 0 && elapsed_time >= timeout + kill_delay)
+                return { case: "Timed out by SIGKILL", stderr };
+            break;
+        case null:
+            return { case: "Unknown exit status" };
+    }
+    return { case: "Exited with non-zero", exit_status, stderr };
+}
+
+const _KILL_DELAY = 10; // In seconds (s)
+const _RUN_FAILURE_MSG = _("Failed to run the command '%s'.");
+async function _run_entry(entry) {
+    const { command, timeout } = entry;
+    const result = await run_command(command, timeout, _KILL_DELAY);
+    if (result.case === "OK") return;
+    const name = entry.name !== "" ? entry.name : command;
+    let failure;
+    let cause = "";
+    switch (result.case) {
+        case "Failed to launch": {
+            failure = _RUN_FAILURE_MSG.format(name);
+            cause = result.message;
+            break;
+        }
+        case "Exited with non-zero": {
+            failure = `${_RUN_FAILURE_MSG.format(name)}\n\n${_("It exited with status %d.").format(String(result.exit_status))}`;
+            cause = result.stderr;
+            break;
+        }
+        case "Timed out by SIGTERM": {
+            failure = `${_RUN_FAILURE_MSG.format(name)}\n\n${_("It exceeded its timeout and was terminated (SIGTERM).")}`;
+            break;
+        }
+        case "Timed out by SIGKILL": {
+            failure = `${_RUN_FAILURE_MSG.format(name)}\n\n${_("It exceeded its timeout and was killed (SIGKILL), as it was still running %d seconds after the termination request (SIGTERM).").format(String(_KILL_DELAY))}`;
+            cause = result.stderr;
+            break;
+        }
+        case "Unknown exit status": {
+            failure = `${_RUN_FAILURE_MSG.format(name)}\n\n${_("Its exit status is unknown.")}`;
+            break;
+        }
+    }
+    cause = cause.trim();
+    warn(cause !== "" ? `${failure}\n\n${cause}` : failure);
+}
+/** Runs the commands of the active entries simultaneously, each with its timeout then killed {@link _KILL_DELAY} seconds later if still running, and notifies each failure as a warning naming the entry, or its command if the name is empty. Resolves once all have ended. */
+async function run_commands(entries) {
+    await Promise.all(entries.filter(entry => entry.active).map(_run_entry));
+}
+
+/** @returns In e.g. `Saturday, 1 January 2000 at 12:34:56` if the system locale is `en-GB`. */
+function get_datetime_as_fancy_locale_string(datetime) {
+    const {
+        date: { year, month, day },
+        time: { hour, minute, second },
+    } = datetime;
+    return new Date(
+        Date.UTC(year, month - 1, day, hour, minute, second),
+    ).toLocaleString(undefined, {
+        dateStyle: "full",
+        timeStyle: "medium",
+        timeZone: "UTC",
+    });
+}
+
+const Util = imports.misc.util;
+/** As the default value of the read-only fields in `settings-schema.json` */
+const _DISPLAY_FIELD_NULL_PLACEHOLDER = "unknown";
+/** As the default value of the `*_last_save` read-only fields in `settings-schema.json` */
+const _LAST_SAVE_NEVER_PLACEHOLDER = "never";
+// As the indexes in `layout.pages` of `settings-schema.json`
+const _CONTROL_SETTINGS_PAGE = 0;
+const _THEMES_SETTINGS_PAGE = 1;
+const _BACKGROUNDS_SETTINGS_PAGE = 2;
+// Before Cinnamon 6.8, the lock screen can crash when the themes change right at a wake-up (https://github.com/linuxmint/cinnamon-desktop/pull/276)
+const _MUST_DEFER_APPLY_WHEN_LOCKED = !is_at_least(6, 8, 0);
+function launch(applet, metadata) {
+    const disposers = [];
+    const dispose = () => {
+        while (disposers.length > 0) disposers.pop()();
+    };
+    applet.on_applet_removed_from_panel = dispose;
+    // Terminal: writes the panel only after everything else is disposed
+    const fail = (failure, error) => {
+        exception(failure, error, shorten_applet_paths);
+        dispose(); // So that nothing keeps running halfway
+        applet.set_applet_icon_symbolic_name("on-error-symbolic");
+        applet.on_applet_clicked = () =>
+            // @ts-expect-error: Cinnamon ignores the return value
+            void Util.spawn(["cinnamon-looking-glass"]);
+        // @ts-expect-error: Cinnamon ignores the return value
+        applet.on_applet_middle_clicked = () => {};
+        applet.set_applet_tooltip(
+            `${failure}\n${_("Click to open the error log…")}`,
+        );
+    };
+    // MobX only logs the errors thrown in reactions to the console. During the launch, they are kept for its end, so that `fail` comes after every writer of the panel.
+    let is_launched = false;
+    const launch_reaction_errors = [];
+    disposers.push(
+        onReactionError(error => {
+            if (is_launched) fail(_("Failed to react to a change"), error);
+            else launch_reaction_errors.push(error);
+        }),
+    );
+    try {
+        _launch(applet, metadata, disposers, fail);
+        is_launched = true;
+        if (launch_reaction_errors.length > 0) throw launch_reaction_errors[0];
+    } catch (error) {
+        fail(_("Failed to start the applet"), error);
+    }
+}
+function _launch(applet, metadata, disposers, fail) {
+    const settings = new Applet_settings(applet, metadata.uuid);
+    disposers.push(() => void settings.dispose());
+    const { store: ui, dispose: dispose_ui } = create_settings_store(settings);
+    disposers.push(dispose_ui);
+    const system_themes = create_system_themes();
+    disposers.push(() => void system_themes.dispose());
+    const { store: themes, dispose: dispose_themes } =
+        create_settings_store(system_themes);
+    disposers.push(dispose_themes);
+    const system_backgrounds = create_system_backgrounds();
+    disposers.push(() => void system_backgrounds.dispose());
+    const { store: backgrounds, dispose: dispose_backgrounds } =
+        create_settings_store(system_backgrounds);
+    disposers.push(dispose_backgrounds);
+    const format_as_local_datetime = time => {
+        const datetime = convert_unix_to_local_datetime(time, get$1());
+        return datetime === null
+            ? _DISPLAY_FIELD_NULL_PLACEHOLDER
+            : get_datetime_as_fancy_locale_string(datetime);
+    };
+    const save_themes = action(mode => {
+        ui[`${mode}_themes_color_scheme`] = themes.color_scheme;
+        ui[`${mode}_themes_mouse_pointer`] = themes.mouse_pointer;
+        ui[`${mode}_themes_applications`] = themes.applications;
+        ui[`${mode}_themes_icons`] = themes.icons;
+        ui[`${mode}_themes_desktop`] = themes.desktop;
+        ui[`${mode}_themes_last_save`] = format_as_local_datetime(
+            Math.floor(get()),
+        );
+    });
+    const save_backgrounds = action(mode => {
+        ui[`${mode}_backgrounds_is_slideshow`] = backgrounds.is_slideshow;
+        ui[`${mode}_backgrounds_slideshow_source`] =
+            backgrounds.slideshow_source;
+        ui[`${mode}_backgrounds_slideshow_delay`] = backgrounds.slideshow_delay;
+        ui[`${mode}_backgrounds_is_slideshow_random`] =
+            backgrounds.is_slideshow_random;
+        ui[`${mode}_backgrounds_picture_file`] = backgrounds.picture_file;
+        ui[`${mode}_backgrounds_picture_aspect`] = backgrounds.picture_aspect;
+        ui[`${mode}_backgrounds_color_shading`] = backgrounds.color_shading;
+        ui[`${mode}_backgrounds_primary_color`] = backgrounds.primary_color;
+        ui[`${mode}_backgrounds_secondary_color`] = backgrounds.secondary_color;
+        ui[`${mode}_backgrounds_last_save`] = format_as_local_datetime(
+            Math.floor(get()),
+        );
+    });
+    const apply_themes = action(mode => {
+        if (ui[`${mode}_themes_last_save`] === _LAST_SAVE_NEVER_PLACEHOLDER) {
+            if (ui.are_themes_saved_on_change) {
+                save_themes(mode); // As the look stays as it is
+                info(
+                    _(
+                        "The themes preset was empty: set up the look you want in the system, it is saved automatically.",
+                    ),
+                    [
+                        {
+                            label: _("Open system settings"),
+                            on_click: () =>
+                                void Util.spawn([
+                                    "cinnamon-settings",
+                                    "themes",
+                                ]),
+                        },
+                    ],
+                );
+            } else
+                warn(
+                    _(
+                        "Failed to apply the themes preset: it is empty. Set up the look you want in the system, then save it in the applet's settings.",
+                    ),
+                    [
+                        {
+                            label: _("Open settings"),
+                            on_click: () =>
+                                void applet.configureApplet(
+                                    _THEMES_SETTINGS_PAGE,
+                                ),
+                        },
+                    ],
+                );
+            return;
+        }
+        themes.color_scheme = ui[`${mode}_themes_color_scheme`];
+        themes.mouse_pointer = ui[`${mode}_themes_mouse_pointer`];
+        themes.applications = ui[`${mode}_themes_applications`];
+        themes.icons = ui[`${mode}_themes_icons`];
+        themes.desktop = ui[`${mode}_themes_desktop`];
+    });
+    const apply_backgrounds = action(mode => {
+        if (
+            ui[`${mode}_backgrounds_last_save`] === _LAST_SAVE_NEVER_PLACEHOLDER
+        ) {
+            if (ui.are_backgrounds_saved_on_change) {
+                save_backgrounds(mode); // As the backgrounds stay as they are
+                info(
+                    _(
+                        "The backgrounds preset was empty: set up the backgrounds you want in the system, they are saved automatically.",
+                    ),
+                    [
+                        {
+                            label: _("Open system settings"),
+                            on_click: () =>
+                                void Util.spawn([
+                                    "cinnamon-settings",
+                                    "backgrounds",
+                                ]),
+                        },
+                    ],
+                );
+            } else
+                warn(
+                    _(
+                        "Failed to apply the backgrounds preset: it is empty. Save it from the system in the applet's settings.",
+                    ),
+                    [
+                        {
+                            label: _("Open settings"),
+                            on_click: () =>
+                                void applet.configureApplet(
+                                    _BACKGROUNDS_SETTINGS_PAGE,
+                                ),
+                        },
+                    ],
+                );
+            return;
+        }
+        backgrounds.is_slideshow = ui[`${mode}_backgrounds_is_slideshow`];
+        backgrounds.slideshow_source =
+            ui[`${mode}_backgrounds_slideshow_source`];
+        backgrounds.slideshow_delay = ui[`${mode}_backgrounds_slideshow_delay`];
+        backgrounds.is_slideshow_random =
+            ui[`${mode}_backgrounds_is_slideshow_random`];
+        backgrounds.picture_file = ui[`${mode}_backgrounds_picture_file`];
+        backgrounds.picture_aspect = ui[`${mode}_backgrounds_picture_aspect`];
+        backgrounds.color_shading = ui[`${mode}_backgrounds_color_shading`];
+        backgrounds.primary_color = ui[`${mode}_backgrounds_primary_color`];
+        backgrounds.secondary_color = ui[`${mode}_backgrounds_secondary_color`];
+    });
+    /** @returns Whether it changed */
+    const set_if_changed = (key, value) => {
+        if (ui[key] === value) return false;
+        ui[key] = value;
+        return true;
+    };
+    // Into the current appearance's preset, read when saving so that changing it alone saves nothing.
+    // Dated only if something changed, so not right after applying it.
+    const auto_save_themes = save => {
+        if (!ui.are_themes_applied_on_change || !ui.are_themes_saved_on_change)
+            return;
+        const mode = ui.is_appearance_dark ? "dark" : "light";
+        runInAction(() => {
+            if (save(mode))
+                ui[`${mode}_themes_last_save`] = format_as_local_datetime(
+                    Math.floor(get()),
+                );
+        });
+    };
+    // Before `App` exists, so that at launch the look is saved into the mode it is displayed for, not into the one auto may switch to
+    disposers.push(
+        reaction(
+            () =>
+                ui.are_themes_applied_on_change
+                && ui.are_themes_saved_on_change,
+            () =>
+                void auto_save_themes(mode =>
+                    [
+                        set_if_changed(
+                            `${mode}_themes_color_scheme`,
+                            themes.color_scheme,
+                        ),
+                        set_if_changed(
+                            `${mode}_themes_mouse_pointer`,
+                            themes.mouse_pointer,
+                        ),
+                        set_if_changed(
+                            `${mode}_themes_applications`,
+                            themes.applications,
+                        ),
+                        set_if_changed(`${mode}_themes_icons`, themes.icons),
+                        set_if_changed(
+                            `${mode}_themes_desktop`,
+                            themes.desktop,
+                        ),
+                    ].includes(true),
+                ),
+            { fireImmediately: true },
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => themes.color_scheme,
+            value =>
+                void auto_save_themes(mode =>
+                    set_if_changed(`${mode}_themes_color_scheme`, value),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => themes.mouse_pointer,
+            value =>
+                void auto_save_themes(mode =>
+                    set_if_changed(`${mode}_themes_mouse_pointer`, value),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => themes.applications,
+            value =>
+                void auto_save_themes(mode =>
+                    set_if_changed(`${mode}_themes_applications`, value),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => themes.icons,
+            value =>
+                void auto_save_themes(mode =>
+                    set_if_changed(`${mode}_themes_icons`, value),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => themes.desktop,
+            value =>
+                void auto_save_themes(mode =>
+                    set_if_changed(`${mode}_themes_desktop`, value),
+                ),
+        ),
+    );
+    // Same as for the themes
+    const auto_save_backgrounds = save => {
+        if (
+            !ui.are_backgrounds_applied_on_change
+            || !ui.are_backgrounds_saved_on_change
+        )
+            return;
+        const mode = ui.is_appearance_dark ? "dark" : "light";
+        runInAction(() => {
+            if (save(mode))
+                ui[`${mode}_backgrounds_last_save`] = format_as_local_datetime(
+                    Math.floor(get()),
+                );
+        });
+    };
+    disposers.push(
+        reaction(
+            () =>
+                ui.are_backgrounds_applied_on_change
+                && ui.are_backgrounds_saved_on_change,
+            () =>
+                void auto_save_backgrounds(mode =>
+                    [
+                        set_if_changed(
+                            `${mode}_backgrounds_is_slideshow`,
+                            backgrounds.is_slideshow,
+                        ),
+                        set_if_changed(
+                            `${mode}_backgrounds_slideshow_source`,
+                            backgrounds.slideshow_source,
+                        ),
+                        set_if_changed(
+                            `${mode}_backgrounds_slideshow_delay`,
+                            backgrounds.slideshow_delay,
+                        ),
+                        set_if_changed(
+                            `${mode}_backgrounds_is_slideshow_random`,
+                            backgrounds.is_slideshow_random,
+                        ),
+                        set_if_changed(
+                            `${mode}_backgrounds_picture_file`,
+                            backgrounds.picture_file,
+                        ),
+                        set_if_changed(
+                            `${mode}_backgrounds_picture_aspect`,
+                            backgrounds.picture_aspect,
+                        ),
+                        set_if_changed(
+                            `${mode}_backgrounds_color_shading`,
+                            backgrounds.color_shading,
+                        ),
+                        set_if_changed(
+                            `${mode}_backgrounds_primary_color`,
+                            backgrounds.primary_color,
+                        ),
+                        set_if_changed(
+                            `${mode}_backgrounds_secondary_color`,
+                            backgrounds.secondary_color,
+                        ),
+                    ].includes(true),
+                ),
+            { fireImmediately: true },
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => backgrounds.is_slideshow,
+            value =>
+                void auto_save_backgrounds(mode =>
+                    set_if_changed(`${mode}_backgrounds_is_slideshow`, value),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => backgrounds.slideshow_source,
+            value =>
+                void auto_save_backgrounds(mode =>
+                    set_if_changed(
+                        `${mode}_backgrounds_slideshow_source`,
+                        value,
+                    ),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => backgrounds.slideshow_delay,
+            value =>
+                void auto_save_backgrounds(mode =>
+                    set_if_changed(
+                        `${mode}_backgrounds_slideshow_delay`,
+                        value,
+                    ),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => backgrounds.is_slideshow_random,
+            value =>
+                void auto_save_backgrounds(mode =>
+                    set_if_changed(
+                        `${mode}_backgrounds_is_slideshow_random`,
+                        value,
+                    ),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => backgrounds.picture_file,
+            value =>
+                void auto_save_backgrounds(mode =>
+                    set_if_changed(`${mode}_backgrounds_picture_file`, value),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => backgrounds.picture_aspect,
+            value =>
+                void auto_save_backgrounds(mode =>
+                    set_if_changed(`${mode}_backgrounds_picture_aspect`, value),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => backgrounds.color_shading,
+            value =>
+                void auto_save_backgrounds(mode =>
+                    set_if_changed(`${mode}_backgrounds_color_shading`, value),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => backgrounds.primary_color,
+            value =>
+                void auto_save_backgrounds(mode =>
+                    set_if_changed(`${mode}_backgrounds_primary_color`, value),
+                ),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => backgrounds.secondary_color,
+            value =>
+                void auto_save_backgrounds(mode =>
+                    set_if_changed(
+                        `${mode}_backgrounds_secondary_color`,
+                        value,
+                    ),
+                ),
+        ),
+    );
+    const app_settings = {
+        get is_appearance_dark() {
+            return ui.is_appearance_dark;
+        },
+        get is_appearance_auto() {
+            return ui.is_appearance_auto;
+        },
+        get manual_location() {
+            return ui.is_location_auto
+                ? null
+                : {
+                      latitude: ui.manual_latitude,
+                      longitude: ui.manual_longitude,
+                  };
+        },
+        get auto_twilights_level() {
+            return ui.auto_twilights_level;
+        },
+        get manual_sunrise() {
+            if (ui.is_sunrise_auto) return null;
+            const { h, m, s } = ui.manual_sunrise;
+            return { hour: h, minute: m, second: s };
+        },
+        get manual_sunset() {
+            if (ui.is_sunset_auto) return null;
+            const { h, m, s } = ui.manual_sunset;
+            return { hour: h, minute: m, second: s };
+        },
+    };
+    const app = new App(app_settings);
+    disposers.push(() => void app.dispose());
+    disposers.push(
+        reaction(
+            () => app_settings.is_appearance_auto,
+            value => void (app.is_appearance_auto = value),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => app_settings.manual_location,
+            value => void (app.manual_location = value),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => app_settings.auto_twilights_level,
+            value => void (app.auto_twilights_level = value),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => app_settings.manual_sunrise,
+            value => void (app.manual_sunrise = value),
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => app_settings.manual_sunset,
+            value => void (app.manual_sunset = value),
+        ),
+    );
+    // An autorun, as the app can already change it while being created
+    disposers.push(
+        autorun(() => {
+            const value = app.is_appearance_dark;
+            runInAction(() => void (ui.is_appearance_dark = value));
+        }),
+    );
+    disposers.push(
+        reaction(
+            () => ui.is_appearance_dark,
+            value => void (app.is_appearance_dark = value),
+        ),
+    );
+    // After `App` exists, so that at launch the mode is already aligned with the twilights and applied only once.
+    // Asynchronous, so its errors are caught here, as MobX no longer sees them
+    const apply_when_allowed = apply => {
+        const allowed = _MUST_DEFER_APPLY_WHEN_LOCKED
+            ? wait_if_locked()
+            : Promise.resolve();
+        allowed
+            .then(apply)
+            .catch(error => void fail(_("Failed to react to a change"), error));
+    };
+    disposers.push(
+        reaction(
+            () => ui.is_appearance_dark,
+            is_dark => {
+                if (ui.are_themes_applied_on_change)
+                    apply_when_allowed(
+                        () => void apply_themes(is_dark ? "dark" : "light"),
+                    );
+            },
+            { fireImmediately: true },
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => ui.is_appearance_dark,
+            is_dark => {
+                if (ui.are_backgrounds_applied_on_change)
+                    apply_when_allowed(
+                        () =>
+                            void apply_backgrounds(is_dark ? "dark" : "light"),
+                    );
+            },
+            { fireImmediately: true },
+        ),
+    );
+    disposers.push(
+        reaction(
+            () => ui.is_appearance_dark,
+            is_dark => {
+                if (ui.are_commands_run_on_change)
+                    apply_when_allowed(() =>
+                        run_commands(
+                            ui[is_dark ? "dark_commands" : "light_commands"],
+                        ),
+                    );
+            },
+            { fireImmediately: true },
+        ),
+    );
+    // For a field computed by the applet. Reads it too, so that the calling reaction writes it again when something else overwrites it: the settings window (https://github.com/linuxmint/cinnamon/issues/14178) and its "Reset to defaults"
+    const enforce_computed_field = (key, value) => {
+        if (ui[key] !== value)
+            // Read outside the action, to be tracked
+            runInAction(() => void (ui[key] = value));
+    };
+    disposers.push(
+        autorun(() => {
+            if (app.is_appearance_unsynced !== null)
+                enforce_computed_field(
+                    "is_appearance_unsynced",
+                    app.is_appearance_unsynced,
+                );
+        }),
+    );
+    disposers.push(
+        autorun(
+            () =>
+                void enforce_computed_field(
+                    "auto_latitude",
+                    app.auto_location === null
+                        ? _DISPLAY_FIELD_NULL_PLACEHOLDER
+                        : String(app.auto_location.latitude),
+                ),
+        ),
+    );
+    disposers.push(
+        autorun(
+            () =>
+                void enforce_computed_field(
+                    "auto_longitude",
+                    app.auto_location === null
+                        ? _DISPLAY_FIELD_NULL_PLACEHOLDER
+                        : String(app.auto_location.longitude),
+                ),
+        ),
+    );
+    disposers.push(
+        autorun(
+            () =>
+                void enforce_computed_field(
+                    "auto_sunrise",
+                    app.auto_sunrise === null
+                        ? _DISPLAY_FIELD_NULL_PLACEHOLDER
+                        : get_datetime_as_fancy_locale_string(app.auto_sunrise),
+                ),
+        ),
+    );
+    disposers.push(
+        autorun(
+            () =>
+                void enforce_computed_field(
+                    "auto_sunset",
+                    app.auto_sunset === null
+                        ? _DISPLAY_FIELD_NULL_PLACEHOLDER
+                        : get_datetime_as_fancy_locale_string(app.auto_sunset),
+                ),
+        ),
+    );
+    disposers.push(
+        autorun(
+            () =>
+                void enforce_computed_field(
+                    "next_update",
+                    app.next_update === null
+                        ? _DISPLAY_FIELD_NULL_PLACEHOLDER
+                        : get_datetime_as_fancy_locale_string(app.next_update),
+                ),
+        ),
+    );
+    // A dependency of the settings window takes a single key or its negation, so a combined condition is computed into a hidden field
+    disposers.push(
+        autorun(
+            () =>
+                void enforce_computed_field(
+                    "is_any_twilight_auto",
+                    ui.is_sunrise_auto || ui.is_sunset_auto,
+                ),
+        ),
+    );
+    // Copying applies the other preset, which the auto save then records into the current one, so not when the other preset is empty
+    disposers.push(
+        autorun(
+            () =>
+                void enforce_computed_field(
+                    "can_copy_light_themes",
+                    ui.are_themes_saved_on_change
+                        && ui.is_appearance_dark
+                        && ui.light_themes_last_save
+                            !== _LAST_SAVE_NEVER_PLACEHOLDER,
+                ),
+        ),
+    );
+    disposers.push(
+        autorun(
+            () =>
+                void enforce_computed_field(
+                    "can_copy_dark_themes",
+                    ui.are_themes_saved_on_change
+                        && !ui.is_appearance_dark
+                        && ui.dark_themes_last_save
+                            !== _LAST_SAVE_NEVER_PLACEHOLDER,
+                ),
+        ),
+    );
+    disposers.push(
+        autorun(
+            () =>
+                void enforce_computed_field(
+                    "can_copy_light_backgrounds",
+                    ui.are_backgrounds_saved_on_change
+                        && ui.is_appearance_dark
+                        && ui.light_backgrounds_last_save
+                            !== _LAST_SAVE_NEVER_PLACEHOLDER,
+                ),
+        ),
+    );
+    disposers.push(
+        autorun(
+            () =>
+                void enforce_computed_field(
+                    "can_copy_dark_backgrounds",
+                    ui.are_backgrounds_saved_on_change
+                        && !ui.is_appearance_dark
+                        && ui.dark_backgrounds_last_save
+                            !== _LAST_SAVE_NEVER_PLACEHOLDER,
+                ),
+        ),
+    );
+    const open_location_system_settings_button = {
+        label: _("Open system settings"),
+        on_click: () => void Util.spawn(["cinnamon-settings", "calendar"]),
+    };
+    const open_applet_settings_button = {
+        label: _("Open applet settings"),
+        on_click: () => void applet.configureApplet(_CONTROL_SETTINGS_PAGE),
+    };
+    const FAILURE_REPORTS = {
+        unknown_location: {
+            message: _(
+                "Failed to compute the twilights: the system's timezone has no known location. Set the region and city in the system settings, or set the location manually in the applet settings.",
+            ),
+            buttons: [
+                open_location_system_settings_button,
+                open_applet_settings_button,
+            ],
+        },
+        no_twilights: {
+            message: _(
+                "Failed to compute the twilights: none occurs within a year at the location. Set the location or the twilights manually in the applet settings.",
+            ),
+            buttons: [open_applet_settings_button],
+        },
+        unknown_timezone: {
+            message: _(
+                "Failed to compute the twilights: the system's timezone is unknown. Set the region and city in the system settings.",
+            ),
+            buttons: [open_location_system_settings_button],
+        },
+    };
+    disposers.push(
+        autorun(() => {
+            if (app.failure !== null) {
+                const { message, buttons } = FAILURE_REPORTS[app.failure];
+                warn(message, buttons);
+            }
+        }),
+    );
+    disposers.push(
+        autorun(
+            () =>
+                void applet.set_applet_icon_symbolic_name(
+                    ui.is_appearance_auto
+                        ? app.failure !== null
+                            ? "on-warning-symbolic"
+                            : app.is_appearance_unsynced
+                              ? "auto-inverted-symbolic"
+                              : "auto-symbolic"
+                        : app.is_appearance_dark
+                          ? "dark-symbolic"
+                          : "light-symbolic",
+                ),
+        ),
+    );
+    const CONTROLS_TOOLTIP =
+        `<b>${_("Click")}</b>${_(":")} ${_("toggle light/dark appearance")}\n`
+        + `<b>${_("Middle-click")}</b>${_(":")} ${_("toggle auto mode")}`;
+    disposers.push(
+        autorun(() => {
+            const status = ui.is_appearance_auto
+                ? app.failure !== null
+                    ? FAILURE_REPORTS[app.failure].message
+                    : app.is_appearance_unsynced
+                      ? _("Auto mode overridden")
+                      : _("Auto mode")
+                : app.is_appearance_dark
+                  ? _("Manual dark")
+                  : _("Manual light");
+            applet.set_applet_tooltip(
+                `${GLib$1.markup_escape_text(status, -1)}\n\n${CONTROLS_TOOLTIP}`,
+                true,
+            );
+        }),
+    );
+    // Bound by the panel click and the keyboard shortcut, at too deep a nesting for the call to read there
+    const toggle_appearance_dark = () =>
+        void runInAction(
+            () => void (ui.is_appearance_dark = !ui.is_appearance_dark),
+        );
+    // @ts-expect-error: Cinnamon ignores the return value
+    applet.on_applet_clicked = toggle_appearance_dark;
+    applet.on_applet_middle_clicked = () =>
+        // @ts-expect-error: Cinnamon ignores the return value
+        void runInAction(
+            () => void (ui.is_appearance_auto = !ui.is_appearance_auto),
+        );
+    let unbind_keybinding = null;
+    disposers.push(() => void unbind_keybinding?.());
+    disposers.push(
+        autorun(() => {
+            unbind_keybinding?.();
+            unbind_keybinding = null;
+            const value = ui.appearance_keybinding;
+            if (value !== "")
+                // No shortcut set
+                try {
+                    unbind_keybinding = bind(value, toggle_appearance_dark);
+                } catch (error) {
+                    exception(
+                        _("Failed to set the keyboard shortcut"),
+                        error,
+                        shorten_applet_paths,
+                    );
+                }
+        }),
+    );
+    settings.subscribe_to_button(
+        "on_open_location_system_settings",
+        () => void Util.spawn(["cinnamon-settings", "calendar"]),
+    );
+    settings.subscribe_to_button(
+        "on_open_themes_system_settings",
+        () => void Util.spawn(["cinnamon-settings", "themes"]),
+    );
+    settings.subscribe_to_button(
+        "on_open_backgrounds_system_settings",
+        () => void Util.spawn(["cinnamon-settings", "backgrounds"]),
+    );
+    settings.subscribe_to_button(
+        "on_save_light_themes_from_system",
+        () => void save_themes("light"),
+    );
+    settings.subscribe_to_button(
+        "on_save_dark_themes_from_system",
+        () => void save_themes("dark"),
+    );
+    settings.subscribe_to_button(
+        "on_apply_light_themes",
+        () => void apply_themes("light"),
+    );
+    settings.subscribe_to_button(
+        "on_apply_dark_themes",
+        () => void apply_themes("dark"),
+    );
+    settings.subscribe_to_button(
+        "on_copy_light_themes_to_dark",
+        () => void apply_themes("light"),
+    );
+    settings.subscribe_to_button(
+        "on_copy_dark_themes_to_light",
+        () => void apply_themes("dark"),
+    );
+    settings.subscribe_to_button(
+        "on_save_light_backgrounds_from_system",
+        () => void save_backgrounds("light"),
+    );
+    settings.subscribe_to_button(
+        "on_save_dark_backgrounds_from_system",
+        () => void save_backgrounds("dark"),
+    );
+    settings.subscribe_to_button(
+        "on_apply_light_backgrounds",
+        () => void apply_backgrounds("light"),
+    );
+    settings.subscribe_to_button(
+        "on_apply_dark_backgrounds",
+        () => void apply_backgrounds("dark"),
+    );
+    settings.subscribe_to_button(
+        "on_copy_light_backgrounds_to_dark",
+        () => void apply_backgrounds("light"),
+    );
+    settings.subscribe_to_button(
+        "on_copy_dark_backgrounds_to_light",
+        () => void apply_backgrounds("dark"),
+    );
+    settings.subscribe_to_button(
+        "on_run_light_commands",
+        () => void run_commands(ui.light_commands),
+    );
+    settings.subscribe_to_button(
+        "on_run_dark_commands",
+        () => void run_commands(ui.dark_commands),
+    );
+}
+
+export { launch };

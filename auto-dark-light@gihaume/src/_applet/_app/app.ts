@@ -1,4 +1,4 @@
-import * as mobx from "@vendor/mobx.js";
+import * as mobx from "mobx";
 
 import {
     convert_unix_to_local_datetime,

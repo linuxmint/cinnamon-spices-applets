@@ -9,8 +9,10 @@ function main(metadata, orientation, panel_height, instance_id) {
     applet.set_applet_tooltip(`Loading ${uuid}…`);
     applet.set_applet_icon_symbolic_name("content-loading");
     // Cinnamon loads this file as a script: ES modules need a dynamic import
+    const bundle_uri = Gio.File.new_for_path(`${path}/_applet.js`).get_uri();
     import(
-        Gio.File.new_for_path(`${path}/_applet/applet_launching.js`).get_uri()
+        // A new URL on each Spices update, or each load of a development install, as an ES module stays cached until Cinnamon restarts
+        `${bundle_uri}?last-edited=${metadata["last-edited"] ?? Date.now()}`
     )
         .then(({ launch }) => void launch(applet, metadata))
         .catch(error => {
