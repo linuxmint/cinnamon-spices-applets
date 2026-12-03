@@ -10,15 +10,15 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-11-16 06:32-0500\n"
-"PO-Revision-Date: 2017-07-30 16:26+0200\n"
-"Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
+"PO-Revision-Date: 2026-12-03 08:45+0100\n"
+"Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
 "Language-Team: \n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.8.7.1\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #. applet.js:45 applet.js:46
 msgid "GitHub Explorer"
@@ -83,7 +83,7 @@ msgstr "Forks"
 
 #. applet.js:372
 msgid "Language"
-msgstr ""
+msgstr "Sprog"
 
 #. settings-schema.json->open-github-homepage-button->description
 #. applet.js:401
