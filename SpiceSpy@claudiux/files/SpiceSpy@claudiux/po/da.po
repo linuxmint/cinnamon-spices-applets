@@ -191,15 +191,15 @@ msgstr "Vis antallet af sager i menuen"
 
 #. settings-schema.json->ignored-issues-label->description
 msgid "List of ignored issues:"
-msgstr ""
+msgstr "Liste over ignorerede problemer:"
 
 #. settings-schema.json->ignored-issues->columns->title
 msgid "Ignored issue identifier (number)"
-msgstr ""
+msgstr "Identifikator (nummer) for ignoreret problem"
 
 #. settings-schema.json->reset-issues->description
 msgid "Reset Issue Numbers"
-msgstr ""
+msgstr "Nulstil numre for problemer"
 
 #. settings-schema.json->sort-by->description
 msgid "Sort by"
