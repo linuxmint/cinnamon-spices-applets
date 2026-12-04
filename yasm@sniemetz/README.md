@@ -15,6 +15,10 @@ A compact Cinnamon panel applet that displays live system metrics with sparkline
 
 Each tile shows a sparkline history graph on hover.
 
+### Single-tile mode
+
+For narrow or crowded panels, YASM can collapse to a single tile. Hover reveals a floating vertical strip containing every enabled monitor (each with its own tooltip); click the collapsed tile to pin the strip open, click outside or press `Esc` to close. The collapsed tile can mirror any enabled monitor, or (via **Custom**) show a user-provided emoji / text or the YASM icon. Configurable in general settings.
+
 ## How it works
 
 YASM reads system metrics directly from Linux virtual filesystems (`/proc`, `/sys`) on each polling cycle — no background daemon or service required. Virtual filesystem reads are effectively free: the kernel generates them on demand from in-memory data structures, so there is no disk I/O involved.
@@ -32,23 +36,38 @@ YASM reads system metrics directly from Linux virtual filesystems (`/proc`, `/sy
 | Network | `/proc/net/dev` | Delta-based TX/RX rate per interface |
 | Battery | `/sys/class/power_supply/*/` | Charge %, voltage, current, status |
 | Fan | `/sys/class/hwmon/*/fan*_input` | Auto-discovers fan-capable hwmon chips |
-| GPU | `nvtop -s` (preferred), `nvidia-smi` (fallback), or sysfs | See GPU section below |
-| Top processes | `/proc/[pid]/stat` | Sampled every 5 s; sorted by CPU delta |
+| GPU | `nvidia-smi` (NVIDIA) or sysfs/hwmon (AMD, Intel) | See GPU section below |
+| Top processes | `/proc/[pid]/stat` | Sampled every 5 s in small slices on idle callbacks; sorted by CPU delta |
 
 ### Why no daemon?
 
 A monitoring daemon would add a persistent process, IPC overhead, and a service to manage — all unnecessary when the data sources are already zero-cost kernel interfaces. YASM runs entirely inside the Cinnamon applet lifecycle: it starts when the applet loads and stops when it's removed. No daemons, no sockets, no root privileges (except optional RAPL).
 
-### GPU metrics and nvtop
+### GPU metrics
 
-GPU utilisation cannot be read from sysfs alone on NVIDIA hardware (the kernel driver doesn't expose it). YASM uses **`nvtop -s`** (JSON snapshot mode) as the primary source — a single subprocess call that returns metrics for all GPUs at once: utilisation %, temperature, clock speed, power draw, and VRAM usage.
+Each vendor uses its cheapest source. No GPU polling needs root.
 
-If `nvtop` is not installed, YASM falls back to:
-- **NVIDIA**: `nvidia-smi` query (async subprocess)
-- **AMD**: sysfs (`gpu_busy_percent`, `mem_info_vram_*`, hwmon temperature)
-- **Intel**: sysfs (`gt_cur_freq_mhz` / `gt_max_freq_mhz`)
+| Vendor | Source | Data |
+|--------|--------|------|
+| NVIDIA | `nvidia-smi` query (one async call, only while the GPU is awake) | usage %, VRAM, temperature, power, clock, name |
+| AMD | sysfs + hwmon (`gpu_busy_percent`, `mem_info_vram_*`, `temp1_input`, `power1_average`/`power1_input`, `freq1_input`) | usage %, VRAM, temperature, power, clock |
+| Intel | sysfs (`gt_act_freq_mhz` / `gt_max_freq_mhz`); hwmon (`temp1_input`, `energy1_input`) when the driver exposes it (Arc) | actual clock as % of max, plus temperature and power on supporting GPUs |
 
-`nvtop` is preferred because it covers all vendor GPUs in one call, provides richer data than sysfs alone, and its `-s` flag was designed for exactly this kind of machine-readable snapshot.
+Notes:
+- The kernel has no usage counter for Intel GPUs that works without privileges, so Intel "usage" is the actual GT clock as a percentage of its maximum. It is an approximation.
+- Every hwmon read is optional: if a file is missing, that value is simply not shown.
+- A runtime-suspended NVIDIA GPU is reported as *susp.* and is not queried, so YASM never wakes it.
+
+### Showing the integrated GPU in the tile
+
+On systems with both a dedicated and an integrated GPU, the tile shows only the dedicated GPU by default. Enable **Show integrated GPU in tile** in the GPU settings to show both:
+
+`d: 12% - 54°C | i: 32%`
+
+- The integrated GPU shows usage only (its temperature is the CPU package temperature, already shown in the CPU tile). Usage is derived from the actual GPU clock as a percentage of its maximum; if that is unavailable, the integrated part is hidden.
+- **Use custom labels** lets you replace `d` and `i` with your own text (up to 6 characters; the colon is added automatically). Blank fields keep the defaults.
+- On systems with only one GPU these options have no effect.
+- If several dedicated GPUs are present, only the first is shown in the tile; all are listed in the tooltip.
 
 ### Polling cycle
 
@@ -57,12 +76,16 @@ The refresh interval (default: **5 seconds**, configurable 3–30 s in settings)
 | Data | Read frequency |
 |------|---------------|
 | CPU, network, disk I/O | Every tick |
-| GPU (nvtop / nvidia-smi) | Every tick (async) |
+| GPU (nvidia-smi / sysfs) | Every tick |
 | Top processes | Every 5 s |
 | Memory, fan, battery log | Every 15 s |
 | Disk space (df) | Every 60 s |
 
-**This is not a real-time monitor.** At the default 5 s interval, you get a useful trend view with minimal overhead. Setting the interval below 3 seconds is not supported — at that point the subprocess spawns (nvtop, df) and UI repaints start to become visible in the very metrics you're trying to measure.
+The per-data numbers in the table are **minimums**, not fixed cadences. Each tick checks whether enough time has elapsed since the last read; if the main loop ticks slower than the minimum, the data refreshes at the main-loop cadence. For example, setting refresh-interval to 30 s makes memory refresh every 30 s (not 15 s), and `df` fires on alternate ticks (every 30–60 s depending on timing).
+
+**Trade-off at longer intervals:** CPU %, network, and disk I/O are deltas averaged over the interval window — a 30 s refresh gives blockier sparklines and smooths over momentary spikes. CPU and GPU temperature alerts also fire at most once per tick, so a 30 s refresh means thermal notifications can be delayed up to 30 seconds.
+
+**Why 3 s is the floor:** below that, the applet's own subprocess spawns (nvidia-smi, df) and UI repaints start to show up in the very CPU and I/O metrics it's measuring — the observer affects the observed. **Why 5 s is the default:** compromise between graph precision (short enough to catch meaningful spikes) and overhead (long enough that YASM's own cost is lost in the noise). Push it to 15–30 s on laptops if you want to minimise wakeups and save battery.
 
 ### Battery log
 
@@ -73,7 +96,7 @@ No other data is written to disk.
 ## Requirements
 
 - Cinnamon 6.0+
-- `nvtop` (optional, for GPU metrics — provides the richest data across all GPU vendors)
+- `nvidia-smi` (optional, for NVIDIA GPU metrics; ships with the proprietary NVIDIA driver)
 - Intel RAPL access (optional, for accurate CPU power on AC): run *Enable RAPL* from applet settings
 
 ## Installation
