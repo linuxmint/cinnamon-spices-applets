@@ -1,0 +1,101 @@
+.metro-box { padding: 12px 0 12px 12px; spacing: 12px; }
+.metro-rail { spacing: 2px; }
+.metro-rail-btn { padding: 10px; border-radius: 0; }
+.metro-rail-btn:hover, .metro-rail-btn:focus { background-color: rgba(128,128,128,0.25); }
+.metro-rail-avatar { padding: 3px; border: 2px solid rgba(128,128,128,1); }
+
+.metro-header { padding-left: 14px; padding-bottom: 8px; }
+.metro-title { font-size: 20pt; font-weight: bold; }
+.metro-user { font-size: 9pt; }
+.metro-bottom { padding-top: 10px; padding-right: 12px; }
+.metro-search { border-radius: 0; padding: 6px 10px; border: 2px solid rgba(128,128,128,0.5); }
+.metro-search:focus { border: 2px solid rgba(128,128,128,0.9); }
+
+.metro-avatar { border: 3px solid rgba(128,128,128,1); background-color: rgba(128,128,128,0.5); }
+
+.metro-group { padding: 10px 6px 3px 6px; font-size: 10pt; color: rgba(128,128,128,1); }
+.metro-group:hover, .metro-group:focus { background-color: rgba(128,128,128,0.25); }
+
+.metro-tile { margin: 3px; border-radius: 0; border: 2px solid transparent; color: white; }
+.metro-tile:hover, .metro-tile:focus { border: 2px solid rgba(255,255,255,0.85); }
+.metro-tile:active { border: 2px solid rgba(255,255,255,0.4); }
+.metro-tile-box { padding: 8px; spacing: 4px; }
+.metro-tile-label { font-size: 9pt; color: white; }
+
+.metro-list-item { padding: 6px 10px; border-radius: 0; }
+.metro-list-item:hover, .metro-list-item:focus { background-color: rgba(128,128,128,0.25); }
+.metro-list-label { padding-left: 10px; }
+.metro-list-sub { font-size: 8pt; color: rgba(128,128,128,1); }
+.metro-list-pin { font-size: 9pt; padding-left: 8px; }
+.metro-section { font-size: 10pt; font-weight: bold; padding: 12px 10px 4px 10px; }
+
+.metro-ctx { min-width: 210px; border-radius: 0; padding: 4px; }
+.metro-ctx-item { padding: 8px 12px; border-radius: 0; }
+.metro-hint { font-size: 9pt; padding: 12px 4px; color: rgba(128,128,128,1); }
+
+.metro-swatches { padding: 4px 10px 8px 10px; }
+.metro-swatch-row { spacing: 6px; padding-bottom: 6px; }
+.metro-swatch { width: 22px; height: 22px; border: 2px solid transparent; border-radius: 0; }
+.metro-swatch:hover, .metro-swatch:focus { border: 2px solid rgba(128,128,128,1); }
+.metro-ctx-title { font-size: 9pt; padding: 8px 12px 0 12px; color: rgba(128,128,128,1); }
+
+.metro-mid { spacing: 10px; }
+
+/* ---- estilos clássicos ---- */
+.metro-classic { padding: 0; }
+.metro-crow { padding: 8px 12px; border-radius: 0; }
+.metro-crow-label { padding-left: 14px; }
+.metro-crow-arrow { padding-right: 6px; font-size: 11pt; }
+.metro-crow-right { padding: 9px 22px; border-radius: 0; }
+.metro-chead { padding: 18px 20px 10px 20px; spacing: 12px; }
+.metro-cavatar { border: 3px solid #ffffff; }
+.metro-cname { font-size: 14pt; font-weight: bold; }
+.metro-cpower { padding: 12px 22px 18px 22px; spacing: 2px; }
+.metro-banner { }
+
+/* ---- janela de escolha do estilo ---- */
+.metro-picker-title { font-size: 16pt; font-weight: bold; padding-bottom: 14px; }
+.metro-picker-row { spacing: 10px; }
+.metro-picker-card { padding: 10px; border-radius: 0; }
+.metro-picker-name { font-weight: bold; }
+.metro-picker-sub { font-size: 9pt; color: rgba(128,128,128,1); padding-bottom: 8px; }
+
+/* ---- botão de aparência e janela "Aparência do menu" ---- */
+.metro-skin-btn { padding: 0 10px; margin-left: 6px; border-radius: 0; }
+.metro-skin-btn:hover, .metro-skin-btn:focus { background-color: rgba(128,128,128,0.25); }
+.metro-picker-title2 { font-weight: bold; padding: 14px 0 6px 0; }
+.metro-picker-chip { padding: 8px 10px; border-radius: 0; }
+.metro-picker-samples { padding-bottom: 6px; }
+
+.metro-cfly { border-left: 1px solid rgba(128,128,128,0.35); }
+
+
+/* ---------- modo Windows 8.1 (tela cheia) ---------- */
+.metro-full-menu { border-radius: 0; padding: 0; margin: 0; border-width: 0; box-shadow: none; -arrow-border-radius: 0; -arrow-border-width: 0; -arrow-rise: 0; -arrow-base: 0; -boxpointer-gap: 0; }
+.metro-full-top { padding: 22px 56px 8px 56px; spacing: 12px; }
+.metro-full-title { font-size: 26pt; font-weight: 300; }
+.metro-full-btn { width: 36px; height: 36px; border-radius: 18px; background-color: rgba(255,255,255,0.12); }
+.metro-full-btn:hover, .metro-full-btn:focus { background-color: rgba(255,255,255,0.26); }
+.metro-full-user { padding: 2px 10px; border-radius: 22px; }
+.metro-full-user:hover, .metro-full-user:focus { background-color: rgba(255,255,255,0.18); }
+.metro-full-scroll { padding-left: 56px; }
+.metro-full-tiles { padding: 4px 0; }
+.metro-full-bottom { padding: 10px 56px; }
+
+/* ---------- modo Windows 11 ---------- */
+.metro-w11-menu { border-radius: 10px; }
+.metro-w11-search { padding: 18px 24px 8px 24px; }
+.metro-w11-body { padding: 4px 24px 12px 24px; }
+.metro-w11-head { padding: 12px 4px 6px 4px; }
+.metro-w11-title { font-weight: bold; font-size: 11pt; }
+.metro-w11-link { padding: 3px 10px; border-radius: 5px; font-size: 9pt; }
+.metro-w11-link:hover, .metro-w11-link:focus { background-color: rgba(128,128,128,0.25); }
+.metro-w11-cell { width: 92px; padding: 8px 2px; border-radius: 6px; }
+.metro-w11-cell:hover, .metro-w11-cell:focus { background-color: rgba(128,128,128,0.25); }
+.metro-w11-rec { padding: 6px 8px; border-radius: 6px; }
+.metro-w11-rec:hover, .metro-w11-rec:focus { background-color: rgba(128,128,128,0.25); }
+.metro-w11-bar { padding: 10px 18px; spacing: 6px; background-color: rgba(128,128,128,0.14); }
+.metro-w11-user { padding: 4px 10px; border-radius: 6px; }
+.metro-w11-user:hover, .metro-w11-user:focus { background-color: rgba(128,128,128,0.25); }
+.metro-w11-btn { width: 34px; height: 34px; border-radius: 6px; }
+.metro-w11-btn:hover, .metro-w11-btn:focus { background-color: rgba(128,128,128,0.25); }
