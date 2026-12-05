@@ -1,4 +1,4 @@
-# Contributing <!-- omit in toc -->
+# Contributing
 
 <!-- TOC -->
 
@@ -88,6 +88,7 @@
 - `scripts`: development tools
 - `assets`: source files of published resources
 - `patches`: fixes to dependencies
+- `doc`: design and integration rationale
 
 ### 3.2. Imports
 
@@ -125,33 +126,33 @@
 
 ### 5.2. Manual
 
-Check the `*.test.js` files in the `_platform` folder and run them manually according to the instructions in their header comments.
+Check the `*.test.js` files in the [`_platform`](./src/_platform) folder and run them manually according to the instructions in their header comments.
 
 ## 6. Submitting
 
 Before any pull request:
 - `pnpm all` formats, builds, updates the translation files and tests in one go.
   - Every test must pass.
-- If any `_platform` module has been modified, its manual tests must be performed again carefully.
-- The changes have to be documented as a new version in `CHANGELOG.md`.
-  - The version number has to be modified in `files/auto-dark-light@gihaume/metadata.json` accordingly.
+- If any [`_platform`](./src/_platform) module has been modified, its manual tests must be performed again carefully.
+- The changes have to be documented as a new version in [`CHANGELOG.md`](./CHANGELOG.md).
+  - The version number has to be modified in [`files/auto-dark-light@gihaume/metadata.json`](./files/auto-dark-light@gihaume/metadata.json) accordingly.
   - Right after opening the pull request, a follow-up commit has to link it in the version heading.
 
 ## 7. Dependencies
 
 ### 7.1. npm packages
 
-The versions are defined in `package.json`. They are carefully updated manually. This can be assisted using the Dependi VS Code extension.
+The versions are defined in [`package.json`](./package.json). They are carefully updated manually. This can be assisted using the Dependi VS Code extension.
 
 Most versions are pinned to a specific value and not meant to be updatable automatically with such flags as `^`, especially non typing-only dependencies.
 
-Runtime dependencies (`dependencies` in `package.json`) are bundled into `_applet.js` by Rollup on each build, as configured in [`rollup.config.ts`](./rollup.config.ts).
+Runtime dependencies (`dependencies` in [`package.json`](./package.json)) are bundled into `_applet.js` by Rollup on each build, as configured in [`rollup.config.ts`](./rollup.config.ts).
 
 Some dependencies are patched, as listed in `patchedDependencies` of [`pnpm-workspace.yaml`](./pnpm-workspace.yaml), with their diffs in [`patches/`](./patches). A patch only applies to an exact version, so bumping requires porting it to the new version with `pnpm patch` and `pnpm patch-commit`.
 
 ### 7.2. Node.js
 
-Its version and executable are fully managed by pnpm, as set in `package.json`. The chosen version is the most current LTS stated on the [Node.js website](https://nodejs.org). It can be updated automatically with `pnpm update:node`.
+Its version and executable are fully managed by pnpm, as set in [`package.json`](./package.json). The chosen version is the most current LTS stated on the [Node.js website](https://nodejs.org). It can be updated automatically with `pnpm update:node`.
 
 ### 7.3. tzdata
 

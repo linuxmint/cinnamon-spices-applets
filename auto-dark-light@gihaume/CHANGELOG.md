@@ -33,14 +33,6 @@ Extensive rewrite for better maintainability and feature support.
 - Time zone coordinates local database to be the same as the ones used by Cinnamon Settings Daemon's Night Light (`tzdata`).
   - Note that there can still be some difference in the computed twilight times as the calculation is done differently.
 - Improvement of logging and notifications types for better look and behavior.
-- Internal:
-  - Layered architecture for better modularity: functional core, reactive shell, decoupled platform, applet-specific wiring at the edge.
-  - Every module reviewed towards simplicity and purity.
-  - Use of TypeScript sources, compiled to JavaScript.
-  - Use of MobX for scalable reactive state propagation.
-  - Use of GJS's native ES modules.
-  - Use of Vitest for unit testing.
-  - Replacement of the C++ wall-clock adjustment listener by Cinnamon's own wall clock module (`CinnamonDesktop.WallClock`).
 
 ### Removed
 
@@ -53,6 +45,17 @@ Extensive rewrite for better maintainability and feature support.
 - Presets and commands to no longer be triggered without an appearance change ([#8153](https://github.com/linuxmint/cinnamon-spices-applets/issues/8153)).
 - Twilight computation to work through polar day and night.
 - Applet to launch when the system's time zone has no known location, such as on a new live session, instead of silently failing ([#7258](https://github.com/linuxmint/cinnamon-spices-applets/issues/7258)).
+
+### Internal
+
+- Layered architecture for better modularity: functional core, reactive shell, decoupled platform, applet-specific wiring at the edge.
+- Review of every module towards simplicity and purity.
+- Use of TypeScript sources, compiled to JavaScript.
+- Use of MobX for scalable reactive state propagation.
+- Use of GJS's native ES modules.
+- Use of Vitest for unit testing.
+- Replacement of the C++ wall-clock adjustment listener by Cinnamon's own wall clock module (`CinnamonDesktop.WallClock`).
+- Documentation of the design and integration rationale.
 
 ## [1.2.6] - 2025-05-18 - [#7257](https://github.com/linuxmint/cinnamon-spices-applets/pull/7257)
 
