@@ -1224,10 +1224,10 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
     */
   populateSettingsUnprotectedSpices(type) {
     if (this.OKtoPopulateSettings[type] != true) return;
+    if (!this._load_cache(type)) return;
     //~ logDebug("populateSettingsUnprotectedSpices("+type+") BEGIN");
     // Prevents multiple access to the json config file of SpiceUpdate@claudiux:
     this.OKtoPopulateSettings[type] = false;
-    this._load_cache(type);
     this.unprotectedList[type] = [];
     this.unprotectedDico[type] = {};
     var unprotectedSpices = null;
@@ -1638,22 +1638,30 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
   }
 
   _load_cache(type) {
+    this.cache[type] = "{}";
     let jsonFileName = CACHE_MAP[type];
     let jsonFile = file_new_for_path(jsonFileName);
-    if (!jsonFile.query_exists(null)) {
-      let jsonDirName = CACHE_DIR + "/" + this._get_singular_type(type);
-      mkdir_with_parents(jsonDirName, 0o755);
-      file_set_contents(jsonFileName, "{}");
-    }
+    let ready = false;
     if (jsonFile.query_exists(null)) {
-      //~ this.oldCache[type] = this.cache[type];
-      let contents = file_get_contents(jsonFileName)[1];
-      this.cache[type] = to_string(contents);
-      free(contents);
-    } else {
-      this.cache[type] = "{}";
+      try {
+        let contents = file_get_contents(jsonFileName)[1];
+        let data = to_string(contents);
+        free(contents);
+        let catalogue = JSON.parse(data);
+        if (
+          catalogue !== null &&
+          typeof catalogue === "object" &&
+          !Array.isArray(catalogue) &&
+          Object.keys(catalogue).length > 0
+        ) {
+          this.cache[type] = data;
+          ready = true;
+        }
+      } catch (e) {
+      }
     }
     jsonFile = null;
+    return ready;
   } // End of _load_cache
 
   _is_in_cache(type, uuid) {
