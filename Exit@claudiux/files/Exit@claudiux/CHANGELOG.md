@@ -1,3 +1,9 @@
+### v1.10.0~20261205
+* Replaces each symbolic icon with an XSI icon, when available.
+* Replaces "Power Off" with "Shut Down".
+* Fixes [#9383](https://github.com/linuxmint/cinnamon-spices-applets/issues/9383)
+* Fixes [#9384](https://github.com/linuxmint/cinnamon-spices-applets/issues/9384)
+
 ###  v1.9.0~20261127
 * Change Suspend and Hibernate icons.
 * Fixes [#9365](https://github.com/linuxmint/cinnamon-spices-applets/issues/9365)
