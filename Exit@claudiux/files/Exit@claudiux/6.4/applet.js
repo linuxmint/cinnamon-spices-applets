@@ -433,9 +433,11 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                 if (this.sepScreenOnOff) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature"), "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature"), "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature"), "xsi-dialog-password-symbolic", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature") + "\n" + this.kbWakeUpMonitorWithLock.split("::")[0], "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature") + "\n" + this.kbWakeUpMonitorWithLock.split("::")[0], "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature") + "\n" + this.kbWakeUpMonitorWithLock.split("::")[0], "xsi-dialog-password-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     if (this.screenStatus == undefined || this.screenStatus == "on")
