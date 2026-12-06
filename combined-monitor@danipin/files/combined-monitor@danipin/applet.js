@@ -20,6 +20,25 @@ const PROC_STAT = "/proc/stat";
 const PROC_MEM = "/proc/meminfo";
 const SYS_THERMAL = "/sys/class/thermal"; 
 const SYS_HWMON = "/sys/class/hwmon";    
+const PROC_NET = "/proc/net/dev";
+const PROC_DISK = "/proc/diskstats";
+const PROC_LOAD = "/proc/loadavg";
+const SYS_VIRTUAL_NET = "/sys/devices/virtual/net"; // lo, bridges, tunnels, VPNs, veth...: not counted
+const SYS_DRM = "/sys/class/drm";
+// Whole disks only (partitions would count the same bytes twice)
+const DISK_RE = /^(sd[a-z]+|vd[a-z]+|xvd[a-z]+|hd[a-z]+|nvme\d+n\d+|mmcblk\d+)$/;
+const NVIDIA_MIN_INTERVAL_US = 2 * 1000 * 1000; // nvidia-smi is a process start: at most every 2 s
+const VIRTUAL_NET_REFRESH_US = 60 * 1000 * 1000;
+const DECODER = new TextDecoder("utf-8");
+
+// All metrics, in their default order
+const METRICS = ["cpu", "temp", "ram", "swap", "net", "disk", "gpu"];
+// Graph colours of the details in the menu: mid tones, readable on light and dark menus
+const DETAIL_COLORS = {
+    cpu: [0.24, 0.61, 0.91], ram: [0.61, 0.35, 0.82], swap: [0.82, 0.35, 0.56], temp: [0.90, 0.49, 0.13],
+    down: [0.15, 0.68, 0.38], up: [0.24, 0.61, 0.91], read: [0.09, 0.63, 0.52], write: [0.90, 0.49, 0.13],
+    gpu: [0.85, 0.30, 0.30]
+};
 
 // NEW: Predefined list of all configurable keys FOR PROFILE STORAGE
 // Added: *-order keys
@@ -42,14 +61,23 @@ const CONFIGURABLE_KEYS = [
     "swap-display-percentage", "swap-display-mode", "swap-low", "swap-med", 
     "swap-high", "swap-enable-colors", "swap-color-low", "swap-color-med", 
     "swap-color-high", "swap-color-critical",
+    // NET, DISK, GPU
+    "show-net", "net-label-text", "net-symbol", "net-display-mode",
+    "show-disk", "disk-label-text", "disk-symbol", "disk-display-mode",
+    "show-gpu", "gpu-label-text", "gpu-symbol", "gpu-display-percentage", "gpu-source",
+    "gpu-low", "gpu-med", "gpu-high", "gpu-enable-colors",
+    "gpu-color-low", "gpu-color-med", "gpu-color-high", "gpu-color-critical",
     // GENERAL - Order
-    "cpu-order", "temp-order", "ram-order", "swap-order", // NEW: For flexible order
+    "cpu-order", "temp-order", "ram-order", "swap-order", "net-order", "disk-order", "gpu-order",
     // GENERAL - Other
     "enable-separator", "separator-text", "separator-color", 
     "display-percentage",
-    // PROFILE - Profile keys that are used for saving/loading data
-    "profile-1-name", "profile-1-data", "profile-2-name", "profile-2-data",
-    "profile-3-name", "profile-3-data", "profile-message-duration"
+    // GRAPHS AND DETAILS
+    "panel-graph-style", "panel-graph-width", "animate", "animation-duration",
+    "menu-details", "details-on-hover", "history-length", "show-tooltip"
+    // The profile slots themselves are not part of a profile: saving them inside a
+    // profile made each save contain all earlier ones, and loading one restored
+    // old copies of the other slots.
 ];
 
 
@@ -74,6 +102,8 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         this.menuManager = new PopupMenu.PopupMenuManager(this);
         this.menu = new Applet.AppletPopupMenu(this, orientation);
         this.menuManager.addMenu(this.menu);
+        this._menuOpen = false;
+        this._cmPanelHeight = panelHeight;
 
         // --- Standard Settings (Defaults) ---
         this.updateInterval = 300000; 
@@ -148,6 +178,42 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         this.tempOrder = 2; 
         this.ramOrder = 3; 
         this.swapOrder = 4;
+        this.netOrder = 5;
+        this.diskOrder = 6;
+        this.gpuOrder = 7;
+
+        // NET, DISK, GPU (off by default)
+        this.showNet = false;
+        this.netLabel = "NET";
+        this.netSymbol = "";
+        this.netDisplayMode = 0; // 0=Down and up, 1=Down, 2=Up, 3=Total
+        this.showDisk = false;
+        this.diskLabel = "DISK";
+        this.diskSymbol = "";
+        this.diskDisplayMode = 0; // 0=Read and write, 1=Total
+        this.showGpu = false;
+        this.gpuLabel = "GPU";
+        this.gpuSymbol = "";
+        this.gpuDisplayPercentage = true;
+        this.gpuSource = 0; // 0=Auto, 1=Kernel (sysfs), 2=nvidia-smi
+        this.gpuLow = 50;
+        this.gpuMed = 75;
+        this.gpuHigh = 85;
+        this.gpuColorsEnabled = true;
+        this.gpuColorLow = "#ffffff";
+        this.gpuColorMed = "#ffff00";
+        this.gpuColorHigh = "#FFA500";
+        this.gpuColorCritical = "#FF4500";
+
+        // Graphs and details
+        this.panelGraphStyle = 0; // 0=Numbers only, 1=Numbers and level bars, 2=Numbers and history graphs
+        this.panelGraphWidth = 36;
+        this.animate = true;
+        this.animationDuration = 450;
+        this.menuDetails = true;
+        this.detailsOnHover = false;
+        this.historyLength = 120;
+        this.showTooltip = true;
         
         this.enableSeparator = true;
         this.separatorText = "|";
@@ -179,9 +245,48 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         this._ramActor = null;
         this._swapActor = null;
         this._tempActor = null; 
+        this._netActor = null;
+        this._diskActor = null;
+        this._gpuActor = null;
+
+        // Readings: the latest values (this._data) and a history per series
+        this._data = null;
+        this._history = { cpu: [], ram: [], swap: [], temp: [], down: [], up: [], read: [], write: [], gpu: [] };
+        this._prevCores = [];
+        this._prevNet = null;
+        this._prevDisk = null;
+        this._virtualNet = null; // Set of virtual interface names, refreshed now and then
+        this._virtualNetTime = 0;
+        this._gpuPaths = null; // sysfs gpu_busy_percent files, found once
+        this._gpuSearching = false;
+        this._nvidiaSmi = GLib.find_program_in_path("nvidia-smi");
+        this._nvidia = null; // Latest nvidia-smi reading
+        this._nvidiaBusy = false;
+        this._nvidiaTime = 0;
+        this._tickBusy = false;
+        this._destroyed = false;
+        this._cancellable = new Gio.Cancellable();
+
+        // Eased movement of bars and graphs: every reading starts one transition
+        this._levels = {}; // series -> { from, to } (0..1 of the graph height)
+        this._animStart = 0;
+        this._animProgress = 1;
+        this._animId = 0;
+        this._panelAreas = [];
+        this._detailAreas = [];
+        this._hoverOpenId = 0;
+        this._hoverCloseId = 0;
+        this._hoverOpened = false;
+        this._signals = [];
 
         this._buildUI(); 
         this._bindSettings();
+        this._connect(this.menu, 'open-state-changed', this._onMenuOpenChanged.bind(this));
+        this._connect(this.actor, 'enter-event', this._onEnter.bind(this));
+        this._connect(this.actor, 'leave-event', this._onLeave.bind(this));
+        this._connect(this.menu.actor, 'enter-event', this._onEnter.bind(this));
+        this._connect(this.menu.actor, 'leave-event', this._onLeave.bind(this));
+        this._applyGraphSettings();
         this._start();
     }
     
@@ -227,12 +332,10 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         if (this._isSettingsLoading) return;
         this._clearProfileMessage(); 
         
-        const metricKeys = {
-            'cpu': { prop: 'cpuOrder', setting: 'cpu-order' },
-            'temp': { prop: 'tempOrder', setting: 'temp-order' },
-            'ram': { prop: 'ramOrder', setting: 'ram-order' },
-            'swap': { prop: 'swapOrder', setting: 'swap-order' }
-        };
+        const metricKeys = {};
+        for (const m of METRICS) {
+            metricKeys[m] = { prop: m + 'Order', setting: m + '-order' };
+        }
         
         // The new value the user just set (already stored in this.cpuOrder etc.)
         const newOrderValue = this[metricKeys[changingMetric].prop]; 
@@ -251,7 +354,7 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         }
 
         // 2. Find the gap (the position 1-4 that is now missing)
-        const maxPos = 4;
+        const maxPos = METRICS.length;
         let missingOrder = -1;
         for (let i = 1; i <= maxPos; i++) {
             if (!positionsUsed.has(i)) {
@@ -322,6 +425,12 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
     _buildPopupMenu() {
         try {
             this.menu.removeAll();
+            this._detailAreas = [];
+            this._details = null;
+            if (this.menuDetails) {
+                this._buildDetails();
+                this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+            }
 
             // 1. Separator Presets
             const sepSection = new PopupMenu.PopupSubMenuMenuItem(_("Separator"));
@@ -534,6 +643,796 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         }
     }
 
+    // ============================================================
+    // READINGS (asynchronous, off Cinnamon's main loop)
+    // ============================================================
+
+    /**
+     * Reads a whole file without blocking Cinnamon.
+     * @returns {Promise<string|null>} The text, or null if it cannot be read.
+     */
+    _readFile(path) {
+        return new Promise(resolve => {
+            try {
+                Gio.File.new_for_path(path).load_contents_async(this._cancellable, (file, res) => {
+                    try {
+                        const [, bytes] = file.load_contents_finish(res);
+                        resolve(DECODER.decode(bytes));
+                    } catch (e) {
+                        resolve(null);
+                    }
+                });
+            } catch (e) {
+                resolve(null);
+            }
+        });
+    }
+
+    /**
+     * Lists the names in a directory without blocking Cinnamon.
+     * @returns {Promise<string[]>} The names (empty on error).
+     */
+    _listDirAsync(path) {
+        return new Promise(resolve => {
+            const names = [];
+            try {
+                Gio.File.new_for_path(path).enumerate_children_async('standard::name', Gio.FileQueryInfoFlags.NONE,
+                    GLib.PRIORITY_LOW, this._cancellable, (dir, res) => {
+                        let en;
+                        try {
+                            en = dir.enumerate_children_finish(res);
+                        } catch (e) {
+                            resolve(names);
+                            return;
+                        }
+                        const next = () => {
+                            en.next_files_async(64, GLib.PRIORITY_LOW, this._cancellable, (e2, res2) => {
+                                let infos = [];
+                                try { infos = en.next_files_finish(res2); } catch (e) {}
+                                if (infos.length === 0) {
+                                    en.close_async(GLib.PRIORITY_LOW, null, null);
+                                    resolve(names);
+                                    return;
+                                }
+                                for (const info of infos) names.push(info.get_name());
+                                next();
+                            });
+                        };
+                        next();
+                    });
+            } catch (e) {
+                resolve(names);
+            }
+        });
+    }
+
+    /** True when a reading is shown in the panel, the menu or the tooltip. */
+    _wanted(metric) {
+        const shown = {
+            cpu: this.showCpu, temp: this.showTemp, ram: this.showRam, swap: this.showSwap,
+            net: this.showNet, disk: this.showDisk, gpu: this.showGpu
+        }[metric];
+        if (shown) return true;
+        if (metric === 'temp') return this._menuOpen; // The sensor search is the one costly read
+        if (metric === 'gpu') return this._menuOpen && this.menuDetails;
+        return this.menuDetails || this.showTooltip;
+    }
+
+    /**
+     * One update: reads what is needed, all files at once, then shows it.
+     */
+    _tick() {
+        if (this._tickBusy || this._destroyed || !this.settings) return;
+        if (this._isMessageActive) return;
+        this._tickBusy = true;
+
+        const now = GLib.get_monotonic_time();
+        const wantNet = this._wanted('net');
+        const wantDisk = this._wanted('disk');
+        const wantGpu = this._wanted('gpu');
+        const wantDetails = this.menuDetails || this.showTooltip;
+
+        if (wantNet && (this._virtualNet === null || now - this._virtualNetTime > VIRTUAL_NET_REFRESH_US)) {
+            this._virtualNetTime = now;
+            this._listDirAsync(SYS_VIRTUAL_NET).then(names => { this._virtualNet = new Set(names); });
+        }
+
+        let gpuReads = null;
+        if (wantGpu) {
+            const useSysfs = this.gpuSource !== 2;
+            if (useSysfs && this._gpuPaths === null) this._findGpus();
+            if (useSysfs && this._gpuPaths && this._gpuPaths.length > 0) {
+                const g = this._gpuPaths[0];
+                gpuReads = Promise.all([this._readFile(g.busy),
+                    g.vramUsed ? this._readFile(g.vramUsed) : null,
+                    g.vramTotal ? this._readFile(g.vramTotal) : null]);
+            } else if (this.gpuSource === 2 || (this.gpuSource === 0 && this._gpuPaths !== null)) {
+                this._pollNvidia(now);
+            }
+        }
+
+        Promise.all([
+            this._readFile(PROC_STAT),
+            this._readFile(PROC_MEM),
+            wantNet ? this._readFile(PROC_NET) : null,
+            wantDisk ? this._readFile(PROC_DISK) : null,
+            wantDetails ? this._readFile(PROC_LOAD) : null,
+            gpuReads
+        ]).then(([stat, mem, net, disk, load, gpu]) => {
+            if (this._destroyed) return;
+            this._collect(now, stat, mem, net, disk, load, gpu, wantGpu);
+        }).catch(e => {
+            global.logError("CombinedMonitor: update failed: " + e);
+        }).finally(() => {
+            this._tickBusy = false;
+        });
+    }
+
+    /** Finds the kernel's GPU load files (amdgpu, some Intel drivers) once. */
+    _findGpus() {
+        if (this._gpuSearching) return;
+        this._gpuSearching = true;
+        this._listDirAsync(SYS_DRM).then(names => {
+            const cards = names.filter(n => /^card\d+$/.test(n)).sort();
+            return Promise.all(cards.map(card => {
+                const dev = `${SYS_DRM}/${card}/device`;
+                return Promise.all([this._readFile(dev + '/gpu_busy_percent'),
+                    this._readFile(dev + '/mem_info_vram_used'), this._readFile(dev + '/mem_info_vram_total')])
+                    .then(([busy, used, total]) => busy === null ? null : {
+                        card,
+                        busy: dev + '/gpu_busy_percent',
+                        vramUsed: used !== null ? dev + '/mem_info_vram_used' : null,
+                        vramTotal: total !== null ? dev + '/mem_info_vram_total' : null
+                    });
+            }));
+        }).then(found => {
+            if (this._destroyed) return;
+            this._gpuPaths = found.filter(g => g !== null);
+            this._gpuSearching = false;
+        }).catch(() => {
+            this._gpuPaths = [];
+            this._gpuSearching = false;
+        });
+    }
+
+    /** Asks nvidia-smi (if installed) for the GPU load, at most every 2 s. */
+    _pollNvidia(now) {
+        if (!this._nvidiaSmi || this._nvidiaBusy || now - this._nvidiaTime < NVIDIA_MIN_INTERVAL_US) return;
+        this._nvidiaBusy = true;
+        this._nvidiaTime = now;
+        try {
+            const proc = Gio.Subprocess.new([this._nvidiaSmi,
+                '--query-gpu=utilization.gpu,temperature.gpu,memory.used,memory.total,name',
+                '--format=csv,noheader,nounits'],
+                Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE);
+            proc.communicate_utf8_async(null, this._cancellable, (p, res) => {
+                try {
+                    const [, out] = p.communicate_utf8_finish(res);
+                    const f = (out || '').split('\n')[0].split(',').map(x => x.trim());
+                    const busy = parseInt(f[0]);
+                    this._nvidia = isNaN(busy) ? null : {
+                        busy, temp: parseInt(f[1]), vramUsed: parseFloat(f[2]) * 1048576,
+                        vramTotal: parseFloat(f[3]) * 1048576, name: f[4] || ''
+                    };
+                } catch (e) {
+                    this._nvidia = null;
+                }
+                this._nvidiaBusy = false;
+            });
+        } catch (e) {
+            this._nvidiaBusy = false;
+            this._nvidiaSmi = null; // Cannot run it: stop trying
+        }
+    }
+
+    /**
+     * Turns the file contents into readings, keeps the history and shows the result.
+     */
+    _collect(now, stat, mem, net, disk, load, gpu, wantGpu) {
+        const d = {
+            cpu: -1, cores: [], memPercent: 0, swapPercent: 0, memUsedKB: 0, memTotalKB: 0,
+            swapUsedKB: 0, swapTotalKB: 0, temp: -1, down: -1, up: -1, read: -1, write: -1,
+            gpu: -1, gpuInfo: null, load: null
+        };
+
+        if (stat !== null) this._parseCPU(stat, d);
+        if (mem !== null) Object.assign(d, this._parseMem(mem));
+        if (net !== null) this._parseNet(net, now, d);
+        if (disk !== null) this._parseDisk(disk, now, d);
+        if (load !== null) d.load = load.trim().split(/\s+/).slice(0, 3).join(' ');
+        if (this._wanted('temp')) d.temp = this._getTempData();
+
+        if (wantGpu) {
+            if (gpu && gpu[0] !== null) {
+                d.gpu = parseInt(gpu[0]);
+                if (isNaN(d.gpu)) d.gpu = -1;
+                d.gpuInfo = {
+                    vramUsed: gpu[1] !== null ? parseInt(gpu[1]) : null,
+                    vramTotal: gpu[2] !== null ? parseInt(gpu[2]) : null
+                };
+            } else if (this._nvidia && (this.gpuSource === 2 || (this._gpuPaths && this._gpuPaths.length === 0))) {
+                d.gpu = this._nvidia.busy;
+                d.gpuInfo = this._nvidia;
+            }
+        }
+
+        this._data = d;
+        const max = Math.max(10, this.historyLength);
+        const push = (key, v) => {
+            const h = this._history[key];
+            h.push(v);
+            while (h.length > max) h.shift();
+        };
+        push('cpu', Math.max(0, d.cpu));
+        push('ram', d.memPercent);
+        push('swap', d.swapPercent);
+        if (d.temp > 0 || this._history.temp.length > 0) push('temp', Math.max(0, d.temp));
+        if (d.down >= 0) { push('down', d.down); push('up', d.up); }
+        if (d.read >= 0) { push('read', d.read); push('write', d.write); }
+        if (d.gpu >= 0) push('gpu', d.gpu);
+
+        this._beginTransition();
+        this._updateNow();
+        this._updateTooltip();
+        if (this._menuOpen) this._updateDetails();
+    }
+
+    /** CPU load in % from /proc/stat, overall and per core. */
+    _parseCPU(text, d) {
+        const lines = text.split('\n');
+        const cores = [];
+        for (const line of lines) {
+            if (!line.startsWith('cpu')) break;
+            const parts = line.trim().split(/\s+/);
+            const nums = parts.slice(1).map(x => parseInt(x) || 0);
+            // parts[3] is idle, the rest is busy (total - idle)
+            const idle = nums[3];
+            const total = nums.reduce((a, b) => a + b, 0);
+            if (parts[0] === 'cpu') {
+                if (this._prevTotal === 0 && total > 0) {
+                    d.cpu = 0; // Show 0% until the second measurement
+                } else if (total > this._prevTotal) {
+                    const totalDiff = total - this._prevTotal;
+                    const idleDiff = idle - this._prevIdle;
+                    d.cpu = Math.round((totalDiff - idleDiff) / totalDiff * 100);
+                } else {
+                    d.cpu = this._data ? this._data.cpu : 0;
+                }
+                this._prevTotal = total;
+                this._prevIdle = idle;
+            } else {
+                const i = cores.length;
+                const prev = this._prevCores[i];
+                let load = 0;
+                if (prev && total > prev.total) {
+                    load = Math.round(((total - prev.total) - (idle - prev.idle)) / (total - prev.total) * 100);
+                }
+                this._prevCores[i] = { total, idle };
+                cores.push(Math.max(0, Math.min(100, load)));
+            }
+        }
+        d.cores = cores;
+    }
+
+    /** RAM and SWAP usage from /proc/meminfo. */
+    _parseMem(text) {
+        let memTotal = 0;
+        let memAvailable = 0;
+        let swapTotal = 0;
+        let swapFree = 0;
+        for (const line of text.split('\n')) {
+            if (line.startsWith("MemTotal:")) {
+                memTotal = parseInt(line.split(/\s+/)[1]) || 0;
+            } else if (line.startsWith("MemAvailable:")) {
+                memAvailable = parseInt(line.split(/\s+/)[1]) || 0;
+            } else if (line.startsWith("SwapTotal:")) {
+                swapTotal = parseInt(line.split(/\s+/)[1]) || 0;
+            } else if (line.startsWith("SwapFree:")) {
+                swapFree = parseInt(line.split(/\s+/)[1]) || 0;
+            }
+        }
+        const memUsed = memTotal - memAvailable;
+        const swapPercent = swapTotal ? Math.round(((swapTotal - swapFree) / swapTotal) * 100) : 0;
+        const memPercent = memTotal ? Math.round((memUsed / memTotal) * 100) : 0;
+        this._lastSwapPercent = swapPercent;
+        return {
+            memPercent, swapPercent,
+            memUsedKB: memUsed, memTotalKB: memTotal,
+            swapUsedKB: swapTotal - swapFree, swapTotalKB: swapTotal
+        };
+    }
+
+    /** Network bytes per second, summed over the real (not virtual) interfaces. */
+    _parseNet(text, now, d) {
+        let rx = 0;
+        let tx = 0;
+        const virtual = this._virtualNet || new Set(['lo']);
+        for (const line of text.split('\n').slice(2)) {
+            const colon = line.indexOf(':');
+            if (colon < 0) continue;
+            const name = line.slice(0, colon).trim();
+            if (virtual.has(name)) continue;
+            const f = line.slice(colon + 1).trim().split(/\s+/);
+            rx += parseInt(f[0]) || 0;
+            tx += parseInt(f[8]) || 0;
+        }
+        const prev = this._prevNet;
+        this._prevNet = { rx, tx, now };
+        if (prev && now > prev.now) {
+            const dt = (now - prev.now) / 1e6;
+            d.down = Math.max(0, (rx - prev.rx) / dt);
+            d.up = Math.max(0, (tx - prev.tx) / dt);
+        }
+    }
+
+    /** Disk bytes per second, summed over whole disks. */
+    _parseDisk(text, now, d) {
+        let rd = 0;
+        let wr = 0;
+        for (const line of text.split('\n')) {
+            const f = line.trim().split(/\s+/);
+            if (f.length < 10 || !DISK_RE.test(f[2])) continue;
+            rd += (parseInt(f[5]) || 0) * 512;
+            wr += (parseInt(f[9]) || 0) * 512;
+        }
+        const prev = this._prevDisk;
+        this._prevDisk = { rd, wr, now };
+        if (prev && now > prev.now) {
+            const dt = (now - prev.now) / 1e6;
+            d.read = Math.max(0, (rd - prev.rd) / dt);
+            d.write = Math.max(0, (wr - prev.wr) / dt);
+        }
+    }
+
+    // ============================================================
+    // EASED MOVEMENT
+    // ============================================================
+
+    /** The values the bars and graphs move to after a new reading. */
+    _targets() {
+        const d = this._data;
+        const t = {
+            cpu: Math.max(0, d.cpu), ram: d.memPercent, swap: d.swapPercent, temp: Math.max(0, d.temp),
+            gpu: Math.max(0, d.gpu), down: Math.max(0, d.down), up: Math.max(0, d.up),
+            read: Math.max(0, d.read), write: Math.max(0, d.write)
+        };
+        d.cores.forEach((v, i) => { t['core' + i] = v; });
+        // Graph scales for rates: they glide too, so a spike does not make the graph jump
+        const panelSamples = Math.ceil(this.panelGraphWidth / 3) + 2;
+        t['scale:net'] = this._rateScale(['down', 'up'], 0);
+        t['scale:disk'] = this._rateScale(['read', 'write'], 0);
+        t['pscale:net'] = this._rateScale(['down', 'up'], panelSamples);
+        t['pscale:disk'] = this._rateScale(['read', 'write'], panelSamples);
+        return t;
+    }
+
+    _rateScale(keys, last) {
+        let m = 64 * 1024; // Never less than 64 KiB/s full scale: idle noise stays flat
+        for (const k of keys) {
+            const h = this._history[k];
+            for (let i = last ? Math.max(0, h.length - last) : 0; i < h.length; i++) m = Math.max(m, h[i]);
+        }
+        return m * 1.15;
+    }
+
+    _beginTransition() {
+        const targets = this._targets();
+        for (const key in targets) {
+            const from = this._levels[key] ? this._level(key) : targets[key];
+            this._levels[key] = { from, to: targets[key] };
+        }
+        if (!this.animate || this.animationDuration <= 0) {
+            this._animProgress = 1;
+            this._repaintAll();
+            return;
+        }
+        this._animStart = GLib.get_monotonic_time();
+        this._animProgress = 0;
+        if (!this._animId) {
+            this._animId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 16, () => {
+                const p = (GLib.get_monotonic_time() - this._animStart) / (this.animationDuration * 1000);
+                this._animProgress = Math.min(1, p);
+                this._repaintAll();
+                if (this._animProgress >= 1) {
+                    this._animId = 0;
+                    return GLib.SOURCE_REMOVE;
+                }
+                return GLib.SOURCE_CONTINUE;
+            });
+        }
+        this._repaintAll();
+    }
+
+    /** Ease-out cubic: quick start, gentle stop. */
+    _eased() {
+        const p = this._animProgress;
+        return 1 - Math.pow(1 - p, 3);
+    }
+
+    _level(key) {
+        const l = this._levels[key];
+        if (!l) return 0;
+        return l.from + (l.to - l.from) * this._eased();
+    }
+
+    _repaintAll() {
+        for (const a of this._panelAreas) {
+            if (a.visible && a.get_parent() && a.get_parent().visible) a.queue_repaint();
+        }
+        if (this._menuOpen) {
+            for (const a of this._detailAreas) {
+                if (a.visible) a.queue_repaint();
+            }
+        }
+    }
+
+    // ============================================================
+    // DRAWING
+    // ============================================================
+
+    /** "#rgb", "#rrggbb", "rgb(r,g,b)" or "rgba(r,g,b,a)" to [r, g, b] in 0..1. */
+    _parseColor(str, fallback) {
+        try {
+            const s = String(str).trim();
+            let m = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+            if (m) {
+                let h = m[1];
+                if (h.length === 3) h = h.split('').map(c => c + c).join('');
+                return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255);
+            }
+            m = s.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i);
+            if (m) return [m[1], m[2], m[3]].map(v => Math.min(255, parseFloat(v)) / 255);
+        } catch (e) {}
+        return fallback;
+    }
+
+    /** The theme's text colour where the area is drawn. */
+    _fgColor(area) {
+        try {
+            const c = area.get_theme_node().get_foreground_color();
+            return [c.red / 255, c.green / 255, c.blue / 255];
+        } catch (e) {
+            return [0.8, 0.8, 0.8];
+        }
+    }
+
+    _paint(area, fn) {
+        const cr = area.get_context();
+        try {
+            const [w, h] = area.get_surface_size();
+            if (w > 0 && h > 0) fn(cr, w, h, this._fgColor(area));
+        } catch (e) {
+            global.logError("CombinedMonitor: drawing failed: " + e);
+        } finally {
+            cr.$dispose();
+        }
+    }
+
+    /** 0..1 of the graph height for a value of a series. */
+    _fraction(key, v, scaleKey) {
+        if (key === 'down' || key === 'up' || key === 'read' || key === 'write') {
+            const s = this._level(scaleKey);
+            return s > 0 ? Math.max(0, Math.min(1, v / s)) : 0;
+        }
+        if (key === 'temp') return Math.max(0, Math.min(1, (v - 20) / 80)); // 20..100 °C
+        return Math.max(0, Math.min(1, v / 100));
+    }
+
+    /**
+     * A history graph that slides one step left while the newest value grows in.
+     * @param {Array} series - [{ key, color, fill }] drawn in this order
+     */
+    _drawHistory(cr, w, h, series, step, scaleKey, lineWidth) {
+        const e = this._eased();
+        for (const s of series) {
+            const hist = this._history[s.key];
+            const n = hist.length;
+            if (n === 0) continue;
+            const count = Math.min(n, Math.ceil(w / step) + 2);
+            const pts = [];
+            for (let k = 0; k < count; k++) {
+                let v = hist[n - 1 - k];
+                if (k === 0 && n > 1) v = hist[n - 2] + (v - hist[n - 2]) * e;
+                const x = w - (k - (1 - e)) * step;
+                const y = h - this._fraction(s.key, v, scaleKey) * (h - lineWidth) - lineWidth / 2;
+                pts.push([x, y]);
+            }
+            const [r, g, b] = s.color;
+            cr.newPath();
+            cr.moveTo(pts[0][0], pts[0][1]);
+            for (let i = 1; i < pts.length; i++) cr.lineTo(pts[i][0], pts[i][1]);
+            if (s.fill) {
+                cr.lineTo(pts[pts.length - 1][0], h);
+                cr.lineTo(pts[0][0], h);
+                cr.closePath();
+                cr.setSourceRGBA(r, g, b, s.fill);
+                cr.fillPreserve();
+                cr.newPath();
+                cr.moveTo(pts[0][0], pts[0][1]);
+                for (let i = 1; i < pts.length; i++) cr.lineTo(pts[i][0], pts[i][1]);
+            }
+            cr.setSourceRGBA(r, g, b, s.alpha || 0.95);
+            cr.setLineWidth(lineWidth);
+            cr.setLineJoin(1); // ROUND
+            cr.stroke();
+        }
+    }
+
+    /** Colour of a metric in the panel: its threshold colour, or the theme's text colour. */
+    _panelColor(metric, fg) {
+        if (!['cpu', 'ram', 'swap', 'temp', 'gpu'].includes(metric)) return fg;
+        if (!this[`${metric}ColorsEnabled`]) return fg;
+        const v = this._levels[metric] ? this._levels[metric].to : 0;
+        const col = this._pickColor(v, this[`${metric}Low`], this[`${metric}Med`], this[`${metric}High`],
+            this[`${metric}ColorLow`], this[`${metric}ColorMed`], this[`${metric}ColorHigh`], this[`${metric}ColorCritical`]);
+        return this._parseColor(col, fg);
+    }
+
+    _paintPanelGraph(metric, area) {
+        if (!this._data) return;
+        this._paint(area, (cr, w, h, fg) => {
+            const col = this._panelColor(metric, fg);
+            const keys = metric === 'net' ? ['down', 'up'] : metric === 'disk' ? ['read', 'write'] : [metric];
+            const scaleKey = metric === 'net' ? 'pscale:net' : 'pscale:disk';
+            if (this.panelGraphStyle === 1) {
+                // Level bars, one per series, with a faint track
+                const gap = 2;
+                const bw = (w - gap * (keys.length - 1)) / keys.length;
+                keys.forEach((k, i) => {
+                    const x = i * (bw + gap);
+                    cr.setSourceRGBA(fg[0], fg[1], fg[2], 0.18);
+                    cr.rectangle(x, 0, bw, h);
+                    cr.fill();
+                    const f = this._fraction(k, this._level(k), scaleKey);
+                    cr.setSourceRGBA(col[0], col[1], col[2], i === 0 ? 0.95 : 0.6);
+                    cr.rectangle(x, h - f * h, bw, f * h);
+                    cr.fill();
+                });
+            } else {
+                cr.setSourceRGBA(fg[0], fg[1], fg[2], 0.10);
+                cr.rectangle(0, 0, w, h);
+                cr.fill();
+                const series = [{ key: keys[0], color: col, fill: 0.35 }];
+                if (keys[1]) series.push({ key: keys[1], color: col, alpha: 0.55 });
+                this._drawHistory(cr, w, h, series, 3, scaleKey, 1.2);
+            }
+        });
+    }
+
+    // ============================================================
+    // DETAILS (top of the menu) AND TOOLTIP
+    // ============================================================
+
+    /** Builds the details shown at the top of the menu. */
+    _buildDetails() {
+        const item = new PopupMenu.PopupBaseMenuItem({ reactive: false });
+        const box = new St.BoxLayout({ vertical: true, x_expand: true, style: 'spacing: 10px; min-width: 340px; padding: 2px 0;' });
+        item.addActor(box, { expand: true, span: -1 });
+        this._detailAreas = [];
+
+        const row = (title, height, painter) => {
+            const r = new St.BoxLayout({ vertical: true, style: 'spacing: 3px;' });
+            const head = new St.BoxLayout({ x_expand: true });
+            head.add_child(new St.Label({ text: title, style: 'font-weight: bold;' }));
+            const value = new St.Label({ text: '', x_expand: true, x_align: Clutter.ActorAlign.END });
+            head.add_child(value);
+            r.add_child(head);
+            const area = new St.DrawingArea({ height, x_expand: true });
+            area.connect('repaint', a => this._paint(a, painter));
+            r.add_child(area);
+            const sub = new St.Label({ text: '', style: 'font-size: 0.85em;' });
+            sub.opacity = 190;
+            r.add_child(sub);
+            box.add_child(r);
+            this._detailAreas.push(area);
+            return { row: r, value, sub, area };
+        };
+        const step = w => w / (Math.max(10, this.historyLength) - 1);
+        const grid = (cr, w, h, fg) => {
+            cr.setSourceRGBA(fg[0], fg[1], fg[2], 0.07);
+            cr.rectangle(0, 0, w, h);
+            cr.fill();
+            cr.setSourceRGBA(fg[0], fg[1], fg[2], 0.12);
+            cr.setLineWidth(1);
+            for (const f of [0.25, 0.5, 0.75]) {
+                cr.moveTo(0, Math.round(h * f) + 0.5);
+                cr.lineTo(w, Math.round(h * f) + 0.5);
+            }
+            cr.stroke();
+        };
+        const graph = (keys, scaleKey) => (cr, w, h, fg) => {
+            grid(cr, w, h, fg);
+            const series = keys.map((k, i) => ({ key: k, color: DETAIL_COLORS[k], fill: i === 0 ? 0.25 : 0.12 }));
+            this._drawHistory(cr, w, h, series, step(w), scaleKey, 1.6);
+        };
+
+        const d = {};
+        d.cpu = row(_("CPU"), 56, graph(['cpu']));
+        // Per-core bars below the CPU graph
+        d.cores = new St.DrawingArea({ height: 28, x_expand: true });
+        d.cores.connect('repaint', a => this._paint(a, (cr, w, h, fg) => {
+            const n = this._data ? this._data.cores.length : 0;
+            if (n === 0) return;
+            const gap = n > 32 ? 1 : 2;
+            const bw = (w - gap * (n - 1)) / n;
+            const [r, g, b] = DETAIL_COLORS.cpu;
+            for (let i = 0; i < n; i++) {
+                const x = i * (bw + gap);
+                cr.setSourceRGBA(fg[0], fg[1], fg[2], 0.10);
+                cr.rectangle(x, 0, bw, h);
+                cr.fill();
+                const f = Math.max(0, Math.min(1, this._level('core' + i) / 100));
+                cr.setSourceRGBA(r, g, b, 0.55 + 0.4 * f);
+                cr.rectangle(x, h - f * h, bw, f * h);
+                cr.fill();
+            }
+        }));
+        d.cpu.row.insert_child_at_index(d.cores, 2);
+        this._detailAreas.push(d.cores);
+        d.ram = row(_("RAM"), 30, graph(['ram']));
+        d.swap = row(_("SWAP"), 22, graph(['swap']));
+        d.temp = row(_("TEMP"), 30, graph(['temp']));
+        d.net = row(_("NET"), 40, graph(['down', 'up'], 'scale:net'));
+        d.disk = row(_("DISK"), 40, graph(['read', 'write'], 'scale:disk'));
+        d.gpu = row(_("GPU"), 30, graph(['gpu']));
+        this._details = d;
+        this.menu.addMenuItem(item);
+        this._updateDetails();
+    }
+
+    /** Rate in bytes per second, short: "840 K", "1.2 M". */
+    _formatRate(bps, compact) {
+        const units = compact ? ['B', 'K', 'M', 'G'] : ['B/s', 'KiB/s', 'MiB/s', 'GiB/s'];
+        let v = Math.max(0, bps);
+        let i = 0;
+        while (v >= 1000 && i < units.length - 1) {
+            v /= 1024;
+            i++;
+        }
+        const num = v >= 100 || i === 0 ? Math.round(v).toString() : v.toFixed(1);
+        return compact ? num + units[i] : `${num} ${units[i]}`;
+    }
+
+    _formatTemp(c) {
+        if (c <= 0) return _("N/A");
+        if (this.tempUnit === 1) return Math.round(c * 9 / 5 + 32) + "°F";
+        return c + "°C";
+    }
+
+    _updateDetails() {
+        const d = this._details;
+        const v = this._data;
+        if (!d || !v) return;
+        const set = (label, text) => {
+            if (label.text !== text) label.set_text(text);
+        };
+        set(d.cpu.value, v.cpu >= 0 ? v.cpu + "%" : _("N/A"));
+        const cores = v.cores.length;
+        let sub = cores ? (cores === 1 ? _("1 core") : _("%d cores").format(cores)) : "";
+        if (v.load) sub += (sub ? " · " : "") + _("load %s").format(v.load);
+        set(d.cpu.sub, sub);
+        d.cores.visible = cores > 1;
+
+        set(d.ram.value, v.memPercent + "%");
+        set(d.ram.sub, _("%s of %s used").format(this._formatBytes(v.memUsedKB * 1024), this._formatBytes(v.memTotalKB * 1024)));
+
+        d.swap.row.visible = v.swapTotalKB > 0;
+        set(d.swap.value, v.swapPercent + "%");
+        set(d.swap.sub, _("%s of %s used").format(this._formatBytes(v.swapUsedKB * 1024), this._formatBytes(v.swapTotalKB * 1024)));
+
+        d.temp.row.visible = v.temp > 0;
+        set(d.temp.value, this._formatTemp(v.temp));
+        set(d.temp.sub, "");
+        d.temp.sub.visible = false;
+
+        d.net.row.visible = v.down >= 0;
+        set(d.net.value, "↓ " + this._formatRate(v.down) + "   ↑ " + this._formatRate(v.up));
+        set(d.net.sub, _("Download (filled) and upload, all real network interfaces"));
+
+        d.disk.row.visible = v.read >= 0;
+        set(d.disk.value, _("read %s").format(this._formatRate(v.read)) + "   " + _("write %s").format(this._formatRate(v.write)));
+        set(d.disk.sub, _("Read (filled) and write, all disks"));
+
+        d.gpu.row.visible = v.gpu >= 0;
+        set(d.gpu.value, v.gpu + "%");
+        let gsub = "";
+        const g = v.gpuInfo;
+        if (g) {
+            if (g.name) gsub = g.name;
+            if (g.vramUsed !== null && g.vramUsed !== undefined && g.vramTotal) {
+                gsub += (gsub ? " · " : "") + _("video memory %s of %s").format(this._formatBytes(g.vramUsed), this._formatBytes(g.vramTotal));
+            }
+            if (g.temp > 0) gsub += (gsub ? " · " : "") + this._formatTemp(g.temp);
+        }
+        set(d.gpu.sub, gsub);
+        d.gpu.sub.visible = gsub !== "";
+    }
+
+    _updateTooltip() {
+        if (!this.showTooltip) return;
+        const v = this._data;
+        const lines = [];
+        lines.push(_("CPU") + "  " + (v.cpu >= 0 ? v.cpu + "%" : _("N/A")) + (v.load ? "   " + _("load %s").format(v.load) : ""));
+        if (v.temp > 0) lines.push(_("TEMP") + "  " + this._formatTemp(v.temp));
+        lines.push(_("RAM") + "  " + v.memPercent + "%   " + _("%s of %s used").format(this._formatBytes(v.memUsedKB * 1024), this._formatBytes(v.memTotalKB * 1024)));
+        if (v.swapTotalKB > 0) lines.push(_("SWAP") + "  " + v.swapPercent + "%");
+        if (v.down >= 0) lines.push(_("NET") + "  ↓ " + this._formatRate(v.down) + "   ↑ " + this._formatRate(v.up));
+        if (v.read >= 0) lines.push(_("DISK") + "  " + _("read %s").format(this._formatRate(v.read)) + "   " + _("write %s").format(this._formatRate(v.write)));
+        if (v.gpu >= 0) lines.push(_("GPU") + "  " + v.gpu + "%");
+        const text = lines.join("\n");
+        if (text !== this._tooltipText) {
+            this._tooltipText = text;
+            this.set_applet_tooltip(text);
+        }
+    }
+
+    // ============================================================
+    // OPEN THE DETAILS ON HOVER (optional)
+    // ============================================================
+
+    _connect(obj, signal, fn) {
+        this._signals.push([obj, obj.connect(signal, fn)]);
+    }
+
+    _cancelHoverTimers() {
+        if (this._hoverOpenId) {
+            GLib.source_remove(this._hoverOpenId);
+            this._hoverOpenId = 0;
+        }
+        if (this._hoverCloseId) {
+            GLib.source_remove(this._hoverCloseId);
+            this._hoverCloseId = 0;
+        }
+    }
+
+    _onEnter() {
+        if (this._hoverCloseId) {
+            GLib.source_remove(this._hoverCloseId);
+            this._hoverCloseId = 0;
+        }
+        if (!this.detailsOnHover || !this.menu || this.menu.isOpen || this._hoverOpenId) return Clutter.EVENT_PROPAGATE;
+        this._hoverOpenId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 350, () => {
+            this._hoverOpenId = 0;
+            if (this.menu && !this.menu.isOpen) {
+                this._hoverOpened = true;
+                this.menu.open(true);
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+        return Clutter.EVENT_PROPAGATE;
+    }
+
+    _onLeave() {
+        if (this._hoverOpenId) {
+            GLib.source_remove(this._hoverOpenId);
+            this._hoverOpenId = 0;
+        }
+        if (!this._hoverOpened || this._hoverCloseId) return Clutter.EVENT_PROPAGATE;
+        // A short grace time lets the pointer travel from the applet into the menu
+        this._hoverCloseId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 400, () => {
+            this._hoverCloseId = 0;
+            if (this._hoverOpened && this.menu && this.menu.isOpen) this.menu.close(true);
+            return GLib.SOURCE_REMOVE;
+        });
+        return Clutter.EVENT_PROPAGATE;
+    }
+
+    _onMenuOpenChanged(menu, open) {
+        this._menuOpen = open;
+        if (!open) {
+            this._hoverOpened = false;
+            this._cancelHoverTimers();
+            return;
+        }
+        // Show the current values at once; the temperature is only read while needed
+        this._updateDetails();
+        this._repaintAll();
+        if (this._data && this._data.temp <= 0 && !this.showTemp) {
+            this._data.temp = this._getTempData();
+            this._updateDetails();
+        }
+    }
+
     on_applet_added_to_panel() {
         try {
             this._buildPopupMenu();
@@ -543,10 +1442,32 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
     }
 
     on_applet_clicked() {
+        this._cancelHoverTimers();
+        if (this._hoverOpened && this.menu.isOpen) {
+            this._hoverOpened = false; // Opened by hovering: a click keeps it open
+            return;
+        }
         this.menu.toggle();
     }
 
+    on_panel_height_changed() {
+        this._cmPanelHeight = this._panelHeight || this._cmPanelHeight;
+        this._applyGraphSettings();
+    }
+
     on_applet_removed_from_panel() {
+        this._destroyed = true;
+        this._cancellable.cancel();
+        this._cancelHoverTimers();
+        if (this._animId) {
+            GLib.source_remove(this._animId);
+            this._animId = 0;
+        }
+        for (const [obj, id] of this._signals) {
+            try { obj.disconnect(id); } catch (e) {}
+        }
+        this._signals = [];
+        if (this.settings) this.settings.finalize();
         if (this._timeoutId) {
             try { 
                 GLib.source_remove(this._timeoutId);
@@ -569,6 +1490,9 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
             if (this._ramActor) this._ramActor.destroy();
             if (this._swapActor) this._swapActor.destroy();
             if (this._tempActor) this._tempActor.destroy(); 
+            if (this._netActor) this._netActor.destroy();
+            if (this._diskActor) this._diskActor.destroy();
+            if (this._gpuActor) this._gpuActor.destroy();
             if (this._box) this._box.destroy(); 
         } catch (e) {
             global.logError("CombinedMonitor: error destroying actors: " + e);
@@ -597,6 +1521,9 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         this._ramActor = this._makeMetricActor('ram');
         this._swapActor = this._makeMetricActor('swap');
         this._tempActor = this._makeMetricActor('temp'); 
+        this._netActor = this._makeMetricActor('net');
+        this._diskActor = this._makeMetricActor('disk');
+        this._gpuActor = this._makeMetricActor('gpu');
     }
 
     /**
@@ -637,6 +1564,9 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         } else if (metric === 'temp') {
             padR = tempPadR;
             padL = tempPadL;
+        } else {
+            padR = 3; // NET, DISK, GPU
+            padL = 4;
         }
 
         let iconStyles = [];
@@ -654,11 +1584,18 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         const icon = new St.Icon({ visible: true, icon_size: 16, style: iconStyle });
         const valueLabel = new St.Label({ text: "", y_align: Clutter.ActorAlign.CENTER });
         
+        // Small level bar or history graph after the value (Graphs settings)
+        const graph = new St.DrawingArea({ visible: false, y_align: Clutter.ActorAlign.CENTER, style: 'margin-left: 4px;' });
+        graph.connect('repaint', area => this._paintPanelGraph(metric, area));
+        this._panelAreas.push(graph);
+
         box._cm_icon = icon;
         box._cm_valueLabel = valueLabel;
+        box._cm_graph = graph;
         
         box.add_child(icon);
         box.add_child(valueLabel);
+        box.add_child(graph);
         
         return box;
     }
@@ -677,7 +1614,8 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
     _bindSettings() {
         if (!this.settings) return;
 
-        this.settings.bind("update-interval", "updateInterval", this._guardedUpdate.bind(this));
+        // A new interval takes effect at once (it used to wait for a restart)
+        this.settings.bind("update-interval", "updateInterval", () => { if (!this._isSettingsLoading) this._restartLoop(); });
         
         this.settings.bind("display-percentage", "displayPercentage", this._guardedUpdate.bind(this));
 
@@ -686,6 +1624,9 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         this.settings.bind("temp-order", "tempOrder", this._handleOrderChange.bind(this, 'temp'));
         this.settings.bind("ram-order", "ramOrder", this._handleOrderChange.bind(this, 'ram'));
         this.settings.bind("swap-order", "swapOrder", this._handleOrderChange.bind(this, 'swap'));
+        this.settings.bind("net-order", "netOrder", this._handleOrderChange.bind(this, 'net'));
+        this.settings.bind("disk-order", "diskOrder", this._handleOrderChange.bind(this, 'disk'));
+        this.settings.bind("gpu-order", "gpuOrder", this._handleOrderChange.bind(this, 'gpu'));
 
 
         // CPU BINDINGS
@@ -748,6 +1689,48 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         this.settings.bind("swap-color-high", "swapColorHigh", this._guardedUpdate.bind(this));
         this.settings.bind("swap-color-critical", "swapColorCritical", this._guardedUpdate.bind(this));
 
+        // NET, DISK, GPU BINDINGS
+        this.settings.bind("show-net", "showNet", this._guardedVisibilityChanged.bind(this));
+        this.settings.bind("net-label-text", "netLabel", this._guardedUpdate.bind(this));
+        this.settings.bind("net-symbol", "netSymbol", this._guardedUpdate.bind(this));
+        this.settings.bind("net-display-mode", "netDisplayMode", this._guardedUpdate.bind(this));
+        this.settings.bind("show-disk", "showDisk", this._guardedVisibilityChanged.bind(this));
+        this.settings.bind("disk-label-text", "diskLabel", this._guardedUpdate.bind(this));
+        this.settings.bind("disk-symbol", "diskSymbol", this._guardedUpdate.bind(this));
+        this.settings.bind("disk-display-mode", "diskDisplayMode", this._guardedUpdate.bind(this));
+        this.settings.bind("show-gpu", "showGpu", this._guardedVisibilityChanged.bind(this));
+        this.settings.bind("gpu-label-text", "gpuLabel", this._guardedUpdate.bind(this));
+        this.settings.bind("gpu-symbol", "gpuSymbol", this._guardedUpdate.bind(this));
+        this.settings.bind("gpu-display-percentage", "gpuDisplayPercentage", this._guardedUpdate.bind(this));
+        this.settings.bind("gpu-source", "gpuSource", () => { this._nvidia = null; this._guardedUpdate(); });
+        this.settings.bind("gpu-enable-colors", "gpuColorsEnabled", this._guardedUpdate.bind(this));
+        this.settings.bind("gpu-low", "gpuLow", this._guardedUpdate.bind(this));
+        this.settings.bind("gpu-med", "gpuMed", this._guardedUpdate.bind(this));
+        this.settings.bind("gpu-high", "gpuHigh", this._guardedUpdate.bind(this));
+        this.settings.bind("gpu-color-low", "gpuColorLow", this._guardedUpdate.bind(this));
+        this.settings.bind("gpu-color-med", "gpuColorMed", this._guardedUpdate.bind(this));
+        this.settings.bind("gpu-color-high", "gpuColorHigh", this._guardedUpdate.bind(this));
+        this.settings.bind("gpu-color-critical", "gpuColorCritical", this._guardedUpdate.bind(this));
+
+        // GRAPHS AND DETAILS BINDINGS
+        const graphChanged = () => {
+            if (this._isSettingsLoading) return;
+            this._applyGraphSettings();
+            this._updateNow();
+        };
+        this.settings.bind("panel-graph-style", "panelGraphStyle", graphChanged);
+        this.settings.bind("panel-graph-width", "panelGraphWidth", graphChanged);
+        this.settings.bind("animate", "animate");
+        this.settings.bind("animation-duration", "animationDuration");
+        this.settings.bind("menu-details", "menuDetails", () => this._buildPopupMenu());
+        this.settings.bind("details-on-hover", "detailsOnHover");
+        this.settings.bind("history-length", "historyLength", () => this._buildPopupMenu());
+        this.settings.bind("show-tooltip", "showTooltip", () => {
+            this._tooltipText = null;
+            if (!this.showTooltip) this.set_applet_tooltip("");
+            else if (this._data) this._updateTooltip();
+        });
+
         // PROFILE BINDINGS
         this.settings.bind("profile-message-duration", "profileMessageDuration", this._guardedProfileMessageDurationChanged.bind(this)); 
         this.settings.bind("profile-1-name", "profile1Name", this._buildPopupMenu.bind(this)); 
@@ -805,7 +1788,7 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
             // 5. Activate Message Mode: Blocks _updateNow()
             this._isMessageActive = true; 
             const profileName = this.settings.getValue(`profile-${index}-name`);
-            this.set_applet_label(_(`Profile Saved: ${profileName}`)); 
+            this.set_applet_label(_("Profile Saved: %s").format(profileName)); 
 
             // 6. Timer to deactivate the message (Variable Duration)
             // Duration is in seconds for Mainloop.timeout_add_seconds
@@ -859,6 +1842,7 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
 
             // 3. Fully update the UI (layout and values)
             // Must be called here, as bindings were ignored due to this._isSettingsLoading=true
+            this._applyGraphSettings();
             this._onVisibilityChanged(); 
 
             // NEW: Store the index of the actively loaded profile
@@ -867,7 +1851,7 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
             // 4. Activate Message Mode: Blocks _updateNow() for the configured time
             this._isMessageActive = true; 
             const profileName = this.settings.getValue(`profile-${index}-name`);
-            this.set_applet_label(_(`Active: ${profileName}`)); 
+            this.set_applet_label(_("Active: %s").format(profileName)); 
 
             // 5. Timer to deactivate the message (Variable Duration)
             this._profileMessageTimeoutId = Mainloop.timeout_add_seconds(this.profileMessageDuration, () => { 
@@ -891,103 +1875,6 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
 
 
     /**
-     * Determines the current CPU load.
-     */
-    _getCPUData() {
-        let cpuData = {
-            total: 0,
-            idle: 0,
-            loadPercent: -1 // -1 signals error
-        };
-        
-        try {
-            const content = GLib.file_get_contents(PROC_STAT)[1].toString();
-            const lines = content.trim().split('\n');
-            
-            // The first line contains the overall statistics
-            const cpuLine = lines[0];
-            
-            // "cpu  user nice system idle iowait irq softirq steal guest guest_nice"
-            const parts = cpuLine.trim().split(/\s+/).slice(1).map(x => parseInt(x));
-            
-            // parts[3] is idle, the rest is busy (total - idle)
-            const idle = parts[3];
-            const total = parts.reduce((a, b) => a + b, 0);
-            
-            // CORRECTION: On the first run (initial 0 state), immediately return 0%
-            if (this._prevTotal === 0 && total > 0) {
-                 this._prevTotal = total;
-                 this._prevIdle = idle;
-                 cpuData.loadPercent = 0; // Show 0% until the second measurement
-                 return cpuData;
-            }
-
-            if (this._prevTotal > 0 && total > this._prevTotal) {
-                const totalDiff = total - this._prevTotal;
-                const idleDiff = idle - this._prevIdle;
-                const load = (totalDiff - idleDiff) / totalDiff;
-                cpuData.loadPercent = Math.round(load * 100);
-            }
-            
-            this._prevTotal = total;
-            this._prevIdle = idle;
-            
-            cpuData.total = total;
-            cpuData.idle = idle;
-            
-        } catch (e) {
-            global.logError("CombinedMonitor: Error reading /proc/stat: " + e);
-        }
-
-        return cpuData;
-    }
-
-
-    /**
-     * Determines RAM and SWAP usage.
-     */
-    _getMemData() {
-        let memTotal = 0;
-        let memAvailable = 0; 
-        let swapTotal = 0;
-        let swapFree = 0;
-        
-        try {
-            const content = GLib.file_get_contents(PROC_MEM)[1].toString();
-            const lines = content.trim().split('\n');
-            
-            for (const line of lines) {
-                if (line.startsWith("MemTotal:")) {
-                    memTotal = parseInt(line.split(/\s+/)[1]) || 0;
-                } else if (line.startsWith("MemAvailable:")) {
-                    memAvailable = parseInt(line.split(/\s+/)[1]) || 0;
-                } else if (line.startsWith("SwapTotal:")) {
-                    swapTotal = parseInt(line.split(/\s+/)[1]) || 0;
-                } else if (line.startsWith("SwapFree:")) {
-                    swapFree = parseInt(line.split(/\s+/)[1]) || 0;
-                }
-            }
-        } catch (e) {
-            global.logError("CombinedMonitor: Error reading /proc/meminfo: " + e);
-        }
-
-        const memUsed = memTotal - memAvailable;
-        const swapPercent = swapTotal ? Math.round(((swapTotal - swapFree) / swapTotal) * 100) : 0;
-        const memPercent = memTotal ? Math.round((memUsed / memTotal) * 100) : 0;
-        
-        this._lastSwapPercent = swapPercent; 
-
-        return { 
-            memPercent, 
-            swapPercent, 
-            memUsedKB: memUsed, 
-            memTotalKB: memTotal, 
-            swapUsedKB: swapTotal - swapFree, 
-            swapTotalKB: swapTotal 
-        };
-    }
-    
-    /**
      * Reads the CPU temperature from a sensor path.
      * @param {string} path - The path to the sensor file.
      * @returns {number} The temperature in millidegrees Celsius or -1 on error.
@@ -998,7 +1885,7 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
             const file = Gio.File.new_for_path(path);
             if (!file.query_exists(null)) return -1;
             
-            const content = GLib.file_get_contents(path)[1].toString().trim();
+            const content = DECODER.decode(GLib.file_get_contents(path)[1]).trim();
             // Ensures the value is positive and a number
             const value = parseInt(content);
             return (value > 0 && !isNaN(value)) ? value : -1;
@@ -1114,10 +2001,17 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
             return true; // Continues the loop
         }
 
-        // 1. Fetch data
-        const cpuData = this._getCPUData();
-        const memData = this._getMemData();
-        const tempData = this._getTempData();
+        // 1. The latest readings (read asynchronously by _tick)
+        if (!this._data) {
+            if (!this._hasRunOnce) {
+                this._applyOrderToBox();
+                this._hasRunOnce = true;
+            }
+            return true;
+        }
+        const cpuData = { loadPercent: this._data.cpu };
+        const memData = this._data;
+        const tempData = this._data.temp;
         
         // 2. Format and display values
         
@@ -1252,6 +2146,32 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
             false, // Temperature never shows %
             tempDisplayText // Passes the Celsius/Fahrenheit text
         );
+
+        // NET
+        const d = this._data;
+        let netText = _("N/A");
+        if (d.down >= 0) {
+            const down = "↓" + this._formatRate(d.down, true);
+            const up = "↑" + this._formatRate(d.up, true);
+            netText = [`${down} ${up}`, down, up, this._formatRate(d.down + d.up, true)][this.netDisplayMode] || `${down} ${up}`;
+        }
+        this._updateMetric('net', this.showNet, this._netActor, -1, this.netLabel, this.netSymbol,
+            0, 0, 0, null, null, null, null, false, netText);
+
+        // DISK
+        let diskText = _("N/A");
+        if (d.read >= 0) {
+            diskText = this.diskDisplayMode === 1
+                ? this._formatRate(d.read + d.write, true)
+                : "R" + this._formatRate(d.read, true) + " W" + this._formatRate(d.write, true);
+        }
+        this._updateMetric('disk', this.showDisk, this._diskActor, -1, this.diskLabel, this.diskSymbol,
+            0, 0, 0, null, null, null, null, false, diskText);
+
+        // GPU
+        this._updateMetric('gpu', this.showGpu, this._gpuActor, d.gpu, this.gpuLabel, this.gpuSymbol,
+            this.gpuLow, this.gpuMed, this.gpuHigh, this.gpuColorLow, this.gpuColorMed, this.gpuColorHigh,
+            this.gpuColorCritical, this.gpuDisplayPercentage);
         
         // 3. Re-apply layout, as SWAP visibility might have changed
         if (this._hasRunOnce) {
@@ -1338,9 +2258,13 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         
         // 2. Determine icon or label
         let iconName = "";
-        if (symbolPath) {
+        if (symbolPath && symbolPath === actor._cm_symbol) {
+            icon.visible = true;
+            if (valueLabel.text !== text) valueLabel.set_text(text);
+        } else if (symbolPath) {
             // Use icon if path is set
             icon.visible = true;
+            actor._cm_symbol = symbolPath;
             try {
                 if (symbolPath.includes("symbolic")) {
                     icon.set_icon_name(symbolPath);
@@ -1354,15 +2278,18 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
             } catch (e) {
                  global.logError(`CombinedMonitor: Error setting icon for ${metric}: ${e}`);
                  icon.visible = false; // Hide icon on error
+                 actor._cm_symbol = null;
                  text = `${label} ${text}`; // Fallback to text label (no colon)
             }
             
-            valueLabel.set_text(text);
+            if (valueLabel.text !== text) valueLabel.set_text(text);
             
         } else {
             // Use text label
             icon.visible = false;
-            valueLabel.set_text(`${label} ${text}`); // NEW LINE WITHOUT COLON
+            actor._cm_symbol = null;
+            const full = `${label} ${text}`; // NEW LINE WITHOUT COLON
+            if (valueLabel.text !== full) valueLabel.set_text(full);
         }
         
         // 3. Determine color
@@ -1371,8 +2298,11 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         
         let style = "";
         
-        if (colorsEnabled) style += ` color: ${col};`;
-        try { valueLabel.style = style; } catch (e) {}
+        if (colorsEnabled && col) style += ` color: ${col};`;
+        if (style !== actor._cm_style) {
+            actor._cm_style = style;
+            try { valueLabel.style = style; } catch (e) {}
+        }
         
         // 4. Visibility of the entire actor (finalized in _applyOrderToBox)
     }
@@ -1420,7 +2350,10 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
                 actor: this._swapActor, 
                 order: this.swapOrder, 
                 isVisible: swapIsVisible 
-            }
+            },
+            { actor: this._netActor, order: this.netOrder, isVisible: this.showNet },
+            { actor: this._diskActor, order: this.diskOrder, isVisible: this.showDisk },
+            { actor: this._gpuActor, order: this.gpuOrder, isVisible: this.showGpu }
         ];
         
         // Set all actors initially invisible so they are only added visibly later
@@ -1460,6 +2393,21 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         this.actor.visible = finalOrderedActors.length > 0;
     }
 
+    /** Shows or hides the panel bars/graphs and sizes them for the panel. */
+    _applyGraphSettings() {
+        const h = Math.max(8, Math.round((this._cmPanelHeight || 24) * 0.5));
+        for (const m of METRICS) {
+            const actor = this[`_${m}Actor`];
+            if (!actor) continue;
+            const g = actor._cm_graph;
+            const two = m === 'net' || m === 'disk';
+            g.visible = this.panelGraphStyle > 0;
+            g.set_height(h);
+            g.set_width(this.panelGraphStyle === 1 ? (two ? 10 : 5) : Math.max(12, this.panelGraphWidth));
+        }
+        if (this._data) this._beginTransition();
+    }
+
     // --- Core Loop Functions ---
     _onIntervalChanged() {
         this._restartLoop();
@@ -1477,10 +2425,13 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
             this._timeoutId = 0;
         }
 
-        this._updateNow(); // Immediate Update
+        this._tick(); // Immediate Update
 
         if (this.updateInterval > 0) {
-            this._timeoutId = Mainloop.timeout_add(this.updateInterval, this._updateNow.bind(this));
+            this._timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, this.updateInterval, () => {
+                this._tick();
+                return GLib.SOURCE_CONTINUE;
+            });
         }
     }
 }

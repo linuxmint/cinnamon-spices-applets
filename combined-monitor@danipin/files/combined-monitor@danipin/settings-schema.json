@@ -1,7 +1,7 @@
 {
   "layout": {
     "type": "layout",
-    "pages": ["page-cpu", "page-temp", "page-ram", "page-swap", "page-profiles", "page-general"],
+    "pages": ["page-cpu", "page-temp", "page-ram", "page-swap", "page-more", "page-graphs", "page-profiles", "page-general"],
     "page-cpu": {
       "type": "page",
       "title": "CPU",
@@ -13,18 +13,14 @@
       "sections": ["section-temp-display", "section-temp-thresholds", "section-temp-colors"]
     },
     "page-ram": {
-      "type": "page", 
+      "type": "page",
       "title": "RAM",
       "sections": ["section-ram-display", "section-ram-thresholds", "section-ram-colors"]
     },
     "page-swap": {
       "type": "page",
-      "title": "SWAP", 
-      "sections": [
-        "section-swap-display", 
-        "section-swap-thresholds", 
-        "section-swap-colors"
-      ]
+      "title": "SWAP",
+      "sections": ["section-swap-display", "section-swap-thresholds", "section-swap-colors"]
     },
     "page-profiles": {
       "type": "page",
@@ -36,13 +32,11 @@
       "title": "General",
       "sections": ["section-order", "section-general"]
     },
-    
     "section-order": {
       "type": "section",
       "title": "Order of Metrics",
-      "keys": ["cpu-order", "temp-order", "ram-order", "swap-order"]
+      "keys": ["cpu-order", "temp-order", "ram-order", "swap-order", "net-order", "disk-order", "gpu-order"]
     },
-    
     "section-cpu-display": {
       "type": "section",
       "title": "Display",
@@ -58,7 +52,6 @@
       "title": "Colors",
       "keys": ["cpu-enable-colors", "cpu-color-low", "cpu-color-med", "cpu-color-high", "cpu-color-critical"]
     },
-
     "section-temp-display": {
       "type": "section",
       "title": "Display",
@@ -74,7 +67,6 @@
       "title": "Colors",
       "keys": ["temp-enable-colors", "temp-color-low", "temp-color-med", "temp-color-high", "temp-color-critical"]
     },
-    
     "section-ram-display": {
       "type": "section",
       "title": "Display",
@@ -90,7 +82,6 @@
       "title": "Colors",
       "keys": ["ram-enable-colors", "ram-color-low", "ram-color-med", "ram-color-high", "ram-color-critical"]
     },
-    
     "section-swap-display": {
       "type": "section",
       "title": "Display",
@@ -106,33 +97,72 @@
       "title": "Colors",
       "keys": ["swap-enable-colors", "swap-color-low", "swap-color-med", "swap-color-high", "swap-color-critical"]
     },
-    
     "section-general": {
       "type": "section",
       "title": "Settings",
       "keys": ["update-interval", "enable-separator", "separator-text", "separator-color", "display-percentage"]
     },
-    
     "section-profile-management": {
       "type": "section",
       "title": "Profiles (Slots 1 to 3)",
-      "keys": [
-        "profile-1-name", 
-        "profile-1-button", 
-        "profile-2-name", 
-        "profile-2-button", 
-        "profile-3-name", 
-        "profile-3-button"
-      ]
+      "keys": ["profile-1-name", "profile-1-button", "profile-2-name", "profile-2-button", "profile-3-name", "profile-3-button"]
     },
-    
     "section-profile-duration": {
       "type": "section",
       "title": "Global",
       "keys": ["profile-message-duration"]
+    },
+    "page-more": {
+      "type": "page",
+      "title": "Network, Disk, GPU",
+      "sections": ["section-net", "section-disk", "section-gpu", "section-gpu-thresholds", "section-gpu-colors"]
+    },
+    "page-graphs": {
+      "type": "page",
+      "title": "Graphs & Details",
+      "sections": ["section-panel-graphs", "section-motion", "section-details"]
+    },
+    "section-net": {
+      "type": "section",
+      "title": "Network",
+      "keys": ["show-net", "net-label-text", "net-symbol", "net-display-mode"]
+    },
+    "section-disk": {
+      "type": "section",
+      "title": "Disk",
+      "keys": ["show-disk", "disk-label-text", "disk-symbol", "disk-display-mode"]
+    },
+    "section-gpu": {
+      "type": "section",
+      "title": "GPU",
+      "keys": ["show-gpu", "gpu-label-text", "gpu-symbol", "gpu-display-percentage", "gpu-source"]
+    },
+    "section-gpu-thresholds": {
+      "type": "section",
+      "title": "GPU Thresholds",
+      "keys": ["gpu-low", "gpu-med", "gpu-high"]
+    },
+    "section-gpu-colors": {
+      "type": "section",
+      "title": "GPU Colors",
+      "keys": ["gpu-enable-colors", "gpu-color-low", "gpu-color-med", "gpu-color-high", "gpu-color-critical"]
+    },
+    "section-panel-graphs": {
+      "type": "section",
+      "title": "In the panel",
+      "keys": ["panel-graph-style", "panel-graph-width"]
+    },
+    "section-motion": {
+      "type": "section",
+      "title": "Motion",
+      "keys": ["animate", "animation-duration"]
+    },
+    "section-details": {
+      "type": "section",
+      "title": "Details",
+      "keys": ["menu-details", "details-on-hover", "history-length", "show-tooltip"]
     }
   },
-
   "show-cpu": {
     "type": "checkbox",
     "default": true,
@@ -210,7 +240,6 @@
     "description": "Color CRITICAL",
     "tooltip": "Used above the HIGH threshold"
   },
-
   "show-temp": {
     "type": "checkbox",
     "default": false,
@@ -236,10 +265,7 @@
   "temp-unit": {
     "type": "combobox",
     "default": 0,
-    "options": {
-      "Celsius (°C)": 0,
-      "Fahrenheit (°F)": 1
-    },
+    "options": {"Celsius (°C)": 0, "Fahrenheit (°F)": 1},
     "description": "Unit of Measurement",
     "tooltip": "Choose whether the temperature should be displayed in Celsius or Fahrenheit. Threshold values must be adjusted accordingly."
   },
@@ -299,7 +325,6 @@
     "description": "Color CRITICAL (Red)",
     "tooltip": "Used above the HIGH threshold"
   },
-
   "show-ram": {
     "type": "checkbox",
     "default": true,
@@ -324,11 +349,7 @@
   "ram-display-mode": {
     "type": "combobox",
     "default": 0,
-    "options": {
-      "Percentage Usage (%)": 0,
-      "Used Memory (MB/GB)": 1,
-      "Free Memory (MB/GB)": 2
-    },
+    "options": {"Percentage Usage (%)": 0, "Used Memory (MB/GB)": 1, "Free Memory (MB/GB)": 2},
     "description": "Display Mode",
     "tooltip": "Choose whether percentage usage or used/free memory in MB/GB should be displayed."
   },
@@ -388,7 +409,6 @@
     "description": "Color CRITICAL",
     "tooltip": "Used above the HIGH threshold"
   },
-
   "show-swap": {
     "type": "checkbox",
     "default": true,
@@ -419,11 +439,7 @@
   "swap-display-mode": {
     "type": "combobox",
     "default": 0,
-    "options": {
-      "Percentage Usage (%)": 0,
-      "Used Memory (MB/GB)": 1,
-      "Free Memory (MB/GB)": 2
-    },
+    "options": {"Percentage Usage (%)": 0, "Used Memory (MB/GB)": 1, "Free Memory (MB/GB)": 2},
     "description": "Display Mode",
     "tooltip": "Choose whether percentage usage or used/free memory in MB/GB should be displayed."
   },
@@ -483,7 +499,6 @@
     "description": "Color CRITICAL",
     "tooltip": "Used above the HIGH threshold"
   },
-
   "cpu-order": {
     "type": "combobox",
     "default": 1,
@@ -491,7 +506,10 @@
       "Position 1 (Left)": 1,
       "Position 2": 2,
       "Position 3": 3,
-      "Position 4 (Right)": 4
+      "Position 4": 4,
+      "Position 5": 5,
+      "Position 6": 6,
+      "Position 7 (Right)": 7
     },
     "description": "CPU Position",
     "tooltip": "Defines the display position of CPU. The position is automatically swapped with the metric at the same position."
@@ -503,7 +521,10 @@
       "Position 1 (Left)": 1,
       "Position 2": 2,
       "Position 3": 3,
-      "Position 4 (Right)": 4
+      "Position 4": 4,
+      "Position 5": 5,
+      "Position 6": 6,
+      "Position 7 (Right)": 7
     },
     "description": "TEMP Position",
     "tooltip": "Defines the display position of TEMP. The position is automatically swapped with the metric at the same position."
@@ -515,7 +536,10 @@
       "Position 1 (Left)": 1,
       "Position 2": 2,
       "Position 3": 3,
-      "Position 4 (Right)": 4
+      "Position 4": 4,
+      "Position 5": 5,
+      "Position 6": 6,
+      "Position 7 (Right)": 7
     },
     "description": "RAM Position",
     "tooltip": "Defines the display position of RAM. The position is automatically swapped with the metric at the same position."
@@ -527,12 +551,256 @@
       "Position 1 (Left)": 1,
       "Position 2": 2,
       "Position 3": 3,
-      "Position 4 (Right)": 4
+      "Position 4": 4,
+      "Position 5": 5,
+      "Position 6": 6,
+      "Position 7 (Right)": 7
     },
     "description": "SWAP Position",
     "tooltip": "Defines the display position of SWAP. The position is automatically swapped with the metric at the same position."
   },
-
+  "show-net": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Show network speed"
+  },
+  "net-label-text": {
+    "type": "entry",
+    "default": "NET",
+    "description": "Text for network",
+    "dependency": "show-net"
+  },
+  "net-symbol": {
+    "type": "entry",
+    "default": "",
+    "description": "Custom symbol/icon for network. Leave empty for text label.",
+    "dependency": "show-net"
+  },
+  "net-display-mode": {
+    "type": "combobox",
+    "default": 0,
+    "options": {"Download and upload": 0, "Download only": 1, "Upload only": 2, "Total": 3},
+    "description": "Display Mode",
+    "tooltip": "Bytes per second over all real network interfaces (virtual ones such as lo, bridges and VPN tunnels are not counted).",
+    "dependency": "show-net"
+  },
+  "show-disk": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Show disk activity"
+  },
+  "disk-label-text": {
+    "type": "entry",
+    "default": "DISK",
+    "description": "Text for disk",
+    "dependency": "show-disk"
+  },
+  "disk-symbol": {
+    "type": "entry",
+    "default": "",
+    "description": "Custom symbol/icon for disk. Leave empty for text label.",
+    "dependency": "show-disk"
+  },
+  "disk-display-mode": {
+    "type": "combobox",
+    "default": 0,
+    "options": {"Read and write": 0, "Total": 1},
+    "description": "Display Mode",
+    "tooltip": "Bytes per second read from and written to all disks.",
+    "dependency": "show-disk"
+  },
+  "show-gpu": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Show GPU load"
+  },
+  "gpu-label-text": {
+    "type": "entry",
+    "default": "GPU",
+    "description": "Text for GPU",
+    "dependency": "show-gpu"
+  },
+  "gpu-symbol": {
+    "type": "entry",
+    "default": "",
+    "description": "Custom symbol/icon for GPU. Leave empty for text label.",
+    "dependency": "show-gpu"
+  },
+  "gpu-display-percentage": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Show percentage sign (%) for GPU",
+    "dependency": "show-gpu"
+  },
+  "gpu-source": {
+    "type": "combobox",
+    "default": 0,
+    "options": {"Automatic": 0, "Kernel driver (AMD, some Intel)": 1, "NVIDIA (nvidia-smi)": 2},
+    "description": "Read the GPU load from",
+    "tooltip": "Automatic uses the kernel driver's load file if there is one (no extra process), otherwise nvidia-smi if it is installed. nvidia-smi is run at most every 2 seconds and wakes a sleeping NVIDIA GPU."
+  },
+  "gpu-low": {
+    "type": "spinbutton",
+    "default": 50,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Threshold LOW"
+  },
+  "gpu-med": {
+    "type": "spinbutton",
+    "default": 75,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Threshold MED"
+  },
+  "gpu-high": {
+    "type": "spinbutton",
+    "default": 85,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Threshold HIGH"
+  },
+  "gpu-enable-colors": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Enable color change for GPU"
+  },
+  "gpu-color-low": {
+    "type": "colorchooser",
+    "default": "#ffffff",
+    "description": "Color LOW",
+    "dependency": "gpu-enable-colors"
+  },
+  "gpu-color-med": {
+    "type": "colorchooser",
+    "default": "#ffff00",
+    "description": "Color MED",
+    "dependency": "gpu-enable-colors"
+  },
+  "gpu-color-high": {
+    "type": "colorchooser",
+    "default": "#FFA500",
+    "description": "Color HIGH",
+    "dependency": "gpu-enable-colors"
+  },
+  "gpu-color-critical": {
+    "type": "colorchooser",
+    "default": "#FF4500",
+    "description": "Color CRITICAL",
+    "dependency": "gpu-enable-colors"
+  },
+  "net-order": {
+    "type": "combobox",
+    "default": 5,
+    "options": {
+      "Position 1 (Left)": 1,
+      "Position 2": 2,
+      "Position 3": 3,
+      "Position 4": 4,
+      "Position 5": 5,
+      "Position 6": 6,
+      "Position 7 (Right)": 7
+    },
+    "description": "NET Position",
+    "tooltip": "Defines the display position of NET. The position is automatically swapped with the metric at the same position."
+  },
+  "disk-order": {
+    "type": "combobox",
+    "default": 6,
+    "options": {
+      "Position 1 (Left)": 1,
+      "Position 2": 2,
+      "Position 3": 3,
+      "Position 4": 4,
+      "Position 5": 5,
+      "Position 6": 6,
+      "Position 7 (Right)": 7
+    },
+    "description": "DISK Position",
+    "tooltip": "Defines the display position of DISK. The position is automatically swapped with the metric at the same position."
+  },
+  "gpu-order": {
+    "type": "combobox",
+    "default": 7,
+    "options": {
+      "Position 1 (Left)": 1,
+      "Position 2": 2,
+      "Position 3": 3,
+      "Position 4": 4,
+      "Position 5": 5,
+      "Position 6": 6,
+      "Position 7 (Right)": 7
+    },
+    "description": "GPU Position",
+    "tooltip": "Defines the display position of GPU. The position is automatically swapped with the metric at the same position."
+  },
+  "panel-graph-style": {
+    "type": "combobox",
+    "default": 0,
+    "options": {"Numbers only": 0, "Numbers and a level bar": 1, "Numbers and a history graph": 2},
+    "description": "Next to each value",
+    "tooltip": "A small bar or a moving graph after each value in the panel. Network and disk show download/read filled and upload/write as a line."
+  },
+  "panel-graph-width": {
+    "type": "spinbutton",
+    "default": 36,
+    "min": 12,
+    "max": 160,
+    "step": 2,
+    "units": "px",
+    "description": "Width of each history graph",
+    "dependency": "panel-graph-style=2"
+  },
+  "animate": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Smooth, eased movement of bars and graphs",
+    "tooltip": "Bars glide to each new value and graphs slide along. Off: they jump once per update, which costs the least."
+  },
+  "animation-duration": {
+    "type": "spinbutton",
+    "default": 450,
+    "min": 100,
+    "max": 1500,
+    "step": 50,
+    "units": "ms",
+    "description": "Length of each movement",
+    "dependency": "animate"
+  },
+  "menu-details": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Show details at the top of the menu",
+    "tooltip": "Graphs of the recent history: CPU with every core, RAM, SWAP, temperature, network, disk and GPU."
+  },
+  "details-on-hover": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Open the details when the pointer rests on the applet",
+    "tooltip": "The menu opens after a short pause and closes when the pointer leaves it. Click the applet to keep it open.",
+    "dependency": "menu-details"
+  },
+  "history-length": {
+    "type": "spinbutton",
+    "default": 120,
+    "min": 30,
+    "max": 600,
+    "step": 10,
+    "units": "updates",
+    "description": "History shown in the details",
+    "dependency": "menu-details"
+  },
+  "show-tooltip": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Show a summary of all values when pointing at the applet"
+  },
   "update-interval": {
     "type": "spinbutton",
     "default": 1000,
@@ -563,7 +831,6 @@
     "description": "Show percentage sign (%) (Master Switch)",
     "tooltip": "If disabled, only the value (e.g., '45') is displayed for all percentage displays without the percentage sign (e.g., '45%'). Individual switches for CPU/RAM/SWAP must also be active."
   },
-
   "profile-message-duration": {
     "type": "spinbutton",
     "default": 5,
@@ -589,7 +856,6 @@
     "default": "{}",
     "description": "Saved data for Profile 1 (internal)"
   },
-  
   "profile-2-name": {
     "type": "entry",
     "default": "Slot 2 (Empty)",
@@ -605,7 +871,6 @@
     "default": "{}",
     "description": "Saved data for Profile 2 (internal)"
   },
-
   "profile-3-name": {
     "type": "entry",
     "default": "Slot 3 (Empty)",
