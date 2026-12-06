@@ -1,21 +1,36 @@
 {
     "layout": {
         "type": "layout",
-        "pages": ["page"],
+        "pages": [
+            "page"
+        ],
         "page": {
             "type": "page",
             "title": "Settings",
-            "sections": ["wallpaper", "pictures"]
+            "sections": [
+                "wallpaper",
+                "pictures"
+            ]
         },
         "wallpaper": {
             "type": "section",
             "title": "Wallpaper",
-            "keys": ["mode", "slideshowMinutes", "slideshowOrder", "pictureOptions", "hoverPreview"]
+            "keys": [
+                "mode",
+                "slideshowMinutes",
+                "slideshowOrder",
+                "pictureOptions",
+                "hoverPreview"
+            ]
         },
         "pictures": {
             "type": "section",
             "title": "Pictures",
-            "keys": ["market", "resolution", "keepDays"]
+            "keys": [
+                "market",
+                "resolution",
+                "keepDays"
+            ]
         }
     },
     "mode": {
@@ -102,8 +117,8 @@
         "max": 3650,
         "step": 1,
         "units": "days",
-        "description": "Keep pictures for (0 keeps all)",
-        "tooltip": "Older pictures are deleted from ~/.config/bingwallpaper. The picture in use is always kept."
+        "description": "Keep pictures for",
+        "tooltip": "0 keeps them all. Older pictures are deleted from ~/.config/bingwallpaper; the picture in use is always kept."
     },
     "chosenDate": {
         "type": "generic",

@@ -580,15 +580,15 @@ class BingWallpaperApplet extends Applet.IconApplet {
         const item = new PopupMenu.PopupBaseMenuItem({reactive: false});
         const row = new St.BoxLayout({style: 'spacing: 6px;', x_expand: true});
         const text = t => new St.Label({text: t, y_align: Clutter.ActorAlign.CENTER});
-        const small = (label, tip, fn) => {
-            const b = new St.Button({label, can_focus: true, reactive: true, style_class: 'menu-favorites-button',
-                style: 'min-width: 22px; padding: 2px 6px;'});
+        const small = (icon, tip, fn) => {
+            const b = new St.Button({can_focus: true, reactive: true, style_class: 'menu-favorites-button',
+                child: new St.Icon({icon_name: icon, icon_type: St.IconType.SYMBOLIC, icon_size: 14})});
             b.connect('clicked', fn);
             b.accessible_name = tip;
             return b;
         };
         this._minutesEntry = new St.Entry({can_focus: true,
-            style: 'width: 52px; text-align: center; padding: 3px 4px; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px;'});
+            style: 'width: 52px; text-align: center; padding: 3px 4px; border: 1px solid rgba(128,128,128,0.55); border-radius: 6px;'});
         this._minutesEntry.accessible_name = _('Minutes between pictures');
         const setMinutes = n => {
             n = Math.max(1, Math.min(1440, Math.round(n) || this.slideshowMinutes));
@@ -605,15 +605,16 @@ class BingWallpaperApplet extends Applet.IconApplet {
         ct.connect('activate', () => setMinutes(parseInt(ct.text)));
         ct.connect('key-focus-out', () => setMinutes(parseInt(ct.text)));
         row.add_child(text(_('Every')));
-        row.add_child(small('−', _('Fewer minutes'), () => setMinutes(this.slideshowMinutes - (this.slideshowMinutes > 10 ? 5 : 1))));
+        row.add_child(small('list-remove-symbolic', _('Fewer minutes'), () => setMinutes(this.slideshowMinutes - (this.slideshowMinutes > 10 ? 5 : 1))));
         row.add_child(this._minutesEntry);
-        row.add_child(small('+', _('More minutes'), () => setMinutes(this.slideshowMinutes + (this.slideshowMinutes >= 10 ? 5 : 1))));
+        row.add_child(small('list-add-symbolic', _('More minutes'), () => setMinutes(this.slideshowMinutes + (this.slideshowMinutes >= 10 ? 5 : 1))));
         row.add_child(text(_('minutes')));
         row.add_child(new St.Widget({x_expand: true}));
         this._orderButtons = {};
         const seg = new St.BoxLayout({style: 'spacing: 0;'});
         for (const [value, label] of [['newest', _('In order')], ['random', _('Random')]]) {
-            const b = new St.Button({label, can_focus: true, reactive: true, toggle_mode: true});
+            const b = new St.Button({label, can_focus: true, reactive: true, track_hover: true});
+            b.connect('notify::hover', () => this._syncSlideshowRow());
             b.connect('clicked', () => { this.slideshowOrder = value; this._syncSlideshowRow(); });
             this._orderButtons[value] = b;
             seg.add_child(b);
@@ -629,10 +630,12 @@ class BingWallpaperApplet extends Applet.IconApplet {
         if (!this._minutesEntry.clutter_text.has_key_focus()) this._minutesEntry.text = String(this.slideshowMinutes);
         for (const [value, b] of Object.entries(this._orderButtons)) {
             const on = this.slideshowOrder === value;
-            b.checked = on;
-            b.style = `padding: 3px 10px; border: 1px solid rgba(255,255,255,0.25); ` +
+            b.accessible_role = imports.gi.Atk.Role.RADIO_BUTTON;
+            b.style = `padding: 3px 12px; border: 1px solid rgba(128,128,128,0.55); ` +
                 (value === 'newest' ? 'border-radius: 6px 0 0 6px;' : 'border-radius: 0 6px 6px 0; border-left-width: 0;') +
-                (on ? ' background-color: rgba(255,255,255,0.22); font-weight: bold;' : ' background-color: transparent;');
+                (on ? ' background-color: rgba(128,128,128,0.45); font-weight: bold;'
+                    : ` background-color: rgba(128,128,128,${b.hover ? 0.2 : 0});`);
+            b.opacity = on || b.hover ? 255 : 190;
         }
     }
 
@@ -709,7 +712,8 @@ class BingWallpaperApplet extends Applet.IconApplet {
         if (!this._thumbs) return;
         const cur = this._currentKey();
         for (const [key, t] of this._thumbs)
-            t.btn.style = `border-radius: 10px; padding: 2px; border: 2px solid ${key === cur ? 'rgba(255,255,255,0.85)' : 'transparent'};`;
+            t.btn.style = 'border-radius: 10px; padding: 2px; border: 2px solid ' +
+                (key === cur ? 'rgba(255,255,255,0.9); box-shadow: 0 0 0 1px rgba(0,0,0,0.45);' : 'transparent;');
     }
 
     _setBusy(key, on) {
