@@ -1,371 +1,968 @@
-# Combined Monitor Applet Translation Template
-# Copyright (C) 2025 danniboy
-# This file is distributed under the same license as the Combined Monitor Applet package.
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Combined Monitor Applet 1.0\n"
+"Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-15 21:36+0100\n"
+"POT-Creation-Date: 2026-12-06 18:02+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: (none)\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Hand-crafted\n"
 
-# applet.js strings
+#: applet.js:223
 msgid "Slot 1 (Standard)"
 msgstr ""
 
+#: applet.js:225
 msgid "Slot 2 (Empty)"
 msgstr ""
 
+#: applet.js:227
 msgid "Slot 3 (Empty)"
 msgstr ""
 
+#: applet.js:436
 msgid "Separator"
 msgstr ""
 
+#: applet.js:457
+msgid "Space"
+msgstr ""
+
+#: applet.js:459
 msgid "No Separator"
 msgstr ""
 
+#: applet.js:469
 msgid "Symbols"
 msgstr ""
 
+#. settings-schema.json->page-cpu->title
+#: applet.js:541 applet.js:1266 applet.js:1371
 msgid "CPU"
 msgstr ""
 
+#: applet.js:545 applet.js:555 applet.js:565 applet.js:575
 msgid "Icon-White"
 msgstr ""
 
+#: applet.js:546 applet.js:556 applet.js:566 applet.js:576
 msgid "Icon-Dark"
 msgstr ""
 
+#: applet.js:547 applet.js:557 applet.js:567 applet.js:577
 msgid "No Symbol (Text Label)"
 msgstr ""
 
+#: applet.js:551 applet.js:1290 applet.js:1372
 msgid "TEMP"
 msgstr ""
 
+#. settings-schema.json->page-ram->title
+#: applet.js:561 applet.js:1288 applet.js:1373
 msgid "RAM"
 msgstr ""
 
+#. settings-schema.json->page-swap->title
+#: applet.js:571 applet.js:1289 applet.js:1374
 msgid "SWAP"
 msgstr ""
 
+#: applet.js:583
 msgid "Profile Management"
 msgstr ""
 
+#: applet.js:596
 msgid "Activate (Load)"
 msgstr ""
 
+#: applet.js:602
 msgid "Save Current Settings"
 msgstr ""
 
+#: applet.js:621
 msgid "System Monitor"
 msgstr ""
 
+#: applet.js:632
 msgid "Restart Cinnamon"
 msgstr ""
 
-msgid "Profile Saved: %s"
+#: applet.js:1291 applet.js:1375
+msgid "NET"
 msgstr ""
 
-msgid "Active: %s"
+#: applet.js:1292 applet.js:1376
+msgid "DISK"
 msgstr ""
 
+#. settings-schema.json->section-gpu->title
+#: applet.js:1293 applet.js:1377
+msgid "GPU"
+msgstr ""
+
+#: applet.js:1313 applet.js:1325 applet.js:1371 applet.js:2146 applet.js:2169
+#: applet.js:2179 applet.js:2271
 msgid "N/A"
 msgstr ""
 
-# settings-schema.json strings (Descriptions, Tooltips, Options)
+#: applet.js:1327
+msgid "1 core"
+msgstr ""
 
-# Page Titles
+#: applet.js:1327
+#, javascript-format
+msgid "%d cores"
+msgstr ""
+
+#: applet.js:1328 applet.js:1371
+#, javascript-format
+msgid "load %s"
+msgstr ""
+
+#: applet.js:1333 applet.js:1337 applet.js:1373
+#, javascript-format
+msgid "%s of %s used"
+msgstr ""
+
+#: applet.js:1346
+msgid "Download (filled) and upload, all real network interfaces"
+msgstr ""
+
+#: applet.js:1349 applet.js:1376
+#, javascript-format
+msgid "read %s"
+msgstr ""
+
+#: applet.js:1349 applet.js:1376
+#, javascript-format
+msgid "write %s"
+msgstr ""
+
+#: applet.js:1350
+msgid "Read (filled) and write, all disks"
+msgstr ""
+
+#: applet.js:1359
+#, javascript-format
+msgid "video memory %s of %s"
+msgstr ""
+
+#: applet.js:1808
+#, javascript-format
+msgid "Profile Saved: %s"
+msgstr ""
+
+#: applet.js:1871
+#, javascript-format
+msgid "Active: %s"
+msgstr ""
+
+#. metadata.json->name
+msgid "Combined Monitor"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"A compact and comprehensive system monitor for Cinnamon. Displays CPU, RAM, "
+"and SWAP usage in a single panel element. Configure colors, thresholds, "
+"separators, and the order of metrics. Supports displaying text, theme icons,"
+" or custom symbols for perfect integration into your panel."
+msgstr ""
+
+#. settings-schema.json->page-temp->title
 msgid "CPU Temperature"
 msgstr ""
 
+#. settings-schema.json->page-profiles->title
 msgid "Profiles"
 msgstr ""
 
+#. settings-schema.json->page-general->title
 msgid "General"
 msgstr ""
 
-# Section Titles
+#. settings-schema.json->section-order->title
 msgid "Order of Metrics"
 msgstr ""
 
+#. settings-schema.json->section-cpu-display->title
+#. settings-schema.json->section-temp-display->title
+#. settings-schema.json->section-ram-display->title
+#. settings-schema.json->section-swap-display->title
 msgid "Display"
 msgstr ""
 
+#. settings-schema.json->section-cpu-thresholds->title
+#. settings-schema.json->section-ram-thresholds->title
+#. settings-schema.json->section-swap-thresholds->title
 msgid "Thresholds"
 msgstr ""
 
+#. settings-schema.json->section-cpu-colors->title
+#. settings-schema.json->section-temp-colors->title
+#. settings-schema.json->section-ram-colors->title
+#. settings-schema.json->section-swap-colors->title
 msgid "Colors"
 msgstr ""
 
+#. settings-schema.json->section-temp-thresholds->title
 msgid "Thresholds (in °C)"
 msgstr ""
 
+#. settings-schema.json->section-general->title
 msgid "Settings"
 msgstr ""
 
+#. settings-schema.json->section-profile-management->title
 msgid "Profiles (Slots 1 to 3)"
 msgstr ""
 
+#. settings-schema.json->section-profile-duration->title
 msgid "Global"
 msgstr ""
 
-# CPU
+#. settings-schema.json->page-more->title
+msgid "Network, Disk, GPU"
+msgstr ""
+
+#. settings-schema.json->page-graphs->title
+msgid "Graphs & Details"
+msgstr ""
+
+#. settings-schema.json->section-net->title
+msgid "Network"
+msgstr ""
+
+#. settings-schema.json->section-disk->title
+msgid "Disk"
+msgstr ""
+
+#. settings-schema.json->section-gpu-thresholds->title
+msgid "GPU Thresholds"
+msgstr ""
+
+#. settings-schema.json->section-gpu-colors->title
+msgid "GPU Colors"
+msgstr ""
+
+#. settings-schema.json->section-panel-graphs->title
+msgid "In the panel"
+msgstr ""
+
+#. settings-schema.json->section-motion->title
+msgid "Motion"
+msgstr ""
+
+#. settings-schema.json->section-details->title
+msgid "Details"
+msgstr ""
+
+#. settings-schema.json->show-cpu->description
 msgid "Show CPU"
 msgstr ""
 
+#. settings-schema.json->cpu-label-text->description
 msgid "Text for CPU"
 msgstr ""
 
+#. settings-schema.json->cpu-symbol->description
 msgid "Custom symbol/icon for CPU. Leave empty for text label."
 msgstr ""
 
+#. settings-schema.json->cpu-display-percentage->description
 msgid "Show percentage sign (%) for CPU"
 msgstr ""
 
-msgid "If disabled, only the value (e.g., '45') is displayed without the percentage sign (e.g., '45%'). The 'Show percentage sign (%) (Master Switch)' option in the 'General' tab acts as a master switch."
+#. settings-schema.json->cpu-display-percentage->tooltip
+#. settings-schema.json->ram-display-percentage->tooltip
+#. settings-schema.json->swap-display-percentage->tooltip
+msgid ""
+"If disabled, only the value (e.g., '45') is displayed without the percentage"
+" sign (e.g., '45%'). The 'Show percentage sign (%) (Master Switch)' option "
+"in the 'General' tab acts as a master switch."
 msgstr ""
 
+#. settings-schema.json->cpu-low->units
+#. settings-schema.json->cpu-med->units
+#. settings-schema.json->cpu-high->units
+#. settings-schema.json->ram-low->units
+#. settings-schema.json->ram-med->units
+#. settings-schema.json->ram-high->units
+#. settings-schema.json->swap-low->units
+#. settings-schema.json->swap-med->units
+#. settings-schema.json->swap-high->units
+#. settings-schema.json->gpu-low->units
+#. settings-schema.json->gpu-med->units
+#. settings-schema.json->gpu-high->units
+msgid "%"
+msgstr ""
+
+#. settings-schema.json->cpu-low->description
+#. settings-schema.json->temp-low->description
+#. settings-schema.json->ram-low->description
+#. settings-schema.json->swap-low->description
+#. settings-schema.json->gpu-low->description
 msgid "Threshold LOW"
 msgstr ""
 
+#. settings-schema.json->cpu-low->tooltip
+#. settings-schema.json->ram-low->tooltip
 msgid "The LOW color is used below this value"
 msgstr ""
 
+#. settings-schema.json->cpu-med->description
+#. settings-schema.json->temp-med->description
+#. settings-schema.json->ram-med->description
+#. settings-schema.json->swap-med->description
+#. settings-schema.json->gpu-med->description
 msgid "Threshold MED"
 msgstr ""
 
+#. settings-schema.json->cpu-med->tooltip
+#. settings-schema.json->ram-med->tooltip
 msgid "The MED color is used between LOW and MED"
 msgstr ""
 
+#. settings-schema.json->cpu-high->description
+#. settings-schema.json->temp-high->description
+#. settings-schema.json->ram-high->description
+#. settings-schema.json->swap-high->description
+#. settings-schema.json->gpu-high->description
 msgid "Threshold HIGH"
 msgstr ""
 
+#. settings-schema.json->cpu-high->tooltip
+#. settings-schema.json->ram-high->tooltip
 msgid "The HIGH color is used between MED and HIGH"
 msgstr ""
 
+#. settings-schema.json->cpu-enable-colors->description
 msgid "Enable color change for CPU"
 msgstr ""
 
+#. settings-schema.json->cpu-color-low->description
+#. settings-schema.json->ram-color-low->description
+#. settings-schema.json->swap-color-low->description
+#. settings-schema.json->gpu-color-low->description
 msgid "Color LOW"
 msgstr ""
 
+#. settings-schema.json->cpu-color-med->description
+#. settings-schema.json->ram-color-med->description
+#. settings-schema.json->swap-color-med->description
+#. settings-schema.json->gpu-color-med->description
 msgid "Color MED"
 msgstr ""
 
+#. settings-schema.json->cpu-color-high->description
+#. settings-schema.json->ram-color-high->description
+#. settings-schema.json->swap-color-high->description
+#. settings-schema.json->gpu-color-high->description
 msgid "Color HIGH"
 msgstr ""
 
+#. settings-schema.json->cpu-color-critical->description
+#. settings-schema.json->ram-color-critical->description
+#. settings-schema.json->swap-color-critical->description
+#. settings-schema.json->gpu-color-critical->description
 msgid "Color CRITICAL"
 msgstr ""
 
+#. settings-schema.json->cpu-color-critical->tooltip
+#. settings-schema.json->temp-color-critical->tooltip
+#. settings-schema.json->ram-color-critical->tooltip
+#. settings-schema.json->swap-color-critical->tooltip
 msgid "Used above the HIGH threshold"
 msgstr ""
 
-# TEMP
+#. settings-schema.json->show-temp->description
 msgid "Show Temperature"
 msgstr ""
 
-msgid "Enables the display of CPU temperature. **Important:** On many systems, installing the 'lm-sensors' package and running 'sudo sensors-detect' is necessary for this function to work correctly. Please refer to the instructions in the README.md."
+#. settings-schema.json->show-temp->tooltip
+msgid ""
+"Enables the display of CPU temperature. **Important:** On many systems, "
+"installing the 'lm-sensors' package and running 'sudo sensors-detect' is "
+"necessary for this function to work correctly. Please refer to the "
+"instructions in the README.md."
 msgstr ""
 
+#. settings-schema.json->show-celsius-symbol->description
 msgid "Show °C symbol"
 msgstr ""
 
-msgid "Controls whether the Celsius symbol (°C or °F) should be displayed after the value."
+#. settings-schema.json->show-celsius-symbol->tooltip
+msgid ""
+"Controls whether the Celsius symbol (°C or °F) should be displayed after the"
+" value."
 msgstr ""
 
+#. settings-schema.json->temp-label-text->description
 msgid "Text for Temperature"
 msgstr ""
 
+#. settings-schema.json->temp-symbol->description
 msgid "Custom symbol/icon for Temperature. Leave empty for text label."
 msgstr ""
 
-msgid "Unit of Measurement"
-msgstr ""
-
+#. settings-schema.json->temp-unit->options
 msgid "Celsius (°C)"
 msgstr ""
 
+#. settings-schema.json->temp-unit->options
 msgid "Fahrenheit (°F)"
 msgstr ""
 
-msgid "Choose whether the temperature should be displayed in Celsius or Fahrenheit. Threshold values must be adjusted accordingly."
+#. settings-schema.json->temp-unit->description
+msgid "Unit of Measurement"
 msgstr ""
 
+#. settings-schema.json->temp-unit->tooltip
+msgid ""
+"Choose whether the temperature should be displayed in Celsius or Fahrenheit."
+" Threshold values must be adjusted accordingly."
+msgstr ""
+
+#. settings-schema.json->temp-low->units
+#. settings-schema.json->temp-med->units
+#. settings-schema.json->temp-high->units
+msgid "°C"
+msgstr ""
+
+#. settings-schema.json->temp-low->tooltip
 msgid "The LOW color is used below this value (applies to °C and °F)"
 msgstr ""
 
+#. settings-schema.json->temp-med->tooltip
 msgid "The MED color is used between LOW and MED (applies to °C and °F)"
 msgstr ""
 
+#. settings-schema.json->temp-high->tooltip
 msgid "The HIGH color is used between MED and HIGH (applies to °C and °F)"
 msgstr ""
 
+#. settings-schema.json->temp-enable-colors->description
 msgid "Enable color change for TEMP"
 msgstr ""
 
+#. settings-schema.json->temp-color-low->description
 msgid "Color LOW (Green)"
 msgstr ""
 
+#. settings-schema.json->temp-color-med->description
 msgid "Color MED (Orange)"
 msgstr ""
 
+#. settings-schema.json->temp-color-high->description
 msgid "Color HIGH (Red-Orange)"
 msgstr ""
 
+#. settings-schema.json->temp-color-critical->description
 msgid "Color CRITICAL (Red)"
 msgstr ""
 
-# RAM
+#. settings-schema.json->show-ram->description
 msgid "Show RAM"
 msgstr ""
 
+#. settings-schema.json->ram-label-text->description
 msgid "Text for RAM"
 msgstr ""
 
+#. settings-schema.json->ram-symbol->description
 msgid "Custom symbol/icon for RAM. Leave empty for text label."
 msgstr ""
 
+#. settings-schema.json->ram-display-percentage->description
 msgid "Show percentage sign (%) for RAM"
 msgstr ""
 
-msgid "Display Mode"
-msgstr ""
-
+#. settings-schema.json->ram-display-mode->options
+#. settings-schema.json->swap-display-mode->options
 msgid "Percentage Usage (%)"
 msgstr ""
 
+#. settings-schema.json->ram-display-mode->options
+#. settings-schema.json->swap-display-mode->options
 msgid "Used Memory (MB/GB)"
 msgstr ""
 
+#. settings-schema.json->ram-display-mode->options
+#. settings-schema.json->swap-display-mode->options
 msgid "Free Memory (MB/GB)"
 msgstr ""
 
-msgid "Choose whether percentage usage or used/free memory in MB/GB should be displayed."
+#. settings-schema.json->ram-display-mode->description
+#. settings-schema.json->swap-display-mode->description
+#. settings-schema.json->net-display-mode->description
+#. settings-schema.json->disk-display-mode->description
+msgid "Display Mode"
 msgstr ""
 
+#. settings-schema.json->ram-display-mode->tooltip
+#. settings-schema.json->swap-display-mode->tooltip
+msgid ""
+"Choose whether percentage usage or used/free memory in MB/GB should be "
+"displayed."
+msgstr ""
+
+#. settings-schema.json->ram-enable-colors->description
 msgid "Enable color change for RAM"
 msgstr ""
 
-# SWAP
+#. settings-schema.json->show-swap->description
 msgid "Show SWAP"
 msgstr ""
 
+#. settings-schema.json->swap-label-text->description
 msgid "Text for SWAP"
 msgstr ""
 
+#. settings-schema.json->swap-symbol->description
 msgid "Custom symbol/icon for SWAP. Leave empty for text label."
 msgstr ""
 
+#. settings-schema.json->swap-only-when-used->description
 msgid "Only show SWAP when used"
 msgstr ""
 
+#. settings-schema.json->swap-only-when-used->tooltip
 msgid "If active, it only shows SWAP when usage is greater than 0%."
 msgstr ""
 
+#. settings-schema.json->swap-display-percentage->description
 msgid "Show percentage sign (%) for SWAP"
 msgstr ""
 
+#. settings-schema.json->swap-enable-colors->description
 msgid "Enable color change for SWAP"
 msgstr ""
 
-msgid "If the value is less than or equal to the LOW threshold, the LOW color is used."
+#. settings-schema.json->swap-low->tooltip
+msgid ""
+"If the value is less than or equal to the LOW threshold, the LOW color is "
+"used."
 msgstr ""
 
-msgid "If the value is greater than LOW and less than or equal to the MED threshold, the MED color is used."
+#. settings-schema.json->swap-med->tooltip
+msgid ""
+"If the value is greater than LOW and less than or equal to the MED "
+"threshold, the MED color is used."
 msgstr ""
 
-msgid "If the value is greater than MED and less than or equal to the HIGH threshold, the HIGH color is used."
+#. settings-schema.json->swap-high->tooltip
+msgid ""
+"If the value is greater than MED and less than or equal to the HIGH "
+"threshold, the HIGH color is used."
 msgstr ""
 
-# Order
-msgid "CPU Position"
-msgstr ""
-
+#. settings-schema.json->cpu-order->options
+#. settings-schema.json->temp-order->options
+#. settings-schema.json->ram-order->options
+#. settings-schema.json->swap-order->options
+#. settings-schema.json->net-order->options
+#. settings-schema.json->disk-order->options
+#. settings-schema.json->gpu-order->options
 msgid "Position 1 (Left)"
 msgstr ""
 
+#. settings-schema.json->cpu-order->options
+#. settings-schema.json->temp-order->options
+#. settings-schema.json->ram-order->options
+#. settings-schema.json->swap-order->options
+#. settings-schema.json->net-order->options
+#. settings-schema.json->disk-order->options
+#. settings-schema.json->gpu-order->options
 msgid "Position 2"
 msgstr ""
 
+#. settings-schema.json->cpu-order->options
+#. settings-schema.json->temp-order->options
+#. settings-schema.json->ram-order->options
+#. settings-schema.json->swap-order->options
+#. settings-schema.json->net-order->options
+#. settings-schema.json->disk-order->options
+#. settings-schema.json->gpu-order->options
 msgid "Position 3"
 msgstr ""
 
-msgid "Position 4 (Right)"
+#. settings-schema.json->cpu-order->options
+#. settings-schema.json->temp-order->options
+#. settings-schema.json->ram-order->options
+#. settings-schema.json->swap-order->options
+#. settings-schema.json->net-order->options
+#. settings-schema.json->disk-order->options
+#. settings-schema.json->gpu-order->options
+msgid "Position 4"
 msgstr ""
 
-msgid "Defines the display position of CPU. The position is automatically swapped with the metric at the same position."
+#. settings-schema.json->cpu-order->options
+#. settings-schema.json->temp-order->options
+#. settings-schema.json->ram-order->options
+#. settings-schema.json->swap-order->options
+#. settings-schema.json->net-order->options
+#. settings-schema.json->disk-order->options
+#. settings-schema.json->gpu-order->options
+msgid "Position 5"
 msgstr ""
 
+#. settings-schema.json->cpu-order->options
+#. settings-schema.json->temp-order->options
+#. settings-schema.json->ram-order->options
+#. settings-schema.json->swap-order->options
+#. settings-schema.json->net-order->options
+#. settings-schema.json->disk-order->options
+#. settings-schema.json->gpu-order->options
+msgid "Position 6"
+msgstr ""
+
+#. settings-schema.json->cpu-order->options
+#. settings-schema.json->temp-order->options
+#. settings-schema.json->ram-order->options
+#. settings-schema.json->swap-order->options
+#. settings-schema.json->net-order->options
+#. settings-schema.json->disk-order->options
+#. settings-schema.json->gpu-order->options
+msgid "Position 7 (Right)"
+msgstr ""
+
+#. settings-schema.json->cpu-order->description
+msgid "CPU Position"
+msgstr ""
+
+#. settings-schema.json->cpu-order->tooltip
+msgid ""
+"Defines the display position of CPU. The position is automatically swapped "
+"with the metric at the same position."
+msgstr ""
+
+#. settings-schema.json->temp-order->description
 msgid "TEMP Position"
 msgstr ""
 
+#. settings-schema.json->temp-order->tooltip
+msgid ""
+"Defines the display position of TEMP. The position is automatically swapped "
+"with the metric at the same position."
+msgstr ""
+
+#. settings-schema.json->ram-order->description
 msgid "RAM Position"
 msgstr ""
 
+#. settings-schema.json->ram-order->tooltip
+msgid ""
+"Defines the display position of RAM. The position is automatically swapped "
+"with the metric at the same position."
+msgstr ""
+
+#. settings-schema.json->swap-order->description
 msgid "SWAP Position"
 msgstr ""
 
-# General
+#. settings-schema.json->swap-order->tooltip
+msgid ""
+"Defines the display position of SWAP. The position is automatically swapped "
+"with the metric at the same position."
+msgstr ""
+
+#. settings-schema.json->show-net->description
+msgid "Show network speed"
+msgstr ""
+
+#. settings-schema.json->net-label-text->description
+msgid "Text for network"
+msgstr ""
+
+#. settings-schema.json->net-symbol->description
+msgid "Custom symbol/icon for network. Leave empty for text label."
+msgstr ""
+
+#. settings-schema.json->net-display-mode->options
+msgid "Download and upload"
+msgstr ""
+
+#. settings-schema.json->net-display-mode->options
+msgid "Download only"
+msgstr ""
+
+#. settings-schema.json->net-display-mode->options
+msgid "Upload only"
+msgstr ""
+
+#. settings-schema.json->net-display-mode->options
+#. settings-schema.json->disk-display-mode->options
+msgid "Total"
+msgstr ""
+
+#. settings-schema.json->net-display-mode->tooltip
+msgid ""
+"Bytes per second over all real network interfaces (virtual ones such as lo, "
+"bridges and VPN tunnels are not counted)."
+msgstr ""
+
+#. settings-schema.json->show-disk->description
+msgid "Show disk activity"
+msgstr ""
+
+#. settings-schema.json->disk-label-text->description
+msgid "Text for disk"
+msgstr ""
+
+#. settings-schema.json->disk-symbol->description
+msgid "Custom symbol/icon for disk. Leave empty for text label."
+msgstr ""
+
+#. settings-schema.json->disk-display-mode->options
+msgid "Read and write"
+msgstr ""
+
+#. settings-schema.json->disk-display-mode->tooltip
+msgid "Bytes per second read from and written to all disks."
+msgstr ""
+
+#. settings-schema.json->show-gpu->description
+msgid "Show GPU load"
+msgstr ""
+
+#. settings-schema.json->gpu-label-text->description
+msgid "Text for GPU"
+msgstr ""
+
+#. settings-schema.json->gpu-symbol->description
+msgid "Custom symbol/icon for GPU. Leave empty for text label."
+msgstr ""
+
+#. settings-schema.json->gpu-display-percentage->description
+msgid "Show percentage sign (%) for GPU"
+msgstr ""
+
+#. settings-schema.json->gpu-source->options
+msgid "Automatic"
+msgstr ""
+
+#. settings-schema.json->gpu-source->options
+msgid "Kernel driver (AMD, some Intel)"
+msgstr ""
+
+#. settings-schema.json->gpu-source->options
+msgid "NVIDIA (nvidia-smi)"
+msgstr ""
+
+#. settings-schema.json->gpu-source->description
+msgid "Read the GPU load from"
+msgstr ""
+
+#. settings-schema.json->gpu-source->tooltip
+msgid ""
+"Automatic uses the kernel driver's load file if there is one (no extra "
+"process), otherwise nvidia-smi if it is installed. nvidia-smi is run at most"
+" every 2 seconds and wakes a sleeping NVIDIA GPU."
+msgstr ""
+
+#. settings-schema.json->gpu-enable-colors->description
+msgid "Enable color change for GPU"
+msgstr ""
+
+#. settings-schema.json->net-order->description
+msgid "NET Position"
+msgstr ""
+
+#. settings-schema.json->net-order->tooltip
+msgid ""
+"Defines the display position of NET. The position is automatically swapped "
+"with the metric at the same position."
+msgstr ""
+
+#. settings-schema.json->disk-order->description
+msgid "DISK Position"
+msgstr ""
+
+#. settings-schema.json->disk-order->tooltip
+msgid ""
+"Defines the display position of DISK. The position is automatically swapped "
+"with the metric at the same position."
+msgstr ""
+
+#. settings-schema.json->gpu-order->description
+msgid "GPU Position"
+msgstr ""
+
+#. settings-schema.json->gpu-order->tooltip
+msgid ""
+"Defines the display position of GPU. The position is automatically swapped "
+"with the metric at the same position."
+msgstr ""
+
+#. settings-schema.json->panel-graph-style->options
+msgid "Numbers only"
+msgstr ""
+
+#. settings-schema.json->panel-graph-style->options
+msgid "Numbers and a level bar"
+msgstr ""
+
+#. settings-schema.json->panel-graph-style->options
+msgid "Numbers and a history graph"
+msgstr ""
+
+#. settings-schema.json->panel-graph-style->description
+msgid "Next to each value"
+msgstr ""
+
+#. settings-schema.json->panel-graph-style->tooltip
+msgid ""
+"A small bar or a moving graph after each value in the panel. Network and "
+"disk show download/read filled and upload/write as a line."
+msgstr ""
+
+#. settings-schema.json->panel-graph-width->units
+msgid "px"
+msgstr ""
+
+#. settings-schema.json->panel-graph-width->description
+msgid "Width of each history graph"
+msgstr ""
+
+#. settings-schema.json->animate->description
+msgid "Smooth, eased movement of bars and graphs"
+msgstr ""
+
+#. settings-schema.json->animate->tooltip
+msgid ""
+"Bars glide to each new value and graphs slide along. Off: they jump once per"
+" update, which costs the least."
+msgstr ""
+
+#. settings-schema.json->animation-duration->units
+#. settings-schema.json->update-interval->units
+msgid "ms"
+msgstr ""
+
+#. settings-schema.json->animation-duration->description
+msgid "Length of each movement"
+msgstr ""
+
+#. settings-schema.json->menu-details->description
+msgid "Show details at the top of the menu"
+msgstr ""
+
+#. settings-schema.json->menu-details->tooltip
+msgid ""
+"Graphs of the recent history: CPU with every core, RAM, SWAP, temperature, "
+"network, disk and GPU."
+msgstr ""
+
+#. settings-schema.json->details-on-hover->description
+msgid "Open the details when the pointer rests on the applet"
+msgstr ""
+
+#. settings-schema.json->details-on-hover->tooltip
+msgid ""
+"The menu opens after a short pause and closes when the pointer leaves it. "
+"Click the applet to keep it open."
+msgstr ""
+
+#. settings-schema.json->history-length->units
+msgid "updates"
+msgstr ""
+
+#. settings-schema.json->history-length->description
+msgid "History shown in the details"
+msgstr ""
+
+#. settings-schema.json->show-tooltip->description
+msgid "Show a summary of all values when pointing at the applet"
+msgstr ""
+
+#. settings-schema.json->update-interval->description
 msgid "Update Interval (ms)"
 msgstr ""
 
+#. settings-schema.json->enable-separator->description
 msgid "Show separator between metrics"
 msgstr ""
 
+#. settings-schema.json->separator-text->description
 msgid "Separator Text"
 msgstr ""
 
+#. settings-schema.json->separator-color->description
 msgid "Separator Color"
 msgstr ""
 
+#. settings-schema.json->display-percentage->description
 msgid "Show percentage sign (%) (Master Switch)"
 msgstr ""
 
-msgid "If disabled, only the value (e.g., '45') is displayed for all percentage displays without the percentage sign (e.g., '45%'). Individual switches for CPU/RAM/SWAP must also be active."
+#. settings-schema.json->display-percentage->tooltip
+msgid ""
+"If disabled, only the value (e.g., '45') is displayed for all percentage "
+"displays without the percentage sign (e.g., '45%'). Individual switches for "
+"CPU/RAM/SWAP must also be active."
 msgstr ""
 
-# Profiles
+#. settings-schema.json->profile-message-duration->units
+msgid "Seconds"
+msgstr ""
+
+#. settings-schema.json->profile-message-duration->description
 msgid "Profile Message Duration (Seconds)"
 msgstr ""
 
-msgid "How long should the message ('Profile saved', 'Profile active') be displayed in the panel."
+#. settings-schema.json->profile-message-duration->tooltip
+msgid ""
+"How long should the message ('Profile saved', 'Profile active') be displayed"
+" in the panel."
 msgstr ""
 
+#. settings-schema.json->profile-1-name->description
 msgid "Profile 1 Name"
 msgstr ""
 
+#. settings-schema.json->profile-1-name->tooltip
+#. settings-schema.json->profile-2-name->tooltip
+#. settings-schema.json->profile-3-name->tooltip
 msgid "Enter a custom profile name in the text field!"
 msgstr ""
 
+#. settings-schema.json->profile-1-button->description
 msgid "Click 'Activate' or 'Save' for Profile 1 in the pop-up menu."
 msgstr ""
 
+#. settings-schema.json->profile-1-data->description
 msgid "Saved data for Profile 1 (internal)"
 msgstr ""
 
+#. settings-schema.json->profile-2-name->description
 msgid "Profile 2 Name"
 msgstr ""
 
+#. settings-schema.json->profile-2-button->description
 msgid "Click 'Activate' or 'Save' for Profile 2 in the pop-up menu."
 msgstr ""
 
+#. settings-schema.json->profile-2-data->description
 msgid "Saved data for Profile 2 (internal)"
 msgstr ""
 
+#. settings-schema.json->profile-3-name->description
 msgid "Profile 3 Name"
 msgstr ""
 
+#. settings-schema.json->profile-3-button->description
 msgid "Click 'Activate' or 'Save' for Profile 3 in the pop-up menu."
 msgstr ""
 
+#. settings-schema.json->profile-3-data->description
 msgid "Saved data for Profile 3 (internal)"
 msgstr ""

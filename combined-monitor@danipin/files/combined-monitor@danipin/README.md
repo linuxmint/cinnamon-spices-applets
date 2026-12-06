@@ -13,6 +13,9 @@ This applet offers a comprehensive overview of system usage directly in your Cin
 * **Flexible Design:** Supports text labels, theme icons, or the use of custom SVG/PNG symbols.
 * **Configurable Separator:** Configure the separator and its color (default is `|`).
 * **SWAP Option:** Can be set so that SWAP is only displayed when actually in use (> 0%).
+* **Network, Disk, GPU:** Optional network speed, disk activity and GPU load (kernel driver or `nvidia-smi`).
+* **Graphs:** Optional level bar or history graph after each value in the panel, with smooth, eased movement.
+* **Details:** The menu starts with the recent history of every metric and a bar per CPU core. It can also open when the pointer rests on the applet. A tooltip lists all values.
 
 
 ## ⬇️ Installation
@@ -40,7 +43,7 @@ Once the applet is approved by Cinnamon, you can install it directly via the App
 
 ## 🛠️ Usage & Configuration
 
-* **Left-click on the Applet:** Opens a context menu for quick selection of **Separator** presets, **Symbol** icons (including preview), and **Profile Management** (Loading/Saving configurations).
+* **Left-click on the Applet:** Opens the details (graphs of all metrics) and a menu for quick selection of **Separator** presets, **Symbol** icons (including preview), and **Profile Management** (Loading/Saving configurations).
 * **Mouse wheel over the Applet:** Quickly changes the **Layout Variant** (CPU, TEMP, RAM, SWAP) if multiple metrics are displayed.
 
 
