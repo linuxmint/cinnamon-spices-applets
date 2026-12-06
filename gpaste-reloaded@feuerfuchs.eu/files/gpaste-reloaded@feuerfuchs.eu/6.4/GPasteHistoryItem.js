@@ -95,9 +95,12 @@ class GPasteHistoryItem extends PopupMenu.PopupBaseMenuItem {
         this._uuid  = entry ? entry.uuid : null;
 
         // A row may come back from the delete animation
-        this.actor.remove_all_transitions();
-        this.actor.set_height(-1);
-        this.actor.opacity = 255;
+        if (this._collapsed) {
+            this._collapsed = false;
+            this.actor.remove_all_transitions();
+            this.actor.set_height(-1);
+            this.actor.opacity = 255;
+        }
 
         if (!entry) {
             this.actor.hide();
@@ -174,6 +177,7 @@ class GPasteHistoryItem extends PopupMenu.PopupBaseMenuItem {
         }
 
         const uuid = this._uuid;
+        this._collapsed = true;
         this._applet.collapse(this.actor, () => {
             this._applet.client.delete(uuid, null);
         });

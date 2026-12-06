@@ -240,15 +240,17 @@ class GPasteApplet extends Applet.IconApplet {
 
             this.menu.connect('open-state-changed', (menu, open) => {
                 if (open) {
-                    if (this._historyDirty) {
-                        this.refresh();
-                    }
                     this._updateListHeight();
                     this._scrollTo(0, false);
                     if (this.displaySearchBar) {
                         global.stage.set_key_focus(this.mitemSearch.entry);
                     }
-                    this._animateRowsIn();
+                    if (this._historyDirty) {
+                        this._hideRows();
+                        this.refresh(() => this._animateRowsIn());
+                    } else {
+                        this._animateRowsIn();
+                    }
                     this.actor.visible = true;
                 } else {
                     this.mitemSearch.reset();
@@ -404,7 +406,7 @@ class GPasteApplet extends Applet.IconApplet {
     /*
      * Reload the current history from GPaste, then redraw the list
      */
-    refresh () {
+    refresh (then) {
         if (!this._client) {
             return;
         }
@@ -426,6 +428,9 @@ class GPasteApplet extends Applet.IconApplet {
             }
 
             this._render();
+            if (then) {
+                then();
+            }
         };
 
         if (typeof this._client.get_history !== 'function') {
@@ -546,6 +551,9 @@ class GPasteApplet extends Applet.IconApplet {
         };
         const current = this._history.length > 0 ? this._history[0] : null;
 
+        const pinnedTexts = Array.isArray(this.pinnedItems) ? this.pinnedItems : [];
+        this._pinnedSet   = new Set(pinnedTexts);
+
         //
         // History
 
@@ -568,9 +576,6 @@ class GPasteApplet extends Applet.IconApplet {
 
         //
         // Pinned texts
-
-        const pinnedTexts = Array.isArray(this.pinnedItems) ? this.pinnedItems : [];
-        this._pinnedSet   = new Set(pinnedTexts);
 
         const pinned = this.showPinned ? pinnedTexts.filter(text => words.length == 0 || matches(text)) : [];
         this._fillRows(this._pinnedItems, this.msecPinned, true, pinned.map(text => ({ uuid: null, value: text })),
@@ -895,6 +900,25 @@ class GPasteApplet extends Applet.IconApplet {
                 delay:         i * ROW_STAGGER,
                 duration:      ROW_TIME,
                 mode:          Clutter.AnimationMode.EASE_OUT_CUBIC
+            });
+        });
+    }
+
+    /*
+     * Rows start hidden while the menu opens with a history that is being read again
+     */
+    _hideRows() {
+        if (!this.animate) {
+            return;
+        }
+        this._visibleRows().slice(0, ANIMATED_ROWS).forEach(row => row.actor.opacity = 0);
+
+        // Should GPaste not answer, show the rows anyway
+        this._addTimeout(500, () => {
+            this._visibleRows().forEach(row => {
+                if (row.actor.opacity == 0 && !row.actor.get_transition('opacity')) {
+                    row.actor.opacity = 255;
+                }
             });
         });
     }
