@@ -83,7 +83,12 @@ class GPasteHistoryItem extends PopupMenu.PopupBaseMenuItem {
 
         this.addActor(this._buttons, { expand: false, span: -1, align: St.Align.END });
 
-        this.actor.connect('key-focus-in', () => this._applet.scrollToItem(this));
+        // Follow the keyboard focus (a row under the pointer is already in view)
+        this.actor.connect('key-focus-in', () => {
+            if (!this.actor.hover) {
+                this._applet.scrollToItem(this);
+            }
+        });
     }
 
     /*

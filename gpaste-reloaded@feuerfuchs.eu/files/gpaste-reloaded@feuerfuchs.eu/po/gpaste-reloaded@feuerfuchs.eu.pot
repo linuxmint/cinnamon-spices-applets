@@ -1,129 +1,249 @@
-# GPASTE RELOADED
-# This file is put in the public domain.
-# feuerfuchs, 2016
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: gpaste-reloaded@feuerfuchs.eu 2.6\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
-"issues\n"
-"POT-Creation-Date: 2024-12-27 14:39-0500\n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 18:09+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. GPasteNewItemDialog.js:53
+#: GPasteNewItemDialog.js:53 6.4/GPasteNewItemDialog.js:41
 msgid "Please enter the text you want to add to the current history:"
 msgstr ""
 
-#. GPasteNewItemDialog.js:59 GPasteNotInstalledDialog.js:32
+#: GPasteNewItemDialog.js:59 GPasteNotInstalledDialog.js:32
+#: 6.4/GPasteNewItemDialog.js:47 6.4/GPasteNotInstalledDialog.js:23
 msgid "OK"
 msgstr ""
 
-#. GPasteNewItemDialog.js:63
+#: GPasteNewItemDialog.js:63 6.4/GPasteNewItemDialog.js:51
 msgid "Cancel"
 msgstr ""
 
-#. GPasteNotInstalledDialog.js:27
+#: GPasteNotInstalledDialog.js:27 6.4/GPasteNotInstalledDialog.js:14
 msgid ""
 "GPaste is not installed. Please install the necessary packages and then "
 "restart Cinnamon for this applet to start working."
 msgstr ""
 
-#. GPasteSearchItem.js:34
+#: GPasteSearchItem.js:34 6.4/GPasteSearchItem.js:34
 msgid "Type to search..."
 msgstr ""
 
-#. applet.js:73
+#: applet.js:73 6.4/applet.js:68
 msgid "[GPaste is not installed]"
 msgstr ""
 
-#. applet.js:109
+#: applet.js:109 6.4/applet.js:99
 msgid "GPaste clipboard"
 msgstr ""
 
 #. settings-schema.json->gpaste-settings->description
-#. applet.js:115 applet.js:153
+#. 6.4->settings-schema.json->gpaste-settings->description
+#: applet.js:115 applet.js:153 6.4/applet.js:105 6.4/applet.js:150
 msgid "GPaste Main Program"
 msgstr ""
 
-#. applet.js:120
+#: applet.js:120 6.4/applet.js:110
 msgid "Select History"
 msgstr ""
 
-#. applet.js:129
+#: applet.js:129 6.4/applet.js:119
 msgid "Track clipboard changes"
 msgstr ""
 
-#. applet.js:137
+#: applet.js:137 6.4/applet.js:134
 msgid "(Empty)"
 msgstr ""
 
-#. applet.js:140
+#: applet.js:140 6.4/applet.js:137
 msgid "(No results)"
 msgstr ""
 
-#. applet.js:145
+#: applet.js:145 6.4/applet.js:142
 msgid "New item"
 msgstr ""
 
-#. applet.js:148
+#: applet.js:148 6.4/applet.js:145
 msgid "Empty history"
 msgstr ""
 
-#. applet.js:471
+#: applet.js:471 6.4/applet.js:993
 msgid "Do you really want to empty the current history?"
 msgstr ""
 
+#: 6.4/GPasteHistoryItem.js:248
+msgid "Image"
+msgstr ""
+
+#: 6.4/applet.js:128
+msgid "Pinned"
+msgstr ""
+
 #. metadata.json->description
+#. 6.4->metadata.json->description
 msgid "Instantly access and manage your clipboard history."
 msgstr ""
 
 #. metadata.json->name
+#. 6.4->metadata.json->name
 msgid "GPaste Reloaded"
 msgstr ""
 
 #. settings-schema.json->shown-entries->description
+#. 6.4->settings-schema.json->section-entries->title
 msgid "Shown entries"
 msgstr ""
 
 #. settings-schema.json->always-show-icon->description
+#. 6.4->settings-schema.json->always-show-icon->description
 msgid "Show tray icon, even when the applet is not in use"
 msgstr ""
 
 #. settings-schema.json->display-track-switch->description
+#. 6.4->settings-schema.json->display-track-switch->description
 msgid "Display 'Track clipboard changes'"
 msgstr ""
 
 #. settings-schema.json->display-new-item->description
+#. 6.4->settings-schema.json->display-new-item->description
 msgid "Display 'New item'"
 msgstr ""
 
 #. settings-schema.json->display-searchbar->description
+#. 6.4->settings-schema.json->display-searchbar->description
 msgid "Display search bar"
 msgstr ""
 
 #. settings-schema.json->display-gpaste-ui->description
+#. 6.4->settings-schema.json->display-gpaste-ui->description
 msgid "Display 'GPaste Main Program'"
 msgstr ""
 
 #. settings-schema.json->display-empty-history->description
+#. 6.4->settings-schema.json->display-empty-history->description
 msgid "Display 'Empty history'"
 msgstr ""
 
 #. settings-schema.json->key-bindings->description
+#. 6.4->settings-schema.json->section-keys->title
 msgid "Key bindings"
 msgstr ""
 
 #. settings-schema.json->kb-show-history->description
+#. 6.4->settings-schema.json->kb-show-history->description
 msgid "Show history"
 msgstr ""
 
 #. settings-schema.json->other->description
+#. 6.4->settings-schema.json->section-other->title
 msgid "Other"
+msgstr ""
+
+#. 6.4->settings-schema.json->page-menu->title
+msgid "Menu"
+msgstr ""
+
+#. 6.4->settings-schema.json->page-behaviour->title
+msgid "Behaviour"
+msgstr ""
+
+#. 6.4->settings-schema.json->section-list->title
+msgid "History list"
+msgstr ""
+
+#. 6.4->settings-schema.json->section-paste->title
+msgid "Selecting an item"
+msgstr ""
+
+#. 6.4->settings-schema.json->reverse-history-order->description
+msgid "Reverse history order (newest at bottom)"
+msgstr ""
+
+#. 6.4->settings-schema.json->show-pinned->description
+msgid "Show pinned items"
+msgstr ""
+
+#. 6.4->settings-schema.json->show-pinned->tooltip
+msgid ""
+"Pinned texts stay at the top of the menu, even after they leave the history "
+"or the history is emptied. Pin an item with its pin button or Ctrl+P."
+msgstr ""
+
+#. 6.4->settings-schema.json->show-image-previews->description
+msgid "Show previews of copied images"
+msgstr ""
+
+#. 6.4->settings-schema.json->show-image-previews->tooltip
+msgid ""
+"Needs image support to be on in GPaste's settings (GPaste Main Program)."
+msgstr ""
+
+#. 6.4->settings-schema.json->image-preview-size->units
+msgid "px"
+msgstr ""
+
+#. 6.4->settings-schema.json->image-preview-size->description
+msgid "Preview size"
+msgstr ""
+
+#. 6.4->settings-schema.json->max-list-height->units
+msgid "% of the screen"
+msgstr ""
+
+#. 6.4->settings-schema.json->max-list-height->description
+msgid "Maximum height of the list before it scrolls"
+msgstr ""
+
+#. 6.4->settings-schema.json->animate->description
+msgid "Animate the list"
+msgstr ""
+
+#. 6.4->settings-schema.json->animate->tooltip
+msgid ""
+"Rows slide in when the menu opens, deleted rows fold away and scrolling with"
+" the keyboard glides."
+msgstr ""
+
+#. 6.4->settings-schema.json->auto-paste->description
+msgid "Paste automatically after selecting an item"
+msgstr ""
+
+#. 6.4->settings-schema.json->auto-paste->tooltip
+msgid ""
+"After the menu closes, the chosen keys are sent to the window that had the "
+"focus. Works on X11."
+msgstr ""
+
+#. 6.4->settings-schema.json->paste-keys->description
+msgid "Keys used to paste"
+msgstr ""
+
+#. 6.4->settings-schema.json->paste-keys->options
+msgid "Ctrl+V"
+msgstr ""
+
+#. 6.4->settings-schema.json->paste-keys->options
+msgid "Shift+Insert (also works in terminals)"
+msgstr ""
+
+#. 6.4->settings-schema.json->paste-keys->options
+msgid "Ctrl+Shift+V (terminals)"
+msgstr ""
+
+#. 6.4->settings-schema.json->keyboard-help->description
+msgid ""
+"In the menu: type to search, Up/Down to move, Enter to select, Alt+1...9 to "
+"select one of the first nine, Delete to remove, Ctrl+P to pin, Esc to clear "
+"the search."
 msgstr ""
