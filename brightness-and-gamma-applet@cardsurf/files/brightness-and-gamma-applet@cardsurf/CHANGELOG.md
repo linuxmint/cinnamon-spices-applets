@@ -1,3 +1,9 @@
+###  v3.5.0~20261206
+* Use Cinnamon.find_program_in_path() when available.
+
+### v3.4.4~20261128
+* Change findProgramInPath script.
+
 ### v3.4.3~20261124
 * Fixes some errors.
 
