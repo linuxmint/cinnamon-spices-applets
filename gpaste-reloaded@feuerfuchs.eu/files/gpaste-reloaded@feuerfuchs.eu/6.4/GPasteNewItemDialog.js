@@ -5,9 +5,10 @@ const Gtk         = imports.gi.Gtk;
 const GObject     = imports.gi.GObject;
 
 const _           = require('./__init__')._;
+const uniqueTypeName = require('./__init__').uniqueTypeName;
 
 // ------------------------------------------------------------------------------------------------------
-var GPasteNewItemDialog = GObject.registerClass(
+var GPasteNewItemDialog = GObject.registerClass({ GTypeName: uniqueTypeName('GPasteReloadedNewItemDialog') },
     class GPasteNewItemDialog extends ModalDialog.ModalDialog {
         _init(callback) {
             super._init({ styleClass: 'gpaste__new-item-dialog', destroyOnClose: false });

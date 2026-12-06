@@ -4,9 +4,10 @@ const GObject     = imports.gi.GObject;
 const Pango       = imports.gi.Pango;
 
 const _           = require('./__init__')._;
+const uniqueTypeName = require('./__init__').uniqueTypeName;
 
 // ------------------------------------------------------------------------------------------------------
-var GPasteNotInstalledDialog = GObject.registerClass(
+var GPasteNotInstalledDialog = GObject.registerClass({ GTypeName: uniqueTypeName('GPasteReloadedNotInstalledDialog') },
     class GPasteNotInstalledDialog extends ModalDialog.ModalDialog {
         _init(callback) {
             super._init({ styleClass: 'gpaste__not-found-dialog', destroyOnClose: false });
