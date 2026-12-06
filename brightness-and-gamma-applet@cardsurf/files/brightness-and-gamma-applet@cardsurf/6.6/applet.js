@@ -25,7 +25,7 @@ function _require(relPath) {
 
 const uuid = "brightness-and-gamma-applet@cardsurf";
 
-var { findProgramViaWhich } = _require('./lib/findProgramInPath');
+var { find_program_in_path } = _require('./lib/findProgramInPath');
 var SunCalc = _require('./lib/suncalc');
 var AppletGui = _require('./lib/appletGui');
 var AppletConstants = _require('./lib/appletConstants');
@@ -96,7 +96,7 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this.Paths[`${this.randr_name}`] = null,
         this.Paths[`${this.xrandr_name}`] = null,
         this.Paths[`${this.xsct_name}`] = null;
-        this.populate_Paths();
+        this.populate_Paths().then(() => {}).catch(e => {global.log("populate_Paths() error: " + e)});
 
         this.last_resume_date = "";
         this._last_period = "";
@@ -178,9 +178,9 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         );
     }
 
-    populate_Paths() {
+    async populate_Paths() {
         for (let program of [this.randr_name, this.xrandr_name, this.xsct_name]) {
-            findProgramViaWhich(`${program}`, (result) => {this.Paths[`${program}`] = result});
+            await find_program_in_path(`${program}`).then((result) => {this.Paths[`${program}`] = result});
         }
     }
 
