@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wayclip@woc.is\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 20:00+0100\n"
+"POT-Creation-Date: 2026-12-06 20:53+0100\n"
 "PO-Revision-Date: 2026-12-06 19:30+0100\n"
 "Last-Translator: woc.is\n"
 "Language-Team: Czech\n"
@@ -16,108 +16,137 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: applet.js:607
+#: applet.js:609
 msgid "Merged clipboards"
 msgstr "Spojené schránky"
 
-#: applet.js:608
+#: applet.js:610
 msgid "Ctrl+V and middle click paste the same"
 msgstr "Ctrl+V i prostřední tlačítko myši vloží stejný obsah"
 
-#: applet.js:622
+#: applet.js:624
 msgid "Clipboard"
 msgstr "Schránka"
 
-#: applet.js:633
+#: applet.js:635
 msgid "Mouse selection"
 msgstr "Výběr myší"
 
-#: applet.js:634
+#: applet.js:636
 msgid "select → middle click"
 msgstr "označit text → vložit prostředním tlačítkem myši"
 
-#: applet.js:780
+#: applet.js:786
 msgid "Show clipboards"
 msgstr "Zobrazit schránky"
 
-#: applet.js:785
+#: applet.js:791
 #, javascript-format
 msgid "Show clipboards (%s)"
 msgstr "Zobrazit schránky (%s)"
 
-#: applet.js:791
+#: applet.js:797
 msgid "Track Ctrl+C"
 msgstr "Sledovat schránku (Ctrl+C)"
 
-#: applet.js:792
+#: applet.js:798
 msgid "Track mouse selection"
 msgstr "Sledovat výběr myší"
 
-#: applet.js:793
+#: applet.js:799
 msgid "Merge clipboards"
 msgstr "Spojit schránky"
 
-#: applet.js:796
+#: applet.js:802
 msgid "Clear history"
 msgstr "Vymazat historii"
 
-#: applet.js:799
+#: applet.js:805
 msgid "Settings…"
 msgstr "Nastavení…"
 
-#: applet.js:821
+#: applet.js:827
 msgid "Wayclip – clipboard history"
 msgstr "Wayclip – historie schránky"
 
-#: applet.js:821
+#: applet.js:827
 msgid "Wayclip – tracking off"
 msgstr "Wayclip – sledování vypnuto"
 
-#: clipwindow.js:79
+#: clipwindow.js:184 clipwindow.js:669
 #, javascript-format
 msgid "Image %d×%d"
 msgstr "Obrázek %d×%d"
 
-#: clipwindow.js:79
+#: clipwindow.js:184 clipwindow.js:678
 msgid "Image"
 msgstr "Obrázek"
 
-#: clipwindow.js:289
+#: clipwindow.js:440
 msgid "Click: set and close"
 msgstr "Kliknutí: nastavit obsah schránky a zavřít"
 
-#: clipwindow.js:291
+#: clipwindow.js:442
 msgid "Drag: move to the other clipboard"
 msgstr "Přetažení: přesunout do druhé schránky"
 
-#: clipwindow.js:291
+#: clipwindow.js:442
 msgid "Drag: copy to the other clipboard"
 msgstr "Přetažení: zkopírovat do druhé schránky"
 
-#: clipwindow.js:293
+#: clipwindow.js:444
 msgid "Q: add codes from the image"
 msgstr "Q: přidat text z kódů v obrázku"
 
-#: clipwindow.js:294
+#: clipwindow.js:445
+msgid "V: show in full"
+msgstr "V: zobrazit celé"
+
+#: clipwindow.js:445
 msgid "Del: delete"
 msgstr "Del: smazat"
 
-#: clipwindow.js:294
+#: clipwindow.js:445
 msgid "Esc: close"
 msgstr "Esc: zavřít"
 
-#: clipwindow.js:332
+#: clipwindow.js:483
 #, javascript-format
 msgid "%s · tracking off"
 msgstr "%s · sledování vypnuto"
 
-#: clipwindow.js:353
+#: clipwindow.js:504
 msgid "Nothing yet"
 msgstr "Zatím nic"
 
-#: clipwindow.js:353
+#: clipwindow.js:504
 msgid "Empty"
 msgstr "Prázdná schránka"
+
+#: clipwindow.js:585
+msgid "Whole text"
+msgstr "Celý text"
+
+#: clipwindow.js:588
+msgid "Enter: set and close"
+msgstr "Enter: nastavit obsah schránky a zavřít"
+
+#: clipwindow.js:588
+msgid "Esc: back"
+msgstr "Esc: zpět"
+
+#: clipwindow.js:594
+msgid "Set and close"
+msgstr "Nastavit a zavřít"
+
+#: clipwindow.js:626
+#, javascript-format
+msgid "Showing the first %s of %s characters."
+msgstr "Zobrazeno prvních %s z %s znaků."
+
+#: clipwindow.js:674
+msgid "Scaled down to fit the screen."
+msgstr "Zmenšeno, aby se vešlo na obrazovku."
 
 #: settings_widgets.py:66
 msgid "Choose…"

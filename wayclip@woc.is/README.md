@@ -12,6 +12,7 @@ protocol, which Cinnamon's compositor does not provide.)
 
 - Two columns, one per clipboard, with the current entry highlighted.
   Click an entry to put it back. The window closes and you can paste.
+- Long texts open in full in a scrollable view, images in a larger size.
 - Drag entries from one clipboard to the other (copy or move).
 - Optional merge mode: one history, paste anything with Ctrl+V or middle click.
 - Images (PNG) with thumbnails. QR and bar codes in copied images can be
@@ -21,7 +22,7 @@ protocol, which Cinnamon's compositor does not provide.)
   you), can be switched off.
 - Keeps the clipboard when the source application closes.
 - Content marked as secret by password managers is never stored.
-- Ctrl+Alt+H opens the window. It works with arrows, Tab, Enter, Delete, Q and Esc.
+- Ctrl+Alt+H opens the window. It works with arrows, Tab, Enter, Delete, Q, V and Esc.
 - English and Czech.
 
 Requires Cinnamon 6.8 in a Wayland session.

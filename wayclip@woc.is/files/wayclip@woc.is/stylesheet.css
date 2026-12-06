@@ -72,3 +72,37 @@
 }
 
 .wayclip-empty { color: rgba(225, 225, 225, 0.45); padding: 8px; font-style: italic; }
+
+.wayclip-view-button { border-radius: 4px; padding: 3px; color: rgba(225, 225, 225, 0.55); }
+.wayclip-view-button:hover { background-color: rgba(197, 160, 124, 0.30); color: #ffffff; }
+
+.wayclip-viewer-scrim { background-color: rgba(0, 0, 0, 0.35); }
+.wayclip-viewer {
+    background-color: #222226;
+    color: #e1e1e1;
+    border: 1px solid #3c3c44;
+    border-radius: 10px;
+    padding: 10px;
+    spacing: 8px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+.wayclip-viewer-use {
+    border-radius: 6px;
+    padding: 5px 12px;
+    background-color: rgba(197, 160, 124, 0.22);
+    color: #e1e1e1;
+}
+.wayclip-viewer-use:hover { background-color: rgba(197, 160, 124, 0.40); color: #ffffff; }
+.wayclip-viewer-note { font-size: 0.85em; color: #c5a07c; padding: 0 4px; }
+.wayclip-viewer-scroll {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+}
+.wayclip-viewer-scroll StScrollBar { padding: 2px; }
+.wayclip-viewer-text { font-family: monospace; padding: 8px 12px; }
+.wayclip-viewer-image {
+    min-width: 400px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 8px;
+}

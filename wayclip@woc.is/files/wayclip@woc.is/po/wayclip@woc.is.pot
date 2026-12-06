@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wayclip@woc.is\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 20:00+0100\n"
+"POT-Creation-Date: 2026-12-06 20:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,107 +17,136 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: applet.js:607
+#: applet.js:609
 msgid "Merged clipboards"
 msgstr ""
 
-#: applet.js:608
+#: applet.js:610
 msgid "Ctrl+V and middle click paste the same"
 msgstr ""
 
-#: applet.js:622
+#: applet.js:624
 msgid "Clipboard"
 msgstr ""
 
-#: applet.js:633
+#: applet.js:635
 msgid "Mouse selection"
 msgstr ""
 
-#: applet.js:634
+#: applet.js:636
 msgid "select → middle click"
 msgstr ""
 
-#: applet.js:780
+#: applet.js:786
 msgid "Show clipboards"
 msgstr ""
 
-#: applet.js:785
+#: applet.js:791
 #, javascript-format
 msgid "Show clipboards (%s)"
 msgstr ""
 
-#: applet.js:791
+#: applet.js:797
 msgid "Track Ctrl+C"
 msgstr ""
 
-#: applet.js:792
+#: applet.js:798
 msgid "Track mouse selection"
 msgstr ""
 
-#: applet.js:793
+#: applet.js:799
 msgid "Merge clipboards"
 msgstr ""
 
-#: applet.js:796
+#: applet.js:802
 msgid "Clear history"
 msgstr ""
 
-#: applet.js:799
+#: applet.js:805
 msgid "Settings…"
 msgstr ""
 
-#: applet.js:821
+#: applet.js:827
 msgid "Wayclip – clipboard history"
 msgstr ""
 
-#: applet.js:821
+#: applet.js:827
 msgid "Wayclip – tracking off"
 msgstr ""
 
-#: clipwindow.js:79
+#: clipwindow.js:184 clipwindow.js:669
 #, javascript-format
 msgid "Image %d×%d"
 msgstr ""
 
-#: clipwindow.js:79
+#: clipwindow.js:184 clipwindow.js:678
 msgid "Image"
 msgstr ""
 
-#: clipwindow.js:289
+#: clipwindow.js:440
 msgid "Click: set and close"
 msgstr ""
 
-#: clipwindow.js:291
+#: clipwindow.js:442
 msgid "Drag: move to the other clipboard"
 msgstr ""
 
-#: clipwindow.js:291
+#: clipwindow.js:442
 msgid "Drag: copy to the other clipboard"
 msgstr ""
 
-#: clipwindow.js:293
+#: clipwindow.js:444
 msgid "Q: add codes from the image"
 msgstr ""
 
-#: clipwindow.js:294
+#: clipwindow.js:445
+msgid "V: show in full"
+msgstr ""
+
+#: clipwindow.js:445
 msgid "Del: delete"
 msgstr ""
 
-#: clipwindow.js:294
+#: clipwindow.js:445
 msgid "Esc: close"
 msgstr ""
 
-#: clipwindow.js:332
+#: clipwindow.js:483
 #, javascript-format
 msgid "%s · tracking off"
 msgstr ""
 
-#: clipwindow.js:353
+#: clipwindow.js:504
 msgid "Nothing yet"
 msgstr ""
 
-#: clipwindow.js:353
+#: clipwindow.js:504
 msgid "Empty"
+msgstr ""
+
+#: clipwindow.js:585
+msgid "Whole text"
+msgstr ""
+
+#: clipwindow.js:588
+msgid "Enter: set and close"
+msgstr ""
+
+#: clipwindow.js:588
+msgid "Esc: back"
+msgstr ""
+
+#: clipwindow.js:594
+msgid "Set and close"
+msgstr ""
+
+#: clipwindow.js:626
+#, javascript-format
+msgid "Showing the first %s of %s characters."
+msgstr ""
+
+#: clipwindow.js:674
+msgid "Scaled down to fit the screen."
 msgstr ""
 
 #: settings_widgets.py:66
