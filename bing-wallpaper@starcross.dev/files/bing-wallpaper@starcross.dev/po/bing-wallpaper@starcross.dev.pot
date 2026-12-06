@@ -1,30 +1,229 @@
-# BING DESKTOP WALLPAPER
-# This file is put in the public domain.
-# Starcross, 2019
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: bing-wallpaper@starcross.dev 1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
-"issues\n"
-"POT-Creation-Date: 2025-02-19 08:43-0500\n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 16:05+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. applet.js:50
-msgid "Refresh Now"
-msgstr ""
-
 #. metadata.json->name
+#: applet.js:43
 msgid "Bing Desktop Wallpaper"
 msgstr ""
 
+#: applet.js:77
+msgid "Refresh Now"
+msgstr ""
+
+#: applet.js:504
+msgid "Older picture"
+msgstr ""
+
+#: applet.js:507
+msgid "Newer picture"
+msgstr ""
+
+#. settings-schema.json->mode->options
+#: applet.js:509
+msgid "Today's picture"
+msgstr ""
+
+#: applet.js:510
+msgid "About this picture"
+msgstr ""
+
+#: applet.js:514
+msgid "Open the folder of saved pictures"
+msgstr ""
+
+#: applet.js:531
+msgid "Change the picture every few minutes"
+msgstr ""
+
+#: applet.js:545
+msgid "Waiting for the first picture…"
+msgstr ""
+
+#: applet.js:548
+msgid "today"
+msgstr ""
+
+#: applet.js:549
+msgid "changing"
+msgstr ""
+
 #. metadata.json->description
-msgid "Download and apply Today's Bing Wallpaper to your desktop"
+msgid ""
+"Bing's picture of the day on your desktop, with a gallery of earlier days, "
+"live preview and a slideshow"
+msgstr ""
+
+#. settings-schema.json->page->title
+msgid "Settings"
+msgstr ""
+
+#. settings-schema.json->wallpaper->title
+msgid "Wallpaper"
+msgstr ""
+
+#. settings-schema.json->pictures->title
+msgid "Pictures"
+msgstr ""
+
+#. settings-schema.json->mode->description
+msgid "Show"
+msgstr ""
+
+#. settings-schema.json->mode->options
+msgid "The picture I chose"
+msgstr ""
+
+#. settings-schema.json->mode->options
+msgid "Saved pictures in turn"
+msgstr ""
+
+#. settings-schema.json->slideshowMinutes->units
+msgid "minutes"
+msgstr ""
+
+#. settings-schema.json->slideshowMinutes->description
+msgid "Change the picture every"
+msgstr ""
+
+#. settings-schema.json->slideshowOrder->description
+msgid "Order"
+msgstr ""
+
+#. settings-schema.json->slideshowOrder->options
+msgid "Newest to oldest"
+msgstr ""
+
+#. settings-schema.json->slideshowOrder->options
+msgid "Random"
+msgstr ""
+
+#. settings-schema.json->pictureOptions->description
+msgid "Picture aspect"
+msgstr ""
+
+#. settings-schema.json->pictureOptions->options
+msgid "Zoom"
+msgstr ""
+
+#. settings-schema.json->pictureOptions->options
+msgid "Scaled"
+msgstr ""
+
+#. settings-schema.json->pictureOptions->options
+msgid "Spanned"
+msgstr ""
+
+#. settings-schema.json->pictureOptions->options
+msgid "Centered"
+msgstr ""
+
+#. settings-schema.json->pictureOptions->options
+msgid "Stretched"
+msgstr ""
+
+#. settings-schema.json->hoverPreview->description
+msgid ""
+"Preview a picture on the desktop while the pointer rests on it in the menu"
+msgstr ""
+
+#. settings-schema.json->market->description
+msgid "Region and language of the pictures and their descriptions"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "Automatic"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "Australia (English)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "Brazil (Portuguese)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "Canada (English)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "Canada (French)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "China (Chinese)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "France (French)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "Germany (German)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "India (English)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "Italy (Italian)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "Japan (Japanese)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "Spain (Spanish)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "United Kingdom (English)"
+msgstr ""
+
+#. settings-schema.json->market->options
+msgid "United States (English)"
+msgstr ""
+
+#. settings-schema.json->resolution->description
+msgid "Picture size to download"
+msgstr ""
+
+#. settings-schema.json->resolution->options
+msgid "Largest (UHD, 4K or more)"
+msgstr ""
+
+#. settings-schema.json->resolution->options
+msgid "1920 × 1080"
+msgstr ""
+
+#. settings-schema.json->keepDays->units
+msgid "days"
+msgstr ""
+
+#. settings-schema.json->keepDays->description
+msgid "Keep pictures for (0 keeps all)"
+msgstr ""
+
+#. settings-schema.json->keepDays->tooltip
+msgid ""
+"Older pictures are deleted from ~/.config/bingwallpaper. The picture in use "
+"is always kept."
 msgstr ""

@@ -1,0 +1,112 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["page"],
+        "page": {
+            "type": "page",
+            "title": "Settings",
+            "sections": ["wallpaper", "pictures"]
+        },
+        "wallpaper": {
+            "type": "section",
+            "title": "Wallpaper",
+            "keys": ["mode", "slideshowMinutes", "slideshowOrder", "pictureOptions", "hoverPreview"]
+        },
+        "pictures": {
+            "type": "section",
+            "title": "Pictures",
+            "keys": ["market", "resolution", "keepDays"]
+        }
+    },
+    "mode": {
+        "type": "combobox",
+        "default": "today",
+        "description": "Show",
+        "options": {
+            "Today's picture": "today",
+            "The picture I chose": "fixed",
+            "Saved pictures in turn": "slideshow"
+        }
+    },
+    "slideshowMinutes": {
+        "type": "spinbutton",
+        "default": 30,
+        "min": 1,
+        "max": 1440,
+        "step": 1,
+        "units": "minutes",
+        "description": "Change the picture every",
+        "dependency": "mode=slideshow"
+    },
+    "slideshowOrder": {
+        "type": "combobox",
+        "default": "newest",
+        "description": "Order",
+        "options": {
+            "Newest to oldest": "newest",
+            "Random": "random"
+        },
+        "dependency": "mode=slideshow"
+    },
+    "pictureOptions": {
+        "type": "combobox",
+        "default": "zoom",
+        "description": "Picture aspect",
+        "options": {
+            "Zoom": "zoom",
+            "Scaled": "scaled",
+            "Spanned": "spanned",
+            "Centered": "centered",
+            "Stretched": "stretched"
+        }
+    },
+    "hoverPreview": {
+        "type": "switch",
+        "default": true,
+        "description": "Preview a picture on the desktop while the pointer rests on it in the menu"
+    },
+    "market": {
+        "type": "combobox",
+        "default": "",
+        "description": "Region and language of the pictures and their descriptions",
+        "options": {
+            "Automatic": "",
+            "Australia (English)": "en-AU",
+            "Brazil (Portuguese)": "pt-BR",
+            "Canada (English)": "en-CA",
+            "Canada (French)": "fr-CA",
+            "China (Chinese)": "zh-CN",
+            "France (French)": "fr-FR",
+            "Germany (German)": "de-DE",
+            "India (English)": "en-IN",
+            "Italy (Italian)": "it-IT",
+            "Japan (Japanese)": "ja-JP",
+            "Spain (Spanish)": "es-ES",
+            "United Kingdom (English)": "en-GB",
+            "United States (English)": "en-US"
+        }
+    },
+    "resolution": {
+        "type": "combobox",
+        "default": "UHD",
+        "description": "Picture size to download",
+        "options": {
+            "Largest (UHD, 4K or more)": "UHD",
+            "1920 × 1080": "1920x1080"
+        }
+    },
+    "keepDays": {
+        "type": "spinbutton",
+        "default": 30,
+        "min": 0,
+        "max": 3650,
+        "step": 1,
+        "units": "days",
+        "description": "Keep pictures for (0 keeps all)",
+        "tooltip": "Older pictures are deleted from ~/.config/bingwallpaper. The picture in use is always kept."
+    },
+    "chosenDate": {
+        "type": "generic",
+        "default": ""
+    }
+}

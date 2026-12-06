@@ -1,5 +1,6 @@
 {
     "uuid": "bing-wallpaper@starcross.dev",
     "name": "Bing Desktop Wallpaper",
-    "description": "Download and apply Today's Bing Wallpaper to your desktop"
+    "description": "Bing's picture of the day on your desktop, with a gallery of earlier days, live preview and a slideshow",
+    "max-instances": 1
 }
