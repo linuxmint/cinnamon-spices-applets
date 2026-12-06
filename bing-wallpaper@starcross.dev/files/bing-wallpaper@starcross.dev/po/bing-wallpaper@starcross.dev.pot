@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:05+0530\n"
+"POT-Creation-Date: 2026-12-06 16:35+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,48 +18,78 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. metadata.json->name
-#: applet.js:43
+#: applet.js:54
 msgid "Bing Desktop Wallpaper"
 msgstr ""
 
-#: applet.js:77
+#: applet.js:90
 msgid "Refresh Now"
 msgstr ""
 
-#: applet.js:504
+#: applet.js:542
 msgid "Older picture"
 msgstr ""
 
-#: applet.js:507
+#: applet.js:545
 msgid "Newer picture"
 msgstr ""
 
 #. settings-schema.json->mode->options
-#: applet.js:509
+#: applet.js:547
 msgid "Today's picture"
 msgstr ""
 
-#: applet.js:510
+#: applet.js:548
 msgid "About this picture"
 msgstr ""
 
-#: applet.js:514
+#: applet.js:552
 msgid "Open the folder of saved pictures"
 msgstr ""
 
-#: applet.js:531
-msgid "Change the picture every few minutes"
+#: applet.js:569
+msgid "Change the picture by itself"
 msgstr ""
 
-#: applet.js:545
+#: applet.js:592
+msgid "Minutes between pictures"
+msgstr ""
+
+#: applet.js:607
+msgid "Every"
+msgstr ""
+
+#: applet.js:608
+msgid "Fewer minutes"
+msgstr ""
+
+#: applet.js:610
+msgid "More minutes"
+msgstr ""
+
+#. settings-schema.json->slideshowMinutes->units
+#: applet.js:611
+msgid "minutes"
+msgstr ""
+
+#: applet.js:615
+msgid "In order"
+msgstr ""
+
+#. settings-schema.json->slideshowOrder->options
+#: applet.js:615
+msgid "Random"
+msgstr ""
+
+#: applet.js:645
 msgid "Waiting for the first picture…"
 msgstr ""
 
-#: applet.js:548
+#: applet.js:648
 msgid "today"
 msgstr ""
 
-#: applet.js:549
+#: applet.js:649
 msgid "changing"
 msgstr ""
 
@@ -93,10 +123,6 @@ msgstr ""
 msgid "Saved pictures in turn"
 msgstr ""
 
-#. settings-schema.json->slideshowMinutes->units
-msgid "minutes"
-msgstr ""
-
 #. settings-schema.json->slideshowMinutes->description
 msgid "Change the picture every"
 msgstr ""
@@ -107,10 +133,6 @@ msgstr ""
 
 #. settings-schema.json->slideshowOrder->options
 msgid "Newest to oldest"
-msgstr ""
-
-#. settings-schema.json->slideshowOrder->options
-msgid "Random"
 msgstr ""
 
 #. settings-schema.json->pictureOptions->description

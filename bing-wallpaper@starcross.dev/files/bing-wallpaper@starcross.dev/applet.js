@@ -1,10 +1,13 @@
 const Applet = imports.ui.applet;
 const ByteArray = imports.byteArray;
 const Clutter = imports.gi.Clutter;
+const Cogl = imports.gi.Cogl;
 const GdkPixbuf = imports.gi.GdkPixbuf;
 const Gettext = imports.gettext;
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
+const Main = imports.ui.main;
+const Meta = imports.gi.Meta;
 const PopupMenu = imports.ui.popupMenu;
 const Settings = imports.ui.settings;
 const Soup = imports.gi.Soup;
@@ -25,10 +28,18 @@ function log(message) {
 const BING = 'https://www.bing.com';
 const THUMB_W = 160, THUMB_H = 90;           // shown in the menu; Bing's own 320x180 picture is used
 const COLUMNS = 3;
-const PREVIEW_DELAY_MS = 350;                // hover this long before the desktop shows the picture
-const RESTORE_DELAY_MS = 250;                // and this long after leaving before it goes back
+const RESTORE_DELAY_MS = 90;                 // after leaving a picture, unless the pointer is on the next one
+const FADE_MS = 160;                         // cross-fade between previewed pictures
+const COMMIT_HOLD_MS = 3000;                 // a chosen picture stays drawn until the real wallpaper has loaded
+const CACHE_FULL = 4;                        // full-size previews kept in memory
 const CHECK_SECONDS = 3600;                  // look for a new picture at least this often
 const RETRY_SECONDS = [60, 300, 900];        // after a failed download
+
+// Bing's name of a picture, the same in every region: /th?id=OHR.BlueDanube_EN-US7561156212 -> BlueDanube
+function pictureName(urlbase) {
+    const m = /OHR\.([^_]+)/.exec(urlbase || '');
+    return m ? m[1] : (urlbase || '');
+}
 
 function dateLabel(key) {
     // key: YYYYMMDD
@@ -61,11 +72,13 @@ class BingWallpaperApplet extends Applet.IconApplet {
         this.settings.bind('resolution', 'resolution');
         this.settings.bind('keepDays', 'keepDays', () => this._prune());
         this.settings.bind('mode', 'mode', () => this._onModeChanged());
-        this.settings.bind('slideshowMinutes', 'slideshowMinutes', () => this._onModeChanged());
-        this.settings.bind('slideshowOrder', 'slideshowOrder');
+        this.settings.bind('slideshowMinutes', 'slideshowMinutes', () => { this._syncSlideshowRow(); this._onModeChanged(); });
+        this.settings.bind('slideshowOrder', 'slideshowOrder', () => this._syncSlideshowRow());
         this.settings.bind('pictureOptions', 'pictureOptions', () => this._applyCurrent());
         this.settings.bind('hoverPreview', 'hoverPreview');
         this.settings.bind('chosenDate', 'chosenDate');
+
+        this._preview = new DesktopPreview(this);
 
         this.menuManager = new PopupMenu.PopupMenuManager(this);
         this.menu = new Applet.AppletPopupMenu(this, orientation);
@@ -79,6 +92,7 @@ class BingWallpaperApplet extends Applet.IconApplet {
         this._applet_context_menu.addMenuItem(refresh);
 
         this._load(() => {
+            this._dedupe();
             this._showCurrent();
             this._update(false);
             this._onModeChanged();
@@ -113,7 +127,7 @@ class BingWallpaperApplet extends Applet.IconApplet {
     }
 
     on_applet_removed_from_panel() {
-        this._endPreview(false);
+        this._preview.destroy();
         this._cancellable.cancel();
         for (const id of this._timers) GLib.source_remove(id);
         this._timers.clear();
@@ -174,6 +188,24 @@ class BingWallpaperApplet extends Applet.IconApplet {
                     });
                 });
         });
+    }
+
+    // one entry per picture (lists of earlier versions could hold the same picture under two days)
+    _dedupe() {
+        const seen = new Map();
+        for (const key of this._dates()) {
+            const name = pictureName(this.index[key].urlbase);
+            if (!name) continue;
+            const other = seen.get(name);
+            if (!other) { seen.set(name, key); continue; }
+            // keep the saved one; between equals the newer (already seen)
+            const drop = !this.index[key].file || this.index[other].file ? key : other;
+            if (drop === this.chosenDate) continue;
+            if (drop === other) seen.set(name, key);
+            if (this.index[drop].file) this._file(`${drop}.jpg`).delete_async(GLib.PRIORITY_LOW, null, (f, r) => { try { f.delete_finish(r); } catch (e) { /* gone */ } });
+            this._file(`thumbs/${drop}.jpg`).delete_async(GLib.PRIORITY_LOW, null, (f, r) => { try { f.delete_finish(r); } catch (e) { /* gone */ } });
+            delete this.index[drop];
+        }
     }
 
     _saveIndex() {
@@ -276,8 +308,15 @@ class BingWallpaperApplet extends Applet.IconApplet {
                         const key = img.startdate;
                         if (!/^\d{8}$/.test(key) || key < this._cutoff()) continue;
                         const old = this.index[key];
+                        const name = pictureName(img.urlbase);
+                        // regions publish the same picture on different days: list it once
+                        const twin = this._dates().find(k => k !== key && pictureName(this.index[k].urlbase) === name);
+                        if (twin) continue;
+                        // a saved file is never relabelled with another region's picture of that day
+                        if (old && old.file && old.urlbase && pictureName(old.urlbase) !== name) continue;
                         if (!old || force || !old.urlbase) {
-                            this.index[key] = Object.assign(this._entry(img), {file: old ? old.file : false});
+                            this.index[key] = Object.assign(this._entry(img), {file: old ? old.file : false,
+                                thumb: old && pictureName(old.urlbase) === name ? old.thumb : false});
                             fresh = true;
                         }
                         this._makeThumb(key);
@@ -408,7 +447,6 @@ class BingWallpaperApplet extends Applet.IconApplet {
     }
 
     _applyCurrent() {
-        if (this._previewing) return;
         const key = this._currentKey();
         if (key) this._setUri(this._uriOf(key));
     }
@@ -425,7 +463,7 @@ class BingWallpaperApplet extends Applet.IconApplet {
     _choose(key) {
         if (!this.index[key]) return;
         const apply = () => {
-            this._endPreview(false);
+            this._preview.commit(key);
             this.chosenDate = key;
             // a slideshow goes on from here; otherwise the choice stays until "today" is chosen again
             if (this.mode === 'today' && key !== this._localDates()[0]) this.mode = 'fixed';
@@ -528,12 +566,74 @@ class BingWallpaperApplet extends Applet.IconApplet {
         this._thumbs = new Map();
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-        this._modeSwitch = new PopupMenu.PopupSwitchMenuItem(_('Change the picture every few minutes'), this.mode === 'slideshow');
+        this._modeSwitch = new PopupMenu.PopupSwitchMenuItem(_('Change the picture by itself'), this.mode === 'slideshow');
         this._modeSwitch.connect('toggled', (item, on) => {
             this.mode = on ? 'slideshow' : (this.chosenDate ? 'fixed' : 'today');
             this._onModeChanged();
         });
         this.menu.addMenuItem(this._modeSwitch);
+        this.menu.addMenuItem(this._slideshowRow());
+    }
+
+    // every [ − 30 + ] minutes      [ In order | Random ]
+    _slideshowRow() {
+        const item = new PopupMenu.PopupBaseMenuItem({reactive: false});
+        const row = new St.BoxLayout({style: 'spacing: 6px;', x_expand: true});
+        const text = t => new St.Label({text: t, y_align: Clutter.ActorAlign.CENTER});
+        const small = (label, tip, fn) => {
+            const b = new St.Button({label, can_focus: true, reactive: true, style_class: 'menu-favorites-button',
+                style: 'min-width: 22px; padding: 2px 6px;'});
+            b.connect('clicked', fn);
+            b.accessible_name = tip;
+            return b;
+        };
+        this._minutesEntry = new St.Entry({can_focus: true,
+            style: 'width: 52px; text-align: center; padding: 3px 4px; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px;'});
+        this._minutesEntry.accessible_name = _('Minutes between pictures');
+        const setMinutes = n => {
+            n = Math.max(1, Math.min(1440, Math.round(n) || this.slideshowMinutes));
+            this._minutesEntry.text = String(n);
+            if (n === this.slideshowMinutes) return;
+            this.slideshowMinutes = n;
+            if (this.mode === 'slideshow') this._onModeChanged();   // the new interval counts from now
+        };
+        const ct = this._minutesEntry.clutter_text;
+        ct.connect('text-changed', () => {
+            const digits = ct.text.replace(/\D/g, '').slice(0, 4);
+            if (digits !== ct.text) ct.text = digits;
+        });
+        ct.connect('activate', () => setMinutes(parseInt(ct.text)));
+        ct.connect('key-focus-out', () => setMinutes(parseInt(ct.text)));
+        row.add_child(text(_('Every')));
+        row.add_child(small('−', _('Fewer minutes'), () => setMinutes(this.slideshowMinutes - (this.slideshowMinutes > 10 ? 5 : 1))));
+        row.add_child(this._minutesEntry);
+        row.add_child(small('+', _('More minutes'), () => setMinutes(this.slideshowMinutes + (this.slideshowMinutes >= 10 ? 5 : 1))));
+        row.add_child(text(_('minutes')));
+        row.add_child(new St.Widget({x_expand: true}));
+        this._orderButtons = {};
+        const seg = new St.BoxLayout({style: 'spacing: 0;'});
+        for (const [value, label] of [['newest', _('In order')], ['random', _('Random')]]) {
+            const b = new St.Button({label, can_focus: true, reactive: true, toggle_mode: true});
+            b.connect('clicked', () => { this.slideshowOrder = value; this._syncSlideshowRow(); });
+            this._orderButtons[value] = b;
+            seg.add_child(b);
+        }
+        row.add_child(seg);
+        item.addActor(row, {expand: true});
+        this._syncSlideshowRow();
+        return item;
+    }
+
+    _syncSlideshowRow() {
+        if (!this._minutesEntry) return;
+        if (!this._minutesEntry.clutter_text.has_key_focus()) this._minutesEntry.text = String(this.slideshowMinutes);
+        for (const [value, b] of Object.entries(this._orderButtons)) {
+            const on = this.slideshowOrder === value;
+            b.checked = on;
+            b.style = `padding: 3px 10px; border: 1px solid rgba(255,255,255,0.25); ` +
+                (value === 'newest' ? 'border-radius: 6px 0 0 6px;' : 'border-radius: 0 6px 6px 0; border-left-width: 0;') +
+                (on ? ' background-color: rgba(255,255,255,0.22); font-weight: bold;' : ' background-color: transparent;');
+        }
     }
 
     _refreshHeader() {
@@ -618,56 +718,245 @@ class BingWallpaperApplet extends Applet.IconApplet {
     }
 
     // ---------- live preview on the desktop while a picture is hovered ----------
+    // The picture is drawn over the real wallpaper by Cinnamon itself: nothing is written to the
+    // settings until a picture is clicked, so it appears at once and leaving it costs nothing.
     _hoverIn(key) {
-        if (!this.hoverPreview) return;
+        if (!this.hoverPreview || !this.menu.isOpen) return;
         this._restoreId = this._cancel(this._restoreId);
-        this._previewId = this._cancel(this._previewId);
-        this._previewId = this._afterMs(PREVIEW_DELAY_MS, () => {
-            this._previewId = 0;
-            if (!this.menu.isOpen) return;
-            const show = () => {
-                if (!this.menu.isOpen) return;
-                if (!this._previewing) this._previewing = {uri: this._background.get_string('picture-uri')};
-                this._setUri(this._uriOf(key));
-            };
-            if (this.index[key] && this.index[key].file) show();
-            else {
-                this._setBusy(key, true);
-                this._download(key, ok => { this._setBusy(key, false); if (ok && this._hovered === key) show(); });
-            }
-        });
         this._hovered = key;
+        this._preview.show(key);
+        if (!this.index[key].file) {
+            this._setBusy(key, true);
+            this._download(key, ok => {
+                this._setBusy(key, false);
+                if (ok && this._hovered === key) this._preview.show(key);
+            });
+        }
     }
 
     _hoverOut(key) {
         if (this._hovered === key) this._hovered = null;
-        this._previewId = this._cancel(this._previewId);
-        if (!this._previewing) return;
         this._restoreId = this._cancel(this._restoreId);
         this._restoreId = this._afterMs(RESTORE_DELAY_MS, () => {
             this._restoreId = 0;
-            if (!this._hovered) this._endPreview(true);
+            if (!this._hovered) this._preview.hide();
         });
     }
 
-    _endPreview(restore) {
-        this._previewId = this._cancel(this._previewId);
+    _endPreview() {
         this._restoreId = this._cancel(this._restoreId);
-        if (!this._previewing) return;
-        const was = this._previewing;
-        this._previewing = null;
-        if (restore) this._setUri(was.uri);
+        this._hovered = null;
+        this._preview.hide();
     }
 
     _onMenuToggled(open) {
         if (open) {
+            this._syncSlideshowRow();
             this._refreshHeader();
             if (this._galleryStale || !this._thumbs.size) this._refreshGallery();
             this._markSelected();
+            this._preview.warm(this._dates());
         } else {
-            this._hovered = null;
-            this._endPreview(true);
+            this._endPreview();
         }
+    }
+}
+
+// Draws a picture over the wallpaper of every monitor, inside Cinnamon's own background actor, so it
+// stays below the desktop icons and all windows. Thumbnails are shown at once, the full picture
+// replaces them as soon as it is decoded (in a thread), and pictures cross-fade.
+class DesktopPreview {
+    constructor(applet) {
+        this.applet = applet;
+        this.thumbs = new Map();             // key -> {image, width, height}
+        this.full = new Map();               // key -> {image, width, height}, most recent last
+        this.queue = [];
+        this.loading = null;
+        this.showing = null;
+        this.root = null;
+        this._holdId = 0;
+        this._monitorsId = Main.layoutManager.connect('monitors-changed', () => this._destroyActors());
+    }
+
+    _parent() {
+        return Meta.is_wayland_compositor() ? global.bottom_window_group : global.background_actor;
+    }
+
+    _build() {
+        if (this.root) return true;
+        const parent = this._parent();
+        if (!parent) return false;
+        this.root = new Clutter.Actor({opacity: 0, reactive: false});
+        this.screens = Main.layoutManager.monitors.map(m => {
+            const box = new Clutter.Actor({x: m.x, y: m.y, width: m.width, height: m.height, clip_to_allocation: true,
+                background_color: new Clutter.Color({red: 0, green: 0, blue: 0, alpha: 255})});
+            const layers = [0, 1].map(() => new Clutter.Actor());
+            layers.forEach(l => box.add_child(l));
+            this.root.add_child(box);
+            return {m, box, layers, top: 0};
+        });
+        parent.add_child(this.root);
+        return true;
+    }
+
+    _destroyActors() {
+        if (this.root) this.root.destroy();
+        this.root = null;
+        this.showing = null;
+    }
+
+    _place(layer, pic, m) {
+        const option = this.applet.pictureOptions;
+        let w = m.width, h = m.height;
+        if (option === 'scaled' || option === 'centered') {
+            const k = Math.min(m.width / pic.width, m.height / pic.height);
+            w = pic.width * k; h = pic.height * k;
+        } else if (option !== 'stretched') {   // zoom, spanned: fill the monitor, crop the rest
+            const k = Math.max(m.width / pic.width, m.height / pic.height);
+            w = pic.width * k; h = pic.height * k;
+        }
+        layer.set_size(Math.ceil(w), Math.ceil(h));
+        layer.set_position(Math.floor((m.width - w) / 2), Math.floor((m.height - h) / 2));
+        layer.set_content(pic.image);
+    }
+
+    _draw(key, pic, fade) {
+        for (const s of this.screens) {
+            let layer = s.layers[s.top];
+            if (fade) {
+                s.top = 1 - s.top;
+                layer = s.layers[s.top];
+                layer.remove_all_transitions();
+                layer.opacity = 0;
+                s.box.set_child_above_sibling(layer, null);
+            }
+            this._place(layer, pic, s.m);
+            if (fade) layer.ease({opacity: 255, duration: FADE_MS, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+        }
+    }
+
+    show(key) {
+        this.wanted = key;
+        this._holdId = this.applet._cancel(this._holdId);
+        if (!this._build()) return;
+        const pic = this.full.get(key) || this.thumbs.get(key);
+        const wasVisible = this.root.opacity > 0 && this.root.visible;
+        if (pic && key !== this.showing) this._draw(key, pic, wasVisible);
+        if (pic) this.showing = key;
+        this.root.remove_all_transitions();
+        this.root.show();
+        if (pic) this.root.ease({opacity: 255, duration: FADE_MS, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+        if (!this.thumbs.has(key)) this._loadThumb(key, () => { if (this.wanted === key && this.showing !== key) this.show(key); });
+        this._wantFull(key, true);
+        // the neighbours in the gallery are likely next
+        const list = this.applet._dates(), i = list.indexOf(key);
+        for (const d of [1, -1, COLUMNS, -COLUMNS]) if (list[i + d]) this._wantFull(list[i + d], false);
+    }
+
+    hide() {
+        this.wanted = null;
+        if (this._holdId || !this.root) return;
+        this.root.remove_all_transitions();
+        this.root.ease({opacity: 0, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+            onComplete: () => { if (!this.wanted && this.root && !this._holdId) { this.root.hide(); this.showing = null; } }});
+    }
+
+    // the picture was chosen: keep drawing it while the real wallpaper loads beneath, then let go
+    commit(key) {
+        if (!this.root || this.showing !== key || this.root.opacity === 0) return;
+        this.wanted = null;
+        this.applet._cancel(this._holdId);
+        this._holdId = this.applet._afterMs(COMMIT_HOLD_MS, () => {
+            this._holdId = 0;
+            if (!this.wanted) this.hide();
+        });
+    }
+
+    // thumbnails are small: all of them are ready when the menu opens
+    warm(keys) {
+        for (const key of keys) this._loadThumb(key, null);
+    }
+
+    _decode(path, width, height, done) {
+        const cancellable = this.applet._cancellable;
+        Gio.File.new_for_path(path).read_async(GLib.PRIORITY_DEFAULT, cancellable, (f, res) => {
+            let stream;
+            try { stream = f.read_finish(res); } catch (e) { done(null); return; }
+            GdkPixbuf.Pixbuf.new_from_stream_at_scale_async(stream, width, height, true, cancellable, (o, r) => {
+                let pix = null;
+                try { pix = GdkPixbuf.Pixbuf.new_from_stream_finish(r); } catch (e) { log(`preview ${path}: ${e}`); }
+                stream.close_async(GLib.PRIORITY_LOW, null, null);
+                if (!pix) { done(null); return; }
+                const image = new Clutter.Image();
+                try {
+                    image.set_data(pix.get_pixels(), pix.get_has_alpha() ? Cogl.PixelFormat.RGBA_8888 : Cogl.PixelFormat.RGB_888,
+                        pix.get_width(), pix.get_height(), pix.get_rowstride());
+                } catch (e) { log(`preview ${path}: ${e}`); done(null); return; }
+                done({image, width: pix.get_width(), height: pix.get_height()});
+            });
+        });
+    }
+
+    _loadThumb(key, done) {
+        const e = this.applet.index[key];
+        if (this.thumbs.has(key) || !e || !e.thumb) return;
+        this._decode(this.applet._thumbPath(key), 320, 180, pic => {
+            if (pic) this.thumbs.set(key, pic);
+            if (pic && done) done();
+        });
+    }
+
+    // big enough to fill the largest monitor in either direction (Bing pictures are 16:9)
+    _fullSize() {
+        let h = 0;
+        for (const m of Main.layoutManager.monitors) h = Math.max(h, m.height, Math.ceil(m.width * 9 / 16));
+        return [Math.ceil(h * 16 / 9), h];
+    }
+
+    _wantFull(key, first) {
+        if (this.full.has(key) || this.loading === key) {
+            if (this.full.has(key)) {              // most recently used last
+                const pic = this.full.get(key);
+                this.full.delete(key);
+                this.full.set(key, pic);
+            }
+            return;
+        }
+        const e = this.applet.index[key];
+        if (!e || !e.file) return;
+        this.queue = this.queue.filter(k => k !== key);
+        if (first) this.queue.unshift(key); else this.queue.push(key);
+        this.queue.length = Math.min(this.queue.length, CACHE_FULL);
+        this._next();
+    }
+
+    _next() {
+        if (this.loading || !this.queue.length) return;
+        const key = this.loading = this.queue.shift();
+        const [w, h] = this._fullSize();
+        this._decode(`${this.applet.dir}/${key}.jpg`, w, h, pic => {
+            this.loading = null;
+            if (this.destroyed) return;
+            if (pic) {
+                this.full.set(key, pic);
+                while (this.full.size > CACHE_FULL) {
+                    const old = this.full.keys().next().value, kept = this.full.get(old);
+                    this.full.delete(old);
+                    if (old === this.showing) this.full.set(old, kept);   // the one on screen stays
+                }
+                if (this.showing === key && this.root) this._draw(key, pic, false);   // sharper, same framing
+            }
+            this._next();
+        });
+    }
+
+    destroy() {
+        this.destroyed = true;
+        this.applet._cancel(this._holdId);
+        Main.layoutManager.disconnect(this._monitorsId);
+        this._destroyActors();
+        this.thumbs.clear();
+        this.full.clear();
     }
 }
 
