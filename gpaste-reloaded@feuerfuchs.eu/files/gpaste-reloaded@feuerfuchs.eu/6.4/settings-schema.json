@@ -1,57 +1,145 @@
 {
-    "shown-entries": {
-        "type":        "header",
-        "description": "Shown entries"
+    "layout": {
+        "type": "layout",
+        "pages": ["page-menu", "page-behaviour"],
+        "page-menu": {
+            "type": "page",
+            "title": "Menu",
+            "sections": ["section-entries", "section-list"]
+        },
+        "page-behaviour": {
+            "type": "page",
+            "title": "Behaviour",
+            "sections": ["section-paste", "section-keys", "section-other"]
+        },
+        "section-entries": {
+            "type": "section",
+            "title": "Shown entries",
+            "keys": ["always-show-icon", "display-track-switch", "display-searchbar", "display-new-item", "display-empty-history", "display-gpaste-ui"]
+        },
+        "section-list": {
+            "type": "section",
+            "title": "History list",
+            "keys": ["reverse-history-order", "show-pinned", "show-image-previews", "image-preview-size", "max-list-height", "animate"]
+        },
+        "section-paste": {
+            "type": "section",
+            "title": "Selecting an item",
+            "keys": ["auto-paste", "paste-keys"]
+        },
+        "section-keys": {
+            "type": "section",
+            "title": "Key bindings",
+            "keys": ["kb-show-history", "keyboard-help"]
+        },
+        "section-other": {
+            "type": "section",
+            "title": "Other",
+            "keys": ["gpaste-settings"]
+        }
     },
+
     "always-show-icon": {
         "default":     true,
-        "type":        "checkbox",
+        "type":        "switch",
         "description": "Show tray icon, even when the applet is not in use"
     },
     "display-track-switch": {
         "default":     true,
-        "type":        "checkbox",
+        "type":        "switch",
         "description": "Display 'Track clipboard changes'"
     },
     "display-new-item": {
         "default":     true,
-        "type":        "checkbox",
+        "type":        "switch",
         "description": "Display 'New item'"
     },
     "display-searchbar": {
         "default":     true,
-        "type":        "checkbox",
+        "type":        "switch",
         "description": "Display search bar"
     },
     "display-gpaste-ui": {
         "default":     false,
-        "type":        "checkbox",
+        "type":        "switch",
         "description": "Display 'GPaste Main Program'"
     },
     "display-empty-history": {
         "default":     true,
-        "type":        "checkbox",
+        "type":        "switch",
         "description": "Display 'Empty history'"
     },
     "reverse-history-order": {
         "default":     false,
-        "type":        "checkbox",
+        "type":        "switch",
         "description": "Reverse history order (newest at bottom)"
     },
-
-    "key-bindings": {
-        "type":        "header",
-        "description": "Key bindings"
+    "show-pinned": {
+        "default":     true,
+        "type":        "switch",
+        "description": "Show pinned items",
+        "tooltip":     "Pinned texts stay at the top of the menu, even after they leave the history or the history is emptied. Pin an item with its pin button or Ctrl+P."
+    },
+    "pinned-items": {
+        "type":        "generic",
+        "default":     []
+    },
+    "show-image-previews": {
+        "default":     true,
+        "type":        "switch",
+        "description": "Show previews of copied images",
+        "tooltip":     "Needs GPaste's image support to be on (GPaste Main Program, History settings)."
+    },
+    "image-preview-size": {
+        "default":     40,
+        "type":        "spinbutton",
+        "min":         16,
+        "max":         128,
+        "step":        8,
+        "units":       "px",
+        "description": "Preview size",
+        "dependency":  "show-image-previews"
+    },
+    "max-list-height": {
+        "default":     60,
+        "type":        "spinbutton",
+        "min":         20,
+        "max":         90,
+        "step":        5,
+        "units":       "% of the screen",
+        "description": "Maximum height of the list before it scrolls"
+    },
+    "animate": {
+        "default":     true,
+        "type":        "switch",
+        "description": "Animate the list",
+        "tooltip":     "Rows slide in when the menu opens, deleted rows fold away and scrolling with the keyboard glides."
+    },
+    "auto-paste": {
+        "default":     false,
+        "type":        "switch",
+        "description": "Paste automatically after selecting an item",
+        "tooltip":     "After the menu closes, the chosen keys are sent to the window that had the focus. Works on X11."
+    },
+    "paste-keys": {
+        "default":     "ctrl-v",
+        "type":        "combobox",
+        "description": "Keys used to paste",
+        "options": {
+            "Ctrl+V": "ctrl-v",
+            "Shift+Insert (also works in terminals)": "shift-insert",
+            "Ctrl+Shift+V (terminals)": "ctrl-shift-v"
+        },
+        "dependency":  "auto-paste"
     },
     "kb-show-history" : {
        "type" :        "keybinding",
        "description" : "Show history",
        "default" :     "<Super>h"
     },
-
-    "other": {
-        "type":        "header",
-        "description": "Other"
+    "keyboard-help": {
+        "type":        "label",
+        "description": "In the menu: type to search, Up/Down to move, Enter to select, Alt+1...9 to select one of the first nine, Delete to remove, Ctrl+P to pin, Esc to clear the search."
     },
     "gpaste-settings": {
         "type":        "button",

@@ -11,3 +11,35 @@
     min-height: 0;
     max-height: none;
 }
+
+/* History list */
+
+.gpaste-history-item.gpaste-current {
+    font-weight: bold;
+}
+
+.gpaste-history-item-content {
+    spacing: 8px;
+}
+
+.gpaste-history-item-thumb {
+    border-radius: 3px;
+}
+
+.gpaste-history-item-buttons {
+    spacing: 2px;
+}
+
+.gpaste-history-item-button {
+    padding: 2px;
+    border-radius: 4px;
+}
+
+.gpaste-history-item-button:hover {
+    background-color: rgba(128, 128, 128, 0.25);
+}
+
+.gpaste-section-title {
+    font-size: 0.85em;
+    font-weight: bold;
+}

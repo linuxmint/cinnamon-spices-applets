@@ -1,138 +1,274 @@
-const Lang      = imports.lang;
 const St        = imports.gi.St;
-const PopupMenu = imports.ui.popupMenu;
+const Gio       = imports.gi.Gio;
+const GLib      = imports.gi.GLib;
 const Pango     = imports.gi.Pango;
 const Clutter   = imports.gi.Clutter;
+const PopupMenu = imports.ui.popupMenu;
+
+const _         = require('./__init__')._;
+
+// GPaste.ItemKind values (TEXT = 1, URIS = 2, IMAGE = 3, PASSWORD = 4)
+const KIND_IMAGE    = 3;
+const KIND_PASSWORD = 4;
+
+// Longest text that can be pinned (pinned texts are kept in the applet's settings file)
+const MAX_PIN_LENGTH = 65536;
 
 // ------------------------------------------------------------------------------------------------------
 
-function GPasteHistoryItem(text, index) {
-    this._init(text, index);
-}
+/*
+ * One row of the menu: a history item or a pinned text.
+ *
+ * Rows are kept in a pool and bound to new content with setEntry(), so refreshing the menu does
+ * not rebuild any actor.
+ */
+class GPasteHistoryItem extends PopupMenu.PopupBaseMenuItem {
+    _init(applet, pinnedRow) {
+        super._init({ style_class: 'gpaste-history-item' });
 
-GPasteHistoryItem.prototype = {
-    __proto__: PopupMenu.PopupBaseMenuItem.prototype,
-
-    _init: function(applet) {
-        PopupMenu.PopupBaseMenuItem.prototype._init.call(this);
-
-        this._applet = applet;
+        this._applet    = applet;
+        this._pinnedRow = !!pinnedRow;
+        this._entry     = null;
+        this._uuid      = null;
 
         //
-        // Label
+        // Image preview and label
 
-        this.label = new St.Label({ text: '' });
+        this._content = new St.BoxLayout({ style_class: 'gpaste-history-item-content', x_expand: true });
+
+        this._thumb = new St.Icon({ style_class: 'gpaste-history-item-thumb', visible: false });
+        this._content.add_actor(this._thumb);
+
+        this.label = new St.Label({ text: '', y_align: Clutter.ActorAlign.CENTER, x_expand: true });
         this.label.clutter_text.set_ellipsize(Pango.EllipsizeMode.END);
-        this.addActor(this.label);
+        this._content.add_actor(this.label);
+        this.actor.label_actor = this.label;
 
-        this.setTextLength();
-        this._settingsChangedID = this._applet.clientSettings.connect('changed::element-size', Lang.bind(this, this.setTextLength));
+        this.addActor(this._content, { expand: true });
 
         //
-        // Delete button
+        // Pin and delete buttons
 
-        const iconDelete = new St.Icon({
-            icon_name:   'edit-delete',
+        this._buttons = new St.BoxLayout({ style_class: 'gpaste-history-item-buttons' });
+
+        this._pinIcon = new St.Icon({
+            icon_name:   'xsi-pin-symbolic',
             icon_type:   St.IconType.SYMBOLIC,
             style_class: 'popup-menu-icon'
         });
-        this.deleteButton = new St.Button({ child: iconDelete });
-        this.deleteButton.connect('clicked', Lang.bind(this, this.remove));
-        this.addActor(this.deleteButton, { expand: false, span: -1, align: St.Align.END });
+        this.pinButton = new St.Button({
+            child:       this._pinIcon,
+            style_class: 'gpaste-history-item-button gpaste-pin-button',
+            can_focus:   false
+        });
+        this.pinButton.connect('clicked', () => this.togglePin());
+        this.pinButton.connect('notify::hover', () => this._updatePinOpacity());
+        this.actor.connect('notify::hover', () => this._updatePinOpacity());
+        this._buttons.add_actor(this.pinButton);
 
-        //
-        //
-
-        this.actor.connect('destroy', Lang.bind(this, this._onDestroy));
-    },
-
-    /*
-     * Override key press event
-     */
-    _onKeyPressEvent: function(actor, event) {
-        let symbol = event.get_key_symbol();
-
-        if (symbol == Clutter.KEY_space || symbol == Clutter.KEY_Return) {
-            this.activate(event);
-            return true;
-        } else if (symbol == Clutter.KEY_Delete || symbol == Clutter.KEY_BackSpace) {
-            this.remove();
-            return true;
+        const iconDelete = new St.Icon({
+            icon_name:   'xsi-edit-delete-symbolic',
+            icon_type:   St.IconType.SYMBOLIC,
+            style_class: 'popup-menu-icon'
+        });
+        this.deleteButton = new St.Button({
+            child:       iconDelete,
+            style_class: 'gpaste-history-item-button',
+            can_focus:   false
+        });
+        this.deleteButton.connect('clicked', () => this.remove());
+        if (!this._pinnedRow) {
+            this._buttons.add_actor(this.deleteButton);
         }
 
-        return false;
-    },
+        this.addActor(this._buttons, { expand: false, span: -1, align: St.Align.END });
+
+        this.actor.connect('key-focus-in', () => this._applet.scrollToItem(this));
+    }
 
     /*
-     * Set max text length using GPaste's setting
+     * Show the given entry ({ uuid, value }) or hide the row (entry == null).
+     * "words" are the lower-case search words to highlight.
      */
-    setTextLength: function() {
-        this.label.clutter_text.set_max_length(this._applet.clientSettings.get_element_size());
-    },
+    setEntry(entry, words, isCurrent) {
+        this._entry = entry;
+        this._uuid  = entry ? entry.uuid : null;
 
-    /*
-     * Set specified index and get respective history item's content
-     */
-    setIndex: function(index) {
-        this._index = index;
+        // A row may come back from the delete animation
+        this.actor.remove_all_transitions();
+        this.actor.set_height(-1);
+        this.actor.opacity = 255;
 
-        if (index != -1) {
-            this._applet.client.get_element_at_index(index, Lang.bind(this, function (client, result) {
-                let item = client.get_element_at_index_finish(result);
-                this._uuid = item.get_uuid();
-                this.label.set_text(item.get_value().replace(/[\t\n\r]/g, ''));
-            }));
-
-            this.actor.show();
-        }
-        else {
+        if (!entry) {
             this.actor.hide();
+            return;
         }
-    },
-    /*
-     * Set specified uuid and get respective history item's content
-     */
-    setUuid: function(uuid) {
-        this._uuid = uuid;
-        if (uuid != null) {
-            this._applet.client.get_element(uuid, (client, result) => {
-                const value = client.get_element_finish(result);
-                this.label.set_text(value.replace(/[\t\n\r]/g, ''));
-            });
-            this.actor.show();
+
+        const info = this._applet.getItemInfo(entry);
+        const isImage = info && info.kind == KIND_IMAGE;
+        const canPin  = !(info && (info.kind == KIND_IMAGE || info.kind == KIND_PASSWORD)) &&
+                        entry.value.length <= MAX_PIN_LENGTH;
+
+        // Label
+        const text = isImage ? describeImage(entry.value) : oneLine(entry.value, this._applet.textLength);
+        this.label.clutter_text.set_markup(highlight(text, words));
+
+        // Image preview
+        if (isImage && info.path && this._applet.showImagePreviews) {
+            this._thumb.gicon     = new Gio.FileIcon({ file: Gio.File.new_for_path(info.path) });
+            this._thumb.icon_size = this._applet.imagePreviewSize;
+            this._thumb.show();
         } else {
-            this.actor.hide();
+            this._thumb.hide();
+            this._thumb.gicon = null;
         }
-    },
 
-    
+        // Pin state
+        const pinned = this._pinnedRow || this._applet.isPinned(entry.value);
+        this.pinButton.visible = canPin && this._applet.showPinned;
+        this.pinButton.change_style_pseudo_class('checked', pinned);
+        this._pinIcon.icon_name = pinned ? 'xsi-unpin-symbolic' : 'xsi-pin-symbolic';
+        this._pinned = pinned;
+        this._updatePinOpacity();
+
+        if (isCurrent) {
+            this.actor.add_style_class_name('gpaste-current');
+        } else {
+            this.actor.remove_style_class_name('gpaste-current');
+        }
+
+        this.actor.show();
+    }
+
     /*
-     * Remove history item
+     * The pin button is faint until the row is hovered, and full when pinned
      */
-    remove: function() {
-        this._applet.client.delete(this._uuid, null);
-    },
+    _updatePinOpacity() {
+        this.pinButton.opacity = (this._pinned || this.actor.hover || this.pinButton.hover) ? 255 : 90;
+    }
 
-    //
-    // Events
-    // ---------------------------------------------------------------------------------
+    get entry() {
+        return this._entry;
+    }
 
     /*
-     * History item has been removed, disconnect bindings
+     * Pin or unpin this row's text
      */
-    _onDestroy: function() {
-        this._applet.clientSettings.disconnect(this._settingsChangedID);
-    },
+    togglePin() {
+        if (!this._entry || !this.pinButton.visible) {
+            return;
+        }
+        this._applet.togglePin(this._entry.value);
+    }
+
+    /*
+     * Remove history item (pinned rows are unpinned instead)
+     */
+    remove() {
+        if (!this._entry) {
+            return;
+        }
+        if (this._pinnedRow) {
+            this.togglePin();
+            return;
+        }
+
+        const uuid = this._uuid;
+        this._applet.collapse(this.actor, () => {
+            this._applet.client.delete(uuid, null);
+        });
+    }
 
     //
     // Overrides
     // ---------------------------------------------------------------------------------
 
+    _onKeyPressEvent(actor, event) {
+        const symbol = event.get_key_symbol();
+        const state  = event.get_state();
+        const ctrl   = (state & Clutter.ModifierType.CONTROL_MASK) != 0;
+
+        if (symbol == Clutter.KEY_space || symbol == Clutter.KEY_Return || symbol == Clutter.KEY_KP_Enter) {
+            this.activate(event);
+            return true;
+        } else if (symbol == Clutter.KEY_Delete || symbol == Clutter.KEY_BackSpace) {
+            this.remove();
+            return true;
+        } else if (ctrl && (symbol == Clutter.KEY_p || symbol == Clutter.KEY_P)) {
+            this.togglePin();
+            return true;
+        }
+
+        return this._applet.onRowKeyPress(this, event);
+    }
+
     /*
      * Select history item
      */
-    activate: function(event) {
-        this._applet.client.select(this._uuid, null);
-        this._applet.menu.toggle();
+    activate(event) {
+        if (!this._entry) {
+            return;
+        }
+        this._applet.activateEntry(this._entry, this._pinnedRow);
     }
-};
+}
+
+//
+// Helpers
+// ------------------------------------------------------------------------------------------------------
+
+/*
+ * Text shown in a row: one line, whitespace runs folded, cut to GPaste's element size
+ */
+function oneLine(value, maxLength) {
+    let text = value.replace(/\s+/g, ' ').trim();
+    if (maxLength > 0 && text.length > maxLength) {
+        text = text.substring(0, maxLength);
+    }
+    return text;
+}
+
+/*
+ * "[Image, 640 x 400 (12/06/26 17:51:52)]" -> "Image · 640 × 400 · 12/06/26 17:51:52"
+ */
+function describeImage(value) {
+    const m = /^\[[^,\]]*,\s*(\d+)\s*x\s*(\d+)\s*(?:\((.*)\))?\]$/.exec(value);
+    if (!m) {
+        return value;
+    }
+    let text = _("Image") + " · " + m[1] + " × " + m[2];
+    if (m[3]) {
+        text += " · " + m[3];
+    }
+    return text;
+}
+
+/*
+ * Pango markup for the text, with every occurrence of the search words underlined in bold
+ */
+function highlight(text, words) {
+    if (!words || words.length == 0) {
+        return GLib.markup_escape_text(text, -1);
+    }
+
+    // Mark the matched characters
+    const lower = text.toLowerCase();
+    const marks = new Uint8Array(text.length);
+    for (const word of words) {
+        let from = 0, at;
+        while (word.length > 0 && (at = lower.indexOf(word, from)) != -1) {
+            marks.fill(1, at, at + word.length);
+            from = at + word.length;
+        }
+    }
+
+    let markup = '', start = 0;
+    for (let i = 1; i <= text.length; ++i) {
+        if (i == text.length || marks[i] != marks[start]) {
+            const part = GLib.markup_escape_text(text.substring(start, i), -1);
+            markup += marks[start] ? '<u><b>' + part + '</b></u>' : part;
+            start = i;
+        }
+    }
+    return markup;
+}
