@@ -82,7 +82,18 @@ export interface ForecastData {
 	temp_min: number | null,
 	/** Kelvin */
 	temp_max: number | null,
-	condition: Condition
+	condition: Condition,
+	/** Strongest wind of the day if the provider has it */
+	wind?: ForecastWind | undefined
+}
+
+export interface ForecastWind {
+	/** in m/s */
+	speed: number | null,
+	/** meteorological degrees, where the wind comes from */
+	degree: number | null,
+	/** in m/s */
+	gust?: number | null | undefined
 }
 
 export type AlertLevel = "minor" | "moderate" | "severe" | "extreme" | "unknown";
@@ -105,6 +116,7 @@ export interface HourlyForecastData {
 	temp: number | null;
 	condition: Condition;
 	precipitation?: Precipitation | undefined;
+	wind?: ForecastWind | undefined;
 }
 
 export interface Precipitation {

@@ -82,6 +82,11 @@
     margin: 10px 10px 0px 10px;
 }
 
+.weather-forecast-wind {
+    font-size: 90%;
+    padding-top: 2px;
+}
+
 .weather-forecast-day {
     color: #999999;
     font-size: 90%;

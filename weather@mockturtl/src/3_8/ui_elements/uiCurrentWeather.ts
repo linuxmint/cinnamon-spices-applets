@@ -6,6 +6,7 @@ import { Logger } from "../lib/services/logger";
 import type { WeatherApplet } from "../main";
 import type { WeatherData, APIUniqueField, BuiltinIcons, ImmediatePrecipitation } from "../weather-data";
 import { _, TempToUserConfig, PressToUserUnits, GenerateLocationText, WeatherIconSafely, LocalizedColon, PercentToLocale, Label } from "../utils";
+import { PrecipitationOutlook } from "../lib/forecast_hints";
 import { WeatherButton } from "../ui_elements/weatherbutton";
 import { SunTimesUI } from "./uiSunTimes";
 import { WindBox } from "./windBox";
@@ -72,7 +73,9 @@ export class CurrentWeather {
 		this.sunTimesUI = new SunTimesUI(app);
 		this.windBox = new WindBox(app);
 		this.app.config.LocStore.StoreChanged.Subscribe((s, a) => this.onLocationStorageChanged(s, a)); //on location store change
-		this.app.config.ImmediatePrecipChanged.Subscribe(this.app.AfterRefresh((config, precip, data) => this.SetImmediatePrecipitation(data.immediatePrecipitation, config)));
+		this.app.config.ImmediatePrecipChanged.Subscribe(this.app.AfterRefresh((config, precip, data) => this.SetPrecipitation(data, config)));
+		this.app.config.PrecipOutlookChanged.Subscribe(this.app.AfterRefresh((config, outlook, data) => this.SetPrecipitation(data, config)));
+		this.app.config.Show24HoursChanged.Subscribe(this.app.AfterRefresh((config, show24h, data) => this.SetPrecipitation(data, config)));
 		this.app.config.LocationLabelOverrideChanged.Subscribe(this.app.AfterRefresh(this.OnLocationOverrideChanged));
 		this.app.config.PressureUnitChanged.Subscribe(this.app.AfterRefresh((config, pressure, data) => this.SetPressure(data.pressure)));
 		this.app.config.UV_IndexChanged.Subscribe(this.app.AfterRefresh((config, uvIndex, data) => this.SetUVIndex(data.uvIndex, config._uvIndex)));
@@ -103,7 +106,7 @@ export class CurrentWeather {
 			this.sunTimesUI.Display(weather.sunrise, weather.sunset, weather.location.timeZone);
 			this.SetUVIndex(weather.uvIndex, config._uvIndex);
 
-			this.SetImmediatePrecipitation(weather.immediatePrecipitation, config);
+			this.SetPrecipitation(weather, config);
 			return true;
 		} catch (e) {
 			if (e instanceof Error)
@@ -289,15 +292,35 @@ export class CurrentWeather {
 
 	// Data display helpers
 
-	private SetImmediatePrecipitation(precip: ImmediatePrecipitation | undefined, config: Config): void {
-		if (!config._immediatePrecip || !precip || precip.end == null || precip.start == null) {
+	/**
+	 * Minutely precipitation from the provider if it has something to say,
+	 * otherwise the outlook from the hourly forecast.
+	 */
+	private SetPrecipitation(weather: WeatherData, config: Config): void {
+		if (this.SetImmediatePrecipitation(weather.immediatePrecipitation, config))
+			return;
+
+		const outlook = config._precipOutlook ? PrecipitationOutlook(weather.hourlyForecasts, config, weather.location.timeZone) : null;
+		if (outlook == null) {
 			this.immediatePrecipitationBox.hide();
 			return;
+		}
+
+		this.immediatePrecipitationLabel.text = outlook;
+		this.immediatePrecipitationBox.show();
+	}
+
+	/** @returns true if minutely precipitation is shown */
+	private SetImmediatePrecipitation(precip: ImmediatePrecipitation | undefined, config: Config): boolean {
+		if (!config._immediatePrecip || !precip || precip.end == null || precip.start == null) {
+			this.immediatePrecipitationBox.hide();
+			return false;
 		}
 
 		this.immediatePrecipitationBox.show()
 		if (precip.start == -1) {
 			this.immediatePrecipitationBox.hide()
+			return false;
 		}
 		else if (precip.start == 0) {
 			if (precip.end != -1)
@@ -308,6 +331,7 @@ export class CurrentWeather {
 		else {
 			this.immediatePrecipitationLabel.text = _("Precipitation will start within {precipStart} minutes", { precipStart: precip.start.toString() });
 		}
+		return true;
 	}
 
 	private SetAPIUniqueField(extra_field?: APIUniqueField) {

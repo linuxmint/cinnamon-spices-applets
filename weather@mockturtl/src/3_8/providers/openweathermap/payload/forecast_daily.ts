@@ -94,6 +94,11 @@ export function OWMDailyForecastsToData(forecast: OWMDailyForecast[], conditions
 			date: DateTime.fromSeconds(day.dt, { zone: timezone }),
 			temp_max: day.temp.max,
 			temp_min: day.temp.min,
+			wind: {
+				speed: day.speed ?? null,
+				degree: day.deg ?? null,
+				gust: day.gust ?? null,
+			},
 			condition: {
 				main: conditionsTranslated ? day.weather?.[0]?.main : OWMMainToTranslated(day.weather?.[0]?.main),
 				description: conditionsTranslated ? day.weather?.[0]?.description : OWMDescToTranslated(day.weather?.[0]?.description),

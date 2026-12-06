@@ -66,6 +66,11 @@ export function OWMOneCallToWeatherData(json: OWMOneCallPayload, conditionsTrans
 			date: DateTime.fromSeconds(day.dt, { zone: json.timezone }),
 			temp_min: day.temp.min,
 			temp_max: day.temp.max,
+			wind: {
+				speed: day.wind_speed ?? null,
+				degree: day.wind_deg ?? null,
+				gust: day.wind_gust ?? null,
+			},
 			condition: {
 				main: conditionsTranslated ? day.weather[0].main : OWMMainToTranslated(day.weather[0].main),
 				description: conditionsTranslated ? day.weather[0].description : OWMDescToTranslated(day.weather[0].description),
@@ -82,6 +87,11 @@ export function OWMOneCallToWeatherData(json: OWMOneCallPayload, conditionsTrans
 		const forecast: HourlyForecastData = {
 			date: DateTime.fromSeconds(hour.dt, { zone: json.timezone }),
 			temp: hour.temp,
+			wind: {
+				speed: hour.wind_speed ?? null,
+				degree: hour.wind_deg ?? null,
+				gust: hour.wind_gust ?? null,
+			},
 			condition: {
 				main: conditionsTranslated ? hour.weather[0].main : OWMMainToTranslated(hour.weather[0].main),
 				description: conditionsTranslated ? hour.weather[0].description : OWMDescToTranslated(hour.weather[0].description),
@@ -273,6 +283,12 @@ export interface DailyPayload {
     dew_point: number;
 	/** UV index */
     uvi: number;
+	/** m/s */
+	wind_speed?: number;
+	/** m/s */
+	wind_gust?: number;
+	/** meteorological degrees */
+	wind_deg?: number;
 	/** % */
     clouds: number;
 	/** Probability of precipitation, percent between 0 and 1  */

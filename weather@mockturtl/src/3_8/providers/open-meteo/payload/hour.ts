@@ -1,6 +1,6 @@
 import { DateTime } from "luxon";
 import type { Tuple } from "../../../types";
-import { OpenMeteoWeatherCodeToCondition } from "./common";
+import { KPHtoMPSOrNull, OpenMeteoWeatherCodeToCondition } from "./common";
 import { CelsiusToKelvin } from "../../../utils";
 import type { HourlyForecastData } from "../../../weather-data";
 
@@ -57,6 +57,10 @@ export function OpenMeteoHourWeatherToData(data: OpenMeteoHourWeather, timezone:
 			date: DateTime.fromISO(data.time[i], { zone: timezone }),
 			condition: OpenMeteoWeatherCodeToCondition(data.weather_code[i], data.is_day[i] === 1),
 			temp: CelsiusToKelvin(data.temperature_2m[i]),
+			wind: {
+				speed: KPHtoMPSOrNull(data.wind_speed_10m?.[i]),
+				degree: data.wind_direction_10m?.[i] ?? null,
+			},
 			precipitation: data.precipitation[i] > 0 ? {
 				chance: data.precipitation_probability[i],
 				volume: data.precipitation[i],

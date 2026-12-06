@@ -123,7 +123,12 @@ export class DanishMI implements WeatherProvider<Services.DanishMI> {
 			const hour: HourlyForecastData = {
 				date: DateTime.fromJSDate(this.DateStringToDate(element.time), { zone: loc.timeZone }),
 				temp: CelsiusToKelvin(element.temp),
-				condition: this.ResolveCondition(element.symbol)
+				condition: this.ResolveCondition(element.symbol),
+				wind: {
+					speed: element.windSpeed ?? null,
+					degree: element.windDegree ?? null,
+					gust: element.windGust ?? null,
+				}
 			};
 
 			if (element.precip1 > 0.05 && element.precipType != null) {

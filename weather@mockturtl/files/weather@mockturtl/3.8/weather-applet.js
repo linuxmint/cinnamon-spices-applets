@@ -11077,7 +11077,7 @@ function OWMIconToCustomIcon(icon) {
 
 
 function OWMOneCallToWeatherData(json, conditionsTranslated) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0;
     const weather = {
         coord: {
             lat: json.lat,
@@ -11136,6 +11136,11 @@ function OWMOneCallToWeatherData(json, conditionsTranslated) {
             date: DateTime.fromSeconds(day.dt, { zone: json.timezone }),
             temp_min: day.temp.min,
             temp_max: day.temp.max,
+            wind: {
+                speed: (_u = day.wind_speed) !== null && _u !== void 0 ? _u : null,
+                degree: (_v = day.wind_deg) !== null && _v !== void 0 ? _v : null,
+                gust: (_w = day.wind_gust) !== null && _w !== void 0 ? _w : null,
+            },
             condition: {
                 main: conditionsTranslated ? day.weather[0].main : OWMMainToTranslated(day.weather[0].main),
                 description: conditionsTranslated ? day.weather[0].description : OWMDescToTranslated(day.weather[0].description),
@@ -11151,6 +11156,11 @@ function OWMOneCallToWeatherData(json, conditionsTranslated) {
         const forecast = {
             date: DateTime.fromSeconds(hour.dt, { zone: json.timezone }),
             temp: hour.temp,
+            wind: {
+                speed: (_x = hour.wind_speed) !== null && _x !== void 0 ? _x : null,
+                degree: (_y = hour.wind_deg) !== null && _y !== void 0 ? _y : null,
+                gust: (_z = hour.wind_gust) !== null && _z !== void 0 ? _z : null,
+            },
             condition: {
                 main: conditionsTranslated ? hour.weather[0].main : OWMMainToTranslated(hour.weather[0].main),
                 description: conditionsTranslated ? hour.weather[0].description : OWMDescToTranslated(hour.weather[0].description),
@@ -11176,7 +11186,7 @@ function OWMOneCallToWeatherData(json, conditionsTranslated) {
     }
     weather.hourlyForecasts = hourly;
     const alerts = [];
-    for (const alert of (_u = json.alerts) !== null && _u !== void 0 ? _u : []) {
+    for (const alert of (_0 = json.alerts) !== null && _0 !== void 0 ? _0 : []) {
         alerts.push({
             sender_name: alert.sender_name,
             level: "unknown",
@@ -11598,7 +11608,7 @@ class MetNorway {
         return json;
     }
     ParseWeather(json, loc) {
-        var _a, _b, _c;
+        var _a, _b, _c, _d, _e;
         json = this.RemoveEarlierElements(json, loc);
         const times = (0,suncalc.getTimes)(new Date(), json.geometry.coordinates[1], json.geometry.coordinates[0], json.geometry.coordinates[2]);
         const suntimes = {
@@ -11640,6 +11650,10 @@ class MetNorway {
                 hourlyForecasts.push({
                     date: DateTime.fromISO(element.time, { zone: loc.timeZone }),
                     temp: CelsiusToKelvin(element.data.instant.details.air_temperature),
+                    wind: {
+                        speed: (_d = element.data.instant.details.wind_speed) !== null && _d !== void 0 ? _d : null,
+                        degree: (_e = element.data.instant.details.wind_from_direction) !== null && _e !== void 0 ? _e : null,
+                    },
                     precipitation: {
                         type: "rain",
                         volume: element.data.next_1_hours.details.precipitation_amount
@@ -14239,7 +14253,7 @@ class DanishMI {
         return ProviderErrorCode.OK;
     }
     ParseWeather(observations, forecasts, loc) {
-        var _a, _b, _c, _d, _e, _f;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
         const observation = this.MergeObservations(observations);
         const result = {
             temperature: CelsiusToKelvin((_a = observation.Temperature2m) !== null && _a !== void 0 ? _a : null),
@@ -14291,7 +14305,12 @@ class DanishMI {
             const hour = {
                 date: DateTime.fromJSDate(this.DateStringToDate(element.time), { zone: loc.timeZone }),
                 temp: CelsiusToKelvin(element.temp),
-                condition: this.ResolveCondition(element.symbol)
+                condition: this.ResolveCondition(element.symbol),
+                wind: {
+                    speed: (_g = element.windSpeed) !== null && _g !== void 0 ? _g : null,
+                    degree: (_h = element.windDegree) !== null && _h !== void 0 ? _h : null,
+                    gust: (_j = element.windGust) !== null && _j !== void 0 ? _j : null,
+                }
             };
             if (element.precip1 > 0.05 && element.precipType != null) {
                 hour.precipitation = {
@@ -14660,7 +14679,9 @@ class AccuWeather {
         ]);
         if (!current.Success || !forecast.Success || !hourly.Success)
             return null;
-        const quotas = [current, forecast, hourly].map(r => Number.parseInt(r.ResponseHeaders["RateLimit-Remaining"])).filter(n => !Number.isNaN(n));
+        const quotas = [current, forecast, hourly]
+            .map(r => Number.parseInt(r.ResponseHeaders["RateLimit-Remaining"]))
+            .filter(n => !Number.isNaN(n));
         this.remainingQuota = quotas.length > 0 ? Math.min(...quotas) : null;
         this.SetTier(Number.parseInt(current.ResponseHeaders["RateLimit-Limit"]));
         return this.ParseWeather(current.Data[0], forecast.Data, hourly.Data, location);
@@ -16485,6 +16506,9 @@ class GeoIPFedora {
 
 ;// CONCATENATED MODULE: ./src/3_8/providers/open-meteo/payload/common.ts
 
+function KPHtoMPSOrNull(speed) {
+    return speed == null ? null : KPHtoMPS(speed);
+}
 function OpenMeteoWeatherCodeToCondition(code, isDay) {
     switch (code) {
         case 0:
@@ -16714,6 +16738,7 @@ function OpenMeteoCurrentWeatherToData(data) {
 
 
 function OpenMeteoDailyWeatherToData(data, timezone) {
+    var _a, _b, _c, _d;
     const result = [];
     for (let i = 0; i < data.time.length; i++) {
         result.push({
@@ -16721,6 +16746,11 @@ function OpenMeteoDailyWeatherToData(data, timezone) {
             temp_min: CelsiusToKelvin(data.temperature_2m_min[i]),
             temp_max: CelsiusToKelvin(data.temperature_2m_max[i]),
             condition: OpenMeteoWeatherCodeToCondition(data.weather_code[i], true),
+            wind: {
+                speed: KPHtoMPSOrNull((_a = data.wind_speed_10m_max) === null || _a === void 0 ? void 0 : _a[i]),
+                degree: (_c = (_b = data.wind_direction_10m_dominant) === null || _b === void 0 ? void 0 : _b[i]) !== null && _c !== void 0 ? _c : null,
+                gust: KPHtoMPSOrNull((_d = data.wind_gusts_10m_max) === null || _d === void 0 ? void 0 : _d[i]),
+            },
         });
     }
     return result;
@@ -16731,12 +16761,17 @@ function OpenMeteoDailyWeatherToData(data, timezone) {
 
 
 function OpenMeteoHourWeatherToData(data, timezone) {
+    var _a, _b, _c;
     const result = [];
     for (let i = 0; i < data.time.length; i++) {
         result.push({
             date: DateTime.fromISO(data.time[i], { zone: timezone }),
             condition: OpenMeteoWeatherCodeToCondition(data.weather_code[i], data.is_day[i] === 1),
             temp: CelsiusToKelvin(data.temperature_2m[i]),
+            wind: {
+                speed: KPHtoMPSOrNull((_a = data.wind_speed_10m) === null || _a === void 0 ? void 0 : _a[i]),
+                degree: (_c = (_b = data.wind_direction_10m) === null || _b === void 0 ? void 0 : _b[i]) !== null && _c !== void 0 ? _c : null,
+            },
             precipitation: data.precipitation[i] > 0 ? {
                 chance: data.precipitation_probability[i],
                 volume: data.precipitation[i],
@@ -16796,7 +16831,7 @@ class OpenMeteo {
                 longitude: loc.lon,
                 current: "temperature_2m,dewpoint_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
                 hourly: "temperature_2m,precipitation_probability,precipitation,rain,showers,snowfall,snow_depth,weather_code,wind_speed_10m,wind_direction_10m,is_day",
-                daily: "weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,uv_index_max",
+                daily: "weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,uv_index_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant",
                 timezone: "auto",
                 forecast_days: "16",
                 forecast_hours: "24"
@@ -16815,18 +16850,23 @@ class OpenMeteo {
 
 
 function OWMDailyForecastsToData(forecast, conditionsTranslated, timezone = "local") {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
     const result = [];
     for (const day of forecast) {
         const data = {
             date: DateTime.fromSeconds(day.dt, { zone: timezone }),
             temp_max: day.temp.max,
             temp_min: day.temp.min,
+            wind: {
+                speed: (_a = day.speed) !== null && _a !== void 0 ? _a : null,
+                degree: (_b = day.deg) !== null && _b !== void 0 ? _b : null,
+                gust: (_c = day.gust) !== null && _c !== void 0 ? _c : null,
+            },
             condition: {
-                main: conditionsTranslated ? (_b = (_a = day.weather) === null || _a === void 0 ? void 0 : _a[0]) === null || _b === void 0 ? void 0 : _b.main : OWMMainToTranslated((_d = (_c = day.weather) === null || _c === void 0 ? void 0 : _c[0]) === null || _d === void 0 ? void 0 : _d.main),
-                description: conditionsTranslated ? (_f = (_e = day.weather) === null || _e === void 0 ? void 0 : _e[0]) === null || _f === void 0 ? void 0 : _f.description : OWMDescToTranslated((_h = (_g = day.weather) === null || _g === void 0 ? void 0 : _g[0]) === null || _h === void 0 ? void 0 : _h.description),
-                icons: OWMIconToBuiltInIcons((_k = (_j = day.weather) === null || _j === void 0 ? void 0 : _j[0]) === null || _k === void 0 ? void 0 : _k.icon),
-                customIcon: OWMIconToCustomIcon((_m = (_l = day.weather) === null || _l === void 0 ? void 0 : _l[0]) === null || _m === void 0 ? void 0 : _m.icon)
+                main: conditionsTranslated ? (_e = (_d = day.weather) === null || _d === void 0 ? void 0 : _d[0]) === null || _e === void 0 ? void 0 : _e.main : OWMMainToTranslated((_g = (_f = day.weather) === null || _f === void 0 ? void 0 : _f[0]) === null || _g === void 0 ? void 0 : _g.main),
+                description: conditionsTranslated ? (_j = (_h = day.weather) === null || _h === void 0 ? void 0 : _h[0]) === null || _j === void 0 ? void 0 : _j.description : OWMDescToTranslated((_l = (_k = day.weather) === null || _k === void 0 ? void 0 : _k[0]) === null || _l === void 0 ? void 0 : _l.description),
+                icons: OWMIconToBuiltInIcons((_o = (_m = day.weather) === null || _m === void 0 ? void 0 : _m[0]) === null || _o === void 0 ? void 0 : _o.icon),
+                customIcon: OWMIconToCustomIcon((_q = (_p = day.weather) === null || _p === void 0 ? void 0 : _p[0]) === null || _q === void 0 ? void 0 : _q.icon)
             }
         };
         result.push(data);
@@ -18443,6 +18483,8 @@ class Config {
         this.ShowForecastDatesChanged = new Event();
         this.UseSymbolicIconsChanged = new Event();
         this.ImmediatePrecipChanged = new Event();
+        this.PrecipOutlookChanged = new Event();
+        this.ShowForecastWindChanged = new Event();
         this.ShowBothTempUnitsChanged = new Event();
         this.DisplayWindAsTextChanged = new Event();
         this.AlwaysShowHourlyWeatherChanged = new Event();
@@ -18995,6 +19037,14 @@ const Keys = {
         key: "immediatePrecip",
         prop: "ImmediatePrecip"
     },
+    PRECIP_OUTLOOK: {
+        key: "precipOutlook",
+        prop: "PrecipOutlook"
+    },
+    SHOW_FORECAST_WIND: {
+        key: "showForecastWind",
+        prop: "ShowForecastWind"
+    },
     SHOW_BOTH_TEMP: {
         key: "showBothTempUnits",
         prop: "ShowBothTempUnits"
@@ -19264,6 +19314,86 @@ class WeatherLoop {
     }
 }
 
+;// CONCATENATED MODULE: ./src/3_8/lib/forecast_hints.ts
+
+
+const OUTLOOK_HOURS = 12;
+const OUTLOOK_MIN_CHANCE = 50;
+const OUTLOOK_MIN_VOLUME = 0.2;
+function WindToUserText(wind, config) {
+    if ((wind === null || wind === void 0 ? void 0 : wind.speed) == null)
+        return null;
+    let text = MPStoUserUnits(wind.speed, config.WindSpeedUnit);
+    const unit = WindSpeedUnitToText(config.WindSpeedUnit);
+    if (unit != null)
+        text += " " + unit;
+    if (wind.degree != null) {
+        const direction = config._displayWindAsText ? CompassDirectionText(wind.degree) : CompassDirectionArrow(wind.degree);
+        text = direction + " " + text;
+    }
+    return text;
+}
+function IsWet(precipitation) {
+    var _a;
+    if (precipitation == null || precipitation.type == "none" && precipitation.chance == null)
+        return false;
+    if (precipitation.chance != null)
+        return precipitation.chance >= OUTLOOK_MIN_CHANCE && (precipitation.volume == null || precipitation.volume > 0);
+    return ((_a = precipitation.volume) !== null && _a !== void 0 ? _a : 0) >= OUTLOOK_MIN_VOLUME;
+}
+function StartsText(type, time) {
+    switch (type) {
+        case "rain":
+            return _("Rain likely from {time}", { time });
+        case "snow":
+            return _("Snow likely from {time}", { time });
+        default:
+            return _("Precipitation likely from {time}", { time });
+    }
+}
+function EndsText(type, time) {
+    switch (type) {
+        case "rain":
+            return _("Rain until about {time}", { time });
+        case "snow":
+            return _("Snow until about {time}", { time });
+        default:
+            return _("Precipitation until about {time}", { time });
+    }
+}
+function ContinuesText(type) {
+    switch (type) {
+        case "rain":
+            return _("Rain for the next few hours");
+        case "snow":
+            return _("Snow for the next few hours");
+        default:
+            return _("Precipitation for the next few hours");
+    }
+}
+function PrecipitationOutlook(hours, config, tz, now = DateTime.utc()) {
+    var _a, _b, _c, _d, _e;
+    if (hours == null || hours.length == 0)
+        return null;
+    const upcoming = hours.filter(h => h.date.plus({ hours: 1 }) > now && h.date < now.plus({ hours: OUTLOOK_HOURS }));
+    if (upcoming.length == 0)
+        return null;
+    const time = (date) => GetHoursMinutes(date, config._show24Hours, tz);
+    if (IsWet(upcoming[0].precipitation)) {
+        const type = (_b = (_a = upcoming[0].precipitation) === null || _a === void 0 ? void 0 : _a.type) !== null && _b !== void 0 ? _b : "none";
+        const dry = upcoming.find(h => !IsWet(h.precipitation));
+        return dry == null ? ContinuesText(type) : EndsText(type, time(dry.date));
+    }
+    const wet = upcoming.find(h => IsWet(h.precipitation));
+    if (wet == null)
+        return null;
+    let text = StartsText((_d = (_c = wet.precipitation) === null || _c === void 0 ? void 0 : _c.type) !== null && _d !== void 0 ? _d : "none", time(wet.date));
+    const chance = (_e = wet.precipitation) === null || _e === void 0 ? void 0 : _e.chance;
+    if (chance != null)
+        text += ` (${Math.round(chance / 10) * 10}%)`;
+    return text;
+}
+
 ;// CONCATENATED MODULE: ./src/3_8/ui_elements/weatherbutton.ts
 
 const { Button } = imports.gi.St;
@@ -19464,6 +19594,7 @@ class WindBox {
 
 
 
+
 const { BoxLayout: uiCurrentWeather_BoxLayout, IconType: uiCurrentWeather_IconType, Icon: uiCurrentWeather_Icon, Align: uiCurrentWeather_Align } = imports.gi.St;
 const { ActorAlign: uiCurrentWeather_ActorAlign } = imports.gi.Clutter;
 const { Tooltip } = imports.ui.tooltips;
@@ -19499,7 +19630,9 @@ class CurrentWeather {
         this.sunTimesUI = new SunTimesUI(app);
         this.windBox = new WindBox(app);
         this.app.config.LocStore.StoreChanged.Subscribe((s, a) => this.onLocationStorageChanged(s, a));
-        this.app.config.ImmediatePrecipChanged.Subscribe(this.app.AfterRefresh((config, precip, data) => this.SetImmediatePrecipitation(data.immediatePrecipitation, config)));
+        this.app.config.ImmediatePrecipChanged.Subscribe(this.app.AfterRefresh((config, precip, data) => this.SetPrecipitation(data, config)));
+        this.app.config.PrecipOutlookChanged.Subscribe(this.app.AfterRefresh((config, outlook, data) => this.SetPrecipitation(data, config)));
+        this.app.config.Show24HoursChanged.Subscribe(this.app.AfterRefresh((config, show24h, data) => this.SetPrecipitation(data, config)));
         this.app.config.LocationLabelOverrideChanged.Subscribe(this.app.AfterRefresh(this.OnLocationOverrideChanged));
         this.app.config.PressureUnitChanged.Subscribe(this.app.AfterRefresh((config, pressure, data) => this.SetPressure(data.pressure)));
         this.app.config.UV_IndexChanged.Subscribe(this.app.AfterRefresh((config, uvIndex, data) => this.SetUVIndex(data.uvIndex, config._uvIndex)));
@@ -19522,7 +19655,7 @@ class CurrentWeather {
             this.SetAPIUniqueField(weather.extra_field);
             this.sunTimesUI.Display(weather.sunrise, weather.sunset, weather.location.timeZone);
             this.SetUVIndex(weather.uvIndex, config._uvIndex);
-            this.SetImmediatePrecipitation(weather.immediatePrecipitation, config);
+            this.SetPrecipitation(weather, config);
             return true;
         }
         catch (e) {
@@ -19682,14 +19815,26 @@ class CurrentWeather {
         box.add(this.nextLocationButton.actor, { x_fill: false, x_align: uiCurrentWeather_Align.END, y_align: uiCurrentWeather_Align.MIDDLE, expand: false });
         return box;
     }
+    SetPrecipitation(weather, config) {
+        if (this.SetImmediatePrecipitation(weather.immediatePrecipitation, config))
+            return;
+        const outlook = config._precipOutlook ? PrecipitationOutlook(weather.hourlyForecasts, config, weather.location.timeZone) : null;
+        if (outlook == null) {
+            this.immediatePrecipitationBox.hide();
+            return;
+        }
+        this.immediatePrecipitationLabel.text = outlook;
+        this.immediatePrecipitationBox.show();
+    }
     SetImmediatePrecipitation(precip, config) {
         if (!config._immediatePrecip || !precip || precip.end == null || precip.start == null) {
             this.immediatePrecipitationBox.hide();
-            return;
+            return false;
         }
         this.immediatePrecipitationBox.show();
         if (precip.start == -1) {
             this.immediatePrecipitationBox.hide();
+            return false;
         }
         else if (precip.start == 0) {
             if (precip.end != -1)
@@ -19700,6 +19845,7 @@ class CurrentWeather {
         else {
             this.immediatePrecipitationLabel.text = _("Precipitation will start within {precipStart} minutes", { precipStart: precip.start.toString() });
         }
+        return true;
     }
     SetAPIUniqueField(extra_field) {
         if (extra_field == null) {
@@ -19841,6 +19987,7 @@ class CurrentWeather {
 
 
 
+
 const { Bin, BoxLayout: uiForecasts_BoxLayout, Icon: uiForecasts_Icon, Widget } = imports.gi.St;
 const { GridLayout, Orientation } = imports.gi.Clutter;
 const STYLE_FORECAST_ICON = 'weather-forecast-icon';
@@ -19848,6 +19995,7 @@ const STYLE_FORECAST_DATABOX = 'weather-forecast-databox';
 const STYLE_FORECAST_DAY = 'weather-forecast-day';
 const STYLE_FORECAST_SUMMARY = 'weather-forecast-summary';
 const STYLE_FORECAST_TEMPERATURE = 'weather-forecast-temperature';
+const STYLE_FORECAST_WIND = 'weather-forecast-wind';
 const STYLE_FORECAST_BOX = 'weather-forecast-box';
 const STYLE_FORECAST_CONTAINER = 'weather-forecast-container';
 const STYLE_FORECAST = 'forecast';
@@ -19855,7 +20003,7 @@ class UIForecasts {
     constructor(app) {
         this.DayClicked = new Event();
         this.DayHovered = new Event();
-        this.OnConfigChanged = (config, showForecastDates, data) => {
+        this.OnConfigChanged = (config, value, data) => {
             this.Display(data, config);
         };
         this.OnForecastDaysChanged = (config, forecastDays, data) => {
@@ -19870,6 +20018,9 @@ class UIForecasts {
         this.DayHoveredCallback = (s) => this.OnDayHovered(s);
         this.app.config.ShowForecastDatesChanged.Subscribe(this.app.AfterRefresh(this.OnConfigChanged));
         this.app.config.TemperatureHighFirstChanged.Subscribe(this.app.AfterRefresh(this.OnConfigChanged));
+        this.app.config.ShowForecastWindChanged.Subscribe(this.app.AfterRefresh(this.OnConfigChanged));
+        this.app.config.WindSpeedUnitChanged.Subscribe(this.app.AfterRefresh(this.OnConfigChanged));
+        this.app.config.DisplayWindAsTextChanged.Subscribe(this.app.AfterRefresh(this.OnConfigChanged));
         this.app.config.ForecastDaysChanged.Subscribe(this.app.AfterRefresh(this.OnForecastDaysChanged));
     }
     UpdateIconType(iconType) {
@@ -19922,6 +20073,12 @@ class UIForecasts {
                 }
                 forecastUi.Temperature.text = TempRangeToUserConfig(forecastData.temp_min, forecastData.temp_max, config);
                 forecastUi.Summary.text = comment;
+                const windText = config._showForecastWind ? WindToUserText(forecastData.wind, config) : null;
+                forecastUi.Wind.text = windText !== null && windText !== void 0 ? windText : "";
+                if (windText == null)
+                    forecastUi.Wind.hide();
+                else
+                    forecastUi.Wind.show();
                 forecastUi.Icon.icon_name = (config._useCustomMenuIcons) ? forecastData.condition.customIcon : WeatherIconSafely(forecastData.condition.icons, config.IconType);
             }
             return true;
@@ -19991,6 +20148,10 @@ class UIForecasts {
             forecastWeather.Temperature = Label({
                 style_class: STYLE_FORECAST_TEMPERATURE
             });
+            forecastWeather.Wind = Label({
+                style_class: STYLE_FORECAST_WIND,
+                visible: false
+            });
             const by = new uiForecasts_BoxLayout({
                 vertical: true,
                 style_class: STYLE_FORECAST_DATABOX
@@ -19998,6 +20159,7 @@ class UIForecasts {
             by.add(forecastWeather.Day.actor, { x_align: imports.gi.St.Align.START, expand: false, x_fill: false });
             by.add_actor(forecastWeather.Summary);
             by.add(forecastWeather.Temperature, { expand: true, x_fill: true });
+            by.add_actor(forecastWeather.Wind);
             const bb = new uiForecasts_BoxLayout({
                 style_class: STYLE_FORECAST_BOX
             });
@@ -20032,6 +20194,7 @@ class UIForecasts {
 }
 
 ;// CONCATENATED MODULE: ./src/3_8/ui_elements/uiHourlyForecasts.ts
+
 
 
 
@@ -20129,7 +20292,7 @@ class UIHourlyForecasts {
             const newVal = adjustment.get_value() +
                 ((direction === ScrollDirection.UP) ? -adjustment.step_increment : (direction === ScrollDirection.DOWN) ? adjustment.step_increment : 0);
             if (global.settings.get_boolean("desktop-effects-on-menus"))
-                addTween(adjustment, { value: newVal, time: 0.25 });
+                addTween(adjustment, { value: newVal, time: 0.25, transition: "easeOutCubic" });
             else
                 adjustment.set_value(newVal);
             return false;
@@ -20161,7 +20324,7 @@ class UIHourlyForecasts {
         const [, lower, upper, , , page_size] = adjustment.get_values();
         index = Math.max(Math.min(index, upper - page_size), lower);
         if (global.settings.get_boolean("desktop-effects-on-menus") && animate)
-            addTween(adjustment, { value: index, time: 0.25 });
+            addTween(adjustment, { value: index, time: 0.4, transition: "easeInOutCubic" });
         else
             adjustment.set_value(index);
     }
@@ -20175,7 +20338,7 @@ class UIHourlyForecasts {
         }
     }
     Display(forecasts, config, tz) {
-        var _a;
+        var _a, _b;
         if (!forecasts || !this.hourlyForecasts)
             return true;
         if (this.hourlyForecasts.length > forecasts.length) {
@@ -20183,6 +20346,7 @@ class UIHourlyForecasts {
         }
         this.hourlyForecastDates = [];
         this.hourlyForecastData = [];
+        (_a = this.canvas) === null || _a === void 0 ? void 0 : _a.queue_repaint();
         const max = Math.min(forecasts.length, this.hourlyForecasts.length);
         for (let index = 0; index < max; index++) {
             const hour = forecasts[index];
@@ -20204,7 +20368,7 @@ class UIHourlyForecasts {
             }
             ui.Temperature.text = temp ? `${temp}°` : "";
             ui.Icon.icon_name = (config._useCustomMenuIcons) ? hour.condition.customIcon : WeatherIconSafely(hour.condition.icons, config.IconType);
-            (_a = ui.SummaryTooltip) === null || _a === void 0 ? void 0 : _a.set_text(hour.condition.main);
+            (_b = ui.SummaryTooltip) === null || _b === void 0 ? void 0 : _b.set_text(this.GenerateTooltipText(hour, config));
             ui.PrecipPercent.text = this.GeneratePrecipitationChance(hour.precipitation);
             ui.PrecipVolume.text = this.GeneratePrecipitationVolume(hour.precipitation, config);
         }
@@ -20237,7 +20401,8 @@ class UIHourlyForecasts {
                 this.actor.height = 0;
                 addTween(this.actor, {
                     height: height,
-                    time: 0.25,
+                    time: 0.3,
+                    transition: "easeOutCubic",
                     onComplete: () => {
                         this.actor.set_height(height);
                         resolve();
@@ -20257,6 +20422,7 @@ class UIHourlyForecasts {
                 addTween(this.actor, {
                     height: 0,
                     time: 0.25,
+                    transition: "easeInOutCubic",
                     onComplete: () => {
                         this.actor.set_height(-1);
                         if (this.originalStyle !== undefined) {
@@ -20399,7 +20565,7 @@ class UIHourlyForecasts {
                 box.add_child(hourlySet.PrecipPercent);
             if ((_b = this.app.Provider) === null || _b === void 0 ? void 0 : _b.supportHourlyPrecipVolume)
                 box.add_child(hourlySet.PrecipVolume);
-            hourlySet.SummaryTooltip = new uiHourlyForecasts_Tooltip(hourlySet.Icon, _(ELLIPSIS));
+            hourlySet.SummaryTooltip = new uiHourlyForecasts_Tooltip(box, _(ELLIPSIS));
             forecastContainer.add(box, {
                 x_fill: true,
                 x_align: uiHourlyForecasts_Align.MIDDLE,
@@ -20410,6 +20576,13 @@ class UIHourlyForecasts {
         }
         this.onPaintSignal = canvas.connect("repaint", this.OnPaint);
         this.canvas = canvas;
+    }
+    GenerateTooltipText(hour, config) {
+        let text = hour.condition.main;
+        const wind = WindToUserText(hour.wind, config);
+        if (wind != null)
+            text += "\n" + _("Wind") + LocalizedColon(config.currentLocale) + " " + wind;
+        return text;
     }
     GeneratePrecipitationVolume(precip, config) {
         if (!precip)

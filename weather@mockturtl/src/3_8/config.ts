@@ -159,6 +159,8 @@ export class Config {
 	public readonly _showForecastDates!: boolean;
 	public readonly _locationList!: LocationData[];
 	public readonly _immediatePrecip!: boolean;
+	public readonly _precipOutlook!: boolean;
+	public readonly _showForecastWind!: boolean;
 	public readonly _showBothTempUnits!: boolean;
 	public readonly _displayWindAsText!: boolean;
 	public readonly _alwaysShowHourlyWeather!: boolean;
@@ -216,6 +218,8 @@ export class Config {
 	public readonly ShowForecastDatesChanged = new Event<Config, boolean>();
 	public readonly UseSymbolicIconsChanged = new Event<Config, boolean>();
 	public readonly ImmediatePrecipChanged = new Event<Config, boolean>();
+	public readonly PrecipOutlookChanged = new Event<Config, boolean>();
+	public readonly ShowForecastWindChanged = new Event<Config, boolean>();
 	public readonly ShowBothTempUnitsChanged = new Event<Config, boolean>();
 	public readonly DisplayWindAsTextChanged = new Event<Config, boolean>();
 	public readonly AlwaysShowHourlyWeatherChanged = new Event<Config, boolean>();
@@ -942,6 +946,14 @@ const Keys = {
 	IMMEDIATE_PRECIP: {
 		key: "immediatePrecip",
 		prop: "ImmediatePrecip"
+	},
+	PRECIP_OUTLOOK: {
+		key: "precipOutlook",
+		prop: "PrecipOutlook"
+	},
+	SHOW_FORECAST_WIND: {
+		key: "showForecastWind",
+		prop: "ShowForecastWind"
 	},
 	SHOW_BOTH_TEMP: {
 		key: "showBothTempUnits",

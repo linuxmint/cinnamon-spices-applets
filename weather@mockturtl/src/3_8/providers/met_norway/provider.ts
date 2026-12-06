@@ -171,6 +171,10 @@ export class MetNorway implements WeatherProvider<Services.MetNorway> {
 				hourlyForecasts.push({
 					date: DateTime.fromISO(element.time, { zone: loc.timeZone }),
 					temp: CelsiusToKelvin(element.data.instant.details.air_temperature),
+					wind: {
+						speed: element.data.instant.details.wind_speed ?? null,
+						degree: element.data.instant.details.wind_from_direction ?? null,
+					},
 					precipitation: {
 						type: "rain",
 						volume: element.data.next_1_hours.details.precipitation_amount

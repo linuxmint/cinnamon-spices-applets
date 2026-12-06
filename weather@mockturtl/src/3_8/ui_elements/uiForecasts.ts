@@ -7,6 +7,7 @@ import type { WeatherData } from "../weather-data";
 import { _, GetDayName, WeatherIconSafely, OnSameDay, TempRangeToUserConfig, Label } from "../utils";
 import { WeatherButton } from "../ui_elements/weatherbutton";
 import type { DateTime } from "luxon";
+import { WindToUserText } from "../lib/forecast_hints";
 
 const { Bin, BoxLayout, Icon, Widget } = imports.gi.St;
 const { GridLayout, Orientation } = imports.gi.Clutter;
@@ -17,6 +18,7 @@ const STYLE_FORECAST_DATABOX = 'weather-forecast-databox'
 const STYLE_FORECAST_DAY = 'weather-forecast-day'
 const STYLE_FORECAST_SUMMARY = 'weather-forecast-summary'
 const STYLE_FORECAST_TEMPERATURE = 'weather-forecast-temperature'
+const STYLE_FORECAST_WIND = 'weather-forecast-wind'
 const STYLE_FORECAST_BOX = 'weather-forecast-box'
 const STYLE_FORECAST_CONTAINER = 'weather-forecast-container'
 const STYLE_FORECAST = 'forecast'
@@ -44,10 +46,13 @@ export class UIForecasts {
 		this.DayHoveredCallback = (s) => this.OnDayHovered(s);
 		this.app.config.ShowForecastDatesChanged.Subscribe(this.app.AfterRefresh(this.OnConfigChanged));
 		this.app.config.TemperatureHighFirstChanged.Subscribe(this.app.AfterRefresh(this.OnConfigChanged));
+		this.app.config.ShowForecastWindChanged.Subscribe(this.app.AfterRefresh(this.OnConfigChanged));
+		this.app.config.WindSpeedUnitChanged.Subscribe(this.app.AfterRefresh(this.OnConfigChanged));
+		this.app.config.DisplayWindAsTextChanged.Subscribe(this.app.AfterRefresh(this.OnConfigChanged));
 		this.app.config.ForecastDaysChanged.Subscribe(this.app.AfterRefresh(this.OnForecastDaysChanged));
 	}
 
-	private OnConfigChanged = (config: Config, showForecastDates: boolean, data: WeatherData) => {
+	private OnConfigChanged = (config: Config, value: unknown, data: WeatherData) => {
 		this.Display(data, config);
 	}
 
@@ -126,6 +131,12 @@ export class UIForecasts {
 
 				forecastUi.Temperature.text = TempRangeToUserConfig(forecastData.temp_min, forecastData.temp_max, config);
 				forecastUi.Summary.text = comment;
+				const windText = config._showForecastWind ? WindToUserText(forecastData.wind, config) : null;
+				forecastUi.Wind.text = windText ?? "";
+				if (windText == null)
+					forecastUi.Wind.hide();
+				else
+					forecastUi.Wind.show();
 				forecastUi.Icon.icon_name = (config._useCustomMenuIcons) ? forecastData.condition.customIcon : WeatherIconSafely(forecastData.condition.icons, config.IconType);
 			}
 			return true;
@@ -217,6 +228,11 @@ export class UIForecasts {
 				style_class: STYLE_FORECAST_TEMPERATURE
 			});
 
+			forecastWeather.Wind = Label({
+				style_class: STYLE_FORECAST_WIND,
+				visible: false
+			});
+
 			const by = new BoxLayout({
 				vertical: true,
 				style_class: STYLE_FORECAST_DATABOX
@@ -224,6 +240,7 @@ export class UIForecasts {
 			by.add(forecastWeather.Day.actor, { x_align: imports.gi.St.Align.START, expand: false, x_fill: false });
 			by.add_actor(forecastWeather.Summary);
 			by.add(forecastWeather.Temperature, {expand: true, x_fill: true});
+			by.add_actor(forecastWeather.Wind);
 
 			const bb = new BoxLayout({
 				style_class: STYLE_FORECAST_BOX
@@ -273,4 +290,5 @@ interface ForecastUI {
 	Day: WeatherButton<DateTime>,
 	Summary: imports.gi.St.Label,
 	Temperature: imports.gi.St.Label,
+	Wind: imports.gi.St.Label,
 }

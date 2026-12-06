@@ -113,6 +113,7 @@
 				"forecastDays",
 				"forecastHours",
 				"immediatePrecip",
+				"precipOutlook",
 				"showAlerts",
 				"showSunrise",
 				"uvIndex"
@@ -146,6 +147,7 @@
 				"alwaysShowHourlyWeather",
 				"show24Hours",
 				"showForecastDates",
+				"showForecastWind",
 				"shortHourlyTime",
 				"temperatureHighFirst",
 				"displayWindAsText",
@@ -471,6 +473,12 @@
 		"description": "Enable minutely precipitation forecast",
 		"tooltip": "If you'd like to use this make sure you use your exact coordinates/address as location to help its accuracy. See Feature map on website on support for your provider"
 	},
+	"precipOutlook": {
+		"type": "checkbox",
+		"default": true,
+		"description": "Say when rain or snow is expected",
+		"tooltip": "Uses the hourly forecast to show a line like \"Rain likely from 15:00\" in the popup menu. Minutely precipitation from the provider is shown instead when it is available."
+	},
 	"showAlerts": {
 		"type": "checkbox",
 		"default": true,
@@ -668,6 +676,12 @@
 		"default": false,
 		"description": "Display date for daily forecasts",
 		"tooltip": "Like \"Friday 15\""
+	},
+	"showForecastWind": {
+		"type": "checkbox",
+		"default": false,
+		"description": "Display wind for daily forecasts",
+		"tooltip": "Shows the strongest wind of each day with its direction, if your weather provider has it. Wind for every hour is always in the hourly forecast's tooltips."
 	},
 	"tempRussianStyle": {
 		"type": "checkbox",

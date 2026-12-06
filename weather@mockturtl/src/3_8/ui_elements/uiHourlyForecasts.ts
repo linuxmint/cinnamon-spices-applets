@@ -4,7 +4,8 @@ import { APPLET_ICON, ELLIPSIS } from "../consts";
 import { Logger } from "../lib/services/logger";
 import type { WeatherApplet } from "../main";
 import type { HourlyForecastData, Precipitation, WeatherData } from "../weather-data";
-import { GetHoursMinutes, TempToUserConfig, _, MillimeterToUserUnits, NotEmpty, WeatherIconSafely, OnSameDay, GetDayName, Label, CompareVersion } from "../utils";
+import { GetHoursMinutes, TempToUserConfig, _, MillimeterToUserUnits, NotEmpty, WeatherIconSafely, OnSameDay, GetDayName, Label, CompareVersion, LocalizedColon } from "../utils";
+import { WindToUserText } from "../lib/forecast_hints";
 
 const { PolicyType } = imports.gi.Gtk;
 const { ScrollDirection } = imports.gi.Clutter;
@@ -74,7 +75,7 @@ export class UIHourlyForecasts {
 				((direction === ScrollDirection.UP) ? -adjustment.step_increment : (direction === ScrollDirection.DOWN) ? adjustment.step_increment : 0);
 
 			if (global.settings.get_boolean("desktop-effects-on-menus"))
-				addTween(adjustment, { value: newVal, time: 0.25 });
+				addTween(adjustment, { value: newVal, time: 0.25, transition: "easeOutCubic" });
 			else
 				adjustment.set_value(newVal);
 			return false;
@@ -128,7 +129,7 @@ export class UIHourlyForecasts {
 		const [, lower, upper, , , page_size] = adjustment.get_values();
 		index = Math.max(Math.min(index, upper - page_size), lower);
 		if (global.settings.get_boolean("desktop-effects-on-menus") && animate)
-			addTween(adjustment, { value: index, time: 0.25 });
+			addTween(adjustment, { value: index, time: 0.4, transition: "easeInOutCubic" });
 		else
 			adjustment.set_value(index);
 	}
@@ -158,6 +159,9 @@ export class UIHourlyForecasts {
 
 		this.hourlyForecastDates = [];
 		this.hourlyForecastData = [];
+		// The graph only draws what it is told to; redraw it for the new data
+		// (another location, a refresh), see #6705
+		this.canvas?.queue_repaint();
 		const max = Math.min(forecasts.length, this.hourlyForecasts.length);
 		for (let index = 0; index < max; index++) {
 			const hour = forecasts[index];
@@ -182,7 +186,7 @@ export class UIHourlyForecasts {
 			}
 			ui.Temperature.text = temp ? `${temp}°` : "";
 			ui.Icon.icon_name = (config._useCustomMenuIcons) ? hour.condition.customIcon : WeatherIconSafely(hour.condition.icons, config.IconType);
-            ui.SummaryTooltip?.set_text(hour.condition.main);
+            ui.SummaryTooltip?.set_text(this.GenerateTooltipText(hour, config));
 			ui.PrecipPercent.text = this.GeneratePrecipitationChance(hour.precipitation);
 			ui.PrecipVolume.text = this.GeneratePrecipitationVolume(hour.precipitation, config);
 		}
@@ -233,7 +237,8 @@ export class UIHourlyForecasts {
 				addTween(this.actor,
 					{
 						height: height,
-						time: 0.25,
+						time: 0.3,
+						transition: "easeOutCubic",
 						onComplete: () => {
 							this.actor.set_height(height);
 							resolve();
@@ -258,6 +263,7 @@ export class UIHourlyForecasts {
 					{
 						height: 0,
 						time: 0.25,
+						transition: "easeInOutCubic",
 						onComplete: () => {
 							this.actor.set_height(-1);
 							// We must unset min-height style else
@@ -428,7 +434,7 @@ export class UIHourlyForecasts {
 			if (this.app.Provider?.supportHourlyPrecipVolume)
 				box.add_child(hourlySet.PrecipVolume);
 
-            hourlySet.SummaryTooltip = new Tooltip(hourlySet.Icon, _(ELLIPSIS))
+            hourlySet.SummaryTooltip = new Tooltip(box, _(ELLIPSIS))
 
 			forecastContainer.add(box, {
 				x_fill: true,
@@ -502,6 +508,15 @@ export class UIHourlyForecasts {
 	}
 
 	// DisplayUtils
+
+	/** Condition, then wind if the provider gives it for the hour */
+	private GenerateTooltipText(hour: HourlyForecastData, config: Config): string {
+		let text = hour.condition.main;
+		const wind = WindToUserText(hour.wind, config);
+		if (wind != null)
+			text += "\n" + _("Wind") + LocalizedColon(config.currentLocale) + " " + wind;
+		return text;
+	}
 
 	/**
 	 *

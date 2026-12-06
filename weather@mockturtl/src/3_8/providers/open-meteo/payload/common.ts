@@ -1,5 +1,10 @@
-import { _ } from "../../../utils";
+import { _, KPHtoMPS } from "../../../utils";
 import type { Condition } from "../../../weather-data";
+
+/** Converts km/h to m/s, keeps missing values missing (instead of 0) */
+export function KPHtoMPSOrNull(speed: number | null | undefined): number | null {
+	return speed == null ? null : KPHtoMPS(speed);
+}
 
 export function OpenMeteoWeatherCodeToCondition(code: number, isDay: boolean): Condition {
 	switch(code) {
