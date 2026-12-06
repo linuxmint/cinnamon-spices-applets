@@ -1,0 +1,13 @@
+{
+    "uuid": "wayclip@woc.is",
+    "name": "Wayclip",
+    "description": "Clipboard history for Cinnamon on Wayland. Event-driven (MetaSelection), no polling.",
+    "version": "1.0.1",
+    "max-instances": 1,
+    "comments": "Copyright 2026 woc.is, https://woc.is",
+    "contributors": "woc.is",
+    "website": "https://woc.is",
+    "cinnamon-version": [
+        "6.8"
+    ]
+}

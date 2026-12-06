@@ -1,0 +1,154 @@
+{
+    "head-capture": {
+        "type": "header",
+        "description": "Capture"
+    },
+    "track-clipboard": {
+        "type": "switch",
+        "default": true,
+        "description": "Track the clipboard (Ctrl+C)",
+        "tooltip": "Record everything copied to the clipboard (Ctrl+C, Copy) in the history."
+    },
+    "track-primary": {
+        "type": "switch",
+        "default": true,
+        "description": "Track the mouse selection (primary selection)",
+        "tooltip": "Record text selected with the mouse (pasted with the middle button) in the history."
+    },
+    "merge-selections": {
+        "type": "switch",
+        "default": false,
+        "description": "Merge clipboards",
+        "tooltip": "On: whatever is copied with Ctrl+C or selected with the mouse can be pasted with both Ctrl+V and the middle button, and there is one history.\nOff: two separate clipboards (Ctrl+C → Ctrl+V and mouse selection → middle button)."
+    },
+    "capture-images": {
+        "type": "switch",
+        "default": true,
+        "description": "Store images (image/png)"
+    },
+    "zbar-available": {
+        "type": "generic",
+        "default": false
+    },
+    "decode-qr": {
+        "type": "switch",
+        "default": true,
+        "description": "Detect QR/bar codes",
+        "dependency": "zbar-available",
+        "tooltip": "An image with a QR or bar code gets a code button in the clipboard window. Clicking it adds the text of the codes to the clipboard the image is in."
+    },
+    "decode-qr-unavailable": {
+        "type": "label",
+        "description": "QR/bar code detection cannot be enabled: the zbarimg program is missing.\nInstall it with:  sudo apt install zbar-tools\n(the switch appears here right after the installation)",
+        "dependency": "!zbar-available"
+    },
+    "skip-sensitive": {
+        "type": "switch",
+        "default": true,
+        "description": "Do not store content from password managers",
+        "tooltip": "Skip entries marked with x-kde-passwordManagerHint (KeePassXC and others)."
+    },
+    "restore-on-owner-loss": {
+        "type": "switch",
+        "default": true,
+        "description": "Keep the clipboard when an application closes",
+        "tooltip": "When the application the content was copied from closes, Wayclip takes over the clipboard so the content can still be pasted."
+    },
+    "head-limits": {
+        "type": "header",
+        "description": "Limits"
+    },
+    "history-size": {
+        "type": "spinbutton",
+        "default": 50,
+        "min": 1,
+        "max": 500,
+        "step": 1,
+        "units": "items",
+        "description": "Clipboard history length (Ctrl+C)"
+    },
+    "primary-history-size": {
+        "type": "spinbutton",
+        "default": 15,
+        "min": 1,
+        "max": 500,
+        "step": 1,
+        "units": "items",
+        "description": "Mouse selection history length"
+    },
+    "max-text-kb": {
+        "type": "spinbutton",
+        "default": 1024,
+        "min": 1,
+        "max": 65536,
+        "step": 64,
+        "units": "KiB",
+        "description": "Maximum text size"
+    },
+    "max-image-mb": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "units": "MiB",
+        "description": "Maximum image size"
+    },
+    "head-storage": {
+        "type": "header",
+        "description": "History on disk"
+    },
+    "persist-history": {
+        "type": "switch",
+        "default": true,
+        "description": "Save the history to disk",
+        "tooltip": "The history survives a Cinnamon restart and logging out. The files are readable by you only (0600). Turning this off deletes the saved files."
+    },
+    "history-dir": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "HistoryDirChooser",
+        "default": "",
+        "description": "History folder",
+        "dependency": "persist-history",
+        "tooltip": "The default is ~/.local/state/wayclip. When it changes, the history is written to the new folder and deleted from the old one."
+    },
+    "head-window": {
+        "type": "header",
+        "description": "Clipboard window"
+    },
+    "drag-action": {
+        "type": "combobox",
+        "default": "copy",
+        "options": {
+            "Copy (it stays in the source clipboard too)": "copy",
+            "Move (it leaves the source clipboard)": "move"
+        },
+        "description": "Dragging an item to the other clipboard",
+        "tooltip": "What happens to an item dragged from one column of the window to the other."
+    },
+    "head-keys": {
+        "type": "header",
+        "description": "Keyboard shortcuts"
+    },
+    "hotkey-show": {
+        "type": "keybinding",
+        "default": "<Control><Alt>h",
+        "description": "Show the clipboard window"
+    },
+    "head-misc": {
+        "type": "header",
+        "description": "Other"
+    },
+    "debug-log": {
+        "type": "switch",
+        "default": false,
+        "description": "Debug output to the log",
+        "tooltip": "Writes clipboard events (type, MIME, size, timing) to ~/.xsession-errors. Content is never written."
+    },
+    "clear-history": {
+        "type": "button",
+        "description": "Clear history",
+        "callback": "clearHistory"
+    }
+}

@@ -1,0 +1,323 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: wayclip@woc.is\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 20:00+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:607
+msgid "Merged clipboards"
+msgstr ""
+
+#: applet.js:608
+msgid "Ctrl+V and middle click paste the same"
+msgstr ""
+
+#: applet.js:622
+msgid "Clipboard"
+msgstr ""
+
+#: applet.js:633
+msgid "Mouse selection"
+msgstr ""
+
+#: applet.js:634
+msgid "select → middle click"
+msgstr ""
+
+#: applet.js:780
+msgid "Show clipboards"
+msgstr ""
+
+#: applet.js:785
+#, javascript-format
+msgid "Show clipboards (%s)"
+msgstr ""
+
+#: applet.js:791
+msgid "Track Ctrl+C"
+msgstr ""
+
+#: applet.js:792
+msgid "Track mouse selection"
+msgstr ""
+
+#: applet.js:793
+msgid "Merge clipboards"
+msgstr ""
+
+#: applet.js:796
+msgid "Clear history"
+msgstr ""
+
+#: applet.js:799
+msgid "Settings…"
+msgstr ""
+
+#: applet.js:821
+msgid "Wayclip – clipboard history"
+msgstr ""
+
+#: applet.js:821
+msgid "Wayclip – tracking off"
+msgstr ""
+
+#: clipwindow.js:79
+#, javascript-format
+msgid "Image %d×%d"
+msgstr ""
+
+#: clipwindow.js:79
+msgid "Image"
+msgstr ""
+
+#: clipwindow.js:289
+msgid "Click: set and close"
+msgstr ""
+
+#: clipwindow.js:291
+msgid "Drag: move to the other clipboard"
+msgstr ""
+
+#: clipwindow.js:291
+msgid "Drag: copy to the other clipboard"
+msgstr ""
+
+#: clipwindow.js:293
+msgid "Q: add codes from the image"
+msgstr ""
+
+#: clipwindow.js:294
+msgid "Del: delete"
+msgstr ""
+
+#: clipwindow.js:294
+msgid "Esc: close"
+msgstr ""
+
+#: clipwindow.js:332
+#, javascript-format
+msgid "%s · tracking off"
+msgstr ""
+
+#: clipwindow.js:353
+msgid "Nothing yet"
+msgstr ""
+
+#: clipwindow.js:353
+msgid "Empty"
+msgstr ""
+
+#: settings_widgets.py:66
+msgid "Choose…"
+msgstr ""
+
+#: settings_widgets.py:71
+#, python-format
+msgid "Default folder (%s)"
+msgstr ""
+
+#: settings_widgets.py:109
+msgid "History folder"
+msgstr ""
+
+#: settings_widgets.py:112
+msgid "Cancel"
+msgstr ""
+
+#: settings_widgets.py:112
+msgid "Select"
+msgstr ""
+
+#. settings-schema.json:head-capture->description
+msgid "Capture"
+msgstr ""
+
+#. settings-schema.json:track-clipboard->description
+msgid "Track the clipboard (Ctrl+C)"
+msgstr ""
+
+#. settings-schema.json:track-clipboard->tooltip
+msgid ""
+"Record everything copied to the clipboard (Ctrl+C, Copy) in the history."
+msgstr ""
+
+#. settings-schema.json:track-primary->description
+msgid "Track the mouse selection (primary selection)"
+msgstr ""
+
+#. settings-schema.json:track-primary->tooltip
+msgid ""
+"Record text selected with the mouse (pasted with the middle button) in the "
+"history."
+msgstr ""
+
+#. settings-schema.json:merge-selections->tooltip
+msgid ""
+"On: whatever is copied with Ctrl+C or selected with the mouse can be pasted "
+"with both Ctrl+V and the middle button, and there is one history.\n"
+"Off: two separate clipboards (Ctrl+C → Ctrl+V and mouse selection → middle "
+"button)."
+msgstr ""
+
+#. settings-schema.json:capture-images->description
+msgid "Store images (image/png)"
+msgstr ""
+
+#. settings-schema.json:decode-qr->description
+msgid "Detect QR/bar codes"
+msgstr ""
+
+#. settings-schema.json:decode-qr->tooltip
+msgid ""
+"An image with a QR or bar code gets a code button in the clipboard window. "
+"Clicking it adds the text of the codes to the clipboard the image is in."
+msgstr ""
+
+#. settings-schema.json:decode-qr-unavailable->description
+msgid ""
+"QR/bar code detection cannot be enabled: the zbarimg program is missing.\n"
+"Install it with:  sudo apt install zbar-tools\n"
+"(the switch appears here right after the installation)"
+msgstr ""
+
+#. settings-schema.json:skip-sensitive->description
+msgid "Do not store content from password managers"
+msgstr ""
+
+#. settings-schema.json:skip-sensitive->tooltip
+msgid ""
+"Skip entries marked with x-kde-passwordManagerHint (KeePassXC and others)."
+msgstr ""
+
+#. settings-schema.json:restore-on-owner-loss->description
+msgid "Keep the clipboard when an application closes"
+msgstr ""
+
+#. settings-schema.json:restore-on-owner-loss->tooltip
+msgid ""
+"When the application the content was copied from closes, Wayclip takes over "
+"the clipboard so the content can still be pasted."
+msgstr ""
+
+#. settings-schema.json:head-limits->description
+msgid "Limits"
+msgstr ""
+
+#. settings-schema.json:history-size->description
+msgid "Clipboard history length (Ctrl+C)"
+msgstr ""
+
+#. settings-schema.json:history-size->units
+#. settings-schema.json:primary-history-size->units
+msgid "items"
+msgstr ""
+
+#. settings-schema.json:primary-history-size->description
+msgid "Mouse selection history length"
+msgstr ""
+
+#. settings-schema.json:max-text-kb->description
+msgid "Maximum text size"
+msgstr ""
+
+#. settings-schema.json:max-text-kb->units
+msgid "KiB"
+msgstr ""
+
+#. settings-schema.json:max-image-mb->description
+msgid "Maximum image size"
+msgstr ""
+
+#. settings-schema.json:max-image-mb->units
+msgid "MiB"
+msgstr ""
+
+#. settings-schema.json:head-storage->description
+msgid "History on disk"
+msgstr ""
+
+#. settings-schema.json:persist-history->description
+msgid "Save the history to disk"
+msgstr ""
+
+#. settings-schema.json:persist-history->tooltip
+msgid ""
+"The history survives a Cinnamon restart and logging out. The files are "
+"readable by you only (0600). Turning this off deletes the saved files."
+msgstr ""
+
+#. settings-schema.json:history-dir->tooltip
+msgid ""
+"The default is ~/.local/state/wayclip. When it changes, the history is "
+"written to the new folder and deleted from the old one."
+msgstr ""
+
+#. settings-schema.json:head-window->description
+msgid "Clipboard window"
+msgstr ""
+
+#. settings-schema.json:drag-action->description
+msgid "Dragging an item to the other clipboard"
+msgstr ""
+
+#. settings-schema.json:drag-action->tooltip
+msgid ""
+"What happens to an item dragged from one column of the window to the other."
+msgstr ""
+
+#. settings-schema.json:drag-action->options
+msgid "Copy (it stays in the source clipboard too)"
+msgstr ""
+
+#. settings-schema.json:drag-action->options
+msgid "Move (it leaves the source clipboard)"
+msgstr ""
+
+#. settings-schema.json:head-keys->description
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#. settings-schema.json:hotkey-show->description
+msgid "Show the clipboard window"
+msgstr ""
+
+#. settings-schema.json:head-misc->description
+msgid "Other"
+msgstr ""
+
+#. settings-schema.json:debug-log->description
+msgid "Debug output to the log"
+msgstr ""
+
+#. settings-schema.json:debug-log->tooltip
+msgid ""
+"Writes clipboard events (type, MIME, size, timing) to ~/.xsession-errors. "
+"Content is never written."
+msgstr ""
+
+#. metadata.json->name
+msgid "Wayclip"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Clipboard history for Cinnamon on Wayland. Event-driven (MetaSelection), no "
+"polling."
+msgstr ""
+
+#. metadata.json->comments
+msgid "Copyright 2026 woc.is, https://woc.is"
+msgstr ""
