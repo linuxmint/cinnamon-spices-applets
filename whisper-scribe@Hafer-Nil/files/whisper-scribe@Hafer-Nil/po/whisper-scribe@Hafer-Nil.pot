@@ -1,0 +1,967 @@
+# WHISPER SCRIBE
+# This file is put in the public domain.
+# Hafer-Nil, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: whisper-scribe@Hafer-Nil 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-08 22:15+0100\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. applet.js:207
+msgid "Click to dictate, right-click for the menu"
+msgstr ""
+
+#. applet.js:215
+msgid "Listening… click to stop"
+msgstr ""
+
+#. applet.js:218
+msgid "Transcribing…"
+msgstr ""
+
+#. applet.js:222
+#, javascript-format
+msgid "Downloading %s: %d%%"
+msgstr ""
+
+#. applet.js:223 settings_widgets.py:214
+msgid "Installing whisper.cpp…"
+msgstr ""
+
+#. applet.js:226
+msgid "The setup is not complete. Click to open the settings."
+msgstr ""
+
+#. metadata.json->name
+#. applet.js:301
+msgid "Whisper Scribe"
+msgstr ""
+
+#. applet.js:325
+msgid "No audio was recorded. Check the microphone and the input level."
+msgstr ""
+
+#. applet.js:327
+msgid "No recording program was found. Install pipewire-bin."
+msgstr ""
+
+#. applet.js:329
+msgid ""
+"Downloads need curl or wget. Install one of them, for example with \"sudo "
+"apt install curl\"."
+msgstr ""
+
+#. applet.js:331
+msgid "This model is no longer offered for download. Try another model."
+msgstr ""
+
+#. applet.js:333
+msgid ""
+"The selected model is not downloaded. The \"Status\" section of the settings "
+"offers the download."
+msgstr ""
+
+#. applet.js:335
+msgid ""
+"whisper.cpp is not installed. The \"Status\" section of the settings offers "
+"the installation."
+msgstr ""
+
+#. applet.js:348
+msgid "Stop and insert"
+msgstr ""
+
+#. applet.js:349
+msgid "Stop, insert and press Enter"
+msgstr ""
+
+#. settings-schema.json->kb-cancel->description
+#. applet.js:350
+msgid "Cancel dictation"
+msgstr ""
+
+#. applet.js:353
+msgid "Cancel transcription"
+msgstr ""
+
+#. applet.js:361
+msgid "Cancel download"
+msgstr ""
+
+#. applet.js:366
+msgid "Retry last recording"
+msgstr ""
+
+#. applet.js:389
+#, javascript-format
+msgid "Dictation language: %s"
+msgstr ""
+
+#. applet.js:401
+msgid "More languages…"
+msgstr ""
+
+#. applet.js:510 applet.js:674
+msgid "Dictation failed"
+msgstr ""
+
+#. applet.js:571
+msgid "Could not open the microphone"
+msgstr ""
+
+#. applet.js:611
+msgid "The microphone delivered no sound"
+msgstr ""
+
+#. applet.js:612
+msgid "It may be muted. Check it in the microphone settings."
+msgstr ""
+
+#. applet.js:660
+msgid "Transcription failed"
+msgstr ""
+
+#. applet.js:675 applet.js:747
+msgid "Copied to the clipboard"
+msgstr ""
+
+#. applet.js:679
+msgid "Dictation inserted"
+msgstr ""
+
+#. applet.js:778
+msgid "Typing is not available"
+msgstr ""
+
+#. applet.js:779
+msgid "Install wtype. The text was pasted instead."
+msgstr ""
+
+#. applet.js:779
+msgid "Install xdotool. The text was pasted instead."
+msgstr ""
+
+#. applet.js:835
+msgid "Please wait until the running download has finished"
+msgstr ""
+
+#. applet.js:846
+msgid "whisper.cpp was installed"
+msgstr ""
+
+#. applet.js:848
+msgid "Installation failed"
+msgstr ""
+
+#. applet.js:863
+#, javascript-format
+msgid "Model %s is ready"
+msgstr ""
+
+#. applet.js:866
+msgid "Download cancelled"
+msgstr ""
+
+#. applet.js:868
+msgid "Download failed"
+msgstr ""
+
+#. applet.js:882
+msgid "Please wait until the dictation has finished"
+msgstr ""
+
+#. settings_widgets.py:47
+msgid ""
+"The volume of these sounds needs GSound, which is not installed (package "
+"gir1.2-gsound-1.0). Until then they play at the system volume; change that "
+"with the button below."
+msgstr ""
+
+#. settings_widgets.py:212
+msgid "whisper.cpp is installed"
+msgstr ""
+
+#. settings_widgets.py:216
+msgid "Checking whether whisper.cpp can be installed…"
+msgstr ""
+
+#. settings_widgets.py:218
+msgid "whisper.cpp is not installed"
+msgstr ""
+
+#. settings_widgets.py:218
+msgid "Install"
+msgstr ""
+
+#. settings_widgets.py:220
+msgid ""
+"whisper.cpp is not available for this system yet. It is offered by Ubuntu "
+"26.04 and by Linux Mint releases based on it."
+msgstr ""
+
+#. settings_widgets.py:231
+#, python-format
+msgid "Downloading model %s… %d %%"
+msgstr ""
+
+#. settings_widgets.py:232
+msgid "Cancel"
+msgstr ""
+
+#. settings_widgets.py:234
+#, python-format
+msgid "Model %s is downloaded"
+msgstr ""
+
+#. settings_widgets.py:234 settings_widgets.py:261
+msgid "Delete"
+msgstr ""
+
+#. settings_widgets.py:237
+#, python-format
+msgid "Model %s is not downloaded (%s)"
+msgstr ""
+
+#. settings_widgets.py:238
+msgid "Download"
+msgstr ""
+
+#. settings_widgets.py:260
+#, python-format
+msgid "Model %s is downloaded as well (%d MB)"
+msgstr ""
+
+#. settings_widgets.py:274
+#, python-format
+msgid "Recording with %s"
+msgstr ""
+
+#. settings_widgets.py:276
+msgid "No recording program found. Install pipewire-bin."
+msgstr ""
+
+#. settings_widgets.py:285
+#, python-format
+msgid "Typing with %s"
+msgstr ""
+
+#. settings_widgets.py:287
+#, python-format
+msgid "Typing the text needs %s. Install it."
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Dictate into any window with Whisper, locally and offline with whisper.cpp."
+msgstr ""
+
+#. settings-schema.json->page-dictation->title
+msgid "Dictation"
+msgstr ""
+
+#. settings-schema.json->page-input->title
+msgid "Microphone and text"
+msgstr ""
+
+#. settings-schema.json->page-keys->title
+#. settings-schema.json->sec-keys->title
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#. settings-schema.json->sec-engine->title
+msgid "Model settings"
+msgstr ""
+
+#. settings-schema.json->sec-setup->title
+msgid "Status"
+msgstr ""
+
+#. settings-schema.json->sec-vocabulary->title
+msgid "Names and terms"
+msgstr ""
+
+#. settings-schema.json->sec-mic->title
+msgid "Microphone"
+msgstr ""
+
+#. settings-schema.json->sec-insert->title
+msgid "Inserting the text"
+msgstr ""
+
+#. settings-schema.json->sec-panel->title
+msgid "Panel and sound"
+msgstr ""
+
+#. settings-schema.json->model->description
+msgid "Model"
+msgstr ""
+
+#. settings-schema.json->model->options
+msgid "Tiny · 32 MB"
+msgstr ""
+
+#. settings-schema.json->model->options
+msgid "Base · 60 MB (recommended)"
+msgstr ""
+
+#. settings-schema.json->model->options
+msgid "Small · 190 MB"
+msgstr ""
+
+#. settings-schema.json->model->options
+msgid "Medium · 539 MB"
+msgstr ""
+
+#. settings-schema.json->model->options
+msgid "Large Turbo · 574 MB"
+msgstr ""
+
+#. settings-schema.json->model->tooltip
+msgid ""
+"Smaller models answer faster, larger ones recognize speech more reliably but "
+"need more processor time and memory. All offered models are compressed (q5) "
+"variants: much smaller downloads with nearly the same quality."
+msgstr ""
+
+#. settings-schema.json->accuracy->description
+msgid "Accuracy"
+msgstr ""
+
+#. settings-schema.json->accuracy->options
+msgid "Fast"
+msgstr ""
+
+#. settings-schema.json->accuracy->options
+msgid "Balanced"
+msgstr ""
+
+#. settings-schema.json->accuracy->options
+msgid "Precise"
+msgstr ""
+
+#. settings-schema.json->accuracy->tooltip
+msgid ""
+"Higher accuracy makes the model weigh several candidate texts before it "
+"decides, which can improve punctuation and word choice but makes "
+"transcribing slower."
+msgstr ""
+
+#. settings-schema.json->use-gpu->description
+msgid "Use the GPU"
+msgstr ""
+
+#. settings-schema.json->use-gpu->tooltip
+msgid ""
+"Transcribes on the graphics card instead of the processor, which is much "
+"faster. Shown only because the installed whisper.cpp can use one."
+msgstr ""
+
+#. settings-schema.json->threads->description
+msgid "Processor threads"
+msgstr ""
+
+#. settings-schema.json->threads->options
+#. settings-schema.json->language->options
+msgid "Automatic"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "1"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "2"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "4"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "6"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "8"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "12"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "16"
+msgstr ""
+
+#. settings-schema.json->threads->tooltip
+msgid ""
+"Automatic uses about 80 % of the processor cores. Choose fewer threads if "
+"dictating slows down other programs too much."
+msgstr ""
+
+#. settings-schema.json->keep-model->description
+msgid "Keep the model loaded after dictating"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "No, load it for every dictation"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "For 5 minutes"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "For 15 minutes"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "For 30 minutes"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "For 1 hour"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "For 4 hours"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "Always"
+msgstr ""
+
+#. settings-schema.json->keep-model->tooltip
+msgid ""
+"While the model is loaded, a dictation is transcribed at once. Loading it "
+"takes a few seconds and the loaded model uses memory."
+msgstr ""
+
+#. settings-schema.json->language->description
+msgid "Dictation language"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Afrikaans"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Albanian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Amharic"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Arabic"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Armenian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Assamese"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Azerbaijani"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Bashkir"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Basque"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Belarusian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Bengali"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Bosnian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Breton"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Bulgarian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Burmese"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Catalan"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Chinese"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Croatian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Czech"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Danish"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Dutch"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "English"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Estonian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Faroese"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Finnish"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "French"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Galician"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Georgian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "German"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Greek"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Gujarati"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Haitian Creole"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Hausa"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Hawaiian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Hebrew"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Hindi"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Hungarian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Icelandic"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Indonesian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Italian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Japanese"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Javanese"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Kannada"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Kazakh"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Khmer"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Korean"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Lao"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Latin"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Latvian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Lingala"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Lithuanian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Luxembourgish"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Macedonian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Malagasy"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Malay"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Malayalam"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Maltese"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Maori"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Marathi"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Mongolian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Nepali"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Norwegian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Norwegian Nynorsk"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Occitan"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Pashto"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Persian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Polish"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Portuguese"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Punjabi"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Romanian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Russian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Sanskrit"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Serbian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Shona"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Sindhi"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Sinhala"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Slovak"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Slovenian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Somali"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Spanish"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Sundanese"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Swahili"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Swedish"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Tagalog"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Tajik"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Tamil"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Tatar"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Telugu"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Thai"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Tibetan"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Turkish"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Turkmen"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Ukrainian"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Urdu"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Uzbek"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Vietnamese"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Welsh"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Yiddish"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Yoruba"
+msgstr ""
+
+#. settings-schema.json->language->tooltip
+msgid ""
+"Automatic detects the spoken language. Choosing it makes recognition faster "
+"and more reliable."
+msgstr ""
+
+#. settings-schema.json->terms->description
+msgid "Comma-separated list of words to spell correctly"
+msgstr ""
+
+#. settings-schema.json->terms->tooltip
+msgid ""
+"Whisper often misspells names and technical terms. Enter them here as they "
+"should be written, for example: Linux Mint, Cinnamon, Kubernetes. Whisper "
+"then spells them this way more often, but it cannot be forced."
+msgstr ""
+
+#. settings-schema.json->sound-settings->description
+msgid "Microphone settings…"
+msgstr ""
+
+#. settings-schema.json->sound-settings->tooltip
+msgid ""
+"Dictation uses the system's microphone. This opens the Input page of the "
+"Cinnamon sound settings, where you choose the microphone and set its volume. "
+"Speak as you would when dictating: the input level should move well into its "
+"right half."
+msgstr ""
+
+#. settings-schema.json->max-seconds->units
+msgid "seconds"
+msgstr ""
+
+#. settings-schema.json->max-seconds->description
+msgid "Maximum recording length"
+msgstr ""
+
+#. settings-schema.json->insert-mode->description
+msgid "Insert the text by"
+msgstr ""
+
+#. settings-schema.json->insert-mode->options
+msgid "Pasting (recommended)"
+msgstr ""
+
+#. settings-schema.json->insert-mode->options
+msgid "Typing it (xdotool or wtype)"
+msgstr ""
+
+#. settings-schema.json->insert-mode->options
+msgid "Only copying it to the clipboard"
+msgstr ""
+
+#. settings-schema.json->insert-mode->tooltip
+msgid ""
+"The text goes to the window that has the focus when the transcription is "
+"ready. Pasting works in most terminals as well."
+msgstr ""
+
+#. settings-schema.json->space-before->description
+msgid "Add a space before the text"
+msgstr ""
+
+#. settings-schema.json->restore-clipboard->description
+msgid "Restore the clipboard after pasting"
+msgstr ""
+
+#. settings-schema.json->notify-text->description
+msgid "Show the dictated text in a notification"
+msgstr ""
+
+#. settings-schema.json->show-timer->description
+msgid "Show the recording time in the panel"
+msgstr ""
+
+#. settings-schema.json->play-sounds->description
+msgid "Play a short sound when recording starts and stops"
+msgstr ""
+
+#. settings-schema.json->play-sounds->tooltip
+msgid ""
+"Start speaking after the first sound: it plays just before the microphone "
+"opens, so it is not recorded."
+msgstr ""
+
+#. settings-schema.json->sound-volume->description
+msgid "Volume of these sounds"
+msgstr ""
+
+#. settings-schema.json->sound-volume->tooltip
+msgid ""
+"Sets how loud the start and stop sounds are, relative to the system volume "
+"of system sounds."
+msgstr ""
+
+#. settings-schema.json->sound-volume-settings->description
+msgid "System sound volume…"
+msgstr ""
+
+#. settings-schema.json->sound-volume-settings->tooltip
+msgid ""
+"Opens the Sounds page of the Cinnamon sound settings. Its Sounds Volume sets "
+"the volume of all system sounds, which the start and stop sounds are part of."
+msgstr ""
+
+#. settings-schema.json->kb-dictate->description
+msgid "Start or stop dictation"
+msgstr ""
+
+#. settings-schema.json->kb-dictate->tooltip
+#. settings-schema.json->kb-dictate-enter->tooltip
+#. settings-schema.json->kb-cancel->tooltip
+msgid "The second field takes an optional alternative shortcut."
+msgstr ""
+
+#. settings-schema.json->kb-dictate-enter->description
+msgid "Stop dictation, insert and press Enter"
+msgstr ""

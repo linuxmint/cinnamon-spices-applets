@@ -1,0 +1,92 @@
+# Whisper Scribe
+
+Dictate into any window with [Whisper](https://github.com/openai/whisper).
+Inspired by the OpenCode plugin
+[opencode-voice-dictation](https://github.com/evious/opencode-voice-dictation),
+brought to the whole Cinnamon desktop.
+
+## Features
+
+**Dictation**
+
+- **whisper.cpp, local and offline**: runs on the CPU, no graphics card needed (a graphics
+  card can be used if whisper.cpp supports it), and the audio never leaves your computer. It uses the `whisper.cpp` package
+  of your distribution.
+- **Setup status**: the *Status* section of the settings checks the setup by
+  itself and offers what is missing right there: installing whisper.cpp or
+  downloading the selected model. Downloads show their progress, can be
+  cancelled and are verified against their SHA-256 checksum.
+- **Models**: `tiny-q5_1` (32 MB), `base-q5_1` (60 MB, the default),
+  `small-q5_1` (190 MB), `medium-q5_0` (539 MB) and `large-v3-turbo-q5_0` (574 MB),
+  chosen in the settings.
+- **The model stays loaded** between dictations (a local `whisper-server` on
+  127.0.0.1), so transcription starts at once. You choose how long it stays
+  loaded after a dictation: not at all, 5 minutes to 4 hours, or always.
+- **99 dictation languages** or automatic detection. The menu offers your
+  recently used languages for quick switching.
+- **Names and terms**: words Whisper should spell correctly, such as names or
+  technical terms (comma-separated). Whisper then uses these spellings more often.
+- **Threads**: automatic (about 80 % of the CPUs, max. 16) or a fixed number.
+- **Graphics card**: if the installed whisper.cpp was built with graphics card
+  support (the applet tests this), the option *Use the GPU* appears;
+  it is off by default.
+
+**Microphone and text**
+
+- Dictation uses the system's microphone. "Microphone settings…" opens the
+  Cinnamon sound settings to choose it and check its level and volume. A
+  maximum recording length can be set.
+- A short rising sound marks the start of a recording, a falling one its end
+  (can be switched off). The start sound ends before the microphone opens.
+- The text goes to the focused window: pasted (the default; Ctrl+Shift+V in
+  terminals, which the applet recognises by itself, Ctrl+V elsewhere; the
+  clipboard is restored afterwards), typed (xdotool/wtype) or only copied.
+  "Stop, insert and press Enter" sends a prompt right away.
+- A failed recording can be retried from the menu. While recording, the panel
+  icon turns red.
+
+**Panel icon and keyboard shortcuts**: a click on the icon starts/stops
+dictation, a right click opens the menu. `Super+H` (configurable) starts/stops
+dictation as well. Shortcuts for "stop, insert and press Enter" and "cancel" can
+be assigned.
+
+## Requirements
+
+- A recording program: `pw-record` (PipeWire) or `parecord` (PulseAudio); Linux Mint
+  ships both.
+- The `whisper.cpp` package, available from Ubuntu 26.04 and the Linux Mint
+  releases based on it.
+- Model downloads: `curl` or `wget` (both are installed by default on Linux Mint).
+- Typing mode: `xdotool` (X11) or `wtype` (Wayland).
+
+The *Status* section of the settings shows what is installed and what is missing.
+
+## Privacy
+
+- Recordings are processed locally and deleted afterwards (only the most
+  recent failed recording is kept for "Retry").
+- Models are downloaded from Hugging Face (`ggerganov/whisper.cpp`) only when you
+  ask for them.
+
+Files: models in `~/.local/share/whisper-scribe@Hafer-Nil/`,
+temporary audio in `~/.cache/whisper-scribe@Hafer-Nil/`.
+
+## Contributing
+
+Notes on how the applet is built and why, for anyone who wants to change it:
+[DESIGN.md](DESIGN.md).
+
+## License and credits
+
+This applet is licensed under the GPL-3.0.
+
+The Whisper models are published by OpenAI under the MIT License. The applet
+downloads their whisper.cpp versions from
+[ggerganov/whisper.cpp on Hugging Face](https://huggingface.co/ggerganov/whisper.cpp),
+which are MIT-licensed as well.
+
+The idea and the feature set follow
+[opencode-voice-dictation](https://github.com/evious/opencode-voice-dictation)
+by Fran Carlos. The list of dictation languages and the vocabulary prompt are
+adapted from that project, which is licensed under the MIT License; its license
+text is included as `LICENSE-opencode-voice-dictation` in the applet folder.
