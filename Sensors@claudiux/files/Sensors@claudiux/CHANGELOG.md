@@ -1,3 +1,7 @@
+### v5.12.0~20261206
+  * Use Cinnamon.find_program_in_path() when available.
+  * Add "Restart this applet" option in menu.
+
 ### v5.11.11~20261121
   * Fix empty sensor values with Cinnamon 6.8: Cinnamon.find_program_in_path is asynchronous (callback-based), it is now used accordingly, falling back to GLib.find_program_in_path on older versions.
 
