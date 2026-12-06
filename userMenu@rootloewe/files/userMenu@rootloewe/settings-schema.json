@@ -1,0 +1,47 @@
+{
+    "show-user-name": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Display user name on panel"
+    },
+    "show-user-avatar": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Display the user image on the panel"
+    },
+    "use-custom-icon": {
+        "type": "switch",
+        "default": false,
+        "description": "Use a custom icon and label"
+    },
+    "custom-icon": {
+        "type": "iconfilechooser",
+        "default": "",
+        "description": "Symbol",
+        "dependency": "use-custom-icon"
+    },
+    "custom-label": {
+        "type": "entry",
+        "default": "",
+        "description": "Label",
+        "dependency": "use-custom-icon"
+    },
+    "menu-icon-size": {
+        "type": "spinbutton",
+        "default": 32,
+        "min": 16,
+        "max": 96,
+        "step": 1,
+        "units": "px",
+        "description": "Icon size"
+    },
+    "menu-item-icon-size": {
+        "type": "spinbutton",
+        "default": 16,
+        "min": 8,
+        "max": 48,
+        "step": 1,
+        "units": "px",
+        "description": "Applications icon size"
+    }
+}
