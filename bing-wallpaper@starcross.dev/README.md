@@ -78,9 +78,7 @@ again) or **Random**.
 
 <img src="docs/h-settings.svg" alt="Settings" width="100%">
 
-<table><tr>
-<td width="50%" valign="top"><img src="docs/settings.webp" alt="The applet's settings page" width="100%"></td>
-<td valign="top">
+<div align="center"><img src="docs/settings.webp" alt="The applet's settings page" width="70%"></div>
 
 Right-click the applet → **Configure**.
 
@@ -95,8 +93,6 @@ Right-click the applet → **Configure**.
 | Picture size: UHD or 1920 × 1080 | UHD |
 | Keep pictures for … days (0 keeps all) | 30 |
 
-</td>
-</tr></table>
 
 <img src="docs/h-install.svg" alt="Install" width="100%">
 
