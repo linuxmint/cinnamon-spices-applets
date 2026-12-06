@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-05 20:11+0100\n"
-"PO-Revision-Date: 2026-11-26 15:56-0300\n"
+"PO-Revision-Date: 2026-12-05 22:09-0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -274,9 +274,8 @@ msgid "Lock On Suspend"
 msgstr "Bloquear al suspender"
 
 #. 6.4->settings-schema.json->showPowerOff->description
-#, fuzzy
 msgid "Show the Shut Down option"
-msgstr "Mostrar la opción Suspender"
+msgstr "Mostrar la opción Apagar"
 
 #. 6.4->settings-schema.json->screenOffUsesXset->description
 msgid "Use the hardware method to turn On/Off the screen"
@@ -328,9 +327,8 @@ msgid "Separator after Restart"
 msgstr "Separador tras Reiniciar"
 
 #. 6.4->settings-schema.json->sepPowerOff->description
-#, fuzzy
 msgid "Separator after Shut Down"
-msgstr "Separador tras Suspender"
+msgstr "Separador tras Apagar"
 
 #. 6.4->settings-schema.json->dontShowShortcutsInMenu->description
 msgid "Do not show any shortcut in the menu"
@@ -349,9 +347,8 @@ msgid "Turn screen On/Off with Lock feature"
 msgstr "Encender/apagar la pantalla con función de bloqueo"
 
 #. 6.4->settings-schema.json->mkShutdown->description
-#, fuzzy
 msgid "Key to select Shut Down"
-msgstr "Tecla para seleccionar Suspender"
+msgstr "Tecla para seleccionar Apagar"
 
 #. 6.4->settings-schema.json->mkShutdown->tooltip
 msgid "Single key. Default is U"
