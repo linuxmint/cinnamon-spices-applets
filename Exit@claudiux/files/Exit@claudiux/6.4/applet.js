@@ -144,7 +144,7 @@ var ExitPopupMenu = class ExitPopupMenu extends Applet.AppletPopupMenu {
             this.close(true);
             //~ Main.soundManager.play('logout'); // Doesn't work.
             play_logout_sound();
-            let _to = Util.setTimeout(() => {
+            let _to = setTimeout(() => {
                 Util.clearTimeout(_to);
                 Util.spawn_async(["systemctl", "poweroff"]);
             }, 2000);
@@ -156,7 +156,7 @@ var ExitPopupMenu = class ExitPopupMenu extends Applet.AppletPopupMenu {
         {
             this.close(true);
             play_logout_sound();
-            let _to = Util.setTimeout(() => {
+            let _to = setTimeout(() => {
                 Util.clearTimeout(_to);
                 Util.spawn_async(["systemctl", "reboot"]);
             }, 2000);
@@ -167,7 +167,7 @@ var ExitPopupMenu = class ExitPopupMenu extends Applet.AppletPopupMenu {
         {
             this.close(true);
             play_logout_sound();
-            let _to = Util.setTimeout(() => {
+            let _to = setTimeout(() => {
                 Util.clearTimeout(_to);
                 Util.spawn_async(["systemctl", "suspend"]);
             }, 2000);
@@ -309,22 +309,20 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
         if (this.screenOffUsesXset) {
             Util.spawnCommandLine(SCRIPTS_DIR + "/mice.sh enable");
             Util.spawnCommandLine('xset dpms force on');
-        } else {
-            //~ if (this.brightness && this.activeMonitor) {
-                //~ Util.spawnCommandLineAsync(`xrandr --output ${this.activeMonitor} --brightness ${this.brightness}`);
-            //~ }
-            if (this.allMonitors.length > 0 && this.allBrightness.length > 0) {
-                for (let i in this.allMonitors) {
-                    let [activeMonitor, brightness] = [this.allMonitors[i], this.allBrightness[i]];
-                    Util.spawnCommandLineAsync(`xrandr --output ${activeMonitor} --brightness ${brightness}`);
-                }
+        }
+        if (this.allMonitors.length > 0 && this.allBrightness.length > 0) {
+            for (let i in this.allMonitors) {
+                let [activeMonitor, brightness] = [this.allMonitors[i], this.allBrightness[i]];
+                Util.spawn_async([`xrandr`, `--output`, `${activeMonitor}`, `--brightness`, `${brightness}`]);
             }
         }
         this.screenStatus = "on";
 
         if (this.locking === true) {
-            Util.spawnCommandLineAsync("cinnamon-screensaver-command -a -l");
+            Util.spawn_async(["cinnamon-screensaver-command", "--activate", "--lock"]);
             this.locking = false;
+        } else {
+            Util.spawn_async(["cinnamon-screensaver-command", "--deactivate"]);
         }
     }
 
@@ -337,14 +335,33 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
         [this.mouseX, this.mouseY, ] = global.get_pointer();
         this.mouseMovesId = timeout_add_seconds(this.mouseDeactivationDuration, () => { this._checkMouseMoves(); return this.mouseMovesId != null; });
         if (this.screenOffUsesXset) {
+            Util.spawnCommandLineAsyncIO(SCRIPTS_DIR + "/get-monitors-info.sh", (stdout, stderr, exitCode) => {
+                if (exitCode === 0) {
+                    this.allMonitors = [];
+                    this.allBrightness = [];
+                    let couples = stdout.split(" ");
+                    for (let couple of couples) {
+                        let [activeMonitor, brightness] = couple.split(",");
+                        this.allMonitors.push(activeMonitor);
+                        this.allBrightness.push(brightness);
+                    }
+                }
+            });
             // Using xset (hardware method)
             let duration = Math.trunc(1000 * this.mouseDeactivationDuration);
-            Util.spawnCommandLine(SCRIPTS_DIR + "/mice.sh disable");
-            Util.spawnCommandLine('xset dpms force off');
+            //~ Util.spawnCommandLine(SCRIPTS_DIR + "/mice.sh disable");
+            Util.spawn_async([SCRIPTS_DIR + "/mice.sh", "disable"]);
+            //~ Util.spawnCommandLine('xset dpms force off');
+            let _si = setInterval(() => {
+                Util.spawn_async(["xset", "dpms", "force", "off"]);
+                if (this.screenStatus === "on") clearInterval(_si);
+            }, 3000);
+            Util.spawn_async(["xset", "dpms", "force", "off"]);
             let _to = setTimeout(
                 () => {
                     clearTimeout(_to);
-                    Util.spawnCommandLine(SCRIPTS_DIR + "/mice.sh enable");
+                    //~ Util.spawnCommandLine(SCRIPTS_DIR + "/mice.sh enable");
+                    Util.spawn_async([SCRIPTS_DIR + "/mice.sh", "enable"]);
                 },
                 duration
             );
@@ -566,7 +583,7 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                     this.menu.close();
                     Util.spawnCommandLine(UNBLOCK_SCRIPT);
                     if (this.lockOnSuspend)
-                        launcher.spawnv(["cinnamon-screensaver-command", "-l"]);
+                        launcher.spawnv(["cinnamon-screensaver-command", "--lock"]);
                     launcher.spawnv(["systemctl", "suspend"]);
                 });
             } else {
@@ -631,7 +648,7 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                     this.menu.close();
                     Util.spawnCommandLine(UNBLOCK_SCRIPT);
                     play_logout_sound();
-                    let _to = Util.setTimeout(() => {
+                    let _to = setTimeout(() => {
                         Util.clearTimeout(_to);
                         launcher.spawnv(["systemctl", "reboot"]);
                     }, 2000);
@@ -662,7 +679,7 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                     this.screensaver_inhibitor.uninhibit_screensaver();
                     //~ Main.soundManager.play('logout');
                     play_logout_sound();
-                    let _to = Util.setTimeout(() => {
+                    let _to = setTimeout(() => {
                         Util.clearTimeout(_to);
                         launcher.spawnv(["systemctl", "poweroff"]);
                     }, 2000);
