@@ -713,7 +713,6 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
             net: this.showNet, disk: this.showDisk, gpu: this.showGpu
         }[metric];
         if (shown) return true;
-        if (metric === 'temp') return this._menuOpen; // The sensor search is the one costly read
         if (metric === 'gpu') return this._menuOpen && this.menuDetails;
         return this.menuDetails || this.showTooltip;
     }
@@ -840,7 +839,16 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         if (net !== null) this._parseNet(net, now, d);
         if (disk !== null) this._parseDisk(disk, now, d);
         if (load !== null) d.load = load.trim().split(/\s+/).slice(0, 3).join(' ');
-        if (this._wanted('temp')) d.temp = this._getTempData();
+        if (this.showTemp) {
+            d.temp = this._getTempData();
+        } else if (this._menuOpen) {
+            // Shown only in the menu: read it now and then, the sensor search can be slow
+            if (now - (this._menuTempTime || 0) >= 5 * 1000 * 1000) {
+                this._menuTempTime = now;
+                this._menuTemp = this._getTempData();
+            }
+            d.temp = this._menuTemp;
+        }
 
         if (wantGpu) {
             if (gpu && gpu[0] !== null) {
@@ -1021,15 +1029,23 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
             const from = this._levels[key] ? this._level(key) : targets[key];
             this._levels[key] = { from, to: targets[key] };
         }
-        if (!this.animate || this.animationDuration <= 0) {
+        // Nothing on screen moves: no frames at all
+        const panelGraphs = this.panelGraphStyle > 0 && this._panelAreas.some(a => a.get_parent() && a.get_parent().visible);
+        if (!this.animate || this.animationDuration <= 0 || (!panelGraphs && !this._menuOpen)) {
             this._animProgress = 1;
             this._repaintAll();
             return;
         }
         this._animStart = GLib.get_monotonic_time();
         this._animProgress = 0;
+        if (this._animId && this._animFast !== this._menuOpen) {
+            GLib.source_remove(this._animId);
+            this._animId = 0;
+        }
         if (!this._animId) {
-            this._animId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 16, () => {
+            // The small panel graphs move at 30 frames per second, the larger ones in the open menu at 60
+            this._animFast = this._menuOpen;
+            this._animId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, this._menuOpen ? 16 : 33, () => {
                 const p = (GLib.get_monotonic_time() - this._animStart) / (this.animationDuration * 1000);
                 this._animProgress = Math.min(1, p);
                 this._repaintAll();
@@ -1428,7 +1444,8 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         this._updateDetails();
         this._repaintAll();
         if (this._data && this._data.temp <= 0 && !this.showTemp) {
-            this._data.temp = this._getTempData();
+            this._menuTempTime = GLib.get_monotonic_time();
+            this._menuTemp = this._data.temp = this._getTempData();
             this._updateDetails();
         }
     }
@@ -2301,7 +2318,7 @@ class CombinedMonitorApplet extends Applet.TextIconApplet {
         if (colorsEnabled && col) style += ` color: ${col};`;
         if (style !== actor._cm_style) {
             actor._cm_style = style;
-            try { valueLabel.style = style; } catch (e) {}
+            try { valueLabel.style = style || null; } catch (e) {} // "" makes St log a CSS parser error
         }
         
         // 4. Visibility of the entire actor (finalized in _applyOrderToBox)
