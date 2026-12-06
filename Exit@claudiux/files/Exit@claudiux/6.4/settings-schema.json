@@ -167,7 +167,7 @@
   "showPowerOff": {
     "type": "switch",
     "default": true,
-    "description": "Show the Power Off option"
+    "description": "Show the Shut Down option"
   },
   "labelOthers": {
     "type": "label",
@@ -278,7 +278,7 @@
   "sepPowerOff": {
     "type": "switch",
     "default": false,
-    "description": "Separator after Power Off"
+    "description": "Separator after Shut Down"
   },
   "dontShowShortcutsInMenu": {
     "type": "switch",
@@ -305,7 +305,7 @@
     "default": "U",
     "width": 1,
     "expand-width": false,
-    "description": "Key to select Power Off",
+    "description": "Key to select Shut Down",
     "tooltip": "Single key. Default is U",
     "dependency": "showPowerOff"
   },

@@ -43,6 +43,8 @@ const SCRIPTS_DIR = GLib.get_home_dir()+"/.local/share/cinnamon/applets/"+UUID+"
 const CANSHUTDOWN_SCRIPT = SCRIPTS_DIR+"/can-shutdown.sh";
 const UNBLOCK_SCRIPT = SCRIPTS_DIR+"/unblock.sh";
 
+var RTL = St.Widget.get_default_direction() == St.TextDirection.RTL;
+
 // l10n/translation support
 function _(str) {
     Gettext.bindtextdomain(UUID, GLib.get_home_dir() + "/.local/share/locale");
@@ -194,7 +196,8 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
         this._screenSaverProxy = new ScreenSaver.ScreenSaverProxy();
         this.screensaver_inhibitor = new ScreensaverInhibitor.ScreensaverInhibitor(this);
 
-        this.set_applet_icon_symbolic_name("system-shutdown");
+        //~ this.set_applet_icon_symbolic_name("system-shutdown");
+        this.set_applet_icon_symbolic_name("xsi-shutdown-symbolic");
         this.set_applet_tooltip(_(metadata.name));
 
         this.allMonitors = [];
@@ -415,9 +418,10 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
 
             if (this.showScreenOff) {
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off"), "preferences-desktop-screensaver-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off"), "preferences-desktop-screensaver-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off"), "xsi-screensaver-symbolic", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off") + "\n" + this.kbWakeUpMonitor.split("::")[0], "preferences-desktop-screensaver-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off") + "\n" + this.kbWakeUpMonitor.split("::")[0], "xsi-screensaver-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     if (this.screenStatus == undefined || this.screenStatus == "on")
@@ -429,9 +433,11 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                 if (this.sepScreenOnOff) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature"), "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature"), "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature"), "xsi-dialog-password-symbolic", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature") + "\n" + this.kbWakeUpMonitorWithLock.split("::")[0], "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature") + "\n" + this.kbWakeUpMonitorWithLock.split("::")[0], "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature") + "\n" + this.kbWakeUpMonitorWithLock.split("::")[0], "xsi-dialog-password-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     if (this.screenStatus == undefined || this.screenStatus == "on")
@@ -444,7 +450,8 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
             }
 
             if (allow_lock_screen && this.showLockscreen) {
-                item = new PopupMenu.PopupIconMenuItem(_("Lock Screen"), "system-lock-screen-symbolic", St.IconType.SYMBOLIC);
+                //~ item = new PopupMenu.PopupIconMenuItem(_("Lock Screen"), "system-lock-screen-symbolic", St.IconType.SYMBOLIC);
+                item = new PopupMenu.PopupIconMenuItem(_("Lock Screen"), "xsi-lock-screen-symbolic", St.IconType.SYMBOLIC);
                 item.connect('activate', () => {
                     let screensaver_settings = new Gio.Settings({ schema_id: "org.cinnamon.desktop.screensaver" });
                     let screensaver_dialog = Gio.file_new_for_path("/usr/bin/cinnamon-screensaver-command");
@@ -469,7 +476,8 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                 if (this.can_shutdown) {
                     if (GLib.getenv("XDG_SEAT_PATH")) {
                         // LightDM
-                        item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        //~ item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "xsi-switch-user-symbolic", St.IconType.SYMBOLIC);
                         item.connect('activate', () => {
                             this.menu.close();
                             Util.spawnCommandLine(UNBLOCK_SCRIPT);
@@ -479,7 +487,11 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                     }
                     else if (GLib.file_test("/usr/bin/mdmflexiserver", GLib.FileTest.EXISTS)) {
                         // MDM
-                        item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        //~ item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        if (RTL === true)
+                            item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "xsi-switch-user-symbolic-rtl", St.IconType.SYMBOLIC);
+                        else
+                            item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "xsi-switch-user-symbolic", St.IconType.SYMBOLIC);
                         item.connect('activate', () => {
                             this.menu.close();
                             Util.spawnCommandLine(UNBLOCK_SCRIPT);
@@ -488,7 +500,8 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                     }
                     else if (GLib.file_test("/usr/bin/gdmflexiserver", GLib.FileTest.EXISTS)) {
                         // GDM
-                        item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        //~ item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "xsi-switch-user-symbolic", St.IconType.SYMBOLIC);
                         item.connect('activate', () => {
                             this.menu.close();
                             Util.spawnCommandLine(UNBLOCK_SCRIPT);
@@ -514,7 +527,11 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
 
         if (allow_log_out && this.showLogout) {
             if (this.can_shutdown) {
-                item = new PopupMenu.PopupIconMenuItem(_("Log Out"), "system-log-out-symbolic", St.IconType.SYMBOLIC);
+                //~ item = new PopupMenu.PopupIconMenuItem(_("Log Out"), "system-log-out-symbolic", St.IconType.SYMBOLIC);
+                if (RTL === true)
+                    item = new PopupMenu.PopupIconMenuItem(_("Log Out"), "xsi-log-out-symbolic-rtl", St.IconType.SYMBOLIC);
+                else
+                    item = new PopupMenu.PopupIconMenuItem(_("Log Out"), "xsi-log-out-symbolic", St.IconType.SYMBOLIC);
                 item.connect('activate', () => {
                     this.menu.close();
                     Util.spawnCommandLine(UNBLOCK_SCRIPT);
@@ -538,10 +555,12 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
             if (this.can_shutdown) {
                 if (this.dontShowShortcutsInMenu) {
                     //~ item = new PopupMenu.PopupIconMenuItem(_("Suspend"), "system-suspend", St.IconType.SYMBOLIC);
-                    item = new PopupMenu.PopupIconMenuItem(_("Suspend"), "weather-clear-night-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Suspend"), "weather-clear-night-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Suspend"), "xsi-weather-clear-night-symbolic", St.IconType.SYMBOLIC);
                 } else {
                     //~ item = new PopupMenu.PopupIconMenuItem(_("Suspend") + "   [" + this.mkSuspend + "]", "system-suspend", St.IconType.SYMBOLIC);
-                    item = new PopupMenu.PopupIconMenuItem(_("Suspend") + "   [" + this.mkSuspend + "]", "weather-clear-night-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Suspend") + "   [" + this.mkSuspend + "]", "weather-clear-night-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Suspend") + "   [" + this.mkSuspend + "]", "xsi-weather-clear-night-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     this.menu.close();
@@ -602,9 +621,11 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
         if (this.showRestart) {
             if (this.can_shutdown) {
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Restart"), "view-refresh", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Restart"), "view-refresh", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Restart"), "xsi-view-refresh-symbolic", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Restart") + "   [" + this.mkRestart + "]", "view-refresh", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Restart") + "   [" + this.mkRestart + "]", "view-refresh", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Restart") + "   [" + this.mkRestart + "]", "xsi-view-refresh-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     this.menu.close();
@@ -629,9 +650,11 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
         if (this.showPowerOff) {
             if (this.can_shutdown) {
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Power Off"), "system-shutdown-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Shut Down"), "system-shutdown-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Shut Down"), "xsi-shutdown-symbolic", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Power Off") + "   [" + this.mkShutdown + "]", "system-shutdown-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Shut Down") + "   [" + this.mkShutdown + "]", "system-shutdown-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Shut Down") + "   [" + this.mkShutdown + "]", "xsi-shutdown-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     this.menu.close();
@@ -646,7 +669,7 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                 });
                 this.menu.addMenuItem(item);
             } else {
-                item = new PopupMenu.PopupIconMenuItem(_("Power Off"), "action-unavailable-symbolic", St.IconType.SYMBOLIC);
+                item = new PopupMenu.PopupIconMenuItem(_("Shut Down"), "action-unavailable-symbolic", St.IconType.SYMBOLIC);
                 item.connect('activate', () => {
                     this.menu.close();
                     launcher.spawnv(["notify-send", "--icon=mintupdate-installing", _("Performing automatic updates"), _("Please wait")]);
