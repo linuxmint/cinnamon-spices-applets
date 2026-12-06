@@ -5,7 +5,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: weather@mockturtl 3.6.9\n"
+"Project-Id-Version: weather@mockturtl 3.7.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-02-14 14:22+0000\n"
@@ -3168,4 +3168,62 @@ msgid ""
 "If your provider supports it, the UV index will be shown in the popup menu "
 "next to sunrise/sunset times. It will not show if the UV index is low risk "
 "(0-2)."
+msgstr ""
+
+#. 3.8/weather-applet.js:19347
+msgid "Rain likely from {time}"
+msgstr ""
+
+#. 3.8/weather-applet.js:19349
+msgid "Snow likely from {time}"
+msgstr ""
+
+#. 3.8/weather-applet.js:19351
+msgid "Precipitation likely from {time}"
+msgstr ""
+
+#. 3.8/weather-applet.js:19357
+msgid "Rain until about {time}"
+msgstr ""
+
+#. 3.8/weather-applet.js:19359
+msgid "Snow until about {time}"
+msgstr ""
+
+#. 3.8/weather-applet.js:19361
+msgid "Precipitation until about {time}"
+msgstr ""
+
+#. 3.8/weather-applet.js:19367
+msgid "Rain for the next few hours"
+msgstr ""
+
+#. 3.8/weather-applet.js:19369
+msgid "Snow for the next few hours"
+msgstr ""
+
+#. 3.8/weather-applet.js:19371
+msgid "Precipitation for the next few hours"
+msgstr ""
+
+#. 3.8->settings-schema.json->precipOutlook->description
+msgid "Say when rain or snow is expected"
+msgstr ""
+
+#. 3.8->settings-schema.json->precipOutlook->tooltip
+msgid ""
+"Uses the hourly forecast to show a line like \"Rain likely from 15:00\" in "
+"the popup menu. Minutely precipitation from the provider is shown instead "
+"when it is available."
+msgstr ""
+
+#. 3.8->settings-schema.json->showForecastWind->description
+msgid "Display wind for daily forecasts"
+msgstr ""
+
+#. 3.8->settings-schema.json->showForecastWind->tooltip
+msgid ""
+"Shows the strongest wind of each day with its direction, if your weather "
+"provider has it. Wind for every hour is always in the hourly forecast's "
+"tooltips."
 msgstr ""

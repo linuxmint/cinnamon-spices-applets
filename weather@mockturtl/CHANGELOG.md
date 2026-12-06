@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.7.0
+
+* Resolves [weather@mockturtl - Missing wind in forcasts "FEATURE REQUEST" #4992](https://github.com/linuxmint/cinnamon-spices-applets/issues/4992): daily forecasts can show the strongest wind of the day (new option "Display wind for daily forecasts", off by default) and the hourly tooltips show the wind of each hour. Open-Meteo, OpenWeatherMap, MET Norway and DMI.
+* New line under the current condition that says when rain or snow is expected in the next 12 hours, made from the hourly forecast ("Rain likely from 15:00 (70%)"). Minutely data from the provider is still preferred. New option "Say when rain or snow is expected", on by default.
+* Fixes [Hourly forecast temperature graph does not update per location #6705](https://github.com/linuxmint/cinnamon-spices-applets/issues/6705): the graph is redrawn whenever new data is displayed.
+* Hourly forecast opens, closes and scrolls with eased motion; the hourly tooltip is shown for the whole hour column, not just the icon.
+* README with demos.
+
 ## 3.6.9
 
 * Fixes [Unit label kph should be km/h (SI unit) #8036](https://github.com/linuxmint/cinnamon-spices-applets/issues/8036)

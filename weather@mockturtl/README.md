@@ -1,19 +1,126 @@
-# cinnamon-weather
+<div align="center">
+
+<img src="docs/banner.svg" alt="Weather: forecasts on your Cinnamon panel, with an hourly graph, wind and a rain outlook" width="100%">
+
+<img src="docs/t-cinnamon.svg" alt="Cinnamon 3.8 to 6" height="28">&nbsp;
+<img src="docs/t-providers.svg" alt="15 weather providers" height="28">&nbsp;
+<img src="docs/t-nokey.svg" alt="Works without an API key" height="28">&nbsp;
+<img src="docs/t-themes.svg" alt="Light and dark themes" height="28">
+
+**The weather where you are, on your Cinnamon panel.** Click it for today, the next days and an hour-by-hour
+graph. Open-Meteo works out of the box, no API key needed, and 14 more providers are one setting away.
 
 Adaptation of Gnome Shell's [weather extension](https://github.com/simon04/gnome-shell-extension-weather) for the Cinnamon desktop.
+Uses [Semantic Versioning](http://semver.org/); the current version is in `metadata.json`.
 
-cinnamon-weather uses [Semantic Versioning](http://semver.org/).  For the current version number, see `metadata.json`.
+</div>
 
-## Versions
+<img src="docs/h-hourly.svg" alt="Hour by hour" width="100%">
 
-Versions are automatically selected based on you Cinnamon's version.
+<table><tr>
+<td width="58%" valign="top"><img src="docs/hourly.webp" alt="Opening the popup, unfolding the hourly forecast, scrolling through the hours, hovering an hour to see its wind, and jumping to tomorrow" width="100%"></td>
+<td valign="top">
 
-- [Cinnamon](https://github.com/linuxmint/Cinnamon) **3.0+ is End-of-Life, won't receive more updates**
-- [Cinnamon](https://github.com/linuxmint/Cinnamon) 3.8+ is the currently supported version.
+Click **⌄** at the bottom of the popup and the hourly forecast unfolds: a **temperature line** and **rain bars**
+with the chance and the amount for each hour.
 
-----
+**Scroll** to move through the hours. **Click a day** (Today, Tomorrow, …) to jump to its morning, click it
+again to fold the hours away.
 
-## Configuration
+**Point at an hour** to see its condition and its **wind**.
+
+Opening, closing and scrolling glide with eased motion when Cinnamon's effects are on.
+
+</td>
+</tr></table>
+
+<img src="docs/h-outlook.svg" alt="Rain on the way?" width="100%">
+
+<table><tr>
+<td valign="top">
+
+Under the current condition, one line tells you what the next 12 hours bring:
+
+- *Rain likely from 23:00 (70%)*
+- *Snow until about 14:00* when it is snowing now
+- nothing at all when it stays dry
+
+It is read from the hourly forecast, so it works with every provider that has one. Providers with minutely data
+(OpenWeatherMap OneCall, Pirate Weather, MET Norway in Norway) still show their own
+*Precipitation will start within 10 minutes*.
+
+Switch it off with **Configure → Weather → Say when rain or snow is expected**.
+
+</td>
+<td width="56%" valign="top"><img src="docs/popup.png" alt="The popup with the line Rain likely from 23:00 (70%) under the condition, and the wind under each day of the forecast" width="100%"></td>
+</tr></table>
+
+<img src="docs/h-wind.svg" alt="Wind in the forecast" width="100%">
+
+<table><tr>
+<td width="50%" valign="top"><img src="docs/tooltip.png" alt="The hourly forecast with a tooltip on one hour: Drizzle, Wind 3.7 km/h" width="100%"></td>
+<td valign="top">
+
+Each day of the forecast can show its **strongest wind** and where it blows to (↘ 8.1 km/h), or the compass
+direction it comes from (NW 8.1 km/h) with *Display wind direction as text*.
+
+Switch it on with **Configure → Presentation → Display wind for daily forecasts**.
+
+The **tooltip of every hour** shows its wind too.
+
+Wind in the forecast comes from Open-Meteo, OpenWeatherMap, MET Norway and DMI; the speed is in your wind unit
+(km/h, mph, m/s, knots or Beaufort).
+
+</td>
+</tr></table>
+
+<img src="docs/h-locations.svg" alt="Saved locations" width="100%">
+
+<table><tr>
+<td valign="top">
+
+Save the places you care about in **Configure → Location** and step through them with **‹ ›** next to the
+place name. Everything follows: the current weather, the days, the hours and the graph.
+
+The location is found by itself (from your IP address, or with GeoClue), or you type an address or
+coordinates.
+
+</td>
+<td width="58%" valign="top"><img src="docs/locations.webp" alt="Switching from Tokyo to Oslo to Wellington and back with the hourly forecast open; the temperature graph changes with each place" width="100%"></td>
+</tr></table>
+
+<img src="docs/h-features.svg" alt="What you get" width="100%">
+
+<table>
+<tr>
+<td width="33%" valign="top"><img src="docs/i-graph.svg" width="52" alt=""><br><b>Hourly graph</b><br>Temperature line, rain chance and amount, up to 168 hours if your provider has them.</td>
+<td width="33%" valign="top"><img src="docs/i-rain.svg" width="52" alt=""><br><b>Rain outlook</b><br>One line says when rain or snow starts or stops, or minute by minute where the provider can.</td>
+<td width="33%" valign="top"><img src="docs/i-wind.svg" width="52" alt=""><br><b>Wind ahead</b><br>Strongest wind of each day and the wind of every hour, in your unit.</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/i-pin.svg" width="52" alt=""><br><b>Your places</b><br>Automatic location, an address or coordinates, and saved places to switch between.</td>
+<td valign="top"><img src="docs/i-clock.svg" width="52" alt=""><br><b>Panel text your way</b><br>Write your own panel label and tooltip with values like <code>{t}{u}</code>, <code>{c}</code>, <code>{wind_speed}</code>.</td>
+<td valign="top"><img src="docs/i-globe.svg" width="52" alt=""><br><b>15 providers</b><br>Open-Meteo by default, no key needed; national services and keyed services when you want them.</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/i-bell.svg" width="52" alt=""><br><b>Alerts</b><br>Weather warnings from the providers that publish them, with their own window.</td>
+<td valign="top"><img src="docs/i-sliders.svg" width="52" alt=""><br><b>Units</b><br>°C or °F, km/h, mph, m/s, knots or Beaufort, hPa and more, or automatic from your locale.</td>
+<td valign="top"><img src="docs/i-sun.svg" width="52" alt=""><br><b>Sun and UV</b><br>Sunrise, sunset and the UV index, in the popup and for the panel text.</td>
+</tr>
+</table>
+
+<img src="docs/h-config.svg" alt="Configuration" width="100%">
+
+<div align="center"><img src="docs/settings.webp" alt="The applet's settings: switching the rain outlook off and on, then the daily wind and the wind direction as text, with the popup showing each change" width="80%"></div>
+
+Right-click the applet → **Configure**.
+
+New in this version:
+
+| Setting | Where | Default |
+| --- | --- | --- |
+| Say when rain or snow is expected | Weather | on |
+| Display wind for daily forecasts | Presentation | off |
 
 Right-click to access `cinnamon-settings` -> *Applets -> Configure*.
 
@@ -25,6 +132,8 @@ The applet obtains the location automatically. If the automatic location not ade
 - or an **Address** (it can be just a city and country, it is pretty flexible). After 3 seconds, the applet will replace the text that you entered with the full address it finds so you can verify if it's correct. You can also get your exact address to enter from [OpenStreetMap's Nominatim search](https://nominatim.openstreetmap.org/), the service the applet uses.
 
 You can also save locations what you entered manually and switch between them in the applet *(arrows will appear on both sides of the location in the applet if you have more than two saved)*.
+
+<img src="docs/h-providers.svg" alt="Weather providers" width="100%">
 
 ### Weather providers to choose from
 
@@ -247,6 +356,15 @@ The setting allows you to make the applet display basically anything in the form
 - `echo {{full_data}} > /tmp/weather_data` will save the full weather data to a file in `/tmp`.
 
 [Weather data structure you receive](https://github.com/linuxmint/cinnamon-spices-applets/blob/master/weather%40mockturtl/src/3_8/weather-data.ts)
+
+<img src="docs/h-more.svg" alt="Good to know" width="100%">
+
+## Versions
+
+Versions are automatically selected based on you Cinnamon's version.
+
+- [Cinnamon](https://github.com/linuxmint/Cinnamon) **3.0+ is End-of-Life, won't receive more updates**
+- [Cinnamon](https://github.com/linuxmint/Cinnamon) 3.8+ is the currently supported version.
 
 ## Future Plans
 
