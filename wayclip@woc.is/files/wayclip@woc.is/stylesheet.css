@@ -20,6 +20,8 @@
 .wayclip-brand { font-size: 0.85em; color: rgba(225, 225, 225, 0.45); padding-top: 3px; }
 .wayclip-settings-button { border-radius: 6px; padding: 6px; color: rgba(225, 225, 225, 0.7); }
 .wayclip-settings-button:hover { background-color: #303036; color: #ffffff; }
+.wayclip-privacy-on { background-color: rgba(197, 160, 124, 0.22); color: #c5a07c; }
+.wayclip-privacy-on:hover { background-color: rgba(197, 160, 124, 0.40); color: #ffffff; }
 .wayclip-hint { font-size: 0.85em; color: rgba(225, 225, 225, 0.55); }
 
 .wayclip-columns { spacing: 8px; }
@@ -39,22 +41,28 @@
 .wayclip-column-title { font-weight: bold; }
 .wayclip-column-sub { font-size: 0.85em; color: rgba(225, 225, 225, 0.55); padding: 0 6px 6px 6px; }
 
-.wayclip-list { spacing: 2px; }
+.wayclip-list { spacing: 0; }    /* rows carry their own space below (ROW_GAP) */
 .wayclip-scroll StScrollBar { padding: 2px; }
 
 .wayclip-row {
     border-radius: 6px;
-    padding: 6px 10px 6px 6px;
+    padding: 6px 10px;
     color: #e1e1e1;
 }
 .wayclip-row:hover { background-color: #303036; }
-.wayclip-row:focus { background-color: #3c3c44; }
+.wayclip-row:focus,
+.wayclip-row-selected { background-color: #3c3c44; }
 .wayclip-row-current { background-color: rgba(197, 160, 124, 0.22); }
 .wayclip-row-current:hover,
-.wayclip-row-current:focus { background-color: rgba(197, 160, 124, 0.34); }
+.wayclip-row-current:focus,
+.wayclip-row-current.wayclip-row-selected { background-color: rgba(197, 160, 124, 0.34); }
 .wayclip-row-box { spacing: 6px; }
-.wayclip-current-mark { color: #c5a07c; }
 .wayclip-other-mark { color: #c5a07c; }
+.wayclip-files-mark { spacing: 2px; color: #c5a07c; }
+.wayclip-clock { color: #c5a07c; width: 14px; height: 14px; }
+.wayclip-row-expired { color: rgba(225, 225, 225, 0.45); font-style: italic; }
+.wayclip-row-expired:hover { background-color: transparent; }
+.wayclip-expired-icon { color: rgba(225, 225, 225, 0.45); }
 
 .wayclip-qr-button { border-radius: 4px; padding: 3px 4px; color: #c5a07c; }
 .wayclip-qr-button:hover { background-color: rgba(197, 160, 124, 0.30); color: #ffffff; }
@@ -75,6 +83,27 @@
 
 .wayclip-view-button { border-radius: 4px; padding: 3px; color: rgba(225, 225, 225, 0.55); }
 .wayclip-view-button:hover { background-color: rgba(197, 160, 124, 0.30); color: #ffffff; }
+
+/* A match the row does not show: marked like the matches in the text. */
+.wayclip-button-match { background-color: #c5a07c; color: #222226; }
+.wayclip-button-match:hover { background-color: #d8b796; color: #222226; }
+
+.wayclip-search {
+    spacing: 8px;
+    padding: 4px 8px;
+    background-color: #303036;
+    border: 1px solid #c5a07c;
+    border-radius: 8px;
+}
+.wayclip-search-icon { color: #c5a07c; }
+.wayclip-search-entry {
+    color: #e1e1e1;
+    caret-color: #e1e1e1;
+    selection-background-color: rgba(197, 160, 124, 0.55);
+    selected-color: #ffffff;
+    padding: 2px 0;
+}
+.wayclip-search-entry StLabel.hint-text { color: rgba(225, 225, 225, 0.45); }
 
 .wayclip-viewer-scrim { background-color: rgba(0, 0, 0, 0.35); }
 .wayclip-viewer {
@@ -105,4 +134,36 @@
     background-color: rgba(255, 255, 255, 0.03);
     border-radius: 8px;
     padding: 8px;
+}
+
+/* Favorites: a tab at the right edge, and the panel that slides out over the
+   columns. The panel is opaque: the columns are under it. */
+.wayclip-favorites-tab {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 8px 0;
+    spacing: 4px;
+    color: #c5a07c;
+}
+.wayclip-favorites-tab:hover,
+.wayclip-favorites-tab-open { background-color: rgba(197, 160, 124, 0.16); }
+.wayclip-favorites-count { font-size: 0.8em; font-weight: bold; }
+.wayclip-favorites-match { background-color: #c5a07c; color: #222226; }
+.wayclip-favorites-flash { background-color: rgba(197, 160, 124, 0.45); color: #ffffff; }
+.wayclip-favorites {
+    background-color: #28282c;
+    border: 1px solid #3c3c44;
+    box-shadow: -4px 0 14px rgba(0, 0, 0, 0.55);
+}
+.wayclip-favorites.wayclip-column-drop {
+    background-color: #383434;
+    border: 1px solid #c5a07c;
+}
+
+/* Where a dragged entry will land: the rows move apart. */
+.wayclip-drop-gap {
+    border: 1px solid rgba(197, 160, 124, 0.70);
+    border-radius: 6px;
+    background-color: rgba(197, 160, 124, 0.12);
 }

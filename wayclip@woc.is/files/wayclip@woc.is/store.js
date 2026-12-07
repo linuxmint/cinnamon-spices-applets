@@ -3,7 +3,8 @@
 
 // On-disk history: <dir>/history.json (texts inline) plus one
 // <dir>/img-<sha1>.png per image. Directory 0700, files 0600, written
-// atomically (GIO writes a temporary file and renames it).
+// atomically (GIO writes a temporary file and renames it). Favorites are a
+// second store in the same folder: favorites.json and fav-<sha1>.png.
 //
 // Saving is debounced: each change re-arms one one-shot timer, so a burst of
 // changes costs one write.
@@ -11,8 +12,6 @@
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 
-const FILE_NAME = 'history.json';
-const IMAGE_RE = /^img-[0-9a-f]{40}\.png$/;
 const SAVE_DELAY_MS = 1500;
 const FORMAT_VERSION = 1;
 
@@ -33,10 +32,6 @@ function call(obj, method, ...args) {
     });
 }
 
-function imageName(entry) {
-    return `img-${entry.key.slice(2)}.png`;    // key is 'i:' + sha1
-}
-
 function isNotFound(e) {
     return e.matches && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND);
 }
@@ -46,9 +41,16 @@ var defaultDir = function () {
 };
 
 var HistoryStore = class HistoryStore {
-    // getState() returns { clipboard: [...], primary: [...] } when a save runs.
-    constructor(getState, log, logError) {
+    // getState() returns { <list>: [...] } for each of options.lists when a
+    // save runs. filesEntry(uris) builds a files entry (applet.js).
+    // options: fileName, imagePrefix, lists (the defaults are the history).
+    constructor(getState, log, logError, filesEntry, options = {}) {
+        this._fileName = options.fileName || 'history.json';
+        this._prefix = options.imagePrefix || 'img';
+        this._lists = options.lists || ['clipboard', 'primary'];
+        this._imageRe = new RegExp(`^${this._prefix}-[0-9a-f]{40}\\.png$`);
         this._getState = getState;
+        this._filesEntry = filesEntry;
         this._log = log;
         this._logError = logError;
         this.dir = null;
@@ -68,15 +70,30 @@ var HistoryStore = class HistoryStore {
         GLib.mkdir_with_parents(this.dir.get_path(), 0o700);
     }
 
-    // Returns { clipboard: [...], primary: [...] }, oldest-last as stored.
+    _imageName(entry) {
+        return `${this._prefix}-${entry.key.slice(2)}.png`;    // key is 'i:' + sha1
+    }
+
+    _emptyState() {
+        const state = {};
+        for (const k of this._lists)
+            state[k] = [];
+        return state;
+    }
+
+    _counts(state) {
+        return this._lists.map(k => state[k].length).join(' + ');
+    }
+
+    // Returns { <list>: [...] }, oldest-last as stored.
     async load() {
-        const state = { clipboard: [], primary: [] };
+        const state = this._emptyState();
         this._ensureDir();
         this._images = await this._scanImages(this.dir);
 
         let contents;
         try {
-            [, contents] = await call(this.dir.get_child(FILE_NAME), 'load_contents', null);
+            [, contents] = await call(this.dir.get_child(this._fileName), 'load_contents', null);
         } catch (e) {
             if (!isNotFound(e))
                 this._logError(`load: ${e.message}`);
@@ -87,18 +104,18 @@ var HistoryStore = class HistoryStore {
         try {
             data = JSON.parse(new TextDecoder('utf-8').decode(contents));
         } catch (e) {
-            this._logError(`load: ${FILE_NAME} is not valid JSON, starting empty`);
+            this._logError(`load: ${this._fileName} is not valid JSON, starting empty`);
             return state;
         }
 
-        for (const k of ['clipboard', 'primary']) {
+        for (const k of this._lists) {
             for (const item of data[k] || []) {
                 const entry = await this._loadEntry(item, k);
                 if (entry)
                     state[k].push(entry);
             }
         }
-        this._log(`load: ${state.clipboard.length} + ${state.primary.length} entries from ${this.dir.get_path()}`);
+        this._log(`load: ${this._counts(state)} entries from ${this.dir.get_path()}`);
         return state;
     }
 
@@ -106,14 +123,17 @@ var HistoryStore = class HistoryStore {
         const time = typeof item.time === 'number' ? item.time : 0;
         if (item.kind === 'text' && typeof item.text === 'string')
             return { kind: 'text', text: item.text, key: 't:' + item.text, origin, time };
-        if (item.kind === 'image' && typeof item.file === 'string' && IMAGE_RE.test(item.file)) {
+        if (item.kind === 'files' && Array.isArray(item.uris) && item.uris.length > 0 &&
+            item.uris.every(u => typeof u === 'string'))
+            return Object.assign(this._filesEntry(item.uris), { origin, time });
+        if (item.kind === 'image' && typeof item.file === 'string' && this._imageRe.test(item.file)) {
             try {
                 const [, contents] = await call(this.dir.get_child(item.file), 'load_contents', null);
                 return {
                     kind: 'image', mime: 'image/png', bytes: new GLib.Bytes(contents),
                     width: item.width || 0, height: item.height || 0,
                     qr: Array.isArray(item.qr) ? item.qr : null,
-                    key: 'i:' + item.file.slice(4, 44), origin, time,
+                    key: 'i:' + item.file.slice(this._prefix.length + 1, this._prefix.length + 41), origin, time,
                 };
             } catch (e) {
                 this._log(`load: image ${item.file} missing, skipped`);
@@ -132,7 +152,7 @@ var HistoryStore = class HistoryStore {
                 if (infos.length === 0)
                     break;
                 for (const info of infos) {
-                    if (IMAGE_RE.test(info.get_name()))
+                    if (this._imageRe.test(info.get_name()))
                         images.add(info.get_name());
                 }
             }
@@ -183,15 +203,21 @@ var HistoryStore = class HistoryStore {
             const dir = this.dir;
             this._ensureDir();
             const state = this._getState();
-            const data = { version: FORMAT_VERSION, clipboard: [], primary: [] };
+            const data = Object.assign({ version: FORMAT_VERSION }, this._emptyState());
             const wanted = new Set();
 
-            for (const k of ['clipboard', 'primary']) {
+            for (const k of this._lists) {
                 for (const e of state[k]) {
+                    // Sensitive entries and the notes of expired ones stay
+                    // in memory only.
+                    if (e.sensitive || e.kind === 'expired')
+                        continue;
                     if (e.kind === 'text') {
                         data[k].push({ kind: 'text', text: e.text, time: e.time });
+                    } else if (e.kind === 'files') {
+                        data[k].push({ kind: 'files', uris: e.uris, time: e.time });
                     } else {
-                        const file = imageName(e);
+                        const file = this._imageName(e);
                         wanted.add(file);
                         if (!this._images.has(file)) {
                             await this._write(dir.get_child(file), e.bytes);
@@ -203,7 +229,7 @@ var HistoryStore = class HistoryStore {
             }
 
             const json = new TextEncoder().encode(JSON.stringify(data));
-            await this._write(dir.get_child(FILE_NAME), new GLib.Bytes(json));
+            await this._write(dir.get_child(this._fileName), new GLib.Bytes(json));
 
             // Images no longer referenced.
             for (const file of [...this._images]) {
@@ -212,7 +238,7 @@ var HistoryStore = class HistoryStore {
                     await this._delete(dir.get_child(file));
                 }
             }
-            this._log(`save: ${data.clipboard.length} + ${data.primary.length} entries, ${wanted.size} image(s)`);
+            this._log(`save: ${this._counts(data)} entries in ${this._fileName}, ${wanted.size} image(s)`);
         } catch (e) {
             this._logError(`save: ${e.message}`);
         } finally {
@@ -245,7 +271,7 @@ var HistoryStore = class HistoryStore {
             this._images = new Set();
         for (const file of await this._scanImages(dir))
             await this._delete(dir.get_child(file));
-        await this._delete(dir.get_child(FILE_NAME));
-        this._log(`wiped history files in ${dir.get_path()}`);
+        await this._delete(dir.get_child(this._fileName));
+        this._log(`wiped ${this._fileName} and its images in ${dir.get_path()}`);
     }
 };

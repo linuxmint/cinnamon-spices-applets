@@ -22,7 +22,10 @@ protocol, which Cinnamon's compositor does not provide.)
   you), can be switched off.
 - Keeps the clipboard when the source application closes.
 - Content marked as secret by password managers is never stored.
-- Ctrl+Alt+H opens the window. It works with arrows, Tab, Enter, Delete, Q, V and Esc.
+- Ctrl+Alt+H opens the window. It works with arrows, Tab, Enter, Delete, Q, V and Esc. K searches. X shows or hides the contents. Ctrl+Z brings back a deleted entry. F adds an entry to the favorites.
+- Files copied in a file manager stay in the history and can be pasted again in the file manager.
+- API tokens and private keys are never saved and disappear from the history and the clipboard after a minute. The patterns can be edited.
+- Favorites in a panel at the right edge of the window. They are saved to disk even when the history is not, and clearing the history keeps them.
 - English and Czech.
 
 Requires Cinnamon 6.8 in a Wayland session.

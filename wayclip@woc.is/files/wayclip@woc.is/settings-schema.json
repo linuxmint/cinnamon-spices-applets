@@ -26,6 +26,12 @@
         "default": true,
         "description": "Store images (image/png)"
     },
+    "capture-files": {
+        "type": "switch",
+        "default": true,
+        "description": "Store copied files (the list, not their content)",
+        "tooltip": "Files copied in a file manager. Choosing such an entry later lets you paste the files again in the file manager. It pastes no text."
+    },
     "zbar-available": {
         "type": "generic",
         "default": false
@@ -53,6 +59,111 @@
         "default": true,
         "description": "Keep the clipboard when an application closes",
         "tooltip": "When the application the content was copied from closes, Wayclip takes over the clipboard so the content can still be pasted."
+    },
+    "head-sensitive": {
+        "type": "header",
+        "description": "Sensitive data"
+    },
+    "expire-sensitive": {
+        "type": "switch",
+        "default": true,
+        "description": "Delete sensitive data automatically",
+        "tooltip": "Entries that match one of the patterns below are never saved to disk. After the set time they disappear from the history and from the clipboard, and a note stays in their place."
+    },
+    "expire-seconds": {
+        "type": "spinbutton",
+        "default": 60,
+        "min": 5,
+        "max": 3600,
+        "step": 5,
+        "units": "seconds",
+        "description": "Delete after",
+        "dependency": "expire-sensitive"
+    },
+    "sensitive-patterns": {
+        "type": "list",
+        "description": "Patterns (JavaScript regular expressions)",
+        "tooltip": "The name is shown in place of the deleted entry. A pattern that is not valid is skipped and reported in the log.",
+        "columns": [
+            {
+                "id": "enabled",
+                "title": "On",
+                "type": "boolean"
+            },
+            {
+                "id": "name",
+                "title": "Name",
+                "type": "string"
+            },
+            {
+                "id": "pattern",
+                "title": "Regular expression",
+                "type": "string"
+            }
+        ],
+        "default": [
+            {
+                "enabled": true,
+                "name": "GitHub token",
+                "pattern": "\\b(gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{50,})"
+            },
+            {
+                "enabled": true,
+                "name": "GitLab token",
+                "pattern": "\\bglpat-[A-Za-z0-9_-]{20,}"
+            },
+            {
+                "enabled": true,
+                "name": "AWS access key",
+                "pattern": "\\b(AKIA|ASIA)[A-Z0-9]{16}\\b"
+            },
+            {
+                "enabled": true,
+                "name": "Slack token",
+                "pattern": "\\bxox[abposr]-[A-Za-z0-9-]{10,}"
+            },
+            {
+                "enabled": true,
+                "name": "Stripe secret key",
+                "pattern": "\\b[rs]k_live_[A-Za-z0-9]{20,}"
+            },
+            {
+                "enabled": true,
+                "name": "Google API key",
+                "pattern": "\\bAIza[0-9A-Za-z_-]{35}"
+            },
+            {
+                "enabled": true,
+                "name": "Anthropic API key",
+                "pattern": "\\bsk-ant-[A-Za-z0-9_-]{32,}"
+            },
+            {
+                "enabled": true,
+                "name": "OpenAI API key",
+                "pattern": "\\bsk-(proj-|svcacct-)?[A-Za-z0-9_-]{32,}"
+            },
+            {
+                "enabled": true,
+                "name": "npm token",
+                "pattern": "\\bnpm_[A-Za-z0-9]{36}\\b"
+            },
+            {
+                "enabled": true,
+                "name": "PyPI token",
+                "pattern": "\\bpypi-[A-Za-z0-9_-]{50,}"
+            },
+            {
+                "enabled": true,
+                "name": "JSON Web Token",
+                "pattern": "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}"
+            },
+            {
+                "enabled": true,
+                "name": "Private key",
+                "pattern": "-----BEGIN ([A-Z0-9]+ )*PRIVATE KEY-----"
+            }
+        ],
+        "dependency": "expire-sensitive"
     },
     "head-limits": {
         "type": "header",
@@ -126,6 +237,27 @@
         },
         "description": "Dragging an item to the other clipboard",
         "tooltip": "What happens to an item dragged from one column of the window to the other."
+    },
+    "blur-contents": {
+        "type": "switch",
+        "default": false,
+        "description": "Privacy mode: blur the contents when the window opens",
+        "tooltip": "For screen sharing and streaming. X or the eye button in the window shows them."
+    },
+    "head-favorites": {
+        "type": "header",
+        "description": "Favorites"
+    },
+    "favorites": {
+        "type": "switch",
+        "default": true,
+        "description": "Favorites in the clipboard window",
+        "tooltip": "A column at the right edge of the window for entries you use often. Drag an entry onto it, or press F on it, to add it. Clicking a favorite sets it in both clipboards, dragging it onto a column sets it in that one. There can be as many favorites as the clipboard history length. Clearing the history keeps them. Turning this off hides them, they stay saved."
+    },
+    "favorites-note": {
+        "type": "label",
+        "description": "Favorites are always saved to disk, even when the history is not.\nDo not keep passwords or other confidential data in them.",
+        "dependency": "favorites"
     },
     "head-keys": {
         "type": "header",
