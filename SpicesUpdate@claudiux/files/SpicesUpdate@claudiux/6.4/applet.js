@@ -79,7 +79,7 @@ const Gtk = imports.gi.Gtk; //  /!\ Gtk.Label != St.Label
 //Util
 const { spawnCommandLine, spawnCommandLineAsync } = imports.misc.util;
 //Mainloop:
-const {
+var {
   _sourceIds,
   timeout_add_seconds,
   timeout_add,
@@ -153,6 +153,31 @@ ICONTHEME.prepend_search_path(ICONS_DIR);
 //ICONTHEME.add_resource_path(ICONS_DIR);
 
 spawnCommandLineAsync("/bin/sh -c '%s/witness-debian.sh'".format(SCRIPTS_DIR));
+
+var Paths = {};
+var Programs = [
+  "gnome-terminal",
+  "tilix",
+  "konsole",
+  "guake",
+  "qterminal",
+  "terminator",
+  "uxterm",
+  "xterm",
+  "xdg-open",
+  "dnf"
+];
+for (let program of Programs) Paths[`$program`] = null;
+
+var populate_Paths = async function() {
+  for (let program of Programs) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+populate_Paths();
 
 function getImageAtScale(imageFileName, width, height) {
   let pixBuf = Pixbuf.new_from_file_at_size(imageFileName, width, height);
@@ -1077,9 +1102,9 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
 
     //~ let coeff = QUICK() ? 720 : 3600;
     this.refreshInterval = 3600 * this.general_frequency;
-    this.loopId = timeout_add_seconds(this.refreshInterval, () =>
-      this.updateLoop(),
-    );
+    this.loopId = timeout_add_seconds(this.refreshInterval, () => {
+      this.updateLoop()
+    });
   } // End of on_frequency_changed
 
   on_display_type_changed() {
@@ -1102,21 +1127,22 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
     this.types_to_check_new = [];
 
     // All xlets
+    // FIX: the user's choices (check_* / check_new_*) are NEVER modified here any
+    // more. Previously, an empty or momentarily unreadable folder (typically right
+    // after login) permanently unticked the boxes in the settings file.
+    // Now an empty folder only excludes the type from the *current* run.
     for (let type of TYPES) {
-      let _dir_xlets = file_new_for_path(DIR_MAP[type]);
+      // let _dir_xlets = file_new_for_path(DIR_MAP[type]);
       let isEmpty = this._is_empty_local_dir(type);
-      if (!_dir_xlets.query_exists(null) || isEmpty) {
-        this.check[type].set_value(false);
-      }
-      if (this.check[type].get_value()) {
+      if (this.check[type].get_value() && !isEmpty) {
         this.types_to_check.push(type);
         if (this.check_new[type].get_value())
           this.types_to_check_new.push(type);
       } else {
-        this.check_new[type].set_value(false);
+        // this.check_new[type].set_value(false);
         this.menuDots[type] = false;
       }
-      _dir_xlets = null;
+      // _dir_xlets = null;
     }
     //~ logDebug("on_settings_changed() END");
   } // End of on_settings_changed
@@ -1170,16 +1196,25 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
     let dir = file_new_for_path(DIR_MAP[type]);
     let isEmpty = true;
     let info;
-    if (dir.query_exists(null)) {
-      let children = dir.enumerate_children(
-        "standard::name,standard::type",
-        FileQueryInfoFlags.NONE,
-        null,
-      );
-      if ((info = children.next_file(null)) != null) {
-        isEmpty = false;
+    try {
+      if (dir.query_exists(null)) {
+        let children = dir.enumerate_children(
+          "standard::name,standard::type",
+          FileQueryInfoFlags.NONE,
+          null,
+        );
+        try {
+          if ((info = children.next_file(null)) != null) {
+            isEmpty = false;
+          }
+        } finally {
+          children.close(null);
+        }
       }
-      children.close(null);
+    } catch (e) {
+      // FIX: a read error (home not fully available yet...) is NOT "empty".
+      logError("SpicesUpdate: cannot read %s: %s".format(DIR_MAP[type], e));
+      isEmpty = false;
     }
     dir = null;
     return isEmpty;
@@ -1422,7 +1457,8 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
     return t.slice(0, -1); // removes the trailing 's'.
   } // End of _get_singular_type
 
-  are_dependencies_installed() {
+  async are_dependencies_installed() {
+    await populate_Paths();
     if (this.dont_check_dependencies === true) return true;
     let _fonts_installed =
       file_new_for_path(
@@ -1471,7 +1507,7 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
       _openSUSEWitnessFile = null;
       _ArchlinuxWitnessFile = null;
     } else {
-      this.dont_check_dependencies = true;
+      // this.dont_check_dependencies = true;
     }
     this.fonts_installed = _fonts_installed;
     _fonts_installed = null;
@@ -1498,8 +1534,9 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
       var t;
       let _terminals_length = _terminals.length;
       for (t = 0; t < _terminals_length; t++) {
-        if (find_program_in_path(_terminals[t])) {
-          term_found = find_program_in_path(_terminals[t]);
+        let _term = _terminals[t];
+        if (Paths[`$_term`] != null) {
+          term_found = Paths[`$_term`];
           break;
         }
       }
@@ -1539,6 +1576,7 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
         if (this.notification != null) {
           try {
             this.notification.destroy(2);
+            this.notification = null;
           } catch (e) {} // Destroys the precedent critical notification.
         }
       } catch (e) {
@@ -1564,9 +1602,11 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
       let terminal = this.get_terminal();
       let term_sep = this.get_terminal_separator();
       // xdg-open is it present?
-      let _is_xdg_open_present = find_program_in_path("xdg-open");
+      //~ let _is_xdg_open_present = find_program_in_path("xdg-open");
+      let _is_xdg_open_present = Paths["xdg-open"] != null;
       // Detects the distrib in use and make adapted message and notification:
-      let _isFedora = find_program_in_path("dnf");
+      //~ let _isFedora = find_program_in_path("dnf");
+      let _isFedora = Paths["dnf"] != null;
       let _ArchlinuxWitnessFile = file_new_for_path("/etc/arch-release");
       let _isArchlinux = _ArchlinuxWitnessFile.query_exists(null);
       let _openSUSEWitnessFile = file_new_for_path(
@@ -2114,6 +2154,15 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
     uuids.map((x) => {
       if (known_spices.indexOf(x) < 0) this.new_Spices[type].push(x);
     });
+    // FIX: when the thumbnail cache is empty or incomplete (e.g. just after a
+    // reboot or a cache cleanup), nearly the whole catalogue looks "new".
+    // That is not news, so nothing is reported in that case.
+    if (
+      this.new_Spices[type].length > 30 &&
+      this.new_Spices[type].length > uuids.length / 2
+    ) {
+      this.new_Spices[type] = [];
+    }
     png_dir = null;
     if (this.new_Spices[type].length > 0) this.monitor_png_directory(type);
     return this.new_Spices[type].length > 0;
@@ -2770,14 +2819,35 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
   } // End of set_icon_color
 
   icon_rotate() {
-    this.angle = Math.round(this.angle + 3) % 360;
+    // FIX (watchdog): if the animation should be over but the stop callback of
+    // the fade-out never fired, stop the timer here instead of spinning forever.
+    if (!this.do_rotation) {
+      this._rot_idle_ticks = (this._rot_idle_ticks || 0) + 1;
+      if (this._rot_idle_ticks > 75) { // ~3 seconds
+        this._rot_idle_ticks = 0;
+        if (this.interval != null) clearInterval(this.interval);
+        this.interval = null;
+        this.img_icon = null;
+        this._img_icon_size = 0;
+        this._on_updateUI_tween_completed();
+        return;
+      }
+    } else {
+      this._rot_idle_ticks = 0;
+    }
+    this.angle = Math.round(this.angle + 12) % 360; // 12 deg / 40 ms = same speed as before
     let size = Math.round(this.getPanelIconSize(IconType.SYMBOLIC)); // * global.ui_scale);
     // The panel reports no icon size until it is laid out, and a 0px pixbuf is null.
     if (size < 1) return;
-    this.img_icon = getImageAtScale(this.img_path, size, size);
-    this.img_icon.set_pivot_point(0.5, 0.5);
+    // FIX: build the actor only once per size (was: reload the SVG 100x per second).
+    if (!this.img_icon || this._img_icon_size !== size) {
+      this.img_icon = getImageAtScale(this.img_path, size, size);
+      this.img_icon.set_pivot_point(0.5, 0.5);
+      this._img_icon_size = size;
+      this._applet_icon_box.set_child(this.img_icon);
+    }
     this.img_icon.set_rotation_angle(RotateAxis.Z_AXIS, this.angle);
-    this._applet_icon_box.set_child(this.img_icon);
+    // this._applet_icon_box.set_child(this.img_icon);
     if (this.isHorizontal === true) this._applet_icon_box.set_fill(true, false);
     else this._applet_icon_box.set_fill(false, true);
     this._applet_icon_box.set_alignment(Align.MIDDLE, Align.MIDDLE);
@@ -2810,7 +2880,7 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
       if (this.interval == null)
         this.interval = setInterval(() => {
           this.icon_rotate();
-        }, 10);
+        }, 40);
     }
 
     this.set_icon_color();
@@ -2926,6 +2996,8 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
 
   _on_updateUI_tween_completed() {
     this.angle = 0;
+    this.img_icon = null; // the icon box gets a new child just below
+    this._img_icon_size = 0;
     this.set_applet_icon_symbolic_name("spices-update");
     this.set_icon_color();
     this.do_rotation = false;
@@ -3127,9 +3199,9 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
     for (let t of TYPES) this.cache[t] = "{}";
 
     // One more loop !
-    this.loopId = timeout_add_seconds(this.refreshInterval, () =>
-      this.updateLoop(),
-    );
+    this.loopId = timeout_add_seconds(this.refreshInterval, () => {
+      this.updateLoop()
+    });
     // logDebug("updateLoop: Next in %s sec.".format(this.refreshInterval));
     return SOURCE_REMOVE;
   } // End of updateLoop
@@ -3154,14 +3226,9 @@ var SpicesUpdate = class SpicesUpdate extends IconApplet {
         //~ this.settings.setValue("was_empty_%s".format(type), false);
         this[`was_empty_${type}`] = false;
       } else {
-        // local_dir(type) became empty
-        //~ if (this.settings.getValue("check_%s".format(type))) {
-        //~ this.settings.setValue("check_%s".format(type), false);
-        //~ }
-        //~ this.settings.setValue("was_empty_%s".format(type), true);
-        if (this[`check_${type}`]) {
-          this[`check_${type}`] = false;
-        }
+        // local_dir(type) became empty.
+        // FIX: do not untick the user's box (see on_settings_changed):
+        // an empty folder is simply skipped at runtime.
         this[`was_empty_${type}`] = true;
       }
     }
