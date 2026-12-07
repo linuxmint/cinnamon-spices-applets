@@ -678,7 +678,7 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
             ignored_issues.push(parseInt(id));
         }
       }
-      log("ignored_issues: " + ignored_issues, true);
+      //~ log("ignored_issues: " + ignored_issues, true);
 
 
       for (let d of data) {
