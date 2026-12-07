@@ -1,0 +1,33 @@
+{
+    "update-interval": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "units": "minutes",
+        "description": "Update interval",
+        "tooltip": "How often to poll agy usage for quota data (in minutes)"
+    },
+    "model-group": {
+        "type": "combobox",
+        "default": "gemini",
+        "description": "Panel model group",
+        "options": {
+            "Gemini Models": "gemini",
+            "Claude and GPT models": "3p",
+            "Highest usage across groups": "max"
+        },
+        "tooltip": "Which model group's 5-hour and weekly usage to display on the panel (hover tooltip always shows all groups)"
+    },
+    "agy-path": {
+        "type": "filechooser",
+        "default": "",
+        "description": "Alternate agy executable path",
+        "tooltip": "Path to the agy CLI binary (leave blank to auto-detect from PATH or ~/.local/bin/agy)"
+    },
+    "last-api-call-time": {
+        "type": "generic",
+        "default": 0
+    }
+}
