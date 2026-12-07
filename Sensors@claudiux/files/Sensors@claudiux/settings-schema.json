@@ -98,7 +98,6 @@
         "high_color",
         "remove_border",
         "remove_icons",
-        "restart_in_menu",
         "show_tooltip"
       ]
     },
