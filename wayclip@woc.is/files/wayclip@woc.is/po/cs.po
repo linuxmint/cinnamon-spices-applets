@@ -1,0 +1,554 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: wayclip@woc.is\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 18:53+0100\n"
+"PO-Revision-Date: 2026-12-06 19:30+0100\n"
+"Last-Translator: woc.is\n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:808
+msgid "Merged clipboards"
+msgstr "Spojené schránky"
+
+#: applet.js:809
+msgid "Ctrl+V and middle click paste the same"
+msgstr "Ctrl+V i prostřední tlačítko myši vloží stejný obsah"
+
+#: applet.js:820
+msgid "Clipboard"
+msgstr "Schránka"
+
+#: applet.js:831
+msgid "Mouse selection"
+msgstr "Výběr myší"
+
+#: applet.js:832
+msgid "select → middle click"
+msgstr "označit text → vložit prostředním tlačítkem myši"
+
+#: applet.js:847
+msgid "Favorites"
+msgstr "Oblíbené"
+
+#: applet.js:848 clipwindow.js:1077
+msgid "Click: set and close"
+msgstr "Kliknutí: nastavit obsah schránky a zavřít"
+
+#: applet.js:848
+msgid "Click: both clipboards · Drag: one of them"
+msgstr ""
+"Kliknutí: do schránky i do výběru myší · Přetažení: jen do jednoho z nich"
+
+#: applet.js:1226
+msgid "Show clipboards"
+msgstr "Zobrazit schránky"
+
+#: applet.js:1231
+#, javascript-format
+msgid "Show clipboards (%s)"
+msgstr "Zobrazit schránky (%s)"
+
+#: applet.js:1237
+msgid "Track Ctrl+C"
+msgstr "Sledovat schránku (Ctrl+C)"
+
+#: applet.js:1238
+msgid "Track mouse selection"
+msgstr "Sledovat výběr myší"
+
+#: applet.js:1239
+msgid "Merge clipboards"
+msgstr "Spojit schránky"
+
+#: applet.js:1242
+msgid "Clear history"
+msgstr "Vymazat historii"
+
+#: applet.js:1245
+msgid "Settings…"
+msgstr "Nastavení…"
+
+#: applet.js:1267
+msgid "Wayclip – clipboard history"
+msgstr "Wayclip – historie schránky"
+
+#: applet.js:1267
+msgid "Wayclip – tracking off"
+msgstr "Wayclip – sledování vypnuto"
+
+#: clipwindow.js:449
+#, javascript-format
+msgid "Deleted: %s"
+msgstr "Smazáno: %s"
+
+#: clipwindow.js:454 clipwindow.js:2145
+#, javascript-format
+msgid "Image %d×%d"
+msgstr "Obrázek %d×%d"
+
+#: clipwindow.js:454 clipwindow.js:2154
+msgid "Image"
+msgstr "Obrázek"
+
+#: clipwindow.js:928
+msgid "Type to search"
+msgstr "Zadejte hledaný text"
+
+#: clipwindow.js:1071 clipwindow.js:1900
+msgid "Enter: set and close"
+msgstr "Enter: nastavit obsah schránky a zavřít"
+
+#: clipwindow.js:1071
+msgid "F3: show in full"
+msgstr "F3: zobrazit celé"
+
+#: clipwindow.js:1071 clipwindow.js:1084
+msgid "Del: delete"
+msgstr "Del: smazat"
+
+#: clipwindow.js:1072
+msgid "F2: show contents"
+msgstr "F2: zobrazit obsah"
+
+#: clipwindow.js:1072
+msgid "F2: hide contents"
+msgstr "F2: skrýt obsah"
+
+#: clipwindow.js:1074 clipwindow.js:1087
+msgid "Ctrl+Z: undo"
+msgstr "Ctrl+Z: vrátit smazání"
+
+#: clipwindow.js:1075
+msgid "Esc: show all"
+msgstr "Esc: zobrazit vše"
+
+#: clipwindow.js:1079
+msgid "Drag: move to the other clipboard"
+msgstr "Přetažení: přesunout do druhé schránky"
+
+#: clipwindow.js:1079
+msgid "Drag: copy to the other clipboard"
+msgstr "Přetažení: zkopírovat do druhé schránky"
+
+#: clipwindow.js:1081
+msgid "F: add to favorites"
+msgstr "F: přidat do oblíbených"
+
+#: clipwindow.js:1083
+msgid "Q: add codes from the image"
+msgstr "Q: přidat text z kódů v obrázku"
+
+#: clipwindow.js:1084
+msgid "V: show in full"
+msgstr "V: zobrazit celé"
+
+#: clipwindow.js:1084
+msgid "K: search"
+msgstr "K: hledat"
+
+#: clipwindow.js:1085 clipwindow.js:1901
+msgid "X: show contents"
+msgstr "X: zobrazit obsah"
+
+#: clipwindow.js:1085 clipwindow.js:1901
+msgid "X: hide contents"
+msgstr "X: skrýt obsah"
+
+#: clipwindow.js:1088
+msgid "Esc: close"
+msgstr "Esc: zavřít"
+
+#: clipwindow.js:1103
+#, javascript-format
+msgid "%s · tracking off"
+msgstr "%s · sledování vypnuto"
+
+#: clipwindow.js:1123
+msgid "Drag entries here, or press F on one"
+msgstr "Přetáhněte sem položku nebo ji přidejte klávesou F."
+
+#: clipwindow.js:1124
+msgid "Nothing yet"
+msgstr "Zatím nic"
+
+#: clipwindow.js:1124
+msgid "Empty"
+msgstr "Prázdná schránka"
+
+#: clipwindow.js:1130
+msgid "No matches"
+msgstr "Nic nenalezeno"
+
+#: clipwindow.js:1901
+msgid "Esc: back"
+msgstr "Esc: zpět"
+
+#: clipwindow.js:1999
+msgid "Copied files"
+msgstr "Zkopírované soubory"
+
+#: clipwindow.js:1999
+msgid "Whole text"
+msgstr "Celý text"
+
+#: clipwindow.js:2009
+msgid "Set and close"
+msgstr "Nastavit a zavřít"
+
+#: clipwindow.js:2042
+#, javascript-format
+msgid "Showing characters %s to %s of %s."
+msgstr "Zobrazené znaky: %s až %s z %s."
+
+#: clipwindow.js:2046
+#, javascript-format
+msgid "Showing the first %s of %s characters."
+msgstr "Zobrazeno prvních %s z %s znaků."
+
+#: clipwindow.js:2150
+msgid "Scaled down to fit the screen."
+msgstr "Zmenšeno, aby se vešlo na obrazovku."
+
+#: settings_widgets.py:66
+msgid "Choose…"
+msgstr "Vybrat…"
+
+#: settings_widgets.py:71
+#, python-format
+msgid "Default folder (%s)"
+msgstr "Výchozí složka (%s)"
+
+#: settings_widgets.py:109
+msgid "History folder"
+msgstr "Složka pro historii"
+
+#: settings_widgets.py:112
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: settings_widgets.py:112
+msgid "Select"
+msgstr "Vybrat"
+
+#. settings-schema.json:head-capture->description
+msgid "Capture"
+msgstr "Zachytávání"
+
+#. settings-schema.json:track-clipboard->description
+msgid "Track the clipboard (Ctrl+C)"
+msgstr "Sledovat schránku (Ctrl+C)"
+
+#. settings-schema.json:track-clipboard->tooltip
+msgid ""
+"Record everything copied to the clipboard (Ctrl+C, Copy) in the history."
+msgstr ""
+"Do historie se ukládá vše, co se zkopíruje do schránky zkratkou Ctrl+C nebo "
+"příkazem Kopírovat."
+
+#. settings-schema.json:track-primary->description
+msgid "Track the mouse selection (primary selection)"
+msgstr "Sledovat výběr myší"
+
+#. settings-schema.json:track-primary->tooltip
+msgid ""
+"Record text selected with the mouse (pasted with the middle button) in the "
+"history."
+msgstr ""
+"Do historie se ukládá text označený myší, který lze vložit prostředním "
+"tlačítkem myši."
+
+#. settings-schema.json:merge-selections->tooltip
+msgid ""
+"On: whatever is copied with Ctrl+C or selected with the mouse can be pasted "
+"with both Ctrl+V and the middle button, and there is one history.\n"
+"Off: two separate clipboards (Ctrl+C → Ctrl+V and mouse selection → middle "
+"button)."
+msgstr ""
+"Zapnuto: obě schránky mají společnou historii. Obsah zkopírovaný pomocí "
+"Ctrl+C i text označený myší lze vložit pomocí Ctrl+V nebo prostředním "
+"tlačítkem myši.\n"
+"Vypnuto: každá schránka má vlastní historii (Ctrl+C → Ctrl+V, výběr myší → "
+"prostřední tlačítko myši)."
+
+#. settings-schema.json:capture-images->description
+msgid "Store images (image/png)"
+msgstr "Ukládat obrázky (image/png)"
+
+#. settings-schema.json:capture-files->description
+msgid "Store copied files (the list, not their content)"
+msgstr "Ukládat seznam zkopírovaných souborů (bez jejich obsahu)"
+
+#. settings-schema.json:capture-files->tooltip
+msgid ""
+"Files copied in a file manager. Choosing such an entry later lets you paste "
+"the files again in the file manager. It pastes no text."
+msgstr ""
+"Soubory zkopírované ve správci souborů. Po výběru položky je tam můžete "
+"znovu vložit. Text se přitom nevkládá."
+
+#. settings-schema.json:decode-qr->description
+msgid "Detect QR/bar codes"
+msgstr "Rozpoznávat QR kódy a čárové kódy"
+
+#. settings-schema.json:decode-qr->tooltip
+msgid ""
+"An image with a QR or bar code gets a code button in the clipboard window. "
+"Clicking it adds the text of the codes to the clipboard the image is in."
+msgstr ""
+"V okně schránek se u obrázku s QR kódem nebo čárovým kódem zobrazí tlačítko. "
+"Kliknutím na něj se text z kódů přidá do stejné schránky, ve které je "
+"obrázek."
+
+#. settings-schema.json:decode-qr-unavailable->description
+msgid ""
+"QR/bar code detection cannot be enabled: the zbarimg program is missing.\n"
+"Install it with:  sudo apt install zbar-tools\n"
+"(the switch appears here right after the installation)"
+msgstr ""
+"Rozpoznávání QR kódů a čárových kódů nelze zapnout, protože chybí program "
+"zbarimg.\n"
+"Příkaz k instalaci:  sudo apt install zbar-tools\n"
+"(přepínač se zde zobrazí ihned po instalaci)"
+
+#. settings-schema.json:skip-sensitive->description
+msgid "Do not store content from password managers"
+msgstr "Neukládat obsah ze správců hesel"
+
+#. settings-schema.json:skip-sensitive->tooltip
+msgid ""
+"Skip entries marked with x-kde-passwordManagerHint (KeePassXC and others)."
+msgstr ""
+"Položky s označením x-kde-passwordManagerHint se neukládají. Toto označení "
+"používá například KeePassXC."
+
+#. settings-schema.json:restore-on-owner-loss->description
+msgid "Keep the clipboard when an application closes"
+msgstr "Zachovat obsah schránky po zavření aplikace"
+
+#. settings-schema.json:restore-on-owner-loss->tooltip
+msgid ""
+"When the application the content was copied from closes, Wayclip takes over "
+"the clipboard so the content can still be pasted."
+msgstr ""
+"Po zavření aplikace, ze které byl obsah zkopírován, převezme schránku "
+"Wayclip, aby bylo možné obsah dál vkládat."
+
+#. settings-schema.json:head-sensitive->description
+msgid "Sensitive data"
+msgstr "Citlivé údaje"
+
+#. settings-schema.json:expire-sensitive->description
+msgid "Delete sensitive data automatically"
+msgstr "Automaticky mazat citlivé údaje"
+
+#. settings-schema.json:expire-sensitive->tooltip
+msgid ""
+"Entries that match one of the patterns below are never saved to disk. After "
+"the set time they disappear from the history and from the clipboard, and a "
+"note stays in their place."
+msgstr ""
+"Položky, které odpovídají některému z níže uvedených vzorů, se nikdy "
+"neukládají na disk. Po nastavené době se smažou z historie i ze schránky a "
+"na jejich místě zůstane poznámka."
+
+#. settings-schema.json:expire-seconds->description
+msgid "Delete after"
+msgstr "Smazat po"
+
+#. settings-schema.json:expire-seconds->units
+msgid "seconds"
+msgstr "sekundách"
+
+#. settings-schema.json:sensitive-patterns->description
+msgid "Patterns (JavaScript regular expressions)"
+msgstr "Vzory (regulární výrazy v JavaScriptu)"
+
+#. settings-schema.json:sensitive-patterns->tooltip
+msgid ""
+"The name is shown in place of the deleted entry. A pattern that is not valid "
+"is skipped and reported in the log."
+msgstr ""
+"Místo smazané položky se zobrazí název vzoru. Neplatný vzor se přeskočí a do "
+"protokolu se zapíše upozornění."
+
+#. settings-schema.json:sensitive-patterns->columns
+msgid "On"
+msgstr "Zapnuto"
+
+#. settings-schema.json:sensitive-patterns->columns
+msgid "Name"
+msgstr "Název"
+
+#. settings-schema.json:sensitive-patterns->columns
+msgid "Regular expression"
+msgstr "Regulární výraz"
+
+#. settings-schema.json:head-limits->description
+msgid "Limits"
+msgstr "Limity"
+
+#. settings-schema.json:history-size->description
+msgid "Clipboard history length (Ctrl+C)"
+msgstr "Počet položek v historii schránky (Ctrl+C)"
+
+#. settings-schema.json:history-size->units
+#. settings-schema.json:primary-history-size->units
+msgid "items"
+msgstr "položek"
+
+#. settings-schema.json:primary-history-size->description
+msgid "Mouse selection history length"
+msgstr "Počet položek v historii výběru myší"
+
+#. settings-schema.json:max-text-kb->description
+msgid "Maximum text size"
+msgstr "Maximální velikost textu"
+
+#. settings-schema.json:max-text-kb->units
+msgid "KiB"
+msgstr "KiB"
+
+#. settings-schema.json:max-image-mb->description
+msgid "Maximum image size"
+msgstr "Maximální velikost obrázku"
+
+#. settings-schema.json:max-image-mb->units
+msgid "MiB"
+msgstr "MiB"
+
+#. settings-schema.json:head-storage->description
+msgid "History on disk"
+msgstr "Historie na disku"
+
+#. settings-schema.json:persist-history->description
+msgid "Save the history to disk"
+msgstr "Ukládat historii na disk"
+
+#. settings-schema.json:persist-history->tooltip
+msgid ""
+"The history survives a Cinnamon restart and logging out. The files are "
+"readable by you only (0600). Turning this off deletes the saved files."
+msgstr ""
+"Historie zůstane zachována i po restartu Cinnamonu nebo po odhlášení. "
+"Soubory může číst pouze jejich vlastník (0600). Vypnutím této volby se "
+"uložené soubory smažou."
+
+#. settings-schema.json:history-dir->tooltip
+msgid ""
+"The default is ~/.local/state/wayclip. When it changes, the history is "
+"written to the new folder and deleted from the old one."
+msgstr ""
+"Výchozí složka je ~/.local/state/wayclip. Při změně složky se do ní historie "
+"přesune."
+
+#. settings-schema.json:head-window->description
+msgid "Clipboard window"
+msgstr "Okno schránek"
+
+#. settings-schema.json:drag-action->description
+msgid "Dragging an item to the other clipboard"
+msgstr "Přetažení položky do druhé schránky"
+
+#. settings-schema.json:drag-action->tooltip
+msgid ""
+"What happens to an item dragged from one column of the window to the other."
+msgstr ""
+"Určuje, zda se položka při přetažení mezi sloupci okna zkopíruje, nebo "
+"přesune."
+
+#. settings-schema.json:drag-action->options
+msgid "Copy (it stays in the source clipboard too)"
+msgstr "Zkopírovat (položka zůstane i ve zdrojové schránce)"
+
+#. settings-schema.json:drag-action->options
+msgid "Move (it leaves the source clipboard)"
+msgstr "Přesunout (položka se ze zdrojové schránky odebere)"
+
+#. settings-schema.json:blur-contents->description
+msgid "Privacy mode: blur the contents when the window opens"
+msgstr "Režim soukromí: rozmazat obsah při otevření okna"
+
+#. settings-schema.json:blur-contents->tooltip
+msgid ""
+"For screen sharing and streaming. X or the eye button in the window shows "
+"them."
+msgstr ""
+"Pro sdílení obrazovky a streamování. Obsah zobrazíte klávesou X nebo "
+"tlačítkem s ikonou oka v okně."
+
+#. settings-schema.json:favorites->description
+msgid "Favorites in the clipboard window"
+msgstr "Oblíbené v okně schránek"
+
+#. settings-schema.json:favorites->tooltip
+msgid ""
+"A column at the right edge of the window for entries you use often. Drag an "
+"entry onto it, or press F on it, to add it. Clicking a favorite sets it in "
+"both clipboards, dragging it onto a column sets it in that one. There can be "
+"as many favorites as the clipboard history length. Clearing the history "
+"keeps them. Turning this off hides them, they stay saved."
+msgstr ""
+"Sloupec u pravého okraje okna pro často používané položky. Položku přidáte "
+"přetažením do sloupce nebo klávesou F. Kliknutím zkopírujete oblíbenou "
+"položku do schránky i do výběru myší, přetažením jen do jednoho z nich podle "
+"cílového sloupce. Maximální počet oblíbených odpovídá nastavené délce "
+"historie. Oblíbené zůstanou uložené i po vymazání historie. Vypnutím této "
+"možnosti se jen skryjí."
+
+#. settings-schema.json:favorites-note->description
+msgid ""
+"Favorites are always saved to disk, even when the history is not.\n"
+"Do not keep passwords or other confidential data in them."
+msgstr ""
+"Oblíbené se vždy ukládají na disk, i když se historie neukládá.\n"
+"Neukládejte do oblíbených hesla ani jiné důvěrné údaje."
+
+#. settings-schema.json:head-keys->description
+msgid "Keyboard shortcuts"
+msgstr "Klávesové zkratky"
+
+#. settings-schema.json:hotkey-show->description
+msgid "Show the clipboard window"
+msgstr "Zobrazit okno schránek"
+
+#. settings-schema.json:head-misc->description
+msgid "Other"
+msgstr "Ostatní"
+
+#. settings-schema.json:debug-log->description
+msgid "Debug output to the log"
+msgstr "Zapisovat ladicí informace do protokolu"
+
+#. settings-schema.json:debug-log->tooltip
+msgid ""
+"Writes clipboard events (type, MIME, size, timing) to ~/.xsession-errors. "
+"Content is never written."
+msgstr ""
+"Údaje o událostech schránky (typ, typ MIME, velikost a časové údaje) se "
+"zapisují do ~/.xsession-errors. Obsah schránky se nikdy nezapisuje."
+
+#. metadata.json->name
+msgid "Wayclip"
+msgstr "Wayclip"
+
+#. metadata.json->description
+msgid ""
+"Clipboard history for Cinnamon on Wayland. Event-driven (MetaSelection), no "
+"polling."
+msgstr ""
+"Historie schránky pro Cinnamon na Waylandu. Reaguje na události "
+"(MetaSelection) bez pravidelných kontrol schránky."
+
+#. metadata.json->comments
+msgid "Copyright 2026 woc.is, https://woc.is"
+msgstr "Copyright 2026 woc.is, https://woc.is"
