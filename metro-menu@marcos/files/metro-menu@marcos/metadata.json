@@ -1,0 +1,9 @@
+{
+    "uuid": "metro-menu@marcos",
+    "name": "Metro Menu",
+    "description": "Menu with Windows 8-style tiles (flat and live), using the theme colors",
+    "version": "1.0",
+    "max-instances": 1,
+    "icon": "view-app-grid-symbolic",
+    "author": "Marcos"
+}
