@@ -1,3 +1,14 @@
+### v7.14.0~20261205
+  * Use Cinnamon.find_program_in_path() when available.
+  * Keep update selections when the Spices cache is unavailable.
+  * Apply the patch proposed by [@schinfo](https://github.com/schinfo). Thanks to him!
+  * Thanks to [@pransh-py](https://github.com/pransh-py)!
+  * Fixes [#9374](https://github.com/linuxmint/cinnamon-spices-applets/issues/9374).
+  * Fixes [#9385](https://github.com/linuxmint/cinnamon-spices-applets/pull/9385).
+
+### v7.13.0~20261128
+  * Change findProgramInPath script.
+
 ### v7.12.1~20261112
   * Ready for Cinnamon 6.8.
   * Better get default screen.
