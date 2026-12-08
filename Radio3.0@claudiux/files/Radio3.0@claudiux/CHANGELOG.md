@@ -1,3 +1,8 @@
+### v3.14.0~20261128
+  * Improves checkDependencies.js script.
+  * Uses Cinnamon.find_program_in_path() when exists.
+  * Prevents you from listening to the same station twice at the same time.
+
 ### v3.13.3~20261122
   * Fixes errors concerning programs not found.
   * Fixes [#9311](https://github.com/linuxmint/cinnamon-spices-applets/issues/9311).

@@ -70,7 +70,7 @@ const TABS = ["Radios", "Search", "Import", "Menu", "Behavior", "Network", "Reco
 var RADIO_NOTIFICATION_TIMEOUT = 2;
 const RADIO_NOTIFICATION_CRITICAL_TIMEOUT_WITH_APPLET = 10;
 
-var { find_program_in_path, findProgramViaWhich } = _require("./lib/findProgramInPath");
+var { find_program_in_path } = _require("./lib/findProgramInPath");
 //readFileAsync:
 var { readFileAsync } = _require("./lib/readFileAsync");
 //checkDependencies:
@@ -277,14 +277,33 @@ const DEFAULT_DB_SERVERS = [
 const RADIO_LISTS_DIR = DOT_CONFIG_DIR + "/radio-lists";
 const JOBS_DIR = DOT_CONFIG_DIR + "/scheduled-jobs";
 // Note: find_program_in_path("mpv") returns '/usr/bin/mpv' or null.
-var MPV_PROGRAM;
-findProgramViaWhich("mpv", (result) => { MPV_PROGRAM = result });
-var SOX_PROGRAM;
-findProgramViaWhich("sox", (result) => { SOX_PROGRAM = result });
-var YTDLP_PROGRAM;
-var YOUTUBEDL_PROGRAM;
-findProgramViaWhich("yt-dlp", (result) => { YTDLP_PROGRAM = result });
-findProgramViaWhich("youtube-dl", (result) => { YOUTUBEDL_PROGRAM = result });
+
+var Paths = {};
+var Programs = ["mpv", "sox", "yt-dlp", "youtube-dl", "pulseeffects", "easyeffects", "streamripper"];
+for (let program of Programs) Paths[`${program}`] = null;
+var populate_Paths = async function() {
+  for (let program of Programs) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+var MPV_PROGRAM = null;
+var SOX_PROGRAM = null;
+var YTDLP_PROGRAM = null;
+var YOUTUBEDL_PROGRAM = null;
+
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2));
+  MPV_PROGRAM = Paths["mpv"];
+  SOX_PROGRAM = Paths["sox"];
+  YTDLP_PROGRAM = Paths["yt-dlp"];
+  YOUTUBEDL_PROGRAM = Paths["youtube-dl"];
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
+
 var YTDL_PROGRAM = () => {
   //returns : path to yt-dlp or youtube-dl; or null.
   if (YTDLP_PROGRAM != null) return YTDLP_PROGRAM;
@@ -1321,6 +1340,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
     this.settings.bind("recording-format", "rec_format");
     this.settings.bind("recording-ends-auto", "recording_ends_auto");
 
+    this.settings.bind("limits-hd-space-check", "check_enough_space");
     this.settings.bind("limits-hd-size-prefixes", "size_prefixes", (...args) => set_nemo_size_prefixes(...args));
 
     this.settings.bind("last-radio-listened-to", "last_radio_listened_to");
@@ -1816,7 +1836,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
   set_MPV_ALIAS() {
     // log("set_MPV_ALIAS");
     // log("MPV_PROGRAM: " + MPV_PROGRAM, true);
-    this.MPV_ALIAS = MPV_PROGRAM + " --no-resume-playback --no-stop-screensaver --script=%s --no-terminal --no-video --metadata-codepage=auto --input-ipc-server=%s".format(MPV_LUA_SCRIPT, MPV_SOCKET); //--reset-on-next-file=all
+    this.MPV_ALIAS = "mpv --no-resume-playback --no-stop-screensaver --script=%s --no-terminal --no-video --metadata-codepage=auto --input-ipc-server=%s".format(MPV_LUA_SCRIPT, MPV_SOCKET); //--reset-on-next-file=all
     let proxy = ""+this.settings.getValue("http-proxy");
     proxy = proxy.trim();
     if (proxy.length > 0 && proxy.startsWith("http://"))
@@ -3429,7 +3449,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
         );
       } else {
         command = `%s --no-stop-screensaver --no-terminal --no-video --no-cache --load-scripts=no %s --metadata-codepage=auto --stream-dump="%s/%s.%s" %s &`.format(
-          MPV_PROGRAM,
+          "mpv",
           (""+this.rec_format === "flac") ? "--oac=flac" : "",
           _rec_folder,
           title_with_date,
@@ -3642,45 +3662,49 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
       clearTimeout(this.muteId);
       this.muteId = null;
     }
-    let pid = this.get_mpv_pid();
+    var pid = this.get_mpv_pid();
 
-    if (!this.radioId || this.radioId.length === 0 || pid == null) return;
+      if (!this.radioId || this.radioId.length === 0 || pid == null) return;
 
-    this.update_radio_with_codec_and_bitrate(this.radioId, this.codec, this.bitrate);
+    while (pid != null) {
+      this.update_radio_with_codec_and_bitrate(this.radioId, this.codec, this.bitrate);
 
-    this.set_radio_tooltip_to_default_one();
+      this.set_radio_tooltip_to_default_one();
 
-    if (this.stopItem) this.active_menu_item_changed(this.stopItem);
+      if (this.stopItem) this.active_menu_item_changed(this.stopItem);
 
-    this.mpvStatus = "STOP";
-    this.radioId = "";
-    this.songTitle = "";
+      this.mpvStatus = "STOP";
+      this.radioId = "";
+      this.songTitle = "";
 
-    this.unmonitor_mpv_title();
-    this.unmonitor_r30stop();
-    this.unmonitor_r30previous();
-    this.unmonitor_r30next();
+      this.unmonitor_mpv_title();
+      this.unmonitor_r30stop();
+      this.unmonitor_r30previous();
+      this.unmonitor_r30next();
 
-    spawnCommandLine("kill -15 " + pid);
-    for (let p of [MPV_PID_FILE, MPV_SOCKET, MPV_BITRATE_FILE, MPV_CODEC_FILE])
-      this.rm_file(p);
-    this.del_song_arts();
-    file_set_contents(MPV_TITLE_FILE, "");
+      spawnCommandLine("kill -15 " + pid);
+      for (let p of [MPV_PID_FILE, MPV_SOCKET, MPV_BITRATE_FILE, MPV_CODEC_FILE])
+        this.rm_file(p);
+      this.del_song_arts();
+      file_set_contents(MPV_TITLE_FILE, "");
 
-    this.change_symbolic_icon();
+      this.change_symbolic_icon();
 
-    this._disconnect_signals(false);
+      this._disconnect_signals(false);
 
-    if (this.context_menu_item_slider != null) {
-      this.context_menu_item_slider.destroy();
-      this.context_menu_item_slider = null;
-    }
+      if (this.context_menu_item_slider != null) {
+        this.context_menu_item_slider.destroy();
+        this.context_menu_item_slider = null;
+      }
 
-    this.updateUI();
+      this.updateUI();
 
-    if (notify_user) {
-      SOURCE.destroyAllNotifications();
-      this.radio_notify(_("Radio OFF"));
+      if (notify_user) {
+        SOURCE.destroyAllNotifications();
+        this.radio_notify(_("Radio OFF"));
+      }
+
+      pid = this.get_mpv_pid();
     }
 
     let idtemp = setTimeout (() => {
@@ -3782,6 +3806,12 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
   }
 
   check_hd_space_left(notify=true) {
+    if (!this.check_enough_space) {
+      this.settings.setValue("scheduling-allowed", true);
+      this.future_check_date = Math.ceil(Date.now() / 1000);
+      this.result_of_last_hd_space_check = true;
+      return true;
+    }
     let now = Math.ceil(Date.now() / 1000);
     if (this.future_check_date != undefined && now < this.future_check_date && this.result_of_last_hd_space_check != undefined) {
       return this.result_of_last_hd_space_check
@@ -3862,7 +3892,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
       );
     } else {
       command = `%s --no-stop-screensaver --no-terminal --no-video --no-cache --load-scripts=no %s --metadata-codepage=auto --stream-dump="%s/%s.%s" %s &`.format(
-        MPV_PROGRAM,
+        "mpv",
         (""+this.rec_format === "flac") ? "--oac=flac" : "",
         _rec_folder,
         title.replace(/\"/g, '') + "_" + date,
@@ -5368,10 +5398,18 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
 
     this.submenu_cancel_yt_downloads.actor.visible = (this.context_menu_yt_downloads.length > 0);
 
-    var pulseeffectsIsPresent = false;
-    var easyeffectsIsPresent = false;
-    findProgramViaWhich("pulseeffects", (result) => { pulseeffectsIsPresent = result != null });
-    findProgramViaWhich("easyeffects", (result) => { easyeffectsIsPresent = result != null });
+    populate_Paths()
+    .then( () => {
+      //~ global.log("Paths:" + JSON.stringify(Paths, null, 2));
+      MPV_PROGRAM = Paths["mpv"];
+      SOX_PROGRAM = Paths["sox"];
+      YTDLP_PROGRAM = Paths["yt-dlp"];
+      YOUTUBEDL_PROGRAM = Paths["youtube-dl"];
+    } )
+    .catch( e => {global.log("populate_Paths() error: " + e)} );
+
+    var pulseeffectsIsPresent = Paths["pulseeffects"] != null;
+    var easyeffectsIsPresent = Paths["easyeffects"] != null;
     let _to = setTimeout(() => {
       clearTimeout(_to);
       this.context_menu_item_pulseEffects.actor.visible = pulseeffectsIsPresent;
@@ -6780,8 +6818,17 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
   }
 
   get streamripper_is_present() {
-    var streamripperIsPresent = false;
-    findProgramViaWhich("streamripper", (result) => { streamripperIsPresent = result != null });
+    populate_Paths()
+    .then( () => {
+      //~ global.log("Paths:" + JSON.stringify(Paths, null, 2));
+      MPV_PROGRAM = Paths["mpv"];
+      SOX_PROGRAM = Paths["sox"];
+      YTDLP_PROGRAM = Paths["yt-dlp"];
+      YOUTUBEDL_PROGRAM = Paths["youtube-dl"];
+    } )
+    .catch( e => {global.log("populate_Paths() error: " + e)} );
+
+    var streamripperIsPresent = Paths["streamripper"] != null;
     return streamripperIsPresent;
   }
 

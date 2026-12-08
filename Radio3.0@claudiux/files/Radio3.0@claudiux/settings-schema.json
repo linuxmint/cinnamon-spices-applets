@@ -408,6 +408,7 @@
       "type": "section",
       "title": "Preservation of hard disk space",
       "keys": [
+        "limits-hd-space-check",
         "limits-hd-space-left-label",
         "limits-hd-size-prefixes",
         "limits-hd-value"
@@ -1380,11 +1381,17 @@
     },
     "tooltip": "Please note that this choice will have no effect on any current recording, but on subsequent ones."
   },
+  "limits-hd-space-check": {
+    "type": "switch",
+    "default": false,
+    "description": "Check to make sure there is enough free disk space"
+  },
   "limits-hd-space-left-label": {
     "type": "textview",
     "description": "Space remaining on disk when opening this window:",
     "default": "",
-    "height": 25
+    "height": 25,
+    "dependency": "limits-hd-space-check"
   },
   "limits-hd-size-prefixes": {
     "type": "combobox",
@@ -1396,7 +1403,8 @@
       "GiB (binary)": "base-2",
       "GiB (binary long)": "base-2-full"
     },
-    "tooltip": "Changing this also changes Nemo's file size prefixes."
+    "tooltip": "Changing this also changes Nemo's file size prefixes.",
+    "dependency": "limits-hd-space-check"
   },
   "limits-hd-value": {
     "type": "scale",
@@ -1406,7 +1414,8 @@
     "step": 1,
     "units": "Units: As defined above",
     "show-value": true,
-    "description": "Space to be left free on the hard disk"
+    "description": "Space to be left free on the hard disk",
+    "dependency": "limits-hd-space-check"
   },
   "highlight-icon-while-background-recording": {
     "type": "switch",
