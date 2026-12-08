@@ -318,12 +318,9 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
                 this.CPU_ignoreHyperthreading = false;
             }
         });
-        this.settings.bind("CPU_ignoreHyperthreading", "CPU_ignoreHyperthreading", (value) => {
-            if (value === false) this.CPU_showLoadOverTime = false;
-        });
+        this.settings.bind("CPU_ignoreHyperthreading", "CPU_ignoreHyperthreading");
         this.settings.bind("CPU_showLoadOverTime", "CPU_showLoadOverTime", (value) => {
             if (value === true) {
-                this.CPU_ignoreHyperthreading = true;
                 this.CPU_byActivity = true;
             }
         });
@@ -1489,13 +1486,11 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
                         data.splice(0, 1);
                         let total = totalValue - this.oldCPU_Total_Values[0];
                         let idle = idleValue - this.oldCPU_Idle_Values[0];
-                        if (total != 0) {
-                            data.push(2 * (total - idle) / total);
-                            this.CPU_loadAverage = Math.round(200 * (total - idle) / total);
-                        } else {
-                            data.push(0);
-                            this.CPU_loadAverage = 0;
-                        }
+                        const rawLoad = total > 0 ? (total - idle) / total : 0;
+                        const scale = this.hyperThreadingIsOn && this.CPU_ignoreHyperthreading ? 2 : 1;
+                        const load = Math.min(1, Math.max(0, rawLoad * scale));
+                        data.push(load);
+                        this.CPU_loadAverage = Math.round(100 * load);
                         this.oldCPU_Total_Values.splice(0, 1);
                         this.oldCPU_Total_Values.push(totalValue);
                         this.oldCPU_Idle_Values.splice(0, 1);
@@ -2323,7 +2318,7 @@ var MultiCpuDataProvider = class MultiCpuDataProvider {
     getColorList() {
         var colorList = [];
         let nb = this.CPUCount;
-        if (this.applet.CPU_showLoadOverTime === true && this.applet.CPU_mergeAll && this.applet.CPU_ignoreHyperthreading)
+        if (this.applet.CPU_showLoadOverTime && this.applet.CPU_mergeAll)
             nb = this.applet.CPU_showLoadOverTimeHowManyBars;
         for (let i=0; i<nb ; i++) {
             let n = i % 4;
@@ -2374,7 +2369,7 @@ var MultiCpuDataProvider = class MultiCpuDataProvider {
             percentChar = "%".padStart(9, " ");
 
         if (this.applet.CPU_showLoadOverTime) {
-            let percentage = formatNumber(parseInt(100 * this.currentReadings[this.currentReadings.length - 1]), 0);
+            let percentage = formatNumber(this.applet.CPU_loadAverage, 0);
             var percentage_str = "" + percentage;
             percentage_str = percentage_str.padStart(4);
             toolTipString += (_("CPU") + " ").padStart(spaces - lenColon, " ");
