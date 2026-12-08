@@ -10,6 +10,7 @@ const GLib = imports.gi.GLib;
 const Gtk = imports.gi.Gtk;
 const Gettext = imports.gettext;
 const CMenu = imports.gi.CMenu;
+const DocInfo = imports.misc.docInfo;
 
 const UUID = "classicalMenu@rootloewe";
 
@@ -20,7 +21,7 @@ function _(str) {
 }
 
 const DEFAULT_ORDER = ["applications", "favorites", "places", "system"];
-const CATEGORY_WIDTH = 180;
+const CATEGORY_WIDTH = 215;
 const ROW_HEIGHT = 28;
 const APP_WIDTH = 280;
 const APP_HEIGHT = 400;
@@ -46,7 +47,7 @@ function getSession() {
         try {
             _session = new imports.misc.gnomeSession.SessionManager();
         } catch (e) {
-            global.logError(UUID + ": SessionManager nicht verfügbar: " + e);
+            global.logError(UUID + ": SessionManager doesn't exists: " + e);
         }
     }
     return _session;
@@ -148,6 +149,12 @@ ClassicMenuApplet.prototype = {
             "showApplications",
             this._rebuild.bind(this)
         );
+        this.settings.bind(
+            "show-recent-files", 
+            "showRecentFiles",
+            this._onRecentFilesChanged.bind(this)
+        );
+
         this.settings.bind(
             "category-icon-size",
             "categoryIconSize",
@@ -426,6 +433,7 @@ ClassicMenuApplet.prototype = {
 
     _loadCategories: function () {
         try {
+            this._categories = [];
             this._tree = CMenu.Tree.new(
                 "cinnamon-applications.menu",
                 CMenu.TreeFlags.SORT_DISPLAY_NAME
@@ -453,26 +461,28 @@ ClassicMenuApplet.prototype = {
             this._categories.sort((a, b) => a.name.localeCompare(b.name));
 
             this._categories.unshift({
-                name: _("Alle Anwendungen"),
+                name: _("All Applications"),
                 directory: null,
                 iconName: "view-grid-symbolic",
                 isAllApplications: true
             });
-
-            this._categories.push({
-                name: _("Zuletzt verwendet"),
-                directory: null,
-                iconName: "document-open-recent-symbolic",
-                isRecent: true
-            });
-
+            
+            if (this.showRecentFiles) {
+                this._categories.push({
+                    name: _("Recent Files"),
+                    directory: null,
+                    iconName: "document-open-recent-symbolic",
+                    isRecent: true
+                });
+            }
+            
             this._buildCategoryRows();
         } catch (e) {
             global.logError(
-                UUID + ": Kategorien konnten nicht geladen werden: " +
+                UUID + ": Categories could not load: " +
                 e + "\n" + (e.stack || "")
             );
-            this._showMenuError(_("Menü konnte nicht geladen werden."));
+            this._showMenuError(_("Menu could not load."));
         }
     },
 
@@ -622,43 +632,64 @@ ClassicMenuApplet.prototype = {
     _showRecentItems: function () {
         this._clearBox(this._applicationBox);
 
-        const items = Gtk.RecentManager.get_default().get_items()
-            .filter(item => item.exists())
-            .sort((a, b) =>
-                b.get_modified().to_unix() - a.get_modified().to_unix()
-            )
+        const size = this.applicationIconSize;
+        const privacy = new Gio.Settings({ schema_id: "org.cinnamon.desktop.privacy" });
+
+        if (!privacy.get_boolean("remember-recent-files")) {
+            this._applicationBox.add_actor(new St.Label({
+                text: _("Recent files are disabled in privacy settings"),
+                style: "padding: 8px;"
+            }));
+            return;
+        }
+
+        const recents = DocInfo.getDocManager()._infosByTimestamp
+            .filter(info => !info.name.startsWith("."))
             .slice(0, RECENT_LIMIT);
 
-        for (const item of items) {
-            const gicon = item.get_gicon();
-            const icon = gicon
-                ? new St.Icon({
-                    gicon: gicon,
-                    icon_type: St.IconType.FULLCOLOR,
-                    icon_size: APPLICATION_ICON_SIZE
-                })
-                : new St.Icon({
-                    icon_name: "document-open-recent",
-                    icon_size: APPLICATION_ICON_SIZE
-                });
+        if (recents.length === 0) {
+            this._applicationBox.add_actor(new St.Label({
+                text: _("No recent files"),
+                style: "padding: 8px;"
+            }));
+            return;
+        }
 
-            const row = this._makeRow(
-                icon,
-                item.get_display_name() || ""
-            );
+        for (const info of recents) {
+            const row = this._makeRow(info.createIcon(size), info.name);
 
             row.connect("button-press-event", (actor, event) => {
                 if (event.get_button() !== 1) {
                     return false;
                 }
-
-                Gio.AppInfo.launch_default_for_uri(item.get_uri(), null);
-                this.menus.applications.close();
+                Gio.AppInfo.launch_default_for_uri(info.uri, null);
+                this._menu.close();
                 return true;
             });
 
             this._applicationBox.add_actor(row);
         }
+
+        const clearRow = this._makeRow(
+            new St.Icon({ icon_name: "edit-clear", icon_type: St.IconType.SYMBOLIC, icon_size: 22 }),
+            _("Clear list")
+        );
+
+        clearRow.connect("button-press-event", (actor, event) => {
+            if (event.get_button() !== 1) {
+                return false;
+            }
+            new Gtk.RecentManager().purge_items();
+            this._showRecentItems();
+            return true;
+        });
+
+        this._applicationBox.add_actor(clearRow);
+    },
+
+    _clearRecentItems: function () {
+        Gtk.RecentManager.get_default().purge_items();
+        this._showRecentItems();
     },
 
     _onIconSizeChanged: function () {
@@ -1018,7 +1049,17 @@ ClassicMenuApplet.prototype = {
             this.bar.destroy();
             this.bar = null;
         }
-    }
+    },
+        
+    _onRecentFilesChanged: function () {
+        if (!this._categoryBox) {
+            return;
+        }
+        const previousName = this._currentCategory ? this._currentCategory.name : null;
+        this._loadCategories();
+        const restored = this._categories.find(c => c.name === previousName);
+        this._activateCategory(restored || this._categories[0]);
+    },
 };
 
 function main(metadata, orientation, panelHeight, instanceId) {
