@@ -25,7 +25,24 @@ function _require(relPath) {
     }
 }
 
-var {find_program_in_path} = _require("./lib/findProgramInPath");
+var { find_program_in_path } = _require("./lib/findProgramInPath");
+var Paths = {"pkexec": null, "sysctl": null};
+
+var populate_Paths = async function() {
+  for (let program of Object.keys(Paths)) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2));
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
+
+
 var { to_string } = _require("./lib/tostring");
 var { readFileAsync } = _require("./lib/readFileAsync");
 var Graphs = _require("./lib/Graphs");
@@ -48,6 +65,7 @@ const NETWORK_DEVICES_STATUS_PATH = XDG_RUNTIME_DIR + "/network_devices";
 const POWER_SUPPLY_PATH = "/sys/class/power_supply";
 
 const rate = _("/s");
+const spaces_init = 17;
 var spaces = 17; //20
 const translated_strings = [
     _("Core 128:"),
@@ -168,11 +186,8 @@ var formatBytesValueUnit = (bytes, decimals=2, withRate=true, forceBinary=undefi
     } else {
         value = (bytes / Math.pow(k, i)).toPrecision(dm).toString();
     }
-
     return [value, sizes[i] + _rate];
 }
-
-
 
 Gettext.bindtextdomain(UUID, USER_DATA_DIR + "/locale");
 function _(str) {
@@ -238,9 +253,12 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
         this.settings.bind("tooltipFontSize", "tooltipFontSize", () => { this.setTooltipStyle(); });
         this.settings.bind("tooltipBorderRadiusTopLeft", "tooltipBorderRadiusTopLeft", () => { this.setTooltipStyle(); });
         this.settings.bind("tooltipBorderRadiusTopRight", "tooltipBorderRadiusTopRight", () => { this.setTooltipStyle(); });
+        this.settings.bind("tooltipIncreaseTopBottom", "tooltipIncreaseTopBottom");
+        this.settings.bind("tooltipSpaceAtEndOfBox", "tooltipSpaceAtEndOfBox");
+        this.settings.bind("tooltipIncreaseLeftRight", "tooltipIncreaseLeftRight", (value) => { spaces = spaces_init + 2 * value; } );
+        spaces = spaces_init + 2 * this.tooltipIncreaseLeftRight;
         this.settings.bind("tooltipChangeBackgroundColor", "tooltipChangeBackgroundColor", () => { this.setTooltipStyle(); });
         this.settings.bind("tooltipBackgroundColor", "tooltipBackgroundColor", () => { this.setTooltipStyle(); });
-        this.setTooltipStyle();
         //~ this.settings.bind("widthWhithoutAnyGraph", "widthWhithoutAnyGraph");
         this.settings.bind("CPU_labelOn", "CPU_labelOn");
         this.settings.bind("CPU_labelForeground", "CPU_labelForeground");
@@ -910,7 +928,7 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
             this._applet_context_menu.addMenuItem(this.w_graphs_item, 1);
         }
 
-        if (this.is_sudoer && find_program_in_path("pkexec") && find_program_in_path("sysctl")) {
+        if (this.is_sudoer && Paths["pkexec"] != null && Paths["sysctl"] != null) {
             this._applet_context_menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             let drop_cache_item = new Applet.MenuItem(
                 _("Drop Memory Cache (needs root rights)"),
@@ -1882,11 +1900,23 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
             }
         }
         for (let provider of providers) {
-            appletTooltipString += this[provider].getTooltipString();
+            //~ if (this.tooltipSpaceAtEndOfBox > 0)
+                //~ for (let i=0; i<this.tooltipSpaceAtEndOfBox; i++)
+                    //~ appletTooltipString += "\n";
+            if (provider === "swapProvider")
+                appletTooltipString += this[provider].getTooltipString();
+            else
+                appletTooltipString += this[provider].getTooltipString() + "\n";
         }
 
-        if (this.hovered)
-            this.set_applet_tooltip(appletTooltipString.trimEnd(), true);
+        var _around = "";
+        for (let i=0; i<this.tooltipIncreaseTopBottom; i++)
+            _around += "\n";
+        if (this.hovered) {
+            appletTooltipString = _around + appletTooltipString.trim() + _around;
+
+            this.set_applet_tooltip(appletTooltipString, true);
+        }
     }
 
     /** Network
@@ -1970,6 +2000,7 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
 
     on_applet_added_to_panel(userEnabled) {
         this.isRunning = true;
+        this.setTooltipStyle();
         this._renew_network_devices_status();
         this.monitor_interfaces();
         this.run_main_loop();
@@ -2080,7 +2111,7 @@ var MemDataProvider = class MemDataProvider {
         }
         let percentChar = "%";
         if (this.applet.percentAtEndOfLine)
-            percentChar = "%".padStart(6, " ");
+            percentChar = "%".padStart(7, " ");
         if (this.applet.Mem_onlyUsedAvailable) {
             toolTipString += _("Used:").split(":")[0].padStart(spaces, " ") + ":\t" + "" + formatNumber(parseFloat((Math.round(1000 * this.currentReadings[0])/10)).toFixed(2), 2).padStart(8, " ") + percentChar + "\n";
             toolTipString += _("Available:").split(":")[0].padStart(spaces, " ") + ":\t" + "" + formatNumber(parseFloat((Math.round(1000 * (1 - this.currentReadings[0]))/10)).toFixed(2), 2).padStart(8, " ") + percentChar + "\n";
@@ -2090,7 +2121,7 @@ var MemDataProvider = class MemDataProvider {
                 toolTipString += (attributes[i]).split(":")[0].padStart(spaces, " ") + ":\t" + "" + formatNumber(parseFloat((Math.round(1000 * this.currentReadings[i])/10)).toFixed(2), 2).padStart(8, " ") + percentChar + "\n";
             }
         }
-        return toolTipString;
+        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);;
     }
 
     get isEnabled() {
@@ -2153,7 +2184,7 @@ var BufferCacheSharedDataProvider = class BufferCacheSharedDataProvider {
             let valueLen = (""+value).length;
             toolTipString += attributes[i].padStart(spaces - lenColon, " ") + colon + "\t" + "" + value.padStart(8, " ") + " " + unit.padStart(6, " ") + "\n";
         }
-        return toolTipString;
+        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabledTooltip() {
@@ -2224,9 +2255,9 @@ var SwapDataProvider = class SwapDataProvider {
             if (isNaN(parseFloat(swapUsedAmount))) swapUsedAmount = "0";
             let [swapAvailableAmount, swapAvailableUnit] = formatBytesValueUnit(this.swapTotal * (1 - this.currentReadings[0]), 2, false, forceBinary);
             toolTipString += _("Used:").split(":")[0].padStart(spaces, " ") + ":\t"  + "" + formatNumber(parseFloat(swapUsedAmount).toFixed(2), 2).padStart(8, " ") + " " + swapUsedUnit.padStart(6, " ") + "\n";
-            toolTipString += _("Available:").split(":")[0].padStart(spaces, " ") + ":\t"  + "" + formatNumber(parseFloat(swapAvailableAmount).toFixed(2), 2).padStart(8, " ") + " " + swapAvailableUnit.padStart(6, " ") + "\n";
+            toolTipString += _("Available:").split(":")[0].padStart(spaces, " ") + ":\t"  + "" + formatNumber(parseFloat(swapAvailableAmount).toFixed(2), 2).padStart(8, " ") + " " + swapAvailableUnit.padStart(6, " ");
         }
-        return toolTipString;
+        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabled() {
@@ -2296,7 +2327,7 @@ var ZramDataProvider = class ZramDataProvider {
         toolTipString += bytesRow(_("Disk size"), this.data.disksize);
         toolTipString += bytesRow(_("Data"), this.data.orig);
         toolTipString += bytesRow(_("Compressed"), this.data.compr);
-        return toolTipString;
+        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabledTooltip() {
@@ -2381,6 +2412,7 @@ var MultiCpuDataProvider = class MultiCpuDataProvider {
             //~ toolTipString += colon + "\t" + " " + percentage_str + percentChar + "\n";
             toolTipString += colon + "\t" + " " + percentage_str + percentChar + "\n";
         } else {
+            var _row = "";
             for (let i = 0; i < this.CPUCount; i++) {
                 let percentage = formatNumber(parseInt(100 * this.currentReadings[i]), 0);
                 var percentage_str = "" + percentage;
@@ -2393,21 +2425,26 @@ var MultiCpuDataProvider = class MultiCpuDataProvider {
                     toolTipString += colon + "\t" + " " + percentage_str + percentChar + "\n";
                 } else {
                     if (this.applet.CPU_groupInSetsOf4) {
-                        toolTipString += ("" + i).padStart("100".length + lenColon - 1, " ");
+                        if (i % 4 === 0)
+                            _row = "";
+                        _row += ("" + i).padStart("100".length + lenColon - 1, " ");
                         //~ toolTipString += colon + " " + percentage_str + percentChar;
-                        toolTipString += colon + " " + percentage_str + percentChar;
+                        _row += colon + " " + percentage_str + percentChar;
                         //~ toolTipString += colon + percentage_str + percentChar;
-                        if (i % 4 === 3)
+                        if (i % 4 === 3) {
+                            toolTipString += " ".padStart(Math.trunc(Math.abs((2 * spaces - _row.length) / 2)), " ");
+                            toolTipString += _row;
                             toolTipString += "\n";
+                        }
                     } else {
                         toolTipString += (_("Core") + " " + i).padStart(spaces - lenColon, " ");
-                        toolTipString += colon + "\t" + " " + percentage_str + percentChar + "\n";
+                        toolTipString += colon + "\t" + " " + percentage_str + " " + percentChar + "\n";
                     }
                 }
 
             }
         }
-        return toolTipString;
+        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get CPUCount() {
@@ -2606,7 +2643,7 @@ var NetDataProvider = class NetDataProvider {
                 toolTipString += _("Up:").split(":")[0].padStart(spaces, " ") + ":"  + "\t" + "" + up_value.padStart(8) + " " + up_unit.padStart(6, " ") + "\n";
             }
         }
-        return toolTipString;
+        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabled() {
@@ -2786,7 +2823,7 @@ var DiskDataProvider = class DiskDataProvider {
                 toolTipString += _("Write:").split(":")[0].padStart(spaces, " ") + ":" + "\t" + "" + write.padStart(8, " ") + " " + write_unit.padStart(6, " ") + "\n";
             }
         }
-        return toolTipString;
+        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabled() {
@@ -2843,7 +2880,7 @@ var DiskUsageDataProvider = class DiskUsageDataProvider {
         let lenColon = Math.max(colon.length - 1, 0);
         let percentChar = "%";
         if (this.applet.percentAtEndOfLine)
-            percentChar = "%".padStart(9, " ");
+            percentChar = "%".padStart(10, " ");
 
         var names = [];
         for (let p of this.applet.DiskUsage_pathList) {
@@ -2872,7 +2909,7 @@ var DiskUsageDataProvider = class DiskUsageDataProvider {
             }
         }
 
-        return toolTipString;
+        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get PathCount() {
@@ -2966,7 +3003,7 @@ var BatteryDataProvider = class BatteryDataProvider {
             }
         }
 
-        return toolTipString;
+        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get PathCount() {

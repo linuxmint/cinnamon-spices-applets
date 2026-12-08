@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-11-05 22:42+0100\n"
+"POT-Creation-Date: 2026-12-09 00:04+0100\n"
 "PO-Revision-Date: 2026-11-05 20:00-0300\n"
 "Last-Translator: claudiux\n"
 "Language-Team: \n"
@@ -21,9 +21,9 @@ msgstr ""
 
 #. 5.6->settings-schema.json->pageCPU->title
 #. 3.0/DataProviders.js:107 3.0/prefs.js:183 3.2/DataProviders.js:107
-#. 3.2/prefs.js:187 3.4/DataProviders.js:58 3.4/prefs.js:195 5.6/applet.js:83
-#. 5.6/applet.js:932 5.6/applet.js:1860 5.6/applet.js:2316 5.6/applet.js:2378
-#. 5.6/applet.js:2389 4.0/DataProviders.js:55 4.0/prefs.js:303
+#. 3.2/prefs.js:187 3.4/DataProviders.js:58 3.4/prefs.js:195 5.6/applet.js:103
+#. 5.6/applet.js:952 5.6/applet.js:1880 5.6/applet.js:2349 5.6/applet.js:2411
+#. 5.6/applet.js:2424 4.0/DataProviders.js:55 4.0/prefs.js:303
 #. 3.0/prefsui.glade:452 3.2/prefsui.glade:504 3.4/prefsui.glade:434
 #. 4.0/prefsui.glade:580
 msgid "CPU"
@@ -35,12 +35,12 @@ msgid "------------- CPU ------------"
 msgstr "------------- CPU ------------"
 
 #. 3.0/DataProviders.js:117 3.2/DataProviders.js:117 3.4/DataProviders.js:129
-#. 5.6/applet.js:2398 4.0/DataProviders.js:126
+#. 5.6/applet.js:2440 4.0/DataProviders.js:126
 msgid "Core"
 msgstr "Núcleo"
 
 #. 3.0/DataProviders.js:157 3.2/DataProviders.js:157 3.4/DataProviders.js:141
-#. 5.6/applet.js:84 5.6/applet.js:1863 5.6/applet.js:1999
+#. 5.6/applet.js:104 5.6/applet.js:1883 5.6/applet.js:2032
 #. 4.0/DataProviders.js:138
 msgid "MEM"
 msgstr "MEM"
@@ -50,27 +50,27 @@ msgstr "MEM"
 msgid "----------- Memory -----------"
 msgstr "----------- Memoria ----------"
 
-#. 3.0/DataProviders.js:164 3.2/DataProviders.js:164 5.6/applet.js:55
+#. 3.0/DataProviders.js:164 3.2/DataProviders.js:164 5.6/applet.js:75
 msgid "Usedup:"
 msgstr "Usado:"
 
 #. 3.0/DataProviders.js:165 3.2/DataProviders.js:165 3.4/DataProviders.js:162
-#. 5.6/applet.js:2086 4.0/DataProviders.js:159
+#. 5.6/applet.js:2119 4.0/DataProviders.js:159
 msgid "Cached:"
 msgstr "En caché:"
 
 #. 3.0/DataProviders.js:166 3.2/DataProviders.js:166 3.4/DataProviders.js:162
-#. 5.6/applet.js:2086 4.0/DataProviders.js:159
+#. 5.6/applet.js:2119 4.0/DataProviders.js:159
 msgid "Buffer:"
 msgstr "Buffer:"
 
 #. 3.0/DataProviders.js:167 3.2/DataProviders.js:167 3.4/DataProviders.js:162
-#. 5.6/applet.js:56 5.6/applet.js:2086 4.0/DataProviders.js:159
+#. 5.6/applet.js:76 5.6/applet.js:2119 4.0/DataProviders.js:159
 msgid "Free:"
 msgstr "Libre:"
 
 #. 3.0/DataProviders.js:194 3.2/DataProviders.js:194 3.4/DataProviders.js:176
-#. 5.6/applet.js:2173 4.0/DataProviders.js:173
+#. 5.6/applet.js:2206 4.0/DataProviders.js:173
 msgid "SWAP"
 msgstr "SWAP"
 
@@ -81,16 +81,16 @@ msgstr "------------ Swap ------------"
 
 #. 5.6->settings-schema.json->Mem_colorSwap->description
 #. 3.0/DataProviders.js:200 3.2/DataProviders.js:200 3.4/DataProviders.js:195
-#. 5.6/applet.js:57 5.6/applet.js:2206 4.0/DataProviders.js:194
+#. 5.6/applet.js:77 5.6/applet.js:2239 4.0/DataProviders.js:194
 #. 3.0/prefsui.glade:785 3.2/prefsui.glade:837 3.4/prefsui.glade:761
 #. 4.0/prefsui.glade:907
 msgid "Swap"
 msgstr "Swap"
 
 #. 3.0/DataProviders.js:264 3.2/DataProviders.js:264 3.4/DataProviders.js:205
-#. 5.6/applet.js:85 5.6/applet.js:1869 5.6/applet.js:2428 5.6/lib/Graphs.js:897
-#. 5.6/lib/Graphs.js:929 5.6/lib/Graphs.js:1156 5.6/lib/Graphs.js:1207
-#. 4.0/DataProviders.js:204
+#. 5.6/applet.js:105 5.6/applet.js:1889 5.6/applet.js:2470
+#. 5.6/lib/Graphs.js:898 5.6/lib/Graphs.js:930 5.6/lib/Graphs.js:1157
+#. 5.6/lib/Graphs.js:1208 4.0/DataProviders.js:204
 msgid "NET"
 msgstr "RED"
 
@@ -100,7 +100,7 @@ msgid "---------- Networks ----------"
 msgstr "------------ Redes -----------"
 
 #. 3.0/DataProviders.js:308 3.2/DataProviders.js:308 3.4/DataProviders.js:300
-#. 5.6/applet.js:59 5.6/applet.js:2600 4.0/DataProviders.js:298
+#. 5.6/applet.js:79 5.6/applet.js:2642 4.0/DataProviders.js:298
 msgid "Down:"
 msgstr "Descarga:"
 
@@ -110,14 +110,14 @@ msgid "(KiB/s)"
 msgstr "(KiB/s)"
 
 #. 3.0/DataProviders.js:309 3.2/DataProviders.js:309 3.4/DataProviders.js:301
-#. 5.6/applet.js:60 5.6/applet.js:2601 4.0/DataProviders.js:299
+#. 5.6/applet.js:80 5.6/applet.js:2643 4.0/DataProviders.js:299
 msgid "Up:"
 msgstr "Subida:"
 
 #. 3.0/DataProviders.js:382 3.2/DataProviders.js:382 3.4/DataProviders.js:317
-#. 5.6/applet.js:86 5.6/applet.js:1872 5.6/applet.js:2623 5.6/applet.js:2803
-#. 5.6/lib/Graphs.js:891 5.6/lib/Graphs.js:930 5.6/lib/Graphs.js:1157
-#. 5.6/lib/Graphs.js:1218 4.0/DataProviders.js:315
+#. 5.6/applet.js:106 5.6/applet.js:1892 5.6/applet.js:2665 5.6/applet.js:2849
+#. 5.6/lib/Graphs.js:892 5.6/lib/Graphs.js:931 5.6/lib/Graphs.js:1158
+#. 5.6/lib/Graphs.js:1219 4.0/DataProviders.js:315
 msgid "DISK"
 msgstr "DISCO"
 
@@ -127,7 +127,7 @@ msgid "------------ Disks -----------"
 msgstr "----------- Discos -----------"
 
 #. 3.0/DataProviders.js:411 3.2/DataProviders.js:411 3.4/DataProviders.js:386
-#. 5.6/applet.js:61 5.6/applet.js:2780 4.0/DataProviders.js:384
+#. 5.6/applet.js:81 5.6/applet.js:2822 4.0/DataProviders.js:384
 msgid "Read:"
 msgstr "Lectura:"
 
@@ -137,7 +137,7 @@ msgid "(MiB/s)"
 msgstr "(MiB/s)"
 
 #. 3.0/DataProviders.js:412 3.2/DataProviders.js:412 3.4/DataProviders.js:387
-#. 5.6/applet.js:62 5.6/applet.js:2781 4.0/DataProviders.js:385
+#. 5.6/applet.js:82 5.6/applet.js:2823 4.0/DataProviders.js:385
 msgid "Write:"
 msgstr "Escritura:"
 
@@ -195,12 +195,12 @@ msgstr "Escritura"
 msgid "Error while saving file:"
 msgstr "Error al guardar el archivo:"
 
-#. 3.4/DataProviders.js:49 5.6/applet.js:48 4.0/DataProviders.js:47
+#. 3.4/DataProviders.js:49 5.6/applet.js:67 4.0/DataProviders.js:47
 msgid "/s"
 msgstr "/s"
 
-#. 3.4/DataProviders.js:162 5.6/applet.js:54 5.6/applet.js:2076
-#. 5.6/applet.js:2083 5.6/applet.js:2086 5.6/applet.js:2224
+#. 3.4/DataProviders.js:162 5.6/applet.js:74 5.6/applet.js:2109
+#. 5.6/applet.js:2116 5.6/applet.js:2119 5.6/applet.js:2257
 #. 4.0/DataProviders.js:159
 msgid "Used:"
 msgstr "Usada:"
@@ -222,91 +222,91 @@ msgstr ""
 "\tFedora: libgtop2-devel\n"
 "\tArch: libgtop "
 
-#. 5.6/applet.js:51
+#. 5.6/applet.js:71
 msgid "Core 128:"
 msgstr "Núcleo 128:"
 
-#. 5.6/applet.js:52
+#. 5.6/applet.js:72
 msgid "Unrecoverable:"
 msgstr "Irrecuperable:"
 
-#. 5.6/applet.js:53
+#. 5.6/applet.js:73
 msgid "Recoverable:"
 msgstr "Recuperable:"
 
-#. 5.6/applet.js:58
+#. 5.6/applet.js:78
 msgid "Swap:"
 msgstr "Swap:"
 
-#. 5.6/applet.js:63
+#. 5.6/applet.js:83
 msgid "Load:"
 msgstr "Carga:"
 
-#. 5.6/applet.js:64
+#. 5.6/applet.js:84
 msgid "Unload:"
 msgstr "Descarga:"
 
-#. 5.6/applet.js:87 5.6/applet.js:1875
+#. 5.6/applet.js:107 5.6/applet.js:1895
 msgid "DISK USAGE"
 msgstr "USO DEL DISCO"
 
-#. 5.6/applet.js:88 5.6/applet.js:1878
+#. 5.6/applet.js:108 5.6/applet.js:1898
 msgid "BATTERY"
 msgstr "BATERÍA"
 
 #. 5.6->settings-schema.json->RefreshAll_btn->description
-#. 5.6/applet.js:887
+#. 5.6/applet.js:907
 msgid "Refresh All"
 msgstr "Actualizar todo"
 
-#. 5.6/applet.js:897
+#. 5.6/applet.js:917
 msgid "Without any graphics"
 msgstr "Sin gráficos"
 
-#. 5.6/applet.js:903
+#. 5.6/applet.js:923
 msgid "With graphics"
 msgstr "Con gráficos"
 
-#. 5.6/applet.js:914
+#. 5.6/applet.js:934
 msgid "Drop Memory Cache (needs root rights)"
 msgstr "Eliminar caché de memoria (necesita derechos de root)"
 
-#. 5.6/applet.js:930
+#. 5.6/applet.js:950
 msgid "Configure..."
 msgstr "Configurar..."
 
 #. 5.6->settings-schema.json->pageGeneral->title
-#. 5.6/applet.js:931 3.0/prefsui.glade:281 3.2/prefsui.glade:333
+#. 5.6/applet.js:951 3.0/prefsui.glade:281 3.2/prefsui.glade:333
 #. 3.4/prefsui.glade:264 4.0/prefsui.glade:299
 msgid "General"
 msgstr "General"
 
 #. 5.6->settings-schema.json->pageMem->title
-#. 5.6/applet.js:933 5.6/applet.js:2059 3.0/prefsui.glade:832
+#. 5.6/applet.js:953 5.6/applet.js:2092 3.0/prefsui.glade:832
 #. 3.2/prefsui.glade:884 3.4/prefsui.glade:808 4.0/prefsui.glade:954
 msgid "Memory"
 msgstr "Memoria"
 
 #. 5.6->settings-schema.json->pageNetwork->title
-#. 5.6/applet.js:934 5.6/applet.js:1599 5.6/applet.js:2438
+#. 5.6/applet.js:954 5.6/applet.js:1619 5.6/applet.js:2480
 #. 3.0/prefsui.glade:1154 3.2/prefsui.glade:1206 3.4/prefsui.glade:1143
 #. 4.0/prefsui.glade:1289
 msgid "Network"
 msgstr "Red"
 
 #. 5.6->settings-schema.json->pageDisk->title
-#. 5.6/applet.js:935 3.0/prefsui.glade:1488 3.2/prefsui.glade:1540
+#. 5.6/applet.js:955 3.0/prefsui.glade:1488 3.2/prefsui.glade:1540
 #. 3.4/prefsui.glade:1489 4.0/prefsui.glade:1635
 msgid "Disk IO"
 msgstr "E/S de disco"
 
 #. 5.6->settings-schema.json->pageDiskUsage->title
-#. 5.6/applet.js:936
+#. 5.6/applet.js:956
 msgid "Disk Usage"
 msgstr "Uso de disco"
 
 #. 5.6->settings-schema.json->pageBattery->title
-#. 5.6/applet.js:937 5.6/applet.js:2914
+#. 5.6/applet.js:957 5.6/applet.js:2964
 msgid "Battery"
 msgstr "Batería"
 
@@ -316,81 +316,81 @@ msgstr "Batería"
 #. 5.6->settings-schema.json->sectionMemoryColors->title
 #. 5.6->settings-schema.json->sectionDiskUsageColors->title
 #. 5.6->settings-schema.json->sectionBatteryColors->title
-#. 5.6/applet.js:938 3.0/prefsui.glade:411 3.0/prefsui.glade:584
+#. 5.6/applet.js:958 3.0/prefsui.glade:411 3.0/prefsui.glade:584
 #. 3.2/prefsui.glade:463 3.2/prefsui.glade:636 3.4/prefsui.glade:392
 #. 3.4/prefsui.glade:564 4.0/prefsui.glade:494 4.0/prefsui.glade:710
 msgid "Colors"
 msgstr "Colores"
 
-#. 5.6/applet.js:1091 5.6/applet.js:1134 5.6/applet.js:1148
+#. 5.6/applet.js:1111 5.6/applet.js:1154 5.6/applet.js:1168
 msgid "root"
 msgstr "root"
 
-#. 5.6/applet.js:1707 5.6/applet.js:2634 5.6/applet.js:2730 5.6/applet.js:2854
-#. 5.6/applet.js:2856
+#. 5.6/applet.js:1727 5.6/applet.js:2676 5.6/applet.js:2772 5.6/applet.js:2900
+#. 5.6/applet.js:2902
 msgid "Disks"
 msgstr "Disco"
 
-#. 5.6/applet.js:2077 5.6/applet.js:2084 5.6/applet.js:2225
+#. 5.6/applet.js:2110 5.6/applet.js:2117 5.6/applet.js:2258
 msgid "Available:"
 msgstr "Disponible:"
 
-#. 5.6/applet.js:2110
+#. 5.6/applet.js:2143
 msgid "Buffers/Cache/Shared"
 msgstr "Búferes/Caché/Compartido"
 
-#. 5.6/applet.js:2142 5.6/applet.js:2365 5.6/applet.js:2597 5.6/applet.js:2598
-#. 5.6/applet.js:2777 5.6/applet.js:2778 5.6/applet.js:2833 5.6/applet.js:2919
+#. 5.6/applet.js:2175 5.6/applet.js:2398 5.6/applet.js:2639 5.6/applet.js:2640
+#. 5.6/applet.js:2819 5.6/applet.js:2820 5.6/applet.js:2879 5.6/applet.js:2969
 msgid ":"
 msgstr ":"
 
-#. 5.6/applet.js:2144 3.0/prefsui.glade:684 3.2/prefsui.glade:736
+#. 5.6/applet.js:2177 3.0/prefsui.glade:684 3.2/prefsui.glade:736
 #. 3.4/prefsui.glade:663 4.0/prefsui.glade:809
 msgid "Buffer"
 msgstr "Buffer"
 
 #. 5.6->settings-schema.json->Mem_colorCache->description
-#. 5.6/applet.js:2144
+#. 5.6/applet.js:2177
 msgid "Cache"
 msgstr "Caché"
 
-#. 5.6/applet.js:2144
+#. 5.6/applet.js:2177
 msgid "Shared"
 msgstr "Compartido"
 
-#. 5.6/applet.js:2246 5.6/applet.js:2287
+#. 5.6/applet.js:2279 5.6/applet.js:2320
 msgid "ZRAM"
 msgstr "ZRAM"
 
-#. 5.6/applet.js:2294
+#. 5.6/applet.js:2327
 msgid "Disk size"
 msgstr "Tamaño del disco"
 
-#. 5.6/applet.js:2295
+#. 5.6/applet.js:2328
 msgid "Data"
 msgstr "Datos"
 
-#. 5.6/applet.js:2296
+#. 5.6/applet.js:2329
 msgid "Compressed"
 msgstr "Comprimido"
 
-#. 5.6/applet.js:2352
+#. 5.6/applet.js:2385
 msgid "CPUs"
 msgstr "CPUs"
 
-#. 5.6/applet.js:2551
+#. 5.6/applet.js:2593
 msgid "Networks"
 msgstr "Redes"
 
-#. 5.6/applet.js:2828
+#. 5.6/applet.js:2874
 msgid "Usage"
 msgstr "Uso"
 
-#. 5.6/applet.js:2889 5.6/lib/Graphs.js:475
+#. 5.6/applet.js:2939 5.6/lib/Graphs.js:476
 msgid "BAT"
 msgstr "BAT"
 
-#. 5.6/applet.js:2942 5.6/applet.js:2944
+#. 5.6/applet.js:2992 5.6/applet.js:2994
 msgid "Batteries"
 msgstr "Baterías"
 
@@ -677,6 +677,28 @@ msgstr "Radio del borde superior izquierdo e inferior derecho"
 #. 5.6->settings-schema.json->tooltipBorderRadiusTopRight->description
 msgid "Border Radius Top-Right and Bottom-Left"
 msgstr "Radio del borde superior derecho e inferior izquierdo"
+
+#. 5.6->settings-schema.json->tooltipIncreaseTopBottom->units
+#. 5.6->settings-schema.json->tooltipSpaceAtEndOfBox->units
+msgid "rows"
+msgstr ""
+
+#. 5.6->settings-schema.json->tooltipIncreaseTopBottom->description
+msgid "Increase Top and Bottom sides"
+msgstr ""
+
+#. 5.6->settings-schema.json->tooltipSpaceAtEndOfBox->description
+#, fuzzy
+msgid "Space at the end of each box"
+msgstr "Coloca % al final de la línea"
+
+#. 5.6->settings-schema.json->tooltipIncreaseLeftRight->units
+msgid "columns"
+msgstr ""
+
+#. 5.6->settings-schema.json->tooltipIncreaseLeftRight->description
+msgid "Increase Left and Right sides"
+msgstr ""
 
 #. 5.6->settings-schema.json->tooltipChangeBackgroundColor->description
 msgid "Change Tooltip Background Color"
