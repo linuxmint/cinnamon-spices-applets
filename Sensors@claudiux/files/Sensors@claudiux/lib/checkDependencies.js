@@ -36,6 +36,24 @@ var {
 
 var {to_string} = _require("./lib/to-string");
 
+var Paths = {};
+var Programs = ["yay", "dnf", "zypper", "apturl", "pkexec", "pkcon", "pkgcli", "gnome-terminal", "tilix", "konsole", "guake", "qterminal", "terminator", "uxterm", "xterm"];
+for (let p of Programs) Paths[`${p}`] = null;
+
+var populate_Paths = async function() {
+  for (let program of Programs) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2))
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
+
 
 // --- To adapt to the applet --- //
 /**
@@ -146,7 +164,7 @@ if (NEEDS_FONTS_SYMBOLA) {
 
 var UPDATE = {
   "default": "sudo apt-get update",
-  "arch": GLib.find_program_in_path("yay") != null ? "yay -Syu" : "sudo pacman -Syu",
+  "arch": Paths["yay"] != null ? "yay -Syu" : "sudo pacman -Syu",
   "debian": "apt-get update",
   "devuan": "apt-get update",
   "fedora": "sudo dnf update",
@@ -156,7 +174,7 @@ var UPDATE = {
 
 var INSTALL = {
   "default": "sudo apt-get install",
-  "arch": GLib.find_program_in_path("yay") != null ? "yay -S" : "sudo pacman -S",
+  "arch": Paths["yay"] != null ? "yay -S" : "sudo pacman -S",
   "debian": "apt-get install",
   "devuan": "apt-get install",
   "fedora": "sudo dnf install",
@@ -206,7 +224,7 @@ function get_terminal() {
   var _terminals = ["gnome-terminal", "tilix", "konsole", "guake", "qterminal", "terminator", "uxterm", "xterm"];
   var t;
   for (t=0; t < _terminals.length ; ++t) {
-    if (GLib.find_program_in_path(_terminals[t])) {
+    if (Paths[_terminals[t]] != null) {
       term_found = _terminals[t];
       break
     }
@@ -237,7 +255,7 @@ function get_default_terminal_separator() {
 } // End of get_default_terminal_separator
 
 function isFedora() {
-  return GLib.find_program_in_path("dnf")
+  return Paths["dnf"] != null
 } // End of isFedora
 
 function isArchLinux() {
@@ -249,7 +267,7 @@ function isDebian() {
 } // End of isDebian
 
 function isOpenSUSE() {
-  return GLib.find_program_in_path("zypper")
+  return Paths["zypper"] != null
 } // End of isOpenSUSE
 
 function isGentoo() {
@@ -257,20 +275,20 @@ function isGentoo() {
 } // End of isGentoo
 
 function is_apturl_present() {
-  return (GLib.find_program_in_path("apturl") != null)
+  return Paths["apturl"] != null
 } // End of is_apturl_present
 
 
 function is_pkexec_present() {
-  return (GLib.find_program_in_path("pkexec") != null)
+  return Paths["pkexec"] != null
 } // End of is_pkexec_present
 
 function is_pkcon_present() {
-  return (GLib.find_program_in_path("pkcon") != null && GLib.find_program_in_path("pkexec") != null)
+  return (Paths["pkcon"] != null && Paths["pkexec"] != null)
 } // End of is_pkcon_present
 
 function is_pkgcli_present() {
-  return (GLib.find_program_in_path("pkgcli") != null && GLib.find_program_in_path("pkexec") != null)
+  return (Paths["pkgcli"] != null && Paths["pkexec"] != null)
 } // End of is_pkgcli_present
 
 function get_distro() {
@@ -357,6 +375,7 @@ Dependencies.prototype = {
   }, // End of are_dependencies_installed
 
   check_dependencies: async function() {
+    await populate_Paths();
     let installed = await this.are_dependencies_installed();
     if (!this.depAreMet && installed) {
       // At this time, the user just finished to install all dependencies.

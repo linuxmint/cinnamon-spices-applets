@@ -1,3 +1,7 @@
+### v2.0.0~20261206
+* Improvement of Screen On/Off options (with or without Lock feature).
+* Better interacts with the brightness-and-gamma-applet@cardsurf applet (when this one uses the Screen Saver method to detect screen changes).
+
 ### v1.10.0~20261205
 * Replaces each symbolic icon with an XSI icon, when available.
 * Replaces "Power Off" with "Shut Down".

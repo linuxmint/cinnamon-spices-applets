@@ -415,7 +415,7 @@ var SensorsApplet = class SensorsApplet extends Applet.Applet {
     this.s.bind("remove_icons", "remove_icons", () => { this.updateUI() });
     this.s.bind("bold_values", "bold_values", () => { this.updateUI() });
     this.s.bind("bold_italics_main_sensors", "bold_italics_main_sensors", () => { this.updateUI() });
-    this.s.bind("restart_in_menu", "restart_in_menu");
+    //~ this.s.bind("restart_in_menu", "restart_in_menu");
 
     this.detect_markup();
 
@@ -1660,13 +1660,13 @@ var SensorsApplet = class SensorsApplet extends Applet.Applet {
     this.menu.addMenuItem(suspend_switch);
     this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-    if (RELOAD() || this.restart_in_menu) {
+    //~ if (RELOAD() || this.restart_in_menu) {
       // Button 'Reload this applet':
       this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
       let _reload_button = new PopupMenu.PopupIconMenuItem(_("Reload this applet"), "edit-redo", St.IconType.SYMBOLIC);
       _reload_button.connect("activate", (event) => this.on_option_menu_reload_this_applet_clicked());
       this.menu.addMenuItem(_reload_button);
-    }
+    //~ }
   }
 
   /**
