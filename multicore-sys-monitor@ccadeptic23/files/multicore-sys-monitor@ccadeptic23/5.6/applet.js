@@ -326,8 +326,11 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
                 this.CPU_ignoreHyperthreading = true;
                 this.CPU_byActivity = true;
             }
+            this.resetCpuSamples();
         });
-        this.settings.bind("CPU_showLoadOverTimeHowManyBars", "CPU_showLoadOverTimeHowManyBars", () => { this.refreshAll() });
+        this.settings.bind("CPU_showLoadOverTimeHowManyBars", "CPU_showLoadOverTimeHowManyBars", () => {
+            if (this.CPU_showLoadOverTime) this.resetCpuSamples();
+        });
         this.settings.bind("CPU_color0", "CPU_color0");
         this.settings.bind("CPU_color1", "CPU_color1");
         this.settings.bind("CPU_color2", "CPU_color2");
@@ -505,8 +508,7 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
         });
 
         this.oldCPUvalues = [];
-        this.oldCPU_Total_Values = [];
-        this.oldCPU_Idle_Values = [];
+        this.resetCpuSamples();
 
         this.hovered = false;
         this._applet_label.connect("motion-event", (actor, event) => {
@@ -1402,6 +1404,11 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
                 i++;
             }
         }
+    }
+
+    resetCpuSamples() {
+        this.oldCPU_Total_Values = [];
+        this.oldCPU_Idle_Values = [];
     }
 
     get_cpu_info() {
