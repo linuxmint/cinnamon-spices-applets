@@ -4,7 +4,6 @@ const Gettext = imports.gettext;
 const Gio = imports.gi.Gio;
 const Lang = imports.lang;
 const Main = imports.ui.main;
-const MessageTray = imports.ui.messageTray;
 const PopupMenu = imports.ui.popupMenu;
 const Settings = imports.ui.settings;
 const St = imports.gi.St;
@@ -21,8 +20,10 @@ function _(str) {
 }
 
 // DBus
-const BUS_NAME = "net.hadess.PowerProfiles";
-const BUS_PATH = "/net/hadess/PowerProfiles";
+const BUS_NAMES = [
+  "org.freedesktop.UPower.PowerProfiles",
+  "net.hadess.PowerProfiles"
+];
 
 const POWER_PROFILES = {
   "power-saver": _("Power Saver"),
@@ -30,8 +31,8 @@ const POWER_PROFILES = {
   "performance": _("Performance")
 };
 
-const PowerProfilesInterface = `<node>
-  <interface name="net.hadess.PowerProfiles">
+const powerProfilesInterface = name => `<node>
+  <interface name="${name}">
     <property name="ActiveProfile" type="s" access="readwrite" />
     <property name="PerformanceDegraded" type="s" access="read" />
     <property name="Profiles" type="aa{sv}" access="read" />
@@ -39,7 +40,11 @@ const PowerProfilesInterface = `<node>
   </interface>
 </node>`;
 
-const PowerProfilesProxy = Gio.DBusProxy.makeProxyWrapper(PowerProfilesInterface);
+const PROFILE_ICON_LEVELS = {
+  "power-saver": 0,
+  "balanced": 50,
+  "performance": 100
+};
 
 function PowerProfilesApplet(metadata, orientation, panel_height, instance_id) {
   this._init(metadata, orientation, panel_height, instance_id);
@@ -55,102 +60,102 @@ PowerProfilesApplet.prototype = {
 
     this.metadata = metadata;
     this._profilesProxy = null;
-    this._proxyId = 0;
-
-    try {
-      this._profilesProxy = new PowerProfilesProxy(Gio.DBus.system, BUS_NAME, BUS_PATH);
-    } catch (error) {
-      global.log(`${UUID}: ` + _("Please make sure the power-profiles-daemon package is installed and the service is running."));
-      global.logError(`${UUID}: ` + _("exception:") + ` ${error.toString()}`);
-      self._check_powerprofilesctl();
-      return;
-    }
-
-    if (!this._profilesProxy.ActiveProfile) {
-      global.logError(`${UUID}: ` + _("Please make sure the power-profiles-daemon package is installed and the service is running."));
-      self._check_powerprofilesctl();
-      return;
-    }
+    this._proxySignals = [];
+    this._pending = false;
+    this._removed = false;
+    this._switchFailed = false;
+    this.Profiles = [];
 
     this.settings = new Settings.AppletSettings(this, UUID, instance_id);
     this.settings.bind("previousProfileKey", "previousProfileKey", this._setKeybinding);
     this.settings.bind("nextProfileKey", "nextProfileKey", this._setKeybinding);
     this.settings.bind("cycleProfiles", "cycleProfiles");
     this.settings.bind("showOSD", "showOSD");
-    this.settings.bind("iconStyle", "iconStyle", this._onIconStyleChanged);
+    this.settings.bind("iconStyle", "iconStyle", () => this._update());
+    this.settings.bind("showProfileLabel", "showProfileLabel", () => this._update());
     this.settings.bind("scrollBehavior", "scrollBehavior");
-
-    this.ActiveProfile = this._profilesProxy.ActiveProfile;
-    this.PerformanceDegraded = this._profilesProxy.PerformanceDegraded;
-    this.Profiles = this._profilesProxy.Profiles;
-    this.ActiveProfileHolds = this._profilesProxy.ActiveProfileHolds;
-
-    this._setIconMap();
-
-    this._proxyId = this._profilesProxy.connect("g-properties-changed", (proxy, changed, invalidated) => {
-      for (let [changedProperty, changedValue] of Object.entries(changed.deepUnpack())) {
-        if (["ActiveProfile", "ActiveProfileHolds", "PerformanceDegraded", "Profiles"].includes(changedProperty))
-            this[changedProperty] = changedValue.deepUnpack();
-        this._update();
-      }
-    });
 
     this.menuManager = new PopupMenu.PopupMenuManager(this);
     this.menu = new Applet.AppletPopupMenu(this, orientation);
     this.menuManager.addMenu(this.menu);
-    this.contentSection = new PopupMenu.PopupMenuSection();
 
     this._lastScrollDirection = null;
     this._lastScrollTime = 0;
 
     this._scrollEventId = this.actor.connect('scroll-event', Lang.bind(this, this._onScrollEvent));
 
-    this._updateApplet();
+    this._connectToDaemon();
     this.set_show_label_in_vertical_panels(false);
     this._setKeybinding();
   },
 
-  _check_powerprofilesctl() {
-    if (!GLib.find_program_in_path("powerprofilesctl")) {
-      let source = new MessageTray.Source(this.metadata.name);
-      let params = { icon: new St.Icon({ icon_name: "dialog-error-symbolic", icon_size: 48 }) };
-      let notification = new MessageTray.Notification(source, _("Power Profiles Applet Error"),
-        _("The system package 'power-profiles-daemon' is not installed.\n\nPlease install it and reload the applet."), params);
-
-      notification.addButton("open-readme", _("Open README"));
-      notification.addButton("open-website", _("Open Website"));
-      notification.connect("action-invoked", (self, action) => {
-        let launcher = new Gio.SubprocessLauncher({
-          flags: (Gio.SubprocessFlags.STDIN_PIPE |
-              Gio.SubprocessFlags.STDOUT_PIPE |
-              Gio.SubprocessFlags.STDERR_PIPE)
-        });
-
-        if (action == "open-readme") {
-          launcher.spawnv(["open", `${metadata.path}/../README.md`]);
-        } else if (action == "open-website") {
-          launcher.spawnv(["open",
-            "https://github.com/linuxmint/cinnamon-spices-applets/tree/master/power-profiles@rcalixte#dependencies"]);
-        }
-      });
-
-      Main.messageTray.add(source);
-      source.notify(notification);
+  _connectToDaemon(index = 0) {
+    if (this._removed || this._connecting)
       return;
-    }
+
+    const name = BUS_NAMES[index];
+    const Proxy = Gio.DBusProxy.makeProxyWrapper(powerProfilesInterface(name));
+    this._connecting = true;
+    new Proxy(Gio.DBus.system, name, "/" + name.replace(/\./g, "/"), (proxy, error) => {
+      if (this._removed)
+        return;
+
+      this._connecting = false;
+      if (error || !proxy.ActiveProfile) {
+        if (index + 1 < BUS_NAMES.length) {
+          this._connectToDaemon(index + 1);
+          return;
+        }
+      } else {
+        this._profilesProxy = proxy;
+        this._proxySignals = [
+          proxy.connect("g-properties-changed", () => this._update()),
+          proxy.connect("notify::g-name-owner", () => this._update())
+        ];
+      }
+      this._update();
+    });
+    this._update();
+  },
+
+  _profileIcon(profile) {
+    const level = PROFILE_ICON_LEVELS[profile] ?? 50;
+    return this.metadata.path + `/../icons/${this.iconStyle}/profile-${level}-symbolic.svg`;
   },
 
   _update() {
+    if (!this.menu)
+      return;
+
     this.menu.removeAll();
-    this._updateApplet();
-  },
+    const proxy = this._profilesProxy;
+    this.ActiveProfile = proxy?.ActiveProfile;
+    const available = (proxy?.Profiles ?? []).map(info => info.Profile.unpack());
+    this.Profiles = Object.keys(POWER_PROFILES).filter(profile => available.includes(profile));
+    this.profileIndex = this.Profiles.indexOf(this.ActiveProfile);
+    if (this.profileIndex < 0) {
+      this.set_applet_icon_symbolic_name("dialog-warning-symbolic");
+      this.set_applet_label("");
+      const status = this._connecting ? _("Connecting to the power profiles service…") :
+        _("Power profiles are unavailable");
+      this.set_applet_tooltip(status);
+      this.menu.addMenuItem(new PopupMenu.PopupMenuItem(status, { reactive: false }));
+      return;
+    }
 
-  _updateApplet() {
-    this.set_applet_icon_path(this.iconMap.get(this.ActiveProfile));
-    this.set_applet_label("");
-    this.set_applet_tooltip(_("Current Profile:") + ` ${POWER_PROFILES[this.ActiveProfile]}`);
+    const profileLabel = POWER_PROFILES[this.ActiveProfile];
+    this.set_applet_icon_path(this._profileIcon(this.ActiveProfile));
+    this.set_applet_label(this.showProfileLabel ? profileLabel : "");
+    this.set_applet_tooltip(_("Current Profile:") + ` ${profileLabel}`);
 
-    this.menu.addMenuItem(this.contentSection);
+    if (this._switchFailed) {
+      this.menu.addMenuItem(new PopupMenu.PopupIconMenuItem(_("Could not change the power profile"),
+        "dialog-warning-symbolic", St.IconType.SYMBOLIC, { reactive: false }));
+      this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+    }
+
+    this.PerformanceDegraded = proxy.PerformanceDegraded;
+    this.ActiveProfileHolds = proxy.ActiveProfileHolds ?? [];
 
     if (this.PerformanceDegraded) {
       let perfText = _("Performance Degraded:") + ` ${this.PerformanceDegraded}`;
@@ -176,30 +181,55 @@ PowerProfilesApplet.prototype = {
       this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
     }
 
-    for (let profileNum = 0; profileNum < this.Profiles.length; profileNum++) {
-      let profileName = this.Profiles[profileNum].Profile.unpack();
-      let activeItem;
-      if (profileName == this.ActiveProfile) {
-        activeItem = true;
-        this.profileIndex = profileNum;
-      } else {
-        activeItem = false;
-      }
-
-      let item = new PopupMenu.PopupMenuItem(POWER_PROFILES[profileName], { reactive: !activeItem });
-      item.setShowDot(activeItem);
-      if (!activeItem)
-        item.connect("activate", Lang.bind(this, function () {
-          this._changeProfile(profileName);
-        }));
-
+    for (const profile of this.Profiles) {
+      const active = profile === this.ActiveProfile;
+      const item = new PopupMenu.PopupMenuItem(POWER_PROFILES[profile],
+        { reactive: active || !this._pending });
+      item.actor.set_style("padding-left: 2.125em; padding-right: 2.125em;");
+      item.setShowDot(active);
+      if (active)
+        item.label.set_style("font-weight: bold;");
+      if (!active && !this._pending)
+        item.connect("activate", () => this._changeProfile(profile));
       this.menu.addMenuItem(item);
     }
   },
 
-  _changeProfile(newProfile) {
-    this._profilesProxy.ActiveProfile = newProfile;
-    this.ActiveProfile = this._profilesProxy.ActiveProfile;
+  _changeProfile(newProfile, showOSD) {
+    const proxy = this._profilesProxy;
+    if (this._pending || this.profileIndex < 0 || !this.Profiles.includes(newProfile))
+      return;
+
+    this._pending = true;
+    this._switchFailed = false;
+    this._update();
+
+    Gio.DBus.system.call(proxy.g_name, proxy.g_object_path, "org.freedesktop.DBus.Properties",
+      "Set", new GLib.Variant("(ssv)", [proxy.g_interface_name, "ActiveProfile",
+        new GLib.Variant("s", newProfile)]), null, Gio.DBusCallFlags.NONE, 5000, null,
+      (connection, result) => {
+        let success = false;
+        try {
+          connection.call_finish(result);
+          success = true;
+        } catch (error) {
+          if (!this._removed)
+            global.logError(error);
+        }
+
+        if (this._removed)
+          return;
+
+        this._pending = false;
+        this._switchFailed = !success;
+        this._update();
+        if (success && showOSD)
+          this._showProfileOSD(newProfile);
+      });
+  },
+
+  _showProfileOSD(profile) {
+    Main.osdWindowManager.show(-1, Gio.Icon.new_for_string(this._profileIcon(profile)));
   },
 
   _setKeybinding() {
@@ -218,13 +248,13 @@ PowerProfilesApplet.prototype = {
   },
 
   _switchToProfileByIndex(newIndex, showOSD) {
-    let nextProfile = this.Profiles[newIndex].Profile.unpack();
-    if (newIndex != this.profileIndex)
-      this._changeProfile(nextProfile);
+    if (this._pending || this.profileIndex < 0)
+      return;
 
-    if (showOSD)
-      Main.osdWindowManager.show(-1,
-        Gio.Icon.new_for_string(this.iconMap.get(this.ActiveProfile)));
+    if (newIndex !== this.profileIndex)
+      this._changeProfile(this.Profiles[newIndex], showOSD);
+    else if (showOSD)
+      this._showProfileOSD(this.ActiveProfile);
   },
 
   _previousProfile(showOSD) {
@@ -242,35 +272,20 @@ PowerProfilesApplet.prototype = {
   },
 
   on_applet_removed_from_panel() {
+    this._removed = true;
     this._unsetKeybinding();
 
-    if (this._scrollEventId) {
+    if (this._scrollEventId)
       this.actor.disconnect(this._scrollEventId);
-      this._scrollEventId = 0;
-    }
 
-    if (!this._profilesProxy)
-      return;
-
-    if (this._proxyId)
-      this._profilesProxy.disconnect(this._proxyId);
+    for (const signal of this._proxySignals)
+      this._profilesProxy.disconnect(signal);
   },
 
   on_applet_clicked(event) {
+    if (!this._profilesProxy && !this.menu.isOpen)
+      this._connectToDaemon();
     this.menu.toggle();
-  },
-
-  _onIconStyleChanged() {
-    this._setIconMap();
-    this._update();
-  },
-
-  _setIconMap() {
-    this.iconMap = new Map();
-    this.iconMap.set(this.Profiles[0].Profile.unpack(), this.metadata.path + `/../icons/${this.iconStyle}/profile-0-symbolic.svg`);
-    this.iconMap.set(this.Profiles.slice(-1)[0].Profile.unpack(), this.metadata.path + `/../icons/${this.iconStyle}/profile-100-symbolic.svg`);
-    if (this.iconMap.size != this.Profiles.length)
-      this.iconMap.set(this.Profiles[1].Profile.unpack(), this.metadata.path + `/../icons/${this.iconStyle}/profile-50-symbolic.svg`);
   },
 
   _onScrollEvent(actor, event) {

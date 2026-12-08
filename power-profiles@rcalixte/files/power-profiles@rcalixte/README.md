@@ -17,6 +17,9 @@ The following options are selectable from the applet menu (see the screenshot):
 * Balanced
 * Performance (if available)
 
+Enable **Show the active profile in the panel** in the applet settings to
+display the profile name beside its icon.
+
 There are two customizable keyboard shortcuts for switching profiles:
 
 * Previous profile
@@ -46,8 +49,8 @@ shortcuts:
 COMPATIBILITY
 -------------
 
-This applet has been tested to be compatible with Cinnamon 5.6+ but is
-supported for Cinnamon 5.4+.
+This applet supports Cinnamon 5.4 and later. The profile menu and optional
+panel label have been tested on Cinnamon 6.6.9.
 
 DEPENDENCIES
 ------------

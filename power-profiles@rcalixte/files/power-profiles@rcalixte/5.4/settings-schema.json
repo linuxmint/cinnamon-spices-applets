@@ -45,6 +45,11 @@
         "type": "section",
         "description": "Appearance"
     },
+    "showProfileLabel": {
+        "type": "switch",
+        "default": false,
+        "description": "Show the active profile in the panel"
+    },
     "iconStyle": {
         "type": "combobox",
         "default": "classic",
