@@ -2,62 +2,84 @@ const St = imports.gi.St;
 const GLib = imports.gi.GLib; // ++ Needed for starting programs and translations
 const Gio = imports.gi.Gio; // Needed for file infos
 const Extension = imports.ui.extension; // Needed to reload applets
-const Cinnamon = imports.gi.Cinnamon;
+const Util = imports.misc.util;
 
 function _require(relPath) {
-  if (Extension.getCurrentExtension) {
-    var Me = Extension.getCurrentExtension();
-    return Me.imports[relPath];
-  } else {
-    return require(relPath);
-  }
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
 }
 
 const MessageTray = imports.ui.messageTray; // ++ Needed for the criticalNotify() function in this script
-const Util = imports.misc.util;
+//~ var Util = _require("./lib/util");
+var {find_program_in_path} = _require("./lib/findProgramInPath");
 const Main = imports.ui.main; // ++ Needed for notify()
 const Gettext = imports.gettext;
 
-var {to_string} = _require("./lib/to-string");
-var { find_program_in_path, findProgramViaWhich } = _require("./lib/findProgramInPath");
-
-var Paths = {
-  "pipewire": null,
-  "yay": null,
-  "dnf": null,
-  "zypper": null,
-  "apturl": null,
-  "pkexec": null,
-  "pkcon": null,
-  "pkgcli": null
-};
-
-for (let k of Object.keys(Paths)) {
-  findProgramViaWhich(k, (result) => { Paths[k] = result });
-}
-
-var PIPEWIRE_ISPRESENT = () => { return Paths["pipewire"] != null };
-var YAY_ISPRESENT = () => { return Paths["yay"] != null };
-var DNF_ISPRESENT = () => { return Paths["dnf"] != null };
-var ZYPPER_ISPRESENT = () => { return Paths["zypper"] != null };
-var APTURL_ISPRESENT = () => { return Paths["apturl"] != null };
-var PKEXEC_ISPRESENT = () => { return Paths["pkexec"] != null };
-var PKCON_ISPRESENT = () => { return Paths["pkcon"] != null };
-var PKGCLI_ISPRESENT = () => { return Paths["pkgcli"] != null };
-
-// --- To adapt to the applet --- //
 /**
  * UUDI is the Universal Unique IDentifier of the applet using this dependencies management.
  */
-const APPNAME = "Radio3.0";
-const UUID = APPNAME + "@claudiux";
+var APPNAME = "Radio3.0";
+var UUID = APPNAME + "@claudiux";
+var USER_DATA_DIR = GLib.get_user_data_dir();
+var APPLET_DIR = USER_DATA_DIR + "/cinnamon/applets/" + UUID;
+var SCRIPTS_DIR = APPLET_DIR + "/scripts";
+//~ var ICONS_DIR = APPLET_DIR + "/icons";
+var _ = (str, uuid=UUID) => {
+  var customTrans = Gettext.dgettext(uuid, str);
+  if (customTrans !== str && customTrans !== "") return customTrans;
+  return Gettext.gettext(str);
+}
+
+var {to_string} = _require("./lib/to-string");
+
+var Paths = {};
+var Programs = [
+  "pipewire",
+  "yay",
+  "dnf",
+  "zypper",
+  "apturl",
+  "pkexec",
+  "pkcon",
+  "pkgcli",
+  "gnome-terminal",
+  "tilix",
+  "konsole",
+  "guake",
+  "qterminal",
+  "terminator",
+  "uxterm",
+  "xterm"
+];
+for (let p of Programs) Paths[`${p}`] = null;
+
+var populate_Paths = async function() {
+  for (let program of Programs) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2))
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
+
+
+// --- To adapt to the applet --- //
 
 /**
  * NEEDS_FONTS_SYMBOLA must be set to true when the 'symbola' fonts are needed by the applet.
  * Once NEEDS_FONTS_SYMBOLA is set to true, it is not necessary to specify in DEPENDENCIES
  * which package must be installed to obtain the 'symbola' fonts.
  */
-const NEEDS_FONTS_SYMBOLA = false;
+var NEEDS_FONTS_SYMBOLA = true;
 
 /**
  * DEPENDENCIES for each type of distro.
@@ -203,17 +225,8 @@ if (versionCompare(GLib.getenv("CINNAMON_VERSION"), "5.8") >= 0) {
   DEPENDENCIES["openSUSE"].push(["", "/usr/share/licenses/libsoup-3_0-0/COPYING", "libsoup-3_0-0"]);
 }
 
-if (PIPEWIRE_ISPRESENT && versionCompare(GLib.getenv("CINNAMON_VERSION"), "6.2") >= 0) {
+if (Paths["pipewire"] != null && versionCompare(GLib.getenv("CINNAMON_VERSION"), "6.2") >= 0) {
   DEPENDENCIES["default"].push(["pipewire-pulse", "/usr/bin/pipewire-pulse", "pipewire-pulse"]);
-}
-
-// --- Do not modify from here --- //
-if (NEEDS_FONTS_SYMBOLA) {
-  DEPENDENCIES["default"].push(["", "/usr/share/fonts/truetype/ancient-scripts/Symbola_hint.ttf", "fonts-symbola"]);
-  DEPENDENCIES["debian"].push(["", "/usr/share/fonts/truetype/ancient-scripts/Symbola_hint.ttf", "fonts-symbola"]);
-  DEPENDENCIES["devuan"].push(["", "/usr/share/fonts/truetype/ancient-scripts/Symbola_hint.ttf", "fonts-symbola"]);
-  DEPENDENCIES["fedora"].push(["", "/usr/share/fonts/gdouros-symbola/Symbola.ttf", "gdouros-symbola-fonts"]);
-  DEPENDENCIES["openSUSE"].push(["", "/usr/share/fonts/truetype/Symbola.ttf", "gdouros-symbola-fonts"]);
 }
 
 function versionCompare(left, right) {
@@ -233,17 +246,18 @@ function versionCompare(left, right) {
   return 0;
 }
 
-var _ = function(str) {
-  let translation = Gettext.gettext(str);
-  if (translation !== str) {
-    return translation;
-  }
-  return Gettext.dgettext(UUID, str);
+// --- Do not modify from here --- //
+if (NEEDS_FONTS_SYMBOLA) {
+  DEPENDENCIES["default"].push(["", "/usr/share/fonts/truetype/ancient-scripts/Symbola_hint.ttf", "fonts-symbola"]);
+  DEPENDENCIES["debian"].push(["", "/usr/share/fonts/truetype/ancient-scripts/Symbola_hint.ttf", "fonts-symbola"]);
+  DEPENDENCIES["devuan"].push(["", "/usr/share/fonts/truetype/ancient-scripts/Symbola_hint.ttf", "fonts-symbola"]);
+  DEPENDENCIES["fedora"].push(["", "/usr/share/fonts/gdouros-symbola/Symbola.ttf", "gdouros-symbola-fonts"]);
+  DEPENDENCIES["openSUSE"].push(["", "/usr/share/fonts/truetype/Symbola.ttf", "gdouros-symbola-fonts"]);
 }
 
-const UPDATE = {
+var UPDATE = {
   "default": "sudo apt-get update",
-  "arch": YAY_ISPRESENT ? "yay -Syu" : "sudo pacman -Syu",
+  "arch": Paths["yay"] != null ? "yay -Syu" : "sudo pacman -Syu",
   "debian": "apt-get update",
   "devuan": "apt-get update",
   "fedora": "sudo dnf update",
@@ -251,17 +265,15 @@ const UPDATE = {
   "gentoo": ""
 }
 
-const INSTALL = {
+var INSTALL = {
   "default": "sudo apt-get install",
-  "arch": YAY_ISPRESENT ? "yay -S" : "sudo pacman -S",
+  "arch": Paths["yay"] != null ? "yay -S" : "sudo pacman -S",
   "debian": "apt-get install",
   "devuan": "apt-get install",
   "fedora": "sudo dnf install",
   "openSUSE": "sudo zypper --non-interactive install",
   "gentoo": ""
 }
-
-const USER_DATA_DIR = GLib.get_user_data_dir();
 
 var DISTRO = function() {
   let osRelease = to_string(GLib.file_get_contents("/usr/lib/os-release")[1]);
@@ -305,9 +317,7 @@ function get_terminal() {
   var _terminals = ["gnome-terminal", "tilix", "konsole", "guake", "qterminal", "terminator", "uxterm", "xterm"];
   var t;
   for (t=0; t < _terminals.length ; ++t) {
-    var res_t = "";
-    find_program_in_path(_terminals[t], res_t);
-    if (res_t.length > 0) {
+    if (Paths[_terminals[t]] != null) {
       term_found = _terminals[t];
       break
     }
@@ -338,7 +348,7 @@ function get_default_terminal_separator() {
 } // End of get_default_terminal_separator
 
 function isFedora() {
-  return DNF_ISPRESENT;
+  return Paths["dnf"] != null
 } // End of isFedora
 
 function isArchLinux() {
@@ -350,28 +360,28 @@ function isDebian() {
 } // End of isDebian
 
 function isOpenSUSE() {
-  return ZYPPER_ISPRESENT;
-}
+  return Paths["zypper"] != null
+} // End of isOpenSUSE
 
 function isGentoo() {
   return Gio.file_new_for_path("/etc/gentoo-release").query_exists(null)
 } // End of isGentoo
 
 function is_apturl_present() {
-  return APTURL_ISPRESENT;
+  return Paths["apturl"] != null
 } // End of is_apturl_present
 
 
 function is_pkexec_present() {
-  return PKEXEC_ISPRESENT;
+  return Paths["pkexec"] != null
 } // End of is_pkexec_present
 
 function is_pkcon_present() {
-  return PKCON_ISPRESENT && PKEXEC_ISPRESENT;
+  return (Paths["pkcon"] != null && Paths["pkexec"] != null)
 } // End of is_pkcon_present
 
 function is_pkgcli_present() {
-  return PKGCLI_ISPRESENT && PKEXEC_ISPRESENT;
+  return (Paths["pkgcli"] != null && Paths["pkexec"] != null)
 } // End of is_pkgcli_present
 
 function get_distro() {
@@ -399,31 +409,19 @@ function get_distro() {
   }
 } // End of get_distro
 
-function get_pkg_to_install() {
+async function get_pkg_to_install() {
   let distro = get_distro();
-  var pkgs = [];
-  for (let d of DEPENDENCIES[distro]) {
-    var isInstalled = false;
+  let missing = await Promise.all(DEPENDENCIES[distro].map(async (d) => {
     let executables = Array.isArray(d[0]) ? d[0] : [d[0]];
-    //~ var find_program_in_path;
-    //~ if (Cinnamon.find_program_in_path) {
-      //~ find_program_in_path = (p, s) => Cinnamon.find_program_in_path(p, () => {});
-    //~ } else {
-      //~ find_program_in_path = (p, s) => GLib.find_program_in_path(p);
-    //~ }
-    var ret_e = "";
-    if (executables.some(e => e.length > 0 && find_program_in_path(e, ret_e) && ret_e.length > 0)) {
-      isInstalled = true;
-    } else {
-      if (d[1].length > 0 && Gio.file_new_for_path(d[1]).query_exists(null)) {
-        isInstalled = true;
-      }
+    for (let e of executables) {
+      if (e.length > 0 && await find_program_in_path(e))
+        return null;
     }
-    if (isInstalled === false) {
-      pkgs.push(d[2])
-    }
-  }
-  return pkgs
+    if (d[1].length > 0 && Gio.file_new_for_path(d[1]).query_exists(null))
+      return null;
+    return d[2];
+  }));
+  return missing.filter((pkg) => pkg !== null);
 } // End of get_pkg_to_install
 
 function Dependencies() {
@@ -432,17 +430,23 @@ function Dependencies() {
 
 Dependencies.prototype = {
   _init: function() {
-    this.depAreMet = this.are_dependencies_installed();
+    this.depAreMet = false;
     this.alertNotif = null;
-    this.check_dependencies();
+    this._firstCheck = this.are_dependencies_installed().then((met) => {
+      this.depAreMet = met;
+      return this.check_dependencies();
+    })
+    .then(() => this.depAreMet)
+    .catch( e => { global.log("check_dependencies() error: " + e) } );
   },
 
+  // Returns a Promise resolved with true when all dependencies were installed at the first check.
   areDepMet: function() {
-    return this.depAreMet;
+    return this._firstCheck;
   },
 
-  are_dependencies_installed: function() {
-    let pkgs = get_pkg_to_install();
+  are_dependencies_installed: async function() {
+    let pkgs = await get_pkg_to_install();
 
     if (!NEEDS_FONTS_SYMBOLA)
       return (pkgs.length == 0);
@@ -465,8 +469,10 @@ Dependencies.prototype = {
     return (pkgs.length == 0 && _fonts_installed);
   }, // End of are_dependencies_installed
 
-  check_dependencies: function() {
-    if (!this.depAreMet && this.are_dependencies_installed()) {
+  check_dependencies: async function() {
+    await populate_Paths();
+    let installed = await this.are_dependencies_installed();
+    if (!this.depAreMet && installed) {
       // At this time, the user just finished to install all dependencies.
       this.depAreMet=true;
       try {
@@ -483,7 +489,7 @@ Dependencies.prototype = {
 
       // Reload this applet with dependencies installed
       Extension.reloadExtension(UUID, Extension.Type.APPLET);
-    } else if (!this.are_dependencies_installed() && this.alertNotif === null) {
+    } else if (!installed && this.alertNotif === null) {
       let icon = new St.Icon({
         icon_name: 'error',
         icon_type: St.IconType.FULLCOLOR,
@@ -504,43 +510,35 @@ Dependencies.prototype = {
       let distro = get_distro();
       let _apt_update = UPDATE[distro];
       let _install = INSTALL[distro];
-      let _pkg_to_install = get_pkg_to_install();
+      let _pkg_to_install = await get_pkg_to_install();
       let _and = " \\\\&\\\\& ";
       if (_apt_update.length === 0)
         _and = "";
       let _apt_install = "%s %s".format(_install, _pkg_to_install.join(" "));
       let criticalMessagePart1 = _("You appear to be missing some of the programs required for this applet to have all its features.");
-      let criticalMessage = _is_apturl_present ? criticalMessagePart1 : criticalMessagePart1+"\n\n"+_("Please execute, in the just opened terminal, the commands:")+"\n "+ _apt_update +" \n "+ _apt_install +"\n\n";
-      this.alertNotif = criticalNotify(_("Some dependencies are not installed!"), criticalMessage, icon);
+      let criticalMessage = criticalMessagePart1+"\n\n" + _("Please install these packages:") +" "+ _pkg_to_install.join(" ") +"\n\n";
 
-      let pkgs_with_commas = _pkg_to_install.join(", ");
-      let pkgs_wo_commas = _pkg_to_install.join(" ");
-      if (_is_pkcon_present && _is_pkexec_present) {
-        GLib.spawn_command_line_async(`${terminal} ${separator} sh -c "echo 'Radio3.0 message: Some packages needed'; echo 'List of needed packages: ${pkgs_with_commas}'; pkexec pkcon -y install ${pkgs_wo_commas}"`);
-        this.depAreMet = false;
-        return
-      }
+      if (!_is_pkcon_present && !_is_pkgcli_present) {
+        this.alertNotif = criticalNotify(_("Some dependencies are not installed!"), criticalMessage, icon);
+      } else if (_is_pkcon_present) {
+        this.alertNotif = criticalNotify(_("Some dependencies are not installed!"), criticalMessage, icon,
+          [
+            _("Install these packages now"),
+            () => { Util.spawnCommandLineAsync(terminal + separator + "pkexec pkcon -y install %s".format(_pkg_to_install.join(" "))) }
+          ]
+        );
 
-      if (_is_pkgcli_present && _is_pkexec_present) {
-        GLib.spawn_command_line_async(`${terminal} ${separator} sh -c "echo 'Radio3.0 message: Some packages needed'; echo 'List of needed packages: ${pkgs_with_commas}'; pkexec pkgcli -y install ${pkgs_wo_commas}"`);
-        this.depAreMet = false;
-        return
-      }
-
-      if (!_is_apturl_present) {
-        if (terminal != "") {
-          // TRANSLATORS: The next messages should not be translated.
-          if (_isDebian === true) {
-            GLib.spawn_command_line_async(`${terminal} ${separator} sh -c "echo 'Radio3.0 message: Some packages needed'; echo 'To complete the installation, please become root with su then execute the command: ${_apt_update}${_and}${_apt_install}'; sleep 1; exec bash"`);
-          } else {
-            GLib.spawn_command_line_async(`${terminal} ${separator} 'sh -c "echo Radio3.0 message: Some packages needed; echo To complete the installation, please enter then execute the command: ${_apt_update}${_and}${_apt_install}'; sleep 1; exec bash"`);
-          }
-        }
-      } else {
-        Util.spawnCommandLine("apturl apt:%s".format(_pkg_to_install.join(",")));
+      } else { //_is_pkgcli_present is true:
+        this.alertNotif = criticalNotify(_("Some dependencies are not installed!"), criticalMessage, icon,
+          [
+            _("Install these packages now"),
+            () => { Util.spawnCommandLineAsync(terminal + separator + "pkexec pkgcli -y install %s".format(_pkg_to_install.join(" "))) }
+          ]
+        );
       }
       this.depAreMet = false;
     }
+    //return this.depAreMet
   } // End of check_dependencies
 
 } // End of Dependencies.prototype
