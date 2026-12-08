@@ -822,9 +822,9 @@ ClassicMenuApplet.prototype = {
             ]);
         }
 
-        basePlaces.push(["Computer", "computer", "computer:///"]);
-        basePlaces.push(["File System", "drive-harddisk", "file:///"]);
-        basePlaces.push(["Recent Files", "document-open-recent", "recent:///"]);
+        basePlaces.push([_("Computer"), "computer", "computer:///"]);
+        basePlaces.push([_("File System"), "drive-harddisk", "file:///"]);
+        basePlaces.push([_("Recent Files"), "document-open-recent", "recent:///"]);
 
         const dirDefs = [
             [
