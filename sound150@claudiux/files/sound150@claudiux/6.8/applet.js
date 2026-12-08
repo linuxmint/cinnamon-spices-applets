@@ -40,7 +40,25 @@ const Signals = imports.signals;
 
 var Me = Extension.getCurrentExtension();
 
-var {find_program_in_path} = Me.imports["./lib/findProgramInPath"];
+var { find_program_in_path } = Me.imports["./lib/findProgramInPath"];
+
+var Paths = {};
+var Programs = ["playerctl", "convert", "identify"];
+for (let program of Programs) Paths[`${program}`] = null;
+var populate_Paths = async function() {
+  for (let program of Programs) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2))
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
+
 var HtmlEncodeDecode = Me.imports["./lib/htmlEncodeDecode"];
 var {
     xml2json
@@ -162,6 +180,10 @@ function _(str) {
 }
 
 const MSG_RELOAD = _("Reload this applet");
+var bidon = _("Package needed!");
+bidon = _("Please install: playerctl");
+bidon = _("Please install: imagemagick");
+bidon = "";
 
 // Logging
 function log(message, always = false) {
@@ -222,6 +244,9 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.isHorizontal = !(this.orientation == St.Side.LEFT || this.orientation == St.Side.RIGHT);
         this.setAllowedLayout(Applet.AllowedLayout.BOTH);
 
+        this.identify_path = null;
+        this.convert_path = null;
+        this.playerctl_path = null;
         this.metadata = metadata;
         this.instanceId = instanceId;
 
@@ -301,7 +326,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.mute_in_switch = null;
         this._remove_OsdWithNumberATJosephMcc_button = null;
 
-        this.constructor_continuation();
+        let _to = setTimeout( () => { clearTimeout(_to); this.constructor_continuation(); }, 600);
     }
 
     constructor_continuation() {
@@ -449,6 +474,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.settings.bind("color116_130", "color116_130", () => this._on_sound_settings_change());
         this.settings.bind("color131_150", "color131_150", () => this._on_sound_settings_change());
         this.settings.bind("reverseScrolling", "reverseScrolling");
+        this.settings.bind("reverseScrollingTouchpad", "reverseScrollingTouchpad");
 
 
         this.settings.bind("tooltipShowVolume", "tooltipShowVolume", () => {
@@ -1428,62 +1454,63 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     on_applet_added_to_panel() {
-        this.themeNode = null;
-        this._setMenuWidth();
-        this.title_text_old = "";
-        this.startingUp = true;
-        if (this._playerctl)
-            kill_playerctld();
-        this.players_without_seek_support = original_players_without_seek_support;
-        this.players_with_seek_support = original_players_with_seek_support;
-
-        if (this._playerctl) {
-            for (let pl of this.players_without_seek_support) {
-                this.players_with_seek_support.push(pl);
-            }
-            this.players_without_seek_support = [];
-        }
-
-        let color = this.color0_100;
-        try {
-            if (this.themeNode == null && this.actor._get_stage() != null && this.actor.get_theme_node) {
-                this.themeNode = this.actor.get_theme_node();
-                let defaultColor = this.themeNode.get_foreground_color();
-                color = "rgba(" + defaultColor.red + "," + defaultColor.green + "," + defaultColor.blue + "," + defaultColor.alpha + ")";
-            }
-        } catch(e) {
-            color = this.color0_100;
-        }
-        this.color0_100 = color;
-
-        this._iconLooping = this.showalbum;
-
-        if (this._output && this._output.is_muted) {
-            this.old_volume = this.volume;
-            this._toggle_out_mute();
-            this.volume = this.old_volume;
-        }
-
-        this._on_sound_settings_change();
-
-        this._loopArtId = null;
-        this._artLooping = this.showalbum;
-        this._loopArtId = timeout_add_seconds(10, () => {
-            this.loopArt();
-        });
-
-        this.iconsMonitor = null;
-        this.iconsMonitorId = null;
-        this.monitor_icon_dir();
-        this.artsMonitor = null;
-        this.artsMonitorId = null;
-        this.monitor_art_dir();
-
-        this.volume_near_icon("on_applet_added_to_panel()");
-
         let _to = setTimeout(() => {
                 if (_to && source_exists(_to))
                     clearTimeout(_to);
+                this.themeNode = null;
+                this._setMenuWidth();
+                this.title_text_old = "";
+                this.startingUp = true;
+                if (this._playerctl)
+                    kill_playerctld();
+                this.players_without_seek_support = original_players_without_seek_support;
+                this.players_with_seek_support = original_players_with_seek_support;
+
+                if (this._playerctl) {
+                    for (let pl of this.players_without_seek_support) {
+                        this.players_with_seek_support.push(pl);
+                    }
+                    this.players_without_seek_support = [];
+                }
+
+                let color = this.color0_100;
+                try {
+                    if (this.themeNode == null && this.actor._get_stage() != null && this.actor.get_theme_node) {
+                        this.themeNode = this.actor.get_theme_node();
+                        let defaultColor = this.themeNode.get_foreground_color();
+                        color = "rgba(" + defaultColor.red + "," + defaultColor.green + "," + defaultColor.blue + "," + defaultColor.alpha + ")";
+                    }
+                } catch(e) {
+                    color = this.color0_100;
+                }
+                this.color0_100 = color;
+
+                this._iconLooping = this.showalbum;
+
+                if (this._output && this._output.is_muted) {
+                    this.old_volume = this.volume;
+                    this._toggle_out_mute();
+                    this.volume = this.old_volume;
+                }
+
+                this._on_sound_settings_change();
+
+                this._loopArtId = null;
+                this._artLooping = this.showalbum;
+                this._loopArtId = timeout_add_seconds(10, () => {
+                    this.loopArt();
+                });
+
+                this.iconsMonitor = null;
+                this.iconsMonitorId = null;
+                this.monitor_icon_dir();
+                this.artsMonitor = null;
+                this.artsMonitorId = null;
+                this.monitor_art_dir();
+
+                this.volume_near_icon("on_applet_added_to_panel()");
+
+
                 this._setKeybinding();
             },
             2100
@@ -1726,6 +1753,22 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     _onScrollEvent(actor, event) {
         //~ this._applet_tooltip.show();
         let _event = event;
+        let _event_type = _event.type();
+        var touchpad_used = false;
+        let device = event.get_source_device();
+        if (device) {
+            let deviceType = device.get_device_type();
+            let deviceName = device.get_device_name().toLowerCase();
+
+            // Vérifier s'il s'agit d'un pavé tactile
+            if (deviceType === Clutter.InputDeviceType.TOUCHPAD_DEVICE ||
+                deviceName.includes('touchpad') ||
+                deviceName.includes('synaptics')) {
+
+                //~ global.log("Utilisation du touchpad détectée !");
+                touchpad_used = true;
+            }
+        }
         let modifiers = Cinnamon.get_event_state(event);
         let shiftPressed = (modifiers & Clutter.ModifierType.SHIFT_MASK);
         let ctrlPressed = (modifiers & Clutter.ModifierType.CONTROL_MASK);
@@ -1735,7 +1778,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         }
         //~ this._applet_tooltip.show();
         let direction = event.get_scroll_direction();
-        if (this.reverseScrolling) {
+        var reverseScrolling = touchpad_used ? this.reverseScrollingTouchpad : this.reverseScrolling;
+        if (reverseScrolling) {
             if (direction == Clutter.ScrollDirection.DOWN)
                 direction = Clutter.ScrollDirection.UP;
             else if (direction == Clutter.ScrollDirection.UP)
@@ -1961,7 +2005,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         }
 
         if (this.playerControl && this._activePlayer && this._playerIcon && this._playerIcon[0]) {
-            if (source === "output") {
+            if (source === "output" || (this._output && this._output.is_muted)) {
                 // if we have an active player, but are changing the volume, show the output icon and after three seconds change back to the player icon
                 if (! this.keepAlbumArtIcon) {
                     if (! this.showalbum) {
@@ -2036,7 +2080,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this._applet_icon.set_gicon(new Gio.FileIcon({
                 file: file
             }));
-            this._applet_icon.set_icon_type(St.IconType.FULLCOLOR);
+            this._applet_icon.set_icon_type(St.IconType.SYMBOLIC);
             this._setStyle();
             this._applet_icon.actor.style = "object-fit: fill; ";
         } catch (e) {
@@ -2523,7 +2567,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this._remove_OsdWithNumberATJosephMcc_button.actor.hide();
 
         //button Install playerctl (when it isn't installed)
-        if (this.playerControl && this._playerctl === null && !this.doNotUsePlayerctld) {
+        if (this.playerControl && !this._playerctl && !this.doNotUsePlayerctld) {
             let _install_playerctl_button = this.menu.addAction(_("Install playerctl"), () => {
                 Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_playerctl.sh'".format(PATH2SCRIPTS));
             });
@@ -3187,11 +3231,20 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     get _playerctl() {
-        return this.playerControl && !this.doNotUsePlayerctld && find_program_in_path("playerctl");
+        this.playerctl_path = Paths["playerctl"];
+        if (!this.playerctl_path) {
+            populate_Paths();
+        }
+        return this.playerControl && !this.doNotUsePlayerctld && this.playerctl_path != null;
     }
 
     get _imagemagick() {
-        return find_program_in_path("identify") && find_program_in_path("convert");
+        this.convert_path = Paths["convert"];
+        this.identify_path = Paths["identify"];
+        if (!this.convert_path || !this.identify_path) {
+            populate_Paths();
+        }
+        return this.convert_path != null && this.identify_path != null;
     }
 
     get showOSD() {

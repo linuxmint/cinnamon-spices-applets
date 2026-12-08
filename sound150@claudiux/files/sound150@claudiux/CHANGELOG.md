@@ -1,3 +1,12 @@
+### v16.6.0~20261207
+  * Refactor icons (Cinnamon 6.6+).
+  * Translate messages in scripts.
+  * Improvements for Cinnamon 6.8.
+  * Change findProgramInPath script.
+  * Add the "Reverse scrolling effect using Touchpad" option.
+  * Fixes [#9370](https://github.com/linuxmint/cinnamon-spices-applets/issues/9370)
+  * Fixes [#9336](https://github.com/linuxmint/cinnamon-spices-applets/issues/9336)
+
 ### v16.5.7~20261111
   * Ready for Cinnamon 6.8.
 
