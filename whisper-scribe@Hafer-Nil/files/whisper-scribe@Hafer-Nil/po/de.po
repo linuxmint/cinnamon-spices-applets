@@ -204,12 +204,20 @@ msgid ""
 "with the button below."
 msgstr ""
 "Die Lautstärke dieser Töne braucht GSound, das nicht installiert ist (Paket "
-"gir1.2-gsound-1.0). Bis dahin spielen sie in der Systemlautstärke; ändere "
-"diese mit dem Knopf darunter."
+"gir1.2-gsound-1.0). Bis dahin spielen sie in der Systemlautstärke; ändern "
+"Sie diese mit der Schaltfläche darunter."
 
 #. settings_widgets.py:185
-msgid "whisper.cpp is installed"
-msgstr "whisper.cpp ist installiert"
+msgid "whisper.cpp is installed (CLI and server)"
+msgstr "whisper.cpp ist installiert (CLI und Server)"
+
+#. settings_widgets.py
+msgid "whisper.cpp is installed (server only)"
+msgstr "whisper.cpp ist installiert (nur Server)"
+
+#. settings_widgets.py
+msgid "whisper.cpp is installed (CLI only)"
+msgstr "whisper.cpp ist installiert (nur CLI)"
 
 #. settings_widgets.py:189
 msgid "Checking whether whisper.cpp can be installed…"
@@ -242,8 +250,8 @@ msgstr "Abbrechen"
 
 #. settings_widgets.py:207
 #, python-format
-msgid "Model %s is downloaded"
-msgstr "Modell %s ist heruntergeladen"
+msgid "Model %s is downloaded (%d MB)"
+msgstr "Modell %s ist heruntergeladen (%d MB)"
 
 #. settings_widgets.py:207 settings_widgets.py:237
 msgid "Delete"
@@ -257,11 +265,6 @@ msgstr "Modell %s ist nicht heruntergeladen (%s)"
 #. settings_widgets.py:214
 msgid "Download"
 msgstr "Herunterladen"
-
-#. settings_widgets.py:236
-#, python-format
-msgid "Model %s is downloaded as well (%d MB)"
-msgstr "Modell %s ist ebenfalls heruntergeladen (%d MB)"
 
 #. settings_widgets.py:250
 #, python-format
@@ -334,8 +337,8 @@ msgid "Tiny · 32 MB"
 msgstr "Tiny · 32 MB"
 
 #. settings-schema.json->model->options
-msgid "Base · 60 MB (recommended)"
-msgstr "Base · 60 MB (empfohlen)"
+msgid "Base · 60 MB"
+msgstr "Base · 60 MB"
 
 #. settings-schema.json->model->options
 msgid "Small · 190 MB"
@@ -352,13 +355,10 @@ msgstr "Large Turbo · 574 MB"
 #. settings-schema.json->model->tooltip
 msgid ""
 "Smaller models answer faster, larger ones recognize speech more reliably but "
-"need more processor time and memory. All offered models are compressed (q5) "
-"variants: much smaller downloads with nearly the same quality."
+"need more processor time and memory."
 msgstr ""
 "Kleinere Modelle antworten schneller, größere erkennen Sprache "
-"zuverlässiger, brauchen aber mehr Rechenzeit und Arbeitsspeicher. Alle "
-"angebotenen Modelle sind komprimierte Varianten (q5): viel kleinere "
-"Downloads bei fast gleicher Qualität."
+"zuverlässiger, brauchen aber mehr Rechenzeit und Arbeitsspeicher."
 
 #. settings-schema.json->accuracy->description
 msgid "Accuracy"
@@ -440,12 +440,12 @@ msgstr ""
 "wenn das Diktieren andere Programme zu stark ausbremst."
 
 #. settings-schema.json->keep-model->description
-msgid "Keep the model loaded after dictating"
-msgstr "Modell nach dem Diktieren geladen lassen"
+msgid "Keep the model loaded"
+msgstr "Modell geladen lassen"
 
 #. settings-schema.json->keep-model->options
-msgid "No, load it for every dictation"
-msgstr "Nein, für jedes Diktat neu laden"
+msgid "Never"
+msgstr "Nie"
 
 #. settings-schema.json->keep-model->options
 msgid "For 5 minutes"
@@ -473,11 +473,12 @@ msgstr "Immer"
 
 #. settings-schema.json->keep-model->tooltip
 msgid ""
-"While the model is loaded, a dictation is transcribed at once. Loading it "
-"takes a few seconds and the loaded model uses memory."
+"Keeps the model in memory so that dictating starts at once. Choose a short "
+"time or Never if memory is tight, or Always if you dictate often."
 msgstr ""
-"Solange das Modell geladen ist, wird ein Diktat sofort transkribiert. Das "
-"Laden dauert einige Sekunden, und das geladene Modell belegt Arbeitsspeicher."
+"Hält das Modell im Speicher, damit das Diktat sofort startet. Wählen Sie "
+"eine kurze Zeit oder Nie, wenn der Speicher knapp ist, und Immer, wenn Sie "
+"oft diktieren."
 
 #. settings-schema.json->language->description
 msgid "Dictation language"
@@ -982,7 +983,7 @@ msgstr ""
 
 #. settings-schema.json->sound-volume-settings->description
 msgid "System sound volume…"
-msgstr "Systemlautstärke der Töne…"
+msgstr "Systemlautstärke der Töne …"
 
 #. settings-schema.json->sound-volume-settings->tooltip
 msgid ""
@@ -1002,8 +1003,8 @@ msgid ""
 "Start speaking after the first sound: it plays just before the microphone "
 "opens, so it is not recorded."
 msgstr ""
-"Sprechen Sie nach dem ersten Ton: Er erklingt kurz bevor sich das Mikrofon "
-"öffnet und wird daher nicht aufgenommen."
+"Sprechen Sie nach dem ersten Ton: Er erklingt kurz, bevor sich das Mikrofon "
+"öffnet, und wird daher nicht aufgenommen."
 
 #. settings-schema.json->kb-dictate->description
 msgid "Start or stop dictation"

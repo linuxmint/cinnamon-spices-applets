@@ -92,6 +92,14 @@ def model_name(model):
     return MODELS[model][0] if model in MODELS else model
 
 
+# A translated message with the name of a model in italics: the message is
+# escaped for Pango markup first, so that only the name is marked up.
+def model_markup(template, model, *values):
+    name = f"<i>{GLib.markup_escape_text(model_name(model))}</i>"
+    values = [GLib.markup_escape_text(v) if isinstance(v, str) else v for v in values]
+    return GLib.markup_escape_text(template) % (name, *values)
+
+
 def _package_available():
     try:
         result = subprocess.run(["apt-cache", "policy", ENGINE_PACKAGE], capture_output=True, text=True, timeout=20)
@@ -125,13 +133,16 @@ class SetupStatus(SettingsWidget):
         self.timer_id = 0
         self.package = None   # None: not known yet.
         self.rows = {}
-        for name in ("engine", "model", "recorder", "typing"):
-            self.rows[name] = self._make_row()
-            self.pack_start(self.rows[name]["box"], False, False, 0)
-            if name == "model":
-                self.others_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-                self.pack_start(self.others_box, False, False, 0)
-        self.others = None    # The other downloaded models, as last shown.
+        for name in ("engine", "models", "recorder", "typing"):
+            if name == "models":
+                # One row for each downloaded model and for the selected one.
+                self.models_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+                self.pack_start(self.models_box, False, False, 0)
+            else:
+                self.rows[name] = self._make_row()
+                self.pack_start(self.rows[name]["box"], False, False, 0)
+        self.model_ids = None    # The models of the rows, in the order shown.
+        self.model_rows = {}
         self.proxy = Gio.DBusProxy.new_for_bus_sync(Gio.BusType.SESSION, Gio.DBusProxyFlags.NONE, None,
                                                     "org.Cinnamon", "/org/Cinnamon", "org.Cinnamon", None)
         settings.listen("model", lambda *args: self.check())
@@ -189,15 +200,19 @@ class SetupStatus(SettingsWidget):
         self.check()
         return GLib.SOURCE_CONTINUE
 
-    # state: "ok", "missing" or "busy"; action: (button label, action for _run)
-    def _show(self, row, state, text, action=None):
+    # state: "ok", "missing" or "busy"; action: (button label, action for _run);
+    # markup: whether `text` is Pango markup.
+    def _show(self, row, state, text, action=None, markup=False):
         row["box"].show()
         row["icon"].set_from_icon_name("xsi-emblem-ok-symbolic" if state == "ok" else "xsi-dialog-warning-symbolic",
                                        Gtk.IconSize.MENU)
         row["icon"].set_visible(state != "busy")
         row["spinner"].set_visible(state == "busy")
         row["spinner"].props.active = state == "busy"
-        row["label"].set_text(text)
+        if markup:
+            row["label"].set_markup(text)
+        else:
+            row["label"].set_text(text)
         row["action"] = action[1] if action else None
         row["button"].set_visible(bool(action))
         if action:
@@ -206,16 +221,21 @@ class SetupStatus(SettingsWidget):
     def check(self):
         job = _running_job()
         self._check_engine(job)
-        self._check_model(job)
-        self._check_other_models()
+        self._check_models(job)
         self._check_recorder()
         self._check_typing()
         return False
 
     def _check_engine(self, job):
         row = self.rows["engine"]
-        if shutil.which("whisper-server") or shutil.which("whisper-cli"):
-            self._show(row, "ok", _("whisper.cpp is installed"))
+        server = shutil.which("whisper-server")
+        cli = shutil.which("whisper-cli")
+        if server and cli:
+            self._show(row, "ok", _("whisper.cpp is installed (CLI and server)"))
+        elif server:
+            self._show(row, "ok", _("whisper.cpp is installed (server only)"))
+        elif cli:
+            self._show(row, "ok", _("whisper.cpp is installed (CLI only)"))
         elif job == {}:
             self._show(row, "busy", _("Installing whisper.cpp…"))
         elif self.package is None:
@@ -229,42 +249,52 @@ class SetupStatus(SettingsWidget):
     def _models_dir(self):
         return os.path.join(GLib.get_user_data_dir(), UUID, "models")
 
-    def _check_model(self, job):
-        row = self.rows["model"]
-        model = self.settings.get_value("model")
-        path = os.path.join(self._models_dir(), f"ggml-{model}.bin")
-        if job:
-            self._show(row, "busy", _("Downloading model %s… %d %%") % (model_name(job["model"]), job["percent"]),
-                       (_("Cancel"), "onCancelDownloadClicked"))
-        elif os.path.exists(path):
-            self._show(row, "ok", _("Model %s is downloaded") % model_name(model), (_("Delete"), "onDeleteModelClicked"))
-        else:
-            size = f"{MODELS[model][1]} MB" if model in MODELS else "? MB"
-            self._show(row, "missing", _("Model %s is not downloaded (%s)") % (model_name(model), size),
-                       (_("Download"), "onDownloadModelClicked"))
-
-    def _check_other_models(self):
-        selected = f"ggml-{self.settings.get_value('model')}.bin"
+    # The downloaded models as { id: (path, size) }.
+    def _downloaded_models(self):
         try:
-            names = sorted(os.listdir(self._models_dir()))
+            names = os.listdir(self._models_dir())
         except OSError:
-            names = []
-        others = []
+            return {}
+        found = {}
         for name in names:
             path = os.path.join(self._models_dir(), name)
-            if re.fullmatch(r"ggml-.+\.bin", name) and name != selected and os.path.getsize(path) > 0:
-                others.append((name[5:-4], path, os.path.getsize(path)))
-        if others == self.others:
-            return
-        self.others = others
-        for child in self.others_box.get_children():
-            child.destroy()
-        for model, path, size in others:
-            row = self._make_row()
-            self.others_box.pack_start(row["box"], False, False, 0)
-            row["label"].show()
-            self._show(row, "ok", _("Model %s is downloaded as well (%d MB)") % (model_name(model), round(size / 1e6)),
-                       (_("Delete"), lambda p=path: self._delete_file(p)))
+            if re.fullmatch(r"ggml-.+\.bin", name) and os.path.getsize(path) > 0:
+                found[name[5:-4]] = (path, os.path.getsize(path))
+        return found
+
+    # A row for every downloaded model and for the selected one, by size, as
+    # in the model list of the settings.
+    def _check_models(self, job):
+        selected = self.settings.get_value("model")
+        found = self._downloaded_models()
+        order = list(MODELS)
+        ids = sorted(set(found) | {selected},
+                     key=lambda m: (order.index(m) if m in order else len(order), found[m][1] if m in found else 0))
+        if ids != self.model_ids:
+            self.model_ids = ids
+            for child in self.models_box.get_children():
+                child.destroy()
+            self.model_rows = {}
+            for model in ids:
+                row = self._make_row()
+                self.models_box.pack_start(row["box"], False, False, 0)
+                row["label"].show()
+                self.model_rows[model] = row
+        for model in ids:
+            row = self.model_rows[model]
+            if model == selected and job:
+                self._show(row, "busy", model_markup(_("Downloading model %s… %d %%"), job["model"], job["percent"]),
+                           (_("Cancel"), "onCancelDownloadClicked"), markup=True)
+            elif model in found:
+                path, size = found[model]
+                # The selected model may be loaded by the server: the applet deletes it.
+                action = "onDeleteModelClicked" if model == selected else (lambda p=path: self._delete_file(p))
+                self._show(row, "ok", model_markup(_("Model %s is downloaded (%d MB)"), model, round(size / 1e6)),
+                           (_("Delete"), action), markup=True)
+            else:
+                size = f"{MODELS[model][1]} MB" if model in MODELS else "? MB"
+                self._show(row, "missing", model_markup(_("Model %s is not downloaded (%s)"), model, size),
+                           (_("Download"), "onDownloadModelClicked"), markup=True)
 
     # Models that are not selected are not loaded, so the file can just go.
     def _delete_file(self, path):

@@ -805,7 +805,16 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
             return;
         this._ready = await this._isReady();
         this._updateUi();
+        this._detectServer();
         this._detectGpu();
+    }
+
+    // Shows the setting "Keep the model loaded" only if there is a whisper-server
+    // to keep it in.
+    async _detectServer() {
+        const { server } = await this._engine.findBinaries();
+        if (!this._destroyed)
+            this.settings.setValue("server-available", Boolean(server));
     }
 
     // Tests whether whisper.cpp can use a graphics card and shows the setting

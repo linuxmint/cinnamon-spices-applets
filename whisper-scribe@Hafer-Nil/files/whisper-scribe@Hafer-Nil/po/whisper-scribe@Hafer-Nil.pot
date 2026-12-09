@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: whisper-scribe@Hafer-Nil 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-08 22:15+0100\n"
+"POT-Creation-Date: 2026-12-09 08:27+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,166 +17,166 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. applet.js:207
+#. applet.js:210
 msgid "Click to dictate, right-click for the menu"
 msgstr ""
 
-#. applet.js:215
+#. applet.js:218
 msgid "Listening… click to stop"
 msgstr ""
 
-#. applet.js:218
+#. applet.js:221
 msgid "Transcribing…"
 msgstr ""
 
-#. applet.js:222
+#. applet.js:225
 #, javascript-format
 msgid "Downloading %s: %d%%"
 msgstr ""
 
-#. applet.js:223 settings_widgets.py:214
+#. applet.js:226 settings_widgets.py:240
 msgid "Installing whisper.cpp…"
 msgstr ""
 
-#. applet.js:226
+#. applet.js:229
 msgid "The setup is not complete. Click to open the settings."
 msgstr ""
 
 #. metadata.json->name
-#. applet.js:301
+#. applet.js:303
 msgid "Whisper Scribe"
 msgstr ""
 
-#. applet.js:325
+#. applet.js:327
 msgid "No audio was recorded. Check the microphone and the input level."
 msgstr ""
 
-#. applet.js:327
+#. applet.js:329
 msgid "No recording program was found. Install pipewire-bin."
 msgstr ""
 
-#. applet.js:329
+#. applet.js:331
 msgid ""
 "Downloads need curl or wget. Install one of them, for example with \"sudo "
 "apt install curl\"."
 msgstr ""
 
-#. applet.js:331
+#. applet.js:333
 msgid "This model is no longer offered for download. Try another model."
 msgstr ""
 
-#. applet.js:333
+#. applet.js:335
 msgid ""
 "The selected model is not downloaded. The \"Status\" section of the settings "
 "offers the download."
 msgstr ""
 
-#. applet.js:335
+#. applet.js:337
 msgid ""
 "whisper.cpp is not installed. The \"Status\" section of the settings offers "
 "the installation."
 msgstr ""
 
-#. applet.js:348
+#. applet.js:350
 msgid "Stop and insert"
 msgstr ""
 
-#. applet.js:349
+#. applet.js:351
 msgid "Stop, insert and press Enter"
 msgstr ""
 
 #. settings-schema.json->kb-cancel->description
-#. applet.js:350
+#. applet.js:352
 msgid "Cancel dictation"
 msgstr ""
 
-#. applet.js:353
+#. applet.js:355
 msgid "Cancel transcription"
 msgstr ""
 
-#. applet.js:361
+#. applet.js:363
 msgid "Cancel download"
 msgstr ""
 
-#. applet.js:366
+#. applet.js:368
 msgid "Retry last recording"
 msgstr ""
 
-#. applet.js:389
+#. applet.js:391
 #, javascript-format
 msgid "Dictation language: %s"
 msgstr ""
 
-#. applet.js:401
+#. applet.js:403
 msgid "More languages…"
 msgstr ""
 
-#. applet.js:510 applet.js:674
+#. applet.js:512 applet.js:676
 msgid "Dictation failed"
 msgstr ""
 
-#. applet.js:571
+#. applet.js:573
 msgid "Could not open the microphone"
 msgstr ""
 
-#. applet.js:611
+#. applet.js:613
 msgid "The microphone delivered no sound"
 msgstr ""
 
-#. applet.js:612
+#. applet.js:614
 msgid "It may be muted. Check it in the microphone settings."
 msgstr ""
 
-#. applet.js:660
+#. applet.js:662
 msgid "Transcription failed"
 msgstr ""
 
-#. applet.js:675 applet.js:747
+#. applet.js:677 applet.js:749
 msgid "Copied to the clipboard"
 msgstr ""
 
-#. applet.js:679
+#. applet.js:681
 msgid "Dictation inserted"
 msgstr ""
 
-#. applet.js:778
+#. applet.js:780
 msgid "Typing is not available"
 msgstr ""
 
-#. applet.js:779
+#. applet.js:781
 msgid "Install wtype. The text was pasted instead."
 msgstr ""
 
-#. applet.js:779
+#. applet.js:781
 msgid "Install xdotool. The text was pasted instead."
 msgstr ""
 
-#. applet.js:835
+#. applet.js:852
 msgid "Please wait until the running download has finished"
 msgstr ""
 
-#. applet.js:846
+#. applet.js:863
 msgid "whisper.cpp was installed"
 msgstr ""
 
-#. applet.js:848
+#. applet.js:865
 msgid "Installation failed"
 msgstr ""
 
-#. applet.js:863
+#. applet.js:880
 #, javascript-format
 msgid "Model %s is ready"
 msgstr ""
 
-#. applet.js:866
+#. applet.js:883
 msgid "Download cancelled"
 msgstr ""
 
-#. applet.js:868
+#. applet.js:885
 msgid "Download failed"
 msgstr ""
 
-#. applet.js:882
+#. applet.js:899
 msgid "Please wait until the dictation has finished"
 msgstr ""
 
@@ -187,75 +187,78 @@ msgid ""
 "with the button below."
 msgstr ""
 
-#. settings_widgets.py:212
-msgid "whisper.cpp is installed"
+#. settings_widgets.py:234
+msgid "whisper.cpp is installed (CLI and server)"
 msgstr ""
 
-#. settings_widgets.py:216
+#. settings_widgets.py:236
+msgid "whisper.cpp is installed (server only)"
+msgstr ""
+
+#. settings_widgets.py:238
+msgid "whisper.cpp is installed (CLI only)"
+msgstr ""
+
+#. settings_widgets.py:242
 msgid "Checking whether whisper.cpp can be installed…"
 msgstr ""
 
-#. settings_widgets.py:218
+#. settings_widgets.py:244
 msgid "whisper.cpp is not installed"
 msgstr ""
 
-#. settings_widgets.py:218
+#. settings_widgets.py:244
 msgid "Install"
 msgstr ""
 
-#. settings_widgets.py:220
+#. settings_widgets.py:246
 msgid ""
 "whisper.cpp is not available for this system yet. It is offered by Ubuntu "
 "26.04 and by Linux Mint releases based on it."
 msgstr ""
 
-#. settings_widgets.py:231
+#. settings_widgets.py:286
 #, python-format
 msgid "Downloading model %s… %d %%"
 msgstr ""
 
-#. settings_widgets.py:232
+#. settings_widgets.py:287
 msgid "Cancel"
 msgstr ""
 
-#. settings_widgets.py:234
+#. settings_widgets.py:292
 #, python-format
-msgid "Model %s is downloaded"
+msgid "Model %s is downloaded (%d MB)"
 msgstr ""
 
-#. settings_widgets.py:234 settings_widgets.py:261
+#. settings_widgets.py:293
 msgid "Delete"
 msgstr ""
 
-#. settings_widgets.py:237
+#. settings_widgets.py:296
 #, python-format
 msgid "Model %s is not downloaded (%s)"
 msgstr ""
 
-#. settings_widgets.py:238
+#. settings_widgets.py:297
 msgid "Download"
 msgstr ""
 
-#. settings_widgets.py:260
-#, python-format
-msgid "Model %s is downloaded as well (%d MB)"
-msgstr ""
-
-#. settings_widgets.py:274
+#. settings_widgets.py:310
 #, python-format
 msgid "Recording with %s"
 msgstr ""
 
-#. settings_widgets.py:276
+#. settings_widgets.py:312
 msgid "No recording program found. Install pipewire-bin."
 msgstr ""
 
-#. settings_widgets.py:285
+#. settings_widgets.py:321
 #, python-format
 msgid "Typing with %s"
 msgstr ""
 
-#. settings_widgets.py:287
+#. settings_widgets.py:323
 #, python-format
 msgid "Typing the text needs %s. Install it."
 msgstr ""
@@ -311,7 +314,7 @@ msgid "Tiny · 32 MB"
 msgstr ""
 
 #. settings-schema.json->model->options
-msgid "Base · 60 MB (recommended)"
+msgid "Base · 60 MB"
 msgstr ""
 
 #. settings-schema.json->model->options
@@ -329,8 +332,7 @@ msgstr ""
 #. settings-schema.json->model->tooltip
 msgid ""
 "Smaller models answer faster, larger ones recognize speech more reliably but "
-"need more processor time and memory. All offered models are compressed (q5) "
-"variants: much smaller downloads with nearly the same quality."
+"need more processor time and memory."
 msgstr ""
 
 #. settings-schema.json->accuracy->description
@@ -410,11 +412,11 @@ msgid ""
 msgstr ""
 
 #. settings-schema.json->keep-model->description
-msgid "Keep the model loaded after dictating"
+msgid "Keep the model loaded"
 msgstr ""
 
 #. settings-schema.json->keep-model->options
-msgid "No, load it for every dictation"
+msgid "Never"
 msgstr ""
 
 #. settings-schema.json->keep-model->options
@@ -443,8 +445,8 @@ msgstr ""
 
 #. settings-schema.json->keep-model->tooltip
 msgid ""
-"While the model is loaded, a dictation is transcribed at once. Loading it "
-"takes a few seconds and the loaded model uses memory."
+"Keeps the model in memory so that dictating starts at once. Choose a short "
+"time or Never if memory is tight, or Always if you dictate often."
 msgstr ""
 
 #. settings-schema.json->language->description

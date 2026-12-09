@@ -103,12 +103,12 @@
         "description": "Model",
         "options": {
             "Tiny · 32 MB": "tiny-q5_1",
-            "Base · 60 MB (recommended)": "base-q5_1",
+            "Base · 60 MB": "base-q5_1",
             "Small · 190 MB": "small-q5_1",
             "Medium · 539 MB": "medium-q5_0",
             "Large Turbo · 574 MB": "large-v3-turbo-q5_0"
         },
-        "tooltip": "Smaller models answer faster, larger ones recognize speech more reliably but need more processor time and memory. All offered models are compressed (q5) variants: much smaller downloads with nearly the same quality."
+        "tooltip": "Smaller models answer faster, larger ones recognize speech more reliably but need more processor time and memory."
     },
     "accuracy": {
         "type": "custom",
@@ -129,6 +129,10 @@
         "description": "Use the GPU",
         "tooltip": "Transcribes on the graphics card instead of the processor, which is much faster. Shown only because the installed whisper.cpp can use one.",
         "dependency": "gpu-available"
+    },
+    "server-available": {
+        "type": "generic",
+        "default": false
     },
     "gpu-available": {
         "type": "generic",
@@ -162,9 +166,10 @@
         "file": "settings_widgets.py",
         "widget": "AlignedComboBox",
         "default": 15,
-        "description": "Keep the model loaded after dictating",
+        "description": "Keep the model loaded",
+        "dependency": "server-available",
         "options": {
-            "No, load it for every dictation": 0,
+            "Never": 0,
             "For 5 minutes": 5,
             "For 15 minutes": 15,
             "For 30 minutes": 30,
@@ -172,7 +177,7 @@
             "For 4 hours": 240,
             "Always": -1
         },
-        "tooltip": "While the model is loaded, a dictation is transcribed at once. Loading it takes a few seconds and the loaded model uses memory."
+        "tooltip": "Keeps the model in memory so that dictating starts at once. Choose a short time or Never if memory is tight, or Always if you dictate often."
     },
     "language": {
         "type": "custom",
