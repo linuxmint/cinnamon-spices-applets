@@ -103,6 +103,9 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
 
         this.isInFullscreenMode = false;
 
+
+        this.last_values_string = "";
+        this.last_values_string_temp = "";
         this.settings = new Settings.AppletSettings(this, metadata.uuid, instance_id);
         this.gsettings = Gio.Settings.new("org.cinnamon.settings-daemon.plugins.color");
         this._bind_settings();
@@ -137,8 +140,6 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this.output_disconnected = "disconnected";
         this.gamma_separator = ":";
         this.output_indexes_separator = "^";
-        this.last_values_string = "";
-        this.last_values_string_temp = "";
 
         this.default_screen_name = "";
         this.default_output_indexes = [];
@@ -1665,6 +1666,7 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         }
         this.update_tooltip();
         this._init_menu_item_presets();
+        this.menu_sliders.update_preset_ornaments();
     }
 
     on_preset_copy_shortcut() {
