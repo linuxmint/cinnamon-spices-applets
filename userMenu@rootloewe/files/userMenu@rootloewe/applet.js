@@ -298,11 +298,14 @@ ClassicUserMenuApplet.prototype = {
         this._fillItem(_("Switch User"), "system-switch-user", () => {
             Util.spawnCommandLine("dm-tool switch-to-greeter");
         });
+        
+        this._fillItem(_("Restart"), "system-reboot", () => {
+            Util.spawnCommandLine("systemctl reboot");
+        });
 
         this._fillItem(_("Log Out"), "system-log-out", () => {
             Util.spawnCommandLine(
-                "cinnamon-session-quit --logout --no-prompt"
-            );
+                "cinnamon-session-quit --logout --no-prompt");
         });
 
         this.menu.addMenuItem(
@@ -310,7 +313,7 @@ ClassicUserMenuApplet.prototype = {
         );
 
         this._fillItem(_("Shut Down"), "system-shutdown", () => {
-            Util.spawnCommandLine("systemctl poweroff");
+            Util.spawnCommandLine("systemctl poweroff --no-wall");
         });
     },
 
