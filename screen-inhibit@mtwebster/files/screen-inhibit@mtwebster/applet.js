@@ -18,7 +18,23 @@ function _require(relPath) {
 }
 
 var {find_program_in_path} = _require("./lib/findProgramInPath");
-const {
+var Paths = {"cinnamon-screensaver-command": null};
+
+var populate_Paths = async function() {
+  for (let program of Object.keys(Paths)) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2));
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
+
+var {
   timeout_add_seconds,
   setInterval,
   clearInterval,
@@ -112,7 +128,7 @@ const SCREENSAVER_IDLE_DELAY_KEY = "idle-delay";
     //~ SLEEP_DISPLAY_AC_KEY = "idle-delay";
 
 
-const SCREENSAVER_COMMAND = find_program_in_path("cinnamon-screensaver-command");
+var SCREENSAVER_COMMAND = () => { return Paths["cinnamon-screensaver-command"] };
 
 class ScreenSaverInhibitor extends Applet.IconApplet {
     constructor(metadata, orientation, panel_height, instance_id) {
@@ -164,8 +180,8 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
                                 "old_idle_delay");
         } catch (e) {
             this.settings = null;
-            this.off_icon = "screen-inhibit-symbolic"; // "video-display-symbolic";
-            this.on_icon =  "screen-inhibit-active-symbolic"; // "dialog-error-symbolic";
+            this.off_icon = "screen-inhibit-symbolic";
+            this.on_icon =  "screen-inhibit-active-symbolic";
             this.keybinding = null;
             this.icon_path_on = false;
             this.icon_path_off = false;
@@ -235,12 +251,12 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
                         this.lockinterval = 1;
                         break;
                     case "aggressive1":
-                        if (SCREENSAVER_COMMAND)
-                            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND+" -d");
+                        if (SCREENSAVER_COMMAND() != null)
+                            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -d");
                         break;
                     case "aggressive2":
-                        if (SCREENSAVER_COMMAND)
-                            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND+" -e");
+                        if (SCREENSAVER_COMMAND() != null)
+                            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -e");
                 }
             } else {
                 this.starting_time_in_minutes = 0;
@@ -305,8 +321,8 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
             this.sleep_inactive_ac_timeout = this.old_sleep_inactive_ac_timeout;
             this.idle_delay = this.old_idle_delay;
             this._sessionProxy.UninhibitRemote(this._inhibit);
-            if (SCREENSAVER_COMMAND)
-                Util.spawnCommandLineAsync(SCREENSAVER_COMMAND+" -a; "+SCREENSAVER_COMMAND+" -d");
+            if (SCREENSAVER_COMMAND() != null)
+                Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -a; "+SCREENSAVER_COMMAND()+" -d");
             this._inhibit = undefined;
             this.set_applet_tooltip(ALLOW_TT);
             this.inhibited = false;
@@ -328,8 +344,8 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
                     9,
                     Lang.bind(this, this._onInhibit)
                 );
-                if (SCREENSAVER_COMMAND)
-                    Util.spawnCommandLineAsync(SCREENSAVER_COMMAND+" -e");
+                if (SCREENSAVER_COMMAND() != null)
+                    Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -e");
                 this.set_applet_tooltip(INHIBIT_TT);
                 this.inhibited = true;
             } catch(e) {
@@ -372,8 +388,8 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
           Lang.bind(this, this._onInhibit)
         );
 
-        if (SCREENSAVER_COMMAND)
-            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND+" -e");
+        if (SCREENSAVER_COMMAND() != null)
+            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -e");
 
         this.inhibited = true;
         this.sleep_display_ac = 0;
