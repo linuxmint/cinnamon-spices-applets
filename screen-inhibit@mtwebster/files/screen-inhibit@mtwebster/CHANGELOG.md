@@ -1,3 +1,7 @@
+### v2.4.0~20261209
+  * Change findProgramInPath script.
+  * Refactor icons.
+
 ### v2.3.3~20261019
   * Change default keybind: from `<control>i` to `<Primary><Super>i`.
   * Fixes [#9139](https://github.com/linuxmint/cinnamon-spices-applets/issues/9139)
