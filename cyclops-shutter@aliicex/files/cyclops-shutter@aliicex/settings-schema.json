@@ -1,0 +1,30 @@
+{
+    "disable-on-startup": {
+        "type": "switch",
+        "default": true,
+        "description": "Disable webcam automatically on startup",
+        "tooltip": "Automatically unloads the uvcvideo kernel module when Cinnamon starts."
+    },
+    "notify-on-toggle": {
+        "type": "switch",
+        "default": false,
+        "description": "Show desktop notification when toggled",
+        "tooltip": "Displays a brief notification whenever the webcam is turned on or off."
+    },
+    "toggle-keybinding": {
+        "type": "keybinding",
+        "default": "",
+        "description": "Keyboard shortcut to toggle webcam",
+        "tooltip": "Set a global shortcut to open or close the Cyclops Shutter."
+    },
+    "poll-interval": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "units": "seconds",
+        "description": "Status check interval",
+        "tooltip": "How often to check /proc/modules for external driver changes."
+    }
+}
