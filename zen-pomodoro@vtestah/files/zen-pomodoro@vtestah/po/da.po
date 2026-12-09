@@ -8,15 +8,15 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-27 03:33+0700\n"
-"PO-Revision-Date: 2020-12-21 17:23+0100\n"
-"Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
+"PO-Revision-Date: 2026-12-09 07:47+0100\n"
+"Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
 "Language-Team: da\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 2.3\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: applet.js:614
 msgid "Strict focus is on"
@@ -107,7 +107,7 @@ msgstr "Langt fokus"
 
 #: applet.js:1433
 msgid "Task complete"
-msgstr ""
+msgstr "Opgave fuldført"
 
 #. settings-schema.json->sec_preview->title
 #: applet.js:1534 visual.js:593
@@ -153,16 +153,16 @@ msgstr "Pomodoro sluttede"
 
 #: applet.js:2017 features.js:3157
 msgid "Stop the timer before changing Pomodoro preset"
-msgstr "Stop timeren, før du skifter Pomodoro-forindstilling"
+msgstr "Stop minuturet, før du skifter Pomodoro-forudindstilling"
 
 #: applet.js:2035
 #, javascript-format
 msgid "Pomodoro preset %s applied"
-msgstr "Pomodoro-forindstilling %s anvendt"
+msgstr "Pomodoro-forudindstillingen %s anvendt"
 
 #: applet.js:2042 features.js:743 menu.js:456 menu.js:832 menu.js:1229
 msgid "Preset"
-msgstr "Forindstilling"
+msgstr "Forudindstilling"
 
 #: applet.js:2068
 msgid "Keep at least one preset"
@@ -285,15 +285,15 @@ msgstr "Pomodoro er færdig, klar til en pause?"
 
 #: dialogs.js:565 dialogs.js:599
 msgid "Reorder"
-msgstr ""
+msgstr "Omarrangér"
 
 #: dialogs.js:566
 msgid "Drag the rows to reorder, then press Done."
-msgstr ""
+msgstr "Træk rækkerne for at omarrangere, og tryk derefter Færdig."
 
 #: dialogs.js:592
 msgid "Done"
-msgstr ""
+msgstr "Færdig"
 
 #: features.js:204
 #, javascript-format
@@ -311,11 +311,11 @@ msgstr "Dagligt mål nået 🍅"
 
 #: features.js:495
 msgid "Reorder tasks"
-msgstr ""
+msgstr "Omarrangér opgaver"
 
 #: features.js:519
 msgid "Reorder presets"
-msgstr ""
+msgstr "Omarrangér forudindstillinger"
 
 #: features.js:544
 #, javascript-format
@@ -324,11 +324,11 @@ msgstr "Nåede dit estimat på %d 🍅 for: %s. Marker som færdig, når du er k
 
 #: features.js:635
 msgid "Capture distraction"
-msgstr ""
+msgstr "Fang forstyrrelse"
 
 #: features.js:637
 msgid "Type it, press Enter — then back to work"
-msgstr ""
+msgstr "Skriv det, tryk Enter — derefter tilbage til arbejdet"
 
 #: features.js:690
 msgid "Look ~20 ft away for 20 seconds — rest your eyes."
@@ -352,11 +352,11 @@ msgstr "Luk øjnene og tag et par langsomme vejrtrækninger."
 
 #: features.js:695
 msgid "Step away from screens — don't check your phone."
-msgstr ""
+msgstr "Træd væk fra skærmene — tjek ikke din telefon."
 
 #: features.js:696
 msgid "Unclench your jaw and drop your shoulders."
-msgstr ""
+msgstr "Løsn kæben og sænk skuldrene."
 
 #: features.js:699
 msgid "Take a short walk."
@@ -380,15 +380,15 @@ msgstr "Hvil øjnene og kig ud i det fjerne."
 
 #: features.js:704
 msgid "Rest away from screens — no phone, no feeds, no news."
-msgstr ""
+msgstr "Hvil uden skærme — ingen telefon eller nyheder."
 
 #: features.js:705
 msgid "Move your body and let your mind wander."
-msgstr ""
+msgstr "Bevæg kroppen og lad tankerne vandre."
 
 #: features.js:716 menu.js:1099
 msgid "Edit task"
-msgstr "Rediger opgave"
+msgstr "Redigér opgave"
 
 #: features.js:716
 msgid "New task"
@@ -484,9 +484,9 @@ msgid ""
 msgstr ""
 "I slutningen af 1980'erne kunne den studerende Francesco Cirillo ikke "
 "koncentrere sig om sine studier. Han væddede med sig selv om, at han kunne "
-"holde fokus i bare et par minutter, og greb den første den bedste timer, han "
-"kunne finde — en køkkentimer formet som en tomat. På italiensk hedder en "
-"tomat “pomodoro” — og sådan fik metoden sit navn."
+"holde fokus i bare et par minutter, og greb det første det bedste minutur, "
+"han kunne finde — et køkkenminutur formet som en tomat. På italiensk hedder "
+"en tomat “pomodoro” — og sådan fik metoden sit navn."
 
 #: features.js:933
 msgid ""
@@ -515,8 +515,8 @@ msgid ""
 "This is a starting point, not a rule — the applet lets you change any "
 "interval and save your own presets."
 msgstr ""
-"Det er et udgangspunkt, ikke en regel — appletten lader dig ændre ethvert "
-"interval og gemme dine egne forudindstillinger."
+"Det er et udgangspunkt, ikke en regel — panelprogrammet lader dig ændre "
+"ethvert interval og gemme dine egne forudindstillinger."
 
 #: features.js:936
 msgid ""
@@ -594,7 +594,7 @@ msgstr "Spring over"
 
 #: features.js:1143
 msgid "What is the Pomodoro technique? 🍅"
-msgstr ""
+msgstr "Hvad er Pomodoro-teknikken? 🍅"
 
 #: features.js:1144
 msgid ""
@@ -603,6 +603,10 @@ msgid ""
 "The finite countdown keeps a task approachable and the regular breaks "
 "protect your attention."
 msgstr ""
+"Fokusér i korte sessioner med bevidste pauser: ca. 25 minutter på én opgave, "
+"derefter en pause på 5 minutter; efter fire sessioner skal du holde en "
+"længere pause på 15–30 minutter. Den afgrænsede nedtælling gør opgaven "
+"overskuelig, og de regelmæssige pauser bevarer din opmærksomhed."
 
 #: features.js:1145
 msgid ""
@@ -615,7 +619,7 @@ msgstr ""
 #. settings-schema.json->about_technique_button->description
 #: features.js:1147
 msgid "About the Pomodoro technique"
-msgstr ""
+msgstr "Om Pomodoro-teknikken"
 
 #: features.js:1148
 msgid "Let's go"
@@ -718,20 +722,20 @@ msgstr "Start en fokussession — din indsigt vises her."
 
 #: features.js:1539
 msgid "%d.%m"
-msgstr ""
+msgstr "%d.%m"
 
 #: features.js:1638
 #, javascript-format
 msgid "Saved ✓ — %s"
-msgstr ""
+msgstr "Gemt ✓ — %s"
 
 #: features.js:1641
 msgid "Could not save statistics export."
-msgstr ""
+msgstr "Kunne ikke gemme statistikeksport."
 
 #: features.js:1673
 msgid "Could not open the folder."
-msgstr ""
+msgstr "Kunne ikke åbne mappen."
 
 #: features.js:1698 features.js:1771
 msgid "Sun"
@@ -797,9 +801,9 @@ msgid "This week: %d 🍅 · %s · best day %s"
 msgstr "Denne uge: %d 🍅 · %s · bedste dag %s"
 
 #: features.js:1776
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "This month: %d 🍅 · %s · best day %d 🍅"
-msgstr "Denne uge: %d 🍅 · %s · bedste dag %s"
+msgstr "Denne måned: %d 🍅 · %s · bedste dag %d 🍅"
 
 #: features.js:1782
 msgid "Nothing harvested yet today"
@@ -821,11 +825,11 @@ msgstr "Hvornår du fokuserer (efter time)"
 #: features.js:1806
 #, javascript-format
 msgid "Focus by hour; most focused around %s"
-msgstr ""
+msgstr "Fokus per time; mest fokuseret omkring %s"
 
 #: features.js:1807
 msgid "Focus by hour; not enough data yet"
-msgstr ""
+msgstr "Fokus per time; endnu ikke nok data"
 
 #: features.js:1810
 msgid "night"
@@ -852,18 +856,18 @@ msgid "Focus time — last 14 days"
 msgstr "Fokustid — sidste 14 dage"
 
 #: features.js:1827
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "┄┄ daily goal (%d 🍅)"
-msgstr "Dagligt mål nået 🍅"
+msgstr "┄┄ dagligt mål (%d 🍅)"
 
 #: features.js:1846
 #, javascript-format
 msgid "Last 14 days: %d 🍅 · best %s (%d 🍅)"
-msgstr ""
+msgstr "Seneste 14 dage: %d 🍅 · bedste %s (%d 🍅)"
 
 #: features.js:1847
 msgid "Last 14 days: no focus yet"
-msgstr ""
+msgstr "Seneste 14 dage: endnu ingen fokus"
 
 #: features.js:1850
 msgid "Activity — last 12 weeks"
@@ -880,11 +884,11 @@ msgstr "Mere"
 #: features.js:1880
 #, javascript-format
 msgid "Last 12 weeks: %d active days · busiest %s (%d 🍅)"
-msgstr ""
+msgstr "Seneste 12 uger: %d aktive dage · travlest %s (%d 🍅)"
 
 #: features.js:1881
 msgid "Last 12 weeks: no focus yet"
-msgstr ""
+msgstr "Seneste 12 uger: endnu ingen fokus"
 
 #: features.js:1894
 msgid "By task"
@@ -893,7 +897,7 @@ msgstr "Efter opgave"
 #: features.js:1905
 #, javascript-format
 msgid "%s: %d 🍅"
-msgstr ""
+msgstr "%s: %d 🍅"
 
 #: features.js:1918 menu.js:734
 #, javascript-format
@@ -906,11 +910,11 @@ msgstr "Slet al statistik"
 
 #: features.js:1936
 msgid "Export…"
-msgstr ""
+msgstr "Eksportér …"
 
 #: features.js:1939
 msgid "Open folder"
-msgstr ""
+msgstr "Åbn mappe"
 
 #: features.js:1941
 msgid "Reset statistics…"
@@ -918,31 +922,31 @@ msgstr "Nulstil statistik…"
 
 #: features.js:2256
 msgid "No sound backend available for preview."
-msgstr ""
+msgstr "Der er ingen lyd-backend tilgængelig til forhåndsvisning."
 
 #: features.js:2260
 msgid "Choose an ambient sound first (it's set to Off)."
-msgstr ""
+msgstr "Vælg først en omgivelseslyd (den er indstillet til “Fra”)."
 
 #: features.js:2513
 msgid "Break — locking the screen"
-msgstr ""
+msgstr "Pauser — låser skærmen"
 
 #: features.js:2514
 msgid "Locking in a few seconds so you can step away."
-msgstr ""
+msgstr "Låser om et par sekunder, så du kan træde væk."
 
 #: features.js:2515
 msgid "Don't lock now"
-msgstr ""
+msgstr "Lås ikke nu"
 
 #: features.js:2561
 msgid "Couldn't lock the screen"
-msgstr ""
+msgstr "Kunne ikke låse skærmen"
 
 #: features.js:2561
 msgid "No screen locker was available."
-msgstr ""
+msgstr "Der er ingen skærmlåser tilgængelig."
 
 #: features.js:2581
 msgid "No task"
@@ -950,7 +954,7 @@ msgstr "Ingen opgave"
 
 #: features.js:2618
 msgid "Push notifications need libsoup, which isn't available here."
-msgstr "Push-notifikationer kræver libsoup, som ikke er tilgængeligt her."
+msgstr "Push-påmindelser kræver libsoup, som ikke er tilgængeligt her."
 
 #: features.js:2624
 msgid "Enter your Pushover user key and app token first."
@@ -958,7 +962,7 @@ msgstr "Indtast først din Pushover-brugernøgle og app-token."
 
 #: features.js:2631
 msgid "Test notification from Zen Pomodoro 🍅"
-msgstr "Testnotifikation fra Zen Pomodoro 🍅"
+msgstr "Testpåmindelse fra Zen Pomodoro 🍅"
 
 #: features.js:2653
 msgid "Pushover test sent ✓ — check your device."
@@ -971,11 +975,11 @@ msgstr "Pushover-test mislykkedes. Tjek din brugernøgle og app-token igen."
 #: features.js:2751
 #, javascript-format
 msgid "Blocking updated — %d site(s)."
-msgstr ""
+msgstr "Blokering opdateret — %d websteder."
 
 #: features.js:2758
 msgid "Site blocking cleared."
-msgstr ""
+msgstr "Stedblokering ryddet."
 
 #: features.js:2840
 msgid "Passwordless blocking enabled (no prompt)."
@@ -990,6 +994,9 @@ msgid ""
 "Focus spotlight is on — every other window is dimmed so the one you're "
 "working in stands out. Click the on-screen pill (or switch Zen off) to exit."
 msgstr ""
+"Fokusspotlight er slået til — alle andre vinduer er dæmpede, så det vindue, "
+"du arbejder i, fremhæves. Klik på knappen på skærmen (eller slå Zen fra) for "
+"at afslutte."
 
 #: features.js:2867
 msgid ""
@@ -997,6 +1004,9 @@ msgid ""
 "except the one you're working in dims, so your task stands out. Click the on-"
 "screen pill to exit."
 msgstr ""
+"Fokusspotlight er aktiveret. Når din næste fokussession starter, dæmpes alle "
+"vinduer undtagen det, du arbejder i, så din opgave træder tydeligt frem. "
+"Klik på knappen på skærmen for at afslutte."
 
 #. settings-schema.json->sec_zen->title
 #: features.js:2868 menu.js:468 menu.js:512
@@ -1005,7 +1015,7 @@ msgstr "Zen-tilstand"
 
 #: features.js:3018
 msgid "Exit focus"
-msgstr ""
+msgstr "Afslut fokus"
 
 #: features.js:3127
 msgid "Breathe in"
@@ -1037,7 +1047,7 @@ msgstr "Klar til start"
 
 #: menu.js:239 menu.js:812
 msgid "No task yet — tap to choose one"
-msgstr ""
+msgstr "Ingen opgave endnu — tryk for at vælge en"
 
 #: menu.js:246
 msgid "Change task"
@@ -1058,32 +1068,35 @@ msgstr "Spring fasen over"
 
 #: menu.js:370
 msgid "Skip the current phase and move on to the next."
-msgstr ""
+msgstr "Spring den nuværende fase over og gå til den næste."
 
 #: menu.js:375
 msgid "Reset timer"
-msgstr "Nulstil timer"
+msgstr "Nulstil minutur"
 
 #: menu.js:377
 msgid ""
 "Stop the current timer and return to the start. Your pomodoro count for this "
 "set is kept."
 msgstr ""
+"Stop det aktuelle minutur og vend tilbage til start. Din pomodoro-tæller for "
+"dette sæt beholdes."
 
 #: menu.js:389
-#, fuzzy
 msgid "Reset timer & count"
-msgstr "Nulstil timer og tællere"
+msgstr "Nulstil minutur og tæller"
 
 #: menu.js:390
 msgid ""
 "Reset the timer and clear this set's pomodoro count. Your saved statistics "
 "aren't affected."
 msgstr ""
+"Nulstil minuturet og ryd dette sæts pomodoro-tæller. Din gemte statistik "
+"påvirkes ikke."
 
 #: menu.js:391
 msgid "Confirm reset"
-msgstr ""
+msgstr "Bekræft nulstilling"
 
 #: menu.js:413 menu.js:1010
 msgid "Task list"
@@ -1091,7 +1104,7 @@ msgstr "Opgaveliste"
 
 #: menu.js:434 menu.js:999
 msgid "Distractions"
-msgstr ""
+msgstr "Forstyrrelser"
 
 #: menu.js:464
 msgid "Focus until…"
@@ -1102,6 +1115,9 @@ msgid ""
 "Focus spotlight: while a focus session runs, every other window dims so the "
 "one you're working in stands out. Click the on-screen pill to exit."
 msgstr ""
+"Fokusspotlight: Mens en fokussession kører, dæmpes alle andre vinduer, så "
+"det vindue, du arbejder i, fremhæves. Klik på knappen på skærmen for at "
+"afslutte."
 
 #. settings-schema.json->sec_ambient->title
 #: menu.js:473 menu.js:516
@@ -1118,7 +1134,7 @@ msgstr "fra"
 
 #: menu.js:484
 msgid "Manage blocked sites"
-msgstr ""
+msgstr "Håndtér blokerede websteder"
 
 #: menu.js:489
 msgid "Statistics"
@@ -1126,7 +1142,7 @@ msgstr "Statistik"
 
 #: menu.js:495
 msgid "Open the statistics dashboard"
-msgstr ""
+msgstr "Åbn statistikpanelet"
 
 #: menu.js:500
 msgid "Setup wizard…"
@@ -1238,15 +1254,15 @@ msgstr "Start næste fokus"
 
 #: menu.js:930
 msgid "Jot a distraction, press Enter"
-msgstr ""
+msgstr "Notér en forstyrrelse og tryk Enter"
 
 #: menu.js:976
 msgid "Delete"
-msgstr ""
+msgstr "Slet"
 
 #: menu.js:993
 msgid "Clear all"
-msgstr ""
+msgstr "Ryd alle"
 
 #: menu.js:1025
 msgid "Add task…"
@@ -1254,7 +1270,7 @@ msgstr "Tilføj opgave…"
 
 #: menu.js:1029 menu.js:1164
 msgid "Reorder…"
-msgstr ""
+msgstr "Omarrangér …"
 
 #: menu.js:1040
 msgid "No tasks yet — add what you'll focus on, with a 🍅 estimate."
@@ -1275,7 +1291,7 @@ msgstr "Slet opgave"
 
 #: menu.js:1160
 msgid "Add preset…"
-msgstr "Tilføj forudindstilling…"
+msgstr "Tilføj forudindstilling …"
 
 #: menu.js:1210
 msgid "Delete preset"
@@ -1303,7 +1319,8 @@ msgstr "Pauser starter af sig selv, så du ikke overanstrenger dig."
 #: recommend.js:96
 msgid "A calm theme, no ticking seconds and no end-of-timer rush."
 msgstr ""
-"Et roligt tema, ingen tikkende sekunder og intet stress, når timeren slutter."
+"Et roligt tema, ingen tikkende sekunder og intet stress, når minuturet "
+"slutter."
 
 #: recommend.js:137
 msgid "longer focus blocks suit deep work"
@@ -1342,7 +1359,9 @@ msgstr "Intet dagligt mål endnu — vi prøver os bare frem."
 #: recommend.js:163
 msgid ""
 "Flow extend: keep going up to 10 min past the timer when you're in the zone."
-msgstr "Forlæng flow: fortsæt op til 10 min efter timeren, når du er i flow."
+msgstr ""
+"Forlæng flow: fortsæt op til 10 min efter udløb af minuturet, når du er i "
+"flow."
 
 #: recommend.js:171
 msgid "Silent focus — no ticking or chimes."
@@ -1364,7 +1383,7 @@ msgstr "Stille, kun visuelle signaler til et fælles rum."
 #: recommend.js:205
 #, javascript-format
 msgid "Block %d distracting sites while you focus."
-msgstr "Bloker %d distraherende sider, mens du fokuserer."
+msgstr "Blokér %d forstyrrende sider, mens du fokuserer."
 
 #: recommend.js:217
 msgid "Breaks start on their own so you don't overrun."
@@ -1444,7 +1463,7 @@ msgstr "Jeg glemmer at holde pauser"
 
 #: recommend.js:269
 msgid "Timers make me anxious"
-msgstr "Timere gør mig urolig"
+msgstr "Minuture gør mig urolig"
 
 #: recommend.js:275
 msgid "Which sites pull you away?"
@@ -1569,7 +1588,7 @@ msgstr "Fokus"
 
 #. settings-schema.json->timer->title
 msgid "General"
-msgstr ""
+msgstr "Generelt"
 
 #. settings-schema.json->panel->title
 #. settings-schema.json->sec_panel->title
@@ -1586,7 +1605,7 @@ msgstr "Lyde"
 
 #. settings-schema.json->notifications->title
 msgid "Push notifications"
-msgstr "Push-notifikationer"
+msgstr "Push-påmindelser"
 
 #. settings-schema.json->advanced->title
 msgid "Advanced"
@@ -1614,11 +1633,11 @@ msgstr "Mål & flow"
 
 #. settings-schema.json->sec_modes->title
 msgid "Modes"
-msgstr ""
+msgstr "Tilstande"
 
 #. settings-schema.json->sec_sounds->title
 msgid "Alerts & effects"
-msgstr ""
+msgstr "Alarmer og effekter"
 
 #. settings-schema.json->sec_tools->title
 msgid "Run a command"
@@ -1626,7 +1645,7 @@ msgstr "Kør en kommando"
 
 #. settings-schema.json->sec_po->title
 msgid "Push notifications (Pushover)"
-msgstr "Push-notifikationer (Pushover)"
+msgstr "Push-påmindelser (Pushover)"
 
 #. settings-schema.json->sec_po_messages->title
 msgid "Notification text"
@@ -1634,7 +1653,7 @@ msgstr "Notifikationstekst"
 
 #. settings-schema.json->sec_po_alerts->title
 msgid "Sound & priority"
-msgstr ""
+msgstr "Lyd og prioritet"
 
 #. settings-schema.json->sec_blocking->title
 msgid "Distraction blocking (advanced)"
@@ -1649,6 +1668,8 @@ msgid ""
 "Focus, break and cycle lengths come from presets — switch or edit them from "
 "the menu (Preset ▸)."
 msgstr ""
+"Fokus, pause og cykluslængde kommer fra forudindstillinger — skift mellem "
+"eller ændr dem fra menuen (Forudindstilling ▸)."
 
 #. settings-schema.json->pomodoro_duration->description
 msgid "Pomodoro Duration:"
@@ -1692,13 +1713,14 @@ msgstr ""
 
 #. settings-schema.json->start_automatically_on_load->description
 msgid "Start the pomodoro timer as soon as the applet loads"
-msgstr "Start Pomodoro-timeren, så snart appletten indlæses"
+msgstr "Start Pomodoro-minuturet, så snart panelprogrammet indlæses"
 
 #. settings-schema.json->start_automatically_on_load->tooltip
 msgid ""
 "Begin a focus session as soon as Cinnamon starts or the applet is added."
 msgstr ""
-"Begynd en fokussession, så snart Cinnamon starter, eller appletten tilføjes."
+"Begynd en fokussession, så snart Cinnamon starter, eller panelprogrammet "
+"tilføjes."
 
 #. settings-schema.json->session_recovery->description
 msgid ""
@@ -1718,7 +1740,7 @@ msgstr ""
 
 #. settings-schema.json->show_dialog_messages->description
 msgid "Show a pop-up prompt at each phase change"
-msgstr ""
+msgstr "Vis en pop op-prompt ved hver faseændring"
 
 #. settings-schema.json->show_dialog_messages->tooltip
 msgid ""
@@ -1730,13 +1752,15 @@ msgstr ""
 
 #. settings-schema.json->auto_start_next->description
 msgid "Automatically start the next phase"
-msgstr ""
+msgstr "Start automatisk den næste fase"
 
 #. settings-schema.json->auto_start_next->tooltip
 msgid ""
 "When a phase ends, start the next one (focus or break) automatically instead "
 "of waiting."
 msgstr ""
+"Når en fase slutter, begynder den næste (fokus eller pause) automatisk i "
+"stedet for at vente."
 
 #. settings-schema.json->panel_icon_style->description
 msgid "Panel icon"
@@ -1756,7 +1780,7 @@ msgstr "Brugerdefineret ikon"
 
 #. settings-schema.json->panel_icon_style->options
 msgid "No icon (timer only)"
-msgstr "Intet ikon (kun timer)"
+msgstr "Intet ikon (kun minutur)"
 
 #. settings-schema.json->panel_icon_style->tooltip
 msgid ""
@@ -1765,8 +1789,8 @@ msgid ""
 "all. The timer text is a separate option below."
 msgstr ""
 "Hvad der vises i panelet: en statusring med tilstandsikonet indeni "
-"(anbefales), et symbolsk ikon, dit eget ikon, eller intet ikon. Timerteksten "
-"indstilles separat nedenfor."
+"(anbefales), et symbolsk ikon, dit eget ikon, eller intet ikon. "
+"Minutursteksten indstilles separat nedenfor."
 
 #. settings-schema.json->panel_custom_icon->description
 msgid "Custom panel icon"
@@ -1782,7 +1806,7 @@ msgstr ""
 
 #. settings-schema.json->show_timer->description
 msgid "Show the pomodoro timer in the applet panel"
-msgstr "Vis Pomodoro-timeren i statusfeltet"
+msgstr "Vis Pomodoro-minuturet i statusfeltet"
 
 #. settings-schema.json->show_timer->tooltip
 msgid "Show the remaining time as text in the panel."
@@ -1790,7 +1814,7 @@ msgstr "Vis den resterende tid som tekst i panelet."
 
 #. settings-schema.json->show_seconds->description
 msgid "Show seconds in the panel timer"
-msgstr "Vis sekunder i paneltimeren"
+msgstr "Vis sekunder i panelminuturet"
 
 #. settings-schema.json->show_seconds->tooltip
 msgid "Off shows only the remaining minutes on the panel (less distracting)."
@@ -1799,19 +1823,19 @@ msgstr ""
 
 #. settings-schema.json->hotkey->description
 msgid "Shortcut: open the applet menu"
-msgstr "Genvej: åbn applet-menuen"
+msgstr "Genvej: åbn panelprogrammets menu"
 
 #. settings-schema.json->hotkey->tooltip
 msgid "Keyboard shortcut to open or close the applet menu."
-msgstr "Tastaturgenvej til at åbne eller lukke applet-menuen."
+msgstr "Tastaturgenvej til at åbne eller lukke panelprogrammets menu."
 
 #. settings-schema.json->hotkey_toggle->description
 msgid "Shortcut: start / pause the timer"
-msgstr "Genvej: start / sæt timeren på pause"
+msgstr "Genvej: start / sæt minuturet på pause"
 
 #. settings-schema.json->hotkey_toggle->tooltip
 msgid "Keyboard shortcut to start or pause the timer."
-msgstr "Tastaturgenvej til at starte eller sætte timeren på pause."
+msgstr "Tastaturgenvej til at starte eller sætte minuturet på pause."
 
 #. settings-schema.json->hotkey_skip->description
 msgid "Shortcut: skip to the next step"
@@ -1823,29 +1847,31 @@ msgstr "Tastaturgenvej til at springe til næste fase (fokus ↔ pause)."
 
 #. settings-schema.json->hotkey_distraction->description
 msgid "Shortcut: capture a distraction"
-msgstr ""
+msgstr "Genvej: fang en forstyrrelse"
 
 #. settings-schema.json->hotkey_distraction->tooltip
 msgid ""
 "Keyboard shortcut to pop up a quick note for a distracting thought, without "
 "opening the menu."
 msgstr ""
+"Tastaturgenvej til at åbne en hurtig note til en forstyrrende tanke uden at "
+"åbne menuen."
 
 #. settings-schema.json->start_on_click->description
 msgid "Start the timer with a single click when idle"
-msgstr "Start timeren med ét enkelt klik i hviletilstand"
+msgstr "Start minuturet med ét enkelt klik i hviletilstand"
 
 #. settings-schema.json->start_on_click->tooltip
 msgid ""
 "When no timer is running, left-clicking the applet starts a focus session "
 "directly instead of opening the menu."
 msgstr ""
-"Når ingen timer kører, starter et venstreklik på appletten en fokussession "
-"direkte i stedet for at åbne menuen."
+"Når intet minutur kører, starter et venstreklik på panelprogrammet en "
+"fokussession direkte i stedet for at åbne menuen."
 
 #. settings-schema.json->panel_scroll_control->description
 msgid "Control the timer with the mouse on the panel"
-msgstr "Styr timeren med musen på panelet"
+msgstr "Styr minuturet med musen på panelet"
 
 #. settings-schema.json->panel_scroll_control->tooltip
 msgid ""
@@ -1853,9 +1879,9 @@ msgid ""
 "click to skip the phase. Turn this off if you sometimes scroll over the "
 "panel by accident."
 msgstr ""
-"Rul op på appletten for at starte eller fortsætte, rul ned for at sætte på "
-"pause, og midterklik for at springe fasen over. Slå dette fra, hvis du nogle "
-"gange ruller hen over panelet ved et uheld."
+"Rul op på panelprogram for at starte eller fortsætte, rul ned for at sætte "
+"på pause, og midterklik for at springe fasen over. Slå dette fra, hvis du "
+"nogle gange ruller hen over panelet ved et uheld."
 
 #. settings-schema.json->scroll_action->description
 msgid "Mouse-wheel action on the panel"
@@ -1863,7 +1889,7 @@ msgstr "Musehjulshandling på panelet"
 
 #. settings-schema.json->scroll_action->options
 msgid "Start / pause the timer"
-msgstr "Start / sæt timeren på pause"
+msgstr "Start / sæt minuturet på pause"
 
 #. settings-schema.json->scroll_action->options
 msgid "Adjust the focus length"
@@ -1874,8 +1900,9 @@ msgid ""
 "What the mouse wheel does on the applet: start/pause the timer, or change "
 "the focus length (when idle). Middle-click always skips to the next phase."
 msgstr ""
-"Hvad musehjulet gør på appletten: start/sæt timeren på pause, eller ændr "
-"fokuslængden (i hviletilstand). Midterklik springer altid til næste fase."
+"Hvad musehjulet gør på panelprogrammet: start/sæt minuturet på pause, eller "
+"ændr fokuslængden (i hviletilstand). Midterklik springer altid til næste "
+"fase."
 
 #. settings-schema.json->focus_show_task_chip->description
 msgid "Show the current task as an on-screen chip during focus"
@@ -2066,7 +2093,8 @@ msgstr "Skriftskalering i menu (%)"
 #. settings-schema.json->menu_font_scale->tooltip
 msgid "Make the applet menu's text larger or smaller (100% = default size)."
 msgstr ""
-"Gør teksten i applet-menuen større eller mindre (100% = standardstørrelse)."
+"Gør teksten i panelprogrammets menu større eller mindre (100 % = "
+"standardstørrelse)."
 
 #. settings-schema.json->preview_appearance_button->description
 msgid "Preview focus frame"
@@ -2078,7 +2106,7 @@ msgid ""
 "and style (works when no timer is running)."
 msgstr ""
 "Vis kortvarigt fokusrammen og opgavemærkaten på skærmen med de aktuelle "
-"farver og stil (virker, når ingen timer kører)."
+"farver og stil (virker, når intet minutur kører)."
 
 #. settings-schema.json->preview_breathing_button->description
 msgid "Preview breathing guide"
@@ -2098,29 +2126,32 @@ msgstr "Mål for pomodoroer pr. dag (0 slår målet og stimen fra)."
 
 #. settings-schema.json->task_celebration->description
 msgid "Celebrate when a task is completed"
-msgstr ""
+msgstr "Fejr, når en opgave er færdig"
 
 #. settings-schema.json->task_celebration->options
 msgid "Subtle (glow + check)"
-msgstr ""
+msgstr "Subtil (glød + tjek)"
 
 #. settings-schema.json->task_celebration->options
 msgid "Confetti"
-msgstr ""
+msgstr "Konfetti"
 
 #. settings-schema.json->task_celebration->tooltip
 msgid ""
 "A short celebration when you complete a task that met its 🍅 estimate (or "
 "earned at least one). Confetti respects reduce-motion."
 msgstr ""
+"En kort fejring når du fuldfører en opgave, der har levet op til sit 🍅-"
+"estimat (eller har opnået mindst ét). Konfetti respekterer “reducér "
+"bevægelse”."
 
 #. settings-schema.json->task_celebration_preview_button->description
 msgid "Preview the celebration"
-msgstr ""
+msgstr "Forhåndsvis fejringen"
 
 #. settings-schema.json->task_celebration_preview_button->tooltip
 msgid "Play the task-completion celebration once to see how it looks."
-msgstr ""
+msgstr "Afspil fejringen én gang for at se, hvordan den ser ud."
 
 #. settings-schema.json->auto_pause_idle->description
 msgid "Auto-pause focus when you are away (idle)"
@@ -2205,49 +2236,52 @@ msgstr ""
 
 #. settings-schema.json->focus_ambient_choice->description
 msgid "Ambient sound during focus"
-msgstr ""
+msgstr "Omgivelseslyd under fokus"
 
 #. settings-schema.json->focus_ambient_choice->options
 msgid "White noise"
-msgstr ""
+msgstr "Hvid støj"
 
 #. settings-schema.json->focus_ambient_choice->options
 msgid "Pink noise"
-msgstr ""
+msgstr "Lyserød støj"
 
 #. settings-schema.json->focus_ambient_choice->options
 msgid "Brown noise"
-msgstr ""
+msgstr "Brun støj"
 
 #. settings-schema.json->focus_ambient_choice->options
 msgid "Rain"
-msgstr ""
+msgstr "Regn"
 
 #. settings-schema.json->focus_ambient_choice->options
 msgid "Sea"
-msgstr ""
+msgstr "Hav"
 
 #. settings-schema.json->focus_ambient_choice->options
 msgid "Fan"
-msgstr ""
+msgstr "Ventilator"
 
 #. settings-schema.json->focus_ambient_choice->options
 msgid "Wind"
-msgstr ""
+msgstr "Vind"
 
 #. settings-schema.json->focus_ambient_choice->options
 msgid "Stream"
-msgstr ""
+msgstr "Strøm"
 
 #. settings-schema.json->focus_ambient_choice->options
 msgid "Street"
-msgstr ""
+msgstr "Gade"
 
 #. settings-schema.json->focus_ambient_choice->tooltip
 msgid ""
 "Loop a calming sound during focus. White/pink/brown noise and rain/sea are "
 "built in; pick \"Custom file\" to use your own."
 msgstr ""
+"Afspil en beroligende lyd i en løkke under fokus. Der er indbyggede lyde som "
+"hvid/lyserød/brun støj samt regn og hav; vælg “Brugerdefineret fil” for at "
+"bruge din egen."
 
 #. settings-schema.json->focus_ambient_sound->description
 msgid "Play an ambient sound during focus"
@@ -2271,11 +2305,13 @@ msgstr "Lydstyrke for omgivelseslyden (0 = lydløs)."
 
 #. settings-schema.json->focus_ambient_preview_button->description
 msgid "▶ Preview"
-msgstr ""
+msgstr "▶ Forhåndsvisning"
 
 #. settings-schema.json->focus_ambient_preview_button->tooltip
 msgid "Play a short sample of the chosen ambient sound at the set volume."
 msgstr ""
+"Afspil en kort prøve på den valgte omgivelseslyd ved den indstillede "
+"lydstyrke."
 
 #. settings-schema.json->break_breathing->description
 msgid "Show a breathing guide during breaks"
@@ -2291,54 +2327,63 @@ msgstr ""
 
 #. settings-schema.json->break_lock_enabled->description
 msgid "Lock the screen during breaks"
-msgstr ""
+msgstr "Lås skærmen under pauser"
 
 #. settings-schema.json->break_lock_enabled->tooltip
 msgid ""
 "When a break starts, show a brief warning and then lock the screen so you "
 "actually step away. Never locks during focus; off by default."
 msgstr ""
+"Når en pause starter, vises en kort advarsel, hvorefter skærmen låses, så du "
+"rent faktisk går væk. Låses aldrig under fokus; slået fra som standard."
 
 #. settings-schema.json->break_lock_long_only->description
 msgid "Lock only on long breaks"
-msgstr ""
+msgstr "Lås kun under lange pauser"
 
 #. settings-schema.json->break_lock_long_only->tooltip
 msgid "Only lock for the longer breaks, not every short break."
-msgstr ""
+msgstr "Låser kun under lange pauser og ikke ved hver korte pause."
 
 #. settings-schema.json->zen_mode_enabled->description
 msgid ""
 "Enable Zen mode (focus spotlight — dims other windows, toggled from the menu)"
 msgstr ""
+"Aktivér Zen-tilstand (fokusspotlight — dæmper andre vinduer, aktiveres via "
+"menuen)"
 
 #. settings-schema.json->zen_mode_enabled->tooltip
 msgid ""
 "Allow the focus spotlight, toggled from the menu: while focusing, the other "
 "windows dim so the one you're working in stands out."
 msgstr ""
+"Aktivér fokusspotlight, som kan slås til og fra via menuen: Når du "
+"fokuserer, dæmpes de øvrige vinduer, så det vindue, du arbejder i, træder "
+"tydeligt frem."
 
 #. settings-schema.json->zen_dim_strength->units
 msgid "%"
-msgstr ""
+msgstr "%"
 
 #. settings-schema.json->zen_dim_strength->description
 msgid "Zen spotlight: dim strength"
-msgstr ""
+msgstr "Zen-spotlight: dæmpningsstyrke"
 
 #. settings-schema.json->zen_dim_strength->tooltip
 msgid ""
 "How much to darken the other windows while a focus session runs (higher = "
 "darker)."
 msgstr ""
+"Hvor mørkere andre vinduer skal gøres, når en fokussession kører (højere = "
+"mørkere)."
 
 #. settings-schema.json->zen_dim_desktop->description
 msgid "Zen spotlight: also dim the desktop wallpaper"
-msgstr ""
+msgstr "Zen-spolight: Dæmp også skrivebordsbaggrunden"
 
 #. settings-schema.json->zen_dim_desktop->tooltip
 msgid "Darken the desktop background too, not just the other windows."
-msgstr ""
+msgstr "Gør også skrivebordsbaggrunden mørkere og ikke kun andre vinduer."
 
 #. settings-schema.json->strict_focus->description
 msgid "Strict focus: no pause or skip during a focus block"
@@ -2355,11 +2400,11 @@ msgstr ""
 
 #. settings-schema.json->focus_dnd->description
 msgid "Mute notifications while focusing (Do Not Disturb)"
-msgstr "Dæmp notifikationer under fokus (Forstyr ikke)"
+msgstr "Dæmp påmindelser under fokus (Forstyr ikke)"
 
 #. settings-schema.json->focus_dnd->tooltip
 msgid "Mute Cinnamon notifications while focusing; restored afterwards."
-msgstr "Dæmp Cinnamon-notifikationer under fokus; gendannes bagefter."
+msgstr "Dæmp Cinnamon-påmindelser under fokus; gendannes bagefter."
 
 #. settings-schema.json->pause_media->description
 msgid "Pause music & video on breaks and pauses"
@@ -2384,51 +2429,57 @@ msgstr "Kør en kommando efter eget valg, når fokus eller en pause starter."
 
 #. settings-schema.json->focus_start_command->description
 msgid "Command to run when focus starts"
-msgstr "Kommando, der køres, når fokus starter"
+msgstr "Kommando der skal køres, når fokus starter"
 
 #. settings-schema.json->focus_start_command->tooltip
 msgid ""
 "Pick a script to run when a focus block starts (e.g. enable Do Not Disturb). "
 "You can also type a command."
 msgstr ""
+"Vælg et script der skal køres, når en fokusblok begynder (f.eks. aktivér "
+"Forstyr ikke). Du kan også indtaste en kommando."
 
 #. settings-schema.json->break_start_command->description
 msgid "Command to run when a break starts"
-msgstr "Kommando, der køres, når en pause starter"
+msgstr "Kommando der skal køres, når en pause starter"
 
 #. settings-schema.json->break_start_command->tooltip
 msgid ""
 "Pick a script to run when a break starts (e.g. clear your status). You can "
 "also type a command."
 msgstr ""
+"Vælg et script der skal køres, når en pause begynder (f.eks. ryd din "
+"status). Du kan også indtaste en kommando."
 
 #. settings-schema.json->goal_command->description
 msgid "Command to run when the daily goal is reached"
-msgstr ""
+msgstr "Kommando der skal køres, når det daglige mål er nået"
 
 #. settings-schema.json->goal_command->tooltip
 msgid ""
 "Pick a script to run when you reach your daily goal (e.g. a small "
 "celebration). You can also type a command."
 msgstr ""
+"Vælg et script der skal køres, når du har nået det daglige mål (f.eks. en "
+"lille fejring). Du kan også indtaste en kommando."
 
 #. settings-schema.json->pushover_enabled->description
 msgid "Send push notifications to your phone (Pushover)"
-msgstr "Send push-notifikationer til din telefon (Pushover)"
+msgstr "Send push-påmindelser til din telefon (Pushover)"
 
 #. settings-schema.json->pushover_enabled->tooltip
 msgid ""
 "Send a push notification to your devices via Pushover when focus or breaks "
 "start."
 msgstr ""
-"Send en push-notifikation til dine enheder via Pushover, når fokus eller "
+"Send en push-påmindelse til dine enheder via Pushover, når fokus eller "
 "pauser starter."
 
 #. settings-schema.json->pushover_help->description
 msgid ""
 "Free phone/desktop alerts. Sign up at pushover.net and paste your keys below."
 msgstr ""
-"Gratis notifikationer på telefon/skrivebord. Tilmeld dig på pushover.net og "
+"Gratis påmindelser på telefon/skrivebord. Tilmeld dig på pushover.net og "
 "indsæt dine nøgler nedenfor."
 
 #. settings-schema.json->pushover_user_key->description
@@ -2449,7 +2500,7 @@ msgstr "API-token til din Pushover-applikation (opret en på pushover.net)."
 
 #. settings-schema.json->pushover_test_button->description
 msgid "Send a test notification"
-msgstr "Send en testnotifikation"
+msgstr "Send en testpåmindelse"
 
 #. settings-schema.json->pushover_test_button->tooltip
 msgid "Send a test message now to confirm your user key and app token work."
@@ -2475,7 +2526,7 @@ msgstr "Notifikationstitel"
 
 #. settings-schema.json->pushover_title->tooltip
 msgid "Title shown on the push notifications."
-msgstr "Titel, der vises på push-notifikationerne."
+msgstr "Titel, der vises på push-påmindelserne."
 
 #. settings-schema.json->pushover_msg_focus->description
 msgid "Message when focus starts"
@@ -2500,7 +2551,7 @@ msgstr ""
 
 #. settings-schema.json->enable_blocking->description
 msgid "Block distracting sites"
-msgstr ""
+msgstr "Blokér forstyrrende websteder"
 
 #. settings-schema.json->enable_blocking->tooltip
 msgid ""
@@ -2508,6 +2559,10 @@ msgid ""
 "turn this off. Run \"Set up passwordless blocking\" once so toggling doesn't "
 "ask for a password."
 msgstr ""
+"Når denne funktion er aktiveret, er nedenstående websteder blokeret lige nu "
+"og forbliver blokeret, indtil du deaktiverer den. Kør “Opsæt adgangskodefri "
+"blokering” én gang, så du ikke bliver bedt om at indtaste en adgangskode, "
+"når du skifter mellem tilstandene."
 
 #. settings-schema.json->block_domains->description
 msgid "Domains to block (e.g. youtube.com)"
@@ -2522,6 +2577,8 @@ msgid ""
 "Domains to block while blocking is on, one per row (e.g. youtube.com, www."
 "youtube.com)."
 msgstr ""
+"Domæner der skal blokeres, mens blokeringen er aktiveret – ét pr. række (f."
+"eks. youtube.com, www.youtube.com)."
 
 #. settings-schema.json->sox-info->description
 msgid ""
@@ -2532,7 +2589,7 @@ msgstr ""
 
 #. settings-schema.json->timer_sound->description
 msgid "Play Timer Sound"
-msgstr "Afspil timerlyd"
+msgstr "Afspil minuturslyd"
 
 #. settings-schema.json->timer_sound->tooltip
 msgid "Play a soft ticking sound while focusing."
@@ -2540,7 +2597,7 @@ msgstr "Afspil en blød tikkelyd, mens du fokuserer."
 
 #. settings-schema.json->timer_sound_file->description
 msgid "Timer Sound File"
-msgstr "Timerlydfil"
+msgstr "Minuturslydfil"
 
 #. settings-schema.json->timer_sound_file->tooltip
 msgid "Sound file for the ticking (leave empty for the built-in tone)."
@@ -2690,8 +2747,8 @@ msgstr "Intervalklokketone"
 msgid ""
 "Your custom presets. Apply one from the Preset submenu in the applet menu."
 msgstr ""
-"Dine egne forindstillinger. Anvend en fra undermenuen Forindstilling i "
-"applet-menuen."
+"Dine egne forudindstillinger. Anvend en fra undermenuen Forudindstilling i "
+"panelprogrammets menu."
 
 #. settings-schema.json->custom_presets->columns->title
 msgid "Name"
@@ -2706,8 +2763,8 @@ msgid ""
 "Your timer presets — name + focus / short / long minutes + pomodori. Apply "
 "them from the menu's Preset submenu."
 msgstr ""
-"Dine timer-forindstillinger — navn + minutter for fokus / kort / lang + "
-"pomodoroer. Anvend dem fra menuens undermenu Forindstilling."
+"Dine minutursforudindstillinger — navn + minutter for fokus / kort / lang + "
+"pomodoroer. Anvend dem fra menuens forudindstillingsundermenu."
 
 #. settings-schema.json->setup_passwordless_button->description
 msgid "Set up passwordless blocking (one-time)"
@@ -2743,7 +2800,7 @@ msgstr "Genåbn den trinvise opsætningsguide."
 
 #. settings-schema.json->about_technique_button->tooltip
 msgid "A short explanation of how the Pomodoro technique works."
-msgstr ""
+msgstr "En kort forklaring på hvordan Pomodoro-teknikken virker."
 
 #. settings-schema.json->restore_onboarding_button->description
 msgid "Undo last setup"
@@ -2795,7 +2852,7 @@ msgstr ""
 
 #. settings-schema.json->pushover_sound->description
 msgid "Notification sound"
-msgstr ""
+msgstr "Påmindelseslyd"
 
 #. settings-schema.json->pushover_sound->options
 msgid "Default"
@@ -2831,7 +2888,7 @@ msgstr "Ingen"
 
 #. settings-schema.json->pushover_priority->description
 msgid "Priority"
-msgstr ""
+msgstr "Prioritet"
 
 #. settings-schema.json->pushover_priority->options
 msgid "Low"
