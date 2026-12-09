@@ -1,0 +1,7 @@
+{
+  "uuid": "solar-forecast@biddns",
+  "name": "Solar forecast",
+  "description": "Photovoltaic yield forecast for the next 7 days based on Open-Meteo data: bar chart, evening notification and automatic location.",
+  "version": "1.1",
+  "max-instances": 1
+}
