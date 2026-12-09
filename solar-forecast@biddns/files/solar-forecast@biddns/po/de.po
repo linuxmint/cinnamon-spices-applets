@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: de\n"
+"PO-Revision-Date: 2026-12-09 12:00+0100\n"
+"Last-Translator: biddns\n"
+"Language-Team: German\n"
 
 #. TRANSLATORS: decimal separator of your language (e.g. "." or ",")
 #: applet.js:36
