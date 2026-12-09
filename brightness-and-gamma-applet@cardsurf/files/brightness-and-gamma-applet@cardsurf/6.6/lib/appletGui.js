@@ -218,6 +218,7 @@ var MenuSliders = class MenuSliders {
         this.gamma_green_key = _("Green");
         this.gamma_blue_key = _("Blue");
         this.temperature_key = _("Temperature");
+        this.preset_items = [];
 
         this._init_menu();
         this._init_items();
@@ -242,6 +243,7 @@ var MenuSliders = class MenuSliders {
 
     _init_items_presets() {
         this.section_choices.removeAll();
+        this.preset_items = [];
         let displayShortcuts = this.applet.show_shortcuts_in_menu;
         var shortcut = "";
         if (this.applet.useScreenTemp) {
@@ -283,12 +285,15 @@ var MenuSliders = class MenuSliders {
                             this.applet.update_xsct();
                             this.applet.update_tooltip();
                             this.applet._init_menu_item_presets();
+                            this.applet.menu_sliders.update_preset_ornaments();
                         }, this.applet.smooth_duration);
                     });
                     menuItem.setOrnament(
                         PopupMenu.OrnamentType.DOT,
                         this.applet.brightness == preset["brightness"] && this.applet.screen_temp == preset["temperature"]
                     );
+                    if (menuItem._ornament && menuItem._ornament.child) menuItem._ornament.child.reactive = false;
+                    this.preset_items.push([preset, menuItem]);
                 }
             }
         } else {
@@ -333,6 +338,7 @@ var MenuSliders = class MenuSliders {
                             this.applet.update_xrandr();
                             this.applet.update_tooltip();
                             this.applet._init_menu_item_presets();
+                            this.applet.menu_sliders.update_preset_ornaments();
                         }, this.applet.smooth_duration);
                     });
                     menuItem.setOrnament(
@@ -342,10 +348,32 @@ var MenuSliders = class MenuSliders {
                         this.applet.gamma_green == preset["gamma_green"] &&
                         this.applet.gamma_blue == preset["gamma_blue"]
                     );
+                    if (menuItem._ornament && menuItem._ornament.child) menuItem._ornament.child.reactive = false;
+                    this.preset_items.push([preset, menuItem]);
                 }
             }
         }
         this.section_choices.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+    }
+
+    update_preset_ornaments() {
+        global.log("update_preset_ornaments() - this.preset_items.length: " + this.preset_items.length);
+        for (let [preset, item] of (this.preset_items || [])) {
+            if (this.applet.useScreenTemp) {
+                global.log("preset: " + JSON.stringify(preset, null, 2));
+                item.setOrnament(PopupMenu.OrnamentType.DOT,
+                    this.applet.brightness == preset["brightness"] &&
+                    this.applet.screen_temp == preset["temperature"]
+                );
+            } else {
+                item.setOrnament(PopupMenu.OrnamentType.DOT,
+                    this.applet.brightness == preset["brightness"] &&
+                    this.applet.gamma_red == preset["gamma_red"] &&
+                    this.applet.gamma_green == preset["gamma_green"] &&
+                    this.applet.gamma_blue == preset["gamma_blue"]
+                );
+            }
+        }
     }
 
     _init_items_brightness_active() {
@@ -429,6 +457,7 @@ var MenuSliders = class MenuSliders {
         let mapped_value = this.get_slider_value(this.applet.minimum_brightness, this.applet.maximum_brightness, value);
         this.set_label_text(this.brightness_key, mapped_value);
         this.applet.update_brightness(mapped_value);
+        this.update_preset_ornaments();
     }
 
     get_slider_value(min_value, max_value, value) {
@@ -447,7 +476,7 @@ var MenuSliders = class MenuSliders {
     }
 
     _init_items_temperature() {
-		if (!this.applet.useScreenTemp) return;
+        if (!this.applet.useScreenTemp) return;
         this._init_label(this.temperature_key, this.applet.screen_temp);
         this._init_slider(  this.temperature_key, this.on_temperature_slider_changed, this.applet.minimum_temp,
                             this.applet.maximum_temp, this.applet.screen_temp, 100);
@@ -459,6 +488,7 @@ var MenuSliders = class MenuSliders {
         mapped_value = Math.round(mapped_value / 100) * 100;
         this.set_label_text(this.temperature_key, mapped_value);
         this.applet.update_temperature(mapped_value);
+        this.update_preset_ornaments();
     }
 
     _init_items_gamma_active() {
@@ -469,52 +499,55 @@ var MenuSliders = class MenuSliders {
     }
 
     _init_items_gamma() {
-		if (this.applet.useScreenTemp) return;
+        if (this.applet.useScreenTemp) return;
         this._init_items_gamma_red();
         this._init_items_gamma_green();
         this._init_items_gamma_blue();
     }
 
     _init_items_gamma_red() {
-		if (this.applet.useScreenTemp) return;
+        if (this.applet.useScreenTemp) return;
         this._init_label(this.gamma_red_key, this.applet.gamma_red);
         this._init_slider(this.gamma_red_key, this.on_gamma_red_slider_changed, this.applet.minimum_gamma,
                           this.applet.maximum_gamma, this.applet.gamma_red);
     }
 
     on_gamma_red_slider_changed(source_event, value) {
-		if (this.applet.useScreenTemp) return;
+        if (this.applet.useScreenTemp) return;
         let mapped_value = this.get_slider_value(this.applet.minimum_gamma, this.applet.maximum_gamma, value);
         this.set_label_text(this.gamma_red_key, mapped_value);
         this.applet.update_gamma_red(mapped_value);
+        this.update_preset_ornaments();
     }
 
     _init_items_gamma_green() {
-		if (this.applet.useScreenTemp) return;
+        if (this.applet.useScreenTemp) return;
         this._init_label(this.gamma_green_key, this.applet.gamma_green);
         this._init_slider(this.gamma_green_key, this.on_gamma_green_slider_changed, this.applet.minimum_gamma,
                           this.applet.maximum_gamma, this.applet.gamma_green);
     }
 
     on_gamma_green_slider_changed(source_event, value) {
-		if (this.applet.useScreenTemp) return;
+        if (this.applet.useScreenTemp) return;
         let mapped_value = this.get_slider_value(this.applet.minimum_gamma, this.applet.maximum_gamma, value);
         this.set_label_text(this.gamma_green_key, mapped_value);
         this.applet.update_gamma_green(mapped_value);
+        this.update_preset_ornaments();
     }
 
     _init_items_gamma_blue() {
-		if (this.applet.useScreenTemp) return;
+        if (this.applet.useScreenTemp) return;
         this._init_label(this.gamma_blue_key, this.applet.gamma_blue);
         this._init_slider(this.gamma_blue_key, this.on_gamma_blue_slider_changed, this.applet.minimum_gamma,
                           this.applet.maximum_gamma, this.applet.gamma_blue);
     }
 
     on_gamma_blue_slider_changed(source_event, value) {
-		if (this.applet.useScreenTemp) return;
+        if (this.applet.useScreenTemp) return;
         let mapped_value = this.get_slider_value(this.applet.minimum_gamma, this.applet.maximum_gamma, value);
         this.set_label_text(this.gamma_blue_key, mapped_value);
         this.applet.update_gamma_blue(mapped_value);
+        this.update_preset_ornaments();
     }
 
     _add_menu_to_applet() {
@@ -523,7 +556,7 @@ var MenuSliders = class MenuSliders {
     }
 
     update_items_temperature() {
-		if (!this.applet.useScreenTemp) return;
+        if (!this.applet.useScreenTemp) return;
         let active = this.applet.useScreenTemp;
         if(active) {
             let zero_one_range_value = this.get_zero_one_range_value(this.applet.minimum_temp,
@@ -558,7 +591,7 @@ var MenuSliders = class MenuSliders {
     }
 
     update_items_gamma_red() {
-		if (this.applet.useScreenTemp) return;
+        if (this.applet.useScreenTemp) return;
         let active = this.applet.is_gamma_active();
         if(active && this.gamma_red_key && this.sliders[this.gamma_red_key]) {
             let zero_one_range_value = this.get_zero_one_range_value(this.applet.minimum_gamma,
@@ -571,7 +604,7 @@ var MenuSliders = class MenuSliders {
     }
 
     update_items_gamma_green() {
-		if (this.applet.useScreenTemp) return;
+        if (this.applet.useScreenTemp) return;
         let active = this.applet.is_gamma_active();
         if(active && this.gamma_green_key && this.sliders[this.gamma_green_key]) {
             let zero_one_range_value = this.get_zero_one_range_value(this.applet.minimum_gamma,
@@ -584,7 +617,7 @@ var MenuSliders = class MenuSliders {
     }
 
     update_items_gamma_blue() {
-		if (this.applet.useScreenTemp) return;
+        if (this.applet.useScreenTemp) return;
         let active = this.applet.is_gamma_active();
         if(active && this.gamma_blue_key && this.sliders[this.gamma_blue_key]) {
             let zero_one_range_value = this.get_zero_one_range_value(this.applet.minimum_gamma,

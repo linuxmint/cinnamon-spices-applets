@@ -1,3 +1,9 @@
+###  v3.6.0~20261209
+* Do not reset to 100% at every startup.
+* Presets in menu follow sliders values. (Cinnamon 6.6+)
+* Fixes [#9445](https://github.com/linuxmint/cinnamon-spices-applets/issues/9445)
+* Fixes [#9294](https://github.com/linuxmint/cinnamon-spices-applets/issues/9294)
+
 ###  v3.5.0~20261206
 * Use Cinnamon.find_program_in_path() when available.
 
