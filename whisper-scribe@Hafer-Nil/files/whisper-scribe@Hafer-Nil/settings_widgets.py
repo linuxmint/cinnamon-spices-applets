@@ -26,6 +26,26 @@ class AlignedComboBox(JSONSettingsComboBox):
         _SIZE_GROUP.add_widget(self.content_widget)
 
 
+# The list of dictation languages: the applet writes the languages of the
+# selected model, with their names in the language of the desktop, into the
+# setting "language-options" and updates it when the model changes. Cinnamon's
+# combo box takes its options from the schema only; fill() replaces them with
+# set_options(), clears option_map (value -> row) and shows the current row again.
+class LanguageComboBox(AlignedComboBox):
+    def __init__(self, info, key, settings):
+        # The combo box needs one option to learn the type of the values.
+        super().__init__({**info, "options": {"": "auto"}}, key, settings)
+        settings.listen("language-options", self.fill)
+        self.fill()
+
+    def fill(self, *args):
+        options = self.settings.get_value("language-options")
+        if options:
+            self.option_map = {}
+            self.set_options(options)
+            self.on_setting_changed()
+
+
 # The volume of the start and stop sounds. The applet needs GSound (libcanberra)
 # to set it; without it the sounds play at the system volume, so the slider
 # is switched off and says what is missing.
@@ -73,6 +93,7 @@ class SideLabelTextView(JSONSettingsTextView):
 
 # The same facts as in catalog.js and recorder.js: keep them in sync.
 UUID = "whisper-scribe@Hafer-Nil"
+FOLDER = "whisper-scribe"   # In the data and cache directories.
 ENGINE_PACKAGE = "whisper.cpp"
 RECORDERS = ["pw-record", "parecord"]
 # The offered models: id -> (name shown to the user, download size in MB), as in
@@ -113,7 +134,7 @@ def _package_available():
 # while it installs whisper.cpp, else None. The applet writes this file.
 def _running_job():
     try:
-        with open(os.path.join(GLib.get_user_cache_dir(), UUID, "job.json")) as file:
+        with open(os.path.join(GLib.get_user_cache_dir(), FOLDER, "job.json")) as file:
             return json.load(file)
     except (OSError, ValueError):
         return None
@@ -132,17 +153,14 @@ class SetupStatus(SettingsWidget):
         self.settings = settings
         self.timer_id = 0
         self.package = None   # None: not known yet.
-        self.rows = {}
-        for name in ("engine", "models", "recorder", "typing"):
-            if name == "models":
-                # One row for each downloaded model and for the selected one.
-                self.models_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-                self.pack_start(self.models_box, False, False, 0)
-            else:
-                self.rows[name] = self._make_row()
-                self.pack_start(self.rows[name]["box"], False, False, 0)
-        self.model_ids = None    # The models of the rows, in the order shown.
+        self.rows = {name: self._make_row() for name in ("engine", "recorder", "typing")}
+        # One row for each downloaded model, for the selected one and for the one
+        # that downloads: { model: row }, in the order shown.
         self.model_rows = {}
+        self.models_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        for child in (self.rows["engine"]["box"], self.models_box, self.rows["recorder"]["box"],
+                      self.rows["typing"]["box"]):
+            self.pack_start(child, False, False, 0)
         self.proxy = Gio.DBusProxy.new_for_bus_sync(Gio.BusType.SESSION, Gio.DBusProxyFlags.NONE, None,
                                                     "org.Cinnamon", "/org/Cinnamon", "org.Cinnamon", None)
         settings.listen("model", lambda *args: self.check())
@@ -201,8 +219,8 @@ class SetupStatus(SettingsWidget):
         return GLib.SOURCE_CONTINUE
 
     # state: "ok", "missing" or "busy"; action: (button label, action for _run);
-    # markup: whether `text` is Pango markup.
-    def _show(self, row, state, text, action=None, markup=False):
+    # markup: whether `text` is Pango markup; enabled: whether the button works.
+    def _show(self, row, state, text, action=None, markup=False, enabled=True):
         row["box"].show()
         row["icon"].set_from_icon_name("xsi-emblem-ok-symbolic" if state == "ok" else "xsi-dialog-warning-symbolic",
                                        Gtk.IconSize.MENU)
@@ -215,6 +233,7 @@ class SetupStatus(SettingsWidget):
             row["label"].set_text(text)
         row["action"] = action[1] if action else None
         row["button"].set_visible(bool(action))
+        row["button"].set_sensitive(enabled)
         if action:
             row["button"].set_label(action[0])
 
@@ -247,7 +266,7 @@ class SetupStatus(SettingsWidget):
                                          "It is offered by Ubuntu 26.04 and by Linux Mint releases based on it."))
 
     def _models_dir(self):
-        return os.path.join(GLib.get_user_data_dir(), UUID, "models")
+        return os.path.join(GLib.get_user_data_dir(), FOLDER, "models")
 
     # The downloaded models as { id: (path, size) }.
     def _downloaded_models(self):
@@ -262,16 +281,19 @@ class SetupStatus(SettingsWidget):
                 found[name[5:-4]] = (path, os.path.getsize(path))
         return found
 
-    # A row for every downloaded model and for the selected one, by size, as
-    # in the model list of the settings.
+    # A row for every downloaded model, for the selected one and for the one
+    # that is being downloaded, by size, as in the model list of the settings.
+    # The applet runs one job at a time: while it does, no other download or
+    # deletion of the selected model starts, so those buttons are off.
     def _check_models(self, job):
         selected = self.settings.get_value("model")
+        downloading = job.get("model") if job else None
+        idle = job is None
         found = self._downloaded_models()
         order = list(MODELS)
-        ids = sorted(set(found) | {selected},
+        ids = sorted(set(found) | {selected, downloading} - {None},
                      key=lambda m: (order.index(m) if m in order else len(order), found[m][1] if m in found else 0))
-        if ids != self.model_ids:
-            self.model_ids = ids
+        if ids != list(self.model_rows):
             for child in self.models_box.get_children():
                 child.destroy()
             self.model_rows = {}
@@ -282,19 +304,19 @@ class SetupStatus(SettingsWidget):
                 self.model_rows[model] = row
         for model in ids:
             row = self.model_rows[model]
-            if model == selected and job:
-                self._show(row, "busy", model_markup(_("Downloading model %s… %d %%"), job["model"], job["percent"]),
+            if model == downloading:
+                self._show(row, "busy", model_markup(_("Downloading model %s… %d %%"), model, job["percent"]),
                            (_("Cancel"), "onCancelDownloadClicked"), markup=True)
             elif model in found:
                 path, size = found[model]
                 # The selected model may be loaded by the server: the applet deletes it.
                 action = "onDeleteModelClicked" if model == selected else (lambda p=path: self._delete_file(p))
                 self._show(row, "ok", model_markup(_("Model %s is downloaded (%d MB)"), model, round(size / 1e6)),
-                           (_("Delete"), action), markup=True)
+                           (_("Delete"), action), markup=True, enabled=model != selected or idle)
             else:
                 size = f"{MODELS[model][1]} MB" if model in MODELS else "? MB"
                 self._show(row, "missing", model_markup(_("Model %s is not downloaded (%s)"), model, size),
-                           (_("Download"), "onDownloadModelClicked"), markup=True)
+                           (_("Download"), "onDownloadModelClicked"), markup=True, enabled=idle)
 
     # Models that are not selected are not loaded, so the file can just go.
     def _delete_file(self, path):

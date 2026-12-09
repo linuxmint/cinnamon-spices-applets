@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: whisper-scribe@Hafer-Nil 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-06 17:54+0100\n"
+"POT-Creation-Date: 2026-12-09 13:55+0100\n"
 "PO-Revision-Date: 2026-12-06 16:10+0100\n"
 "Last-Translator: Hafer-Nil\n"
 "Language-Team: \n"
@@ -14,49 +14,49 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. applet.js:202
+#. applet.js:217
 msgid "Click to dictate, right-click for the menu"
 msgstr "Klicken zum Diktieren, Rechtsklick für das Menü"
 
-#. applet.js:210
+#. applet.js:225
 msgid "Listening… click to stop"
 msgstr "Hört zu … klicken zum Beenden"
 
-#. applet.js:213
+#. applet.js:228
 msgid "Transcribing…"
 msgstr "Wird transkribiert …"
 
-#. applet.js:217
+#. applet.js:232
 #, javascript-format
 msgid "Downloading %s: %d%%"
 msgstr "%s wird heruntergeladen: %d %%"
 
-#. applet.js:218 settings_widgets.py:187
+#. applet.js:233 settings_widgets.py:258
 msgid "Installing whisper.cpp…"
 msgstr "whisper.cpp wird installiert …"
 
-#. applet.js:221
+#. applet.js:236
 msgid "The setup is not complete. Click to open the settings."
 msgstr ""
 "Die Einrichtung ist nicht abgeschlossen. Klicken Sie, um die Einstellungen "
 "zu öffnen."
 
 #. metadata.json->name
-#. applet.js:260
+#. applet.js:310
 msgid "Whisper Scribe"
 msgstr "Whisper Scribe"
 
-#. applet.js:284
+#. applet.js:334
 msgid "No audio was recorded. Check the microphone and the input level."
 msgstr ""
 "Es wurde kein Ton aufgenommen. Prüfen Sie das Mikrofon und den Eingangspegel."
 
-#. applet.js:286
+#. applet.js:336
 msgid "No recording program was found. Install pipewire-bin."
 msgstr ""
 "Es wurde kein Aufnahmeprogramm gefunden. Installieren Sie pipewire-bin."
 
-#. applet.js:288
+#. applet.js:338
 msgid ""
 "Downloads need curl or wget. Install one of them, for example with \"sudo "
 "apt install curl\"."
@@ -64,13 +64,13 @@ msgstr ""
 "Downloads brauchen curl oder wget. Installieren Sie eines davon, zum "
 "Beispiel mit „sudo apt install curl“."
 
-#. applet.js:281
+#. applet.js:340
 msgid "This model is no longer offered for download. Try another model."
 msgstr ""
 "Dieses Modell wird nicht mehr zum Download angeboten. Versuchen Sie es mit "
 "einem anderen Modell."
 
-#. applet.js:290
+#. applet.js:342
 msgid ""
 "The selected model is not downloaded. The \"Status\" section of the settings "
 "offers the download."
@@ -78,7 +78,7 @@ msgstr ""
 "Das ausgewählte Modell ist nicht heruntergeladen. Der Abschnitt „Status“ in "
 "den Einstellungen bietet den Download an."
 
-#. applet.js:292
+#. applet.js:344
 msgid ""
 "whisper.cpp is not installed. The \"Status\" section of the settings offers "
 "the installation."
@@ -86,118 +86,126 @@ msgstr ""
 "whisper.cpp ist nicht installiert. Der Abschnitt „Status“ in den "
 "Einstellungen bietet die Installation an."
 
-#. applet.js:305
+#. applet.js:357
 msgid "Stop and insert"
 msgstr "Beenden und einfügen"
 
-#. applet.js:306
+#. applet.js:358
 msgid "Stop, insert and press Enter"
 msgstr "Beenden, einfügen und Enter drücken"
 
 #. settings-schema.json->kb-cancel->description
-#. applet.js:307
+#. applet.js:359
 msgid "Cancel dictation"
 msgstr "Diktat abbrechen"
 
-#. applet.js:310
+#. applet.js:362
 msgid "Cancel transcription"
 msgstr "Transkription abbrechen"
 
-#. applet.js:318
+#. applet.js:370
 msgid "Cancel download"
 msgstr "Download abbrechen"
 
-#. applet.js:323
+#. applet.js:375
 msgid "Retry last recording"
 msgstr "Letzte Aufnahme erneut versuchen"
 
-#. settings-schema.json->threads->options
-#. settings-schema.json->language->options
-#. applet.js:344
-msgid "Automatic"
-msgstr "Automatisch"
-
-#. applet.js:345
+#. applet.js:398
 #, javascript-format
 msgid "Dictation language: %s"
 msgstr "Diktiersprache: %s"
 
-#. applet.js:357
+#. applet.js:410
 msgid "More languages…"
 msgstr "Weitere Sprachen …"
 
+#. settings-schema.json->threads->options
 #. applet.js:459
+msgid "Automatic"
+msgstr "Automatisch"
+
+#. applet.js:468
+msgid "Language set to Automatic"
+msgstr "Sprache auf Automatisch gestellt"
+
+#. applet.js:469
+#, javascript-format
+msgid "The model %s does not know the language %s."
+msgstr "Das Modell %s kennt die Sprache %s nicht."
+
+#. applet.js:570 applet.js:735
 msgid "Dictation failed"
 msgstr "Diktat fehlgeschlagen"
 
-#. applet.js:508
+#. applet.js:631
 msgid "Could not open the microphone"
 msgstr "Das Mikrofon konnte nicht geöffnet werden"
 
-#. applet.js:551
+#. applet.js:671
 msgid "The microphone delivered no sound"
 msgstr "Das Mikrofon hat keinen Ton geliefert"
 
-#. applet.js:552
+#. applet.js:672
 msgid "It may be muted. Check it in the microphone settings."
 msgstr ""
 "Es ist vielleicht stummgeschaltet. Prüfen Sie es in den "
 "Mikrofoneinstellungen."
 
-#. applet.js:600
+#. applet.js:721
 msgid "Transcription failed"
 msgstr "Transkription fehlgeschlagen"
 
-#. applet.js:611
-msgid "Dictation inserted"
-msgstr "Diktat eingefügt"
-
-#. applet.js:679
+#. applet.js:736 applet.js:808
 msgid "Copied to the clipboard"
 msgstr "In die Zwischenablage kopiert"
 
-#. applet.js:710
+#. applet.js:740
+msgid "Dictation inserted"
+msgstr "Diktat eingefügt"
+
+#. applet.js:839
 msgid "Typing is not available"
 msgstr "Tippen ist nicht verfügbar"
 
-#. applet.js:711
+#. applet.js:840
 msgid "Install wtype. The text was pasted instead."
 msgstr "Installieren Sie wtype. Der Text wurde stattdessen eingefügt."
 
-#. applet.js:711
+#. applet.js:840
 msgid "Install xdotool. The text was pasted instead."
 msgstr "Installieren Sie xdotool. Der Text wurde stattdessen eingefügt."
 
-#. applet.js:744
+#. applet.js:911
 msgid "Please wait until the running download has finished"
 msgstr "Bitte warten Sie, bis der laufende Download abgeschlossen ist"
 
-#. applet.js:755
+#. applet.js:922
 msgid "whisper.cpp was installed"
 msgstr "whisper.cpp wurde installiert"
 
-#. applet.js:757
+#. applet.js:924
 msgid "Installation failed"
 msgstr "Installation fehlgeschlagen"
 
-#. applet.js:772
+#. applet.js:939
 #, javascript-format
 msgid "Model %s is ready"
 msgstr "Modell %s ist bereit"
 
-#. applet.js:775
+#. applet.js:942
 msgid "Download cancelled"
 msgstr "Download abgebrochen"
 
-#. applet.js:777
+#. applet.js:944
 msgid "Download failed"
 msgstr "Download fehlgeschlagen"
 
-#. applet.js:791
+#. applet.js:958
 msgid "Please wait until the dictation has finished"
 msgstr "Bitte warten Sie, bis das Diktat abgeschlossen ist"
 
-#. settings_widgets.py:50
+#. settings_widgets.py:67
 msgid ""
 "The volume of these sounds needs GSound, which is not installed (package "
 "gir1.2-gsound-1.0). Until then they play at the system volume; change that "
@@ -207,31 +215,31 @@ msgstr ""
 "gir1.2-gsound-1.0). Bis dahin spielen sie in der Systemlautstärke; ändern "
 "Sie diese mit der Schaltfläche darunter."
 
-#. settings_widgets.py:185
+#. settings_widgets.py:252
 msgid "whisper.cpp is installed (CLI and server)"
 msgstr "whisper.cpp ist installiert (CLI und Server)"
 
-#. settings_widgets.py
+#. settings_widgets.py:254
 msgid "whisper.cpp is installed (server only)"
 msgstr "whisper.cpp ist installiert (nur Server)"
 
-#. settings_widgets.py
+#. settings_widgets.py:256
 msgid "whisper.cpp is installed (CLI only)"
 msgstr "whisper.cpp ist installiert (nur CLI)"
 
-#. settings_widgets.py:189
+#. settings_widgets.py:260
 msgid "Checking whether whisper.cpp can be installed…"
 msgstr "Es wird geprüft, ob whisper.cpp installiert werden kann …"
 
-#. settings_widgets.py:191
+#. settings_widgets.py:262
 msgid "whisper.cpp is not installed"
 msgstr "whisper.cpp ist nicht installiert"
 
-#. settings_widgets.py:191
+#. settings_widgets.py:262
 msgid "Install"
 msgstr "Installieren"
 
-#. settings_widgets.py:193
+#. settings_widgets.py:264
 msgid ""
 "whisper.cpp is not available for this system yet. It is offered by Ubuntu "
 "26.04 and by Linux Mint releases based on it."
@@ -239,48 +247,48 @@ msgstr ""
 "whisper.cpp ist für dieses System noch nicht verfügbar. Es wird von Ubuntu "
 "26.04 und von darauf basierenden Linux-Mint-Versionen angeboten."
 
-#. settings_widgets.py:204
+#. settings_widgets.py:307
 #, python-format
 msgid "Downloading model %s… %d %%"
 msgstr "Modell %s wird heruntergeladen … %d %%"
 
-#. settings_widgets.py:205
+#. settings_widgets.py:308
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#. settings_widgets.py:207
+#. settings_widgets.py:313
 #, python-format
 msgid "Model %s is downloaded (%d MB)"
 msgstr "Modell %s ist heruntergeladen (%d MB)"
 
-#. settings_widgets.py:207 settings_widgets.py:237
+#. settings_widgets.py:314
 msgid "Delete"
 msgstr "Löschen"
 
-#. settings_widgets.py:213
+#. settings_widgets.py:317
 #, python-format
 msgid "Model %s is not downloaded (%s)"
 msgstr "Modell %s ist nicht heruntergeladen (%s)"
 
-#. settings_widgets.py:214
+#. settings_widgets.py:318
 msgid "Download"
 msgstr "Herunterladen"
 
-#. settings_widgets.py:250
+#. settings_widgets.py:331
 #, python-format
 msgid "Recording with %s"
 msgstr "Aufnahme mit %s"
 
-#. settings_widgets.py:252
+#. settings_widgets.py:333
 msgid "No recording program found. Install pipewire-bin."
 msgstr "Kein Aufnahmeprogramm gefunden. Installieren Sie pipewire-bin."
 
-#. settings_widgets.py:261
+#. settings_widgets.py:342
 #, python-format
 msgid "Typing with %s"
 msgstr "Tippen mit %s"
 
-#. settings_widgets.py:263
+#. settings_widgets.py:344
 #, python-format
 msgid "Typing the text needs %s. Install it."
 msgstr "Zum Tippen des Textes wird %s benötigt. Installieren Sie es."
@@ -484,402 +492,6 @@ msgstr ""
 msgid "Dictation language"
 msgstr "Diktiersprache"
 
-#. settings-schema.json->language->options
-msgid "Afrikaans"
-msgstr "Afrikaans"
-
-#. settings-schema.json->language->options
-msgid "Albanian"
-msgstr "Albanisch"
-
-#. settings-schema.json->language->options
-msgid "Amharic"
-msgstr "Amharisch"
-
-#. settings-schema.json->language->options
-msgid "Arabic"
-msgstr "Arabisch"
-
-#. settings-schema.json->language->options
-msgid "Armenian"
-msgstr "Armenisch"
-
-#. settings-schema.json->language->options
-msgid "Assamese"
-msgstr "Assamesisch"
-
-#. settings-schema.json->language->options
-msgid "Azerbaijani"
-msgstr "Aserbaidschanisch"
-
-#. settings-schema.json->language->options
-msgid "Bashkir"
-msgstr "Baschkirisch"
-
-#. settings-schema.json->language->options
-msgid "Basque"
-msgstr "Baskisch"
-
-#. settings-schema.json->language->options
-msgid "Belarusian"
-msgstr "Belarussisch"
-
-#. settings-schema.json->language->options
-msgid "Bengali"
-msgstr "Bengalisch"
-
-#. settings-schema.json->language->options
-msgid "Bosnian"
-msgstr "Bosnisch"
-
-#. settings-schema.json->language->options
-msgid "Breton"
-msgstr "Bretonisch"
-
-#. settings-schema.json->language->options
-msgid "Bulgarian"
-msgstr "Bulgarisch"
-
-#. settings-schema.json->language->options
-msgid "Burmese"
-msgstr "Birmanisch"
-
-#. settings-schema.json->language->options
-msgid "Catalan"
-msgstr "Katalanisch"
-
-#. settings-schema.json->language->options
-msgid "Chinese"
-msgstr "Chinesisch"
-
-#. settings-schema.json->language->options
-msgid "Croatian"
-msgstr "Kroatisch"
-
-#. settings-schema.json->language->options
-msgid "Czech"
-msgstr "Tschechisch"
-
-#. settings-schema.json->language->options
-msgid "Danish"
-msgstr "Dänisch"
-
-#. settings-schema.json->language->options
-msgid "Dutch"
-msgstr "Niederländisch"
-
-#. settings-schema.json->language->options
-msgid "English"
-msgstr "Englisch"
-
-#. settings-schema.json->language->options
-msgid "Estonian"
-msgstr "Estnisch"
-
-#. settings-schema.json->language->options
-msgid "Faroese"
-msgstr "Färöisch"
-
-#. settings-schema.json->language->options
-msgid "Finnish"
-msgstr "Finnisch"
-
-#. settings-schema.json->language->options
-msgid "French"
-msgstr "Französisch"
-
-#. settings-schema.json->language->options
-msgid "Galician"
-msgstr "Galicisch"
-
-#. settings-schema.json->language->options
-msgid "Georgian"
-msgstr "Georgisch"
-
-#. settings-schema.json->language->options
-msgid "German"
-msgstr "Deutsch"
-
-#. settings-schema.json->language->options
-msgid "Greek"
-msgstr "Griechisch"
-
-#. settings-schema.json->language->options
-msgid "Gujarati"
-msgstr "Gujarati"
-
-#. settings-schema.json->language->options
-msgid "Haitian Creole"
-msgstr "Haitianisch"
-
-#. settings-schema.json->language->options
-msgid "Hausa"
-msgstr "Hausa"
-
-#. settings-schema.json->language->options
-msgid "Hawaiian"
-msgstr "Hawaiisch"
-
-#. settings-schema.json->language->options
-msgid "Hebrew"
-msgstr "Hebräisch"
-
-#. settings-schema.json->language->options
-msgid "Hindi"
-msgstr "Hindi"
-
-#. settings-schema.json->language->options
-msgid "Hungarian"
-msgstr "Ungarisch"
-
-#. settings-schema.json->language->options
-msgid "Icelandic"
-msgstr "Isländisch"
-
-#. settings-schema.json->language->options
-msgid "Indonesian"
-msgstr "Indonesisch"
-
-#. settings-schema.json->language->options
-msgid "Italian"
-msgstr "Italienisch"
-
-#. settings-schema.json->language->options
-msgid "Japanese"
-msgstr "Japanisch"
-
-#. settings-schema.json->language->options
-msgid "Javanese"
-msgstr "Javanisch"
-
-#. settings-schema.json->language->options
-msgid "Kannada"
-msgstr "Kannada"
-
-#. settings-schema.json->language->options
-msgid "Kazakh"
-msgstr "Kasachisch"
-
-#. settings-schema.json->language->options
-msgid "Khmer"
-msgstr "Khmer"
-
-#. settings-schema.json->language->options
-msgid "Korean"
-msgstr "Koreanisch"
-
-#. settings-schema.json->language->options
-msgid "Lao"
-msgstr "Laotisch"
-
-#. settings-schema.json->language->options
-msgid "Latin"
-msgstr "Latein"
-
-#. settings-schema.json->language->options
-msgid "Latvian"
-msgstr "Lettisch"
-
-#. settings-schema.json->language->options
-msgid "Lingala"
-msgstr "Lingala"
-
-#. settings-schema.json->language->options
-msgid "Lithuanian"
-msgstr "Litauisch"
-
-#. settings-schema.json->language->options
-msgid "Luxembourgish"
-msgstr "Luxemburgisch"
-
-#. settings-schema.json->language->options
-msgid "Macedonian"
-msgstr "Mazedonisch"
-
-#. settings-schema.json->language->options
-msgid "Malagasy"
-msgstr "Malagasy"
-
-#. settings-schema.json->language->options
-msgid "Malay"
-msgstr "Malaiisch"
-
-#. settings-schema.json->language->options
-msgid "Malayalam"
-msgstr "Malayalam"
-
-#. settings-schema.json->language->options
-msgid "Maltese"
-msgstr "Maltesisch"
-
-#. settings-schema.json->language->options
-msgid "Maori"
-msgstr "Maori"
-
-#. settings-schema.json->language->options
-msgid "Marathi"
-msgstr "Marathi"
-
-#. settings-schema.json->language->options
-msgid "Mongolian"
-msgstr "Mongolisch"
-
-#. settings-schema.json->language->options
-msgid "Nepali"
-msgstr "Nepalesisch"
-
-#. settings-schema.json->language->options
-msgid "Norwegian"
-msgstr "Norwegisch"
-
-#. settings-schema.json->language->options
-msgid "Norwegian Nynorsk"
-msgstr "Norwegisch (Nynorsk)"
-
-#. settings-schema.json->language->options
-msgid "Occitan"
-msgstr "Okzitanisch"
-
-#. settings-schema.json->language->options
-msgid "Pashto"
-msgstr "Paschtu"
-
-#. settings-schema.json->language->options
-msgid "Persian"
-msgstr "Persisch"
-
-#. settings-schema.json->language->options
-msgid "Polish"
-msgstr "Polnisch"
-
-#. settings-schema.json->language->options
-msgid "Portuguese"
-msgstr "Portugiesisch"
-
-#. settings-schema.json->language->options
-msgid "Punjabi"
-msgstr "Panjabi"
-
-#. settings-schema.json->language->options
-msgid "Romanian"
-msgstr "Rumänisch"
-
-#. settings-schema.json->language->options
-msgid "Russian"
-msgstr "Russisch"
-
-#. settings-schema.json->language->options
-msgid "Sanskrit"
-msgstr "Sanskrit"
-
-#. settings-schema.json->language->options
-msgid "Serbian"
-msgstr "Serbisch"
-
-#. settings-schema.json->language->options
-msgid "Shona"
-msgstr "Shona"
-
-#. settings-schema.json->language->options
-msgid "Sindhi"
-msgstr "Sindhi"
-
-#. settings-schema.json->language->options
-msgid "Sinhala"
-msgstr "Singhalesisch"
-
-#. settings-schema.json->language->options
-msgid "Slovak"
-msgstr "Slowakisch"
-
-#. settings-schema.json->language->options
-msgid "Slovenian"
-msgstr "Slowenisch"
-
-#. settings-schema.json->language->options
-msgid "Somali"
-msgstr "Somali"
-
-#. settings-schema.json->language->options
-msgid "Spanish"
-msgstr "Spanisch"
-
-#. settings-schema.json->language->options
-msgid "Sundanese"
-msgstr "Sundanesisch"
-
-#. settings-schema.json->language->options
-msgid "Swahili"
-msgstr "Suaheli"
-
-#. settings-schema.json->language->options
-msgid "Swedish"
-msgstr "Schwedisch"
-
-#. settings-schema.json->language->options
-msgid "Tagalog"
-msgstr "Tagalog"
-
-#. settings-schema.json->language->options
-msgid "Tajik"
-msgstr "Tadschikisch"
-
-#. settings-schema.json->language->options
-msgid "Tamil"
-msgstr "Tamil"
-
-#. settings-schema.json->language->options
-msgid "Tatar"
-msgstr "Tatarisch"
-
-#. settings-schema.json->language->options
-msgid "Telugu"
-msgstr "Telugu"
-
-#. settings-schema.json->language->options
-msgid "Thai"
-msgstr "Thailändisch"
-
-#. settings-schema.json->language->options
-msgid "Tibetan"
-msgstr "Tibetisch"
-
-#. settings-schema.json->language->options
-msgid "Turkish"
-msgstr "Türkisch"
-
-#. settings-schema.json->language->options
-msgid "Turkmen"
-msgstr "Turkmenisch"
-
-#. settings-schema.json->language->options
-msgid "Ukrainian"
-msgstr "Ukrainisch"
-
-#. settings-schema.json->language->options
-msgid "Urdu"
-msgstr "Urdu"
-
-#. settings-schema.json->language->options
-msgid "Uzbek"
-msgstr "Usbekisch"
-
-#. settings-schema.json->language->options
-msgid "Vietnamese"
-msgstr "Vietnamesisch"
-
-#. settings-schema.json->language->options
-msgid "Welsh"
-msgstr "Walisisch"
-
-#. settings-schema.json->language->options
-msgid "Yiddish"
-msgstr "Jiddisch"
-
-#. settings-schema.json->language->options
-msgid "Yoruba"
-msgstr "Yoruba"
-
 #. settings-schema.json->language->tooltip
 msgid ""
 "Automatic detects the spoken language. Choosing it makes recognition faster "
@@ -969,6 +581,18 @@ msgstr "Diktierten Text in einer Benachrichtigung anzeigen"
 msgid "Show the recording time in the panel"
 msgstr "Aufnahmedauer in der Leiste anzeigen"
 
+#. settings-schema.json->play-sounds->description
+msgid "Play a short sound when recording starts and stops"
+msgstr "Kurzen Ton bei Beginn und Ende der Aufnahme abspielen"
+
+#. settings-schema.json->play-sounds->tooltip
+msgid ""
+"Start speaking after the first sound: it plays just before the microphone "
+"opens, so it is not recorded."
+msgstr ""
+"Sprechen Sie nach dem ersten Ton: Er erklingt kurz, bevor sich das Mikrofon "
+"öffnet, und wird daher nicht aufgenommen."
+
 #. settings-schema.json->sound-volume->description
 msgid "Volume of these sounds"
 msgstr "Lautstärke dieser Töne"
@@ -993,18 +617,6 @@ msgstr ""
 "Öffnet die Seite „Klänge“ der Cinnamon-Soundeinstellungen. Deren Lautstärke "
 "bestimmt die Lautstärke aller Systemtöne, zu denen auch die Töne zu Beginn "
 "und Ende gehören."
-
-#. settings-schema.json->play-sounds->description
-msgid "Play a short sound when recording starts and stops"
-msgstr "Kurzen Ton bei Beginn und Ende der Aufnahme abspielen"
-
-#. settings-schema.json->play-sounds->tooltip
-msgid ""
-"Start speaking after the first sound: it plays just before the microphone "
-"opens, so it is not recorded."
-msgstr ""
-"Sprechen Sie nach dem ersten Ton: Er erklingt kurz, bevor sich das Mikrofon "
-"öffnet, und wird daher nicht aufgenommen."
 
 #. settings-schema.json->kb-dictate->description
 msgid "Start or stop dictation"

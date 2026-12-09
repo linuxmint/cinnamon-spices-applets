@@ -22,8 +22,9 @@ brought to the whole Cinnamon desktop.
 - **The model stays loaded** between dictations (a local `whisper-server` on
   127.0.0.1), so transcription starts at once. You choose how long it stays
   loaded after a dictation: not at all, 5 minutes to 4 hours, or always.
-- **99 dictation languages** or automatic detection. The menu offers your
-  recently used languages for quick switching.
+- **99 dictation languages** (100 with Large Turbo, which also knows
+  Cantonese) or automatic detection, listed by name in your desktop language.
+  The menu offers your recently used languages for quick switching.
 - **Names and terms**: words Whisper should spell correctly, such as names or
   technical terms (comma-separated). Whisper then uses these spellings more often.
 - **Threads**: automatic (about 80 % of the CPUs, max. 16) or a fixed number.
@@ -55,11 +56,27 @@ be assigned.
 - A recording program: `pw-record` (PipeWire) or `parecord` (PulseAudio); Linux Mint
   ships both.
 - The `whisper.cpp` package, available from Ubuntu 26.04 and the Linux Mint
-  releases based on it.
+  releases based on it. On an older system, see "whisper.cpp on older systems"
+  below.
 - Model downloads: `curl` or `wget` (both are installed by default on Linux Mint).
 - Typing mode: `xdotool` (X11) or `wtype` (Wayland).
 
 The *Status* section of the settings shows what is installed and what is missing.
+
+### whisper.cpp on older systems
+
+Whisper Scribe needs the programs `whisper-server` and `whisper-cli` on the
+`PATH` of the desktop session (a folder such as `~/.local/bin` counts only if
+it was on the `PATH` when you logged in); it uses whatever it finds there,
+wherever they come from. The project
+offers no ready-made Linux downloads, but there are other ways:
+
+- The source code and build instructions are at
+  [github.com/ggml-org/whisper.cpp](https://github.com/ggml-org/whisper.cpp).
+  Building it with Vulkan support lets it use a graphics card.
+- Some distributions and package managers carry whisper.cpp already, for
+  example Debian (testing), Arch Linux, Alpine and Homebrew. Check that the
+  package contains both programs under these names.
 
 ## Privacy
 
@@ -68,8 +85,8 @@ The *Status* section of the settings shows what is installed and what is missing
 - Models are downloaded from Hugging Face (`ggerganov/whisper.cpp`) only when you
   ask for them.
 
-Files: models in `~/.local/share/whisper-scribe@Hafer-Nil/`,
-temporary audio in `~/.cache/whisper-scribe@Hafer-Nil/`.
+Files: models in `~/.local/share/whisper-scribe/`,
+temporary audio in `~/.cache/whisper-scribe/`.
 
 ## Contributing
 
@@ -85,8 +102,8 @@ downloads their whisper.cpp versions from
 [ggerganov/whisper.cpp on Hugging Face](https://huggingface.co/ggerganov/whisper.cpp),
 which are MIT-licensed as well.
 
-The idea and the feature set follow
+The idea follows
 [opencode-voice-dictation](https://github.com/evious/opencode-voice-dictation)
-by Fran Carlos. The list of dictation languages and the vocabulary prompt are
-adapted from that project, which is licensed under the MIT License; its license
-text is included as `LICENSE-opencode-voice-dictation` in the applet folder.
+by Fran Carlos. The vocabulary prompt (names and terms) is adapted from that
+project, which is licensed under the MIT License; its license text is included
+as `LICENSE-opencode-voice-dictation` in the applet folder.

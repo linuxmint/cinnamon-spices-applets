@@ -21,6 +21,9 @@ const { silentWav } = _module("recorder");
 const { MODELS, MODELS_URL, ENGINE_PACKAGE, modelFileName } = _module("catalog");
 
 const SERVER_START_TIMEOUT_S = 90;
+// The languages every model knows: the first ones of whisper.cpp's language table,
+// and offered while the number of a model's languages is not known.
+var COMMON_LANGUAGES = 99;
 
 function autoThreads() {
     return Math.min(16, Math.max(1, Math.round(GLib.get_num_processors() * 0.8)));
@@ -81,6 +84,31 @@ var WhisperEngine = class WhisperEngine {
                 return id;
         }
         return null;
+    }
+
+    // How many languages a model knows: whisper.cpp reckons it from the size
+    // of the vocabulary (n_vocab), which follows the magic number at the start
+    // of the model file, and the languages are the first ones of its table. So
+    // this is all it takes to tell them for any model. Resolves to null if
+    // that cannot be told: the model is not downloaded, cannot be read or is
+    // not a multilingual one.
+    async languageCount(id) {
+        const MAGIC = 0x67676d6c;     // "ggml"
+        const FIRST_MULTILINGUAL = 51865;
+        let stream = null;
+        try {
+            stream = Gio.File.new_for_path(this.modelPath(id)).read(null);
+            const bytes = stream.read_bytes(8, null).get_data();
+            const header = new DataView(bytes.buffer, bytes.byteOffset, 8);
+            const vocabulary = header.getInt32(4, true);
+            return header.getInt32(0, true) === MAGIC && vocabulary >= FIRST_MULTILINGUAL
+                ? COMMON_LANGUAGES + vocabulary - FIRST_MULTILINGUAL : null;
+        } catch (e) {
+            return null;
+        } finally {
+            if (stream)
+                stream.close(null);
+        }
     }
 
     // Resolves to whether whisper.cpp can compute on a graphics card, that is

@@ -2,6 +2,8 @@
 // Exported symbols are declared with `var` or `function`.
 
 var UUID = "whisper-scribe@Hafer-Nil";
+// The name of the applet's folders in the user's data and cache directories.
+var FOLDER = "whisper-scribe";
 
 // The files of the offered whisper.cpp models, at a fixed revision of the
 // repository so that size (in bytes) and checksum always match. Only quantized

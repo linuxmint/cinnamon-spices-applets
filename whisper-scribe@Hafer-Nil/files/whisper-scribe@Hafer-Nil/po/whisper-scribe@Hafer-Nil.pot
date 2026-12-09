@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: whisper-scribe@Hafer-Nil 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-09 08:27+0100\n"
+"POT-Creation-Date: 2026-12-09 13:55+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,248 +17,262 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. applet.js:210
+#. applet.js:217
 msgid "Click to dictate, right-click for the menu"
 msgstr ""
 
-#. applet.js:218
+#. applet.js:225
 msgid "Listening… click to stop"
 msgstr ""
 
-#. applet.js:221
+#. applet.js:228
 msgid "Transcribing…"
 msgstr ""
 
-#. applet.js:225
+#. applet.js:232
 #, javascript-format
 msgid "Downloading %s: %d%%"
 msgstr ""
 
-#. applet.js:226 settings_widgets.py:240
+#. applet.js:233 settings_widgets.py:258
 msgid "Installing whisper.cpp…"
 msgstr ""
 
-#. applet.js:229
+#. applet.js:236
 msgid "The setup is not complete. Click to open the settings."
 msgstr ""
 
 #. metadata.json->name
-#. applet.js:303
+#. applet.js:310
 msgid "Whisper Scribe"
 msgstr ""
 
-#. applet.js:327
+#. applet.js:334
 msgid "No audio was recorded. Check the microphone and the input level."
 msgstr ""
 
-#. applet.js:329
+#. applet.js:336
 msgid "No recording program was found. Install pipewire-bin."
 msgstr ""
 
-#. applet.js:331
+#. applet.js:338
 msgid ""
 "Downloads need curl or wget. Install one of them, for example with \"sudo "
 "apt install curl\"."
 msgstr ""
 
-#. applet.js:333
+#. applet.js:340
 msgid "This model is no longer offered for download. Try another model."
 msgstr ""
 
-#. applet.js:335
+#. applet.js:342
 msgid ""
 "The selected model is not downloaded. The \"Status\" section of the settings "
 "offers the download."
 msgstr ""
 
-#. applet.js:337
+#. applet.js:344
 msgid ""
 "whisper.cpp is not installed. The \"Status\" section of the settings offers "
 "the installation."
 msgstr ""
 
-#. applet.js:350
+#. applet.js:357
 msgid "Stop and insert"
 msgstr ""
 
-#. applet.js:351
+#. applet.js:358
 msgid "Stop, insert and press Enter"
 msgstr ""
 
 #. settings-schema.json->kb-cancel->description
-#. applet.js:352
+#. applet.js:359
 msgid "Cancel dictation"
 msgstr ""
 
-#. applet.js:355
+#. applet.js:362
 msgid "Cancel transcription"
 msgstr ""
 
-#. applet.js:363
+#. applet.js:370
 msgid "Cancel download"
 msgstr ""
 
-#. applet.js:368
+#. applet.js:375
 msgid "Retry last recording"
 msgstr ""
 
-#. applet.js:391
+#. applet.js:398
 #, javascript-format
 msgid "Dictation language: %s"
 msgstr ""
 
-#. applet.js:403
+#. applet.js:410
 msgid "More languages…"
 msgstr ""
 
-#. applet.js:512 applet.js:676
+#. settings-schema.json->threads->options
+#. applet.js:459
+msgid "Automatic"
+msgstr ""
+
+#. applet.js:468
+msgid "Language set to Automatic"
+msgstr ""
+
+#. applet.js:469
+#, javascript-format
+msgid "The model %s does not know the language %s."
+msgstr ""
+
+#. applet.js:570 applet.js:735
 msgid "Dictation failed"
 msgstr ""
 
-#. applet.js:573
+#. applet.js:631
 msgid "Could not open the microphone"
 msgstr ""
 
-#. applet.js:613
+#. applet.js:671
 msgid "The microphone delivered no sound"
 msgstr ""
 
-#. applet.js:614
+#. applet.js:672
 msgid "It may be muted. Check it in the microphone settings."
 msgstr ""
 
-#. applet.js:662
+#. applet.js:721
 msgid "Transcription failed"
 msgstr ""
 
-#. applet.js:677 applet.js:749
+#. applet.js:736 applet.js:808
 msgid "Copied to the clipboard"
 msgstr ""
 
-#. applet.js:681
+#. applet.js:740
 msgid "Dictation inserted"
 msgstr ""
 
-#. applet.js:780
+#. applet.js:839
 msgid "Typing is not available"
 msgstr ""
 
-#. applet.js:781
+#. applet.js:840
 msgid "Install wtype. The text was pasted instead."
 msgstr ""
 
-#. applet.js:781
+#. applet.js:840
 msgid "Install xdotool. The text was pasted instead."
 msgstr ""
 
-#. applet.js:852
+#. applet.js:911
 msgid "Please wait until the running download has finished"
 msgstr ""
 
-#. applet.js:863
+#. applet.js:922
 msgid "whisper.cpp was installed"
 msgstr ""
 
-#. applet.js:865
+#. applet.js:924
 msgid "Installation failed"
 msgstr ""
 
-#. applet.js:880
+#. applet.js:939
 #, javascript-format
 msgid "Model %s is ready"
 msgstr ""
 
-#. applet.js:883
+#. applet.js:942
 msgid "Download cancelled"
 msgstr ""
 
-#. applet.js:885
+#. applet.js:944
 msgid "Download failed"
 msgstr ""
 
-#. applet.js:899
+#. applet.js:958
 msgid "Please wait until the dictation has finished"
 msgstr ""
 
-#. settings_widgets.py:47
+#. settings_widgets.py:67
 msgid ""
 "The volume of these sounds needs GSound, which is not installed (package "
 "gir1.2-gsound-1.0). Until then they play at the system volume; change that "
 "with the button below."
 msgstr ""
 
-#. settings_widgets.py:234
+#. settings_widgets.py:252
 msgid "whisper.cpp is installed (CLI and server)"
 msgstr ""
 
-#. settings_widgets.py:236
+#. settings_widgets.py:254
 msgid "whisper.cpp is installed (server only)"
 msgstr ""
 
-#. settings_widgets.py:238
+#. settings_widgets.py:256
 msgid "whisper.cpp is installed (CLI only)"
 msgstr ""
 
-#. settings_widgets.py:242
+#. settings_widgets.py:260
 msgid "Checking whether whisper.cpp can be installed…"
 msgstr ""
 
-#. settings_widgets.py:244
+#. settings_widgets.py:262
 msgid "whisper.cpp is not installed"
 msgstr ""
 
-#. settings_widgets.py:244
+#. settings_widgets.py:262
 msgid "Install"
 msgstr ""
 
-#. settings_widgets.py:246
+#. settings_widgets.py:264
 msgid ""
 "whisper.cpp is not available for this system yet. It is offered by Ubuntu "
 "26.04 and by Linux Mint releases based on it."
 msgstr ""
 
-#. settings_widgets.py:286
+#. settings_widgets.py:307
 #, python-format
 msgid "Downloading model %s… %d %%"
 msgstr ""
 
-#. settings_widgets.py:287
+#. settings_widgets.py:308
 msgid "Cancel"
 msgstr ""
 
-#. settings_widgets.py:292
+#. settings_widgets.py:313
 #, python-format
 msgid "Model %s is downloaded (%d MB)"
 msgstr ""
 
-#. settings_widgets.py:293
+#. settings_widgets.py:314
 msgid "Delete"
 msgstr ""
 
-#. settings_widgets.py:296
+#. settings_widgets.py:317
 #, python-format
 msgid "Model %s is not downloaded (%s)"
 msgstr ""
 
-#. settings_widgets.py:297
+#. settings_widgets.py:318
 msgid "Download"
 msgstr ""
 
-#. settings_widgets.py:310
+#. settings_widgets.py:331
 #, python-format
 msgid "Recording with %s"
 msgstr ""
 
-#. settings_widgets.py:312
+#. settings_widgets.py:333
 msgid "No recording program found. Install pipewire-bin."
 msgstr ""
 
-#. settings_widgets.py:321
+#. settings_widgets.py:342
 #, python-format
 msgid "Typing with %s"
 msgstr ""
 
-#. settings_widgets.py:323
+#. settings_widgets.py:344
 #, python-format
 msgid "Typing the text needs %s. Install it."
 msgstr ""
@@ -373,11 +387,6 @@ msgid "Processor threads"
 msgstr ""
 
 #. settings-schema.json->threads->options
-#. settings-schema.json->language->options
-msgid "Automatic"
-msgstr ""
-
-#. settings-schema.json->threads->options
 msgid "1"
 msgstr ""
 
@@ -451,402 +460,6 @@ msgstr ""
 
 #. settings-schema.json->language->description
 msgid "Dictation language"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Afrikaans"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Albanian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Amharic"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Arabic"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Armenian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Assamese"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Azerbaijani"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Bashkir"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Basque"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Belarusian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Bengali"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Bosnian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Breton"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Bulgarian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Burmese"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Catalan"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Chinese"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Croatian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Czech"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Danish"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Dutch"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "English"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Estonian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Faroese"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Finnish"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "French"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Galician"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Georgian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "German"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Greek"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Gujarati"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Haitian Creole"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Hausa"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Hawaiian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Hebrew"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Hindi"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Hungarian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Icelandic"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Indonesian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Italian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Japanese"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Javanese"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Kannada"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Kazakh"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Khmer"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Korean"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Lao"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Latin"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Latvian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Lingala"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Lithuanian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Luxembourgish"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Macedonian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Malagasy"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Malay"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Malayalam"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Maltese"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Maori"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Marathi"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Mongolian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Nepali"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Norwegian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Norwegian Nynorsk"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Occitan"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Pashto"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Persian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Polish"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Portuguese"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Punjabi"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Romanian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Russian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Sanskrit"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Serbian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Shona"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Sindhi"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Sinhala"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Slovak"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Slovenian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Somali"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Spanish"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Sundanese"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Swahili"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Swedish"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Tagalog"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Tajik"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Tamil"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Tatar"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Telugu"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Thai"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Tibetan"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Turkish"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Turkmen"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Ukrainian"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Urdu"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Uzbek"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Vietnamese"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Welsh"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Yiddish"
-msgstr ""
-
-#. settings-schema.json->language->options
-msgid "Yoruba"
 msgstr ""
 
 #. settings-schema.json->language->tooltip

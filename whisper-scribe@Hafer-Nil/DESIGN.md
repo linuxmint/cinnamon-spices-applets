@@ -39,14 +39,38 @@ Decisions that define the scope:
 | `util.js` | Async helpers for processes and files, on `Gio._promisify` |
 | `settings_widgets.py` | Custom widgets of the settings window, above all the "Status" section |
 | `settings-schema.json` | All settings and the layout of the settings window |
+| `languages.json` | The language codes of whisper.cpp, by number |
 
-`catalog.js` and `settings_widgets.py` repeat a few facts (UUID, package name,
+`catalog.js` and `settings_widgets.py` repeat a few facts (UUID, folder name, package name,
 recorder names, model sizes). Keep them in sync.
 
-The list of dictation languages exists once, as the options of the `language`
-setting in `settings-schema.json`. The panel menu reads it with
-`settings.getOptions("language")` and translates the names, so a language is
-added or removed in that one place.
+The dictation languages come from whisper.cpp's language table (`g_lang` in
+`src/whisper.cpp`), which has a number for each language and no way to ask for
+it. `languages.json` holds its codes in the order of those numbers. A model
+knows the first N of them, where N follows from the size of its vocabulary
+(`n_vocab` in the header of the model file: 51865 gives 99 languages, 51866
+gives 100, the extra one being Cantonese, `yue`); `WhisperEngine.languageCount`
+reads it, so a new model needs no change here. whisper.cpp itself does not
+check the language against the model, so the applet must not offer one the
+model lacks.
+
+The applet writes the offered languages, "Automatic" first and the others
+sorted by their names, into the hidden setting `language-options` as
+`[code, name]` pairs; the menu and the language combo box of the settings
+window (`LanguageComboBox`) both read it. The names come from
+`Intl.DisplayNames` in the language of the desktop, so they need no
+translation. `_refreshSetup` rewrites the setting, so it follows the selected
+model, also when that model arrives by download. While the number of languages
+is not known (no model file) the first 99 are offered, and a chosen language
+is then not reset. If the model is known and lacks the chosen language, it goes
+back to Automatic and the user is told. The menu remembers more recent languages
+than it shows, so that they return with a model that knows them.
+
+After a new whisper.cpp release run `tools/check-languages.py`: it compares
+`languages.json` with the table in the source, and `--write` updates it. The
+`tools` folder belongs to the repository only and is not installed with the
+applet. Should whisper.cpp ever report its languages itself, the script and the
+fixed list can go.
 
 ## One dictation
 
@@ -129,7 +153,7 @@ Things that are easy to break:
   large file through the Cinnamon process proved unreliable and kept its main
   loop busy. Progress is read from the size of the `.part` file.
 - A download or installation is shown in the panel and, through
-  `~/.cache/<uuid>/job.json`, in the "Status" section of the settings window.
+  `~/.cache/whisper-scribe/job.json`, in the "Status" section of the settings window.
 
 ## Inserting the text
 
@@ -197,6 +221,6 @@ panel (as Cinnamon does) and "Durch Kommas getrennte Liste". Regenerate the
 
 ## Credits
 
-The idea, the language list and the glossary prompt follow
+The idea and the glossary prompt follow
 [opencode-voice-dictation](https://github.com/evious/opencode-voice-dictation)
 (MIT, see `files/whisper-scribe@Hafer-Nil/LICENSE-opencode-voice-dictation`).

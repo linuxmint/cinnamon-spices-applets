@@ -27,15 +27,21 @@ function _module(name) {
     return Extension.getCurrentExtension ? Extension.getCurrentExtension().imports[name] : require(`./${name}`);
 }
 
-const { UUID, modelName } = _module("catalog");
+const { UUID, FOLDER, modelName } = _module("catalog");
 const { delay, findProgram, run, ensureDir, saveText, deleteFile, moveFile, isCancelled } = _module("util");
 const { hasRecorder, startRecording, checkRecording } = _module("recorder");
-const { WhisperEngine, autoThreads, buildPrompt } = _module("whisper");
+const { WhisperEngine, autoThreads, buildPrompt, COMMON_LANGUAGES } = _module("whisper");
 
 Gettext.bindtextdomain(UUID, GLib.build_filenamev([GLib.get_user_data_dir(), "locale"]));
 
 function _(text) {
     return Gettext.dgettext(UUID, text);
+}
+
+// "de_DE.UTF-8@euro" -> "de-DE", the form Intl wants; "" if there is none.
+function localeTag(name) {
+    const tag = (name || "").split(/[.@]/)[0].replace("_", "-");
+    return tag === "C" || tag === "POSIX" ? "en" : tag;
 }
 
 const ICONS = {
@@ -64,7 +70,8 @@ const TERMINALS = new Set([
     "qterminal", "terminology", "kgx", "org.gnome.console", "ptyxis", "org.gnome.ptyxis", "foot",
 ]);
 
-const RECENT_LANGUAGES = 5;
+const RECENT_LANGUAGES = 5;      // Shown in the menu,
+const STORED_LANGUAGES = 10;     // remembered: some may not be offered by the selected model.
 const SETTINGS_PAGE_DICTATION = 0;  // Its "Status" section shows what is missing.
 
 function focusIsTerminal() {
@@ -132,7 +139,7 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
 
         this._dictation = null;        // The running Dictation, if any.
         this._serverStale = false;     // A setting changed while a dictation ran.
-        this._languages = null;        // { code: name } of the language setting, once needed.
+        this._languageCodes = this._loadLanguageCodes(metadata.path);   // By the numbers of whisper.cpp.
         this._unloadId = 0;
         this._job = null;             // The running download { model, percent } or installation {}
         this._jobCancellable = null;
@@ -142,8 +149,8 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
         this._source = null;
         this._destroyed = false;
 
-        const dataDir = GLib.build_filenamev([GLib.get_user_data_dir(), UUID]);
-        this._cacheDir = ensureDir(GLib.build_filenamev([GLib.get_user_cache_dir(), UUID]));
+        const dataDir = GLib.build_filenamev([GLib.get_user_data_dir(), FOLDER]);
+        this._cacheDir = ensureDir(GLib.build_filenamev([GLib.get_user_cache_dir(), FOLDER]));
         this._jobFile = GLib.build_filenamev([this._cacheDir, "job.json"]);
         this._engine = new WhisperEngine(dataDir, this._cacheDir);
 
@@ -405,26 +412,74 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
         this.menu.addMenuItem(sub);
     }
 
-    // The languages of the "Dictation language" setting, the one list of them:
-    // { code: name }, the names translated.
+    // The offered languages, { code: name } in the order of the setting
+    // "language-options" (see _updateLanguages), "auto" first.
     _languageNames() {
-        if (!this._languages) {
-            this._languages = {};
-            for (const [label, code] of Object.entries(this.settings.getOptions("language")))
-                this._languages[code] = _(label);
-        }
-        return this._languages;
+        return Object.fromEntries(this._get("language-options") || []);
     }
 
-    // The last chosen languages; at first the languages of the desktop and of
-    // the regional formats, and English.
+    // languages.json lists the codes of whisper.cpp's language table by number.
+    _loadLanguageCodes(directory) {
+        try {
+            const [, bytes] = GLib.file_get_contents(GLib.build_filenamev([directory, "languages.json"]));
+            return JSON.parse(new TextDecoder().decode(bytes));
+        } catch (e) {
+            global.logError(`${UUID}: languages.json: ${e}`);
+            return [];
+        }
+    }
+
+    // Names of the languages in the language of the desktop, from the system's
+    // own data; the code itself if the system does not know it.
+    _languageNameFunction() {
+        const locale = localeTag(GLib.get_language_names()[0]) || "en";
+        let names = null;
+        try {
+            names = new Intl.DisplayNames([locale], { type: "language" });
+        } catch (e) {
+            global.logError(`${UUID}: language names: ${e}`);
+        }
+        return { locale, name: code => (names && names.of(code)) || code };
+    }
+
+    // Fills the setting "language-options", which the settings window and the
+    // menu show: "Automatic" and the languages of the selected model, sorted by
+    // their names in the language of the desktop. When the model changes and
+    // no longer knows the chosen language, the language goes back to Automatic;
+    // but only if the model's languages are really known, not just assumed.
+    async _updateLanguages() {
+        const model = this._get("model");
+        const known = await this._engine.languageCount(model);
+        if (this._destroyed || model !== this._get("model"))
+            return;
+        const { locale, name } = this._languageNameFunction();
+        const languages = this._languageCodes.slice(0, known === null ? COMMON_LANGUAGES : known)
+            .map(code => [code, name(code)])
+            .sort((a, b) => a[1].localeCompare(b[1], locale));
+        const options = [["auto", _("Automatic")], ...languages];
+        // The refresh runs often; only a real change is written.
+        if (JSON.stringify(options) !== JSON.stringify(this._get("language-options")))
+            this.settings.setValue("language-options", options);
+
+        const current = this._get("language");
+        if (known !== null && languages.length > 0 && current !== "auto"
+                && !languages.some(([code]) => code === current)) {
+            this.settings.setValue("language", "auto");
+            this._notify(_("Language set to Automatic"),
+                _("The model %s does not know the language %s.").format(modelName(model), name(current)));
+        }
+    }
+
+    // The last chosen languages that the selected model knows; at first the
+    // languages of the desktop and of the regional formats, and English.
     _recentLanguages() {
-        const known = code => code in this._languageNames();
-        let recent = (this._get("recent-languages") || []).filter(known);
+        const names = this._languageNames();
+        const offered = code => code in names;
+        let recent = (this._get("recent-languages") || []).filter(offered);
         if (recent.length === 0) {
             const locales = [GLib.get_language_names()[0], GLib.getenv("LC_TIME"), GLib.getenv("LC_NUMERIC")];
-            const codes = locales.filter(Boolean).map(locale => locale.split(/[_.@]/)[0]);
-            recent = [...new Set([...codes, "en"])].filter(known);
+            const codes = locales.map(localeTag).filter(Boolean).map(tag => tag.split("-")[0]);
+            recent = [...new Set([...codes, "en"])].filter(offered);
         }
         const current = this._get("language");
         if (current !== "auto" && !recent.includes(current))
@@ -432,11 +487,14 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
         return recent.slice(0, RECENT_LANGUAGES);
     }
 
+    // Remembers more languages than the menu shows, so that those which the
+    // selected model lacks come back with a model that knows them.
     _rememberLanguage(code) {
         if (code === "auto")
             return;
-        const recent = this._recentLanguages().filter(c => c !== code);
-        this.settings.setValue("recent-languages", [code, ...recent].slice(0, RECENT_LANGUAGES));
+        const stored = this._get("recent-languages") || [];
+        const recent = (stored.length > 0 ? stored : this._recentLanguages()).filter(c => c !== code);
+        this.settings.setValue("recent-languages", [code, ...recent].slice(0, STORED_LANGUAGES));
     }
 
     // ---- Hotkeys --------------------------------------------------------
@@ -642,9 +700,10 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
         };
     }
 
-    // Whether whisper.cpp, the model and a recording program are there.
-    async _isReady() {
-        const { server, cli } = await this._engine.findBinaries();
+    // Whether whisper.cpp, the model and a recording program are there; the
+    // programs found, if the caller has them already.
+    async _isReady(binaries = null) {
+        const { server, cli } = binaries || await this._engine.findBinaries();
         return Boolean(server || cli) && await this._engine.hasModel(this._get("model")) && await hasRecorder();
     }
 
@@ -803,17 +862,18 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
     async _refreshSetup() {
         if (this._destroyed)
             return;
-        this._ready = await this._isReady();
+        const binaries = await this._engine.findBinaries();
+        this._ready = await this._isReady(binaries);
         this._updateUi();
-        this._detectServer();
-        this._detectGpu();
+        this._detectServer(binaries);
+        this._detectGpu(binaries);
+        this._updateLanguages();
     }
 
     // Shows the setting "Keep the model loaded" only if there is a whisper-server
     // to keep it in.
-    async _detectServer() {
-        const { server } = await this._engine.findBinaries();
-        if (!this._destroyed)
+    _detectServer({ server }) {
+        if (!this._destroyed && this._get("server-available") !== Boolean(server))
             this.settings.setValue("server-available", Boolean(server));
     }
 
@@ -822,12 +882,11 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
     // again only when the programs or the smallest installed model change: a
     // new build of whisper.cpp is noticed at the next login, and a test that
     // failed is not repeated at every refresh.
-    async _detectGpu() {
+    async _detectGpu(binaries) {
         if (this._gpuProbing)
             return;
         this._gpuProbing = true;
         try {
-            const binaries = await this._engine.findBinaries();
             const model = await this._engine.smallestModel();
             const key = model ? `${binaries.server}|${binaries.cli}|${model}` : "";
             if (this._destroyed || key === this._gpuProbeKey)
