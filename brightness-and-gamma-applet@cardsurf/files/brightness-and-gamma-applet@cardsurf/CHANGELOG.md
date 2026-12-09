@@ -1,3 +1,42 @@
+###  v3.5.0~20261206
+* Use Cinnamon.find_program_in_path() when available.
+
+### v3.4.4~20261128
+* Change findProgramInPath script.
+
+### v3.4.3~20261124
+* Fixes some errors.
+
+### v3.4.2~20261122
+* Improves access to system settings.
+* Fixes [#9326](https://github.com/linuxmint/cinnamon-spices-applets/issues/9326)
+
+### v3.4.1~20261122
+* Improves dependency checking.
+
+### v3.4.0~20261109
+* Check sunrise and sunset times more effectively.
+* Takes better account of a smoothing duration set to 0.
+* Many thanks to [undersound](https://github.com/undersound)!
+* Related to [#9294](https://github.com/linuxmint/cinnamon-spices-applets/issues/9294), which is not entirely fixed for the moment.
+
+### v3.3.4~20261109
+* Ready for Cinnamon 6.8.
+* The user can choose the method for detecting when the system exits sleep, hibernation, or suspend mode.
+* Fixes [#9257](https://github.com/linuxmint/cinnamon-spices-applets/issues/9257)
+* Fixes [#9253](https://github.com/linuxmint/cinnamon-spices-applets/issues/9253)
+
+### v3.3.3~20261104
+* Improves the resume-detect.sh script. Use it every 20 seconds instead of 30.
+
+### v3.3.2~20261103
+* Restart this applet after suspend or hibernation.
+* Definitely fixes [#9175](https://github.com/linuxmint/cinnamon-spices-applets/issues/9175)
+
+### v3.3.1~20261022
+* Solves problem to access to `Configure...` option with Cinnamon 6.4.
+* Fixes [#9132](https://github.com/linuxmint/cinnamon-spices-applets/issues/9132)
+
 ### v3.3.0~20260711
 * User can set its own location (latitude and longitude).
 * This location can be calculated using geolocation by IP.

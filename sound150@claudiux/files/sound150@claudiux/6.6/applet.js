@@ -28,7 +28,7 @@ const Gdk = imports.gi.Gdk;
 const Gtk = imports.gi.Gtk;
 imports.gi.versions.GdkPixbuf = '2.0';
 const GdkPixbuf = imports.gi.GdkPixbuf;
-const { PixelFormat } = imports.gi.Cogl; //Cogl
+var { PixelFormat } = imports.gi.Cogl; //Cogl
 const Cvc = imports.gi.Cvc;
 const Main = imports.ui.main;
 const Settings = imports.ui.settings;
@@ -38,11 +38,28 @@ const Pango = imports.gi.Pango;
 const ModalDialog = imports.ui.modalDialog;
 const Signals = imports.signals;
 
+var { find_program_in_path } = require("./lib/findProgramInPath");
+var Paths = {};
+var Programs = ["playerctl", "convert", "identify"];
+for (let program of Programs) Paths[`${program}`] = null;
+var populate_Paths = async function() {
+  for (let program of Programs) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
 
-const {
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2))
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
+
+var {
     xml2json
 } = require("./lib/xml2json.min");
-const {
+var {
     timeout_add_seconds,
     setTimeout,
     clearTimeout,
@@ -52,20 +69,22 @@ const {
     source_remove,
     remove_all_sources
 } = require("./lib/mainloopTools");
-const { del_song_arts } = require("./lib/del_song_arts");
+var { del_song_arts } = require("./lib/del_song_arts");
 
-const { getRealScale } = require("./lib/get-real-scale");
+var { getRealScale } = require("./lib/get-real-scale");
 
-const { VolumeSlider } = require("./lib/volumeSlider");
-const { BalanceSlider } = require("./lib/balanceSlider");
-const { ControlButton } = require("./lib/controlButton");
-const { StreamMenuSection, Player, MediaPlayerLauncher, Seeker } = require("./lib/s150PopupMenu");
+var { VolumeSlider } = require("./lib/volumeSlider");
+var { BalanceSlider } = require("./lib/balanceSlider");
+var { ControlButton } = require("./lib/controlButton");
+var { StreamMenuSection, Player, MediaPlayerLauncher, Seeker } = require("./lib/s150PopupMenu");
+//~ var audioSpectrum = require("./lib/audioSpectrum");
 
 
 const UUID = "sound150@claudiux";
 const EXTENSION_UUID = "OSD150@claudiux";
 const HOME_DIR = GLib.get_home_dir();
-const APPLET_DIR = HOME_DIR + "/.local/share/cinnamon/applets/" + UUID;
+const USER_DATA_DIR = GLib.get_user_data_dir();
+const APPLET_DIR = USER_DATA_DIR + "/cinnamon/applets/" + UUID;
 const PATH2SCRIPTS = APPLET_DIR + "/scripts";
 
 const XDG_RUNTIME_DIR = GLib.getenv("XDG_RUNTIME_DIR");
@@ -79,7 +98,7 @@ const ICONDIR = XDG_RUNTIME_DIR + "/sound150/icons";
 const MPV_RADIO_PID = XDG_RUNTIME_DIR + "/mpv_radio_PID";
 
 const DESKLET_UUID = "AlbumArt3.0@claudiux";
-const DESKLET_DIR = HOME_DIR + "/.local/share/cinnamon/desklets/" + DESKLET_UUID;
+const DESKLET_DIR = USER_DATA_DIR + "/cinnamon/desklets/" + DESKLET_UUID;
 const ENABLED_DESKLETS_KEY = 'enabled-desklets';
 
 var SHOW_MEDIA_OPTICAL = true;
@@ -111,7 +130,7 @@ const IS_OSD150_ENABLED = () => {
 }
 
 const IS_OSD150_INSTALLED = () => {
-    const OSD150_DIR = HOME_DIR + "/.local/share/cinnamon/extensions/" + EXTENSION_UUID;
+    const OSD150_DIR = USER_DATA_DIR + "/cinnamon/extensions/" + EXTENSION_UUID;
     return GLib.file_test(OSD150_DIR, GLib.FileTest.EXISTS);
 }
 
@@ -136,7 +155,7 @@ function randomIntegerInInterval(min, max) {
  */
 
 function DEBUG() {
-    let _debug = Gio.file_new_for_path(HOME_DIR + "/.local/share/cinnamon/applets/" + UUID + "/DEBUG");
+    let _debug = Gio.file_new_for_path(USER_DATA_DIR + "/cinnamon/applets/" + UUID + "/DEBUG");
     return _debug.query_exists(null);
 };
 
@@ -145,7 +164,7 @@ function DEBUG() {
  * @str: string to try to translate.
  * Try firstly with UUID domain, secondly with "cinnamon" domain, then with general domain.
  */
-Gettext.bindtextdomain(UUID, HOME_DIR + "/.local/share/locale");
+Gettext.bindtextdomain(UUID, USER_DATA_DIR + "/locale");
 Gettext.bindtextdomain("cinnamon", "/usr/share/locale");
 function _(str) {
     let customTrans = Gettext.dgettext(UUID, str);
@@ -158,6 +177,10 @@ function _(str) {
 }
 
 const MSG_RELOAD = _("Reload this applet");
+var bidon = _("Package needed!");
+bidon = _("Please install: playerctl");
+bidon = _("Please install: imagemagick");
+bidon = "";
 
 // Logging
 function log(message, always = false) {
@@ -220,6 +243,12 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
         this.metadata = metadata;
         this.instanceId = instanceId;
+
+        this.identify_path = null;
+        this.convert_path = null;
+        this.playerctl_path = null;
+        let _playerctl = this._playerctl;
+        let _imagemagick = this._imagemagick;
 
         this.themeNode = null;
 
@@ -398,6 +427,9 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.settings.bind("truncatetext", "truncatetext", () => {
             this.on_settings_changed()
         });
+        this.settings.bind("singleline", "singleline", () => {
+            this.on_settings_changed()
+        });
         this.settings.bind("toolongchars", "toolongchars", () => {
             this.on_settings_changed()
         });
@@ -442,6 +474,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.settings.bind("color116_130", "color116_130", () => this._on_sound_settings_change());
         this.settings.bind("color131_150", "color131_150", () => this._on_sound_settings_change());
         this.settings.bind("reverseScrolling", "reverseScrolling");
+        this.settings.bind("reverseScrollingTouchpad", "reverseScrollingTouchpad");
 
 
         this.settings.bind("tooltipShowVolume", "tooltipShowVolume", () => {
@@ -668,6 +701,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this._iconLooping = true;
 
         this.scrollEventId = this.actor.connect("scroll-event", (...args) => this._onScrollEvent(...args));
+        //~ this.touchEventId = this.actor.connect("touch-event", (...args) => this._onTouchEvent(...args));
         this.keypressEventId = this.actor.connect("key-press-event", (...args) => this._onKeyPressEvent(...args));
         this.enterEventId = this.actor.connect("enter-event", (actor, event) => this.on_enter_event(actor, event));
         this.leaveEventId = this.actor.connect("leave-event", (actor, event) => this.on_leave_event(actor, event));
@@ -897,7 +931,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
     on_enter_event(actor, event) {
         this.isActorEntered = true;
-        if (IS_OSD150_ENABLED() && GLib.file_test(HOME_DIR + "/.local/share/cinnamon/extensions/OSD150@claudiux/settings-schema.json", GLib.FileTest.EXISTS)) {
+        if (IS_OSD150_ENABLED() && GLib.file_test(USER_DATA_DIR + "/cinnamon/extensions/OSD150@claudiux/settings-schema.json", GLib.FileTest.EXISTS)) {
             if (!this.showOSD150SettingsBtn)
                 this.showOSD150SettingsBtn = true;
         } else {
@@ -937,13 +971,26 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             else
                 this._selectInputDeviceItem.menu.close();
         }
-
+        if (this.onEnterEventInterval) {
+            clearInterval(this.onEnterEventInterval);
+            this.onEnterEventInterval = null;
+        }
         this.onEnterEventInterval = setInterval( () => {
-            this.setAppletTooltip();
-            //~ this.setAppletTooltip();
-            this._applet_tooltip.show();
-
-            return this.isActorEntered;
+                // The leave-event is lost while another applet's menu holds the grab,
+                // so check where the pointer really is.
+                let [x, y] = global.get_pointer();
+                let [ax, ay] = this.actor.get_transformed_position();
+                let [w, h] = this.actor.get_transformed_size();
+                if (x < ax || x >= ax + w || y < ay || y >= ay + h) {
+                    clearInterval(this.onEnterEventInterval);
+                    this.onEnterEventInterval = null;
+                    this.isActorEntered = false;
+                    if (this._applet_tooltip)
+                        this._applet_tooltip.hide();
+                    return;
+                }
+                this.setAppletTooltip();
+                this._applet_tooltip.show();
             },
             3000
         );
@@ -951,7 +998,6 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
     on_leave_event(actor, event) {
         this.isActorEntered = false;
-        //~ if (this.playerControl && this._activePlayer)
         if (this._activePlayer && this._players[this._activePlayer])
             this.setAppletTextIcon(this._players[this._activePlayer], true);
         else
@@ -965,11 +1011,11 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.isActorEntered = false;
 
         let _to = setTimeout( () => {
+            this.isActorEntered = false;
             if (_to && source_exists(_to))
                 clearTimeout(_to);
             if (this._applet_tooltip)
                 this._applet_tooltip.hide();
-            //~ this.set_applet_tooltip("");
         }, 3000);
     }
 
@@ -1408,62 +1454,64 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     on_applet_added_to_panel() {
-        this.themeNode = null;
-        this._setMenuWidth();
-        this.title_text_old = "";
-        this.startingUp = true;
-        if (this._playerctl)
-            kill_playerctld();
-        this.players_without_seek_support = original_players_without_seek_support;
-        this.players_with_seek_support = original_players_with_seek_support;
-
-        if (this._playerctl) {
-            for (let pl of this.players_without_seek_support) {
-                this.players_with_seek_support.push(pl);
-            }
-            this.players_without_seek_support = [];
-        }
-
-        let color = this.color0_100;
-        try {
-            if (this.themeNode == null && this.actor._get_stage() != null && this.actor.get_theme_node) {
-                this.themeNode = this.actor.get_theme_node();
-                let defaultColor = this.themeNode.get_foreground_color();
-                color = "rgba(" + defaultColor.red + "," + defaultColor.green + "," + defaultColor.blue + "," + defaultColor.alpha + ")";
-            }
-        } catch(e) {
-            color = this.color0_100;
-        }
-        this.color0_100 = color;
-
-        this._iconLooping = this.showalbum;
-
-        if (this._output && this._output.is_muted) {
-            this.old_volume = this.volume;
-            this._toggle_out_mute();
-            this.volume = this.old_volume;
-        }
-
-        this._on_sound_settings_change();
-
-        this._loopArtId = null;
-        this._artLooping = this.showalbum;
-        this._loopArtId = timeout_add_seconds(10, () => {
-            this.loopArt();
-        });
-
-        this.iconsMonitor = null;
-        this.iconsMonitorId = null;
-        this.monitor_icon_dir();
-        this.artsMonitor = null;
-        this.artsMonitorId = null;
-        this.monitor_art_dir();
-
-        this.volume_near_icon("on_applet_added_to_panel()");
-
+        let _playerctl = this._playerctl;
+        let _imagemagick = this._imagemagick;
         let _to = setTimeout(() => {
                 if (_to && source_exists(_to))
                     clearTimeout(_to);
+                this.themeNode = null;
+                this._setMenuWidth();
+                this.title_text_old = "";
+                this.startingUp = true;
+                if (this._playerctl)
+                    kill_playerctld();
+                this.players_without_seek_support = original_players_without_seek_support;
+                this.players_with_seek_support = original_players_with_seek_support;
+
+                if (this._playerctl) {
+                    for (let pl of this.players_without_seek_support) {
+                        this.players_with_seek_support.push(pl);
+                    }
+                    this.players_without_seek_support = [];
+                }
+
+                let color = this.color0_100;
+                try {
+                    if (this.themeNode == null && this.actor._get_stage() != null && this.actor.get_theme_node) {
+                        this.themeNode = this.actor.get_theme_node();
+                        let defaultColor = this.themeNode.get_foreground_color();
+                        color = "rgba(" + defaultColor.red + "," + defaultColor.green + "," + defaultColor.blue + "," + defaultColor.alpha + ")";
+                    }
+                } catch(e) {
+                    color = this.color0_100;
+                }
+                this.color0_100 = color;
+
+                this._iconLooping = this.showalbum;
+
+                if (this._output && this._output.is_muted) {
+                    this.old_volume = this.volume;
+                    this._toggle_out_mute();
+                    this.volume = this.old_volume;
+                }
+
+                this._on_sound_settings_change();
+
+                this._loopArtId = null;
+                this._artLooping = this.showalbum;
+                this._loopArtId = timeout_add_seconds(10, () => {
+                    this.loopArt();
+                });
+
+                this.iconsMonitor = null;
+                this.iconsMonitorId = null;
+                this.monitor_icon_dir();
+                this.artsMonitor = null;
+                this.artsMonitorId = null;
+                this.monitor_art_dir();
+
+                this.volume_near_icon("on_applet_added_to_panel()");
+
                 this._setKeybinding();
             },
             2100
@@ -1706,6 +1754,22 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     _onScrollEvent(actor, event) {
         //~ this._applet_tooltip.show();
         let _event = event;
+        let _event_type = _event.type();
+        var touchpad_used = false;
+        let device = event.get_source_device();
+        if (device) {
+            let deviceType = device.get_device_type();
+            let deviceName = device.get_device_name().toLowerCase();
+
+            // Vérifier s'il s'agit d'un pavé tactile
+            if (deviceType === Clutter.InputDeviceType.TOUCHPAD_DEVICE ||
+                deviceName.includes('touchpad') ||
+                deviceName.includes('synaptics')) {
+
+                //~ global.log("Utilisation du touchpad détectée !");
+                touchpad_used = true;
+            }
+        }
         let modifiers = Cinnamon.get_event_state(event);
         let shiftPressed = (modifiers & Clutter.ModifierType.SHIFT_MASK);
         let ctrlPressed = (modifiers & Clutter.ModifierType.CONTROL_MASK);
@@ -1715,7 +1779,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         }
         //~ this._applet_tooltip.show();
         let direction = event.get_scroll_direction();
-        if (this.reverseScrolling) {
+        var reverseScrolling = touchpad_used ? this.reverseScrollingTouchpad : this.reverseScrolling;
+        if (reverseScrolling) {
             if (direction == Clutter.ScrollDirection.DOWN)
                 direction = Clutter.ScrollDirection.UP;
             else if (direction == Clutter.ScrollDirection.UP)
@@ -1941,7 +2006,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         }
 
         if (this.playerControl && this._activePlayer && this._playerIcon && this._playerIcon[0]) {
-            if (source === "output") {
+            if (source === "output" || (this._output && this._output.is_muted)) {
                 // if we have an active player, but are changing the volume, show the output icon and after three seconds change back to the player icon
                 if (! this.keepAlbumArtIcon) {
                     if (! this.showalbum) {
@@ -2016,7 +2081,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this._applet_icon.set_gicon(new Gio.FileIcon({
                 file: file
             }));
-            this._applet_icon.set_icon_type(St.IconType.FULLCOLOR);
+            //~ this._applet_icon.set_icon_type(St.IconType.FULLCOLOR);
+            this._applet_icon.set_icon_type(St.IconType.SYMBOLIC);
             this._setStyle();
             this._applet_icon.actor.style = "object-fit: fill; ";
         } catch (e) {
@@ -2168,7 +2234,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             if (_playerArtist == _("Unknown Artist")) {
                 this.title_text = this._truncate(_playerTitle);
             } else {
-                if (this._panelHeight >= 40)
+                if (this._panelHeight >= 40 && !this.singleline)
                     this.title_text = this._truncate(_playerArtist) + "\n" + this._truncate(_playerTitle);
                 else
                     this.title_text = this._truncate(_playerTitle + ' - ' + _playerArtist);
@@ -2463,7 +2529,6 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this._outputVolumeSection.connect("values-changed", (...args) => this._outputValuesChanged(...args));
 
         // Applications, output and input volume sections:
-        this._appVolumeSection.addMenuItem(this._outputApplicationsMenu);
         this._appVolumeSection.actor.show();
         this._outputApplicationsMenu.actor.show();
         this._outputApplicationsMenu.menu.open();
@@ -2504,16 +2569,19 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this._remove_OsdWithNumberATJosephMcc_button.actor.hide();
 
         //button Install playerctl (when it isn't installed)
-        if (this.playerControl && this._playerctl === null && !this.doNotUsePlayerctld) {
-            let _install_playerctl_button = this.menu.addAction(_("Install playerctl"), () => {
-                Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_playerctl.sh'".format(PATH2SCRIPTS));
-            });
-        }
-        if (!this._imagemagick) {
-            let _install_imagemagick_button = this.menu.addAction(_("Install imagemagick"), () => {
-                Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_imagemagick.sh'".format(PATH2SCRIPTS));
-            });
-        }
+        let _to = setTimeout( () => {
+            clearTimeout(_to);
+            if (this.playerControl && !this._playerctl && !this.doNotUsePlayerctld) {
+                let _install_playerctl_button = this.menu.addAction(_("Install playerctl"), () => {
+                    Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_playerctl.sh'".format(PATH2SCRIPTS));
+                });
+            }
+            if (!this._imagemagick) {
+                let _install_imagemagick_button = this.menu.addAction(_("Install imagemagick"), () => {
+                    Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_imagemagick.sh'".format(PATH2SCRIPTS));
+                });
+            }
+        }, 2100);
     }
 
     _updateLaunchPlayer() {
@@ -3060,7 +3128,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             if (this._seeker && this._seeker.status == "Paused") label = "⏸ " + this.volume;
             if (this.isHorizontal) {
                 if (this.title_text.length > 0) {
-                    if (this._panelHeight >= 60)
+                    if (this._panelHeight >= 60 && !this.singleline)
                         label += "\n" + this.title_text;
                     else
                         label += " - " + this.title_text;
@@ -3168,11 +3236,20 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     get _playerctl() {
-        return this.playerControl && !this.doNotUsePlayerctld && GLib.find_program_in_path("playerctl");
+        this.playerctl_path = Paths["playerctl"];
+        if (!this.playerctl_path) {
+            populate_Paths();
+        }
+        return this.playerControl && !this.doNotUsePlayerctld && this.playerctl_path != null;
     }
 
     get _imagemagick() {
-        return GLib.find_program_in_path("identify") && GLib.find_program_in_path("convert");
+        this.convert_path = Paths["convert"];
+        this.identify_path = Paths["identify"];
+        if (!this.convert_path || !this.identify_path) {
+            populate_Paths();
+        }
+        return this.convert_path != null && this.identify_path != null;
     }
 
     get showOSD() {

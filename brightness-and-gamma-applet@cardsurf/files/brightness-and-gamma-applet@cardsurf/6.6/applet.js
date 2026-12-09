@@ -25,12 +25,13 @@ function _require(relPath) {
 
 const uuid = "brightness-and-gamma-applet@cardsurf";
 
-const SunCalc = _require('./lib/suncalc');
-const AppletGui = _require('./lib/appletGui');
-const AppletConstants = _require('./lib/appletConstants');
-const Values = _require('./lib/values');
-const TempValues = _require('./lib/tempValues');
-const {
+var { find_program_in_path } = _require('./lib/findProgramInPath');
+var SunCalc = _require('./lib/suncalc');
+var AppletGui = _require('./lib/appletGui');
+var AppletConstants = _require('./lib/appletConstants');
+var Values = _require('./lib/values');
+var TempValues = _require('./lib/tempValues');
+var {
   timeout_add_seconds,
   setTimeout,
   clearTimeout,
@@ -42,6 +43,7 @@ const MinRandrVersion = 1.2;
 
 const SCRIPT_NUMBER_OF_MONITORS = GLib.get_user_data_dir() + "/cinnamon/applets/" + uuid + "/6.6/scripts/number-of-monitors.sh";
 const SCRIPT_GEO = GLib.get_user_data_dir() + "/cinnamon/applets/" + uuid + "/6.6/scripts/geo.py";
+const SCRIPT_DETECT_RESUME = GLib.get_user_data_dir() + "/cinnamon/applets/" + uuid + "/6.6/scripts/detect-resume.sh";
 
 // Translation support
 Gettext.bindtextdomain(uuid, GLib.get_user_data_dir() + "/locale")
@@ -68,14 +70,14 @@ for (let tr of [TR_BRIGHTNESS, TR_RED, TR_GREEN, TR_BLUE, TR_SUNRISE, TR_SUNSET]
     if (tr.length > MAX_TR_LENGTH) MAX_TR_LENGTH = tr.length;
 }
 
-class Output {
+var Output = class Output {
     constructor(output_name, is_connected) {
         this.output_name = output_name;
         this.is_connected = is_connected;
     }
 }
 
-class BrightnessAndGamma extends Applet.IconApplet {
+var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     constructor(metadata, orientation, panel_height, instance_id) {
         super(orientation, panel_height, instance_id);
 
@@ -87,7 +89,24 @@ class BrightnessAndGamma extends Applet.IconApplet {
         this.set_applet_icon_name(this.baga_icon + "-on");
         this.settingsWindow = undefined;
 
+        this.xsct_name = "xsct";
+        this.xrandr_name = "xrandr";
+        this.randr_name = "RandR";
+        this.Paths = {};
+        this.Paths[`${this.randr_name}`] = null,
+        this.Paths[`${this.xrandr_name}`] = null,
+        this.Paths[`${this.xsct_name}`] = null;
+        this.populate_Paths().then(() => {}).catch(e => {global.log("populate_Paths() error: " + e)});
+
+        this.last_resume_date = "";
+        this._last_period = "";
+
         this.isInFullscreenMode = false;
+
+        this.settings = new Settings.AppletSettings(this, metadata.uuid, instance_id);
+        this.gsettings = Gio.Settings.new("org.cinnamon.settings-daemon.plugins.color");
+        this._bind_settings();
+        this.on_gui_icon_changed();
 
         this._clipboard = St.Clipboard.get_default();
 
@@ -104,14 +123,13 @@ class BrightnessAndGamma extends Applet.IconApplet {
         this.menu_sliders = null;
         this.file_schema = "file://";
         this.home_shortcut = "~";
-        this.xsct_name = "xsct";
-        this.xrandr_name = "xrandr";
-        this.randr_name = "RandR";
+
         this.xrandr_regex = new RegExp(this.xrandr_name, "i");
         this.randr_regex = new RegExp(this.randr_name, "i");
         this.version_regex = new RegExp("[0-9]+[\.][0-9]+","i");
         this.screen_regex = new RegExp("screen.*:","i");
         this.number_regex = new RegExp("[0-9]+","");
+
         this.output_line_separator = " ";
         this.output_name_index = 0;
         this.output_status_index = 1;
@@ -122,7 +140,6 @@ class BrightnessAndGamma extends Applet.IconApplet {
         this.last_values_string = "";
         this.last_values_string_temp = "";
 
-        this.settings = new Settings.AppletSettings(this, metadata.uuid, instance_id);
         this.default_screen_name = "";
         this.default_output_indexes = [];
         this.minimum_brightness = 10;
@@ -148,10 +165,23 @@ class BrightnessAndGamma extends Applet.IconApplet {
         this.apply_startup = true;
         this.apply_every = 0;
         this.apply_asynchronously = true;
-        this.gsettings = Gio.Settings.new("org.cinnamon.settings-daemon.plugins.color");
-        this.sunrise_sunset();
 
-        this._init_dependencies_satisfied();
+
+
+        this.sunrise_sunset();
+        let _to = setTimeout(() => {
+                clearTimeout(_to);
+                //~ global.log("this.Paths:" + JSON.stringify(this.Paths, null, 2));
+                this._init_dependencies_satisfied();
+            },
+            3000
+        );
+    }
+
+    async populate_Paths() {
+        for (let program of [this.randr_name, this.xrandr_name, this.xsct_name]) {
+            await find_program_in_path(`${program}`).then((result) => {this.Paths[`${program}`] = result});
+        }
     }
 
     on_geoip_button_clicked() {
@@ -160,6 +190,27 @@ class BrightnessAndGamma extends Applet.IconApplet {
                 var [lat, lon] = stdout.trim().split(" ");
                 this.geolat = "" + lat;
                 this.geolon = "" + lon;
+            }
+        });
+    }
+
+    detect_resume() {
+        if (this.resume_detect_method == null) return;
+        if (this.last_resume_date == undefined) {
+            this.last_resume_date = "";
+            return
+        }
+        let method = this.resume_detect_method;
+        if (method === "none")  return;
+        Util.spawnCommandLineAsyncIO(SCRIPT_DETECT_RESUME + " " + method, (stdout, stderr, exitCode) => {
+            if (exitCode == 0) {
+                var _last_resume_date = "" + stdout;
+                //~ global.log("_last_resume_date: " + _last_resume_date);
+                //~ global.log("this.last_resume_date: " + this.last_resume_date);
+                if (this.last_resume_date != _last_resume_date) {
+                    this.last_resume_date = _last_resume_date;
+                    this.on_preset_reload_button_clicked();
+                }
             }
         });
     }
@@ -182,9 +233,6 @@ class BrightnessAndGamma extends Applet.IconApplet {
             lat = lat.unpack(); // type (d)
             lon = lon.unpack(); // type (d)
         }
-
-        global.log("lat: " + lat);
-        global.log("lon: " + lon);
 
         if (  Math.round(lat) == 91 || Math.round(lon) == 181 ) {
           this.sunrise = 6;
@@ -238,25 +286,16 @@ class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     _check_xrandr() {
-        let xrandr_satisfied = this._xrandr_available() && this._xrandr_version_satisfied();
-        if(!xrandr_satisfied) {
-            let dependencies = this._get_dependencies(this.xrandr_name, MinXrandrVersion);
-            this._show_dialog_dependencies(dependencies);
-            return false;
-        }
-        return true;
+        let xrandr_satisfied = this._xrandr_available();
+        return xrandr_satisfied;
     }
 
     _xrandr_available() {
-        return GLib.find_program_in_path(this.xrandr_name) != null;
-    }
-
-    _xrandr_version_satisfied() {
-        return GLib.find_program_in_path(this.xrandr_name) != null;
+        return this.Paths[`${this.xrandr_name}`] != null;
     }
 
     _check_xsct() {
-        if (this.gamma_or_temp !== "temp") return true;
+        if (this.gamma_or_temp != "temp") return true;
         let xsct_satisfied = this._xsct_available();
         if (!xsct_satisfied) {
             let dependencies = this._get_dependencies(this.xsct_name, "");
@@ -267,7 +306,8 @@ class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     _xsct_available() {
-        return GLib.find_program_in_path(this.xsct_name) != null;
+        if (this.gamma_or_temp != "temp") return true;
+        return this.Paths[`${this.xsct_name}`] != null;
     }
 
     get_line_or_empty_string(lines, regex) {
@@ -277,15 +317,6 @@ class BrightnessAndGamma extends Applet.IconApplet {
             }
         }
         return "";
-    }
-
-    _is_version_satisfied(line, min_version) {
-        if(this.version_regex.test(line)) {
-            let matches = line.match(this.version_regex);
-            let version_match = matches[0];
-            return parseFloat(version_match) >= min_version;
-        }
-        return false;
     }
 
     _get_dependencies(dependency, min_version) {
@@ -300,28 +331,11 @@ class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     _check_randr() {
-        let randr_satisfied = this._randr_version_satisfied();
-        if(!randr_satisfied) {
-            let dependencies = this._get_dependencies(this.randr_name, MinRandrVersion);
-            this._show_dialog_dependencies(dependencies);
-            return false;
-        }
-        return true;
+        return this.Paths[`${this.randr_name}`] != null || this.Paths[`${this.xrandr_name}`] != null;
     }
-
-    _randr_version_satisfied() {
-        return GLib.find_program_in_path(this.randr_name) != null || GLib.find_program_in_path(this.xrandr_name) != null;
-    }
-
-
-
-
-
-
 
     _run_dependencies_satisfied() {
         this._init_layout();
-        this._bind_settings();
         this._connect_signals();
         this._init_values();
         this._init_screen_outputs();
@@ -330,6 +344,7 @@ class BrightnessAndGamma extends Applet.IconApplet {
         this._init_menu_sliders();
         this._init_gui();
         this._update_xrandr_startup();
+        this._needed_updates();
 
         this.run();
     }
@@ -388,6 +403,7 @@ class BrightnessAndGamma extends Applet.IconApplet {
                         ["minimum_brightness", this.on_brightness_range_changed],
                         ["maximum_brightness", this.on_brightness_range_changed],
                         ["screen_temp", null],
+                        ["last_resume_date", null],
                         ["gamma_or_temp", this._check_xsct],
                         ["minimum_gamma", this.on_gamma_range_changed],
                         ["maximum_gamma", this.on_gamma_range_changed],
@@ -398,6 +414,7 @@ class BrightnessAndGamma extends Applet.IconApplet {
                         ["preset_list_temp", this.on_preset_list_changed],
                         ["preset_selected_keybind", null],
                         ["baga_icon", this.on_gui_icon_changed],
+                        ["resume_detect_method", null],
                         ["show_shortcuts_in_menu", null],
                         ["last_values_string_temp", null],
                         ["last_values_string", null] ]) {
@@ -428,6 +445,8 @@ class BrightnessAndGamma extends Applet.IconApplet {
         let value = this.get_range_value(this.minimum_brightness, this.maximum_brightness, this.brightness);
         let outside = this.brightness != value;
         this.brightness = value;
+        if (this.menu_sliders == null)
+            this._init_menu_sliders();
         this.menu_sliders.update_items_brightness();
         this.update_brightness_active(outside);
     }
@@ -464,13 +483,8 @@ class BrightnessAndGamma extends Applet.IconApplet {
         let value = this.get_range_value(this.minimum_temp, this.maximum_temp, this.screen_temp);
         if (this.screen_temp != value) {
             this.screen_temp = value;
-            //~ this.set_screen_temp();
         }
     }
-
-    //~ set_screen_temp() {
-        //~ global.log("set_screen_temp()");
-    //~ }
 
     on_gamma_range_changed() {
         let outside = false;
@@ -484,6 +498,8 @@ class BrightnessAndGamma extends Applet.IconApplet {
         let value = this.get_range_value(this.minimum_gamma, this.maximum_gamma, this.gamma_red);
         let outside = this.gamma_red != value;
         this.gamma_red = value;
+        if (this.menu_sliders == null)
+            this._init_menu_sliders();
         this.menu_sliders.update_items_gamma_red();
         return outside;
     }
@@ -492,6 +508,8 @@ class BrightnessAndGamma extends Applet.IconApplet {
         let value = this.get_range_value(this.minimum_gamma, this.maximum_gamma, this.gamma_green);
         let outside = this.gamma_green != value;
         this.gamma_green = value;
+        if (this.menu_sliders == null)
+            this._init_menu_sliders();
         this.menu_sliders.update_items_gamma_green();
         return outside;
     }
@@ -500,6 +518,8 @@ class BrightnessAndGamma extends Applet.IconApplet {
         let value = this.get_range_value(this.minimum_gamma, this.maximum_gamma, this.gamma_blue);
         let outside = this.gamma_blue != value;
         this.gamma_blue = value;
+        if (this.menu_sliders == null)
+            this._init_menu_sliders();
         this.menu_sliders.update_items_gamma_blue();
         return outside;
     }
@@ -601,6 +621,8 @@ class BrightnessAndGamma extends Applet.IconApplet {
         let _value = this.get_range_value(this.minimum_brightness, this.maximum_brightness, value);
         if(_value != this.brightness) {
             this.update_brightness(_value);
+            if (this.menu_sliders == null)
+                this._init_menu_sliders();
             this.menu_sliders.update_items_brightness();
         }
     }
@@ -671,9 +693,10 @@ class BrightnessAndGamma extends Applet.IconApplet {
 
     // Override
     on_applet_clicked(event) {
+        if (this.menu_sliders == null)
+            this._init_menu_sliders();
         this.menu_sliders._init_items_presets();
         this.menu_sliders.toggle();
-        //~ global.log("Is fullscreen: " + this.is_fullscreen());
     }
 
     on_applet_middle_clicked(event) {
@@ -685,8 +708,6 @@ class BrightnessAndGamma extends Applet.IconApplet {
         let fullscreen = this.is_fullscreen();
         if (fullscreen === this.isInFullscreenMode) return;
         if (fullscreen === true) {
-            //~ this.is_running = false;
-            //~ this.set_applet_icon_name(this.baga_icon + "-full");
             this.brightness = 100;
             if (this.useScreenTemp) {
                 this.screen_temp = 6500;
@@ -702,13 +723,14 @@ class BrightnessAndGamma extends Applet.IconApplet {
         } else {
             this.is_running = true;
             this.isInFullscreenMode = false;
-            //~ this.set_applet_icon_name(this.baga_icon + "-on");
             this.on_applet_added_to_panel();
         }
     }
 
     // Override
     on_applet_added_to_panel() {
+        if (this.last_resume_date == undefined)
+            this.last_resume_date = "";
         this._translate_preset_names();
         this.on_shortcut_changed();
         this.on_disable_nightmode_changed();
@@ -717,7 +739,8 @@ class BrightnessAndGamma extends Applet.IconApplet {
         this._check_sunrise_sunset(true);
         this.update_tooltip();
         timeout_add_seconds(5, () => { this._check_fullscreen_mode(); return this.is_running; });
-        timeout_add_seconds(900, () => { this._check_sunrise_sunset(); return this.is_running; });
+        timeout_add_seconds(30, () => { this.detect_resume(); return this.is_running; });
+        timeout_add_seconds(60, () => { this._check_sunrise_sunset(); return this.is_running; });
         Main.layoutManager.connect('monitors-changed', () => { if (this.apply_changing_monitors) this.on_preset_reload_button_clicked(); });
     }
 
@@ -919,20 +942,24 @@ class BrightnessAndGamma extends Applet.IconApplet {
                     this.target_temperature ===  this.screen_temp
                 ) {
                     clearInterval(_interval);
+                    return
                 }
 
-                this.brightness += Math.sign(this.target_brightness - this.brightness);
+                this.brightness = (this.smooth_duration == 0) ? this.target_brightness : this.brightness + Math.sign(this.target_brightness - this.brightness);
 
-                let diff_temp = this.target_temperature - this.screen_temp;
-                //~ global.log("diff_temp: " + diff_temp);
-                if (Math.abs(diff_temp) < 10)
-                    this.screen_temp += Math.sign(diff_temp);
-                else if (Math.abs(diff_temp) < 100)
-                    this.screen_temp += 10 * Math.sign(diff_temp);
-                else if (Math.abs(diff_temp) < 1000)
-                    this.screen_temp += 100 * Math.sign(diff_temp);
-                else
-                    this.screen_temp += 1000 * Math.sign(diff_temp);
+                if (this.smooth_duration === 0) {
+                    this.screen_temp = this.target_temperature;
+                } else {
+                    let diff_temp = this.target_temperature - this.screen_temp;
+                    if (Math.abs(diff_temp) < 10)
+                        this.screen_temp += Math.sign(diff_temp);
+                    else if (Math.abs(diff_temp) < 100)
+                        this.screen_temp += 10 * Math.sign(diff_temp);
+                    else if (Math.abs(diff_temp) < 1000)
+                        this.screen_temp += 100 * Math.sign(diff_temp);
+                    else
+                        this.screen_temp += 1000 * Math.sign(diff_temp);
+                }
 
                 this._needed_updates();
                 if (menuItem) {
@@ -954,12 +981,14 @@ class BrightnessAndGamma extends Applet.IconApplet {
                     this.target_gamma_blue === this.gamma_blue
                 ) {
                     clearInterval(_interval);
+                    return
                 }
 
-                this.brightness += Math.sign(this.target_brightness - this.brightness);
-                this.gamma_red += Math.sign(this.target_gamma_red - this.gamma_red);
-                this.gamma_green += Math.sign(this.target_gamma_green - this.gamma_green);
-                this.gamma_blue += Math.sign(this.target_gamma_blue - this.gamma_blue);
+                this.brightness = (this.smooth_duration == 0) ? this.target_brightness : this.brightness + Math.sign(this.target_brightness - this.brightness);
+                this.gamma_red = (this.smooth_duration == 0) ? this.target_gamma_red : this.gamma_red + Math.sign(this.target_gamma_red - this.gamma_red);
+                this.gamma_green = (this.smooth_duration == 0) ? this.target_gamma_green : this.gamma_green + Math.sign(this.target_gamma_green - this.gamma_green);
+                this.gamma_blue = (this.smooth_duration == 0) ? this.target_gamma_blue : this.gamma_blue + Math.sign(this.target_gamma_blue - this.gamma_blue);
+
 
                 this._needed_updates();
                 if (menuItem) {
@@ -980,9 +1009,7 @@ class BrightnessAndGamma extends Applet.IconApplet {
         for (let i=0; i < new_preset_list.length; i++) {
             let preset = new_preset_list[i];
             let name = preset["name"];
-            //~ global.log("name: " + name + "(" + name.length + ") -> " + _(name));
             if (name.length > 0 && name != _(name)) {
-                //~ global.log("Changing.");
                 new_preset_list[i]["name"] = _(name);
             }
         }
@@ -991,9 +1018,7 @@ class BrightnessAndGamma extends Applet.IconApplet {
         for (let i=0; i < new_preset_list.length; i++) {
             let preset = new_preset_list[i];
             let name = preset["name"];
-            //~ global.log("name: " + name + " -> " + _(name));
             if (name.length > 0 && name != _(name)) {
-                //~ global.log("Changing.");
                 new_preset_list[i]["name"] = _(name);
             }
         }
@@ -1309,7 +1334,6 @@ class BrightnessAndGamma extends Applet.IconApplet {
         let xsct_temp = this.screen_temp;
         let xsct_brightness = Math.min(this.brightness / 100, 1.0);
         Util.spawnCommandLineAsync(`/usr/bin/env sh -c "${this.xsct_name} ${xsct_temp} ${xsct_brightness}"`);
-        //~ Util.spawnCommandLineAsync(`xsct ${xsct_temp} ${xsct_brightness}`);
     }
 
     is_screen_output_valid(output_index) {
@@ -1380,7 +1404,6 @@ class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     is_fullscreen() {
-        //~ global.log("this.panel.monitorIndex: " + this.panel.monitorIndex);
         return global.display.get_monitor_in_fullscreen(this.panel.monitorIndex);
     }
 
@@ -1479,21 +1502,15 @@ class BrightnessAndGamma extends Applet.IconApplet {
 
     _check_sunrise_sunset(starting=false) {
         let d = new Date();
-        let m = d.getMinutes();
-        let h = d.getHours();
-        let fraction = h + m / 60;
-        fraction = Math.round(fraction * 4) / 4;
-        if (starting === true) {
-            if (fraction >= this.sunrise && fraction < this.sunset)
+        let fraction = d.getHours() + d.getMinutes() / 60;
+        let period = (fraction >= this.sunrise && fraction < this.sunset) ? "day" : "night";
+        if (starting === true || period !== this._last_period) {
+            if (period === "day")
                 this._use_first_sunrise_preset();
-            if (fraction >= this.sunset || (fraction >= 0 && fraction < this.sunrise))
-                this._use_first_sunset_preset();
-        } else {
-            if (fraction == this.sunrise)
-                this._use_first_sunrise_preset();
-            if (fraction == this.sunset)
+            else
                 this._use_first_sunset_preset();
         }
+        this._last_period = period;
     }
 
     _use_first_sunrise_preset() {
@@ -1510,20 +1527,24 @@ class BrightnessAndGamma extends Applet.IconApplet {
                             this.target_temperature ===  this.screen_temp
                         ) {
                             clearInterval(_interval);
+                            return
                         }
 
-                        this.brightness += Math.sign(this.target_brightness - this.brightness);
+                        this.brightness = (this.smooth_duration == 0) ? this.target_brightness : this.brightness + Math.sign(this.target_brightness - this.brightness);
 
-                        let diff_temp = this.target_temperature - this.screen_temp;
-                        //~ global.log("diff_temp: " + diff_temp);
-                        if (Math.abs(diff_temp) < 10)
-                            this.screen_temp += Math.sign(diff_temp);
-                        else if (Math.abs(diff_temp) < 100)
-                            this.screen_temp += 10 * Math.sign(diff_temp);
-                        else if (Math.abs(diff_temp) < 1000)
-                            this.screen_temp += 100 * Math.sign(diff_temp);
-                        else
-                            this.screen_temp += 1000 * Math.sign(diff_temp);
+                        if (this.smooth_duration === 0) {
+                            this.screen_temp = this.target_temperature;
+                        } else {
+                            let diff_temp = this.target_temperature - this.screen_temp;
+                            if (Math.abs(diff_temp) < 10)
+                                this.screen_temp += Math.sign(diff_temp);
+                            else if (Math.abs(diff_temp) < 100)
+                                this.screen_temp += 10 * Math.sign(diff_temp);
+                            else if (Math.abs(diff_temp) < 1000)
+                                this.screen_temp += 100 * Math.sign(diff_temp);
+                            else
+                                this.screen_temp += 1000 * Math.sign(diff_temp);
+                        }
 
                         this._needed_updates();
                     }, this.smooth_duration);
@@ -1545,12 +1566,13 @@ class BrightnessAndGamma extends Applet.IconApplet {
                             this.target_gamma_blue === this.gamma_blue
                         ) {
                             clearInterval(_interval);
+                            return
                         }
 
-                        this.brightness += Math.sign(this.target_brightness - this.brightness);
-                        this.gamma_red += Math.sign(this.target_gamma_red - this.gamma_red);
-                        this.gamma_green += Math.sign(this.target_gamma_green - this.gamma_green);
-                        this.gamma_blue += Math.sign(this.target_gamma_blue - this.gamma_blue);
+                        this.brightness = (this.smooth_duration == 0) ? this.target_brightness : this.brightness + Math.sign(this.target_brightness - this.brightness);
+                        this.gamma_red = (this.smooth_duration == 0) ? this.target_gamma_red : this.gamma_red + Math.sign(this.target_gamma_red - this.gamma_red);
+                        this.gamma_green = (this.smooth_duration == 0) ? this.target_gamma_green : this.gamma_green + Math.sign(this.target_gamma_green - this.gamma_green);
+                        this.gamma_blue = (this.smooth_duration == 0) ? this.target_gamma_blue : this.gamma_blue + Math.sign(this.target_gamma_blue - this.gamma_blue);
 
                         this._needed_updates();
                     }, this.smooth_duration);
@@ -1574,20 +1596,24 @@ class BrightnessAndGamma extends Applet.IconApplet {
                             this.target_temperature ===  this.screen_temp
                         ) {
                             clearInterval(_interval);
+                            return
                         }
 
-                        this.brightness += Math.sign(this.target_brightness - this.brightness);
+                        this.brightness = (this.smooth_duration == 0) ? this.target_brightness : this.brightness + Math.sign(this.target_brightness - this.brightness);
 
-                        let diff_temp = this.target_temperature - this.screen_temp;
-                        //~ global.log("diff_temp: " + diff_temp);
-                        if (Math.abs(diff_temp) < 10)
-                            this.screen_temp += Math.sign(diff_temp);
-                        else if (Math.abs(diff_temp) < 100)
-                            this.screen_temp += 10 * Math.sign(diff_temp);
-                        else if (Math.abs(diff_temp) < 1000)
-                            this.screen_temp += 100 * Math.sign(diff_temp);
-                        else
-                            this.screen_temp += 1000 * Math.sign(diff_temp);
+                        if (this.smooth_duration === 0) {
+                            this.screen_temp = this.target_temperature;
+                        } else {
+                            let diff_temp = this.target_temperature - this.screen_temp;
+                            if (Math.abs(diff_temp) < 10)
+                                this.screen_temp += Math.sign(diff_temp);
+                            else if (Math.abs(diff_temp) < 100)
+                                this.screen_temp += 10 * Math.sign(diff_temp);
+                            else if (Math.abs(diff_temp) < 1000)
+                                this.screen_temp += 100 * Math.sign(diff_temp);
+                            else
+                                this.screen_temp += 1000 * Math.sign(diff_temp);
+                        }
 
                         this._needed_updates();
                     }, this.smooth_duration);
@@ -1609,12 +1635,13 @@ class BrightnessAndGamma extends Applet.IconApplet {
                             this.target_gamma_blue === this.gamma_blue
                         ) {
                             clearInterval(_interval);
+                            return
                         }
 
-                        this.brightness += Math.sign(this.target_brightness - this.brightness);
-                        this.gamma_red += Math.sign(this.target_gamma_red - this.gamma_red);
-                        this.gamma_green += Math.sign(this.target_gamma_green - this.gamma_green);
-                        this.gamma_blue += Math.sign(this.target_gamma_blue - this.gamma_blue);
+                        this.brightness = (this.smooth_duration == 0) ? this.target_brightness : this.brightness + Math.sign(this.target_brightness - this.brightness);
+                        this.gamma_red = (this.smooth_duration == 0) ? this.target_gamma_red : this.gamma_red + Math.sign(this.target_gamma_red - this.gamma_red);
+                        this.gamma_green = (this.smooth_duration == 0) ? this.target_gamma_green : this.gamma_green + Math.sign(this.target_gamma_green - this.gamma_green);
+                        this.gamma_blue = (this.smooth_duration == 0) ? this.target_gamma_blue : this.gamma_blue + Math.sign(this.target_gamma_blue - this.gamma_blue);
 
                         this._needed_updates();
                     }, this.smooth_duration);
@@ -1625,6 +1652,7 @@ class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     _needed_updates() {
+        if (this.menu_sliders == null) return;
         this.menu_sliders.update_items_brightness();
         if (this.useScreenTemp) {
             this.menu_sliders.update_items_temperature();
@@ -1708,7 +1736,7 @@ class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     get useScreenTemp() {
-        return this.gamma_or_temp === "temp";
+        return this.gamma_or_temp == "temp";
     }
 };
 

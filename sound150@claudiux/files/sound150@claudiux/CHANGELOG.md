@@ -1,3 +1,30 @@
+### v16.6.0~20261207
+  * Refactor icons (Cinnamon 6.6+).
+  * Translate messages in scripts.
+  * Improvements for Cinnamon 6.8.
+  * Change findProgramInPath script.
+  * Add the "Reverse scrolling effect using Touchpad" option.
+  * Fixes [#9370](https://github.com/linuxmint/cinnamon-spices-applets/issues/9370)
+  * Fixes [#9336](https://github.com/linuxmint/cinnamon-spices-applets/issues/9336)
+
+### v16.5.7~20261111
+  * Ready for Cinnamon 6.8.
+
+### v16.5.6~20261021
+  * Display sound volume, title and artist on a single line.
+  * Definitely fixes [#9143](https://github.com/linuxmint/cinnamon-spices-applets/issues/9143)
+
+### v16.5.5~20261020
+  * Adds ability to display title and artist on a single line.
+  * Fixes [#9143](https://github.com/linuxmint/cinnamon-spices-applets/issues/9143)
+
+### v16.5.4~20261011
+  * Volume tooltip does not stay on screen while the pointer is elsewhere.
+  * Fixes [#9103](https://github.com/linuxmint/cinnamon-spices-applets/issues/9103)
+
+### v16.5.3~20260915
+  * Avoids adding the Applications submenu twice in Cinnamon 6.6 and 6.7.
+
 ### v16.5.2~20260909
   * Keeps popup menu contents inside the menu width.
 

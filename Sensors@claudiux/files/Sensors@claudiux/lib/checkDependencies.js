@@ -2,16 +2,26 @@ const St = imports.gi.St;
 const GLib = imports.gi.GLib; // ++ Needed for starting programs and translations
 const Gio = imports.gi.Gio; // Needed for file infos
 const Extension = imports.ui.extension; // Needed to reload applets
+
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
+
 const MessageTray = imports.ui.messageTray; // ++ Needed for the criticalNotify() function in this script
-//~ const Util = imports.misc.util; // Needed for spawnCommandLine()
-const Util = require("./lib/util"); // Needed for spawnCommandLine()
+var Util = _require("./lib/util");
+var {find_program_in_path} = _require("./lib/findProgramInPath");
 const Main = imports.ui.main; // ++ Needed for notify()
 const Gettext = imports.gettext;
 
-//const Util = require("./lib/util");
-const {
+var {
   UUID,
   HOME_DIR,
+  USER_DATA_DIR,
   APPLET_DIR,
   SCRIPTS_DIR,
   ICONS_DIR,
@@ -22,23 +32,41 @@ const {
   QUICK,
   log,
   logError
-} = require("./lib/constants");
+} = _require("./lib/constants");
 
-const {to_string} = require("./lib/to-string");
+var {to_string} = _require("./lib/to-string");
+
+var Paths = {};
+var Programs = ["yay", "dnf", "zypper", "apturl", "pkexec", "pkcon", "pkgcli", "gnome-terminal", "tilix", "konsole", "guake", "qterminal", "terminator", "uxterm", "xterm"];
+for (let p of Programs) Paths[`${p}`] = null;
+
+var populate_Paths = async function() {
+  for (let program of Programs) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2))
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
 
 
 // --- To adapt to the applet --- //
 /**
  * UUDI is the Universal Unique IDentifier of the applet using this dependencies management.
  */
-//const UUID = "Sensors@claudiux";
+//var UUID = "Sensors@claudiux";
 
 /**
  * NEEDS_FONTS_SYMBOLA must be set to true when the 'symbola' fonts are needed by the applet.
  * Once NEEDS_FONTS_SYMBOLA is set to true, it is not necessary to specify in DEPENDENCIES
  * which package must be installed to obtain the 'symbola' fonts.
  */
-const NEEDS_FONTS_SYMBOLA = true;
+var NEEDS_FONTS_SYMBOLA = true;
 
 /**
  * DEPENDENCIES for each type of distro.
@@ -49,12 +77,13 @@ const NEEDS_FONTS_SYMBOLA = true;
  * ["executable", "path_to_a_file", "package_name"]
  * where:
  *  - 'executable' is the name of an executable included in the package; it may be empty (when the package is a library).
+ * It may also be a list of interchangeable executables, any one of which is enough.
  *  - 'path_to_a_file' is the full path to a file included in the package; it may be empty if 'executable' is not empty.
  *  - 'package_name' is the name of the package to install when the executable and the file are not present.
  *
  * Example: To install the executable 'sox' and the library 'libsox-fmt-mp3.so', we need to install two packages in
  * Debian and derivatives distros (default) and only one package (named sox) in Arch and Fedora distros.
-const DEPENDENCIES = {
+var DEPENDENCIES = {
   "default": [
     ["sox", "/usr/bin/sox",  "sox"],
     ["", "/usr/share/doc/libsox-fmt-mp3/copyright", "libsox-fmt-mp3"]
@@ -84,39 +113,40 @@ var DEPENDENCIES = {
   "default": [
     ["sensors", "/usr/bin/sensors",  "lm-sensors"],
     ["xsensors", "/usr/bin/xsensors", "xsensors"],
-    //~ ["hddtemp", "/usr/sbin/hddtemp", "hddtemp"],
+    [["xenity", "zenity", "yad"], "/usr/bin/xenity", "xenity"],
     ["smartctl", "/usr/sbin/smartctl", "smartmontools"],
     ["", "/usr/share/doc/fonts-noto-core/copyright", "fonts-noto-core"]
   ],
   "arch": [
     ["sensors", "/usr/bin/sensors",  "lm_sensors"],
     ["xsensors", "/usr/bin/xsensors", "xsensors"],
-    //~ ["hddtemp", "/usr/bin/hddtemp", "hddtemp"],
+    [["xenity", "zenity", "yad"], "/usr/bin/xenity", "xenity"],
     ["smartctl", "/usr/bin/smartctl", "smartmontools"]
   ],
   "debian": [
     ["sensors", "/usr/bin/sensors",  "lm-sensors"],
     ["xsensors", "/usr/bin/xsensors", "xsensors"],
-    //~ ["hddtemp", "/usr/sbin/hddtemp", "hddtemp"],
     ["smartctl", "/usr/sbin/smartctl", "smartmontools"],
+    [["xenity", "zenity", "yad"], "/usr/bin/xenity", "xenity"],
     ["", "/usr/share/doc/fonts-noto-core/copyright", "fonts-noto-core"]
   ],
   "devuan": [
     ["sensors", "/usr/bin/sensors",  "lm-sensors"],
     ["xsensors", "/usr/bin/xsensors", "xsensors"],
-    //~ ["hddtemp", "/usr/sbin/hddtemp", "hddtemp"],
+    [["xenity", "zenity", "yad"], "/usr/bin/yad", "yad"],
     ["smartctl", "/usr/sbin/smartctl", "smartmontools"],
     ["", "/usr/share/doc/fonts-noto-core/copyright", "fonts-noto-core"]
   ],
   "fedora": [
     ["sensors", "/usr/bin/sensors",  "lm_sensors"],
     ["xsensors", "/usr/bin/xsensors", "xsensors"],
-    //~ ["hddtemp", "/usr/sbin/hddtemp", "hddtemp"],
+    [["xenity", "zenity", "yad"], "/usr/bin/yad", "yad"],
     ["smartctl", "/usr/sbin/smartctl", "smartmontools"],
     ["", "/usr/share/fontconfig/conf.avail/66-google-noto-sans-bamum.conf", "google-noto-sans-bamum-fonts"]
   ],
   "openSUSE": [
     ["sensors", "/usr/bin/sensors",  "sensors"],
+    [["xenity", "zenity", "yad"], "/usr/bin/yad", "yad"],
     ["smartctl", "/usr/sbin/smartctl", "smartmontools"]
   ],
   "gentoo": []
@@ -132,17 +162,9 @@ if (NEEDS_FONTS_SYMBOLA) {
   DEPENDENCIES["openSUSE"].push(["", "/usr/share/fonts/truetype/Symbola.ttf", "gdouros-symbola-fonts"]);
 }
 
-//~ const _ = function(str) {
-  //~ let translation = Gettext.gettext(str);
-  //~ if (translation !== str) {
-    //~ return translation;
-  //~ }
-  //~ return Gettext.dgettext(UUID, str);
-//~ }
-
-const UPDATE = {
+var UPDATE = {
   "default": "sudo apt-get update",
-  "arch": "sudo pacman -Syu",
+  "arch": Paths["yay"] != null ? "yay -Syu" : "sudo pacman -Syu",
   "debian": "apt-get update",
   "devuan": "apt-get update",
   "fedora": "sudo dnf update",
@@ -150,9 +172,9 @@ const UPDATE = {
   "gentoo": ""
 }
 
-const INSTALL = {
+var INSTALL = {
   "default": "sudo apt-get install",
-  "arch": "sudo pacman -S",
+  "arch": Paths["yay"] != null ? "yay -S" : "sudo pacman -S",
   "debian": "apt-get install",
   "devuan": "apt-get install",
   "fedora": "sudo dnf install",
@@ -160,9 +182,7 @@ const INSTALL = {
   "gentoo": ""
 }
 
-//const HOME_DIR = GLib.get_home_dir();
-
-const DISTRO = function() {
+var DISTRO = function() {
   let osRelease = to_string(GLib.file_get_contents("/usr/lib/os-release")[1]);
   let lines = osRelease.split("\n");
   var distro = "";
@@ -204,7 +224,7 @@ function get_terminal() {
   var _terminals = ["gnome-terminal", "tilix", "konsole", "guake", "qterminal", "terminator", "uxterm", "xterm"];
   var t;
   for (t=0; t < _terminals.length ; ++t) {
-    if (GLib.find_program_in_path(_terminals[t])) {
+    if (Paths[_terminals[t]] != null) {
       term_found = _terminals[t];
       break
     }
@@ -215,35 +235,27 @@ function get_terminal() {
 function get_default_terminal() {
   let _SETTINGS_SCHEMA='org.cinnamon.desktop.default-applications.terminal';
   let _SETTINGS_KEY1 = 'exec'; // Ex: 'gnome-terminal'
-  //let _SETTINGS_KEY2 = 'exec-arg'; // Ex: '-x'
   let _interface_settings = new Gio.Settings({ schema_id: _SETTINGS_SCHEMA });
   let ret1 = _interface_settings.get_string(_SETTINGS_KEY1);
-  //let ret2 = _interface_settings.get_string(_SETTINGS_KEY2);
   if (ret1 == null) {
     ret1 = get_terminal();
-    //ret2 = '-e';
   }
-  //return [ret1, ret2];
   return "" + ret1;
 } // End of get_default_terminal
 
 function get_default_terminal_separator() {
   let _SETTINGS_SCHEMA='org.cinnamon.desktop.default-applications.terminal';
-  //~ let _SETTINGS_KEY1 = 'exec'; // Ex: 'gnome-terminal'
   let _SETTINGS_KEY2 = 'exec-arg'; // Ex: '-x'
   let _interface_settings = new Gio.Settings({ schema_id: _SETTINGS_SCHEMA });
-  //~ let ret1 = _interface_settings.get_string(_SETTINGS_KEY1);
   let ret2 = _interface_settings.get_string(_SETTINGS_KEY2);
   if (ret2 == null) {
-    //~ ret1 = get_terminal();
     ret2 = '-e';
   }
-  //return [ret1, ret2];
   return " " + ret2 + " ";
 } // End of get_default_terminal_separator
 
 function isFedora() {
-  return GLib.find_program_in_path("dnf")
+  return Paths["dnf"] != null
 } // End of isFedora
 
 function isArchLinux() {
@@ -255,26 +267,28 @@ function isDebian() {
 } // End of isDebian
 
 function isOpenSUSE() {
-  return GLib.find_program_in_path("zypper")
-}
+  return Paths["zypper"] != null
+} // End of isOpenSUSE
 
 function isGentoo() {
   return Gio.file_new_for_path("/etc/gentoo-release").query_exists(null)
-} // End of isArchLinux
+} // End of isGentoo
+
+function is_apturl_present() {
+  return Paths["apturl"] != null
+} // End of is_apturl_present
 
 
 function is_pkexec_present() {
-  return (GLib.find_program_in_path("pkexec") != null)
+  return Paths["pkexec"] != null
 } // End of is_pkexec_present
 
 function is_pkcon_present() {
-  //~ return GLib.find_program_in_path("apturl")
-  return (GLib.find_program_in_path("pkcon") != null && GLib.find_program_in_path("pkexec") != null)
+  return (Paths["pkcon"] != null && Paths["pkexec"] != null)
 } // End of is_pkcon_present
 
 function is_pkgcli_present() {
-  //~ return GLib.find_program_in_path("apturl")
-  return (GLib.find_program_in_path("pkgcli") != null && GLib.find_program_in_path("pkexec") != null)
+  return (Paths["pkgcli"] != null && Paths["pkexec"] != null)
 } // End of is_pkgcli_present
 
 function get_distro() {
@@ -302,23 +316,19 @@ function get_distro() {
   }
 } // End of get_distro
 
-function get_pkg_to_install() {
+async function get_pkg_to_install() {
   let distro = get_distro();
-  var pkgs = [];
-  for (let d of DEPENDENCIES[distro]) {
-    let isInstalled = false;
-    if (d[0] != "" && GLib.find_program_in_path(d[0])) {
-      isInstalled = true;
-    } else {
-      if (d[1] != "" && Gio.file_new_for_path(d[1]).query_exists(null)) {
-        isInstalled = true;
-      }
+  let missing = await Promise.all(DEPENDENCIES[distro].map(async (d) => {
+    let executables = Array.isArray(d[0]) ? d[0] : [d[0]];
+    for (let e of executables) {
+      if (e.length > 0 && await find_program_in_path(e))
+        return null;
     }
-    if (isInstalled === false) {
-      pkgs.push(d[2])
-    }
-  }
-  return pkgs
+    if (d[1].length > 0 && Gio.file_new_for_path(d[1]).query_exists(null))
+      return null;
+    return d[2];
+  }));
+  return missing.filter((pkg) => pkg !== null);
 } // End of get_pkg_to_install
 
 function Dependencies() {
@@ -327,17 +337,21 @@ function Dependencies() {
 
 Dependencies.prototype = {
   _init: function() {
-    this.depAreMet = this.are_dependencies_installed();
+    this.depAreMet = false;
     this.alertNotif = null;
-    this.check_dependencies();
+    this._firstCheck = this.are_dependencies_installed().then((met) => {
+      this.depAreMet = met;
+      return this.check_dependencies();
+    }).then(() => this.depAreMet);
   },
 
+  // Returns a Promise resolved with true when all dependencies were installed at the first check.
   areDepMet: function() {
-    return this.depAreMet;
+    return this._firstCheck;
   },
 
-  are_dependencies_installed: function() {
-    let pkgs = get_pkg_to_install();
+  are_dependencies_installed: async function() {
+    let pkgs = await get_pkg_to_install();
 
     if (!NEEDS_FONTS_SYMBOLA)
       return (pkgs.length == 0);
@@ -348,9 +362,9 @@ Dependencies.prototype = {
       Gio.file_new_for_path("/usr/share/fonts/gdouros-symbola/Symbola.ttf").query_exists(null) ||
       Gio.file_new_for_path("/usr/share/fonts/truetype/Symbola.ttf").query_exists(null) ||
       Gio.file_new_for_path("/usr/share/fonts/ttf-ancient-fonts/Symbola_hint.ttf").query_exists(null) ||
-      Gio.file_new_for_path("%s/.local/share/fonts/Symbola_Hinted.ttf".format(HOME_DIR)).query_exists(null) ||
-      Gio.file_new_for_path("%s/.local/share/fonts/Symbola.ttf".format(HOME_DIR)).query_exists(null) ||
-      Gio.file_new_for_path("%s/.local/share/fonts/Symbola.otf".format(HOME_DIR)).query_exists(null)
+      Gio.file_new_for_path("%s/fonts/Symbola_Hinted.ttf".format(USER_DATA_DIR)).query_exists(null) ||
+      Gio.file_new_for_path("%s/fonts/Symbola.ttf".format(USER_DATA_DIR)).query_exists(null) ||
+      Gio.file_new_for_path("%s/fonts/Symbola.otf".format(USER_DATA_DIR)).query_exists(null)
     )
     if (!_fonts_installed && (isArchLinux() || isGentoo())) {
       Util.spawnCommandLineAsync("/bin/sh -c \"%s/install_symbola_on_Arch.sh\"".format(SCRIPTS_DIR), null, null);
@@ -360,8 +374,10 @@ Dependencies.prototype = {
     return (pkgs.length == 0 && _fonts_installed);
   }, // End of are_dependencies_installed
 
-  check_dependencies: function() {
-    if (!this.depAreMet && this.are_dependencies_installed()) {
+  check_dependencies: async function() {
+    await populate_Paths();
+    let installed = await this.are_dependencies_installed();
+    if (!this.depAreMet && installed) {
       // At this time, the user just finished to install all dependencies.
       this.depAreMet=true;
       try {
@@ -378,7 +394,7 @@ Dependencies.prototype = {
 
       // Reload this applet with dependencies installed
       Extension.reloadExtension(UUID, Extension.Type.APPLET);
-    } else if (!this.are_dependencies_installed() && this.alertNotif === null) {
+    } else if (!installed && this.alertNotif === null) {
       let icon = new St.Icon({
         icon_name: 'error',
         icon_type: St.IconType.FULLCOLOR,
@@ -387,38 +403,28 @@ Dependencies.prototype = {
       let terminal = get_default_terminal();
       let separator = get_default_terminal_separator();
       // apturl is it present?
+      let _is_apturl_present = is_apturl_present();
       let _is_pkcon_present = is_pkcon_present();
       let _is_pkgcli_present = is_pkgcli_present();
+      let _is_pkexec_present = is_pkexec_present();
       // Detects the distrib in use and make adapted message and notification:
       let _isFedora = isFedora();
       let _isArchlinux = isArchLinux();
       let _isDebian = isDebian();
       let _isOpenSUSE = isOpenSUSE();
-      //let _apt_update = _isFedora ? "sudo dnf update" : _isArchlinux ? "" : _isDebian ? "apt update" : "sudo apt update";
       let distro = get_distro();
       let _apt_update = UPDATE[distro];
       let _install = INSTALL[distro];
-      let _pkg_to_install = get_pkg_to_install();
+      let _pkg_to_install = await get_pkg_to_install();
       let _and = " \\\\&\\\\& ";
       if (_apt_update.length === 0)
         _and = "";
       let _apt_install = "%s %s".format(_install, _pkg_to_install.join(" "));
-      //var _apt_install = _isFedora ? "sudo dnf install libnotify gdouros-symbola-fonts" : _isArchlinux ? "sudo pacman -Syu libnotify" : _isDebian ? "apt install libnotify-bin fonts-symbola" : "sudo apt install libnotify-bin fonts-symbola";
       let criticalMessagePart1 = _("You appear to be missing some of the programs required for this applet to have all its features.");
-      //~ let criticalMessage = _is_pkcon_present ? criticalMessagePart1 : criticalMessagePart1+"\n\n"+_("Please install these packages:")+"\n "+ _pkg_to_install.join(" ") +"\n\n";
       let criticalMessage = criticalMessagePart1+"\n\n" + _("Please install these packages:") +" "+ _pkg_to_install.join(" ") +"\n\n";
-      //~ this.alertNotif = criticalNotify(_("Some dependencies are not installed!"), criticalMessage, icon);
 
       if (!_is_pkcon_present && !_is_pkgcli_present) {
         this.alertNotif = criticalNotify(_("Some dependencies are not installed!"), criticalMessage, icon);
-        //~ if (terminal != "") {
-          //~ // TRANSLATORS: The next messages should not be translated.
-          //~ if (_isDebian === true) {
-            //~ GLib.spawn_command_line_async(terminal + " -e 'sh -c \"echo Spices Update message: Some packages needed!; echo To complete the installation, please become root with su then execute the command: ; echo "+ _apt_update + _and + _apt_install + "; sleep 1; exec bash\"'");
-          //~ } else {
-            //~ GLib.spawn_command_line_async(terminal + " -e 'sh -c \"echo Spices Update message: Some packages needed!; echo To complete the installation, please enter and execute the command: ; echo "+ _apt_update + _and + _apt_install + "; sleep 1; exec bash\"'");
-          //~ }
-        //~ }
       } else if (_is_pkcon_present) {
         this.alertNotif = criticalNotify(_("Some dependencies are not installed!"), criticalMessage, icon,
           [
@@ -426,7 +432,6 @@ Dependencies.prototype = {
             () => { Util.spawnCommandLineAsync(terminal + separator + "pkexec pkcon -y install %s".format(_pkg_to_install.join(" "))) }
           ]
         );
-        //~ Util.spawnCommandLine("apturl apt:%s".format(_pkg_to_install.join(",")));
 
       } else { //_is_pkgcli_present is true:
         this.alertNotif = criticalNotify(_("Some dependencies are not installed!"), criticalMessage, icon,
@@ -443,7 +448,9 @@ Dependencies.prototype = {
 
 } // End of Dependencies.prototype
 
-module.exports = {
-  Dependencies,
-  criticalNotify
+if (!Extension.getCurrentExtension) {
+  module.exports = {
+    Dependencies,
+    criticalNotify
+  }
 }

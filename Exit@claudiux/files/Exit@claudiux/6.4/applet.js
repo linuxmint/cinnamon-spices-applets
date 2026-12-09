@@ -43,6 +43,8 @@ const SCRIPTS_DIR = GLib.get_home_dir()+"/.local/share/cinnamon/applets/"+UUID+"
 const CANSHUTDOWN_SCRIPT = SCRIPTS_DIR+"/can-shutdown.sh";
 const UNBLOCK_SCRIPT = SCRIPTS_DIR+"/unblock.sh";
 
+var RTL = St.Widget.get_default_direction() == St.TextDirection.RTL;
+
 // l10n/translation support
 function _(str) {
     Gettext.bindtextdomain(UUID, GLib.get_home_dir() + "/.local/share/locale");
@@ -59,6 +61,16 @@ function _(str) {
         return _str;
     // If the text was not found locally then try with system-wide translations:
     return Gettext.gettext(str);
+}
+const sound_gsettings = Gio.Settings.new("org.cinnamon.sounds");
+function play_logout_sound() {
+    const sound_logout_enabled = sound_gsettings.get_boolean("logout-enabled");
+    const sound_logout_file = sound_gsettings.get_string("logout-file");
+    if (sound_logout_enabled && sound_logout_file.length > 0) {
+        try {
+            Util.spawnCommandLine("play " + sound_logout_file);
+        } catch(e) { global.logError("Please install 'sox'.")}
+    }
 }
 
 try {
@@ -105,7 +117,9 @@ var ExitPopupMenu = class ExitPopupMenu extends Applet.AppletPopupMenu {
         let mkShutdownLC = mkShutdown.toLowerCase();
 
 
-        if (this.applet.showHibernate && (ks === Clutter[`KEY_${mkHibernate}`] || ks === Clutter[`KEY_${mkHibernateLC}`])) {
+        if (this.applet.showHibernate &&
+            (ks === Clutter[`KEY_${mkHibernate}`] || ks === Clutter[`KEY_${mkHibernateLC}`]))
+        {
             this.close(true);
             if (this.applet.hibernateNeedsSudo) {
                 Util.spawnCommandLineAsync("pkexec sudo systemctl hibernate")
@@ -124,19 +138,39 @@ var ExitPopupMenu = class ExitPopupMenu extends Applet.AppletPopupMenu {
             }
             return true;
         }
-        if (this.applet.showPowerOff && (ks === Clutter[`KEY_${mkShutdown}`] || ks === Clutter[`KEY_${mkShutdownLC}`])) {
+        if (this.applet.showPowerOff &&
+            (ks === Clutter[`KEY_${mkShutdown}`] || ks === Clutter[`KEY_${mkShutdownLC}`]))
+        {
             this.close(true);
-            Util.spawnCommandLineAsync("systemctl poweroff");
+            //~ Main.soundManager.play('logout'); // Doesn't work.
+            play_logout_sound();
+            let _to = setTimeout(() => {
+                Util.clearTimeout(_to);
+                Util.spawn_async(["systemctl", "poweroff"]);
+            }, 2000);
             return true;
         }
-        if (this.applet.showRestart && (ks === Clutter[`KEY_${mkRestart}`] || ks === Clutter[`KEY_${mkRestartLC}`])) {
+        if (
+            this.applet.showRestart &&
+            (ks === Clutter[`KEY_${mkRestart}`] || ks === Clutter[`KEY_${mkRestartLC}`]))
+        {
             this.close(true);
-            Util.spawnCommandLineAsync("systemctl reboot");
+            play_logout_sound();
+            let _to = setTimeout(() => {
+                Util.clearTimeout(_to);
+                Util.spawn_async(["systemctl", "reboot"]);
+            }, 2000);
             return true;
         }
-        if (this.applet.showSuspend && (ks === Clutter[`KEY_${mkSuspend}`] || ks === Clutter[`KEY_${mkSuspendLC}`])) {
+        if (this.applet.showSuspend &&
+            (ks === Clutter[`KEY_${mkSuspend}`] || ks === Clutter[`KEY_${mkSuspendLC}`]))
+        {
             this.close(true);
-            Util.spawnCommandLineAsync("systemctl suspend");
+            play_logout_sound();
+            let _to = setTimeout(() => {
+                Util.clearTimeout(_to);
+                Util.spawn_async(["systemctl", "suspend"]);
+            }, 2000);
             return true;
         }
 
@@ -162,7 +196,8 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
         this._screenSaverProxy = new ScreenSaver.ScreenSaverProxy();
         this.screensaver_inhibitor = new ScreensaverInhibitor.ScreensaverInhibitor(this);
 
-        this.set_applet_icon_symbolic_name("system-shutdown");
+        //~ this.set_applet_icon_symbolic_name("system-shutdown");
+        this.set_applet_icon_symbolic_name("xsi-shutdown-symbolic");
         this.set_applet_tooltip(_(metadata.name));
 
         this.allMonitors = [];
@@ -203,6 +238,16 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
 
     get_user_settings() {
         this.s = new AppletSettings(this, UUID, this.instanceId);
+        this.s.bind("sepRestartCinnamon", "sepRestartCinnamon");
+        this.s.bind("sepScreenOnOff", "sepScreenOnOff");
+        this.s.bind("sepScreenOnOffLock", "sepScreenOnOffLock");
+        this.s.bind("sepLockScreen", "sepLockScreen");
+        this.s.bind("sepSwitchUser", "sepSwitchUser");
+        this.s.bind("sepLogOut", "sepLogOut");
+        this.s.bind("sepSuspend", "sepSuspend");
+        this.s.bind("sepHibernate", "sepHibernate");
+        this.s.bind("sepRestart", "sepRestart");
+        this.s.bind("sepPowerOff", "sepPowerOff");
         this.s.bind("displayLockScreenSetting", "displayLockScreenSetting");
         this.s.bind("displaySwitchUserSetting", "displaySwitchUserSetting");
         this.s.bind("displayLogoutSetting", "displayLogoutSetting");
@@ -264,22 +309,20 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
         if (this.screenOffUsesXset) {
             Util.spawnCommandLine(SCRIPTS_DIR + "/mice.sh enable");
             Util.spawnCommandLine('xset dpms force on');
-        } else {
-            //~ if (this.brightness && this.activeMonitor) {
-                //~ Util.spawnCommandLineAsync(`xrandr --output ${this.activeMonitor} --brightness ${this.brightness}`);
-            //~ }
-            if (this.allMonitors.length > 0 && this.allBrightness.length > 0) {
-                for (let i in this.allMonitors) {
-                    let [activeMonitor, brightness] = [this.allMonitors[i], this.allBrightness[i]];
-                    Util.spawnCommandLineAsync(`xrandr --output ${activeMonitor} --brightness ${brightness}`);
-                }
+        }
+        if (this.allMonitors.length > 0 && this.allBrightness.length > 0) {
+            for (let i in this.allMonitors) {
+                let [activeMonitor, brightness] = [this.allMonitors[i], this.allBrightness[i]];
+                Util.spawn_async([`xrandr`, `--output`, `${activeMonitor}`, `--brightness`, `${brightness}`]);
             }
         }
         this.screenStatus = "on";
 
         if (this.locking === true) {
-            Util.spawnCommandLineAsync("cinnamon-screensaver-command -a -l");
+            Util.spawn_async(["cinnamon-screensaver-command", "--activate", "--lock"]);
             this.locking = false;
+        } else {
+            Util.spawn_async(["cinnamon-screensaver-command", "--deactivate"]);
         }
     }
 
@@ -292,14 +335,33 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
         [this.mouseX, this.mouseY, ] = global.get_pointer();
         this.mouseMovesId = timeout_add_seconds(this.mouseDeactivationDuration, () => { this._checkMouseMoves(); return this.mouseMovesId != null; });
         if (this.screenOffUsesXset) {
+            Util.spawnCommandLineAsyncIO(SCRIPTS_DIR + "/get-monitors-info.sh", (stdout, stderr, exitCode) => {
+                if (exitCode === 0) {
+                    this.allMonitors = [];
+                    this.allBrightness = [];
+                    let couples = stdout.split(" ");
+                    for (let couple of couples) {
+                        let [activeMonitor, brightness] = couple.split(",");
+                        this.allMonitors.push(activeMonitor);
+                        this.allBrightness.push(brightness);
+                    }
+                }
+            });
             // Using xset (hardware method)
             let duration = Math.trunc(1000 * this.mouseDeactivationDuration);
-            Util.spawnCommandLine(SCRIPTS_DIR + "/mice.sh disable");
-            Util.spawnCommandLine('xset dpms force off');
+            //~ Util.spawnCommandLine(SCRIPTS_DIR + "/mice.sh disable");
+            Util.spawn_async([SCRIPTS_DIR + "/mice.sh", "disable"]);
+            //~ Util.spawnCommandLine('xset dpms force off');
+            let _si = setInterval(() => {
+                Util.spawn_async(["xset", "dpms", "force", "off"]);
+                if (this.screenStatus === "on") clearInterval(_si);
+            }, 3000);
+            Util.spawn_async(["xset", "dpms", "force", "off"]);
             let _to = setTimeout(
                 () => {
                     clearTimeout(_to);
-                    Util.spawnCommandLine(SCRIPTS_DIR + "/mice.sh enable");
+                    //~ Util.spawnCommandLine(SCRIPTS_DIR + "/mice.sh enable");
+                    Util.spawn_async([SCRIPTS_DIR + "/mice.sh", "enable"]);
                 },
                 duration
             );
@@ -368,14 +430,15 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                 });
                 this.menu.addMenuItem(item);
 
-                this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+                if (this.sepRestartCinnamon) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             }
 
             if (this.showScreenOff) {
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off"), "preferences-desktop-screensaver-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off"), "preferences-desktop-screensaver-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off"), "xsi-screensaver-symbolic", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off") + "\n" + this.kbWakeUpMonitor.split("::")[0], "preferences-desktop-screensaver-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off") + "\n" + this.kbWakeUpMonitor.split("::")[0], "xsi-screensaver-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     if (this.screenStatus == undefined || this.screenStatus == "on")
@@ -384,11 +447,14 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                         this.screenOn();
                 });
                 this.menu.addMenuItem(item);
+                if (this.sepScreenOnOff) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature"), "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature"), "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature"), "xsi-dialog-password-symbolic", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature") + "\n" + this.kbWakeUpMonitorWithLock.split("::")[0], "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature") + "\n" + this.kbWakeUpMonitorWithLock.split("::")[0], "gnome-lockscreen-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Screen On/Off with Lock feature") + "\n" + this.kbWakeUpMonitorWithLock.split("::")[0], "xsi-dialog-password-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     if (this.screenStatus == undefined || this.screenStatus == "on")
@@ -397,10 +463,12 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                         this.screenOn();
                 });
                 this.menu.addMenuItem(item);
+                if (this.sepScreenOnOffLock) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             }
 
             if (allow_lock_screen && this.showLockscreen) {
-                item = new PopupMenu.PopupIconMenuItem(_("Lock Screen"), "system-lock-screen-symbolic", St.IconType.SYMBOLIC);
+                //~ item = new PopupMenu.PopupIconMenuItem(_("Lock Screen"), "system-lock-screen-symbolic", St.IconType.SYMBOLIC);
+                item = new PopupMenu.PopupIconMenuItem(_("Lock Screen"), "xsi-lock-screen-symbolic", St.IconType.SYMBOLIC);
                 item.connect('activate', () => {
                     let screensaver_settings = new Gio.Settings({ schema_id: "org.cinnamon.desktop.screensaver" });
                     let screensaver_dialog = Gio.file_new_for_path("/usr/bin/cinnamon-screensaver-command");
@@ -418,45 +486,45 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                     }
                 });
                 this.menu.addMenuItem(item);
-            }
-
-            if (this.showScreenOff || (allow_lock_screen && this.showLockscreen)) {
-                this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+                if (this.sepLockScreen) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             }
 
             if (allow_switch_user && this.showSwitchUser) {
                 if (this.can_shutdown) {
                     if (GLib.getenv("XDG_SEAT_PATH")) {
                         // LightDM
-                        item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        //~ item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "xsi-switch-user-symbolic", St.IconType.SYMBOLIC);
                         item.connect('activate', () => {
                             this.menu.close();
                             Util.spawnCommandLine(UNBLOCK_SCRIPT);
                             launcher.spawnv(["cinnamon-screensaver-command", "--lock"]);
                             launcher.spawnv(["dm-tool", "switch-to-greeter"]);
                         });
-                        this.menu.addMenuItem(item);
                     }
                     else if (GLib.file_test("/usr/bin/mdmflexiserver", GLib.FileTest.EXISTS)) {
                         // MDM
-                        item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        //~ item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        if (RTL === true)
+                            item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "xsi-switch-user-symbolic-rtl", St.IconType.SYMBOLIC);
+                        else
+                            item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "xsi-switch-user-symbolic", St.IconType.SYMBOLIC);
                         item.connect('activate', () => {
                             this.menu.close();
                             Util.spawnCommandLine(UNBLOCK_SCRIPT);
                             launcher.spawnv(["mdmflexiserver"]);
                         });
-                        this.menu.addMenuItem(item);
                     }
                     else if (GLib.file_test("/usr/bin/gdmflexiserver", GLib.FileTest.EXISTS)) {
                         // GDM
-                        item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        //~ item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "system-switch-user-symbolic", St.IconType.SYMBOLIC);
+                        item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "xsi-switch-user-symbolic", St.IconType.SYMBOLIC);
                         item.connect('activate', () => {
                             this.menu.close();
                             Util.spawnCommandLine(UNBLOCK_SCRIPT);
                             launcher.spawnv(["cinnamon-screensaver-command", "--lock"]);
                             launcher.spawnv(["gdmflexiserver"]);
                         });
-                        this.menu.addMenuItem(item);
                     }
                 } else {
                     item = new PopupMenu.PopupIconMenuItem(_("Switch User"), "action-unavailable-symbolic", St.IconType.SYMBOLIC);
@@ -464,8 +532,9 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                         this.menu.close();
                         launcher.spawnv(["notify-send", "--icon=mintupdate-installing", _("Performing automatic updates"), _("Please wait")]);
                     });
-                    this.menu.addMenuItem(item);
                 }
+                this.menu.addMenuItem(item);
+                if (this.sepSwitchUser) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             }
         } else { // Wayland session:
             this.displayRestartCinnamonSetting = false;
@@ -475,7 +544,11 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
 
         if (allow_log_out && this.showLogout) {
             if (this.can_shutdown) {
-                item = new PopupMenu.PopupIconMenuItem(_("Log Out"), "system-log-out-symbolic", St.IconType.SYMBOLIC);
+                //~ item = new PopupMenu.PopupIconMenuItem(_("Log Out"), "system-log-out-symbolic", St.IconType.SYMBOLIC);
+                if (RTL === true)
+                    item = new PopupMenu.PopupIconMenuItem(_("Log Out"), "xsi-log-out-symbolic-rtl", St.IconType.SYMBOLIC);
+                else
+                    item = new PopupMenu.PopupIconMenuItem(_("Log Out"), "xsi-log-out-symbolic", St.IconType.SYMBOLIC);
                 item.connect('activate', () => {
                     this.menu.close();
                     Util.spawnCommandLine(UNBLOCK_SCRIPT);
@@ -484,51 +557,54 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                     this.menu.close();
                     restartCinnamon(false);
                 });
-                this.menu.addMenuItem(item);
             } else {
                 item = new PopupMenu.PopupIconMenuItem(_("Log Out"), "action-unavailable-symbolic", St.IconType.SYMBOLIC);
                 item.connect('activate', () => {
                     this.menu.close();
                     launcher.spawnv(["notify-send", "--icon=mintupdate-installing", _("Performing automatic updates"), _("Please wait")]);
                 });
-                this.menu.addMenuItem(item);
             }
+            this.menu.addMenuItem(item);
+            if (this.sepLogOut) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         }
-
-        if (allow_log_out || allow_lock_screen || allow_switch_user)
-            this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         if (this.showSuspend) {
             if (this.can_shutdown) {
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Suspend"), "system-suspend", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Suspend"), "system-suspend", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Suspend"), "weather-clear-night-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Suspend"), "xsi-weather-clear-night-symbolic", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Suspend") + "   [" + this.mkSuspend + "]", "system-suspend", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Suspend") + "   [" + this.mkSuspend + "]", "system-suspend", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Suspend") + "   [" + this.mkSuspend + "]", "weather-clear-night-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Suspend") + "   [" + this.mkSuspend + "]", "xsi-weather-clear-night-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     this.menu.close();
                     Util.spawnCommandLine(UNBLOCK_SCRIPT);
                     if (this.lockOnSuspend)
-                        launcher.spawnv(["cinnamon-screensaver-command", "-l"]);
+                        launcher.spawnv(["cinnamon-screensaver-command", "--lock"]);
                     launcher.spawnv(["systemctl", "suspend"]);
                 });
-                this.menu.addMenuItem(item);
             } else {
                 item = new PopupMenu.PopupIconMenuItem(_("Suspend"), "action-unavailable-symbolic", St.IconType.SYMBOLIC);
                 item.connect('activate', () => {
                     this.menu.close();
                     launcher.spawnv(["notify-send", "--icon=mintupdate-installing", _("Performing automatic updates"), _("Please wait")]);
                 });
-                this.menu.addMenuItem(item);
             }
+            this.menu.addMenuItem(item);
+            if (this.sepSuspend) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         }
 
         if (this.showHibernate) {
             if (this.can_shutdown) {
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Hibernate"), "system-suspend-hibernate", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Hibernate"), "system-suspend-hibernate", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Hibernate"), "exit-system-hibernate", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Hibernate") + "   [" + this.mkHibernate + "]", "system-suspend-hibernate", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Hibernate") + "   [" + this.mkHibernate + "]", "system-suspend-hibernate", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Hibernate") + "   [" + this.mkHibernate + "]", "exit-system-hibernate", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     this.menu.close();
@@ -548,64 +624,75 @@ var ExitApplet = class ExitApplet extends Applet.IconApplet {
                         });
                     }
                 });
-                this.menu.addMenuItem(item);
             } else {
                 item = new PopupMenu.PopupIconMenuItem(_("Hibernate"), "action-unavailable-symbolic", St.IconType.SYMBOLIC);
                 item.connect('activate', () => {
                     this.menu.close();
                     launcher.spawnv(["notify-send", "--icon=mintupdate-installing", _("Performing automatic updates"), _("Please wait")]);
                 });
-                this.menu.addMenuItem(item);
             }
+            this.menu.addMenuItem(item);
+            if (this.sepHibernate && this.showHibernate) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         }
-
-        if (this.showSuspend || this.showHibernate)
-            this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         if (this.showRestart) {
             if (this.can_shutdown) {
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Restart"), "view-refresh", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Restart"), "view-refresh", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Restart"), "xsi-view-refresh-symbolic", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Restart") + "   [" + this.mkRestart + "]", "view-refresh", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Restart") + "   [" + this.mkRestart + "]", "view-refresh", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Restart") + "   [" + this.mkRestart + "]", "xsi-view-refresh-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     this.menu.close();
                     Util.spawnCommandLine(UNBLOCK_SCRIPT);
-                    launcher.spawnv(["systemctl", "reboot"]);
+                    play_logout_sound();
+                    let _to = setTimeout(() => {
+                        Util.clearTimeout(_to);
+                        launcher.spawnv(["systemctl", "reboot"]);
+                    }, 2000);
                 });
-                this.menu.addMenuItem(item);
             } else {
                 item = new PopupMenu.PopupIconMenuItem(_("Restart"), "action-unavailable-symbolic", St.IconType.SYMBOLIC);
                 item.connect('activate', () => {
                     this.menu.close();
                     launcher.spawnv(["notify-send", "--icon=mintupdate-installing", _("Performing automatic updates"), _("Please wait")]);
                 });
-                this.menu.addMenuItem(item);
             }
+            this.menu.addMenuItem(item);
+            if (this.sepRestart) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         }
 
         if (this.showPowerOff) {
             if (this.can_shutdown) {
                 if (this.dontShowShortcutsInMenu) {
-                    item = new PopupMenu.PopupIconMenuItem(_("Power Off"), "system-shutdown-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Shut Down"), "system-shutdown-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Shut Down"), "xsi-shutdown-symbolic", St.IconType.SYMBOLIC);
                 } else {
-                    item = new PopupMenu.PopupIconMenuItem(_("Power Off") + "   [" + this.mkShutdown + "]", "system-shutdown-symbolic", St.IconType.SYMBOLIC);
+                    //~ item = new PopupMenu.PopupIconMenuItem(_("Shut Down") + "   [" + this.mkShutdown + "]", "system-shutdown-symbolic", St.IconType.SYMBOLIC);
+                    item = new PopupMenu.PopupIconMenuItem(_("Shut Down") + "   [" + this.mkShutdown + "]", "xsi-shutdown-symbolic", St.IconType.SYMBOLIC);
                 }
                 item.connect('activate', () => {
                     this.menu.close();
                     Util.spawnCommandLine(UNBLOCK_SCRIPT);
                     this.screensaver_inhibitor.uninhibit_screensaver();
-                    launcher.spawnv(["systemctl", "poweroff"]);
+                    //~ Main.soundManager.play('logout');
+                    play_logout_sound();
+                    let _to = setTimeout(() => {
+                        Util.clearTimeout(_to);
+                        launcher.spawnv(["systemctl", "poweroff"]);
+                    }, 2000);
                 });
                 this.menu.addMenuItem(item);
             } else {
-                item = new PopupMenu.PopupIconMenuItem(_("Power Off"), "action-unavailable-symbolic", St.IconType.SYMBOLIC);
+                item = new PopupMenu.PopupIconMenuItem(_("Shut Down"), "action-unavailable-symbolic", St.IconType.SYMBOLIC);
                 item.connect('activate', () => {
                     this.menu.close();
                     launcher.spawnv(["notify-send", "--icon=mintupdate-installing", _("Performing automatic updates"), _("Please wait")]);
                 });
                 this.menu.addMenuItem(item);
+                if (this.sepPowerOff) this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             }
         }
 

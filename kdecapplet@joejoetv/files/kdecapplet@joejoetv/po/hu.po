@@ -8,109 +8,106 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-08-22 18:28+0200\n"
-"PO-Revision-Date: 2023-05-07 21:00+0200\n"
+"POT-Creation-Date: 2026-11-02 17:12+0100\n"
+"PO-Revision-Date: 2026-11-04 10:12+0100\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: \n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.10\n"
 
-#. 5.8/applet.js:547 4.8/applet.js:574
+#. 5.8/applet.js:567 4.8/applet.js:574
 msgid "No Modules available"
 msgstr "Nincsenek elérhető modulok"
 
-#. 5.8/applet.js:1021 5.8/applet.js:1024 4.8/applet.js:1065 4.8/applet.js:1068
+#. 5.8/applet.js:1050 5.8/applet.js:1053 4.8/applet.js:1065 4.8/applet.js:1068
 msgid "KDE Connect not available, make sure it's installed and running."
 msgstr ""
 "A KDE Connect nem érhető el, győződjön meg róla, hogy az alkalmazás "
 "telepítve van és fut."
 
-#. 5.8/applet.js:1028 5.8/applet.js:1041 5.8/applet.js:1230 4.8/applet.js:1072
+#. 5.8/applet.js:1057 5.8/applet.js:1070 5.8/applet.js:1259 4.8/applet.js:1072
 #. 4.8/applet.js:1085 4.8/applet.js:1270
 msgid "Reload Applet"
 msgstr "Kisalkalmazás újratöltése"
 
-#. 5.8/applet.js:1033 4.8/applet.js:1077
+#. 5.8/applet.js:1062 4.8/applet.js:1077
 msgid "Invalid KDE Connect version returned!"
-msgstr "Nem megfelelő KDE Connect verzió."
+msgstr "Érvénytelen KDE Connect-verzió érkezett!"
 
-#. 5.8/applet.js:1034 5.8/applet.js:1037 4.8/applet.js:1078 4.8/applet.js:1081
+#. 5.8/applet.js:1063 5.8/applet.js:1066 4.8/applet.js:1078 4.8/applet.js:1081
 msgid ""
 "The KDE Connect DBus service returned an invalid version, please try "
 "reloading the Applet!"
 msgstr ""
 "A KDE Connect DBus szolgáltatás érvénytelen verziót adott vissza, próbálja "
-"meg újratölteni a kisalkalmazást."
+"meg újratölteni a kisalkalmazást!"
 
-#. 5.8/applet.js:1075 4.8/applet.js:1120
+#. 5.8/applet.js:1104 4.8/applet.js:1120
 msgid "No connected Devices!"
-msgstr "Nincsenek csatlakoztatott eszközök"
+msgstr "Nincsenek csatlakoztatott eszközök!"
 
-#. 5.8/applet.js:1075 4.8/applet.js:1120
+#. 5.8/applet.js:1104 4.8/applet.js:1120
 msgid "Add them in the KDE Connect settings"
 msgstr "Hozzáadhatja őket a KDE Connect beállításaiban"
 
-#. 5.8/applet.js:1120 4.8/applet.js:1165
+#. 5.8/applet.js:1149 4.8/applet.js:1165
 msgid "Debug Stuff, don't touch!"
-msgstr "Hibakeresési eszközök, ne állítsa el."
+msgstr "Hibakeresési eszközök, ne állítsa el!"
 
-#. 5.8/applet.js:1209 4.8/applet.js:1254
+#. 5.8/applet.js:1238 4.8/applet.js:1254
 msgid "KDE Connect Version: {version}"
 msgstr "KDE Connect verzió: {version}"
 
-#. 5.8/applet.js:1221 4.8/applet.js:1261
+#. 5.8/applet.js:1250 4.8/applet.js:1261
 msgid "Own ID: {own_id}"
 msgstr "Saját telefonszám: {own_id}"
 
-#. 5.8/applet.js:1223 4.8/applet.js:1263
+#. 5.8/applet.js:1252 4.8/applet.js:1263
 msgid "own ID"
 msgstr "saját telefonszám"
 
-#. 5.8/applet.js:1225 4.8/applet.js:1265
+#. 5.8/applet.js:1254 4.8/applet.js:1265
 msgid "Click to copy own ID"
 msgstr "Kattintson a saját telefonszám másolásához"
 
-#. 5.8/applet.js:1235 4.8/applet.js:1275
+#. 5.8/applet.js:1264 4.8/applet.js:1275
 msgid "Configure KDE Connect"
 msgstr "KDE Connect beállítása"
 
-#. 5.8/applet.js:1237 4.8/applet.js:1277
+#. 5.8/applet.js:1266 4.8/applet.js:1277
 msgid "Click to open KDE Connect Configuration"
 msgstr "Kattintson a KDE Connect beállításához"
 
-#. 5.8/applet.js:1283 4.8/applet.js:1321
+#. 5.8/applet.js:1312 4.8/applet.js:1321
 msgid "No available devices"
 msgstr "Nincsenek elérhető eszközök"
 
-#. 5.8/applet.js:1285 4.8/applet.js:1323
+#. 5.8/applet.js:1314 4.8/applet.js:1323
 msgid "{deviceCount} available device"
 msgstr "{deviceCount} elérhető eszköz"
 
-#. 5.8/applet.js:1287 4.8/applet.js:1325
+#. 5.8/applet.js:1316 4.8/applet.js:1325
 msgid "{deviceCount} available devices"
 msgstr "{deviceCount} elérhető eszköz"
 
 #. 5.8/js/modules.js:450
-#, fuzzy
 msgid "Module"
-msgstr "Modulok"
+msgstr "Modul"
 
 #. 5.8/js/modules.js:597
-#, fuzzy
 msgid "Battery Module"
-msgstr "Akkumulátor információs modul"
+msgstr "Akkumulátor modul"
 
 #. 5.8/js/modules.js:646 4.8/js/modules.js:658
 msgid "Charging"
 msgstr "Töltődik"
 
 #. 5.8/js/modules.js:682
-#, fuzzy
 msgid "Device-Info Module"
-msgstr "Eszköz-információ információs modul"
+msgstr "Eszköz-információ modul"
 
 #. 5.8/js/modules.js:731 4.8/js/modules.js:741
 msgid "ID: {id}"
@@ -125,9 +122,8 @@ msgid "Click to copy ID"
 msgstr "Kattintson a saját telefonszám másolásához"
 
 #. 5.8/js/modules.js:751
-#, fuzzy
 msgid "Connectivity Module"
-msgstr "Kapcsolat információs modul"
+msgstr "Kapcsolódás modul"
 
 #. 5.8/js/modules.js:813 4.8/js/modules.js:822
 msgid "No Signal"
@@ -154,9 +150,8 @@ msgid "Unknown"
 msgstr "Ismeretlen"
 
 #. 5.8/js/modules.js:867
-#, fuzzy
 msgid "FindMyPhone Module"
-msgstr "Telefon keresés művelet modul"
+msgstr "Telefonkereső modul"
 
 #. 5.8/js/modules.js:892 4.8/js/modules.js:900
 msgid "Ring device"
@@ -167,9 +162,8 @@ msgid "Click to ring the device"
 msgstr "Kattintson az eszköz megcsöngetéséhez"
 
 #. 5.8/js/modules.js:907
-#, fuzzy
 msgid "Request Photo Module"
-msgstr "Fotó kérés művelet modul"
+msgstr "Fotó kérés modul"
 
 #. 5.8/js/modules.js:973 4.8/js/modules.js:980
 msgid "Photo received from '{deviceName}'"
@@ -189,13 +183,12 @@ msgid "Click to request a photo from the device"
 msgstr "Kattintson fotó kéréséhez az eszközről"
 
 #. 5.8/js/modules.js:1009
-#, fuzzy
 msgid "Ping Module"
-msgstr "Ping művelet modul"
+msgstr "Ping modul"
 
 #. 5.8/js/modules.js:1034 4.8/js/modules.js:1040
 msgid "Ping!"
-msgstr "Ping"
+msgstr "Ping!"
 
 #. 5.8/js/modules.js:1041 4.8/js/modules.js:1047
 msgid "Sent ping to device '{deviceName}'"
@@ -210,9 +203,8 @@ msgid "Click to send a ping to the device"
 msgstr "Kattintson ping küldéséhez az eszközre"
 
 #. 5.8/js/modules.js:1062
-#, fuzzy
 msgid "Share Module"
-msgstr "Megosztás művelet modul"
+msgstr "Megosztás modul"
 
 #. 5.8/js/modules.js:1151 4.8/js/modules.js:1156
 msgid "Share received from '{deviceName}'"
@@ -248,9 +240,8 @@ msgid "Click to send file(s) to the device"
 msgstr "Kattintson a fájlküldéshez az eszközre"
 
 #. 5.8/js/modules.js:1243
-#, fuzzy
 msgid "SFTP Module"
-msgstr "SFTP művelet modul"
+msgstr "SFTP modul"
 
 #. 5.8/js/modules.js:1284 4.8/js/modules.js:1281
 msgid "Unmount"
@@ -273,9 +264,8 @@ msgid "Click to browse files"
 msgstr "Kattintson a fájlok tallózásához"
 
 #. 5.8/js/modules.js:1463
-#, fuzzy
 msgid "SMS Module"
-msgstr "SMS művelet modul"
+msgstr "SMS modul"
 
 #. 5.8/js/modules.js:1532 4.8/js/modules.js:1468
 msgid "SMS"
@@ -362,17 +352,17 @@ msgid "Text to send:"
 msgstr "Szöveges üzenet:"
 
 #. 5.8/py/dialogs.py:271
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Open remote directory on '{device_name}'"
-msgstr "Üzenet küldése ide: „{device_name}”"
+msgstr "Távoli könyvtár megnyitása a(z) „{device_name}” eszközön"
 
 #. 5.8/py/dialogs.py:290
 msgid "Open"
-msgstr ""
+msgstr "Megnyitás"
 
 #. 5.8/py/dialogs.py:300
 msgid "Directory to open:"
-msgstr ""
+msgstr "Megnyitandó könyvtár:"
 
 #. 5.8/py/dialogs.py:375 4.8/py/dialogs.py:225
 #, python-brace-format
@@ -437,6 +427,10 @@ msgstr "Helyi menü"
 #. 4.8->settings-schema.json->section_panel->title
 msgid "Panel"
 msgstr "Panel"
+
+#. 5.8->settings-schema.json->section_device-icons->title
+msgid "Device Icons"
+msgstr "Eszközikonok"
 
 #. 5.8->settings-schema.json->section_devices->title
 #. 4.8->settings-schema.json->section_devices->title
@@ -548,11 +542,72 @@ msgstr "Egyéni ikon használata"
 #. 5.8->settings-schema.json->switch_different-icon-no-connected-
 #. devices->description
 msgid "Display a different icon when no devices are connected"
-msgstr ""
+msgstr "Másik ikon megjelenítése, ha nincsenek csatlakoztatva eszközök"
 
 #. 5.8->settings-schema.json->icon_no-connected-devices->description
 msgid "Icon to use when no devices are connected"
+msgstr "Ha nincs csatlakoztatva eszköz, ezt az ikont kell használni"
+
+#. 5.8->settings-schema.json->switch_use-custom-device-icons->description
+msgid "Use custom icons for device items in the popup menu"
+msgstr "Használjon egyéni ikonokat az eszközökhöz a felugró menüben"
+
+#. 5.8->settings-schema.json->switch_use-custom-device-icons->tooltip
+msgid ""
+"Override the KDE Connect status icon with your own symbolic icon per device "
+"type"
 msgstr ""
+"Írja felül a KDE Connect állapotikonját saját szimbolikus ikonnal, "
+"eszköztípusonként"
+
+#. 5.8->settings-schema.json->icon_custom-icon-phone->description
+msgid "Icon for phones"
+msgstr "Ikon telefonokhoz"
+
+#. 5.8->settings-schema.json->icon_custom-icon-phone->tooltip
+msgid "e.g. phone-symbolic"
+msgstr "pl. telefon-szimbólikus"
+
+#. 5.8->settings-schema.json->icon_custom-icon-tablet->description
+msgid "Icon for tablets"
+msgstr "Ikon táblagépekhez"
+
+#. 5.8->settings-schema.json->icon_custom-icon-tablet->tooltip
+msgid "e.g. tablet-symbolic"
+msgstr "pl. táblagép-szimbolikus"
+
+#. 5.8->settings-schema.json->icon_custom-icon-desktop->description
+msgid "Icon for desktops"
+msgstr "Ikon asztali gépekhez"
+
+#. 5.8->settings-schema.json->icon_custom-icon-desktop->tooltip
+msgid "e.g. computer-symbolic"
+msgstr "pl. számítógép-szimbolikus"
+
+#. 5.8->settings-schema.json->icon_custom-icon-laptop->description
+msgid "Icon for laptops"
+msgstr "Ikon laptopokhoz"
+
+#. 5.8->settings-schema.json->icon_custom-icon-laptop->tooltip
+msgid "e.g. laptop-symbolic"
+msgstr "pl. laptop-szimbolikus"
+
+#. 5.8->settings-schema.json->icon_custom-icon-tv->description
+msgid "Icon for TVs"
+msgstr "Ikon tévékhez"
+
+#. 5.8->settings-schema.json->icon_custom-icon-tv->tooltip
+msgid "e.g. tv-symbolic"
+msgstr "pl. tv-szimbólikus"
+
+#. 5.8->settings-schema.json->icon_custom-icon-fallback->description
+msgid "Fallback icon"
+msgstr "Tartalék ikon"
+
+#. 5.8->settings-schema.json->icon_custom-icon-fallback->tooltip
+msgid "Used for unknown device types or when no icon is provided"
+msgstr ""
+"Ismeretlen eszköztípusok esetén, vagy ha nincs megadva ikon, használatos"
 
 #. 5.8->settings-schema.json->button_open-kdec-settings->description
 #. 4.8->settings-schema.json->button_open-kdec-settings->description
@@ -692,14 +747,12 @@ msgstr "Fájl(ok) küldéséhez menüpont engedélyezése"
 
 #. 5.8->settings-schema.json->module_sftp_description->description
 #. 4.8->settings-schema.json->module_sftp_description->description
-#, fuzzy
 msgid "Lets you remotely browse the storage of the device"
-msgstr ""
-"Lehetővé teszi, hogy távolról böngéssze az eszközön kiválasztott tárterületet"
+msgstr "Lehetővé teszi az eszköz tárhelyének távoli böngészését"
 
 #. 5.8->settings-schema.json->module_sftp_selectFirstDirectory->description
 msgid "Select the first directory automatically"
-msgstr ""
+msgstr "Az első könyvtár automatikus kijelölése"
 
 #. 5.8->settings-schema.json->module_sms_description->description
 #. 4.8->settings-schema.json->module_sms_description->description

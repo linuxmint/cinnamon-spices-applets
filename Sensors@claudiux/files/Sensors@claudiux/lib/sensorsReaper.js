@@ -3,20 +3,33 @@ const Gio = imports.gi.Gio; // Needed for file infos
 //const Util = imports.misc.util;
 const Signals = imports.signals;
 const Cinnamon = imports.gi.Cinnamon;
-const Util = require("./lib/util");
+const Extension = imports.ui.extension;
 
-const {to_string} = require("./lib/to-string");
-const {readFileAsync} = require("./lib/readFileAsync");
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
+
+var {find_program_in_path} = _require("./lib/findProgramInPath");
+var Util = _require("./lib/util");
+
+var {to_string} = _require("./lib/to-string");
+var {readFileAsync} = _require("./lib/readFileAsync");
 
 // A default low temperature to return when in d3cold
 const d3cold_temperature = "35";
 
 // Default sysfs mount point
-const sysfs_mount_point = "/sys"
+const sysfs_mount_point = "/sys";
 
-const {
+var {
   UUID,
   HOME_DIR,
+  USER_DATA_DIR,
   APPLET_DIR,
   SCRIPTS_DIR,
   ICONS_DIR,
@@ -28,7 +41,7 @@ const {
   log,
   logError,
   versionCompare
-} = require("./lib/constants");
+} = _require("./lib/constants");
 
 var LOCAL_DATA = {
       "temps": {},
@@ -41,23 +54,29 @@ var LOCAL_DATA = {
 /**
  * Class SensorsReaper
  */
-class SensorsReaper {
+var SensorsReaper = class SensorsReaper {
   constructor(applet, refresh_interval) {
     this.applet = applet;
     this.refresh_interval = refresh_interval; // seconds
     this.last_attempt_DateTime= undefined;  // the last time we checked sensors
     this.nvidia_cards = {};
     this.sensors_json_data = {};
-    this.sensors_program = ""+GLib.find_program_in_path("sensors");
-    this.get_sensors_command();
-   
+    this.sensors_program = null;
+    find_program_in_path("sensors").then((path) => {
+      this.sensors_program = path;
+      this.get_sensors_command();
+    });
+
     // Support for the Nvidia System Management Interface (nvidia-smi)
     // The Nvidia System Management Interface docs are at
     //   https://developer.nvidia.com/system-management-interface
     // Note: The fan values are returned as a percentage instead of RPM
     //   so are not processed
-    this.nvidia_smi_program = "" + GLib.find_program_in_path("nvidia-smi");
-    this.get_nvidia_smi_command();
+    this.nvidia_smi_program = null;
+    find_program_in_path("nvidia-smi").then((path) => {
+      this.nvidia_smi_program = path;
+      this.get_nvidia_smi_command();
+    });
 
     this.in_fahrenheit = false;
     this.raw_data = {};
@@ -76,7 +95,7 @@ class SensorsReaper {
     if (this.sensors_command != undefined)
       return this.sensors_command;
 
-    //this.sensors_program = GLib.find_program_in_path("sensors");
+    //this.sensors_program = find_program_in_path("sensors");
 
     if (this.sensors_program) {
       let sensors_version = this.applet.sensors_version;
@@ -155,7 +174,7 @@ class SensorsReaper {
                   lines.forEach((element) => {
                     if(element.indexOf(",") > -1) {
                       try {
-                        
+
                         const nvidia_information = element.split(', ');
                         const nvidia_bus_id = nvidia_information[1];
                         const nvidia_sysfs_path = `${sysfs_mount_point}/bus/pci/devices/${nvidia_bus_id.replace(/^0{8}/, "0000").toLowerCase()}/power_state`;
@@ -171,7 +190,7 @@ class SensorsReaper {
                         // Check if we can find the power_state interface for the card
                         if (GLib.file_test(nvidia_sysfs_path, GLib.FileTest.EXISTS)) {
                           global.log(`Found Nvidia power state on ${nvidia_sysfs_path}, device name ${nvidia_device_name}, bus id ${nvidia_bus_id}`)
-                          this.nvidia_cards[nvidia_device_id]["sysfs"] = Gio.File.new_for_path(nvidia_sysfs_path)                        
+                          this.nvidia_cards[nvidia_device_id]["sysfs"] = Gio.File.new_for_path(nvidia_sysfs_path)
                         }
                         else {
                           global.logError(`Could not find power_state handle or information for Nvidia card at ${nvidia_sysfs_path}, is sysfs mounted on ${sysfs_mount_point}?`)
@@ -214,16 +233,21 @@ class SensorsReaper {
         GLib.free(_contents);
       });
     } else {
-        if (this.sensors_command != undefined) {
+      if (this.sensors_command != undefined) {
         let subProcess = Util.spawnCommandLineAsyncIO(this.sensors_command, (stdout, stderr, exitCode) => {
           if (exitCode === 0) {
             if (this.sensors_is_json_compatible)
               this._sensors_reaped(stdout);
             else
               this._sensors_reaped(convert_to_json(stdout));
+          } else {
+            this.isRunning = false;
           }
           subProcess.send_signal(9);
         });
+      } else {
+        // The sensors program isn't resolved yet (or isn't installed): try again on the next loop.
+        this.isRunning = false;
       }
     }
 
@@ -275,7 +299,7 @@ class SensorsReaper {
 
   reap_nvidia_smi(no_check_gpu_if_d3cold=0) {
     let results = {};
-   
+
     if (this.nvidia_smi_command != undefined) {
 
       if (this.nvidia_cards != null) {
@@ -303,19 +327,19 @@ class SensorsReaper {
                     this.get_nvidia_smi_data(id, results).then(() => {
                       resolve();
                     }).catch((error) => {
-                      reject(`Error ${error} while retrieving data from adapter ${this.nvidia_cards[id].name}`);                      
+                      reject(`Error ${error} while retrieving data from adapter ${this.nvidia_cards[id].name}`);
                     });
                   }
                 }).catch((error) => {
                   reject(`Error ${error} while reading sysfs for adapter ${this.nvidia_cards[id].name}`);
-                })              
+                })
               }
               else {
                 // Just retrieve data from card
                 this.get_nvidia_smi_data(id, results).then(() => {
                   resolve();
                 }).catch((error) => {
-                  reject(`Error ${error} while retrieving data from adapter ${this.nvidia_cards[id].name}`);                      
+                  reject(`Error ${error} while retrieving data from adapter ${this.nvidia_cards[id].name}`);
                 });
               }
             });
@@ -327,7 +351,7 @@ class SensorsReaper {
 
         }
 
-      }    
+      }
   }
 
   async _sensors_reaped(output) {
@@ -559,5 +583,6 @@ function convert_to_json(raw) {
 }
 
 Signals.addSignalMethods(SensorsReaper.prototype);
-
-module.exports = {SensorsReaper}
+if (!Extension.getCurrentExtension) {
+  module.exports = {SensorsReaper}
+}

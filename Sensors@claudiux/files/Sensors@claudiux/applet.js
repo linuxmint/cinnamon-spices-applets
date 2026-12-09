@@ -7,12 +7,23 @@ const {AppletSettings} = imports.ui.settings;
 const Extension = imports.ui.extension;
 const ModalDialog = imports.ui.modalDialog;
 const { WindowTracker } = imports.gi.Cinnamon;
+
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
+
+var {find_program_in_path} = _require("./lib/findProgramInPath");
 //util
-const {spawnCommandLineAsyncIO, spawnCommandLineAsync, spawnCommandLine, unref} = require("./lib/util");
+const {spawnCommandLineAsyncIO, spawnCommandLineAsync, spawnCommandLine, unref} = _require("./lib/util");
 //to-string
-const {to_string} = require("./lib/to-string");
+const {to_string} = _require("./lib/to-string");
 //checkDependencies
-const {Dependencies} = require("./lib/checkDependencies");
+const {Dependencies} = _require("./lib/checkDependencies");
 //mainloopTools
 const {
   _sourceIds,
@@ -25,7 +36,7 @@ const {
   source_exists,
   source_remove,
   remove_all_sources
-} = require("./lib/mainloopTools");
+} = _require("./lib/mainloopTools");
 
 const {
   UUID,
@@ -40,11 +51,11 @@ const {
   QUICK,
   log,
   logError
-} = require("./lib/constants");
+} = _require("./lib/constants");
 
 const XDG_RUNTIME_DIR = GLib.getenv("XDG_RUNTIME_DIR");
 
-const {SensorsReaper} = require("./lib/sensorsReaper");
+const {SensorsReaper} = _require("./lib/sensorsReaper");
 
 const ENABLED_APPLETS_KEY = "enabled-applets";
 
@@ -84,7 +95,7 @@ function spawnCommandAsyncAndGetPid(command, callback = null) {
 /**
  * Class LoggerTemp
  */
-class LoggerTemp {
+var LoggerTemp = class LoggerTemp {
   constructor() {
     this.previous_values = {};
   }
@@ -111,7 +122,7 @@ class LoggerTemp {
 /**
  * Class LoggerFan
  */
-class LoggerFan {
+var LoggerFan = class LoggerFan {
   constructor() {
     this.previous_values = {};
   }
@@ -135,7 +146,7 @@ class LoggerFan {
 /**
  * Class LoggerVoltage
  */
-class LoggerVoltage {
+var LoggerVoltage = class LoggerVoltage {
   constructor() {
     this.previous_values = {};
   }
@@ -164,7 +175,7 @@ class LoggerVoltage {
 /**
  * Class LoggerIntrusion
  */
-class LoggerIntrusion {
+var LoggerIntrusion = class LoggerIntrusion {
   constructor() {
     this.previous_values = {};
   }
@@ -187,7 +198,7 @@ class LoggerIntrusion {
 /**
  * Class SensorsApplet
  */
-class SensorsApplet extends Applet.Applet {
+var SensorsApplet = class SensorsApplet extends Applet.Applet {
 
   constructor(metadata, orientation, panelHeight, instance_id) {
     super(orientation, panelHeight, instance_id);
@@ -404,7 +415,7 @@ class SensorsApplet extends Applet.Applet {
     this.s.bind("remove_icons", "remove_icons", () => { this.updateUI() });
     this.s.bind("bold_values", "bold_values", () => { this.updateUI() });
     this.s.bind("bold_italics_main_sensors", "bold_italics_main_sensors", () => { this.updateUI() });
-    this.s.bind("restart_in_menu", "restart_in_menu");
+    //~ this.s.bind("restart_in_menu", "restart_in_menu");
 
     this.detect_markup();
 
@@ -479,7 +490,7 @@ class SensorsApplet extends Applet.Applet {
       }
     }
     this.s.setValue("temperatureATfevimu_is_loaded", _temperatureATfevimu_is_loaded);
-    this.s.setValue("disktemp_is_user_readable", this.is_disktemp_user_readable());
+    this.is_disktemp_user_readable().then((readable) => this.s.setValue("disktemp_is_user_readable", readable));
   }
 
   _on_chars_temp_modified() {
@@ -543,10 +554,10 @@ class SensorsApplet extends Applet.Applet {
     checkDisks = null;
   }
 
-  is_disktemp_user_readable() {
+  async is_disktemp_user_readable() {
     var ret = false;
     var sudoers_smartctl_path = "/etc/sudoers.d/smartctl";
-    if (GLib.find_program_in_path("/usr/bin/dnf") || GLib.find_program_in_path("/usr/bin/pacman")) {
+    if (await find_program_in_path("/usr/bin/dnf") || await find_program_in_path("/usr/bin/pacman")) {
       // Distro is Fedora or Arch based.
       sudoers_smartctl_path = "/etc/sudoersSensors.d/smartctl";
     }
@@ -599,6 +610,7 @@ class SensorsApplet extends Applet.Applet {
       this.set_applet_label(_("Suspended"));
     }
 
+    if (this.loopId != null) source_remove(this.loopId);
     this.loopId = timeout_add_seconds(this.interval, () => { this.reap_sensors(); });
     return this.isLooping
   }
@@ -1648,13 +1660,13 @@ class SensorsApplet extends Applet.Applet {
     this.menu.addMenuItem(suspend_switch);
     this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-    if (RELOAD() || this.restart_in_menu) {
+    //~ if (RELOAD() || this.restart_in_menu) {
       // Button 'Reload this applet':
       this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
       let _reload_button = new PopupMenu.PopupIconMenuItem(_("Reload this applet"), "edit-redo", St.IconType.SYMBOLIC);
       _reload_button.connect("activate", (event) => this.on_option_menu_reload_this_applet_clicked());
       this.menu.addMenuItem(_reload_button);
-    }
+    //~ }
   }
 
   /**
@@ -1844,6 +1856,7 @@ class SensorsApplet extends Applet.Applet {
     spawnCommandLineAsync(SCRIPTS_DIR + "/SensorsDaemon.sh " + this.interval + " &");
     this._on_temp_disks_modified(); // Run/Stop DisksDaemon.
     this.isLooping = true;
+    if (this.loopId != null) source_remove(this.loopId);
     this.loopId = timeout_add_seconds(this.interval, () => { this.reap_sensors(); });
   }
 
@@ -1907,24 +1920,26 @@ class SensorsApplet extends Applet.Applet {
     if (!this.do_not_check_dependencies) {
       // Check about dependencies:
       this.checkDepInterval = null;
-      if (this.dependencies.areDepMet()) {
-        // All dependencies are installed. Now, run the loop!:
-        spawnCommandLineAsync(SCRIPTS_DIR + "/SensorsDaemon.sh " + this.interval +" &");
-        this._on_temp_disks_modified(); // Run/Stop DisksDaemon.
-        this.isLooping = true;
-        this.reap_sensors();
-      } else {
-        // Some dependencies are missing. Suggest to the user to install them.
-        this.isLooping = false;
-        this.checkDepInterval = setInterval(
-          () => {
-            clearInterval(this.checkDepInterval);
-            this.dependencies.check_dependencies();
-            this.checkDepInterval = null;
-          },
-          10000
-        );
-      }
+      this.dependencies.areDepMet().then((depAreMet) => {
+        if (depAreMet) {
+          // All dependencies are installed. Now, run the loop!:
+          spawnCommandLineAsync(SCRIPTS_DIR + "/SensorsDaemon.sh " + this.interval +" &");
+          this._on_temp_disks_modified(); // Run/Stop DisksDaemon.
+          this.isLooping = true;
+          this.reap_sensors();
+        } else {
+          // Some dependencies are missing. Suggest to the user to install them.
+          this.isLooping = false;
+          this.checkDepInterval = setInterval(
+            () => {
+              clearInterval(this.checkDepInterval);
+              this.dependencies.check_dependencies();
+              this.checkDepInterval = null;
+            },
+            10000
+          );
+        }
+      });
     } else {
       this.checkDepInterval = null;
       spawnCommandLineAsync(SCRIPTS_DIR + "/SensorsDaemon.sh " + this.interval +" &");
@@ -2031,7 +2046,7 @@ class SensorsApplet extends Applet.Applet {
     let subProcess = spawnCommandLineAsyncIO(
       "/usr/bin/env bash -c '%s/pkexec_make_smartctl_usable_by_sudoers.sh %s'".format(SCRIPTS_DIR, this.sudo_or_wheel),
       (out, err, exitCode) => {
-        this.s.setValue("disktemp_is_user_readable", this.is_disktemp_user_readable());
+        this.is_disktemp_user_readable().then((readable) => this.s.setValue("disktemp_is_user_readable", readable));
         subProcess.send_signal(9);
     });
   }
@@ -2041,6 +2056,7 @@ class SensorsApplet extends Applet.Applet {
    */
   on_enter_event(actor, event) {
     this.isActorEntered = true;
+    if (this.onEnterEventInterval) clearInterval(this.onEnterEventInterval);
     this.onEnterEventInterval = setInterval( () => {
         this.tooltip_must_be_updated = true;
         this.reap_sensors();
@@ -2058,7 +2074,7 @@ class SensorsApplet extends Applet.Applet {
     this.isActorEntered = false;
     if (this.onEnterEventInterval != null) {
       clearInterval(this.onEnterEventInterval);
-      this.onEnterEventInterval = false;
+      this.onEnterEventInterval = null;
     }
     this.tooltip_must_be_updated = false;
     this.isUpdatingUI = false;
