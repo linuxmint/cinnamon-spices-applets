@@ -1,0 +1,50 @@
+{
+    "head-display": {
+        "type": "header",
+        "description": "Display"
+    },
+    "show-gpu": {
+        "type": "switch",
+        "default": true,
+        "description": "Show GPU gauges",
+        "tooltip": "Needs an AMD Radeon graphics card (amdgpu driver). With other graphics cards this part stays hidden."
+    },
+    "show-cpu": {
+        "type": "switch",
+        "default": true,
+        "description": "Show CPU gauges"
+    },
+    "show-memory": {
+        "type": "switch",
+        "default": true,
+        "description": "Show memory gauges (VRAM and RAM)"
+    },
+    "head-behaviour": {
+        "type": "header",
+        "description": "Behaviour"
+    },
+    "update-interval": {
+        "type": "combobox",
+        "default": 2,
+        "description": "Update every",
+        "options": {
+            "1 second": 1,
+            "2 seconds": 2,
+            "3 seconds": 3,
+            "5 seconds": 5
+        },
+        "tooltip": "Longer intervals use even less CPU time."
+    },
+    "smooth": {
+        "type": "switch",
+        "default": true,
+        "description": "Smooth needle movement",
+        "tooltip": "Switch off to save a little more CPU time."
+    },
+    "click-command": {
+        "type": "entry",
+        "default": "",
+        "description": "Command on click",
+        "tooltip": "Leave empty to open the system monitor."
+    }
+}

@@ -1,0 +1,162 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the hw-tacho@Hendrik4K package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: hw-tacho@Hendrik4K\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 15:02+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:68
+msgid "GPU"
+msgstr ""
+
+#: applet.js:69
+msgid "Core"
+msgstr ""
+
+#: applet.js:70 applet.js:256
+msgid "Memory"
+msgstr ""
+
+#: applet.js:71 applet.js:255
+msgid "Chip"
+msgstr ""
+
+#: applet.js:72 applet.js:255
+msgid "Hotspot"
+msgstr ""
+
+#: applet.js:73
+msgid "SoC"
+msgstr ""
+
+#: applet.js:74 applet.js:76
+msgid "Voltage regulator"
+msgstr ""
+
+#: applet.js:75
+msgid "Coolant"
+msgstr ""
+
+#: applet.js:77
+msgid "Mainboard (PROCHOT)"
+msgstr ""
+
+#: applet.js:184
+msgid "{name} {temp} °C – {diff} °C above max ({max} °C)"
+msgstr ""
+
+#: applet.js:185
+msgid "{name} {temp} °C – {diff} °C below max ({max} °C)"
+msgstr ""
+
+#: applet.js:186
+msgid "{name} {temp} °C – exactly at max ({max} °C)"
+msgstr ""
+
+#: applet.js:193
+msgid "{name} {temp} °C – {left} °C left to max ({max} °C)"
+msgstr ""
+
+#: applet.js:289
+msgid "Max. power reached: {power} of {cap} W"
+msgstr ""
+
+#: applet.js:291
+msgid "Max. power (watts) reached"
+msgstr ""
+
+#: applet.js:294
+msgid "Max. current (amps) of the power supply reached"
+msgstr ""
+
+#: applet.js:297
+msgid "{name} too hot"
+msgstr ""
+
+#: applet.js:335 applet.js:337
+msgid "Temperature"
+msgstr ""
+
+#. metadata.json->name
+msgid "Hardware Tacho"
+msgstr ""
+
+#. metadata.json->description
+msgid "Tiny gauges for GPU load, VRAM, CPU load and RAM. The colour follows the temperature, a flame shows heat throttling, a star the power limit."
+msgstr ""
+
+#. settings-schema.json->head-display->description
+msgid "Display"
+msgstr ""
+
+#. settings-schema.json->show-gpu->description
+msgid "Show GPU gauges"
+msgstr ""
+
+#. settings-schema.json->show-gpu->tooltip
+msgid "Needs an AMD Radeon graphics card (amdgpu driver). With other graphics cards this part stays hidden."
+msgstr ""
+
+#. settings-schema.json->show-cpu->description
+msgid "Show CPU gauges"
+msgstr ""
+
+#. settings-schema.json->show-memory->description
+msgid "Show memory gauges (VRAM and RAM)"
+msgstr ""
+
+#. settings-schema.json->head-behaviour->description
+msgid "Behaviour"
+msgstr ""
+
+#. settings-schema.json->update-interval->description
+msgid "Update every"
+msgstr ""
+
+#. settings-schema.json->update-interval->tooltip
+msgid "Longer intervals use even less CPU time."
+msgstr ""
+
+#. settings-schema.json->update-interval->options
+msgid "1 second"
+msgstr ""
+
+#. settings-schema.json->update-interval->options
+msgid "2 seconds"
+msgstr ""
+
+#. settings-schema.json->update-interval->options
+msgid "3 seconds"
+msgstr ""
+
+#. settings-schema.json->update-interval->options
+msgid "5 seconds"
+msgstr ""
+
+#. settings-schema.json->smooth->description
+msgid "Smooth needle movement"
+msgstr ""
+
+#. settings-schema.json->smooth->tooltip
+msgid "Switch off to save a little more CPU time."
+msgstr ""
+
+#. settings-schema.json->click-command->description
+msgid "Command on click"
+msgstr ""
+
+#. settings-schema.json->click-command->tooltip
+msgid "Leave empty to open the system monitor."
+msgstr ""
