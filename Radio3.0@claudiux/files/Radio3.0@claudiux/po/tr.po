@@ -1,7 +1,7 @@
 # BAZI TANIMLAYICI BAŞLIK.
 # Telif hakkı (C) 2022 PAKETİN TELİF HAKKI SAHİBİ Radio3.0
 # Bu dosya Radio3.0 paketi ile aynı lisans altında dağıtılmaktadır..
-# Serkan Önder <serkanonder@outlook.com>, 2022.2023.2025.
+# Serkan Önder <serkanonder@outlook.com>, 2022.2023.2025.2026.
 #
 msgid ""
 msgstr ""
@@ -9,8 +9,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-08 16:47+0100\n"
-"PO-Revision-Date: 2025-10-11 12:39+0200\n"
-"Last-Translator: claudiux\n"
+"PO-Revision-Date: 2026-12-10 15:12+0300\n"
+"Last-Translator: Serkan ÖNDER <serkanonder@outlook.com>\n"
 "Language-Team: \n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
@@ -383,11 +383,11 @@ msgstr "Belirlediğiniz sınıra ulaşıldı."
 
 #. applet.js:4159
 msgid "Temporary Mute"
-msgstr ""
+msgstr "Geçici Sessize Alma"
 
 #. applet.js:4160
 msgid "Turn the sound back on"
-msgstr ""
+msgstr "Sesi tekrar aç"
 
 #. applet.js:4265
 msgid "Please Log Out then Log In"
@@ -654,7 +654,7 @@ msgstr ""
 
 #. lib/checkDependencies.js:519
 msgid "Please install these packages:"
-msgstr ""
+msgstr "Lütfen bu paketleri yükleyin:"
 
 #. lib/checkDependencies.js:522 lib/checkDependencies.js:524
 #. lib/checkDependencies.js:532
@@ -663,7 +663,7 @@ msgstr "Bazı bağımlılıklar kurulu değil!"
 
 #. lib/checkDependencies.js:526 lib/checkDependencies.js:534
 msgid "Install these packages now"
-msgstr ""
+msgstr "Bu paketleri şimdi yükleyin"
 
 #. lib/checkTranslations.js:110
 msgid "To finalize the translation installation, please restart Cinnamon"
@@ -671,7 +671,7 @@ msgstr "Çeviri kurulumunu tamamlamak için lütfen Tarçın'ı yeniden başlat�
 
 #. lib/messageTray.js:1136
 msgid "System Information"
-msgstr ""
+msgstr "Sistem Bilgisi"
 
 #. lib/util.js:245
 #, javascript-format
@@ -731,28 +731,25 @@ msgid "Select a JSON file to import"
 msgstr "İçe aktarmak için JSON dosyası seçin"
 
 #. xs/bin/R3SettingsWidgets.py:174
-#, fuzzy
 msgid "Checking dependencies"
-msgstr "Bağımlılıkları kontrol etme"
+msgstr "Bağımlılıklar kontrol ediliyor"
 
 #. xs/bin/R3SettingsWidgets.py:175
 #, python-format
 msgid "Please install: %s"
-msgstr ""
+msgstr "Lütfen yükleyin: %s"
 
 #. xs/bin/R3SettingsWidgets.py:374
-#, fuzzy
 msgid "_Cancel"
-msgstr "İptal"
+msgstr "_İptal"
 
 #. xs/bin/R3SettingsWidgets.py:375
 msgid "_Open"
-msgstr ""
+msgstr "_Aç"
 
 #. xs/bin/R3SettingsWidgets.py:388
-#, fuzzy
 msgid "Sound files"
-msgstr "JSON Dosyaları"
+msgstr "Ses dosyaları"
 
 #. xs/bin/R3TreeListWidgets.py:279 xs/bin/R3TreeListWidgets.py:502
 msgid "Add new entry"
@@ -1075,6 +1072,9 @@ msgid ""
 "While\n"
 "Muted"
 msgstr ""
+"Saniyeler\n"
+"Bu sırada\n"
+"Sessiz"
 
 #. settings-schema.json->radios->columns->title
 msgid "Streaming URL (empty for a category)"
@@ -1241,57 +1241,59 @@ msgstr ""
 
 #. settings-schema.json->window-width->description
 msgid "Width (in pixels)"
-msgstr ""
+msgstr "Genişlik (piksel cinsinden)"
 
 #. settings-schema.json->window-width->tooltip
 msgid ""
 "Limited by the width of the screen.\n"
 "Will only be valid from the next time this window is opened."
 msgstr ""
+"Ekran genişliği ile sınırlıdır.\n"
+"Yalnızca bu pencere bir sonraki kez açıldığında geçerli olacaktır."
 
 #. settings-schema.json->waiting-time->description
 msgid "Waiting time before a new radio turns on"
-msgstr ""
+msgstr "Yeni bir radyonun açılması öncesindeki bekleme süresi"
 
 #. settings-schema.json->waiting-time->options
 msgid "none"
-msgstr ""
+msgstr "hiçbiri"
 
 #. settings-schema.json->waiting-time->options
 msgid "300 ms"
-msgstr ""
+msgstr "300 ms"
 
 #. settings-schema.json->waiting-time->options
 msgid "500 ms"
-msgstr ""
+msgstr "500 ms"
 
 #. settings-schema.json->waiting-time->options
 msgid "800 ms"
-msgstr ""
+msgstr "800 ms"
 
 #. settings-schema.json->waiting-time->options
 msgid "1 s"
-msgstr ""
+msgstr "1 s"
 
 #. settings-schema.json->waiting-time->options
 msgid "1.5 s"
-msgstr ""
+msgstr "1.5 s"
 
 #. settings-schema.json->waiting-time->options
 msgid "2 s"
-msgstr ""
+msgstr "2 s"
 
 #. settings-schema.json->waiting-time->options
 msgid "3 s"
-msgstr ""
+msgstr "3 s"
 
 #. settings-schema.json->waiting-time->options
 msgid "4 s"
-msgstr ""
+msgstr "4 s"
 
 #. settings-schema.json->waiting-time->options
 msgid "5 s"
-msgstr ""
+msgstr "5 s"
 
 #. settings-schema.json->switch-on-last-station-at-start-up->description
 msgid "Turn on the radio when Cinnamon starts up"
@@ -1556,15 +1558,15 @@ msgstr ""
 
 #. settings-schema.json->fixHeightCat->description
 msgid "Fix the height of these lists"
-msgstr ""
+msgstr "Bu listelerin yüksekliğini sabitleyin"
 
 #. settings-schema.json->heightCat->units
 msgid " px"
-msgstr ""
+msgstr " px"
 
 #. settings-schema.json->heightCat->description
 msgid "Height of these lists"
-msgstr ""
+msgstr "Bu listelerin yüksekliği"
 
 #. settings-schema.json->show-system-items->description
 msgid "Show system items in the menu"
@@ -1749,7 +1751,7 @@ msgstr "Standart"
 
 #. settings-schema.json->image-resolution->options
 msgid "Fastest"
-msgstr ""
+msgstr "En hızlı"
 
 #. settings-schema.json->image-resolution->tooltip
 msgid ""
@@ -1971,7 +1973,7 @@ msgstr "elle müdahele; bu şekilde, birkaç kayıt birbirini takip edebilir"
 
 #. settings-schema.json->limits-hd-space-check->description
 msgid "Check to make sure there is enough free disk space"
-msgstr ""
+msgstr "Yeterli boş disk alanı olduğundan emin olun"
 
 #. settings-schema.json->limits-hd-space-left-label->description
 msgid "Space remaining on disk when opening this window:"
