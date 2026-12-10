@@ -1,14 +1,19 @@
-Open Terminal
+#Open Terminal
 
 A lightweight Cinnamon panel applet that provides one-click access to your default terminal emulator.
 
-Features
+🌐 **Website:** [www.xlets.ca](https://www.xlets.ca)  
+👤 **Maintainer:** Nic Nielsen  
+
+![Battery Saviour Screenshot](icon.png)
+
+#Features
 
 • Quick Launch: Click the >_ prompt icon on your panel to immediately open x-terminal-emulator.
 • Clean Panel Styling: Uses a crisp, high-contrast serif prompt label that blends cleanly into transparent or dark panels.
 • Custom About Dialog: Includes an About Us option in the right-click context menu with quick access to project information.
 
-Installation
+#Installation
 
 
 Via Cinnamon Settings (Recommended)
