@@ -42,8 +42,6 @@ Audio Spectrum uses CAVA as its audio analysis backend. CAVA 1.0 or newer is rec
 
 On Debian, Ubuntu and Linux Mint systems, the distribution package can normally be installed with `sudo apt install cava`.
 
-Some older distribution releases provide an older CAVA version. The separately available Easy Install package can check CAVA and offer a tested private CAVA 1.0.0 installation without replacing the system package.
-
 ## Usage
 
 1. Add **Audio Spectrum** to the Cinnamon panel.

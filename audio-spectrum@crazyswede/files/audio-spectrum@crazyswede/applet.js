@@ -408,33 +408,10 @@ AudioSpectrum.prototype = {
 
     _startCava: function(config) {
         try {
-            // Prefer Audio Spectrum's private CAVA installation when
-            // available. Otherwise fall back to CAVA from the user's PATH.
-            let localCava = GLib.build_filenamev([
-                GLib.get_home_dir(),
-                '.local',
-                'lib',
-                'audio-spectrum',
-                'cava'
-            ]);
-
-            let subprocessFlags =
-                Gio.SubprocessFlags.STDOUT_PIPE |
-                Gio.SubprocessFlags.STDERR_PIPE;
-
-            // Try the private CAVA binary directly. Falling back after a
-            // NOT_FOUND error avoids a synchronous filesystem stat call.
-            try {
-                this._process = Gio.Subprocess.new(
-                    [localCava, '-p', config],
-                    subprocessFlags
-                );
-            } catch (e) {
-                this._process = Gio.Subprocess.new(
-                    ['cava', '-p', config],
-                    subprocessFlags
-                );
-            }
+            this._process = Gio.Subprocess.new(
+                ['cava', '-p', config],
+                Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE
+            );
 
             this._stream = new Gio.DataInputStream({
                 base_stream: this._process.get_stdout_pipe()
