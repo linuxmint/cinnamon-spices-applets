@@ -1,0 +1,682 @@
+# HealthTick for Cinnamon translation template.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: healthtick-cinnamon@KanTakahiro\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 16:33+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:23
+msgid "Get up and move around"
+msgstr ""
+
+#: applet.js:23
+msgid "Look into the distance and rest your eyes"
+msgstr ""
+
+#: applet.js:23
+msgid "Drink some water and stretch your neck and shoulders"
+msgstr ""
+
+#: applet.js:118 applet.js:151
+msgid "Starting…"
+msgstr ""
+
+#: applet.js:127 applet.js:144 applet.js:335
+msgid "Pause"
+msgstr ""
+
+#: applet.js:128 applet.js:145
+msgid "Continue working (skip quiet hours)"
+msgstr ""
+
+#: applet.js:130 applet.js:146
+msgid "Take a break now"
+msgstr ""
+
+#: applet.js:131 applet.js:147
+msgid "Restart timer"
+msgstr ""
+
+#: applet.js:133 applet.js:148
+msgid "Settings…"
+msgstr ""
+
+#: applet.js:134
+#, javascript-format
+msgid "Cannot open the settings window: %s"
+msgstr ""
+
+#: applet.js:136 applet.js:149
+msgid "Statistics…"
+msgstr ""
+
+#: applet.js:137
+#, javascript-format
+msgid "Cannot open the statistics window: %s"
+msgstr ""
+
+#: applet.js:144 applet.js:335
+msgid "Resume"
+msgstr ""
+
+#: applet.js:158
+#, javascript-format
+msgid "HealthTick: %s"
+msgstr ""
+
+#: applet.js:159
+#, javascript-format
+msgid "Error: %s"
+msgstr ""
+
+#: applet.js:178
+msgid "Requires python3 and python3-gi."
+msgstr ""
+
+#: applet.js:193
+#, javascript-format
+msgid "%s Badge unlocked: %s"
+msgstr ""
+
+#: applet.js:199
+msgid "Data service did not start (requires python3)"
+msgstr ""
+
+#: applet.js:202
+msgid "Failed to read settings"
+msgstr ""
+
+#: applet.js:245
+#, javascript-format
+msgid "Long break in %d seconds"
+msgstr ""
+
+#: applet.js:245
+#, javascript-format
+msgid "Break in %d seconds"
+msgstr ""
+
+#: applet.js:325
+msgid "Break"
+msgstr ""
+
+#: applet.js:327
+msgid "Done"
+msgstr ""
+
+#: applet.js:329
+msgid "Goal reached"
+msgstr ""
+
+#: applet.js:332
+#, javascript-format
+msgid "Done today: %d · Skipped: %d"
+msgstr ""
+
+#: applet.js:333
+#, javascript-format
+msgid "Quiet hours, resuming in %s"
+msgstr ""
+
+#: applet.js:334
+msgid "Working overtime"
+msgstr ""
+
+#: lib/overlay.js:23
+msgid "Time for a break"
+msgstr ""
+
+#: lib/overlay.js:24
+msgid "Start break"
+msgstr ""
+
+#: lib/overlay.js:25
+msgid "Snooze 5 min"
+msgstr ""
+
+#: lib/overlay.js:26
+msgid "Skip"
+msgstr ""
+
+#: lib/overlay.js:27
+msgid "On break"
+msgstr ""
+
+#: lib/overlay.js:28
+msgid "On a long break"
+msgstr ""
+
+#: lib/overlay.js:29
+msgid "Activity detected, break paused"
+msgstr ""
+
+#: lib/overlay.js:30
+msgid "Press Esc 3 times to end the break early"
+msgstr ""
+
+#: lib/overlay.js:31
+msgid "Break complete"
+msgstr ""
+
+#: lib/overlay.js:32
+msgid "Back to work"
+msgstr ""
+
+#: service/healthtick_service/badges.py:9
+msgid "First Steps"
+msgstr ""
+
+#: service/healthtick_service/badges.py:9
+msgid "Beginner"
+msgstr ""
+
+#: service/healthtick_service/badges.py:9
+msgid "Habit Forming"
+msgstr ""
+
+#: service/healthtick_service/badges.py:9
+msgid "Three-Week Pro"
+msgstr ""
+
+#: service/healthtick_service/badges.py:10
+msgid "Health Guardian"
+msgstr ""
+
+#: service/healthtick_service/badges.py:10
+msgid "Half-Century Pact"
+msgstr ""
+
+#: service/healthtick_service/badges.py:10
+msgid "Iron Will"
+msgstr ""
+
+#: service/healthtick_service/badges.py:10
+msgid "Quarter Champion"
+msgstr ""
+
+#: service/healthtick_service/badges.py:11
+msgid "Legendary Persistence"
+msgstr ""
+
+#: service/healthtick_service/badges.py:11
+msgid "Half-Year Star"
+msgstr ""
+
+#: service/healthtick_service/badges.py:11
+msgid "Legend of the Year"
+msgstr ""
+
+#: service/healthtick_service/badges.py:14
+msgid "Getting Started"
+msgstr ""
+
+#: service/healthtick_service/badges.py:14
+msgid "Hitting Stride"
+msgstr ""
+
+#: service/healthtick_service/badges.py:14
+msgid "Half-Century Mark"
+msgstr ""
+
+#: service/healthtick_service/badges.py:14
+msgid "Hundred Milestone"
+msgstr ""
+
+#: service/healthtick_service/badges.py:15
+msgid "Double Century"
+msgstr ""
+
+#: service/healthtick_service/badges.py:15
+msgid "Road to 500"
+msgstr ""
+
+#: service/healthtick_service/badges.py:15
+msgid "Master of a Thousand"
+msgstr ""
+
+#: service/healthtick_service/badges.py:15
+msgid "Peak of Two Thousand"
+msgstr ""
+
+#: service/healthtick_service/badges.py:16
+msgid "Legend of Five Thousand"
+msgstr ""
+
+#: service/healthtick_service/badges.py:21
+#, python-format
+msgid "Daily goal met %d days in a row"
+msgstr ""
+
+#: service/healthtick_service/badges.py:21
+#, python-format
+msgid "%d check-ins in total"
+msgstr ""
+
+#: service/healthtick_settings/model.py:29
+msgid "Panel popup menu (default)"
+msgstr ""
+
+#: service/healthtick_settings/model.py:30
+msgid "Top-right card"
+msgstr ""
+
+#: service/healthtick_settings/model.py:31
+msgid "Top-left card"
+msgstr ""
+
+#: service/healthtick_settings/model.py:32
+msgid "Center-of-screen card"
+msgstr ""
+
+#: service/healthtick_settings/model.py:33
+msgid "Fullscreen (blocks all keyboard and mouse input)"
+msgstr ""
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Mon"
+msgstr ""
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Tue"
+msgstr ""
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Wed"
+msgstr ""
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Thu"
+msgstr ""
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Fri"
+msgstr ""
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Sat"
+msgstr ""
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Sun"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:173
+#, python-format
+msgid "%(date)s: %(n)d check-ins"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:173
+#, python-format
+msgid "%(date)s: %(n)d min"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:180
+msgid "HealthTick Statistics"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:189
+msgid "Completed today"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:189
+msgid "Current streak (days)"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:189
+msgid "Longest streak (days)"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:189
+msgid "Total completed"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:190
+msgid "Weekly goal rate"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:190
+msgid "Monthly goal rate"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:190
+msgid "Daily average"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:190
+msgid "Best single day"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:197
+msgid "Last 7 days"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:202
+msgid "Last 30 days"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:204
+msgid "Check-ins"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:205
+msgid "Work time"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:217
+msgid "Badges"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:219
+msgid "Streak goals"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:219
+msgid "Total check-ins"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:256
+msgid "Shade: check-ins relative to the daily goal (darkest = goal reached)"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:257
+msgid ""
+"Shade: relative to the longest work day in these 30 days; only finished work "
+"sessions are counted"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:264
+#, python-format
+msgid "Next: %(icon)s %(name)s (%(n)d days to go)"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:264
+#, python-format
+msgid "Next: %(icon)s %(name)s (%(n)d more check-ins)"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:265
+msgid "All unlocked"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:271
+#, python-format
+msgid "(%d to go)"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:283
+#, python-format
+msgid ""
+"Failed to load statistics: %s (if the program was just updated, restart the "
+"data service)"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:294
+#: service/healthtick_settings/stats_window.py:295
+#, python-format
+msgid "%(done)d / %(total)d days"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:319
+#: service/healthtick_settings/window.py:407
+msgid "Cannot connect to the HealthTick data service"
+msgstr ""
+
+#: service/healthtick_settings/stats_window.py:320
+#: service/healthtick_settings/window.py:408
+msgid "Make sure the HealthTick applet is loaded on the panel."
+msgstr ""
+
+#: service/healthtick_settings/window.py:80
+msgid "HealthTick Settings"
+msgstr ""
+
+#: service/healthtick_settings/window.py:88
+msgid "Timer"
+msgstr ""
+
+#: service/healthtick_settings/window.py:89
+msgid "Reminders"
+msgstr ""
+
+#: service/healthtick_settings/window.py:90
+#: service/healthtick_settings/window.py:277
+msgid "Work hours"
+msgstr ""
+
+#: service/healthtick_settings/window.py:91
+msgid "About"
+msgstr ""
+
+#: service/healthtick_settings/window.py:103
+#, python-format
+msgid "Failed to save: %s"
+msgstr ""
+
+#: service/healthtick_settings/window.py:166
+msgid "Work duration"
+msgstr ""
+
+#: service/healthtick_settings/window.py:166
+msgid "minutes"
+msgstr ""
+
+#: service/healthtick_settings/window.py:167
+msgid "Break duration"
+msgstr ""
+
+#: service/healthtick_settings/window.py:167
+#: service/healthtick_settings/window.py:174
+msgid "seconds"
+msgstr ""
+
+#: service/healthtick_settings/window.py:168
+msgid "Daily goal"
+msgstr ""
+
+#: service/healthtick_settings/window.py:168
+msgid "times"
+msgstr ""
+
+#: service/healthtick_settings/window.py:169
+msgid "Pause after reaching goal"
+msgstr ""
+
+#: service/healthtick_settings/window.py:169
+msgid "Stop the timer after the daily goal is met so you are not disturbed"
+msgstr ""
+
+#: service/healthtick_settings/window.py:172
+msgid "Enable long breaks"
+msgstr ""
+
+#: service/healthtick_settings/window.py:172
+msgid "Schedule a longer break after several work sessions"
+msgstr ""
+
+#: service/healthtick_settings/window.py:173
+msgid "work sessions"
+msgstr ""
+
+#: service/healthtick_settings/window.py:175
+msgid "Long break interval"
+msgstr ""
+
+#: service/healthtick_settings/window.py:176
+msgid "Long break duration"
+msgstr ""
+
+#: service/healthtick_settings/window.py:181
+msgid "System default"
+msgstr ""
+
+#: service/healthtick_settings/window.py:186
+msgid "Language"
+msgstr ""
+
+#: service/healthtick_settings/window.py:186
+msgid ""
+"Takes effect in the panel right away; open windows pick it up the next time "
+"they are opened"
+msgstr ""
+
+#: service/healthtick_settings/window.py:197
+msgid "Reminder position"
+msgstr ""
+
+#: service/healthtick_settings/window.py:197
+msgid ""
+"Default is the panel popup menu. Fullscreen covers every window and blocks "
+"all keyboard and mouse input until the break ends; press Esc 3 times within "
+"2 seconds to end it early"
+msgstr ""
+
+#: service/healthtick_settings/window.py:199
+msgid "Require confirmation to start a break"
+msgstr ""
+
+#: service/healthtick_settings/window.py:200
+msgid "When off, the break starts automatically after the reminder"
+msgstr ""
+
+#: service/healthtick_settings/window.py:203
+msgid "Click here, then press a shortcut"
+msgstr ""
+
+#: service/healthtick_settings/window.py:206
+msgid "Quick-confirm hotkey"
+msgstr ""
+
+#: service/healthtick_settings/window.py:206
+msgid ""
+"Press it when a reminder appears to start the break; Backspace disables it; "
+"it must include a modifier key"
+msgstr ""
+
+#: service/healthtick_settings/window.py:210
+msgid "Notify before a break"
+msgstr ""
+
+#: service/healthtick_settings/window.py:210
+msgid "Show a desktop notification before the break"
+msgstr ""
+
+#: service/healthtick_settings/window.py:211
+#: service/healthtick_settings/window.py:212
+msgid "seconds before"
+msgstr ""
+
+#: service/healthtick_settings/window.py:213
+msgid "Notice before a regular break"
+msgstr ""
+
+#: service/healthtick_settings/window.py:214
+msgid "Notice before a long break"
+msgstr ""
+
+#: service/healthtick_settings/window.py:219
+msgid "Reminder texts"
+msgstr ""
+
+#: service/healthtick_settings/window.py:219
+msgid "One per line, picked at random; leave empty to use the built-in texts"
+msgstr ""
+
+#: service/healthtick_settings/window.py:264
+msgid "Work days"
+msgstr ""
+
+#: service/healthtick_settings/window.py:267
+msgid "The timer stays paused all day on non-work days"
+msgstr ""
+
+#: service/healthtick_settings/window.py:270
+msgid "Limit to work hours"
+msgstr ""
+
+#: service/healthtick_settings/window.py:270
+msgid ""
+"Only count time within this range; pauses automatically after hours. Use "
+"“Continue working” in the panel menu to work overtime"
+msgstr ""
+
+#: service/healthtick_settings/window.py:281
+msgid "Quiet hours"
+msgstr ""
+
+#: service/healthtick_settings/window.py:281
+msgid ""
+"The timer pauses during these periods (e.g. lunch, late night). An end time "
+"earlier than the start time means past midnight; no weekday selected means "
+"every day"
+msgstr ""
+
+#: service/healthtick_settings/window.py:287
+msgid "Add quiet period"
+msgstr ""
+
+#: service/healthtick_settings/window.py:322
+msgid "Delete"
+msgstr ""
+
+#: service/healthtick_settings/window.py:354
+#, python-format
+msgid "Version %s"
+msgstr ""
+
+#: service/healthtick_settings/window.py:355
+msgid "A sedentary-work reminder for the Cinnamon panel."
+msgstr ""
+
+#: service/healthtick_settings/window.py:356
+msgid ""
+"An independent Cinnamon reimplementation of HealthTick by lifedever. It is "
+"not an official upstream product."
+msgstr ""
+
+#: service/healthtick_settings/window.py:357
+msgid ""
+"Thanks to lifedever for creating HealthTick; its design and data format are "
+"the foundation of this project."
+msgstr ""
+
+#: service/healthtick_settings/window.py:361
+msgid "Project home (GitLab)"
+msgstr ""
+
+#: service/healthtick_settings/window.py:361
+msgid "Report an issue"
+msgstr ""
+
+#: service/healthtick_settings/window.py:362
+msgid "Upstream project (HealthTick)"
+msgstr ""
+
+#: service/healthtick_settings/window.py:367
+msgid ""
+"Licensed under GPL-3.0. The icon is taken from the upstream project's logo."
+msgstr ""
+
+#: service/healthtick_settings/window.py:384
+msgid ""
+"The hotkey must include at least one modifier key (Ctrl, Alt, Shift or "
+"Super)."
+msgstr ""
