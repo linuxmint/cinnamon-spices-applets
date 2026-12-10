@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-08 16:47+0100\n"
-"PO-Revision-Date: 2026-06-24 13:24-0400\n"
+"PO-Revision-Date: 2026-12-10 10:06-0300\n"
 "Last-Translator: claudiux\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #. applet.js:324
 msgid "unassigned"
@@ -660,9 +660,8 @@ msgstr ""
 "applet tenga todas sus funciones."
 
 #. lib/checkDependencies.js:519
-#, fuzzy
 msgid "Please install these packages:"
-msgstr "Por favor, instale: %s"
+msgstr "Por favor, instala estos paquetes:"
 
 #. lib/checkDependencies.js:522 lib/checkDependencies.js:524
 #. lib/checkDependencies.js:532
@@ -671,7 +670,7 @@ msgstr "¡Algunas dependencias no están instaladas!"
 
 #. lib/checkDependencies.js:526 lib/checkDependencies.js:534
 msgid "Install these packages now"
-msgstr ""
+msgstr "Instala estos paquetes ahora"
 
 #. lib/checkTranslations.js:110
 msgid "To finalize the translation installation, please restart Cinnamon"
@@ -1996,7 +1995,7 @@ msgstr "manualmente; así, pueden sucederse varias grabaciones"
 
 #. settings-schema.json->limits-hd-space-check->description
 msgid "Check to make sure there is enough free disk space"
-msgstr ""
+msgstr "Comprueba que haya suficiente espacio libre en el disco"
 
 #. settings-schema.json->limits-hd-space-left-label->description
 msgid "Space remaining on disk when opening this window:"
