@@ -5,7 +5,7 @@ A lightweight Cinnamon panel applet that provides one-click access to your defau
 🌐 **Website:** [www.xlets.ca](https://www.xlets.ca)  
 👤 **Maintainer:** Nic Nielsen  
 
-![Battery Saviour Screenshot](icon.png)
+![Battery Saviour Screenshot](screenshot.png)
 
 ## Features
 
