@@ -5,22 +5,16 @@
         "description": "Enable automatic switching"
     },
     "light-time": {
-        "type": "timechooser",
-        "default": {
-            "h": 7,
-            "m": 0,
-            "s": 0
-        },
-        "description": "Time to enable the light theme"
+        "type": "entry",
+        "default": "07:00",
+        "description": "Enter time (H:MM or HH:MM, 24-hour format)",
+        "tooltip": "Use 24-hour time, for example 08:30."
     },
     "dark-time": {
-        "type": "timechooser",
-        "default": {
-            "h": 19,
-            "m": 0,
-            "s": 0
-        },
-        "description": "Time to enable the dark theme"
+        "type": "entry",
+        "default": "19:00",
+        "description": "Enter time (H:MM or HH:MM, 24-hour format)",
+        "tooltip": "Use 24-hour time, for example 08:30."
     },
     "light-theme": {
         "type": "entry",

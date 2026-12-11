@@ -11,6 +11,8 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
         super(orientation, panelHeight, instanceId);
 
         this.settings = new Settings.AppletSettings(this, UUID, instanceId);
+        this.migrateLegacyTimeSetting("light-time");
+        this.migrateLegacyTimeSetting("dark-time");
         this.settings.bind("schedule-enabled", "scheduleEnabled", () => this.onSettingsChanged());
         this.settings.bind("light-time", "lightTime", () => this.onSettingsChanged());
         this.settings.bind("dark-time", "darkTime", () => this.onSettingsChanged());
@@ -42,15 +44,62 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
         }
     }
 
+    migrateLegacyTimeSetting(key) {
+        const value = this.settings.getValue(key);
+        if (!value || typeof value !== "object") {
+            return;
+        }
+
+        const hour = Number(value.h);
+        const minute = Number(value.m);
+        const isValid = Number.isInteger(hour) && hour >= 0 && hour <= 23 &&
+            Number.isInteger(minute) && minute >= 0 && minute <= 59;
+        const migrated = isValid
+            ? String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0")
+            : this.settings.getDefaultValue(key);
+        this.settings.setValue(key, migrated);
+    }
+
+    parseTime(time) {
+        if (time && typeof time === "object") {
+            const hour = Number(time.h);
+            const minute = Number(time.m);
+            if (Number.isInteger(hour) && hour >= 0 && hour <= 23 &&
+                Number.isInteger(minute) && minute >= 0 && minute <= 59) {
+                return { h: hour, m: minute };
+            }
+            return null;
+        }
+
+        if (typeof time !== "string") {
+            return null;
+        }
+
+        const match = /^(\d{1,2}):(\d{1,2})$/.exec(time.trim());
+        if (!match) {
+            return null;
+        }
+
+        const hour = Number(match[1]);
+        const minute = Number(match[2]);
+        if (hour > 23 || minute > 59) {
+            return null;
+        }
+        return { h: hour, m: minute };
+    }
+
     getMinutes(time) {
-        const value = time || {};
-        return (Number(value.h) || 0) * 60 + (Number(value.m) || 0);
+        const parsed = this.parseTime(time);
+        return parsed ? parsed.h * 60 + parsed.m : null;
     }
 
     getScheduledMode(now) {
         const current = now.getHours() * 60 + now.getMinutes();
         const darkStart = this.getMinutes(this.darkTime);
         const lightStart = this.getMinutes(this.lightTime);
+        if (darkStart === null || lightStart === null) {
+            return null;
+        }
 
         // The dark interval normally crosses midnight (for example 19:00–07:00).
         const isDark = darkStart === lightStart || (darkStart > lightStart
@@ -64,7 +113,7 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
         const darkTime = this.darkTime || {};
         const lightStart = this.getMinutes(lightTime);
         const darkStart = this.getMinutes(darkTime);
-        if (lightStart === darkStart) {
+        if (lightStart === null || darkStart === null || lightStart === darkStart) {
             return null;
         }
 
@@ -76,8 +125,12 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
             const day = new Date(today);
             day.setDate(day.getDate() + dayOffset);
             for (const time of [lightTime, darkTime]) {
+                const parsed = this.parseTime(time);
+                if (!parsed) {
+                    continue;
+                }
                 const transition = new Date(day);
-                transition.setHours(Number(time.h) || 0, Number(time.m) || 0, 0, 0);
+                transition.setHours(parsed.h, parsed.m, 0, 0);
                 if (transition > now && (!nextTransition || transition < nextTransition)) {
                     nextTransition = transition;
                 }
@@ -164,6 +217,13 @@ class ThemeSchedulerApplet extends Applet.IconApplet {
         }
 
         const mode = this.getScheduledMode(new Date());
+        if (mode === null) {
+            this.set_applet_icon_symbolic_name("dialog-warning-symbolic");
+            this.set_applet_tooltip("Invalid time — use H:MM or HH:MM (24-hour format)");
+            this.statusItem.label.set_text("Invalid time — use H:MM or HH:MM");
+            return;
+        }
+
         const themeName = mode === "dark" ? this.darkTheme : this.lightTheme;
         const currentGtkTheme = this.cinnamonSettings.get_string("gtk-theme");
         const currentCinnamonTheme = this.cinnamonThemeSettings.get_string("name");
