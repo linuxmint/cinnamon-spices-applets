@@ -1,0 +1,35 @@
+{
+    "schedule-enabled": {
+        "type": "switch",
+        "default": true,
+        "description": "Enable automatic switching"
+    },
+    "light-time": {
+        "type": "timechooser",
+        "default": {
+            "h": 7,
+            "m": 0,
+            "s": 0
+        },
+        "description": "Time to enable the light theme"
+    },
+    "dark-time": {
+        "type": "timechooser",
+        "default": {
+            "h": 19,
+            "m": 0,
+            "s": 0
+        },
+        "description": "Time to enable the dark theme"
+    },
+    "light-theme": {
+        "type": "entry",
+        "default": "Mint-Y",
+        "description": "Installed Cinnamon/GTK theme for light mode"
+    },
+    "dark-theme": {
+        "type": "entry",
+        "default": "Mint-Y-Dark",
+        "description": "Installed Cinnamon/GTK theme for dark mode"
+    }
+}
