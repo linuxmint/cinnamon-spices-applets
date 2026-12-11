@@ -1,5 +1,5 @@
 {
-    "author": "TwojNickZGitHuba",
+    "author": "iwonagacek20-lang",
     "name": "control-center@iwona",
     "description": "Control Center puts the most-used system controls in a single popup. Adjust volume up to 150% and pick the audio output device, set screen brightness, check your network (wired speed or Wi-Fi name and signal, with a list of nearby networks) and see connected Bluetooth devices in real time. It also shows the power mode, battery level, CPU/GPU/memory/NVMe temperatures, switches between light and dark themes, and offers lock, switch user, log out and power off. The interface scales with the desktop font and is translated into many languages.",
     "license": "GPL-3.0"
