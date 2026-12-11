@@ -1,16 +1,15 @@
-# AUTOMATIC DARK/LIGHT THEMES
+# AUTOMATIC DARK/LIGHT APPEARANCE
 # This file is put in the public domain.
-# gihaume <gihaume@hotmail.com>, 2024.
+# guillaume-mueller, 2024
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: auto-dark-light@gihaume 1.0.0\n"
+"Project-Id-Version: auto-dark-light@gihaume 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2025-05-18 11:37+0200\n"
-"PO-Revision-Date: 2025-05-18 11:33+0200\n"
-"Last-Translator: gihaume <gihaume@hotmail.com>\n"
+"POT-Creation-Date: 2026-12-03 09:11+0100\n"
+"PO-Revision-Date: 2026-11-30 13:40+0100\n"
+"Last-Translator: guillaume-mueller\n"
 "Language-Team: \n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -18,498 +17,496 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#. 5.8/applet.js:33
-msgid "Click: toggle dark/light mode"
-msgstr "Clique : basculer le mode sombre/clair"
-
-#. 5.8/applet.js:34
-msgid "Middle-click: toggle automatic switch mode"
-msgstr "Clique du milieu : basculer la commutation de mode automatique"
-
-#. 5.8/applet.js:367
-msgid "Today's automatic mode switch times"
-msgstr "Heures des commutations de mode automatiques d'aujourd'hui"
-
-#. 5.8/applet.js:367 5.8/applet.js:368 5.8/applet.js:369 5.8/applet.js:412
-#. 5.8/applet.js:418 5.8/lib/time_change_listener/time_change_listener.js:95
-#. 5.8/lib/commands_launcher/commands_launcher.js:37
-#. 5.8/lib/commands_launcher/commands_launcher.js:44
-#. 5.8/lib/commands_launcher/commands_launcher.js:50
-#. 5.8/lib/commands_launcher/commands_launcher.js:53 2.2/applet.js:19
+#. _applet.js:5593 _applet.js:8312 _applet.js:8313
 msgid ":"
 msgstr " :"
 
-#. 5.8->settings-schema.json->light-mode->title
-#. 5.8/applet.js:368
-msgid "Light mode"
-msgstr "Mode clair"
+#. _applet.js:5672
+msgid "Report the issue"
+msgstr "Signaler le problème"
 
-#. 5.8->settings-schema.json->dark-mode->title
-#. 5.8/applet.js:369
-msgid "Dark mode"
-msgstr "Mode sombre"
+#. _applet.js:5680
+msgid "Open error log"
+msgstr "Ouvrir le journal d'erreurs"
 
-#. 5.8/applet.js:412
-msgid "Error"
-msgstr "Erreur"
+#. _applet.js:7420
+msgid "Failed to change a setting"
+msgstr "Échec de la modification d'un paramètre"
 
-#. 5.8/applet.js:418 2.2/applet.js:19
-msgid "Critical error"
-msgstr "Erreur critique"
+#. _applet.js:7510
+#, javascript-format
+msgid "Failed to run the command '%s'."
+msgstr "Échec de l'exécution de la commande '%s'."
 
-#. 5.8/lib/time_change_listener/time_change_listener.js:28
+#. _applet.js:7525
+#, javascript-format
+msgid "It exited with status %d."
+msgstr "Elle s'est terminée avec le code de sortie %d."
+
+#. _applet.js:7530
+msgid "It exceeded its timeout and was terminated (SIGTERM)."
+msgstr "Elle a dépassé son délai et a été terminée (SIGTERM)."
+
+#. _applet.js:7534
+#, javascript-format
 msgid ""
-"Missing dependencies `make` and/or `g++`. Install them, in e.g. on Debian-"
-"based system with `sudo apt install make g++`, then reload the applet in "
-"restarting Cinnamon."
+"It exceeded its timeout and was killed (SIGKILL), as it was still running %d "
+"seconds after the termination request (SIGTERM)."
 msgstr ""
-"Dépendances `make` et/ou `g++` manquantes. Installez-les, p. ex. sur un "
-"système basé sur Debian avec `sudo apt install make g++`, puis rechargez "
-"l'applet en redémarrant Cinnamon."
+"Elle a dépassé son délai et a été tuée (SIGKILL), car elle était encore "
+"active %d secondes après la demande d'arrêt (SIGTERM)."
 
-#. 5.8/lib/time_change_listener/time_change_listener.js:41
-msgid "Compilation of"
-msgstr "La compilation de"
+#. _applet.js:7539
+msgid "Its exit status is unknown."
+msgstr "Son code de sortie est inconnu."
 
-#. 5.8/lib/time_change_listener/time_change_listener.js:41
-#. 5.8/lib/commands_launcher/commands_launcher.js:33
-msgid "failed"
-msgstr "a échoué"
+#. _applet.js:7594
+msgid "Click to open the error log…"
+msgstr "Cliquer pour ouvrir le journal d'erreurs…"
 
-#. 5.8/lib/time_change_listener/time_change_listener.js:95
-msgid "the subprocess"
-msgstr "le sous-processus"
+#. _applet.js:7602 _applet.js:8087
+msgid "Failed to react to a change"
+msgstr "Échec de la réaction à un changement"
 
-#. 5.8/lib/time_change_listener/time_change_listener.js:95
-msgid "wrote on its error output"
-msgstr "a écrit sur sa sortie d'erreur"
+#. _applet.js:7611
+msgid "Failed to start the applet"
+msgstr "Échec du démarrage de l'applet"
 
-#. 5.8/lib/twilights_calculator/twilights_calculator.js:21
-msgid "unable to calculate twilight times, check coordinates format or range"
+#. _applet.js:7667
+msgid ""
+"The themes preset was empty: set up the look you want in the system, it is "
+"saved automatically."
 msgstr ""
-"impossible de calculer les heures de crépuscule, vérifiez le format ou la "
-"plage des coordonnées"
+"Le préréglage des thèmes était vide : réglez les thèmes voulus dans le "
+"système, ils sont enregistrés automatiquement."
 
-#. 5.8/lib/commands_launcher/commands_launcher.js:33
-msgid "the command"
-msgstr "la commande"
+#. settings-schema.json->open_location_system_settings->description
+#. settings-schema.json->open_themes_system_settings->description
+#. settings-schema.json->open_backgrounds_system_settings->description
+#. _applet.js:7671 _applet.js:7715 _applet.js:8257
+msgid "Open system settings"
+msgstr "Ouvrir les paramètres du système"
 
-#. 5.8/lib/commands_launcher/commands_launcher.js:35
-msgid "due to a wrong format"
-msgstr "en raison d'un mauvais formattage"
+#. _applet.js:7683
+msgid ""
+"Failed to apply the themes preset: it is empty. Set up the look you want in "
+"the system, then save it in the applet's settings."
+msgstr ""
+"Échec de l'application du préréglage des thèmes : il est vide. Réglez les "
+"thèmes voulus dans le système, puis enregistrez-les dans les paramètres de "
+"l'applet."
 
-#. 5.8/lib/commands_launcher/commands_launcher.js:37
-#. 5.8/lib/commands_launcher/commands_launcher.js:44
-#. 5.8/lib/commands_launcher/commands_launcher.js:50
-msgid "Detail"
-msgstr "Détail"
+#. _applet.js:7687 _applet.js:7731
+msgid "Open settings"
+msgstr "Ouvrir les paramètres"
 
-#. 5.8/lib/commands_launcher/commands_launcher.js:42
-msgid "due to time expiration"
-msgstr "en raison de l'expiration du délai"
+#. _applet.js:7711
+msgid ""
+"The backgrounds preset was empty: set up the backgrounds you want in the "
+"system, they are saved automatically."
+msgstr ""
+"Le préréglage des arrière-plans était vide : réglez les arrière-plans voulus "
+"dans le système, ils sont enregistrés automatiquement."
 
-#. 5.8/lib/commands_launcher/commands_launcher.js:48
-msgid "due to an error"
-msgstr "en raison d'une erreur"
+#. _applet.js:7727
+msgid ""
+"Failed to apply the backgrounds preset: it is empty. Save it from the system "
+"in the applet's settings."
+msgstr ""
+"Échec de l'application du préréglage des arrière-plans : il est vide. "
+"Enregistrez-le depuis le système dans les paramètres de l'applet."
 
-#. 2.2/applet.js:20
-msgid "this applet is only supported by"
-msgstr "cet applet est seulement supporté par"
+#. _applet.js:8261
+msgid "Open applet settings"
+msgstr "Ouvrir les paramètres de l'applet"
+
+#. _applet.js:8267
+msgid ""
+"Failed to compute the twilights: the system's timezone has no known "
+"location. Set the region and city in the system settings, or set the "
+"location manually in the applet settings."
+msgstr ""
+"Échec du calcul des crépuscules : le fuseau horaire du système n'a pas de "
+"localisation connue. Réglez la région et la ville dans les paramètres du "
+"système, ou réglez la localisation manuellement dans les paramètres de "
+"l'applet."
+
+#. _applet.js:8276
+msgid ""
+"Failed to compute the twilights: none occurs within a year at the location. "
+"Set the location or the twilights manually in the applet settings."
+msgstr ""
+"Échec du calcul des crépuscules : aucun ne se produit dans l'année à cette "
+"localisation. Réglez la localisation ou les crépuscules manuellement dans "
+"les paramètres de l'applet."
+
+#. _applet.js:8282
+msgid ""
+"Failed to compute the twilights: the system's timezone is unknown. Set the "
+"region and city in the system settings."
+msgstr ""
+"Échec du calcul des crépuscules : le fuseau horaire du système est inconnu. "
+"Réglez la région et la ville dans les paramètres du système."
+
+#. _applet.js:8312
+msgid "Click"
+msgstr "Clic"
+
+#. _applet.js:8312
+msgid "toggle light/dark appearance"
+msgstr "basculer l'apparence claire/sombre"
+
+#. _applet.js:8313
+msgid "Middle-click"
+msgstr "Clic milieu"
+
+#. _applet.js:8313
+msgid "toggle auto mode"
+msgstr "basculer le mode automatique"
+
+#. _applet.js:8320
+msgid "Auto mode overridden"
+msgstr "Mode automatique outrepassé"
+
+#. settings-schema.json->is_appearance_auto->description
+#. _applet.js:8321
+msgid "Auto mode"
+msgstr "Mode automatique"
+
+#. _applet.js:8323
+msgid "Manual dark"
+msgstr "Manuel sombre"
+
+#. _applet.js:8324
+msgid "Manual light"
+msgstr "Manuel clair"
+
+#. _applet.js:8356
+msgid "Failed to set the keyboard shortcut"
+msgstr "Échec de la définition du raccourci clavier"
 
 #. metadata.json->name
-msgid "Automatic dark/light themes"
-msgstr "Thèmes sombres/clairs automatiques"
+msgid "Automatic dark/light appearance"
+msgstr "Apparence sombre/claire automatique"
 
 #. metadata.json->description
-msgid "Automatically switch between dark and light themes at twilight times."
+msgid "Automatically set the appearance to dark or light at twilight times."
 msgstr ""
-"Basculer automatiquement entre les thèmes sombres et clairs aux heures de "
-"crépuscule."
+"Régler automatiquement l'apparence sur sombre ou claire aux heures des "
+"crépuscules."
 
-#. 5.8->settings-schema.json->settings->title
-msgid "Settings"
-msgstr "Paramètres"
-
-#. 5.8->settings-schema.json->settings_state->title
-msgid "State"
-msgstr "État"
-
-#. 5.8->settings-schema.json->settings_control->title
+#. settings-schema.json->page_control->title
 msgid "Control"
 msgstr "Contrôle"
 
-#. 5.8->settings-schema.json->settings_location->title
-msgid "Location"
-msgstr "Emplacement"
+#. settings-schema.json->section_appearance->title
+msgid "Appearance"
+msgstr "Apparence"
 
-#. 5.8->settings-schema.json->light-mode_themes->title
-#. 5.8->settings-schema.json->dark-mode_themes->title
+#. settings-schema.json->section_twilights->title
+msgid "Twilights"
+msgstr "Crépuscules"
+
+#. settings-schema.json->section_location->title
+msgid "Location"
+msgstr "Localisation"
+
+#. settings-schema.json->page_themes->title
 msgid "Themes"
 msgstr "Thèmes"
 
-#. 5.8->settings-schema.json->light-mode_others->title
-#. 5.8->settings-schema.json->dark-mode_others->title
-msgid "Others"
-msgstr "Autres"
+#. settings-schema.json->section_themes_common->title
+#. settings-schema.json->section_backgrounds_common->title
+#. settings-schema.json->section_commands_common->title
+msgid "Common"
+msgstr "Commun"
 
-#. 5.8->settings-schema.json->light-mode_background->title
-#. 5.8->settings-schema.json->dark-mode_background->title
-msgid "Desktop background"
-msgstr "Arrière-plan du bureau"
+#. settings-schema.json->section_themes_light_preset->title
+#. settings-schema.json->section_backgrounds_light_preset->title
+#. settings-schema.json->section_commands_light_preset->title
+msgid "Light preset"
+msgstr "Préréglage clair"
 
-#. 5.8->settings-schema.json->light-mode_commands->title
-#. 5.8->settings-schema.json->dark-mode_commands->title
-msgid "Custom commands"
-msgstr "Commandes personnalisées"
+#. settings-schema.json->section_themes_dark_preset->title
+#. settings-schema.json->section_backgrounds_dark_preset->title
+#. settings-schema.json->section_commands_dark_preset->title
+msgid "Dark preset"
+msgstr "Préréglage sombre"
 
-#. 5.8->settings-schema.json->settings_control_switch_auto-mode->description
-msgid "Automatically switch modes"
-msgstr "Basculer automatiquement entre les modes"
+#. settings-schema.json->page_backgrounds->title
+msgid "Backgrounds"
+msgstr "Arrière-plans"
 
-#. 5.8->settings-schema.json->settings_control_switch_auto-mode->tooltip
-msgid ""
-"Automatically switch between light and dark modes based on the location and "
-"time of day"
+#. settings-schema.json->page_commands->title
+msgid "Commands"
+msgstr "Commandes"
+
+#. settings-schema.json->is_appearance_dark->description
+msgid "Light/dark"
+msgstr "Clair/sombre"
+
+#. settings-schema.json->is_appearance_dark->tooltip
+msgid "Applies the light or dark settings presets when changed"
+msgstr "Applique les préréglages clairs ou sombres lorsqu'elle change"
+
+#. settings-schema.json->appearance_keybinding->description
+msgid "Toggle shortcut"
+msgstr "Raccourci de basculement"
+
+#. settings-schema.json->appearance_keybinding->tooltip
+msgid "Keyboard shortcut that alternates the appearance between light and dark"
+msgstr "Raccourci clavier qui alterne l'apparence entre claire et sombre"
+
+#. settings-schema.json->is_appearance_auto->tooltip
+msgid "Sets the appearance to light at sunrise and to dark at sunset"
 msgstr ""
-"Basculer automatiquement entre les modes clair et sombre en fonction de "
-"l'emplacement et de l'heure de la journée"
+"Règle l'apparence sur claire au lever du soleil et sur sombre au coucher"
 
-#. 5.8->settings-schema.json->settings_state_switch_dark-mode->description
-msgid "Light/dark mode"
-msgstr "Mode clair/sombre"
+#. settings-schema.json->is_appearance_unsynced->description
+msgid "Unsynced with daylight"
+msgstr "Désynchronisée de la lumière du jour"
 
-#. 5.8->settings-schema.json->settings_state_switch_dark-mode->tooltip
-msgid "Toggle light or dark mode manually"
-msgstr "Basculer entre mode clair ou sombre manuellement"
+#. settings-schema.json->is_appearance_unsynced->tooltip
+msgid "Dark by day or light by night, will even out at next twilight"
+msgstr "Sombre le jour ou claire la nuit, se rétablira au prochain crépuscule"
 
-#. 5.8->settings-schema.json->settings_location_switch_sync-from-
-#. timezone->description
-msgid "Sync from the system"
+#. settings-schema.json->next_update->description
+msgid "Next update"
+msgstr "Prochaine mise à jour"
+
+#. settings-schema.json->next_update->tooltip
+msgid "Time of the next automatic refresh of the appearance"
+msgstr "Heure de la prochaine actualisation automatique de l'apparence"
+
+#. settings-schema.json->auto_twilights_level->options
+msgid "Half below horizon"
+msgstr "À moitié sous l'horizon"
+
+#. settings-schema.json->auto_twilights_level->options
+msgid "Just below horizon"
+msgstr "Juste sous l'horizon"
+
+#. settings-schema.json->auto_twilights_level->options
+msgid "6° below horizon (civil)"
+msgstr "6° sous l'horizon (civil)"
+
+#. settings-schema.json->auto_twilights_level->options
+msgid "12° below horizon (nautical)"
+msgstr "12° sous l'horizon (nautique)"
+
+#. settings-schema.json->auto_twilights_level->description
+msgid "Sun level"
+msgstr "Hauteur du soleil"
+
+#. settings-schema.json->auto_twilights_level->tooltip
+msgid ""
+"Sun position that marks sunrise and sunset, for the twilight times computed "
+"from the location"
+msgstr ""
+"Position du soleil qui marque son lever et son coucher, pour les heures des "
+"crépuscules calculées depuis la localisation"
+
+#. settings-schema.json->is_sunrise_auto->description
+msgid "Sync sunrise from location"
+msgstr "Synchroniser le lever du soleil depuis la localisation"
+
+#. settings-schema.json->is_sunrise_auto->tooltip
+#. settings-schema.json->is_sunset_auto->tooltip
+msgid ""
+"Automatically computes the twilight time from the location and the chosen "
+"sun level"
+msgstr ""
+"Calcule automatiquement l'heure du crépuscule depuis la localisation et la "
+"hauteur du soleil choisie"
+
+#. settings-schema.json->manual_sunrise->description
+msgid "Sunrise"
+msgstr "Lever du soleil"
+
+#. settings-schema.json->manual_sunrise->tooltip
+#. settings-schema.json->manual_sunset->tooltip
+msgid "Same time every day"
+msgstr "Même heure chaque jour"
+
+#. settings-schema.json->auto_sunrise->description
+msgid "Next sunrise"
+msgstr "Prochain lever du soleil"
+
+#. settings-schema.json->auto_sunrise->tooltip
+#. settings-schema.json->auto_sunset->tooltip
+msgid "Can be several days away in polar regions"
+msgstr "Peut être dans plusieurs jours dans les régions polaires"
+
+#. settings-schema.json->is_sunset_auto->description
+msgid "Sync sunset from location"
+msgstr "Synchroniser le coucher du soleil depuis la localisation"
+
+#. settings-schema.json->manual_sunset->description
+msgid "Sunset"
+msgstr "Coucher du soleil"
+
+#. settings-schema.json->auto_sunset->description
+msgid "Next sunset"
+msgstr "Prochain coucher du soleil"
+
+#. settings-schema.json->is_location_auto->description
+msgid "Sync from system"
 msgstr "Synchroniser depuis le système"
 
-#. 5.8->settings-schema.json->settings_location_switch_sync-from-
-#. timezone->tooltip
+#. settings-schema.json->is_location_auto->tooltip
 msgid ""
-"Dynamically sync the location coordinates from the region and city defined "
-"in the system using a local database"
+"Automatically gets the coordinates from the system's region and city "
+"(timezone), using a local database"
 msgstr ""
-"Synchroniser dynamiquement les coordonnées de l'emplacement depuis la région "
-"et la ville définies dans le système en utilisant une base de données locale"
+"Obtient automatiquement les coordonnées depuis la région et la ville du "
+"système (fuseau horaire), à l'aide d'une base de données locale"
 
-#. 5.8->settings-schema.json->settings_location_button_open-os-
-#. settings->description
-#. 5.8->settings-schema.json->light-mode_themes_button_open-os-
-#. settings->description
-#. 5.8->settings-schema.json->light-mode_background_button_open-os-
-#. settings->description
-#. 5.8->settings-schema.json->dark-mode_themes_button_open-os-
-#. settings->description
-#. 5.8->settings-schema.json->dark-mode_background_button_open-os-
-#. settings->description
-msgid "Open the system settings"
-msgstr "Ouvrir les paramètres du système"
-
-#. 5.8->settings-schema.json->settings_location_button_open-os-
-#. settings->tooltip
-msgid ""
-"Open the system's settings window to select the region and city for the time "
-"zone"
-msgstr ""
-"Ouvrir la fenêtre des paramètres du système pour sélectionner la région et "
-"la ville pour le fuseau horaire"
-
-#. 5.8->settings-schema.json->settings_location_entry_latitude->description
+#. settings-schema.json->auto_latitude->description
+#. settings-schema.json->manual_latitude->description
 msgid "Latitude"
 msgstr "Latitude"
 
-#. 5.8->settings-schema.json->settings_location_entry_latitude->tooltip
-msgid "Geographical latitude in decimal degrees"
-msgstr "Latitude géographique en degrés décimaux"
+#. settings-schema.json->auto_latitude->tooltip
+#. settings-schema.json->manual_latitude->tooltip
+msgid "Geographical latitude in decimal degrees (°N)"
+msgstr "Latitude géographique en degrés décimaux (°N)"
 
-#. 5.8->settings-schema.json->settings_location_entry_longitude->description
+#. settings-schema.json->auto_longitude->description
+#. settings-schema.json->manual_longitude->description
 msgid "Longitude"
 msgstr "Longitude"
 
-#. 5.8->settings-schema.json->settings_location_entry_longitude->tooltip
-msgid "Geographical longitude in decimal degrees"
-msgstr "Longitude géographique en degrés décimaux"
+#. settings-schema.json->auto_longitude->tooltip
+#. settings-schema.json->manual_longitude->tooltip
+msgid "Geographical longitude in decimal degrees (°E)"
+msgstr "Longitude géographique en degrés décimaux (°E)"
 
-#. 5.8->settings-schema.json->settings_location_button_show-twilight-
-#. times->description
-msgid "Show switch times in a notification"
-msgstr "Montrer les heures de commutation dans une notification"
+#. settings-schema.json->are_themes_applied_on_change->description
+#. settings-schema.json->are_backgrounds_applied_on_change->description
+msgid "Apply on appearance change"
+msgstr "Appliquer au changement d'apparence"
 
-#. 5.8->settings-schema.json->settings_location_button_show-twilight-
-#. times->tooltip
+#. settings-schema.json->are_themes_applied_on_change->tooltip
+#. settings-schema.json->are_backgrounds_applied_on_change->tooltip
+msgid "Automatically applies a preset each time the appearance changes"
+msgstr "Applique automatiquement un préréglage à chaque changement d'apparence"
+
+#. settings-schema.json->are_themes_saved_on_change->description
+#. settings-schema.json->are_backgrounds_saved_on_change->description
+msgid "Save on system changes"
+msgstr "Enregistrer aux changements du système"
+
+#. settings-schema.json->are_themes_saved_on_change->tooltip
+#. settings-schema.json->are_backgrounds_saved_on_change->tooltip
 msgid ""
-"Show today's switch times for light and dark modes based on the current "
-"location via a system notification message"
+"Automatically saves the current appearance's preset each time the system "
+"settings change"
 msgstr ""
-"Afficher les heures de commutation d'aujourd'hui pour les modes clair et "
-"sombre en fonction de l'emplacement actuel via un message de notification du "
-"système"
+"Enregistre automatiquement le préréglage de l'apparence actuelle à chaque "
+"changement des paramètres du système"
 
-#. 5.8->settings-schema.json->light-mode_themes_button_open-os-
-#. settings->tooltip
-#. 5.8->settings-schema.json->dark-mode_themes_button_open-os-
-#. settings->tooltip
-msgid "Open the system's settings window to select the themes"
+#. settings-schema.json->save_light_themes_from_system->description
+#. settings-schema.json->save_dark_themes_from_system->description
+#. settings-schema.json->save_light_backgrounds_from_system->description
+#. settings-schema.json->save_dark_backgrounds_from_system->description
+msgid "Save from system"
+msgstr "Enregistrer depuis le système"
+
+#. settings-schema.json->light_themes_last_save->description
+#. settings-schema.json->dark_themes_last_save->description
+#. settings-schema.json->light_backgrounds_last_save->description
+#. settings-schema.json->dark_backgrounds_last_save->description
+msgid "Last save"
+msgstr "Dernier enregistrement"
+
+#. settings-schema.json->light_themes_last_save->tooltip
+#. settings-schema.json->dark_themes_last_save->tooltip
+#. settings-schema.json->light_backgrounds_last_save->tooltip
+#. settings-schema.json->dark_backgrounds_last_save->tooltip
+msgid "When the preset was last copied from the system settings"
 msgstr ""
-"Ouvrir la fenêtre des paramètres du système pour sélectionner les thèmes"
+"Moment où le préréglage a été copié depuis les paramètres du système pour la "
+"dernière fois"
 
-#. 5.8->settings-schema.json->light-mode_themes_button_detect->description
-#. 5.8->settings-schema.json->light-mode_background_button_detect->description
-#. 5.8->settings-schema.json->dark-mode_themes_button_detect->description
-#. 5.8->settings-schema.json->dark-mode_background_button_detect->description
-msgid "Detect from the system"
-msgstr "Détecter depuis le système"
+#. settings-schema.json->apply_light_themes->description
+#. settings-schema.json->apply_dark_themes->description
+#. settings-schema.json->apply_light_backgrounds->description
+#. settings-schema.json->apply_dark_backgrounds->description
+msgid "Apply to system"
+msgstr "Appliquer au système"
 
-#. 5.8->settings-schema.json->light-mode_themes_button_detect->tooltip
+#. settings-schema.json->copy_light_themes_to_dark->description
+#. settings-schema.json->copy_light_backgrounds_to_dark->description
+msgid "Copy to dark preset"
+msgstr "Copier vers le préréglage sombre"
+
+#. settings-schema.json->copy_dark_themes_to_light->description
+#. settings-schema.json->copy_dark_backgrounds_to_light->description
+msgid "Copy to light preset"
+msgstr "Copier vers le préréglage clair"
+
+#. settings-schema.json->are_commands_run_on_change->description
+msgid "Run on appearance change"
+msgstr "Exécuter au changement d'apparence"
+
+#. settings-schema.json->are_commands_run_on_change->tooltip
 msgid ""
-"Detect the system's themes currently set and assign them to the light mode"
+"Automatically runs the commands presets each time the appearance changes"
 msgstr ""
-"Détecter les thèmes actuellement définis dans le système et les attribuer au "
-"mode clair"
+"Exécute automatiquement les préréglages de commandes à chaque changement "
+"d'apparence"
 
-#. 5.8->settings-schema.json->light-mode_themes_entry_mouse-
-#. pointer->description
-#. 5.8->settings-schema.json->dark-mode_themes_entry_mouse-
-#. pointer->description
-msgid "Mouse pointer"
-msgstr "Pointeur de la souris"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_mouse-pointer->tooltip
-#. 5.8->settings-schema.json->dark-mode_themes_entry_mouse-pointer->tooltip
-msgid "Name of the mouse pointer theme"
-msgstr "Nom du thème du pointeur de la souris"
-
-#. 5.8->settings-schema.json->light-
-#. mode_themes_entry_applications->description
-#. 5.8->settings-schema.json->dark-mode_themes_entry_applications->description
-msgid "Applications"
-msgstr "Applications"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_applications->tooltip
-#. 5.8->settings-schema.json->dark-mode_themes_entry_applications->tooltip
-msgid "Name of the applications theme (GTK theme)"
-msgstr "Nom du thème des applications (thème GTK)"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_icons->description
-#. 5.8->settings-schema.json->dark-mode_themes_entry_icons->description
-msgid "Icons"
-msgstr "Icônes"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_icons->tooltip
-#. 5.8->settings-schema.json->dark-mode_themes_entry_icons->tooltip
-msgid "Name of the icons theme"
-msgstr "Nom du thème des icônes"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_desktop->description
-#. 5.8->settings-schema.json->dark-mode_themes_entry_desktop->description
-msgid "Desktop"
-msgstr "Bureau"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_desktop->tooltip
-#. 5.8->settings-schema.json->dark-mode_themes_entry_desktop->tooltip
-msgid "Name of the desktop theme (Cinnamon theme)"
-msgstr "Nom du thème du bureau (thème Cinnamon)"
-
-#. 5.8->settings-schema.json->light-mode_themes_button_apply->description
-#. 5.8->settings-schema.json->light-mode_background_button_apply->description
-#. 5.8->settings-schema.json->dark-mode_themes_button_apply->description
-#. 5.8->settings-schema.json->dark-mode_background_button_apply->description
-msgid "Test applying to the system"
-msgstr "Tester d'appliquer au système"
-
-#. 5.8->settings-schema.json->light-mode_themes_button_apply->tooltip
-msgid "Apply the light mode themes to the system manually"
-msgstr "Appliquer manuellement les thèmes du mode clair au système"
-
-#. 5.8->settings-schema.json->both-modes_background_switch_enable->description
-msgid "Set desktop background"
-msgstr "Définir l'arrière-plan du bureau"
-
-#. 5.8->settings-schema.json->both-modes_background_switch_enable->tooltip
-msgid "Enable setting the desktop backgrounds for light and dark modes"
-msgstr "Définir les arrière-plans du bureau pour les modes clair et sombre"
-
-#. 5.8->settings-schema.json->light-mode_commands_switch_enable->description
-#. 5.8->settings-schema.json->dark-mode_commands_switch_enable->description
-msgid "Launch custom commands"
-msgstr "Lancer des commandes personnalisées"
-
-#. 5.8->settings-schema.json->light-mode_commands_switch_enable->tooltip
-msgid "Enable setting commands to be launched when switching to light mode"
-msgstr ""
-"Permettre de choisir des commandes à lancer lors du passage au mode clair"
-
-#. 5.8->settings-schema.json->light-mode_background_button_open-os-
-#. settings->tooltip
-#. 5.8->settings-schema.json->dark-mode_background_button_open-os-
-#. settings->tooltip
-msgid "Open the system's settings window to set the background settings"
-msgstr ""
-"Ouvrir la fenêtre des paramètres du système pour régler les paramètres "
-"d'arrière-plan du bureau"
-
-#. 5.8->settings-schema.json->light-mode_background_button_detect->tooltip
-msgid ""
-"Detect the system's background settings currently set and assign them to the "
-"light mode"
-msgstr ""
-"Détecter les paramètres d'arrière-plan du bureau actuellement définis dans "
-"le système et les attribuer au mode clair"
-
-#. 5.8->settings-schema.json->light-
-#. mode_background_switch_slideshow->description
-#. 5.8->settings-schema.json->dark-
-#. mode_background_switch_slideshow->description
-msgid "Slideshow"
-msgstr "Diaporama"
-
-#. 5.8->settings-schema.json->light-mode_background_switch_slideshow->tooltip
-#. 5.8->settings-schema.json->dark-mode_background_switch_slideshow->tooltip
-msgid "Set the desktop background to be a slideshow"
-msgstr "Définir l'arrière-plan du bureau comme diaporama"
-
-#. 5.8->settings-schema.json->light-
-#. mode_background_filechooser_file->description
-#. 5.8->settings-schema.json->dark-
-#. mode_background_filechooser_file->description
-msgid "Image file"
-msgstr "Fichier d'image"
-
-#. 5.8->settings-schema.json->light-mode_background_filechooser_file->tooltip
-#. 5.8->settings-schema.json->dark-mode_background_filechooser_file->tooltip
-msgid "Image file to be set as the desktop background"
-msgstr "Fichier d'image à utiliser comme arrière-plan du bureau"
-
-#. 5.8->settings-schema.json->light-
-#. mode_background_filechooser_folder->description
-#. 5.8->settings-schema.json->dark-
-#. mode_background_filechooser_folder->description
-msgid "Images folder"
-msgstr "Dossier d'images"
-
-#. 5.8->settings-schema.json->light-
-#. mode_background_filechooser_folder->tooltip
-#. 5.8->settings-schema.json->dark-mode_background_filechooser_folder->tooltip
-msgid "Folder containing images to be set for the desktop background slideshow"
-msgstr ""
-"Dossier contenant des images à utiliser pour le diaporama d'arrière-plan du "
-"bureau"
-
-#. 5.8->settings-schema.json->light-mode_background_button_apply->tooltip
-msgid "Apply the light mode background settings to the system manually"
-msgstr ""
-"Appliquer manuellement les paramètres d'arrière-plan du mode clair au système"
-
-#. 5.8->settings-schema.json->light-mode_commands_list->columns->title
-#. 5.8->settings-schema.json->dark-mode_commands_list->columns->title
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
 msgid "Name"
 msgstr "Nom"
 
-#. 5.8->settings-schema.json->light-mode_commands_list->columns->title
-#. 5.8->settings-schema.json->dark-mode_commands_list->columns->title
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
 msgid "Active"
 msgstr "Activée"
 
-#. 5.8->settings-schema.json->light-mode_commands_list->columns->title
-#. 5.8->settings-schema.json->dark-mode_commands_list->columns->title
-msgid "Expiry (s)"
-msgstr "Expiration (s)"
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
+msgid "Timeout (s)"
+msgstr "Délai (s)"
 
-#. 5.8->settings-schema.json->light-mode_commands_list->columns->title
-#. 5.8->settings-schema.json->dark-mode_commands_list->columns->title
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
 msgid "Command"
 msgstr "Commande"
 
-#. 5.8->settings-schema.json->light-mode_commands_list->tooltip
+#. settings-schema.json->light_commands->tooltip
+#. settings-schema.json->dark_commands->tooltip
 msgid ""
-"List of commands to be executed when switching to this mode\n"
+"Shell commands (run by sh), all launched simultaneously\n"
 "\n"
 "Notes:\n"
-"- the name's purpose is for error messages\n"
-"- the expiry time terminates the command's process early\n"
-"- an expiry of 0 second means never\n"
-"- a process refusing to terminate 10 seconds after the expiry is killed\n"
-"- the path is in the user's home directory (~/)\n"
-"- the error messages are displayed in a notification and reports stderr"
+"- the working directory is the user's home directory (~/)\n"
+"- a command exiting with a non-zero status triggers a warning notification "
+"reporting its Name and stderr\n"
+"- if the Name is empty, warning notifications report the Command instead\n"
+"- the timeout terminates (SIGTERM) the command's process early\n"
+"- a process still running 10 seconds after the timeout is killed (SIGKILL)\n"
+"- a timed-out command triggers a warning notification reporting its Name\n"
+"- a Timeout of 0 seconds is infinite"
 msgstr ""
-"Liste des commandes à exécuter lors du passage vers ce mode\n"
+"Commandes shell (exécutées par sh), toutes lancées simultanément\n"
 "\n"
 "Notes :\n"
-"- le nom est utilisé pour les messages d'erreur\n"
-"- le délai d'expiration termine prématurément le processus de la commande\n"
-"- un délai d'expiration de 0 seconde signifie jamais\n"
-"- un processus refusant de se terminer 10 secondes après le délai est tué\n"
-"- le chemin d'accès est dans le dossier personnel (~/)\n"
-"- les messages d'erreur sont affichés dans une notification et rapportent "
-"stderr"
+"- le répertoire de travail est le dossier personnel de l'utilisateur (~/)\n"
+"- une commande qui se termine avec un code de sortie différent de 0 "
+"déclenche une notification d'avertissement indiquant son Nom et sa sortie "
+"d'erreur (stderr)\n"
+"- si le Nom est vide, les notifications d'avertissement indiquent la "
+"Commande à la place\n"
+"- le délai termine (SIGTERM) le processus de la commande prématurément\n"
+"- un processus encore actif 10 secondes après le délai est tué (SIGKILL)\n"
+"- une commande qui dépasse le délai déclenche une notification "
+"d'avertissement indiquant son Nom\n"
+"- un Délai de 0 seconde est infini"
 
-#. 5.8->settings-schema.json->light-mode_commands_button_launch->description
-#. 5.8->settings-schema.json->dark-mode_commands_button_launch->description
-msgid "Test commands launch"
-msgstr "Tester le lancement des commandes"
-
-#. 5.8->settings-schema.json->light-mode_commands_button_launch->tooltip
-msgid "Test launching the commands set for the light mode"
-msgstr "Tester de lancer les commandes choisies pour le mode clair"
-
-#. 5.8->settings-schema.json->dark-mode_themes_button_detect->tooltip
-msgid ""
-"Detect the system's themes currently set and assign them to the dark mode"
-msgstr ""
-"Détecter les thèmes actuellement définis dans le système et les attribuer au "
-"mode sombre"
-
-#. 5.8->settings-schema.json->dark-mode_themes_button_apply->tooltip
-msgid "Apply the dark mode themes to the system manually"
-msgstr "Appliquer manuellement les thèmes du mode sombre au système"
-
-#. 5.8->settings-schema.json->dark-mode_commands_switch_enable->tooltip
-msgid "Enable setting commands to be launched when switching to dark mode"
-msgstr ""
-"Permettre de choisir des commandes à lancer lors du passage au mode sombre"
-
-#. 5.8->settings-schema.json->dark-mode_background_button_detect->tooltip
-msgid ""
-"Detect the system's background settings currently set and assign them to the "
-"dark mode"
-msgstr ""
-"Détecter les paramètres d'arrière-plan actuellement définis dans le système "
-"et les attribuer au mode sombre"
-
-#. 5.8->settings-schema.json->dark-mode_background_button_apply->tooltip
-msgid "Apply the dark mode background settings to the system manually"
-msgstr ""
-"Appliquer manuellement les paramètres d'arrière-plan du mode sombre au "
-"système"
-
-#. 5.8->settings-schema.json->dark-mode_commands_list->tooltip
-msgid ""
-"List of commands to be executed when switching to this mode\n"
-"\n"
-"Notes:\n"
-"- the name's purpose is for error messages\n"
-"- the expiry time kills the command's process\n"
-"- an expiry of 0 seconds means never\n"
-"- any child process won't be able to expire\n"
-"- the path is in the ~ directory\n"
-"- the error messages reports stderr when the return status is not 0 and will "
-"appear in a notification"
-msgstr ""
-"Liste des commandes à exécuter lors du passage vers ce mode\n"
-"\n"
-"Notes :\n"
-"- le nom est utilisé pour les messages d'erreur\n"
-"- le délai d'expiration tue le processus de la commande\n"
-"- un délai d'expiration de 0 seconde signifie jamais\n"
-"- le délai ne fait pas expirer les processus enfants\n"
-"- le chemin d'accès est dans le répertoire ~\n"
-"- les messages d'erreur rapportent stderr lorsque l'état de retour n'est pas "
-"0 et apparaîtront dans une notification"
-
-#. 5.8->settings-schema.json->dark-mode_commands_button_launch->tooltip
-msgid "Test launching the commands set for the dark mode"
-msgstr "Tester de lancer les commandes choisies pour le mode sombre"
+#. settings-schema.json->run_light_commands->description
+#. settings-schema.json->run_dark_commands->description
+msgid "Run now"
+msgstr "Exécuter maintenant"

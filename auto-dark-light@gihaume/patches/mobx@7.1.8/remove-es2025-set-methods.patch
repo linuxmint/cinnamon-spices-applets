@@ -1,0 +1,50 @@
+diff --git a/dist/mobx.esm.development.js b/dist/mobx.esm.development.js
+index 7ae249f307c3dc937b26dbbeb065933b3969318f..14c9509d0ad2b0f1c371af647b859a68a0e5247c 100644
+--- a/dist/mobx.esm.development.js
++++ b/dist/mobx.esm.development.js
+@@ -4459,27 +4459,6 @@ class ObservableSet {
+       }
+     });
+   }
+-  intersection(otherSet) {
+-    return new Set(this).intersection(otherSet);
+-  }
+-  union(otherSet) {
+-    return new Set(this).union(otherSet);
+-  }
+-  difference(otherSet) {
+-    return new Set(this).difference(otherSet);
+-  }
+-  symmetricDifference(otherSet) {
+-    return new Set(this).symmetricDifference(otherSet);
+-  }
+-  isSubsetOf(otherSet) {
+-    return new Set(this).isSubsetOf(otherSet);
+-  }
+-  isSupersetOf(otherSet) {
+-    return new Set(this).isSupersetOf(otherSet);
+-  }
+-  isDisjointFrom(otherSet) {
+-    return new Set(this).isDisjointFrom(otherSet);
+-  }
+   replace(other) {
+     if (isObservableSet(other)) {
+       other = new Set(other);
+diff --git a/dist/types/observableset.d.ts b/dist/types/observableset.d.ts
+index 2518d30a043f74cb9ce297e6bd26230e6b0fdcf6..b68051413fe669ad7eec18018ae27d076ae3b25d 100644
+--- a/dist/types/observableset.d.ts
++++ b/dist/types/observableset.d.ts
+@@ -45,13 +45,6 @@ export declare class ObservableSet<T = any> implements Set<T>, IInterceptable<IS
+     entries(): SetIterator<[T, T]>;
+     keys(): SetIterator<T>;
+     values(): SetIterator<T>;
+-    intersection<U>(otherSet: ReadonlySetLike<U> | Set<U>): Set<T & U>;
+-    union<U>(otherSet: ReadonlySetLike<U> | Set<U>): Set<T | U>;
+-    difference<U>(otherSet: ReadonlySetLike<U>): Set<T>;
+-    symmetricDifference<U>(otherSet: ReadonlySetLike<U> | Set<U>): Set<T | U>;
+-    isSubsetOf(otherSet: ReadonlySetLike<unknown>): boolean;
+-    isSupersetOf(otherSet: ReadonlySetLike<unknown>): boolean;
+-    isDisjointFrom(otherSet: ReadonlySetLike<unknown> | Set<unknown>): boolean;
+     replace(other: ObservableSet<T> | IObservableSetInitialValues<T>): ObservableSet<T>;
+     toJSON(): T[];
+     toString(): string;
