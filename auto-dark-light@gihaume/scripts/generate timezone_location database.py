@@ -1,10 +1,10 @@
-"""Writes the timezone location database, generated from the system's `zone.tab`, as the applet's source file `src/@platform/timezone_location/_database.js`."""
+"""Writes the timezone location database from the system's tzdata."""
 
 import re
 from pathlib import Path
 
 THIS_FILE_DIR = Path(__file__).parent
-OUTPUT_FILE = THIS_FILE_DIR / '../src/@platform/timezone_location/_database.js'
+OUTPUT_FILE = THIS_FILE_DIR / '../src/_platform/timezone_location/_database.js'
 
 
 # Getting system timezones with their geographical coordinates from OS' database
