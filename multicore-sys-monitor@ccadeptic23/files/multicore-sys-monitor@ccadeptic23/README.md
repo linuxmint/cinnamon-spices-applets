@@ -41,6 +41,10 @@ The user can choose between the htop method (recommended) and the System Monitor
 
 Starting with Cinnamon 5.6, you can display the total amount transferred or the instantaneous transfer speed.
 
+## Disk
+You can display Disk I/O and Disk Usage.
+If a partition is in the ext4 file system, its total write volume (Lifetime Writes, in kilobytes) is also displayed in the tooltip, after the “𓂃🖊” emoji.
+
 ## Battery
 Starting with Cinnamon 5.6, you can display the percentage of charge for each battery.
 In the tooltip you can see info like this:

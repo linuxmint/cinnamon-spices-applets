@@ -1,3 +1,9 @@
+### v3.21.0~20261211
+  * Show Lifetime Writes (after 𓂃🖊) in tooltip (Disk I/O, only for ext4 partitions).
+  * Remove useless line feeds in tooltip.
+  * Fixes [#9375](https://github.com/linuxmint/cinnamon-spices-applets/issues/9375)
+  * Fixes [#9455](https://github.com/linuxmint/cinnamon-spices-applets/issues/9455)
+
 ### v3.20.0~20261128
   * Use Cinnamon.find_program_in_path() when it exists.
   * Ability to adjust manually the size of the tooltip.
