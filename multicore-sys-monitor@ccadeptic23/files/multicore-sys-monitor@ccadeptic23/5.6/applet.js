@@ -228,6 +228,11 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
         this.get_minNetShownValue();
         this.get_minDiskShownValue();
 
+        this.tooltipSpaceAtEndOfBox = 0;
+        this.tooltipIncreaseTopBottom = 0;
+        this.tooltipIncreaseLeftRight = 0;
+
+
         this.settings = new AppletSettings(this, UUID, this.instance_id);
         for (let _mod of ["CPUs", "Memory", "Swap", "Networks", "Disks", "Usage", "Battery"]) {
             this.settings.bind(`tooltip${_mod}UseCustomTranslation`, `tooltip${_mod}UseCustomTranslation`);
@@ -259,7 +264,6 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
         spaces = spaces_init + 2 * this.tooltipIncreaseLeftRight;
         this.settings.bind("tooltipChangeBackgroundColor", "tooltipChangeBackgroundColor", () => { this.setTooltipStyle(); });
         this.settings.bind("tooltipBackgroundColor", "tooltipBackgroundColor", () => { this.setTooltipStyle(); });
-        //~ this.settings.bind("widthWhithoutAnyGraph", "widthWhithoutAnyGraph");
         this.settings.bind("CPU_labelOn", "CPU_labelOn");
         this.settings.bind("CPU_labelForeground", "CPU_labelForeground");
         this.settings.bind("Mem_labelOn", "Mem_labelOn");
@@ -494,9 +498,7 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
             } else {
                 this.actor.set_style(null);
             }
-            //~ this.actor.set_style(`width: ${this.widthWhithoutAnyGraph}px;${border}`);
 
-            //~ this.setIcon();
             this.set_applet_label("📈📊📉")
         } else {
             this.set_applet_label("")
@@ -724,10 +726,6 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
                 Math.round(this.Net_width / this.graphStep) * this.graphStep
             );
         }
-        //~ if (this.Net_total_display && this.Net_totalCorner.includes("O") && Net_width < 80)
-            //~ Net_width = 80;
-        //~ if (this.Net_total_display && !this.Net_totalCorner.includes("O") && Net_width < 160)
-            //~ Net_width = 160;
         this.Net_width = Net_width;
     }
 
@@ -739,10 +737,6 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
                 Math.round(this.Disk_width / this.graphStep) * this.graphStep
             );
         }
-        //~ if (this.Disk_speed_display && this.Disk_speedCorner.includes("O") && Disk_width < 80)
-            //~ Disk_width = 80;
-        //~ if (this.Disk_speed_display && !this.Disk_speedCorner.includes("O") && Disk_width < 160)
-            //~ Disk_width = 160;
         this.Disk_width = Disk_width;
     }
 
@@ -989,7 +983,6 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
                     let window = app.get_windows()[0];
                     this.settingsTab = tab;
 
-                    //~ window.maximize(VERTICAL);
                     window.activate(300);
                     if (window.set_maximize_flags) {
                         window.set_maximize_flags(VERTICAL);
@@ -1783,7 +1776,7 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
             let size = info.get_attribute_as_string("filesystem::size");
             return [parseInt(size), parseInt(used)];
         } catch(e) {
-            global.log(UUID + " - disk_usage("+path+"): "+e);
+            //~ global.log(UUID + " - disk_usage("+path+"): "+e);
             return [0, 0];
         }
     }
@@ -1900,13 +1893,7 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
             }
         }
         for (let provider of providers) {
-            //~ if (this.tooltipSpaceAtEndOfBox > 0)
-                //~ for (let i=0; i<this.tooltipSpaceAtEndOfBox; i++)
-                    //~ appletTooltipString += "\n";
-            if (provider === "swapProvider")
-                appletTooltipString += this[provider].getTooltipString();
-            else
-                appletTooltipString += this[provider].getTooltipString() + "\n";
+            appletTooltipString += this[provider].getTooltipString();
         }
 
         var _around = "";
@@ -2121,7 +2108,7 @@ var MemDataProvider = class MemDataProvider {
                 toolTipString += (attributes[i]).split(":")[0].padStart(spaces, " ") + ":\t" + "" + formatNumber(parseFloat((Math.round(1000 * this.currentReadings[i])/10)).toFixed(2), 2).padStart(8, " ") + percentChar + "\n";
             }
         }
-        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);;
+        return toolTipString.trimEnd() + "\n".repeat(1 + this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabled() {
@@ -2184,7 +2171,7 @@ var BufferCacheSharedDataProvider = class BufferCacheSharedDataProvider {
             let valueLen = (""+value).length;
             toolTipString += attributes[i].padStart(spaces - lenColon, " ") + colon + "\t" + "" + value.padStart(8, " ") + " " + unit.padStart(6, " ") + "\n";
         }
-        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
+        return toolTipString.trimEnd() + "\n".repeat(1 + this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabledTooltip() {
@@ -2257,7 +2244,7 @@ var SwapDataProvider = class SwapDataProvider {
             toolTipString += _("Used:").split(":")[0].padStart(spaces, " ") + ":\t"  + "" + formatNumber(parseFloat(swapUsedAmount).toFixed(2), 2).padStart(8, " ") + " " + swapUsedUnit.padStart(6, " ") + "\n";
             toolTipString += _("Available:").split(":")[0].padStart(spaces, " ") + ":\t"  + "" + formatNumber(parseFloat(swapAvailableAmount).toFixed(2), 2).padStart(8, " ") + " " + swapAvailableUnit.padStart(6, " ");
         }
-        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
+        return toolTipString.trimEnd() + "\n".repeat(1 + this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabled() {
@@ -2327,7 +2314,7 @@ var ZramDataProvider = class ZramDataProvider {
         toolTipString += bytesRow(_("Disk size"), this.data.disksize);
         toolTipString += bytesRow(_("Data"), this.data.orig);
         toolTipString += bytesRow(_("Compressed"), this.data.compr);
-        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
+        return toolTipString.trimEnd() + "\n".repeat(1 + this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabledTooltip() {
@@ -2409,7 +2396,6 @@ var MultiCpuDataProvider = class MultiCpuDataProvider {
             var percentage_str = "" + percentage;
             percentage_str = percentage_str.padStart(4);
             toolTipString += (_("CPU") + " ").padStart(spaces - lenColon, " ");
-            //~ toolTipString += colon + "\t" + " " + percentage_str + percentChar + "\n";
             toolTipString += colon + "\t" + " " + percentage_str + percentChar + "\n";
         } else {
             var _row = "";
@@ -2428,9 +2414,7 @@ var MultiCpuDataProvider = class MultiCpuDataProvider {
                         if (i % 4 === 0)
                             _row = "";
                         _row += ("" + i).padStart("100".length + lenColon - 1, " ");
-                        //~ toolTipString += colon + " " + percentage_str + percentChar;
                         _row += colon + " " + percentage_str + percentChar;
-                        //~ toolTipString += colon + percentage_str + percentChar;
                         if (i % 4 === 3) {
                             toolTipString += " ".padStart(Math.trunc(Math.abs((2 * spaces - _row.length) / 2)), " ");
                             toolTipString += _row;
@@ -2444,7 +2428,7 @@ var MultiCpuDataProvider = class MultiCpuDataProvider {
 
             }
         }
-        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
+        return toolTipString.trimEnd() + "\n".repeat(1 + this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get CPUCount() {
@@ -2643,7 +2627,7 @@ var NetDataProvider = class NetDataProvider {
                 toolTipString += _("Up:").split(":")[0].padStart(spaces, " ") + ":"  + "\t" + "" + up_value.padStart(8) + " " + up_unit.padStart(6, " ") + "\n";
             }
         }
-        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
+        return toolTipString.trimEnd() + "\n".repeat(1 + this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabled() {
@@ -2679,7 +2663,8 @@ var DiskDataProvider = class DiskDataProvider {
                 "tooltipRead": 0,
                 "tooltipWrite": 0,
                 "lastReading": [0, 0],
-                "readingRatesList": [0, 0]
+                "readingRatesList": [0, 0],
+                "lifetime_write_kbytes": 0
             });
             return;
         }
@@ -2696,7 +2681,8 @@ var DiskDataProvider = class DiskDataProvider {
                 "tooltipRead": 0,
                 "tooltipWrite": 0,
                 "lastReading": [0, 0],
-                "readingRatesList": [0, 0]
+                "readingRatesList": [0, 0],
+                "lifetime_write_kbytes": 0
             });
 
         }
@@ -2725,8 +2711,19 @@ var DiskDataProvider = class DiskDataProvider {
         var previousAmount = [0, 0];
 
         for (let i = 0, len = this.currentReadings.length; i < len; i++) {
-            let data_index = dataIds.indexOf(this.currentReadings[i]["id"]);
+            let id = this.currentReadings[i]["id"];
+            let data_index = dataIds.indexOf(id);
             if (data_index < 0) continue;
+            let lifetime_write_kbytes_file = `/sys/fs/ext4/${id}/lifetime_write_kbytes`;
+            readFileAsync(lifetime_write_kbytes_file)
+            .then((status) => {
+                var _status = 1 * parseInt(status.trim());
+                if (isNaN(_status)) _status = 0;
+                this.currentReadings[i]["lifetime_write_kbytes"] = _status;
+            })
+            .catch( e => {
+                this.currentReadings[i]["lifetime_write_kbytes"] = 0;
+            });
             this.currentReadings[i].read = data[data_index]["read"];
             this.currentReadings[i].write = data[data_index]["write"];
             currentAmount[0] = currentAmount[0] + this.currentReadings[i].read;
@@ -2778,6 +2775,12 @@ var DiskDataProvider = class DiskDataProvider {
             if (!this.currentReadings[i]) {
                 continue;
             }
+            let [lifetime_write_kb, lifetime_write_unit] = formatBytesValueUnit(1024 * this.currentReadings[i].lifetime_write_kbytes, 2, false);
+            //~ global.log("lifetime_write_kb: '" + lifetime_write_kb + "'");
+            if (lifetime_write_kb.length == 0 || isNaN(lifetime_write_kb) || parseFloat(lifetime_write_kb) == 0 || lifetime_write_kb == "NaN") {
+                lifetime_write_kb = 0;
+                lifetime_write_unit = "";
+            }
             let [read, read_unit] = formatBytesValueUnit(this.currentReadings[i].tooltipRead, 2);
             let [write, write_unit] = formatBytesValueUnit(this.currentReadings[i].tooltipWrite, 2);
             if (isNaN(read) || (typeof(read) === "string" && read.length <= 1)) {
@@ -2810,10 +2813,18 @@ var DiskDataProvider = class DiskDataProvider {
                     write_unit = UNITS[PREFIXES.indexOf(this.applet.Disk_minPrefix)]  + rate;
             }
 
-            if (this.currentReadings[i].name != this.currentReadings[i].id)
-                toolTipString += this.currentReadings[i].name.padStart(1, " ").padEnd(title.length - this.currentReadings[i].id.length - 1, " ") + this.currentReadings[i].id + "\n";
-            else
-                toolTipString += this.currentReadings[i].name.padEnd(22) + "\n";
+            //~ if (this.currentReadings[i].name != this.currentReadings[i].id) {
+                let lifetime_write_string = " ".repeat((" 𓂃🖊 9.99   " + lifetime_write_unit).length);
+                let pf_lifetime_write_kb = parseFloat(lifetime_write_kb);
+                if (!isNaN(pf_lifetime_write_kb))
+                    lifetime_write_string = (" 𓂃🖊 " + pf_lifetime_write_kb + " " + lifetime_write_unit).padEnd(spaces / 2, " ");
+                toolTipString   += this.currentReadings[i].name.padStart(1, " ").padEnd(title.length - this.currentReadings[i].id.length - lifetime_write_string.length - 1, " ")
+                                + this.currentReadings[i].id
+                                + lifetime_write_string
+                                + "\n";
+            //~ } else {
+                //~ toolTipString += this.currentReadings[i].name.padEnd(22) + "\n";
+            //~ }
 
             if (this.applet.Disk_symbolsInTooltip) {
                 toolTipString += (" ▼" + _(":")).split(":")[0].padStart(spaces, " ") + ":" + "\t" + "" + read.padStart(8, " ") + " " + read_unit.padStart(6, " ") + "\n";
@@ -2823,7 +2834,7 @@ var DiskDataProvider = class DiskDataProvider {
                 toolTipString += _("Write:").split(":")[0].padStart(spaces, " ") + ":" + "\t" + "" + write.padStart(8, " ") + " " + write_unit.padStart(6, " ") + "\n";
             }
         }
-        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
+        return toolTipString.trimEnd() + "\n".repeat(1 + this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get isEnabled() {
@@ -2909,7 +2920,7 @@ var DiskUsageDataProvider = class DiskUsageDataProvider {
             }
         }
 
-        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
+        return toolTipString.trimEnd() + "\n".repeat(1 + this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get PathCount() {
@@ -3003,7 +3014,7 @@ var BatteryDataProvider = class BatteryDataProvider {
             }
         }
 
-        return toolTipString.trimEnd() + "\n".repeat(this.applet.tooltipSpaceAtEndOfBox);
+        return toolTipString.trimEnd() + "\n".repeat(1 + this.applet.tooltipSpaceAtEndOfBox);
     }
 
     get PathCount() {
