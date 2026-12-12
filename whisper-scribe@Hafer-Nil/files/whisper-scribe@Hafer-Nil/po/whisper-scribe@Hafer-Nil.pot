@@ -1,0 +1,582 @@
+# WHISPER SCRIBE
+# This file is put in the public domain.
+# Hafer-Nil, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: whisper-scribe@Hafer-Nil 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-09 13:55+0100\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. applet.js:217
+msgid "Click to dictate, right-click for the menu"
+msgstr ""
+
+#. applet.js:225
+msgid "Listening… click to stop"
+msgstr ""
+
+#. applet.js:228
+msgid "Transcribing…"
+msgstr ""
+
+#. applet.js:232
+#, javascript-format
+msgid "Downloading %s: %d%%"
+msgstr ""
+
+#. applet.js:233 settings_widgets.py:258
+msgid "Installing whisper.cpp…"
+msgstr ""
+
+#. applet.js:236
+msgid "The setup is not complete. Click to open the settings."
+msgstr ""
+
+#. metadata.json->name
+#. applet.js:310
+msgid "Whisper Scribe"
+msgstr ""
+
+#. applet.js:334
+msgid "No audio was recorded. Check the microphone and the input level."
+msgstr ""
+
+#. applet.js:336
+msgid "No recording program was found. Install pipewire-bin."
+msgstr ""
+
+#. applet.js:338
+msgid ""
+"Downloads need curl or wget. Install one of them, for example with \"sudo "
+"apt install curl\"."
+msgstr ""
+
+#. applet.js:340
+msgid "This model is no longer offered for download. Try another model."
+msgstr ""
+
+#. applet.js:342
+msgid ""
+"The selected model is not downloaded. The \"Status\" section of the settings "
+"offers the download."
+msgstr ""
+
+#. applet.js:344
+msgid ""
+"whisper.cpp is not installed. The \"Status\" section of the settings offers "
+"the installation."
+msgstr ""
+
+#. applet.js:357
+msgid "Stop and insert"
+msgstr ""
+
+#. applet.js:358
+msgid "Stop, insert and press Enter"
+msgstr ""
+
+#. settings-schema.json->kb-cancel->description
+#. applet.js:359
+msgid "Cancel dictation"
+msgstr ""
+
+#. applet.js:362
+msgid "Cancel transcription"
+msgstr ""
+
+#. applet.js:370
+msgid "Cancel download"
+msgstr ""
+
+#. applet.js:375
+msgid "Retry last recording"
+msgstr ""
+
+#. applet.js:398
+#, javascript-format
+msgid "Dictation language: %s"
+msgstr ""
+
+#. applet.js:410
+msgid "More languages…"
+msgstr ""
+
+#. settings-schema.json->threads->options
+#. applet.js:459
+msgid "Automatic"
+msgstr ""
+
+#. applet.js:468
+msgid "Language set to Automatic"
+msgstr ""
+
+#. applet.js:469
+#, javascript-format
+msgid "The model %s does not know the language %s."
+msgstr ""
+
+#. applet.js:570 applet.js:735
+msgid "Dictation failed"
+msgstr ""
+
+#. applet.js:631
+msgid "Could not open the microphone"
+msgstr ""
+
+#. applet.js:671
+msgid "The microphone delivered no sound"
+msgstr ""
+
+#. applet.js:672
+msgid "It may be muted. Check it in the microphone settings."
+msgstr ""
+
+#. applet.js:721
+msgid "Transcription failed"
+msgstr ""
+
+#. applet.js:736 applet.js:808
+msgid "Copied to the clipboard"
+msgstr ""
+
+#. applet.js:740
+msgid "Dictation inserted"
+msgstr ""
+
+#. applet.js:839
+msgid "Typing is not available"
+msgstr ""
+
+#. applet.js:840
+msgid "Install wtype. The text was pasted instead."
+msgstr ""
+
+#. applet.js:840
+msgid "Install xdotool. The text was pasted instead."
+msgstr ""
+
+#. applet.js:911
+msgid "Please wait until the running download has finished"
+msgstr ""
+
+#. applet.js:922
+msgid "whisper.cpp was installed"
+msgstr ""
+
+#. applet.js:924
+msgid "Installation failed"
+msgstr ""
+
+#. applet.js:939
+#, javascript-format
+msgid "Model %s is ready"
+msgstr ""
+
+#. applet.js:942
+msgid "Download cancelled"
+msgstr ""
+
+#. applet.js:944
+msgid "Download failed"
+msgstr ""
+
+#. applet.js:958
+msgid "Please wait until the dictation has finished"
+msgstr ""
+
+#. settings_widgets.py:67
+msgid ""
+"The volume of these sounds needs GSound, which is not installed (package "
+"gir1.2-gsound-1.0). Until then they play at the system volume; change that "
+"with the button below."
+msgstr ""
+
+#. settings_widgets.py:252
+msgid "whisper.cpp is installed (CLI and server)"
+msgstr ""
+
+#. settings_widgets.py:254
+msgid "whisper.cpp is installed (server only)"
+msgstr ""
+
+#. settings_widgets.py:256
+msgid "whisper.cpp is installed (CLI only)"
+msgstr ""
+
+#. settings_widgets.py:260
+msgid "Checking whether whisper.cpp can be installed…"
+msgstr ""
+
+#. settings_widgets.py:262
+msgid "whisper.cpp is not installed"
+msgstr ""
+
+#. settings_widgets.py:262
+msgid "Install"
+msgstr ""
+
+#. settings_widgets.py:264
+msgid ""
+"whisper.cpp is not available for this system yet. It is offered by Ubuntu "
+"26.04 and by Linux Mint releases based on it."
+msgstr ""
+
+#. settings_widgets.py:307
+#, python-format
+msgid "Downloading model %s… %d %%"
+msgstr ""
+
+#. settings_widgets.py:308
+msgid "Cancel"
+msgstr ""
+
+#. settings_widgets.py:313
+#, python-format
+msgid "Model %s is downloaded (%d MB)"
+msgstr ""
+
+#. settings_widgets.py:314
+msgid "Delete"
+msgstr ""
+
+#. settings_widgets.py:317
+#, python-format
+msgid "Model %s is not downloaded (%s)"
+msgstr ""
+
+#. settings_widgets.py:318
+msgid "Download"
+msgstr ""
+
+#. settings_widgets.py:331
+#, python-format
+msgid "Recording with %s"
+msgstr ""
+
+#. settings_widgets.py:333
+msgid "No recording program found. Install pipewire-bin."
+msgstr ""
+
+#. settings_widgets.py:342
+#, python-format
+msgid "Typing with %s"
+msgstr ""
+
+#. settings_widgets.py:344
+#, python-format
+msgid "Typing the text needs %s. Install it."
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Dictate into any window with Whisper, locally and offline with whisper.cpp."
+msgstr ""
+
+#. settings-schema.json->page-dictation->title
+msgid "Dictation"
+msgstr ""
+
+#. settings-schema.json->page-input->title
+msgid "Microphone and text"
+msgstr ""
+
+#. settings-schema.json->page-keys->title
+#. settings-schema.json->sec-keys->title
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#. settings-schema.json->sec-engine->title
+msgid "Model settings"
+msgstr ""
+
+#. settings-schema.json->sec-setup->title
+msgid "Status"
+msgstr ""
+
+#. settings-schema.json->sec-vocabulary->title
+msgid "Names and terms"
+msgstr ""
+
+#. settings-schema.json->sec-mic->title
+msgid "Microphone"
+msgstr ""
+
+#. settings-schema.json->sec-insert->title
+msgid "Inserting the text"
+msgstr ""
+
+#. settings-schema.json->sec-panel->title
+msgid "Panel and sound"
+msgstr ""
+
+#. settings-schema.json->model->description
+msgid "Model"
+msgstr ""
+
+#. settings-schema.json->model->options
+msgid "Tiny · 32 MB"
+msgstr ""
+
+#. settings-schema.json->model->options
+msgid "Base · 60 MB"
+msgstr ""
+
+#. settings-schema.json->model->options
+msgid "Small · 190 MB"
+msgstr ""
+
+#. settings-schema.json->model->options
+msgid "Medium · 539 MB"
+msgstr ""
+
+#. settings-schema.json->model->options
+msgid "Large Turbo · 574 MB"
+msgstr ""
+
+#. settings-schema.json->model->tooltip
+msgid ""
+"Smaller models answer faster, larger ones recognize speech more reliably but "
+"need more processor time and memory."
+msgstr ""
+
+#. settings-schema.json->accuracy->description
+msgid "Accuracy"
+msgstr ""
+
+#. settings-schema.json->accuracy->options
+msgid "Fast"
+msgstr ""
+
+#. settings-schema.json->accuracy->options
+msgid "Balanced"
+msgstr ""
+
+#. settings-schema.json->accuracy->options
+msgid "Precise"
+msgstr ""
+
+#. settings-schema.json->accuracy->tooltip
+msgid ""
+"Higher accuracy makes the model weigh several candidate texts before it "
+"decides, which can improve punctuation and word choice but makes "
+"transcribing slower."
+msgstr ""
+
+#. settings-schema.json->use-gpu->description
+msgid "Use the GPU"
+msgstr ""
+
+#. settings-schema.json->use-gpu->tooltip
+msgid ""
+"Transcribes on the graphics card instead of the processor, which is much "
+"faster. Shown only because the installed whisper.cpp can use one."
+msgstr ""
+
+#. settings-schema.json->threads->description
+msgid "Processor threads"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "1"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "2"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "4"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "6"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "8"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "12"
+msgstr ""
+
+#. settings-schema.json->threads->options
+msgid "16"
+msgstr ""
+
+#. settings-schema.json->threads->tooltip
+msgid ""
+"Automatic uses about 80 % of the processor cores. Choose fewer threads if "
+"dictating slows down other programs too much."
+msgstr ""
+
+#. settings-schema.json->keep-model->description
+msgid "Keep the model loaded"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "Never"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "For 5 minutes"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "For 15 minutes"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "For 30 minutes"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "For 1 hour"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "For 4 hours"
+msgstr ""
+
+#. settings-schema.json->keep-model->options
+msgid "Always"
+msgstr ""
+
+#. settings-schema.json->keep-model->tooltip
+msgid ""
+"Keeps the model in memory so that dictating starts at once. Choose a short "
+"time or Never if memory is tight, or Always if you dictate often."
+msgstr ""
+
+#. settings-schema.json->language->description
+msgid "Dictation language"
+msgstr ""
+
+#. settings-schema.json->language->tooltip
+msgid ""
+"Automatic detects the spoken language. Choosing it makes recognition faster "
+"and more reliable."
+msgstr ""
+
+#. settings-schema.json->terms->description
+msgid "Comma-separated list of words to spell correctly"
+msgstr ""
+
+#. settings-schema.json->terms->tooltip
+msgid ""
+"Whisper often misspells names and technical terms. Enter them here as they "
+"should be written, for example: Linux Mint, Cinnamon, Kubernetes. Whisper "
+"then spells them this way more often, but it cannot be forced."
+msgstr ""
+
+#. settings-schema.json->sound-settings->description
+msgid "Microphone settings…"
+msgstr ""
+
+#. settings-schema.json->sound-settings->tooltip
+msgid ""
+"Dictation uses the system's microphone. This opens the Input page of the "
+"Cinnamon sound settings, where you choose the microphone and set its volume. "
+"Speak as you would when dictating: the input level should move well into its "
+"right half."
+msgstr ""
+
+#. settings-schema.json->max-seconds->units
+msgid "seconds"
+msgstr ""
+
+#. settings-schema.json->max-seconds->description
+msgid "Maximum recording length"
+msgstr ""
+
+#. settings-schema.json->insert-mode->description
+msgid "Insert the text by"
+msgstr ""
+
+#. settings-schema.json->insert-mode->options
+msgid "Pasting (recommended)"
+msgstr ""
+
+#. settings-schema.json->insert-mode->options
+msgid "Typing it (xdotool or wtype)"
+msgstr ""
+
+#. settings-schema.json->insert-mode->options
+msgid "Only copying it to the clipboard"
+msgstr ""
+
+#. settings-schema.json->insert-mode->tooltip
+msgid ""
+"The text goes to the window that has the focus when the transcription is "
+"ready. Pasting works in most terminals as well."
+msgstr ""
+
+#. settings-schema.json->space-before->description
+msgid "Add a space before the text"
+msgstr ""
+
+#. settings-schema.json->restore-clipboard->description
+msgid "Restore the clipboard after pasting"
+msgstr ""
+
+#. settings-schema.json->notify-text->description
+msgid "Show the dictated text in a notification"
+msgstr ""
+
+#. settings-schema.json->show-timer->description
+msgid "Show the recording time in the panel"
+msgstr ""
+
+#. settings-schema.json->play-sounds->description
+msgid "Play a short sound when recording starts and stops"
+msgstr ""
+
+#. settings-schema.json->play-sounds->tooltip
+msgid ""
+"Start speaking after the first sound: it plays just before the microphone "
+"opens, so it is not recorded."
+msgstr ""
+
+#. settings-schema.json->sound-volume->description
+msgid "Volume of these sounds"
+msgstr ""
+
+#. settings-schema.json->sound-volume->tooltip
+msgid ""
+"Sets how loud the start and stop sounds are, relative to the system volume "
+"of system sounds."
+msgstr ""
+
+#. settings-schema.json->sound-volume-settings->description
+msgid "System sound volume…"
+msgstr ""
+
+#. settings-schema.json->sound-volume-settings->tooltip
+msgid ""
+"Opens the Sounds page of the Cinnamon sound settings. Its Sounds Volume sets "
+"the volume of all system sounds, which the start and stop sounds are part of."
+msgstr ""
+
+#. settings-schema.json->kb-dictate->description
+msgid "Start or stop dictation"
+msgstr ""
+
+#. settings-schema.json->kb-dictate->tooltip
+#. settings-schema.json->kb-dictate-enter->tooltip
+#. settings-schema.json->kb-cancel->tooltip
+msgid "The second field takes an optional alternative shortcut."
+msgstr ""
+
+#. settings-schema.json->kb-dictate-enter->description
+msgid "Stop dictation, insert and press Enter"
+msgstr ""
