@@ -1,0 +1,43 @@
+# ENHANCED SOUND APPLET
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# claudiux, 2018
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sound150@claudiux v2.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-08 01:04+0100\n"
+"PO-Revision-Date: 2026-10-16 19:16+0300\n"
+"Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
+"Language-Team: \n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#. 6.8/applet.js:183 6.6/applet.js:180 scripts/install_playerctl.sh:34
+#. scripts/install_imagemagick.sh:33
+msgid "Package needed!"
+msgstr ""
+
+#. 6.8/applet.js:184 6.6/applet.js:181 scripts/install_playerctl.sh:35
+msgid "Please install: playerctl"
+msgstr ""
+
+#. 6.8/applet.js:185 6.6/applet.js:182 scripts/install_imagemagick.sh:34
+msgid "Please install: imagemagick"
+msgstr ""
+
+#. 6.8->settings-schema.json->singleline->description
+#. 6.6->settings-schema.json->singleline->description
+msgid "Show song information on a single line"
+msgstr ""
+
+#. 6.8->settings-schema.json->reverseScrollingTouchpad->description
+#. 6.6->settings-schema.json->reverseScrollingTouchpad->description
+msgid "Reverse scrolling effect using Touchpad"
+msgstr ""
