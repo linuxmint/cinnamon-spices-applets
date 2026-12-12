@@ -1,3 +1,7 @@
+### v3.6.2~20261212
+* Remove debug messages from `~/.xsession-errors` file.
+* Code cleanup.
+
 ### v3.6.1~20261212
 * Respect preset at startup.
 
