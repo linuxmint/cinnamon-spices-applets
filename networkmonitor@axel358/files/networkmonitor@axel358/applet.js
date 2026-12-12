@@ -2,6 +2,7 @@ const Applet = imports.ui.applet;
 const Main = imports.ui.main;
 const Lang = imports.lang;
 const St = imports.gi.St;
+const Pango = imports.gi.Pango;
 const GTop = imports.gi.GTop;
 const Mainloop = imports.mainloop;
 const Settings = imports.ui.settings;
@@ -18,6 +19,11 @@ class NetworkUsageApplet extends Applet.TextApplet {
         this.settings.bind("decimal-places", "decimal_places", this.on_settings_changed);
         this.settings.bind("hide-umbral", "hide_umbral", this.on_settings_changed);
         this.settings.bind("display-style", "display_style", this.on_settings_changed);
+        this.settings.bind("fixed-width", "fixed_width", this.apply_width);
+        this.settings.bind("width", "width", this.apply_width);
+        this.settings.bind("text-align", "text_align", this.apply_width);
+
+        this.apply_width();
 
         this.set_applet_tooltip("Click for more details");
 
@@ -48,6 +54,25 @@ class NetworkUsageApplet extends Applet.TextApplet {
     on_settings_changed() {
         //TODO: This causes performance issues
         //this.update();
+    }
+
+    apply_width() {
+        const align = {
+            "left": [St.Align.START, Pango.Alignment.LEFT],
+            "center": [St.Align.MIDDLE, Pango.Alignment.CENTER],
+            "right": [St.Align.END, Pango.Alignment.RIGHT]
+        }[this.text_align] || [St.Align.MIDDLE, Pango.Alignment.CENTER];
+
+        if (this.fixed_width) {
+            //Keep the label inside a box of constant width so the panel doesn't shift
+            this._layoutBin.set_width(this.width * global.ui_scale);
+            this._layoutBin.set_alignment(align[0], St.Align.MIDDLE);
+            this._applet_label.clutter_text.set_line_alignment(align[1]);
+        } else {
+            this._layoutBin.set_width(-1);
+            this._layoutBin.set_alignment(St.Align.MIDDLE, St.Align.MIDDLE);
+            this._applet_label.clutter_text.set_line_alignment(Pango.Alignment.LEFT);
+        }
     }
 
     on_applet_clicked(event) {

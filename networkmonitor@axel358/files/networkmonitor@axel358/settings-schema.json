@@ -44,5 +44,34 @@
     "units" : "bytes per second",
     "description": "Hide speed if network traffic is less than",
     "tooltip": "Use a compact display style if network traffic is less than the specified amount"
+ },
+ "fixed-width" : {
+    "type": "switch",
+    "default" : false,
+    "description": "Use a fixed width",
+    "tooltip": "Keep the applet at a constant width so it doesn't shift other panel items when the speed changes"
+ },
+ "width" : {
+    "type": "spinbutton",
+    "default" : 90,
+    "min" : 10,
+    "max" : 500,
+    "step" : 5,
+    "units" : "pixels",
+    "dependency" : "fixed-width",
+    "description": "Width",
+    "tooltip": "Width of the applet when fixed width is enabled"
+ },
+ "text-align" : {
+    "type": "combobox",
+    "default" : "center",
+    "dependency" : "fixed-width",
+    "description": "Text alignment",
+    "options" : {
+        "Left" : "left",
+        "Center" : "center",
+        "Right" : "right"
+    },
+    "tooltip": "How the text is aligned inside the fixed width"
  }
 }
