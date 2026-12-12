@@ -1,0 +1,6 @@
+{
+    "uuid": "darkmodeforlinux@pbzin",
+    "name": "Dark Mode for Linux",
+    "description": "Automatically switches Cinnamon and GTK themes and the desktop color preference on a daily schedule.",
+    "max-instances": 1
+}
