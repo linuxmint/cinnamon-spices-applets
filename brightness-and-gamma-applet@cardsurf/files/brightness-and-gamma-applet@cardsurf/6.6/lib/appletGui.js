@@ -1,5 +1,3 @@
-
-const Lang = imports.lang;
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 const St = imports.gi.St;
@@ -41,7 +39,7 @@ var RadioMenuItem = class RadioMenuItem extends PopupMenu.PopupSubMenuMenuItem {
     _init_options(option_names) {
         for(let option_name of option_names) {
              let option = new PopupMenu.PopupMenuItem(option_name, false);
-             option.connect('activate', Lang.bind(this, this._on_option_clicked));
+             option.connect('activate', this._on_option_clicked.bind(this));
              this.menu.addMenuItem(option);
              this.options.push(option);
              this.dictionary_option_name_index[option_name] = this.options.length - 1;
@@ -163,7 +161,7 @@ var CheckboxMenuItem = class CheckboxMenuItem extends PopupMenu.PopupSubMenuMenu
              let option_name = option_names[i];
              let option_checked = options_checked[i];
              let option = new PopupMenu.PopupSwitchMenuItem(option_name, option_checked);
-             option.connect('toggled', Lang.bind(this, this._on_option_toggled));
+             option.connect('toggled', this._on_option_toggled.bind(this));
              this.options.push(option);
         }
     }
@@ -357,10 +355,10 @@ var MenuSliders = class MenuSliders {
     }
 
     update_preset_ornaments() {
-        global.log("update_preset_ornaments() - this.preset_items.length: " + this.preset_items.length);
+        //~ global.log("update_preset_ornaments() - this.preset_items.length: " + this.preset_items.length);
         for (let [preset, item] of (this.preset_items || [])) {
             if (this.applet.useScreenTemp) {
-                global.log("preset: " + JSON.stringify(preset, null, 2));
+                //~ global.log("preset: " + JSON.stringify(preset, null, 2));
                 item.setOrnament(PopupMenu.OrnamentType.DOT,
                     this.applet.brightness == preset["brightness"] &&
                     this.applet.screen_temp == preset["temperature"]
@@ -386,7 +384,7 @@ var MenuSliders = class MenuSliders {
     _init_items_brightness() {
         this._init_label(this.brightness_key, this.applet.brightness);
         this._init_slider(this.brightness_key, this.on_brightness_slider_changed, this.applet.minimum_brightness,
-                          this.applet.maximum_brightness, this.applet.brightness);
+                          this.applet.maximum_brightness, this.applet.brightness, 5);
         this.sliders[this.brightness_key].set_mark((100 - this.applet.minimum_brightness) / (this.applet.maximum_brightness - this.applet.minimum_brightness));
     }
 
@@ -424,7 +422,7 @@ var MenuSliders = class MenuSliders {
     _init_slider(key, callback, min_value, max_value, value, step=1) {
         let zero_one_range_value = this.get_zero_one_range_value(min_value, max_value, value);
         let slider = this.add_slider(key, zero_one_range_value, min_value, max_value, step);
-        slider.connect('value-changed', Lang.bind(this, callback));
+        slider.connect('value-changed', callback.bind(this));
     }
 
     get_zero_one_range_value(min_value, max_value, value) {
