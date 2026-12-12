@@ -67,6 +67,9 @@ All these tabs are directly accessible from the menu of this applet.
 
 ## FAQ
 
+### Using an Aqua Computer OCTO (HID adapter), tooltip only shows "Must be configured"
+Use a kernel 7.0+. Install it with `mintupdate` (View menu / Linux Kernels).
+
 ### How to display the temperature of each of my disks?
 
 #### Internal disks
