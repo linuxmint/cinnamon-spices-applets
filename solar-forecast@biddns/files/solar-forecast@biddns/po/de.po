@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: solar-forecast@biddns\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"PO-Revision-Date: 2026-12-09 12:00+0100\n"
+"Last-Translator: biddns\n"
+"Language-Team: German\n"
+
+#. TRANSLATORS: decimal separator of your language (e.g. "." or ",")
+#: applet.js:36
+msgid "."
+msgstr ","
+
+#: applet.js:48
+msgid "Sun"
+msgstr "So"
+
+#: applet.js:48
+msgid "Mon"
+msgstr "Mo"
+
+#: applet.js:48
+msgid "Tue"
+msgstr "Di"
+
+#: applet.js:48
+msgid "Wed"
+msgstr "Mi"
+
+#: applet.js:48
+msgid "Thu"
+msgstr "Do"
+
+#: applet.js:48
+msgid "Fri"
+msgstr "Fr"
+
+#: applet.js:48
+msgid "Sat"
+msgstr "Sa"
+
+#: applet.js:58 metadata.json->name
+msgid "Solar forecast"
+msgstr "Solar-Vorhersage"
+
+#: applet.js:159
+msgid "Fetch failed: %s"
+msgstr "Abruf fehlgeschlagen: %s"
+
+#: applet.js:227
+msgid "☀ Tomorrow will be a high-yield solar day"
+msgstr "☀ Morgen wird ein ertragreicher Solartag"
+
+#: applet.js:229
+msgid "%1$s: about %2$s kWh expected with %3$s h of sunshine. A good day for the washing machine, dishwasher & co."
+msgstr "%1$s: ca. %2$s kWh erwartet bei %3$s h Sonnenschein. Gut für Waschmaschine, Spülmaschine & Co."
+
+#. TRANSLATORS: weekday, month, day (e.g. "Wed 12/09"); %1$s = weekday, %2$s = month, %3$s = day
+#: applet.js:238
+msgid "%1$s %2$s/%3$s"
+msgstr "%1$s %3$s.%2$s."
+
+#. TRANSLATORS: month, day (e.g. "12/09"); %1$s = month, %2$s = day
+#: applet.js:242
+msgid "%1$s/%2$s"
+msgstr "%2$s.%1$s."
+
+#: applet.js:278
+msgid "n/a"
+msgstr "k. A."
+
+#: applet.js:279
+msgid "No data"
+msgstr "Keine Daten"
+
+#: applet.js:280
+msgid "Loading data …"
+msgstr "Lade Daten …"
+
+#: applet.js:285
+msgid "Today: %1$s kWh · 7 days: %2$s kWh"
+msgstr "Heute: %1$s kWh · 7 Tage: %2$s kWh"
+
+#: applet.js:288
+msgid "%1$s kWp · tilt %2$s° · azimuth %3$s°"
+msgstr "%1$s kWp · Neigung %2$s° · Azimut %3$s°"
+
+#: applet.js:291
+msgid "automatic"
+msgstr "automatisch"
+
+#: applet.js:291
+msgid "manual"
+msgstr "manuell"
+
+#: applet.js:294
+msgid "Location: %s"
+msgstr "Standort: %s"
+
+#: applet.js:312
+msgid "7-day total: %s kWh"
+msgstr "Summe 7 Tage: %s kWh"
+
+#: applet.js:317
+msgid "Refresh now"
+msgstr "Jetzt aktualisieren"
+
+#: applet.js:322
+msgid "Test notification"
+msgstr "Benachrichtigung testen"
+
+#: applet.js:327
+msgid "Settings …"
+msgstr "Einstellungen …"
+
+#: settings-schema.json->head1
+msgid "PV system"
+msgstr "Anlage"
+
+#: settings-schema.json->kwp
+msgid "Installed capacity"
+msgstr "Installierte Leistung"
+
+#: settings-schema.json->tilt
+msgid "Tilt (0 = flat, 90 = vertical)"
+msgstr "Neigung (0 = flach, 90 = senkrecht)"
+
+#: settings-schema.json->azimuth
+msgid "Orientation (azimuth: 180 = south, 90 = east, 270 = west, 0 = north)"
+msgstr "Ausrichtung (Azimut: 180 = Süd, 90 = Ost, 270 = West, 0 = Nord)"
+
+#: settings-schema.json->head2
+msgid "Location"
+msgstr "Standort"
+
+#: settings-schema.json->autoLocation
+msgid "Detect location automatically (via IP address)"
+msgstr "Standort automatisch ermitteln (über die IP-Adresse)"
+
+#: settings-schema.json->lat
+msgid "Latitude (manual / fallback)"
+msgstr "Breitengrad (manuell / Rückfallwert)"
+
+#: settings-schema.json->lon
+msgid "Longitude (manual / fallback)"
+msgstr "Längengrad (manuell / Rückfallwert)"
+
+#: settings-schema.json->head3
+msgid "Notification"
+msgstr "Benachrichtigung"
+
+#: settings-schema.json->notifyEnabled
+msgid "Notify the evening before a high-yield day"
+msgstr "Am Vorabend benachrichtigen, wenn der nächste Tag ertragreich wird"
+
+#: settings-schema.json->notifyHour
+msgid "Notification time (hour of the day, 0–23)"
+msgstr "Uhrzeit der Benachrichtigung (Stunde, 0–23)"
+
+#: settings-schema.json->notifyKwh
+msgid "Threshold: daily yield from which a day counts as high-yield"
+msgstr "Schwelle: ab diesem Tagesertrag gilt ein Tag als ertragreich"
+
+#: settings-schema.json->head4
+msgid "Model"
+msgstr "Modell"
+
+#: settings-schema.json->eff
+msgid "System efficiency (inverter, cables, soiling, shading)"
+msgstr "Systemwirkungsgrad (Wechselrichter, Kabel, Verschmutzung, Verschattung)"
+
+#: settings-schema.json->gamma
+msgid "Module temperature loss"
+msgstr "Temperaturverlust der Module"
+
+#: settings-schema.json->refresh
+msgid "Update interval"
+msgstr "Aktualisierungsintervall"
+
+#: metadata.json->description
+msgid "Photovoltaic yield forecast for the next 7 days based on Open-Meteo data: bar chart, evening notification and automatic location."
+msgstr "Ertragsvorhersage für die Photovoltaikanlage der nächsten 7 Tage auf Basis von Open-Meteo-Daten: Balkendiagramm, Abend-Benachrichtigung und automatischer Standort."
