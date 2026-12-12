@@ -190,7 +190,20 @@ MyApplet.prototype = {
             }
             let l = new Clutter.BinLayout();
             let b = new Clutter.Box();
-            let c = new Clutter.Texture({keep_aspect_ratio: true, filter_quality: 2, filename: this.vnstatImage });
+            let c;
+            if (Clutter.Texture) {
+                c = new Clutter.Texture({keep_aspect_ratio: true, filter_quality: 2, filename: this.vnstatImage });
+            } else {
+                const Cogl = imports.gi.Cogl;
+                const GdkPixbuf = imports.gi.GdkPixbuf;
+                // Read each new graph directly; vnstati overwrites the same file.
+                let pixbuf = GdkPixbuf.Pixbuf.new_from_file(this.vnstatImage);
+                let image = new Clutter.Image();
+                image.set_data(pixbuf.get_pixels(),
+                    pixbuf.get_has_alpha() ? Cogl.PixelFormat.RGBA_8888 : Cogl.PixelFormat.RGB_888,
+                    pixbuf.get_width(), pixbuf.get_height(), pixbuf.get_rowstride());
+                c = new Clutter.Actor({content: image, width: pixbuf.get_width(), height: pixbuf.get_height()});
+            }
             b.set_layout_manager(l);
             b.add_actor(c);
             this.imageWidget.set_child(b);
