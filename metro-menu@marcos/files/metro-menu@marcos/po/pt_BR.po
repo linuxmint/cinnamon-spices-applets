@@ -1,0 +1,1604 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: metro-menu@marcos\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: applet.js
+msgid "All applications"
+msgstr "Todos os aplicativos"
+
+#: applet.js
+msgid "Recent"
+msgstr "Recentes"
+
+#: applet.js
+msgid "Places"
+msgstr "Locais"
+
+#: applet.js
+msgid "User account"
+msgstr "Conta do usuário"
+
+#: applet.js
+msgid "Menu layouts"
+msgstr "Layouts do menu"
+
+#: applet.js
+msgid "Settings"
+msgstr "Configurações"
+
+#: applet.js
+msgid "Lock"
+msgstr "Bloquear"
+
+#: applet.js
+msgid "Power"
+msgstr "Energia"
+
+#: applet.js
+msgid "Hello"
+msgstr "Olá"
+
+#: applet.js
+msgid "Search programs, files and folders"
+msgstr "Pesquisar programas, arquivos e pastas"
+
+#: avatar.js
+msgid "Hello, %s!"
+msgstr "Olá, %s!"
+
+#: classic.js
+msgid "Start menu  ·  %s"
+msgstr "Menu Iniciar  ·  %s"
+
+#: classic.js
+msgid "Back"
+msgstr "Voltar"
+
+#: classic.js
+msgid "No frequent apps yet: they show up after being opened twice."
+msgstr "Ainda não há apps frequentes: eles aparecem depois de abertos 2 vezes."
+
+#: classic.js
+msgid "Programs"
+msgstr "Programas"
+
+#: classic.js
+msgid "Most used"
+msgstr "Mais usados"
+
+#: classic.js
+msgid "Pinned"
+msgstr "Fixados"
+
+#: classic.js
+msgid "Run…"
+msgstr "Executar…"
+
+#: classic.js
+msgid "Log out (%s)"
+msgstr "Sair (%s)"
+
+#: classic.js
+msgid "Shut down…"
+msgstr "Desligar…"
+
+#: classic.js
+msgid "All programs"
+msgstr "Todos os programas"
+
+#: classic.js
+msgid "No pinned apps yet. Open \"All programs\" and use the middle button (or three fingers) to pin."
+msgstr "Nenhum app fixado ainda. Abra \"Todos os programas\" e use o botão do meio (ou três dedos) para fixar."
+
+#: classic.js
+msgid "Documents"
+msgstr "Documentos"
+
+#: classic.js
+msgid "Pictures"
+msgstr "Imagens"
+
+#: classic.js
+msgid "Music"
+msgstr "Músicas"
+
+#: classic.js
+msgid "This computer"
+msgstr "Este computador"
+
+#: classic.js
+msgid "Recent items"
+msgstr "Itens recentes"
+
+#: classic.js
+msgid "Default applications"
+msgstr "Aplicativos padrão"
+
+#: classic.js
+msgid "Printers"
+msgstr "Impressoras"
+
+#: classic.js
+msgid "Shut down"
+msgstr "Desligar"
+
+#: classic.js
+msgid "Run"
+msgstr "Executar"
+
+#: colors.js
+msgid "Automatic"
+msgstr "Automático"
+
+#: constants.js
+msgid "Start menu for Cinnamon, in Metro and classic styles."
+msgstr "Menu iniciar para o Cinnamon, em estilo Metro e clássico."
+
+#: constants.js
+msgid "Idea, design and testing: Marcos."
+msgstr "Ideia, design e testes: Marcos."
+
+#: constants.js
+msgid "Flat"
+msgstr "Plano"
+
+#: constants.js
+msgid "Rounded"
+msgstr "Arredondado"
+
+#: constants.js
+msgid "Clock and calendar"
+msgstr "Relógio e calendário"
+
+#: constants.js
+msgid "Notes"
+msgstr "Notas"
+
+#: constants.js
+msgid "Tasks"
+msgstr "Tarefas"
+
+#: constants.js
+msgid "Weather"
+msgstr "Clima"
+
+#: constants.js
+msgid "Photos"
+msgstr "Fotos"
+
+#: constants.js
+msgid "Music player"
+msgstr "Player de música"
+
+#: constants.js
+msgid "Tiles only (default)"
+msgstr "Só tiles (padrão)"
+
+#: constants.js
+msgid "List + tiles"
+msgstr "Lista + tiles"
+
+#: constants.js
+msgid "Classic – 1 column"
+msgstr "Clássico – 1 coluna"
+
+#: constants.js
+msgid "Simple list with a banner"
+msgstr "Lista simples com banner"
+
+#: constants.js
+msgid "Classic – 2 columns"
+msgstr "Clássico – 2 colunas"
+
+#: constants.js
+msgid "Photo in the right column"
+msgstr "Foto na coluna da direita"
+
+#: constants.js
+msgid "Same, with the photo on top"
+msgstr "Igual, com a foto no topo"
+
+#: constants.js
+msgid "Windows 8.1 – full screen"
+msgstr "Windows 8.1 – tela cheia"
+
+#: constants.js
+msgid "Grouped tiles, full screen"
+msgstr "Tiles em grupos, em tela cheia"
+
+#: constants.js
+msgid "Pinned, recommended and search in the center"
+msgstr "Fixados, recomendados e pesquisa no centro"
+
+#: constants.js
+msgid "Vivid Metro"
+msgstr "Metro vivo"
+
+#: constants.js
+msgid "Monochrome Metro"
+msgstr "Metro monocromático"
+
+#: constants.js
+msgid "Blue Windows 10"
+msgstr "Windows 10 azul"
+
+#: constants.js
+msgid "Gray classic"
+msgstr "Clássico cinza"
+
+#: constants.js
+msgid "Classic 1 column"
+msgstr "Clássico 1 coluna"
+
+#: constants.js
+msgid "Trash"
+msgstr "Lixeira"
+
+#: constants.js
+msgid "Computer"
+msgstr "Computador"
+
+#: constants.js
+msgid "File system"
+msgstr "Sistema de arquivos"
+
+#: constants.js
+msgid "Vivid"
+msgstr "Vivas"
+
+#: constants.js
+msgid "Theme shades"
+msgstr "Tons do tema"
+
+#: constants.js
+msgid "Monochrome"
+msgstr "Monocromático"
+
+#: constants.js
+msgid "Gray"
+msgstr "Cinza"
+
+#: constants.js
+msgid "Grayscale"
+msgstr "Escala de cinza"
+
+#: constants.js
+msgid "On top, half outside"
+msgstr "Em cima, metade para fora"
+
+#: constants.js
+msgid "Bottom left"
+msgstr "Embaixo à esquerda"
+
+#: constants.js
+msgid "Hidden"
+msgstr "Oculta"
+
+#: constants.js
+msgid "Themes"
+msgstr "Temas"
+
+#: constants.js
+msgid "theme appearance colors borders icons cursor dark light"
+msgstr "tema aparência cores bordas ícones cursor escuro claro"
+
+#: constants.js
+msgid "Backgrounds"
+msgstr "Planos de fundo"
+
+#: constants.js
+msgid "wallpaper image background"
+msgstr "papel de parede imagem fundo wallpaper"
+
+#: constants.js
+msgid "Fonts"
+msgstr "Fontes"
+
+#: constants.js
+msgid "font typeface typography"
+msgstr "fonte letra tipografia"
+
+#: constants.js
+msgid "Effects"
+msgstr "Efeitos"
+
+#: constants.js
+msgid "animations effects"
+msgstr "animações efeitos"
+
+#: constants.js
+msgid "Panel"
+msgstr "Painel"
+
+#: constants.js
+msgid "bar panel taskbar"
+msgstr "barra painel taskbar"
+
+#: constants.js
+msgid "applet add-ons panel"
+msgstr "applet complementos painel"
+
+#: constants.js
+msgid "Extensions"
+msgstr "Extensões"
+
+#: constants.js
+msgid "extension"
+msgstr "extensão"
+
+#: constants.js
+msgid "Actions"
+msgstr "Ações"
+
+#: constants.js
+msgid "nemo actions"
+msgstr "nemo ações"
+
+#: constants.js
+msgid "Windows"
+msgstr "Janelas"
+
+#: constants.js
+msgid "window title bar alt tab"
+msgstr "janela barra de título alt tab"
+
+#: constants.js
+msgid "Workspaces"
+msgstr "Áreas de trabalho"
+
+#: constants.js
+msgid "workspace spaces"
+msgstr "workspace espaços"
+
+#: constants.js
+msgid "Hot corners"
+msgstr "Cantos ativos"
+
+#: constants.js
+msgid "corner"
+msgstr "canto"
+
+#: constants.js
+msgid "General"
+msgstr "Geral"
+
+#: constants.js
+msgid "general"
+msgstr "geral"
+
+#: constants.js
+msgid "Display"
+msgstr "Tela"
+
+#: constants.js
+msgid "monitor resolution screen display brightness"
+msgstr "monitor resolução tela display brilho"
+
+#: constants.js
+msgid "Sound"
+msgstr "Som"
+
+#: constants.js
+msgid "audio volume sound microphone"
+msgstr "áudio volume som microfone"
+
+#: constants.js
+msgid "battery power suspend"
+msgstr "bateria energia suspensão"
+
+#: constants.js
+msgid "Screensaver"
+msgstr "Proteção de tela"
+
+#: constants.js
+msgid "lock screensaver"
+msgstr "bloqueio protetor"
+
+#: constants.js
+msgid "Keyboard"
+msgstr "Teclado"
+
+#: constants.js
+msgid "keyboard shortcuts layout"
+msgstr "teclado atalhos layout"
+
+#: constants.js
+msgid "Mouse and touchpad"
+msgstr "Mouse e touchpad"
+
+#: constants.js
+msgid "mouse touchpad pointer"
+msgstr "mouse touchpad ponteiro"
+
+#: constants.js
+msgid "Gestures"
+msgstr "Gestos"
+
+#: constants.js
+msgid "gestures touchpad"
+msgstr "gestos touchpad"
+
+#: constants.js
+msgid "default browser preferred applications removable media"
+msgstr "navegador padrão aplicativos preferidos mídia removível"
+
+#: constants.js
+msgid "Startup applications"
+msgstr "Programas de inicialização"
+
+#: constants.js
+msgid "startup autostart"
+msgstr "inicialização startup autostart"
+
+#: constants.js
+msgid "Notifications"
+msgstr "Notificações"
+
+#: constants.js
+msgid "notification alerts"
+msgstr "notificação avisos"
+
+#: constants.js
+msgid "Privacy"
+msgstr "Privacidade"
+
+#: constants.js
+msgid "privacy history"
+msgstr "privacidade histórico"
+
+#: constants.js
+msgid "Region and language"
+msgstr "Região e idioma"
+
+#: constants.js
+msgid "region language format"
+msgstr "região idioma formato"
+
+#: constants.js
+msgid "Date and time"
+msgstr "Data e hora"
+
+#: constants.js
+msgid "date time timezone clock calendar"
+msgstr "data hora fuso relógio calendário"
+
+#: constants.js
+msgid "Accessibility"
+msgstr "Acessibilidade"
+
+#: constants.js
+msgid "accessibility"
+msgstr "acessibilidade"
+
+#: constants.js
+msgid "System information"
+msgstr "Informações do sistema"
+
+#: constants.js
+msgid "system information version hardware about"
+msgstr "sistema informações versão hardware sobre"
+
+#: constants.js
+msgid "user account password photo"
+msgstr "usuário conta senha foto"
+
+#: constants.js
+msgid "Network"
+msgstr "Rede"
+
+#: constants.js
+msgid "network wifi internet ethernet"
+msgstr "rede wifi internet ethernet"
+
+#: constants.js
+msgid "Color"
+msgstr "Cor"
+
+#: constants.js
+msgid "color profile"
+msgstr "cor perfil"
+
+#: constants.js
+msgid "Drawing tablet"
+msgstr "Mesa digitalizadora"
+
+#: constants.js
+msgid "printer printing scanner printers"
+msgstr "impressora impressão scanner printers"
+
+#: constants.js
+msgid "Disks"
+msgstr "Discos"
+
+#: constants.js
+msgid "disk hd usb drive format"
+msgstr "disco hd pendrive formatar"
+
+#: constants.js
+msgid "Driver manager"
+msgstr "Gerenciador de drivers"
+
+#: constants.js
+msgid "driver nvidia graphics card"
+msgstr "driver nvidia placa de vídeo"
+
+#: constants.js
+msgid "NVIDIA settings"
+msgstr "Configurações da NVIDIA"
+
+#: constants.js
+msgid "nvidia video driver"
+msgstr "nvidia vídeo driver"
+
+#: constants.js
+msgid "firewall block"
+msgstr "firewall bloquear"
+
+#: constants.js
+msgid "Languages"
+msgstr "Idiomas"
+
+#: constants.js
+msgid "language install"
+msgstr "idioma língua instalar"
+
+#: constants.js
+msgid "Lock the screen"
+msgstr "Bloquear a tela"
+
+#: constants.js
+msgid "lock screen"
+msgstr "bloquear trancar tela"
+
+#: constants.js
+msgid "Suspend"
+msgstr "Suspender"
+
+#: constants.js
+msgid "suspend sleep"
+msgstr "suspender dormir"
+
+#: constants.js
+msgid "Restart"
+msgstr "Reiniciar"
+
+#: constants.js
+msgid "restart reboot"
+msgstr "reiniciar reboot"
+
+#: constants.js
+msgid "shut down shutdown"
+msgstr "desligar shutdown"
+
+#: constants.js
+msgid "Log out"
+msgstr "Sair da sessão"
+
+#: constants.js
+msgid "log out logout quit"
+msgstr "sair logout encerrar"
+
+#: constants.js
+msgid "Default (dot grid)"
+msgstr "Padrão (grade de pontos)"
+
+#: constants.js
+msgid "Windows – modern"
+msgstr "Janelas – moderno"
+
+#: constants.js
+msgid "Windows – classic (flag)"
+msgstr "Janelas – clássico (bandeira)"
+
+#: constants.js
+msgid "Metro – mosaic"
+msgstr "Metro – mosaico"
+
+#: constants.js
+msgid "Menu – three bars"
+msgstr "Menu – três barras"
+
+#: constants.js
+msgid "App grid"
+msgstr "Grade de apps"
+
+#: constants.js
+msgid "Magnifier with apps"
+msgstr "Lupa com apps"
+
+#: constants.js
+msgid "Orb (ring)"
+msgstr "Orbe (anel)"
+
+#: constants.js
+msgid "Solid orb"
+msgstr "Orbe sólido"
+
+#: constants.js
+msgid "Solid square"
+msgstr "Quadrado sólido"
+
+#: constants.js
+msgid "Diamonds"
+msgstr "Losangos"
+
+#: constants.js
+msgid "Black"
+msgstr "Preto"
+
+#: constants.js
+msgid "Green"
+msgstr "Verde"
+
+#: constants.js
+msgid "Orange"
+msgstr "Laranja"
+
+#: constants.js
+msgid "Red"
+msgstr "Vermelho"
+
+#: constants.js
+msgid "Blue"
+msgstr "Azul"
+
+#: constants.js
+msgid "Yellow"
+msgstr "Amarelo"
+
+#: constants.js
+msgid "Violet"
+msgstr "Violeta"
+
+#: constants.js
+msgid "Pink"
+msgstr "Rosa"
+
+#: constants.js
+msgid "Purple"
+msgstr "Roxo"
+
+#: dialogs.js
+msgid "Menu appearance"
+msgstr "Aparência do menu"
+
+#: dialogs.js
+msgid "Delete skin %s"
+msgstr "Apagar a skin %s"
+
+#: dialogs.js
+msgid "Save the current combination as a skin (type a name)"
+msgstr "Salvar a combinação atual como skin (digite um nome)"
+
+#: dialogs.js
+msgid "Save skin"
+msgstr "Salvar skin"
+
+#: dialogs.js
+msgid "Style"
+msgstr "Estilo"
+
+#: dialogs.js
+msgid "Colors"
+msgstr "Cores"
+
+#: dialogs.js
+msgid "Profile photo"
+msgstr "Foto do perfil"
+
+#: dialogs.js
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: dialogs.js
+msgid "Apply"
+msgstr "Aplicar"
+
+#: dialogs.js
+msgid "Close"
+msgstr "Fechar"
+
+#: dialogs.js
+msgid "Reset Metro Menu to the defaults?"
+msgstr "Restaurar o Metro Menu ao padrão?"
+
+#: dialogs.js
+msgid "Style, colors, size, pinned tiles and nickname go back to the factory settings."
+msgstr "Estilo, cores, tamanho, tiles fixados e apelido voltam ao que vem de fábrica."
+
+#: dialogs.js
+msgid "Reset"
+msgstr "Restaurar"
+
+#: dialogs.js
+msgid "Settings saved to %s"
+msgstr "Configurações salvas em %s"
+
+#: dialogs.js
+msgid "Could not save the backup (%s)."
+msgstr "Não consegui salvar o backup (%s)."
+
+#: dialogs.js
+msgid "Backup not found: %s"
+msgstr "Backup não encontrado: %s"
+
+#: dialogs.js
+msgid "Could not import the backup (%s)."
+msgstr "Não consegui importar o backup (%s)."
+
+#: dialogs.js
+msgid "That file is not a Metro Menu backup."
+msgstr "Esse arquivo não é um backup do Metro Menu."
+
+#: dialogs.js
+msgid "Settings imported: %d items (%d ignored)."
+msgstr "Configurações importadas: %d itens (%d ignorados)."
+
+#: dialogs.js
+msgid "Settings imported: %d items."
+msgstr "Configurações importadas: %d itens."
+
+#: eleven.js
+msgid "Results"
+msgstr "Resultados"
+
+#: eleven.js
+msgid "‹ Start"
+msgstr "‹ Início"
+
+#: eleven.js
+msgid "All apps"
+msgstr "Todos os apps"
+
+#: eleven.js
+msgid "‹ Pinned"
+msgstr "‹ Fixados"
+
+#: eleven.js
+msgid "All apps ›"
+msgstr "Todos os apps ›"
+
+#: eleven.js
+msgid "Pin apps with the middle button (or the right button) in any list."
+msgstr "Fixe apps com o botão do meio (ou pelo botão direito) em qualquer lista."
+
+#: eleven.js
+msgid "Recommended"
+msgstr "Recomendados"
+
+#: eleven.js
+msgid "Recent ›"
+msgstr "Recentes ›"
+
+#: eleven.js
+msgid "The apps you open the most show up here."
+msgstr "Os apps que você mais abre aparecem aqui."
+
+#: fullscreen.js
+msgid "Start"
+msgstr "Iniciar"
+
+#: fullscreen.js
+msgid "Applications"
+msgstr "Aplicativos"
+
+#: groups.js
+msgid "Group %s"
+msgstr "Grupo %s"
+
+#: groups.js
+msgid "Rename group…"
+msgstr "Renomear grupo…"
+
+#: groups.js
+msgid "Remove the title (merges into the group above)"
+msgstr "Remover o título (junta ao grupo de cima)"
+
+#: groups.js
+msgid "Rename group"
+msgstr "Renomear grupo"
+
+#: groups.js
+msgid "New group starting at this tile"
+msgstr "Novo grupo a partir deste tile"
+
+#: groups.js
+msgid "Group name"
+msgstr "Nome do grupo"
+
+#: groups.js
+msgid "Save"
+msgstr "Salvar"
+
+#: layout.js
+msgid "Could not build the menu. Check Looking Glass (Alt+F2, lg)."
+msgstr "Não consegui montar o menu. Veja o Looking Glass (Alt+F2, lg)."
+
+#: music.js
+msgid "No player open"
+msgstr "Nenhum player aberto"
+
+#: music.js
+msgid "Playing"
+msgstr "Tocando"
+
+#: music.js
+msgid "Previous"
+msgstr "Anterior"
+
+#: music.js
+msgid "Pause"
+msgstr "Pausar"
+
+#: music.js
+msgid "Play"
+msgstr "Tocar"
+
+#: music.js
+msgid "Next"
+msgstr "Próxima"
+
+#: panel.js
+msgid "No launcher applet available in the panel."
+msgstr "Nenhum applet de lançadores disponível no painel."
+
+#: panel.js
+msgid "%s: pinned to the panel. To unpin, right-click its icon in the panel."
+msgstr "%s: fixado no painel. Para desafixar, use o clique direito no ícone dele no painel."
+
+#: panel.js
+msgid "Button icon"
+msgstr "Ícone do botão"
+
+#: panel.js
+msgid "Menu appearance…"
+msgstr "Aparência do menu…"
+
+#: panel.js
+msgid "Export settings (backup)…"
+msgstr "Exportar configurações (backup)…"
+
+#: panel.js
+msgid "Import settings (backup)…"
+msgstr "Importar configurações (backup)…"
+
+#: panel.js
+msgid "About Metro Menu…"
+msgstr "Sobre o Metro Menu…"
+
+#: panel.js
+msgid "Reset to the default settings…"
+msgstr "Restaurar configurações padrão…"
+
+#: panel.js
+msgid "Clear the most-used apps history"
+msgstr "Limpar histórico de apps mais usados"
+
+#: panel.js
+msgid "Reset the menu size"
+msgstr "Restaurar tamanho do menu"
+
+#: panel.js
+msgid "Clear custom tile colors"
+msgstr "Limpar cores personalizadas dos tiles"
+
+#: photos.js
+msgid "Loading…"
+msgstr "Carregando…"
+
+#: photos.js
+msgid "No photos in %s"
+msgstr "Nenhuma foto em %s"
+
+#: photos.js
+msgid "Choose a photo folder"
+msgstr "Escolha uma pasta de fotos"
+
+#: photos.js
+msgid "Could not open %s"
+msgstr "Não consegui abrir %s"
+
+#: popup.js
+msgid "Open"
+msgstr "Abrir"
+
+#: popup.js
+msgid "Remove widget"
+msgstr "Remover widget"
+
+#: popup.js
+msgid "Unpin from the Start menu"
+msgstr "Desafixar do menu Iniciar"
+
+#: popup.js
+msgid "Pin to the Start menu"
+msgstr "Fixar no menu Iniciar"
+
+#: popup.js
+msgid "Medium tile"
+msgstr "Tile médio"
+
+#: popup.js
+msgid "Wide tile"
+msgstr "Tile largo"
+
+#: popup.js
+msgid "Large tile"
+msgstr "Tile grande"
+
+#: popup.js
+msgid "Rename this tile's group…"
+msgstr "Renomear o grupo deste tile…"
+
+#: popup.js
+msgid "Start a group from here…"
+msgstr "Iniciar um grupo a partir daqui…"
+
+#: popup.js
+msgid "Pin to the panel"
+msgstr "Fixar no painel"
+
+#: popup.js
+msgid "Panel: no launcher applet available"
+msgstr "Painel: nenhum applet de lançadores disponível"
+
+#: popup.js
+msgid "Tile color"
+msgstr "Cor do tile"
+
+#: search.js
+msgid "Folders"
+msgstr "Pastas"
+
+#: search.js
+msgid "Files"
+msgstr "Arquivos"
+
+#: search.js
+msgid "Searching folders and files…"
+msgstr "Procurando em pastas e arquivos…"
+
+#: search.js
+msgid "No results found."
+msgstr "Nenhum resultado encontrado."
+
+#: search.js
+msgid "Search the web for \"%s\""
+msgstr "Pesquisar na web por \"%s\""
+
+#: search.js
+msgid "%s  ·  click to copy"
+msgstr "%s  ·  clique para copiar"
+
+#: search.js
+msgid "No recent items."
+msgstr "Nenhum item recente."
+
+#: search.js
+msgid "Home"
+msgstr "Pasta pessoal"
+
+#: search.js
+msgid "Desktop"
+msgstr "Área de trabalho"
+
+#: search.js
+msgid "Videos"
+msgstr "Vídeos"
+
+#: search.js
+msgid "System settings"
+msgstr "Configurações do sistema"
+
+#: search.js
+msgid "System"
+msgstr "Sistema"
+
+#: skyfx.js
+msgid "Summer"
+msgstr "Verão"
+
+#: skyfx.js
+msgid "Autumn"
+msgstr "Outono"
+
+#: skyfx.js
+msgid "Winter"
+msgstr "Inverno"
+
+#: skyfx.js
+msgid "Spring"
+msgstr "Primavera"
+
+#: tiles.js
+msgid "Tips: drag an app from the list over here to pin it; right-click (or two fingers) opens the options; drag the menu edge to resize."
+msgstr "Dicas: arraste um app da lista para cá para fixá-lo; botão direito (ou dois dedos) abre as opções; arraste a borda do menu para redimensionar."
+
+#: tiles.js
+msgid "Tips: middle-click (or three fingers) pins/unpins; right-click (or two fingers) opens the options; drag the menu edge to resize and drag the tiles to reorder."
+msgstr "Dicas: botão do meio (ou três dedos) fixa/desafixa; botão direito (ou dois dedos) abre as opções; arraste a borda do menu para redimensionar e arraste os tiles para reordenar."
+
+#: util.js
+msgid "Sunday"
+msgstr "domingo"
+
+#: util.js
+msgid "Monday"
+msgstr "segunda-feira"
+
+#: util.js
+msgid "Tuesday"
+msgstr "terça-feira"
+
+#: util.js
+msgid "Wednesday"
+msgstr "quarta-feira"
+
+#: util.js
+msgid "Thursday"
+msgstr "quinta-feira"
+
+#: util.js
+msgid "Friday"
+msgstr "sexta-feira"
+
+#: util.js
+msgid "Saturday"
+msgstr "sábado"
+
+#: util.js
+msgid "January"
+msgstr "janeiro"
+
+#: util.js
+msgid "February"
+msgstr "fevereiro"
+
+#: util.js
+msgid "March"
+msgstr "março"
+
+#: util.js
+msgid "April"
+msgstr "abril"
+
+#: util.js
+msgid "May"
+msgstr "maio"
+
+#: util.js
+msgid "June"
+msgstr "junho"
+
+#: util.js
+msgid "July"
+msgstr "julho"
+
+#: util.js
+msgid "August"
+msgstr "agosto"
+
+#: util.js
+msgid "September"
+msgstr "setembro"
+
+#: util.js
+msgid "October"
+msgstr "outubro"
+
+#: util.js
+msgid "November"
+msgstr "novembro"
+
+#: util.js
+msgid "December"
+msgstr "dezembro"
+
+#: util.js
+msgid "%1$s, %2$s %3$d"
+msgstr "%1$s, %3$d de %2$s"
+
+#: util.js
+msgid "%1$s %2$s %3$d"
+msgstr "%1$s, %3$d %2$s"
+
+#: util.js
+msgid "%1$s %2$d"
+msgstr "%1$s de %2$d"
+
+#: weather.js
+msgid "Clear sky"
+msgstr "Céu limpo"
+
+#: weather.js
+msgid "Mostly clear"
+msgstr "Quase limpo"
+
+#: weather.js
+msgid "Partly cloudy"
+msgstr "Parcialmente nublado"
+
+#: weather.js
+msgid "Overcast"
+msgstr "Nublado"
+
+#: weather.js
+msgid "Fog"
+msgstr "Neblina"
+
+#: weather.js
+msgid "Freezing drizzle"
+msgstr "Garoa congelante"
+
+#: weather.js
+msgid "Drizzle"
+msgstr "Garoa"
+
+#: weather.js
+msgid "Light rain"
+msgstr "Chuva fraca"
+
+#: weather.js
+msgid "Heavy rain"
+msgstr "Chuva forte"
+
+#: weather.js
+msgid "Freezing rain"
+msgstr "Chuva congelante"
+
+#: weather.js
+msgid "Rain"
+msgstr "Chuva"
+
+#: weather.js
+msgid "Snow grains"
+msgstr "Grãos de neve"
+
+#: weather.js
+msgid "Snow"
+msgstr "Neve"
+
+#: weather.js
+msgid "Rain showers"
+msgstr "Pancadas de chuva"
+
+#: weather.js
+msgid "Snow showers"
+msgstr "Pancadas de neve"
+
+#: weather.js
+msgid "Thunderstorm"
+msgstr "Trovoada"
+
+#: weather.js
+msgid "Thunderstorm with hail"
+msgstr "Trovoada com granizo"
+
+#: weather.js
+msgid "No connection to the weather service"
+msgstr "Sem conexão com o serviço de clima"
+
+#: weather.js
+msgid "City not found"
+msgstr "Cidade não encontrada"
+
+#: weather.js
+msgid "Choose the city in the settings"
+msgstr "Escolha a cidade nas configurações"
+
+#: weather.js
+msgid "Open the menu to refresh"
+msgstr "Abra o menu para atualizar"
+
+#: weather.js
+msgid "Feels like %s°"
+msgstr "Sensação %s°"
+
+#: weather.js
+msgid "Humidity %s%%"
+msgstr "Umidade %s%%"
+
+#: weather.js
+msgid "Wind %s %s"
+msgstr "Vento %s %s"
+
+#: weatherdlg.js
+msgid "Choose the city in Settings > Widgets."
+msgstr "Escolha a cidade em Configurações > Widgets."
+
+#: weatherdlg.js
+msgid "No data yet. Tap Refresh."
+msgstr "Sem dados ainda. Toque em Atualizar."
+
+#: weatherdlg.js
+msgid "Today: max %s° · min %s°"
+msgstr "Hoje: máx %s° · mín %s°"
+
+#: weatherdlg.js
+msgid " · rain %s%%"
+msgstr " · chuva %s%%"
+
+#: weatherdlg.js
+msgid "Feels like %s°   ·   Humidity %s%%   ·   Wind %s %s"
+msgstr "Sensação %s°   ·   Umidade %s%%   ·   Vento %s %s"
+
+#: weatherdlg.js
+msgid "Updated at %s"
+msgstr "Atualizado às %s"
+
+#: weatherdlg.js
+msgid "Refresh"
+msgstr "Atualizar"
+
+#: widgetdlg.js
+msgid "Previous month"
+msgstr "Mês anterior"
+
+#: widgetdlg.js
+msgid "Next month"
+msgstr "Próximo mês"
+
+#: widgetdlg.js
+msgid "No tasks yet."
+msgstr "Nenhuma tarefa ainda."
+
+#: widgetdlg.js
+msgid "Reopen"
+msgstr "Reabrir"
+
+#: widgetdlg.js
+msgid "Complete"
+msgstr "Concluir"
+
+#: widgetdlg.js
+msgid "Delete"
+msgstr "Apagar"
+
+#: widgetdlg.js
+msgid "New task (Enter to add)"
+msgstr "Nova tarefa (Enter adiciona)"
+
+#: widgetdlg.js
+msgid "Clear completed"
+msgstr "Limpar concluídas"
+
+#: widgets.js
+msgid "Tap to write"
+msgstr "Toque para escrever"
+
+#: widgets.js
+msgid "Tasks · %d"
+msgstr "Tarefas · %d"
+
+#: widgets.js
+msgid "All done!"
+msgstr "Tudo feito!"
+
+#: widgets.js
+msgid "Tap to add"
+msgstr "Toque para adicionar"
+
+#: settings-schema.json
+msgid "Menu"
+msgstr "Menu"
+
+#: settings-schema.json
+msgid "Greeting"
+msgstr "Saudação"
+
+#: settings-schema.json
+msgid "Appearance"
+msgstr "Aparência"
+
+#: settings-schema.json
+msgid "Tile colors"
+msgstr "Cores dos tiles"
+
+#: settings-schema.json
+msgid "Shape and transparency"
+msgstr "Forma e transparência"
+
+#: settings-schema.json
+msgid "Size"
+msgstr "Tamanho"
+
+#: settings-schema.json
+msgid "Windows 8.1 mode (full screen)"
+msgstr "Modo Windows 8.1 (tela cheia)"
+
+#: settings-schema.json
+msgid "Widgets"
+msgstr "Widgets"
+
+#: settings-schema.json
+msgid "Widgets on the tiles (turn on to add, turn off to remove)"
+msgstr "Widgets nos tiles (ligue para adicionar, desligue para remover)"
+
+#: settings-schema.json
+msgid "Weather (uses the internet)"
+msgstr "Clima (usa a internet)"
+
+#: settings-schema.json
+msgid "Rotating photos"
+msgstr "Fotos em rotação"
+
+#: settings-schema.json
+msgid "Panel button icon"
+msgstr "Ícone do botão no painel"
+
+#: settings-schema.json
+msgid "Search"
+msgstr "Busca"
+
+#: settings-schema.json
+msgid "About"
+msgstr "Sobre"
+
+#: settings-schema.json
+msgid "Credits"
+msgstr "Créditos"
+
+#: settings-schema.json
+msgid "Settings backup"
+msgstr "Backup das configurações"
+
+#: settings-schema.json
+msgid "Diagnostics"
+msgstr "Diagnóstico"
+
+#: settings-schema.json
+msgid "Keyboard shortcut to open the menu"
+msgstr "Atalho para abrir o menu"
+
+#: settings-schema.json
+msgid "Nickname in the \"Hello, ...\" greeting (empty = system name)"
+msgstr "Apelido na saudação \"Olá, ...\" (vazio = nome do sistema)"
+
+#: settings-schema.json
+msgid "Panel button icon (applet templates)"
+msgstr "Ícone do botão no painel (modelos do applet)"
+
+#: settings-schema.json
+msgid "Use a custom icon (instead of the templates above)"
+msgstr "Usar um ícone personalizado (em vez dos modelos acima)"
+
+#: settings-schema.json
+msgid "Custom icon (choose a theme icon or an image file)"
+msgstr "Ícone personalizado (escolha um ícone do tema ou um arquivo de imagem)"
+
+#: settings-schema.json
+msgid "On top, half outside (Vista style)"
+msgstr "Em cima, metade para fora (estilo Vista)"
+
+#: settings-schema.json
+msgid "Bottom left (Windows 10 style)"
+msgstr "Embaixo à esquerda (estilo Windows 10)"
+
+#: settings-schema.json
+msgid "Menu style"
+msgstr "Estilo do menu"
+
+#: settings-schema.json
+msgid "Metro – tiles only (default)"
+msgstr "Metro – só tiles (padrão)"
+
+#: settings-schema.json
+msgid "Windows 10 – list + tiles"
+msgstr "Windows 10 – lista + tiles"
+
+#: settings-schema.json
+msgid "Windows 7"
+msgstr "Windows 7"
+
+#: settings-schema.json
+msgid "Menu appearance: style, colors and photo…"
+msgstr "Aparência do menu: estilo, cores e foto…"
+
+#: settings-schema.json
+msgid "Opens the window with the style thumbnails, the colors and the profile photo"
+msgstr "Abre a janela com as miniaturas dos estilos, as cores e a foto do perfil"
+
+#: settings-schema.json
+msgid "Show the most used applications"
+msgstr "Mostrar os aplicativos mais usados"
+
+#: settings-schema.json
+msgid "Vivid (variations from the theme color)"
+msgstr "Vivas (variações a partir da cor do tema)"
+
+#: settings-schema.json
+msgid "Shades of the theme color"
+msgstr "Tons da cor do tema"
+
+#: settings-schema.json
+msgid "Monochrome (a single color, the theme's)"
+msgstr "Monocromático (uma cor só, a do tema)"
+
+#: settings-schema.json
+msgid "Gray (colored icons)"
+msgstr "Cinza (ícones coloridos)"
+
+#: settings-schema.json
+msgid "Everything in grayscale (tiles and icons)"
+msgstr "Tudo em escala de cinza (tiles e ícones)"
+
+#: settings-schema.json
+msgid "Monochrome mode: use the theme color (turn off to pick another)"
+msgstr "Modo monocromático: usar a cor do tema (desligue para escolher outra)"
+
+#: settings-schema.json
+msgid "Monochrome mode: tile color (click to open the palette)"
+msgstr "Modo monocromático: cor dos tiles (clique para abrir a paleta)"
+
+#: settings-schema.json
+msgid "Also search folders and files (Nemo/Tracker index, locate or direct search)"
+msgstr "Pesquisar também pastas e arquivos (índice do Nemo/Tracker, locate ou busca direta)"
+
+#: settings-schema.json
+msgid "Show \"Search the web\" at the end of the results"
+msgstr "Mostrar \"Pesquisar na web\" no fim dos resultados"
+
+#: settings-schema.json
+msgid "Tile columns (automatic size)"
+msgstr "Colunas de tiles (tamanho automático)"
+
+#: settings-schema.json
+msgid "Base tile size"
+msgstr "Tamanho base dos tiles"
+
+#: settings-schema.json
+msgid "Width of the tiles area (0 = automatic; drag the right edge of the menu)"
+msgstr "Largura da área de tiles (0 = automática; arraste a borda direita do menu)"
+
+#: settings-schema.json
+msgid "Height of the list/tiles (0 = automatic; drag the top edge of the menu)"
+msgstr "Altura da lista/tiles (0 = automática; arraste a borda de cima do menu)"
+
+#: settings-schema.json
+msgid "Metro Menu 1.0"
+msgstr "Metro Menu 1.0"
+
+#: settings-schema.json
+msgid "Export the settings to a file (Documents/metro-menu-backup.json)"
+msgstr "Exportar configurações para um arquivo (Documentos/metro-menu-backup.json)"
+
+#: settings-schema.json
+msgid "Saves the style, colors, tiles, skins and the rest in a file in the Documents folder"
+msgstr "Guarda estilo, cores, tiles, skins e o resto num arquivo na pasta Documentos"
+
+#: settings-schema.json
+msgid "Import the settings from Documents/metro-menu-backup.json"
+msgstr "Importar configurações de Documentos/metro-menu-backup.json"
+
+#: settings-schema.json
+msgid "Reads the backup file and applies it; invalid values are ignored"
+msgstr "Lê o arquivo de backup e aplica; valores inválidos são ignorados"
+
+#: settings-schema.json
+msgid "Tile shape"
+msgstr "Forma dos tiles"
+
+#: settings-schema.json
+msgid "Flat (square corners)"
+msgstr "Plano (cantos retos)"
+
+#: settings-schema.json
+msgid "Menu background opacity (%)"
+msgstr "Opacidade do fundo do menu (%)"
+
+#: settings-schema.json
+msgid "Clock and calendar (click opens the month)"
+msgstr "Relógio e calendário (clique abre o mês)"
+
+#: settings-schema.json
+msgid "Quick notes"
+msgstr "Notas rápidas"
+
+#: settings-schema.json
+msgid "Weather (needs a city, see the section below)"
+msgstr "Clima (precisa de uma cidade, veja a seção abaixo)"
+
+#: settings-schema.json
+msgid "The weather only uses the internet with the widget on and a city chosen. Before that, nothing is sent."
+msgstr "O clima só usa a internet com o widget ligado e uma cidade escolhida. Antes disso, nada é enviado."
+
+#: settings-schema.json
+msgid "Sends the city name to geocoding-api.open-meteo.com and the coordinates to api.open-meteo.com (via curl, at most every 30 minutes, with the menu open). The service sees your IP address."
+msgstr "Envia o nome da cidade a geocoding-api.open-meteo.com e as coordenadas a api.open-meteo.com (via curl, no máximo a cada 30 minutos, com o menu aberto). O serviço vê o seu endereço IP."
+
+#: settings-schema.json
+msgid "City (e.g. London)"
+msgstr "Cidade (ex.: Petrolina)"
+
+#: settings-schema.json
+msgid "Temperature unit"
+msgstr "Unidade de temperatura"
+
+#: settings-schema.json
+msgid "Celsius (°C, km/h)"
+msgstr "Celsius (°C, km/h)"
+
+#: settings-schema.json
+msgid "Fahrenheit (°F, mph)"
+msgstr "Fahrenheit (°F, mph)"
+
+#: settings-schema.json
+msgid "Animate the weather (tile and window background)"
+msgstr "Animar o clima (fundo do tile e da janela)"
+
+#: settings-schema.json
+msgid "Record the menu opening times in ~/.cache/metro-menu/tempos.txt"
+msgstr "Gravar os tempos de abertura do menu em ~/.cache/metro-menu/tempos.txt"
+
+#: settings-schema.json
+msgid "Weather tile background"
+msgstr "Fundo do tile do clima"
+
+#: settings-schema.json
+msgid "Current sky (gradient with animation)"
+msgstr "Céu do momento (degradê com animação)"
+
+#: settings-schema.json
+msgid "Color of the other tiles, with stars, clouds and rain"
+msgstr "Cor dos outros tiles, com estrelas, nuvens e chuva"
+
+#: settings-schema.json
+msgid "Color of the other tiles, no effects"
+msgstr "Cor dos outros tiles, sem efeitos"
+
+#: settings-schema.json
+msgid "Music player (controls Spotify, Rhythmbox, VLC... through MPRIS)"
+msgstr "Player de música (controla Spotify, Rhythmbox, VLC... pelo MPRIS)"
+
+#: settings-schema.json
+msgid "Rotating photos (from a folder on your computer)"
+msgstr "Fotos em rotação (de uma pasta do seu computador)"
+
+#: settings-schema.json
+msgid "Photo folder (empty = Pictures)"
+msgstr "Pasta de fotos (vazio = Imagens)"
+
+#: settings-schema.json
+msgid "Change photo every"
+msgstr "Trocar de foto a cada"
+
+#: settings-schema.json
+msgid "10 seconds"
+msgstr "10 segundos"
+
+#: settings-schema.json
+msgid "30 seconds"
+msgstr "30 segundos"
+
+#: settings-schema.json
+msgid "1 minute"
+msgstr "1 minuto"
+
+#: settings-schema.json
+msgid "5 minutes"
+msgstr "5 minutos"
+
+#: settings-schema.json
+msgid "Random order"
+msgstr "Ordem aleatória"
+
+#: settings-schema.json
+msgid "Full-screen mode background"
+msgstr "Fundo do modo tela cheia"
+
+#: settings-schema.json
+msgid "Theme color (dark gradient)"
+msgstr "Cor do tema (degradê escuro)"
+
+#: settings-schema.json
+msgid "Desktop wallpaper"
+msgstr "Papel de parede da área de trabalho"
+
+#: metadata.json
+msgid "Menu with Windows 8-style tiles (flat and live), using the theme colors"
+msgstr "Menu com tiles estilo Windows 8 (flat e vivo), usando as cores do tema"
+
