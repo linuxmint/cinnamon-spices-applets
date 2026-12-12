@@ -355,10 +355,8 @@ var MenuSliders = class MenuSliders {
     }
 
     update_preset_ornaments() {
-        //~ global.log("update_preset_ornaments() - this.preset_items.length: " + this.preset_items.length);
         for (let [preset, item] of (this.preset_items || [])) {
             if (this.applet.useScreenTemp) {
-                //~ global.log("preset: " + JSON.stringify(preset, null, 2));
                 item.setOrnament(PopupMenu.OrnamentType.DOT,
                     this.applet.brightness == preset["brightness"] &&
                     this.applet.screen_temp == preset["temperature"]

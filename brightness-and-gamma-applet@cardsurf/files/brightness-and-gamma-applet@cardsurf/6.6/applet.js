@@ -95,6 +95,7 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     constructor(metadata, orientation, panel_height, instance_id) {
         super(orientation, panel_height, instance_id);
 
+        this.setAllowedLayout(Applet.AllowedLayout.BOTH);
         this.panel_orientation = orientation;
         this.applet_directory = this._get_applet_directory();
         this.is_running = true;
@@ -181,12 +182,8 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this.apply_every = 0;
         this.apply_asynchronously = true;
 
-
-
-        //~ this.sunrise_sunset();
         let _to = setTimeout(() => {
                 clearTimeout(_to);
-                //~ global.log("this.Paths:" + JSON.stringify(this.Paths, null, 2));
                 this._init_dependencies_satisfied();
                 this.sunrise_sunset();
             },
@@ -221,8 +218,6 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         Util.spawnCommandLineAsyncIO(SCRIPT_DETECT_RESUME + " " + method, (stdout, stderr, exitCode) => {
             if (exitCode == 0) {
                 var _last_resume_date = "" + stdout;
-                //~ global.log("_last_resume_date: " + _last_resume_date);
-                //~ global.log("this.last_resume_date: " + this.last_resume_date);
                 if (this.last_resume_date != _last_resume_date) {
                     this.last_resume_date = _last_resume_date;
                     this.on_preset_reload_button_clicked();
@@ -351,7 +346,6 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     _run_dependencies_satisfied() {
-        this._init_layout();
         this._connect_signals();
         this._init_values();
         this._init_screen_outputs();
@@ -360,42 +354,9 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this._update_at_startup();
         this._init_menu_sliders();
         this._init_gui();
-        //~ this._update_at_startup();
         this._needed_updates();
 
         this.run();
-    }
-
-    _init_layout() {
-        this._enable_hotizontal_vertical_layout();
-    }
-
-    _enable_hotizontal_vertical_layout() {
-        let supported = this.is_vertical_layout_supported();
-        if(supported) {
-            this._try_enable_hotizontal_vertical_layout();
-        }
-    }
-
-    is_vertical_layout_supported() {
-        return this._is_set_allowed_layout_defined();
-    }
-
-    _is_set_allowed_layout_defined() {
-        return this.is_function_defined(this.setAllowedLayout);
-    }
-
-    is_function_defined(reference) {
-        return typeof reference === "function";
-    }
-
-    _try_enable_hotizontal_vertical_layout() {
-        try {
-             this.setAllowedLayout(Applet.AllowedLayout.BOTH);
-        }
-        catch(e) {
-            global.log("Error while enabling vertical and horizontal layout: " + e);
-        }
     }
 
     _bind_settings() {
@@ -979,7 +940,6 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                         this.screen_temp += 1000 * Math.sign(diff_temp);
                 }
 
-                //~ this._needed_updates();
                 if (menuItem) {
                     menuItem.setOrnament(
                         PopupMenu.OrnamentType.DOT,
@@ -1009,7 +969,6 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                 this.gamma_blue = (this.smooth_duration == 0) ? this.target_gamma_blue : this.gamma_blue + Math.sign(this.target_gamma_blue - this.gamma_blue);
 
 
-                //~ this._needed_updates();
                 if (menuItem) {
                     menuItem.setOrnament(
                         PopupMenu.OrnamentType.DOT,
@@ -1354,7 +1313,6 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     update_xsct() {
         let xsct_temp = this.screen_temp;
         let xsct_brightness = Math.min(this.brightness / 100, 1.0);
-        //~ Util.spawnCommandLineAsync(`/usr/bin/env sh -c "${this.xsct_name} ${xsct_temp} ${xsct_brightness}"`);
         Util.spawn_async([`${this.xsct_name}`, `${xsct_temp}`, `${xsct_brightness}`]);
     }
 
@@ -1526,25 +1484,16 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         let d = new Date();
         let fraction = d.getHours() + d.getMinutes() / 60;
         let period = (fraction >= this.sunrise && fraction < this.sunset) ? "day" : "night";
-        global.log("this.sunrise: " + this.sunrise);
-        global.log("this.sunset: " + this.sunset);
-        global.log("fraction: " + fraction);
-        global.log("period: " + period);
-        global.log("this._last_period: " + this._last_period);
         if (starting === true || period !== this._last_period || this._last_period.length === 0) {
-            global.log("_check_sunrise_sunset(): Test OK");
             if (period === "day")
                 this._use_first_sunrise_preset();
             else
                 this._use_first_sunset_preset();
         }
-        //~ this._last_period = period;
     }
 
     _use_first_sunrise_preset() {
-        global.log("_use_first_sunrise_preset()");
         if (!this.is_running) return;
-        //~ let _interval;
         if (this.useScreenTemp) {
             for (let preset of this.preset_list_temp) {
                 if (preset.show && preset.start_at_sunrise) {
@@ -1613,15 +1562,10 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     _use_first_sunset_preset() {
-        global.log("_use_first_sunset_preset()");
         if (!this.is_running) return;
-        //~ let _interval;
-        global.log("It's running!");
         if (this.useScreenTemp) {
-            global.log("Screen Temp used");
             for (let preset of this.preset_list_temp) {
                 if (preset.show && preset.start_at_sunset) {
-                    global.log("Found: " + preset.name);
                     this.target_brightness = preset.brightness;
                     this.target_temperature = preset.temperature;
 
