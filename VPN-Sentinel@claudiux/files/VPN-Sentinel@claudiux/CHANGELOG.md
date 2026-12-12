@@ -1,3 +1,7 @@
+### v2.7.0~20261212
+  * Use Cinnamon.find_program_in_path() when it exists.
+  * Change findProgramInPath and checkDependencies script.
+
 ### v2.6.1~20261127
   * Minor bug fix.
 

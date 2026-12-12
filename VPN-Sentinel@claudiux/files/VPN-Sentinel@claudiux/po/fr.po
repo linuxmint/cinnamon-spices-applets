@@ -1,158 +1,159 @@
-# SOME DESCRIPTIVE TITLE.
+# VPN SENTINEL
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# claudiux, 2023
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-03 15:53+0100\n"
-"PO-Revision-Date: 2024-02-03 15:54+0100\n"
-"Last-Translator: Claudiux <claude.clerc@gmail.com>\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-13 00:35+0100\n"
+"PO-Revision-Date: 2026-12-13 00:36+0100\n"
+"Last-Translator: claudiux\n"
 "Language-Team: \n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #. metadata.json->name
-#: applet.js:56
+#. applet.js:77
 msgid "VPN Sentinel"
 msgstr "VPN Sentinel"
 
-#: applet.js:71
+#. applet.js:92
 msgid "Timestamp"
 msgstr "Timestamp"
 
-#: applet.js:72
+#. applet.js:93
 msgid "Date and Time"
 msgstr "Date et Heure"
 
-#: applet.js:73
+#. applet.js:94
 msgid "Message"
 msgstr "Message"
 
-#: applet.js:229
+#. applet.js:248
 msgid "VPN-Sentinel has just started."
 msgstr "VPN-Sentinel vient de démarrer."
 
-#: applet.js:233
+#. applet.js:252
 #, javascript-format
 msgid "Connected to VPN: %s"
 msgstr "Connecté au VPN : %s"
 
-#: applet.js:235
+#. applet.js:254
 #, javascript-format
 msgid "Connected to WIREGUARD: %s"
 msgstr "Connecté au WIREGUARD : %s"
 
-#: applet.js:237
+#. applet.js:256
 #, javascript-format
 msgid "Connected to: %s"
 msgstr "Connecté à : %s"
 
-#: applet.js:589
+#. applet.js:590
 #, javascript-format
 msgid "%s has just been launched."
 msgstr "%s vient d'être lancé."
 
-#: applet.js:645
+#. applet.js:617 applet.js:624
 #, javascript-format
 msgid "%s has just been stopped."
 msgstr "%s vient d'être arrêté."
 
-#: applet.js:668
+#. applet.js:646
 #, javascript-format
 msgid "%s stopped because the VPN link is idle."
 msgstr "%s arrêté pour cause de rupture de lien VPN."
 
-#: applet.js:760
+#. applet.js:732
 #, javascript-format
 msgid "Connection lost. Attempt to reconnect to: %s"
 msgstr "Connexion perdue. Tentative de reconnexion à : %s"
 
-#: applet.js:770
+#. applet.js:741
 msgid "Connection to: "
 msgstr "Connexion à : "
 
-#: applet.js:777
+#. applet.js:747
 msgid "Connected to: "
 msgstr "Connecté à : "
 
-#: applet.js:791
+#. applet.js:760
 msgid "Disconnected from: "
 msgstr "Déconnecté de : "
 
-#: applet.js:809
+#. applet.js:776
 msgid "Switching to: "
 msgstr "Bascule vers : "
 
-#: applet.js:866 applet.js:891 applet.js:950 applet.js:964
+#. applet.js:833 applet.js:858 applet.js:914 applet.js:927
 msgid "(None)"
 msgstr "(Aucun)"
 
-#: applet.js:1059
+#. applet.js:1018
 msgid "ENABLED"
 msgstr "CONNECTÉ"
 
-#: applet.js:1059
+#. applet.js:1018
 msgid "DISABLED"
 msgstr "DÉCONNECTÉ"
 
-#: applet.js:1059
+#. applet.js:1018
 msgid "TRANSIENT"
 msgstr "ÉTAT TRANSITOIRE"
 
-#: applet.js:1077
+#. applet.js:1036
 msgid "Other active VPN links (select to disable):"
 msgstr "Autres liens VPN actifs (sélectionnez pour désactiver) :"
 
-#: applet.js:1094
+#. applet.js:1053
 msgid "Connections"
 msgstr "Connexions"
 
-#: applet.js:1120
+#. applet.js:1079
 msgid "Connect to VPN as soon as this applet starts."
 msgstr "Se connecter au VPN au démarrage de l'applet."
 
 #. settings-schema.json->reconnect->description
-#: applet.js:1128
+#. applet.js:1087
 msgid "Try to reconnect to VPN when it shuts down incidentally."
 msgstr "Essayer de se reconnecter au VPN lorsqu'il tombe incidemment."
 
-#: applet.js:1137
+#. applet.js:1096
 msgid "VPN Policy"
 msgstr "Politique VPN"
 
 #. settings-schema.json->InternetPolicy->title
-#: applet.js:1144
+#. applet.js:1103
 msgid "Internet Apps Manager"
 msgstr "Gestion des Applications Internet"
 
-#: applet.js:1152
+#. applet.js:1111
 msgid "Open Activity Logs"
 msgstr "Ouvrir le journal d'activité"
 
-#: applet.js:1161
+#. applet.js:1120
 msgid "Reload Country Flag"
 msgstr "Recharger le drapeau du pays"
 
-#: applet.js:1163
+#. applet.js:1122
 msgid "Confirm this Country Flag"
 msgstr "Confirmer le drapeau du pays"
 
-#: applet.js:1179
+#. applet.js:1133
 msgid "Network Settings"
 msgstr "Paramètres réseau"
 
-#: applet.js:1183
+#. applet.js:1137
 msgid "Network Connections"
 msgstr "Connexions réseau"
 
-#: applet.js:1202
+#. applet.js:1156
 #, javascript-format
 msgid ""
 "VPN: %s\n"
@@ -163,7 +164,7 @@ msgstr ""
 " Interface : %s\n"
 " Depuis : %s"
 
-#: applet.js:1208
+#. applet.js:1162
 #, javascript-format
 msgid ""
 "WIREGUARD: %s\n"
@@ -174,59 +175,59 @@ msgstr ""
 " Interface : %s\n"
 " Depuis : %s"
 
-#: applet.js:1215
+#. applet.js:1169
 msgid "Disconnected"
 msgstr "Déconnecté"
 
-#: applet.js:1217
+#. applet.js:1171
 msgid "Transient"
 msgstr "Transitoire"
 
-#: applet.js:1219
+#. applet.js:1173
 msgid "Deactivated"
 msgstr "Désactivé"
 
-#: applet.js:1349
+#. applet.js:1300
 msgid "VPN-Sentinel re-loading requested."
 msgstr "VPN-Sentinel redémarrage demandé."
 
-#: applet.js:1362
+#. applet.js:1313
 msgid "VPN-Sentinel was stopped."
 msgstr "VPN-Sentinel vient de s'arrêter."
 
-#: applet.js:1366
+#. applet.js:1317
 #, javascript-format
 msgid "Still connected to VPN: %s"
 msgstr "Toujours connecté au VPN : %s"
 
-#: applet.js:1368
+#. applet.js:1319
 #, javascript-format
 msgid "Still connected to WIREGUARD: %s"
 msgstr "Toujours connecté au WIREGUARD : %s"
 
-#: applet.js:1370
+#. applet.js:1321
 #, javascript-format
 msgid "Still connected to: %s"
 msgstr "Toujours connecté à : %s"
 
-#: applet.js:1373
+#. applet.js:1324
 msgid "No VPN/WIREGUARD link."
 msgstr "Aucun lien VPN/WIREGUARD."
 
-#: applet.js:1375
+#. applet.js:1326
 msgid "VPN/WIREGUARD Status: Transient."
 msgstr "VPN/WIREGUARD État : Transitoire."
 
-#: lib/checkDependencies.js:292
+#. lib/checkDependencies.js:426
 #, javascript-format
 msgid "The applet %s is fully functional."
 msgstr "L'applet %s est pleinement fonctionnelle."
 
-#: lib/checkDependencies.js:293
+#. lib/checkDependencies.js:427
 msgid "All dependencies are installed"
 msgstr "Toutes les dépendances ont été installées"
 
-#: lib/checkDependencies.js:321
+#. lib/checkDependencies.js:457
 msgid ""
 "You appear to be missing some of the programs required for this applet to "
 "have all its features."
@@ -234,15 +235,15 @@ msgstr ""
 "Vous semblez ne pas disposer des programmes requis pour bénéficier de toutes "
 "les fonctionnalités de cette applet."
 
-#: lib/checkDependencies.js:322
+#. lib/checkDependencies.js:458
 msgid "Please execute, in the just opened terminal, the commands:"
 msgstr "Veuillez exécuter, dans le terminal qui s'est ouvert, les commandes :"
 
-#: lib/checkDependencies.js:323
+#. lib/checkDependencies.js:459
 msgid "Some dependencies are not installed!"
 msgstr "Certaines dépendances ne sont pas installées !"
 
-#: lib/util.js:245
+#. lib/util.js:244
 #, javascript-format
 msgid "Execution of '%s' failed:"
 msgstr "L'exécution de '%s' a échoué :"
@@ -593,139 +594,6 @@ msgstr "VPN uniquement"
 msgid "Add all Menu/Internet applications"
 msgstr "Ajouter toutes les applications Internet du Menu"
 
-#~ msgid "Quit"
-#~ msgstr "Quitter"
-
-#, javascript-format
-#~ msgid "%s was forced to stop."
-#~ msgstr "%s a été forcé de s'arrêter."
-
-#~ msgid "Force"
-#~ msgstr "Forcer"
-
-#~ msgid "Connection ON/OFF"
-#~ msgstr "Connexion ACTIVÉE/DÉSACTIVÉE"
-
-#~ msgid "Managed Special Apps (java app, appImage ...)"
-#~ msgstr "Applications spéciales gérées (application java, appImage ...)"
-
-#~ msgid ""
-#~ "Checking this allows this applet to try to connect to the last VPN at "
-#~ "start-up."
-#~ msgstr ""
-#~ "Cocher cette case permet à l'applet d'essayer, dès son démarrage, de se "
-#~ "connecter au dernier VPN utilisé."
-
-#~ msgid ""
-#~ "Checking this allows this applet to try to reconnect to VPN when it shuts "
-#~ "down incidentally."
-#~ msgstr ""
-#~ "En cochant cette case, l'applet peut essayer de se reconnecter au VPN "
-#~ "lorsqu'il tombe incidemment."
-
-#~ msgid ""
-#~ "If, by this applet only, the user disconnects the VPN, then no automatic "
-#~ "reconnection will be tried."
-#~ msgstr ""
-#~ "Si, par cette applet seulement, l'utilisateur déconnecte le VPN, alors "
-#~ "aucune reconnexion automatique ne sera tentée."
-
-#~ msgid "seconds"
-#~ msgstr "secondes"
-
-#~ msgid "Refresh interval:"
-#~ msgstr "Intervalle de rafraîchissement :"
-
-#~ msgid ""
-#~ "Time interval, in seconds, between two verifications of VPN link status. "
-#~ "A low value increases security but causes more activity. Choose a value "
-#~ "that is greater as your computer is slow."
-#~ msgstr ""
-#~ "Intervalle de temps, en secondes, entre deux vérifications de l’état de "
-#~ "la liaison VPN. Une valeur faible augmente la sécurité mais génère plus "
-#~ "d'activité. Choisissez une valeur d'autant plus grande que votre "
-#~ "ordinateur est lent."
-
-#~ msgid "Classic - Icon and Text"
-#~ msgstr "Classique - Icône et texte"
-
-#~ msgid "Compact - Icon Only"
-#~ msgstr "Compact - Icône seule"
-
-#~ msgid "Type of Display"
-#~ msgstr "Type d'affichage"
-
-#~ msgid ""
-#~ "This feature offers the Classic (default) display with icon and text, and "
-#~ "compact display (Icon Only)."
-#~ msgstr ""
-#~ "Vous avez le choix entre un affichage classique (par défaut) avec icône "
-#~ "et texte, et un affichage compact où seule l'icône s'affiche."
-
-#~ msgid "Choose whether or not to display the flag when the VPN link is down."
-#~ msgstr ""
-#~ "Choisissez d'afficher ou non le drapeau lorsque la liaison VPN est "
-#~ "interrompue."
-
-#~ msgid ""
-#~ "Checking this allows this applet to emit an audible alert when VPN shuts "
-#~ "down."
-#~ msgstr ""
-#~ "Cocher cette option permet à cette applet d'émettre un son quand le VPN "
-#~ "est tombé."
-
-#~ msgid ""
-#~ "Check this if you want to emit this audible alert when this Applet "
-#~ "starts, if VPN is down."
-#~ msgstr ""
-#~ "Cochez cette case si vous voulez émettre cette alerte sonore dès le "
-#~ "démarrage de cette applet, si la connexion VPN n'est pas active."
-
-#~ msgid ""
-#~ "Launcher: The command to launch the application.\n"
-#~ "\n"
-#~ "Window Title: Must be exact (the title is used to close the app)."
-#~ msgstr ""
-#~ "Lanceur : La commande pour lancer l'application.\n"
-#~ "\n"
-#~ "Titre de fenêtre : Doit être exact (le titre est utilisé pour fermer "
-#~ "l'application)."
-
-#~ msgid "Managed special applications"
-#~ msgstr "Applications spéciales gérées"
-
-#~ msgid "Launcher"
-#~ msgstr "Lanceur"
-
-#~ msgid "Window Title"
-#~ msgstr "Titre de fenêtre"
-
-#~ msgid "Log the VPN status changes and the VPN-related Apps status changes"
-#~ msgstr ""
-#~ "Consigner les changements d'état du VPN et les changements d'état des "
-#~ "applications liées au VPN"
-
-#~ msgid ""
-#~ "This option allows this applet to log the VPN status changes and the VPN-"
-#~ "related applications status changes.\n"
-#~ "You will can display the log file to make diagnostics."
-#~ msgstr ""
-#~ "Cette option permet à cette applet de consigner les changements d'état du "
-#~ "VPN et les changements d'état des applications liées au VPN.\n"
-#~ "Vous pourrez afficher le fichier journal pour effectuer des diagnostics."
-
-#~ msgid "Keyboard shortcuts"
-#~ msgstr "Raccourcis-clavier"
-
-#~ msgid "Shortcuts"
-#~ msgstr "Raccourcis"
-
-#~ msgid ""
-#~ "Send a request to a server to know the country of your VPN IP and replace "
-#~ "the label of this applet with the flag of this country."
-#~ msgstr ""
-#~ "Consulter un serveur afin de connaître le pays de votre serveur VPN et "
-#~ "remplacer l'étiquette de cette applet par le drapeau de ce pays."
-
-#~ msgid "Waiting"
-#~ msgstr "En attente"
+#. scripts/watch-log2.sh:33
+msgid "-d"
+msgstr "-d"
