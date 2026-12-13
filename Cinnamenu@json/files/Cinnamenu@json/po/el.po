@@ -6,11 +6,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
-"issues\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
 "POT-Creation-Date: 2026-10-30 03:10+0000\n"
-"PO-Revision-Date: 2026-10-24 19:45+0300\n"
-"Last-Translator: Thanos D (alfa3delta)\n"
+"PO-Revision-Date: 2026-11-15 19:31+0200\n"
+"Last-Translator: Thanos D (alfa3delta@gmail.com)\n"
 "Language-Team: \n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
@@ -103,8 +102,7 @@ msgstr "Σφάλμα κατά το άνοιγμα του αρχείου:"
 
 #. 4.0/appsview.js:451 5.8/appsview.js:532
 msgid "Too many entries - showing first 1000 entries only"
-msgstr ""
-"Πάρα πολλές καταχωρήσεις - εμφανίζονται μόνο οι πρώτες 1000 καταχωρήσεις"
+msgstr "Πάρα πολλές καταχωρήσεις - εμφανίζονται μόνο οι πρώτες 1000 καταχωρήσεις"
 
 #. 4.0->settings-schema.json->open-on-category->options
 #. 5.8->settings-schema.json->open-on-category->options
@@ -282,7 +280,7 @@ msgstr "Σημαίες"
 
 #. 4.0/sidebar.js:251 5.8/sidebar.js:266
 msgid "Quit"
-msgstr "Εγκαταλείπω"
+msgstr "Τερματισμός"
 
 #. 4.0/sidebar.js:252 5.8/sidebar.js:267
 msgid "Shutdown the computer"
@@ -305,9 +303,8 @@ msgid "Lock the screen"
 msgstr "Κλειδώστε την οθόνη"
 
 #. 5.8/applet.js:1032
-#, fuzzy
 msgid "Loading..."
-msgstr "Αναζήτηση..."
+msgstr "Φόρτωση..."
 
 #. 5.8/applet.js:1218
 msgid "Files"
@@ -315,7 +312,7 @@ msgstr "Αρχεία"
 
 #. 5.8/applet.js:1248 5.8/applet.js:1254
 msgid "Calculator: "
-msgstr "Υπολογιστής"
+msgstr "Υπολογιστής: "
 
 #. 5.8/applet.js:1429 5.8/applet.js:1956
 msgid "Click to insert emoji"
@@ -327,11 +324,11 @@ msgstr "Πίσω"
 
 #. 4.0/mint-remove-application.py:34
 msgid ""
-"This menu item is not associated to any package. Do you want to remove it "
-"from the menu anyway?"
+"This menu item is not associated to any package. Do you want to remove it from the menu "
+"anyway?"
 msgstr ""
-"Αυτό το στοιχείο καταλόγου δεν σχετίζεται με κανένα πακέτο. Θέλετε να το "
-"αφαιρέσετε από τον κατάλογο ούτως ή άλλως;"
+"Αυτό το στοιχείο καταλόγου δεν σχετίζεται με κανένα πακέτο. Θέλετε να το αφαιρέσετε από "
+"τον κατάλογο ούτως ή άλλως;"
 
 #. 4.0/mint-remove-application.py:75
 msgid "The following packages will be removed:"
@@ -344,8 +341,7 @@ msgstr "Πακέτα προς κατάργηση"
 #. 4.0/mint-remove-application.py:143
 #, python-format
 msgid "Cannot remove package %s as it is required by other packages."
-msgstr ""
-"Δεν είναι δυνατή η κατάργηση του πακέτου %s καθώς απαιτείται από άλλα πακέτα."
+msgstr "Δεν είναι δυνατή η κατάργηση του πακέτου %s καθώς απαιτείται από άλλα πακέτα."
 
 #. 4.0/mint-remove-application.py:149
 #, python-format
@@ -429,12 +425,10 @@ msgid "Cinnamenu"
 msgstr "Cinnamenu"
 
 #. metadata.json->description
-msgid ""
-"A flexible menu with grid or list layout options, file browser and emoji "
-"search."
+msgid "A flexible menu with grid or list layout options, file browser and emoji search."
 msgstr ""
-"Ένα ευέλικτο μενού με επιλογές διάταξης πλέγματος ή λίστας, πρόγραμμα "
-"περιήγησης αρχείων και αναζήτηση emoji."
+"Ένα ευέλικτο μενού με επιλογές διάταξης πλέγματος ή λίστας, πρόγραμμα περιήγησης "
+"αρχείων και αναζήτηση emoji."
 
 #. 4.0->settings-schema.json->layout->title
 #. 4.0->settings-schema.json->menu-layout->title
@@ -571,9 +565,7 @@ msgstr "Εφαρμογές και αρχεία"
 #. 4.0->settings-schema.json->sidebar-favorites->tooltip
 #. 5.8->settings-schema.json->sidebar-favorites->tooltip
 msgid "Show your favorite apps and file icons on the sidebar"
-msgstr ""
-"Εμφάνιση των αγαπημένων σας εφαρμογών και εικονιδίων αρχείων στην πλευρική "
-"στήλη"
+msgstr "Εμφάνιση των αγαπημένων σας εφαρμογών και εικονιδίων αρχείων στην πλευρική στήλη"
 
 #. 4.0->settings-schema.json->description-placement->description
 #. 5.8->settings-schema.json->description-placement->description
@@ -674,8 +666,7 @@ msgstr "Άνοιγμα καταλόγου κατά την τοποθέτηση �
 #. 5.8->settings-schema.json->activate-on-hover->tooltip
 msgid "Open the menu when I move my mouse over the panel icon"
 msgstr ""
-"Ανοίξτε του καταλόγου όταν μετακινώ το ποντίκι μου πάνω από το εικονίδιο του "
-"πίνακα"
+"Ανοίξτε του καταλόγου όταν μετακινώ το ποντίκι μου πάνω από το εικονίδιο του πίνακα"
 
 #. 4.0->settings-schema.json->hover-delay->units
 #. 5.8->settings-schema.json->hover-delay->units
@@ -705,9 +696,7 @@ msgstr "Ενεργοποίηση κατηγοριών με κλικ"
 #. 4.0->settings-schema.json->category-click->tooltip
 #. 5.8->settings-schema.json->category-click->tooltip
 msgid "Activate categories on click instead of on hover"
-msgstr ""
-"Ενεργοποιήστε τις κατηγορίες με κλικ αντί για την αιώρηση δείκτη του "
-"ποντικιού"
+msgstr "Ενεργοποιήστε τις κατηγορίες με κλικ αντί για την αιώρηση δείκτη του ποντικιού"
 
 #. 4.0->settings-schema.json->open-on-category->description
 #. 5.8->settings-schema.json->open-on-category->description
@@ -817,8 +806,7 @@ msgstr ""
 #. 4.0->settings-schema.json->web-search-option->tooltip
 #. 5.8->settings-schema.json->web-search-option->tooltip
 msgid "Show an internet search option in search results"
-msgstr ""
-"Εμφάνιση μιας επιλογής αναζήτησης στο διαδίκτυο στα αποτελέσματα αναζήτησης"
+msgstr "Εμφάνιση μιας επιλογής αναζήτησης στο διαδίκτυο στα αποτελέσματα αναζήτησης"
 
 #. 4.0->settings-schema.json->web-suggestions->description
 #. 5.8->settings-schema.json->web-suggestions->description
@@ -828,10 +816,12 @@ msgstr "Προτάσεις αναζήτησης στο διαδίκτυο"
 #. 4.0->settings-schema.json->web-suggestions->tooltip
 #. 5.8->settings-schema.json->web-suggestions->tooltip
 msgid ""
-"With web search option, also show search suggestions. (Note: Search "
-"suggestions are provided by DuckDuckGo)"
-msgstr "Με την επιλογή αναζήτησης στον ιστό, να εμφανίζονται επίσης προτάσεις αναζήτησης."
+"With web search option, also show search suggestions. (Note: Search suggestions are "
+"provided by DuckDuckGo)"
+msgstr ""
+"Με την επιλογή αναζήτησης στον ιστό, να εμφανίζονται επίσης προτάσεις αναζήτησης."
 "(Σημείωση: Οι προτάσεις αναζήτησης παρέχονται από το DuckDuckGo)"
+
 #. 4.0->settings-schema.json->enable-home-folder-search->description
 #. 5.8->settings-schema.json->enable-home-folder-search->description
 msgid "Search home folder"
@@ -850,13 +840,12 @@ msgstr "Αναζήτηση ιστορικού ιστού"
 #. 4.0->settings-schema.json->enable-web-history-search->tooltip
 #. 5.8->settings-schema.json->enable-web-history-search->tooltip
 msgid ""
-"When searching, also search my browser's history (Google Chrome, Chromium, "
-"Opera, Vivaldi, Brave)\n"
+"When searching, also search my browser's history (Google Chrome, Chromium, Opera, "
+"Vivaldi, Brave)\n"
 "Note: Firefox/LibreWolf history is not currently supported."
 msgstr ""
-"Κατά την αναζήτηση, πραγματοποιήστε επίσης αναζήτηση στο ιστορικό του "
-"προγράμματος περιήγησής μου (Google Chrome, Chromium, Opera, Vivaldi, "
-"Brave)\n"
+"Κατά την αναζήτηση, πραγματοποιήστε επίσης αναζήτηση στο ιστορικό του προγράμματος "
+"περιήγησής μου (Google Chrome, Chromium, Opera, Vivaldi, Brave)\n"
 "Σημείωση: Το ιστορικό του Firefox δεν υποστηρίζεται αυτήν τη στιγμή."
 
 #. 4.0->settings-schema.json->enable-web-bookmarks-search->description
@@ -867,38 +856,34 @@ msgstr "Αναζήτηση σελιδοδεικτών Ιστού"
 #. 4.0->settings-schema.json->enable-web-bookmarks-search->tooltip
 #. 5.8->settings-schema.json->enable-web-bookmarks-search->tooltip
 msgid ""
-"When searching, also search my browser's web bookmarks (Google Chrome, "
-"Firefox, Chromium, Opera, Vivaldi, Brave, LibreWolf)\n"
-"Note: To search Firefox/LibreWolf bookmarks you will need to install package "
-"gir1.2-gda-5.0 (Debian based distributions inc. Ubuntu & Linux Mint) or "
-"package libgda6 (Arch based distributions) and restart your computer."
+"When searching, also search my browser's web bookmarks (Google Chrome, Firefox, "
+"Chromium, Opera, Vivaldi, Brave, LibreWolf)\n"
+"Note: To search Firefox/LibreWolf bookmarks you will need to install package gir1.2-"
+"gda-5.0 (Debian based distributions inc. Ubuntu & Linux Mint) or package libgda6 (Arch "
+"based distributions) and restart your computer."
 msgstr ""
-"Κατά την αναζήτηση, πραγματοποιήστε επίσης αναζήτηση στους σελιδοδείκτες "
-"ιστού του προγράμματος περιήγησής μου (Google Chrome, Firefox, Chromium, "
-"Opera, Vivaldi, Brave)\n"
-"Σημείωση: Για να πραγματοποιήσετε αναζήτηση σε σελιδοδείκτες Firefox, θα "
-"χρειαστεί να εγκαταστήσετε το πακέτο gir1.2-gda-5.0 (διανομές που βασίζονται "
-"στο Debian συμπεριλαμβανομένου του Ubuntu & Linux Mint) ή πακέτο libgda6 "
-"(διανομές βασισμένες στο Arch) και επανεκκινήστε τον υπολογιστή σας."
+"Κατά την αναζήτηση, πραγματοποιήστε επίσης αναζήτηση στους σελιδοδείκτες ιστού του "
+"προγράμματος περιήγησής μου (Google Chrome, Firefox, Chromium, Opera, Vivaldi, Brave)\n"
+"Σημείωση: Για να πραγματοποιήσετε αναζήτηση σε σελιδοδείκτες Firefox, θα χρειαστεί να "
+"εγκαταστήσετε το πακέτο gir1.2-gda-5.0 (διανομές που βασίζονται στο Debian "
+"συμπεριλαμβανομένου του Ubuntu & Linux Mint) ή πακέτο libgda6 (διανομές βασισμένες στο "
+"Arch) και επανεκκινήστε τον υπολογιστή σας."
 
 #. 4.0->settings-schema.json->search-help->description
 #. 5.8->settings-schema.json->search-help->description
 msgid ""
 "\n"
-"Note: Some search options can still be used even if you have not enabled "
-"them here by prefixing your search term.\n"
-"For example: to search for an emoji, type 'e heart' to find heart emojis. "
-"Likewise, use prefixes 'f ' for file search, 'h ' for web history and 'b ' "
-"for web bookmarks search.\n"
+"Note: Some search options can still be used even if you have not enabled them here by "
+"prefixing your search term.\n"
+"For example: to search for an emoji, type 'e heart' to find heart emojis. Likewise, use "
+"prefixes 'f ' for file search, 'h ' for web history and 'b ' for web bookmarks search.\n"
 msgstr ""
 "\n"
-"Σημείωση: Ορισμένες επιλογές αναζήτησης μπορούν επίσης να χρησιμοποιηθούν "
-"ακόμα κι αν δεν τις έχετε ενεργοποιήσει εδώ, θέτοντας πρόθεμα τον όρο "
-"αναζήτησής σας.\n"
-"Για παράδειγμα: για να αναζητήσετε ένα emoji, πληκτρολογήστε \"e heart\" για "
-"να βρείτε emoji καρδιάς. Ομοίως, χρησιμοποιήστε τα προθέματα 'f ' για την "
-"αναζήτηση αρχείων, 'h ' για το ιστορικό ιστού και 'b ' για την αναζήτηση "
-"σελιδοδεικτών ιστού.\n"
+"Σημείωση: Ορισμένες επιλογές αναζήτησης μπορούν επίσης να χρησιμοποιηθούν ακόμα κι αν "
+"δεν τις έχετε ενεργοποιήσει εδώ, θέτοντας πρόθεμα τον όρο αναζήτησής σας.\n"
+"Για παράδειγμα: για να αναζητήσετε ένα emoji, πληκτρολογήστε \"e heart\" για να βρείτε "
+"emoji καρδιάς. Ομοίως, χρησιμοποιήστε τα προθέματα 'f ' για την αναζήτηση αρχείων, 'h ' "
+"για το ιστορικό ιστού και 'b ' για την αναζήτηση σελιδοδεικτών ιστού.\n"
 
 #. 4.0->settings-schema.json->menu-icon-custom->description
 #. 5.8->settings-schema.json->menu-icon-custom->description
@@ -992,12 +977,10 @@ msgstr "Χρησιμοποιήστε εμφάνιση πλακιδίων"
 
 #. 4.0->settings-schema.json->use-tile-style->tooltip
 #. 5.8->settings-schema.json->use-tile-style->tooltip
-msgid ""
-"Use a tile style for the application buttons (Note: may not work on some "
-"themes)"
+msgid "Use a tile style for the application buttons (Note: may not work on some themes)"
 msgstr ""
-"Χρησιμοποιήστε εμφάνιση πλακιδίων για τα κουμπιά εφαρμογών (Σημείωση: "
-"ενδέχεται να μην λειτουργεί σε ορισμένα θέματα)"
+"Χρησιμοποιήστε εμφάνιση πλακιδίων για τα κουμπιά εφαρμογών (Σημείωση: ενδέχεται να μην "
+"λειτουργεί σε ορισμένα θέματα)"
 
 #. 4.0->settings-schema.json->info1->description
 #. 5.8->settings-schema.json->info1->description
@@ -1015,31 +998,30 @@ msgid ""
 "• Drag and drop menu categories to change their order."
 msgstr ""
 "\n"
-"• Κρατήστε και σύρετε τις κατηγορίες του καταλόγου για να προσαρμόσετε την "
-"σειρά εμφάνισής τους."
+"• Κρατήστε και σύρετε τις κατηγορίες του καταλόγου για να προσαρμόσετε την σειρά "
+"εμφάνισής τους."
 
 #. 4.0->settings-schema.json->info3->description
 #. 5.8->settings-schema.json->info4->description
 msgid ""
 "\n"
-"• Folders can be set up and removed as menu categories by right-clicking on "
-"them."
-msgstr "\n"
-"• Μπορείτε να δημιουργήσετε ή να αφαιρέσετε φακέλους ως κατηγορίες μενού,"
-"κάνοντας δεξί κλικ πάνω τους."
+"• Folders can be set up and removed as menu categories by right-clicking on them."
+msgstr ""
+"\n"
+"• Μπορείτε να δημιουργήσετε ή να αφαιρέσετε φακέλους ως κατηγορίες μενού, κάνοντας δεξί "
+"κλικ πάνω τους."
 
 #. 4.0->settings-schema.json->info4->description
 #. 5.8->settings-schema.json->info5->description
 msgid ""
 "\n"
 "• Additional key option:\n"
-"ctrl-d — Open .desktop file of currently highlighted app in default text "
-"editor.\n"
-msgstr "\n"
+"ctrl-d — Open .desktop file of currently highlighted app in default text editor.\n"
+msgstr ""
+"\n"
 "• Πρόσθετη επιλογή κλειδιού:\n"
-"ctrl-d — Άνοιγμα του αρχείου .desktop της εφαρμογής που είναι επιλεγμένη αυτή τη στιγμή"
+"ctrl-d — Άνοιγμα του αρχείου .desktop της εφαρμογής που είναι επιλεγμένη αυτή τη στιγμή "
 "στον προεπιλεγμένο επεξεργαστή κειμένου.\n"
-
 
 #. 5.8->settings-schema.json->web-search-option->options
 msgid "Custom"
@@ -1054,11 +1036,9 @@ msgid "Enter the URL that is prepended to the search query."
 msgstr "Εισάγετε την προαπαιτούμενη για το αίτημα αναζήτησης διεύθυνση URL."
 
 #. 5.8->settings-schema.json->info2->description
-#, fuzzy
 msgid ""
 "\n"
 "• Drag and drop apps, files, and folders onto the sidebar."
 msgstr ""
 "\n"
-"• Κρατήστε και σύρετε τις κατηγορίες του καταλόγου για να προσαρμόσετε την "
-"σειρά εμφάνισής τους."
+"• Σύρετε και αποθέστε εφαρμογές, αρχεία και φακέλους στην πλευρική γραμμή."
