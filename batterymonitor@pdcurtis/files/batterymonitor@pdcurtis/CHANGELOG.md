@@ -1,6 +1,7 @@
 ### 2.3.0
 
 * Uses the first display program listed among 'xenity', 'zenity', or 'yad'.
+* Uses Cinnamon.find_program_in_path() when exists.
 * Fixes [#9282](https://github.com/linuxmint/cinnamon-spices-applets/issues/9282).
 
 ### 2.2.0

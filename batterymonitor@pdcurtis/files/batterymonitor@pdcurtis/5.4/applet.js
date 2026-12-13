@@ -11,28 +11,38 @@ const Gettext = imports.gettext; // Needed for translations
 const Main = imports.ui.main; // Needed for criticalNotify()
 const ByteArray = imports.byteArray; // Needed for battery value conversions
 const Util = imports.misc.util;
+const Cinnamon = imports.gi.Cinnamon;
 
-var findProgramViaWhich = (programName, callback) => {
-    const command = "which " + programName;
-    Util.spawnCommandLineAsyncIO(command, (stdout, stderr, exitCode) => {
-        if (exitCode == 0) {
-            const cleanPath = stdout ? stdout.trim().split("\n")[0] : "";
-            if (callback) {
-                callback(cleanPath.length > 0 ? cleanPath : null);
-            }
+async function find_program_in_path(program) {
+    return new Promise((resolve) => {
+        if (Cinnamon.find_program_in_path) {
+            Cinnamon.find_program_in_path(program, (path) => resolve(path));
         } else {
-            callback(null);
+            resolve(GLib.find_program_in_path(program));
         }
     });
 }
 
 var xenity_paths = {"xenity": null, "zenity": null, "yad": null};
-for (let p of Object.keys(xenity_paths)) {
-    findProgramViaWhich(p, (result) => { xenity_paths[p] = result })
+
+var populate_Paths = async function() {
+  for (let program of Object.keys(xenity_paths)) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {xenity_paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
 }
 
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2))
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
+
 var sox_path = null;
-findProgramViaWhich("sox", (result) => { sox_path = result });
+find_program_in_path("sox")
+.then( (result) => { sox_path = result } )
+.catch( e => {global.log("find_program_in_path() error: " + e)} );
 
 // l10n/translation support thanks to ideas from @Odyseus, @lestcape and @NikoKrause
 const UUID = "batterymonitor@pdcurtis";
