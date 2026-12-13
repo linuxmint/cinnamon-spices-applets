@@ -1,14 +1,15 @@
-# SOME DESCRIPTIVE TITLE.
+# VPN SENTINEL
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# claudiux, 2023
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-03 15:53+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-13 00:35+0100\n"
 "PO-Revision-Date: 2024-07-07 00:30+0200\n"
 "Last-Translator: Odyssey <odysseyhyd@gmail.com>\n"
 "Language-Team: \n"
@@ -19,140 +20,140 @@ msgstr ""
 "X-Generator: Poedit 3.4.2\n"
 
 #. metadata.json->name
-#: applet.js:56
+#. applet.js:77
 msgid "VPN Sentinel"
 msgstr "Vigilant de VPN"
 
-#: applet.js:71
+#. applet.js:92
 msgid "Timestamp"
 msgstr "Timestamp"
 
-#: applet.js:72
+#. applet.js:93
 msgid "Date and Time"
 msgstr "Data i hora"
 
-#: applet.js:73
+#. applet.js:94
 msgid "Message"
 msgstr "Missatge"
 
-#: applet.js:229
+#. applet.js:248
 msgid "VPN-Sentinel has just started."
 msgstr "El Vigilant de VPN s'acaba d'iniciar."
 
-#: applet.js:233
+#. applet.js:252
 #, javascript-format
 msgid "Connected to VPN: %s"
 msgstr "Connectat a la VPN: %s"
 
-#: applet.js:235
+#. applet.js:254
 #, javascript-format
 msgid "Connected to WIREGUARD: %s"
 msgstr "Connectat a WIREGUARD: %s"
 
-#: applet.js:237
+#. applet.js:256
 #, javascript-format
 msgid "Connected to: %s"
 msgstr "Connectat a: %s"
 
-#: applet.js:589
+#. applet.js:590
 #, javascript-format
 msgid "%s has just been launched."
 msgstr "%s s'acaba d'iniciar."
 
-#: applet.js:645
+#. applet.js:617 applet.js:624
 #, javascript-format
 msgid "%s has just been stopped."
 msgstr "%s s'acaba d'aturar."
 
-#: applet.js:668
+#. applet.js:646
 #, javascript-format
 msgid "%s stopped because the VPN link is idle."
 msgstr "%s s'ha aturat perquè l'enllaç VPN està inactiu."
 
-#: applet.js:760
+#. applet.js:732
 #, javascript-format
 msgid "Connection lost. Attempt to reconnect to: %s"
 msgstr "Connexió perduda. Intentant reconnectar a: %s"
 
-#: applet.js:770
+#. applet.js:741
 msgid "Connection to: "
 msgstr "Connexió a: "
 
-#: applet.js:777
+#. applet.js:747
 msgid "Connected to: "
 msgstr "Connectat a: "
 
-#: applet.js:791
+#. applet.js:760
 msgid "Disconnected from: "
 msgstr "Desconnectat de: "
 
-#: applet.js:809
+#. applet.js:776
 msgid "Switching to: "
 msgstr "Canviant a: "
 
-#: applet.js:866 applet.js:891 applet.js:950 applet.js:964
+#. applet.js:833 applet.js:858 applet.js:914 applet.js:927
 msgid "(None)"
 msgstr "(Cap)"
 
-#: applet.js:1059
+#. applet.js:1018
 msgid "ENABLED"
 msgstr "ACTIVAT"
 
-#: applet.js:1059
+#. applet.js:1018
 msgid "DISABLED"
 msgstr "DESACTIVAT"
 
-#: applet.js:1059
+#. applet.js:1018
 msgid "TRANSIENT"
 msgstr "TRANSITORI"
 
-#: applet.js:1077
+#. applet.js:1036
 msgid "Other active VPN links (select to disable):"
 msgstr "Altres enllaços de VPN actius (seleccioneu per a desactivar):"
 
-#: applet.js:1094
+#. applet.js:1053
 msgid "Connections"
 msgstr "Connexions"
 
-#: applet.js:1120
+#. applet.js:1079
 msgid "Connect to VPN as soon as this applet starts."
 msgstr "Connecta a la VPN tan aviat com aquesta miniaplicació s'iniciï."
 
 #. settings-schema.json->reconnect->description
-#: applet.js:1128
+#. applet.js:1087
 msgid "Try to reconnect to VPN when it shuts down incidentally."
 msgstr "Intenta reconnectar a la VPN en cas d'aturada accidental."
 
-#: applet.js:1137
+#. applet.js:1096
 msgid "VPN Policy"
 msgstr "Pòlissa de VPN"
 
 #. settings-schema.json->InternetPolicy->title
-#: applet.js:1144
+#. applet.js:1103
 msgid "Internet Apps Manager"
 msgstr "Gestor d'aplicacions d'internet"
 
-#: applet.js:1152
+#. applet.js:1111
 msgid "Open Activity Logs"
 msgstr "Obre els registres d'activitat"
 
-#: applet.js:1161
+#. applet.js:1120
 msgid "Reload Country Flag"
 msgstr "Recarrega la bandera del país"
 
-#: applet.js:1163
+#. applet.js:1122
 msgid "Confirm this Country Flag"
 msgstr "Confirma aquesta bandera del país"
 
-#: applet.js:1179
+#. applet.js:1133
 msgid "Network Settings"
 msgstr "Configuració de xarxa"
 
-#: applet.js:1183
+#. applet.js:1137
 msgid "Network Connections"
 msgstr "Connexions de xarxa"
 
-#: applet.js:1202
+#. applet.js:1156
 #, javascript-format
 msgid ""
 "VPN: %s\n"
@@ -163,7 +164,7 @@ msgstr ""
 " Dispositiu: %s\n"
 " Des de: %s"
 
-#: applet.js:1208
+#. applet.js:1162
 #, javascript-format
 msgid ""
 "WIREGUARD: %s\n"
@@ -174,59 +175,59 @@ msgstr ""
 " Dispositiu: %s\n"
 " Des de: %s"
 
-#: applet.js:1215
+#. applet.js:1169
 msgid "Disconnected"
 msgstr "Desconnectat"
 
-#: applet.js:1217
+#. applet.js:1171
 msgid "Transient"
 msgstr "Transitori"
 
-#: applet.js:1219
+#. applet.js:1173
 msgid "Deactivated"
 msgstr "Desactivat"
 
-#: applet.js:1349
+#. applet.js:1300
 msgid "VPN-Sentinel re-loading requested."
 msgstr "Es necessita recarregar el vigilant de VPN."
 
-#: applet.js:1362
+#. applet.js:1313
 msgid "VPN-Sentinel was stopped."
 msgstr "El vigilant de VPN s'ha aturat."
 
-#: applet.js:1366
+#. applet.js:1317
 #, javascript-format
 msgid "Still connected to VPN: %s"
 msgstr "Encara connectat a la VPN: %s"
 
-#: applet.js:1368
+#. applet.js:1319
 #, javascript-format
 msgid "Still connected to WIREGUARD: %s"
 msgstr "Encara connectat a WIREGUARD: %s"
 
-#: applet.js:1370
+#. applet.js:1321
 #, javascript-format
 msgid "Still connected to: %s"
 msgstr "Encara connectat a: %s"
 
-#: applet.js:1373
+#. applet.js:1324
 msgid "No VPN/WIREGUARD link."
 msgstr "No hi ha cap enllaç VPN/WIREGUARD."
 
-#: applet.js:1375
+#. applet.js:1326
 msgid "VPN/WIREGUARD Status: Transient."
 msgstr "Estat de VPN/WIREGUARD: Transitori."
 
-#: lib/checkDependencies.js:292
+#. lib/checkDependencies.js:426
 #, javascript-format
 msgid "The applet %s is fully functional."
 msgstr "La miniaplicació %s funciona a ple rendiment."
 
-#: lib/checkDependencies.js:293
+#. lib/checkDependencies.js:427
 msgid "All dependencies are installed"
 msgstr "Totes les dependències estan instal·lades"
 
-#: lib/checkDependencies.js:321
+#. lib/checkDependencies.js:457
 msgid ""
 "You appear to be missing some of the programs required for this applet to "
 "have all its features."
@@ -234,15 +235,15 @@ msgstr ""
 "Sembla que necessiteu instal·lar alguns paquets necessaris per al ple "
 "funcionament d'aquesta miniaplicació."
 
-#: lib/checkDependencies.js:322
+#. lib/checkDependencies.js:458
 msgid "Please execute, in the just opened terminal, the commands:"
 msgstr "Si us plau, executeu aquestes ordres al terminal que s'acaba d'obrir:"
 
-#: lib/checkDependencies.js:323
+#. lib/checkDependencies.js:459
 msgid "Some dependencies are not installed!"
 msgstr "Algunes dependències no s'han instal·lat!"
 
-#: lib/util.js:245
+#. lib/util.js:244
 #, javascript-format
 msgid "Execution of '%s' failed:"
 msgstr "Ha fallat l'execució de '%s':"
@@ -592,3 +593,7 @@ msgstr "Només VPN"
 #. settings-schema.json->buttonPopulateClientsList->description
 msgid "Add all Menu/Internet applications"
 msgstr "Afegir totes les aplicacions de la categoria Menú/Internet"
+
+#. scripts/watch-log2.sh:33
+msgid "-d"
+msgstr ""

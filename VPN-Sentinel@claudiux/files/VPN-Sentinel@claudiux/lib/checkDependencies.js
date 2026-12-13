@@ -17,7 +17,41 @@ function _require(relPath) {
   }
 }
 
-var { find_program_in_path, findProgramViaWhich } = _require("./lib/findProgramInPath");
+var { find_program_in_path } = _require("./lib/findProgramInPath");
+var Paths = {};
+var Programs = [
+  "yay",
+  "dnf",
+  "zypper",
+  "apturl",
+  "pkexec",
+  "pkcon",
+  "pkgcli",
+  "gnome-terminal",
+  "tilix",
+  "konsole",
+  "guake",
+  "qterminal",
+  "terminator",
+  "uxterm",
+  "xterm"
+];
+for (let program of Programs) Paths[program] = null;
+
+var populate_Paths = async function() {
+  for (let program of Programs) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2))
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
+
 
 var { to_string } = _require("./lib/to-string");
 
@@ -33,31 +67,6 @@ var {
   source_remove,
   remove_all_sources
 } = _require("./lib/mainloopTools");
-
-var yay_path;
-var dnf_path;
-var zypper_path;
-var apturl_path;
-var pkexec_path;
-var pkcon_path;
-var pkgcli_path;
-
-var _pathes = {
-  "yay": null,
-  "dnf": null,
-  "zypper": null,
-  "apturl": null,
-  "pkexec": null,
-  "pkcon": null,
-  "pkgcli": null
-};
-findProgramViaWhich("yay", (result) => { yay_path = result; _pathes["yay"] = result; });
-findProgramViaWhich("dnf", (result) => { dnf_path = result; _pathes["dnf"] = result; });
-findProgramViaWhich("zypper", (result) => { zypper_path = result; _pathes["zypper"] = result; });
-findProgramViaWhich("apturl", (result) => { apturl_path = result; _pathes["apturl"] = result; });
-findProgramViaWhich("pkexec", (result) => { pkexec_path = result; _pathes["pkexec"] = result; });
-findProgramViaWhich("pkcon", (result) => { pkcon_path = result; _pathes["pkcon"] = result; });
-findProgramViaWhich("pkgcli", (result) => { pkgcli_path = result; _pathes["pkgcli"] = result; });
 
 // --- To adapt to the applet --- //
 /**
@@ -175,7 +184,7 @@ var _ = function(str) {
 
 var UPDATE = {
   "default": "sudo apt-get update",
-  "arch": yay_path != null ? "yay -Syu" : "sudo pacman -Syu",
+  "arch": Paths["yay"] != null ? "yay -Syu" : "sudo pacman -Syu",
   "debian": "apt-get update",
   "devuan": "apt-get update",
   "fedora": "sudo dnf update",
@@ -185,7 +194,7 @@ var UPDATE = {
 
 var INSTALL = {
   "default": "sudo apt-get install",
-  "arch": yay_path != null ? "yay -S" : "sudo pacman -S",
+  "arch": Paths["yay"] != null ? "yay -S" : "sudo pacman -S",
   "debian": "apt-get install",
   "devuan": "apt-get install",
   "fedora": "sudo dnf install",
@@ -235,9 +244,7 @@ function get_terminal() {
   var _terminals = ["gnome-terminal", "tilix", "konsole", "guake", "qterminal", "terminator", "uxterm", "xterm"];
   var t;
   for (t=0; t < _terminals.length ; ++t) {
-    var t_path;
-    find_program_in_path(_terminals[t], t_path);
-    if (t_path != null) {
+    if (Paths[_terminals[t]] != null) {
       term_found = _terminals[t];
       break
     }
@@ -268,7 +275,7 @@ function get_default_terminal_separator() {
 } // End of get_default_terminal_separator
 
 function isFedora() {
-  return dnf_path != null
+  return Paths["dnf"] != null
 } // End of isFedora
 
 function isArchLinux() {
@@ -280,7 +287,7 @@ function isDebian() {
 } // End of isDebian
 
 function isOpenSUSE() {
-  return zypper_path != null;
+  return Paths["zypper"] != null;
 }
 
 function isGentoo() {
@@ -288,22 +295,20 @@ function isGentoo() {
 } // End of isGentoo
 
 function is_apturl_present() {
-  return apturl_path != null;
+  return Paths["apturl"] != null;
 } // End of is_apturl_present
 
 
 function is_pkexec_present() {
-  log("is_pkexec_present() - pkexec_path: " + pkexec_path);
-  return pkexec_path != null
+  return Paths["pkexec"] != null
 } // End of is_pkexec_present
 
 function is_pkcon_present() {
-  log("is_pkcon_present() - pkcon_path: " + pkcon_path);
-  return pkcon_path != null
+  return Paths["pkcon"] != null
 } // End of is_pkcon_present
 
 function is_pkgcli_present() {
-  return pkgcli_path != null
+  return Paths["pkgcli"] != null
 } // End of is_pkgcli_present
 
 function get_distro() {
@@ -331,36 +336,51 @@ function get_distro() {
   }
 } // End of get_distro
 
-function get_pkg_to_install() {
+async function get_pkg_to_install() {
   let distro = get_distro();
-  var pkgs = [];
-  for (let d of DEPENDENCIES[distro]) {
-    var isInstalled = false;
+  let missing = await Promise.all(DEPENDENCIES[distro].map(async (d) => {
     let executables = Array.isArray(d[0]) ? d[0] : [d[0]];
-    var retFPIP;
-    if (executables.some(e => {
-        if (e.length > 0) {
-          retFPIP = null;
-          find_program_in_path(e, retFPIP);
-          return retFPIP != null
-        } else {
-          return false;
-        }
-      }))
-    {
-      isInstalled = true;
+    for (let e of executables) {
+      if (e.length > 0 && await find_program_in_path(e))
+        return null;
     }
-    else {
-      if (d[1].length > 0 && Gio.file_new_for_path(d[1]).query_exists(null)) {
-        isInstalled = true;
-      }
-    }
-    if (isInstalled === false) {
-      pkgs.push(d[2])
-    }
-  }
-  return pkgs
+    if (d[1].length > 0 && Gio.file_new_for_path(d[1]).query_exists(null))
+      return null;
+    return d[2];
+  }));
+  return missing.filter((pkg) => pkg !== null);
 } // End of get_pkg_to_install
+
+//~ function get_pkg_to_install() {
+  //~ let distro = get_distro();
+  //~ var pkgs = [];
+  //~ for (let d of DEPENDENCIES[distro]) {
+    //~ var isInstalled = false;
+    //~ let executables = Array.isArray(d[0]) ? d[0] : [d[0]];
+    //~ var retFPIP;
+    //~ if (executables.some(e => {
+        //~ if (e.length > 0) {
+          //~ retFPIP = null;
+          //~ find_program_in_path(e, retFPIP);
+          //~ return retFPIP != null
+        //~ } else {
+          //~ return false;
+        //~ }
+      //~ }))
+    //~ {
+      //~ isInstalled = true;
+    //~ }
+    //~ else {
+      //~ if (d[1].length > 0 && Gio.file_new_for_path(d[1]).query_exists(null)) {
+        //~ isInstalled = true;
+      //~ }
+    //~ }
+    //~ if (isInstalled === false) {
+      //~ pkgs.push(d[2])
+    //~ }
+  //~ }
+  //~ return pkgs
+//~ } // End of get_pkg_to_install
 
 function Dependencies() {
   this._init.apply(this, arguments);
@@ -368,27 +388,30 @@ function Dependencies() {
 
 Dependencies.prototype = {
   _init: function() {
-    //~ global.log("_pathes: " + JSON.stringify(_pathes, null, 2));
-    let _to = setTimeout(() => {
-      clearTimeout(_to);
-      this.depAreMet = this.are_dependencies_installed();
-      this.alertNotif = null;
-      this.check_dependencies();
-    }, 3000);
+    this.depAreMet = false;
+    this.alertNotif = null;
+    this._firstCheck = this.are_dependencies_installed().then((met) => {
+      this.depAreMet = met;
+      return this.check_dependencies();
+    })
+    .then(() => this.depAreMet)
+    .catch( e => { global.log("check_dependencies() error: " + e) } );
   },
 
+  // Returns a Promise resolved with true when all dependencies were installed at the first check.
   areDepMet: function() {
-    return this.depAreMet;
+    return this._firstCheck;
   },
 
-  are_dependencies_installed: function() {
-    let pkgs = get_pkg_to_install();
+  are_dependencies_installed: async function() {
+    let pkgs = await get_pkg_to_install();
     return (pkgs.length == 0);
   }, // End of are_dependencies_installed
 
-  check_dependencies: function() {
-    //~ global.log("_pathes: " + JSON.stringify(_pathes, null, 2));
-    if (!this.depAreMet && this.are_dependencies_installed()) {
+  check_dependencies: async function() {
+    await populate_Paths();
+    let installed = await this.are_dependencies_installed();
+    if (!this.depAreMet && installed) {
       // At this time, the user just finished to install all dependencies.
       this.depAreMet=true;
       try {
@@ -405,7 +428,7 @@ Dependencies.prototype = {
 
       // Reload this applet with dependencies installed
       Extension.reloadExtension(UUID, Extension.Type.APPLET);
-    } else if (!this.are_dependencies_installed() && this.alertNotif === null) {
+    } else if (!installed && this.alertNotif === null) {
       let icon = new St.Icon({
         icon_name: 'error',
         icon_type: St.IconType.FULLCOLOR,
@@ -426,7 +449,7 @@ Dependencies.prototype = {
       let distro = get_distro();
       let _apt_update = UPDATE[distro];
       let _install = INSTALL[distro];
-      let _pkg_to_install = get_pkg_to_install();
+      let _pkg_to_install = await get_pkg_to_install();
       let _and = " \\\\&\\\\& ";
       if (_apt_update.length === 0)
         _and = "";
