@@ -30,7 +30,7 @@
     },
     "size-percent": {
         "type": "spinbutton",
-        "default": 85,
+        "default": 100,
         "min": 20,
         "max": 100,
         "step": 5,
@@ -39,7 +39,7 @@
     },
     "pixel-art": {
         "type": "switch",
-        "default": true,
+        "default": false,
         "description": "Sharp scaling (good for pixel art, turn off for photos)"
     },
 
