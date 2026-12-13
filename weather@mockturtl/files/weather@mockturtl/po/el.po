@@ -4,15 +4,15 @@
 # George Pantsis <gpantsis@gmail.com>, 2012.
 # George Boumis <developer.george.boumis@gmail.com>, 2014.
 # Vasilis Kosmidis <skyhirules@gmail.com>, 2021.
-# Thanos D (alfa3delta), 2026
+# Thanos D <alfa3delta@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: 3.0.5\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-02-14 14:22+0000\n"
-"PO-Revision-Date: 2026-10-26 08:43+0200\n"
-"Last-Translator: Vasilis Kosmidis <skyhirules@gmail.com>\n"
+"PO-Revision-Date: 2026-12-13 14:07+0200\n"
+"Last-Translator: Thanos D <alfa3delta@gmail.com>\n"
 "Language-Team: Ελληνικά <>\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
@@ -69,7 +69,7 @@ msgstr "Η τοποθεσία δεν καλύπτεται"
 
 #. 3.0/applet.js:193 3.0/applet.js:378 3.8/weather-applet.js:10100
 msgid "Weather Applet"
-msgstr "Μικροεφαρμογή καιρού"
+msgstr "Εφαρμογή καιρού"
 
 #. 3.0/applet.js:217 3.8/weather-applet.js:21269
 msgid "..."
@@ -128,7 +128,7 @@ msgstr ""
 
 #. 3.0/applet.js:969 3.0/applet.js:1110
 msgid "As of"
-msgstr "Στις"
+msgstr "Από"
 
 #. 3.0/applet.js:1108 3.8/weather-applet.js:20511
 msgid "Powered by"
@@ -140,19 +140,19 @@ msgstr "από εσάς"
 
 #. 3.0/applet.js:1132 3.8/weather-applet.js:20411
 msgid "mm"
-msgstr "χιλιοστά"
+msgstr "χιλ"
 
 #. 3.0/applet.js:1132 3.0/darkSky.js:71 3.8/weather-applet.js:20411
 msgid "in"
-msgstr "ίντσες"
+msgstr "ιντ"
 
 #. 3.0/applet.js:1205 3.0/met_uk.js:421 3.8/weather-applet.js:20628
 msgid "mi"
-msgstr "μίλια"
+msgstr "μιλ"
 
 #. 3.0/applet.js:1206 3.0/met_uk.js:422 3.8/weather-applet.js:20629
 msgid "km"
-msgstr "χιλιόμετρα"
+msgstr "χλμ"
 
 #. 3.0/applet.js:1227 3.8/weather-applet.js:20832
 msgid "Loading current weather ..."
@@ -628,11 +628,11 @@ msgstr "Ισχυρή βροχόπτωση με κεραυνούς"
 
 #. 3.0/met_norway.js:323 3.8/weather-applet.js:11815
 msgid "Heavy rain showers"
-msgstr "Ισχυρές μπόρες"
+msgstr "Ισχυρές ριπές βροχοπτώσεων"
 
 #. 3.0/met_norway.js:330 3.8/weather-applet.js:11822
 msgid "Heavy rain showers and thunder"
-msgstr "Ισχυρές μπόρες με κεραυνούς"
+msgstr "Ισχυρές ριπές βροχοπτώσεων με κεραυνούς"
 
 #. 3.0/met_norway.js:336 3.0/met_norway.js:337 3.0/met_norway.js:343
 #. 3.0/met_norway.js:350 3.0/met_norway.js:357 3.8/weather-applet.js:11828
@@ -648,11 +648,11 @@ msgstr "Έντονο χιονόνερο με κεραυνούς"
 
 #. 3.0/met_norway.js:351 3.8/weather-applet.js:11843
 msgid "Heavy sleet showers"
-msgstr "Ισχυρές μπόρες χιονόνερου"
+msgstr "Ισχυρές ριπές χιονόνερου"
 
 #. 3.0/met_norway.js:358 3.8/weather-applet.js:11850
 msgid "Heavy sleet showers and thunder"
-msgstr "Ισχυρές μπόρες χιονόνερου με κεραυνούς"
+msgstr "Ισχυρές ριπές χιονόνερου με κεραυνούς"
 
 #. 3.0/met_norway.js:372 3.8/weather-applet.js:11864
 msgid "Heavy snow and thunder"
@@ -661,11 +661,11 @@ msgstr "Ισχυρή χιονόπτωση με κεραυνούς"
 #. 3.0/met_norway.js:379 3.8/weather-applet.js:11871
 #. 3.8/weather-applet.js:14475
 msgid "Heavy snow showers"
-msgstr "Ισχυρές μπόρες χιονοπτώσεων"
+msgstr "Ισχυρές ριπές χιονοπτώσεων"
 
 #. 3.0/met_norway.js:386 3.8/weather-applet.js:11878
 msgid "Heavy snow showers and thunder"
-msgstr "Ισχυρές μπόρες χιονοπτώσεων με κεραυνούς"
+msgstr "Ισχυρές ριπές χιονοπτώσεων με κεραυνούς"
 
 #. 3.0/met_norway.js:400 3.8/weather-applet.js:11892
 msgid "Light rain and thunder"
@@ -673,11 +673,11 @@ msgstr "Ελαφρά βροχόπτωση με κεραυνούς"
 
 #. 3.0/met_norway.js:407 3.8/weather-applet.js:11899
 msgid "Light rain showers"
-msgstr "Ελαφρές μπόρες"
+msgstr "Ελαφρές ριπές βροχοπτώσεων"
 
 #. 3.0/met_norway.js:414 3.8/weather-applet.js:11906
 msgid "Light rain showers and thunder"
-msgstr "Ελαφρές μπόρες με κεραυνούς"
+msgstr "Ελαφρές ριπές βροχοπτώσεων με κεραυνούς"
 
 #. 3.0/met_norway.js:420 3.0/met_norway.js:421 3.0/met_norway.js:427
 #. 3.0/met_norway.js:434 3.0/met_norway.js:441 3.8/weather-applet.js:11912
@@ -692,11 +692,11 @@ msgstr "Ελαφρύ χιονόνερο με κεραυνούς"
 
 #. 3.0/met_norway.js:435 3.8/weather-applet.js:11927
 msgid "Light sleet showers"
-msgstr "Ελαφρές μπόρες χιονόνερου"
+msgstr "Ελαφρές ριπές χιονόνερου"
 
 #. 3.0/met_norway.js:442 3.8/weather-applet.js:11934
 msgid "Light sleet showers and thunder"
-msgstr "Ελαφρές μπόρες χιονόνερου με κεραυνούς"
+msgstr "Ελαφρές ριπές χιονόνερου με κεραυνούς"
 
 #. 3.0/met_norway.js:456 3.8/weather-applet.js:11948
 msgid "Light snow and thunder"
@@ -705,7 +705,7 @@ msgstr "Ελαφριά χιονόπτωση με κεραυνούς"
 #. 3.0/met_norway.js:463 3.8/weather-applet.js:11955
 #. 3.8/weather-applet.js:16649
 msgid "Light snow showers"
-msgstr "Ελαφρές μπόρες χιονοπτώσεων"
+msgstr "Ελαφρές ριπές χιονοπτώσεων"
 
 #. 3.0/met_norway.js:470 3.8/weather-applet.js:11962
 msgid "Light snow showers and thunder"
@@ -721,11 +721,11 @@ msgstr "Βροχόπτωση με κεραυνούς"
 #. 3.8/weather-applet.js:13766 3.8/weather-applet.js:14119
 #. 3.8/weather-applet.js:14440 3.8/weather-applet.js:14446
 msgid "Rain showers"
-msgstr "Μπόρες"
+msgstr "Ριπές βροχοπτώσεων"
 
 #. 3.0/met_norway.js:505 3.8/weather-applet.js:11997
 msgid "Rain showers and thunder"
-msgstr "Μπόρες με κεραυνούς"
+msgstr "Ριπές βροχοπτώσεων με κεραυνούς"
 
 #. 3.0/met_norway.js:511 3.0/met_norway.js:512 3.0/met_norway.js:518
 #. 3.0/met_norway.js:525 3.0/met_norway.js:532 3.0/met_uk.js:638
@@ -756,11 +756,11 @@ msgstr "Χιονόνερο με κεραυνούς"
 
 #. 3.0/met_norway.js:526 3.8/weather-applet.js:12018
 msgid "Sleet showers"
-msgstr "Μπόρες χιονόνερου"
+msgstr "Ριπές χιονόνερου"
 
 #. 3.0/met_norway.js:533 3.8/weather-applet.js:12025
 msgid "Sleet showers and thunder"
-msgstr "Μπόρες χιονόνερου με κεραυνούς"
+msgstr "Ριπές χιονόνερου με κεραυνούς"
 
 #. 3.0/met_norway.js:547 3.8/weather-applet.js:12039
 msgid "Snow and thunder"
@@ -772,11 +772,11 @@ msgstr "Χιονόπτωση με κεραυνούς"
 #. 3.8/weather-applet.js:14468 3.8/weather-applet.js:16648
 #. 3.8/weather-applet.js:16655 3.8/weather-applet.js:16656
 msgid "Snow showers"
-msgstr "Μπόρες χιονοπτώσεων"
+msgstr "Ριπές χιονοπτώσεων"
 
 #. 3.0/met_norway.js:561 3.8/weather-applet.js:12053
 msgid "Snow showers and thunder"
-msgstr "Μπόρες με κεραυνούς"
+msgstr "Ριπές χιονοπτώσεων με κεραυνούς"
 
 #. 3.0/met_uk.js:162 3.0/met_uk.js:192 3.0/met_uk.js:239 3.0/us_weather.js:151
 #. 3.0/us_weather.js:179
@@ -846,7 +846,7 @@ msgstr "Νεφελώδης"
 #. 3.0/met_uk.js:590 3.0/met_uk.js:597 3.8/weather-applet.js:17949
 #. 3.8/weather-applet.js:17956
 msgid "Light rain shower"
-msgstr "Ελαφρές μπόρες βροχοπτώσεων"
+msgstr "Ελαφρές ριπές βροχοπτώσεων"
 
 #. 3.0/met_uk.js:603 3.0/met_uk.js:604 3.0/openWeatherMap.js:373
 #. 3.0/yahoo.js:445 3.8/weather-applet.js:10840 3.8/weather-applet.js:10897
@@ -864,12 +864,12 @@ msgstr "Ψιλόβροχο"
 #. 3.0/met_uk.js:618 3.0/met_uk.js:625 3.8/weather-applet.js:17977
 #. 3.8/weather-applet.js:17984
 msgid "Heavy rain shower"
-msgstr "Ισχυρές μπόρες βροχοπτώσεων"
+msgstr "Ισχυρές ριπές βροχοπτώσεων"
 
 #. 3.0/met_uk.js:639 3.0/met_uk.js:646 3.8/weather-applet.js:17998
 #. 3.8/weather-applet.js:18005
 msgid "Sleet shower"
-msgstr "Μπόρες χιονόνερου"
+msgstr "Ριπές χιονόνερου"
 
 #. 3.0/met_uk.js:659 3.0/met_uk.js:666 3.0/met_uk.js:673 3.0/met_uk.js:674
 #. 3.0/yahoo.js:453 3.8/weather-applet.js:14151 3.8/weather-applet.js:15262
@@ -883,17 +883,17 @@ msgstr "Χαλαζόπτωση"
 #. 3.0/met_uk.js:660 3.0/met_uk.js:667 3.8/weather-applet.js:18019
 #. 3.8/weather-applet.js:18026
 msgid "Hail shower"
-msgstr "Μπόρες χαλαζοπτώσεων"
+msgstr "Ριπές χαλαζοπτώσεων"
 
 #. 3.0/met_uk.js:681 3.0/met_uk.js:688 3.8/weather-applet.js:18040
 #. 3.8/weather-applet.js:18047
 msgid "Light snow shower"
-msgstr "Ελαφρές μπόρες χιονοπτώσεων"
+msgstr "Ελαφρές ριπές χιονοπτώσεων"
 
 #. 3.0/met_uk.js:702 3.0/met_uk.js:709 3.8/weather-applet.js:12478
 #. 3.8/weather-applet.js:18061 3.8/weather-applet.js:18068
 msgid "Heavy snow shower"
-msgstr "Ισχυρές μπόρες χιονοπτώσεων"
+msgstr "Ισχυρές ριπές χιονοπτώσεων"
 
 #. 3.0/met_uk.js:722 3.0/met_uk.js:729 3.0/met_uk.js:736 3.0/met_uk.js:737
 #. 3.8/weather-applet.js:18081 3.8/weather-applet.js:18088
@@ -966,7 +966,7 @@ msgstr "Διάσπαρτες καταιγίδες"
 #. 3.0/openWeatherMap.js:369 3.8/weather-applet.js:10889
 #. 3.8/weather-applet.js:12440
 msgid "Thunderstorm with light drizzle"
-msgstr ""
+msgstr "Καταιγίδα με ελαφρύ ψιλόβροχο"
 
 #. 3.0/openWeatherMap.js:370 3.8/weather-applet.js:10891
 #. 3.8/weather-applet.js:12442
@@ -1008,7 +1008,7 @@ msgstr "Ισχυρές ριπές βροχόπτωσης και ψιλόβροχ
 
 #. 3.0/openWeatherMap.js:380 3.8/weather-applet.js:10911
 msgid "Shower drizzle"
-msgstr "Μπόρες ψιλόβροχου"
+msgstr "Ριπές ψιλόβροχου"
 
 #. 3.0/openWeatherMap.js:382 3.8/weather-applet.js:10915
 #. 3.8/weather-applet.js:12456 3.8/weather-applet.js:14404
@@ -1030,24 +1030,24 @@ msgstr "Ακραία βροχόπτωση"
 
 #. 3.0/openWeatherMap.js:387 3.8/weather-applet.js:10925
 msgid "Light intensity shower rain"
-msgstr "Ελαφράς έντασης μπόρες βροχοπτώσεων"
+msgstr "Ελαφράς έντασης ριπές βροχοπτώσεων"
 
 #. 3.0/openWeatherMap.js:388 3.8/weather-applet.js:10927
 #. 3.8/weather-applet.js:12464
 msgid "Shower rain"
-msgstr "Μπόρες"
+msgstr "Βροχοπτώσεις κατά διαστήματα"
 
 #. 3.0/openWeatherMap.js:389 3.8/weather-applet.js:10929
 msgid "Heavy intensity shower rain"
-msgstr "Ισχυρής έντασης μπόρες"
+msgstr "Ισχυρής έντασης ριπές βροχοπτώσεων"
 
 #. 3.0/openWeatherMap.js:390 3.8/weather-applet.js:10931
 msgid "Ragged shower rain"
-msgstr "Διάσπαρτες μπόρες"
+msgstr "Διάσπαρτες ριπές βροχοπτώσεων"
 
 #. 3.0/openWeatherMap.js:395 3.8/weather-applet.js:10943
 msgid "Shower sleet"
-msgstr "Μπόρες χιονόνερου"
+msgstr "Χιονόνερο κατά διαστήματα"
 
 #. 3.0/openWeatherMap.js:396 3.8/weather-applet.js:10945
 msgid "Light rain and snow"
@@ -1062,15 +1062,15 @@ msgstr "Βροχόπτωση και χιονόπτωση"
 
 #. 3.0/openWeatherMap.js:398 3.8/weather-applet.js:10949
 msgid "Light shower snow"
-msgstr "Ελαφρές μπόρες χιονοπτώσεων"
+msgstr "Ελαφριά χιονόπτωση κατά διαστήματα"
 
 #. 3.0/openWeatherMap.js:399 3.8/weather-applet.js:10951
 msgid "Shower snow"
-msgstr "Μπόρες χιονοπτώσεων"
+msgstr "Χιονόπτωση κατά διαστήματα"
 
 #. 3.0/openWeatherMap.js:400 3.8/weather-applet.js:10953
 msgid "Heavy shower snow"
-msgstr "Ισχυρές μπόρες χιονοπτώσεων"
+msgstr "Ισχυρή χιονόπτωση κατά διαστήματα"
 
 #. 3.0/openWeatherMap.js:402 3.0/us_weather.js:585 3.0/us_weather.js:586
 #. 3.8/weather-applet.js:10852 3.8/weather-applet.js:10957
@@ -1136,7 +1136,7 @@ msgstr "Νεφελώδης"
 #. 3.8/weather-applet.js:13673 3.8/weather-applet.js:16500
 #. 3.8/weather-applet.js:16501
 msgid "Few clouds"
-msgstr "Ελαφρώς νεφαλώδης"
+msgstr "Ελαφρώς νεφελώδης"
 
 #. 3.0/openWeatherMap.js:416 3.8/weather-applet.js:10980
 #. 3.8/weather-applet.js:12421 3.8/weather-applet.js:12502
@@ -1146,7 +1146,7 @@ msgstr "Διάσπαρτα νέφη"
 #. 3.0/openWeatherMap.js:417 3.8/weather-applet.js:10982
 #. 3.8/weather-applet.js:12423 3.8/weather-applet.js:12504
 msgid "Broken clouds"
-msgstr "Διασκορπισμένα σύννεφα"
+msgstr "Διασκορπισμένα νέφη"
 
 #. 3.0/openWeatherMap.js:418 3.8/weather-applet.js:10984
 msgid "Overcast clouds"
@@ -1430,7 +1430,7 @@ msgstr "Παγωμένη βροχή"
 #. 3.8/weather-applet.js:17318 3.8/weather-applet.js:17319
 #. 3.8/weather-applet.js:17325 3.8/weather-applet.js:17326
 msgid "Showers"
-msgstr "Μπόρες"
+msgstr "Βροχοπτώσεις κατά διαστήματα"
 
 #. 3.0/yahoo.js:449
 msgid "Snow Flurries"
@@ -1438,7 +1438,7 @@ msgstr "Ασθενείς χιονοπτώσεις"
 
 #. 3.0/yahoo.js:450 3.8/weather-applet.js:17168 3.8/weather-applet.js:17169
 msgid "Light Snow Showers"
-msgstr "Ελαφρές μπόρες χιονοπτώσεων"
+msgstr "Ελαφριά χιονόπτωση κατά διαστήματα"
 
 #. 3.0/yahoo.js:451 3.8/weather-applet.js:15688 3.8/weather-applet.js:15689
 msgid "Blowing Snow"
@@ -1513,7 +1513,7 @@ msgstr "Ισχυρή βροχόπτωση"
 #. 3.8/weather-applet.js:17290 3.8/weather-applet.js:17291
 #. 3.8/weather-applet.js:17297 3.8/weather-applet.js:17298
 msgid "Scattered Snow Showers"
-msgstr "Διάσπαρτες μπόρες χιονοπτώσεων"
+msgstr "Διάσπαρτες χιονοπτώσεις κατά διαστήματα"
 
 #. 3.0/yahoo.js:476 3.8/weather-applet.js:15877 3.8/weather-applet.js:15878
 #. 3.8/weather-applet.js:17346 3.8/weather-applet.js:17347
@@ -1642,7 +1642,7 @@ msgstr "Ανάμικτη Χιονόπτωση/Βροχόπτωση"
 
 #. 3.8/weather-applet.js:12476
 msgid "Snow shower"
-msgstr "Μπόρες χιονοπτώσεων"
+msgstr "Χιονόπτωση κατά διαστήματα"
 
 #. 3.8/weather-applet.js:12496 3.8/weather-applet.js:14095
 msgid "Freezing fog"
@@ -1702,7 +1702,7 @@ msgstr "Κωνικό νέφος/ανεμοστρόβιλος"
 
 #. 3.8/weather-applet.js:14103
 msgid "Hail showers"
-msgstr "Μπόρες χαλαζιού"
+msgstr "Χαλάζι κατά διαστήματα"
 
 #. 3.8/weather-applet.js:14105
 msgid "Ice"
@@ -1742,7 +1742,7 @@ msgstr "Αιθάλη ή ομίχλη"
 
 #. 3.8/weather-applet.js:14135
 msgid "Snow and rain showers"
-msgstr "Μπόρες χιονοπτώσεων και βροχοπτώσεων"
+msgstr "Χιονοπτώσεις και βροχοπτώσεις κατά διαστήματα"
 
 #. 3.8/weather-applet.js:14147
 msgid "Thunderstorm without precipitation"
@@ -1784,7 +1784,7 @@ msgstr "Μέτρια χιονόπτωση"
 
 #. 3.8/weather-applet.js:14447
 msgid "Moderate rain showers"
-msgstr "Μέτριες μπόρες βροχοπτώσεων"
+msgstr "Μέτριες βροχοπτώσεις κατά διαστήματα"
 
 #. 3.8/weather-applet.js:14454
 msgid "Mixed rain and snow"
@@ -1836,7 +1836,7 @@ msgstr "Βροχόπτωση και χιονόνερο"
 #. 3.8/weather-applet.js:17109 3.8/weather-applet.js:17110
 #. 3.8/weather-applet.js:17116 3.8/weather-applet.js:17117
 msgid "Snow Showers"
-msgstr "Μπόρες χιονοπτώσεων"
+msgstr "Χιονοπτώσεις κατά διαστήματα"
 
 #. 3.8/weather-applet.js:15744 3.8/weather-applet.js:15745
 msgid "Breezy"
@@ -1876,11 +1876,11 @@ msgstr "Νιφάδες χιονιού"
 
 #. 3.8/weather-applet.js:16628
 msgid "Light showers"
-msgstr "Ελαφρές μπόρες"
+msgstr "Ελαφρές βροχοπτώσεις"
 
 #. 3.8/weather-applet.js:16642
 msgid "Heavy showers"
-msgstr "Ισχυρές μπόρες"
+msgstr "Ισχυρές βροχοπτώσεις"
 
 #. 3.8/weather-applet.js:16670
 msgid "Thunderstorm with slight hail"
@@ -1959,18 +1959,18 @@ msgstr "Ελαφρώς θυελλώδης"
 #. 3.8/weather-applet.js:17382 3.8/weather-applet.js:17383
 #. 3.8/weather-applet.js:17389 3.8/weather-applet.js:17390
 msgid "Stormy Snow Showers"
-msgstr "Μπόρες θυελλωδών χιονοπτώσεων"
+msgstr "Θυελλώδεις χιονοπτώσεις"
 
 #. 3.8/weather-applet.js:17396 3.8/weather-applet.js:17397
 #. 3.8/weather-applet.js:17403 3.8/weather-applet.js:17404
 msgid "Thundery Showers"
-msgstr "Μπόρες με κεραυνούς"
+msgstr "Βροχοπτώσεις με κεραυνούς"
 
 #. 3.8/weather-applet.js:17410 3.8/weather-applet.js:17411
 #. 3.8/weather-applet.js:17417 3.8/weather-applet.js:17418
 #. 3.8/weather-applet.js:17441 3.8/weather-applet.js:17442
 msgid "Thundery Snow Showers"
-msgstr "Μπόρες χιονοπτώσεων με κεραυνούς"
+msgstr "Χιονοπτώσεις με κεραυνούς"
 
 #. 3.8/weather-applet.js:17530
 msgid "Wind Warning"
@@ -2233,7 +2233,7 @@ msgstr "Πληροφορίες μετεωρολογικής υπηρεσίας"
 
 #. 3.0->settings-schema.json->moreInfo->description
 msgid "Click here for detailed description"
-msgstr ""
+msgstr "Κάντε κλικ εδώ για λεπτομερή περιγραφή"
 
 #. 3.0->settings-schema.json->moreInfo->tooltip
 #. 3.0->settings-schema.json->getLocation->tooltip
@@ -2548,7 +2548,7 @@ msgstr "Εμφάνιση ώρας σε 24ωρη μορφή"
 msgid "Only display hours for hourly forecast time"
 msgstr "Εμφάνιση μόνο των ωρών για τον ωριαίο χρόνο πρόγνωσης καιρού"
 
-# Είναι εντάξει.
+# Είναι σωστό στα ελληνικά
 #. 3.0->settings-schema.json->shortHourlyTime->tooltip
 #. 3.8->settings-schema.json->shortHourlyTime->tooltip
 msgid "Instead of 15:00 or 3:00 pm it will show up as 15 or 3 pm"
@@ -3107,7 +3107,7 @@ msgstr ""
 "ακρίβεια, υποστήριξη για εταιρικά δίκτυα ή διάφορους περιορισμούς ανά χώρα, "
 "ανάλογα με την επιλογή."
 
-# Δεν λείπει
+# Είναι σωστό
 #. 3.8->settings-schema.json->location->tooltip
 msgid ""
 "You can enter coordinates 'Latitude,Longitude' (e.g. 51.5085,-0.1257) or use "
@@ -3124,7 +3124,7 @@ msgstr ""
 "πολύ ευέλικτος ως προς τη μορφή των δεδομένων. Εάν παρέλθουν 3 δευτερόλεπτα "
 "χωρίς πληκτρολόγηση, η διεύθυνση που εισαγάγατε αντικαθίσταται αυτόματα, "
 "προκειμένου να επιβεβαιωθεί η επιλογή σας. Υποστηρίζεται από το nominatim."
-"openstreetmap.org"
+"openstreetmap.org."
 
 #. 3.8->settings-schema.json->locationDescription->description
 msgid ""
@@ -3168,7 +3168,7 @@ msgid ""
 msgstr ""
 "Ο μέγιστος αριθμός ημερών που μπορούν να εμφανιστούν, ο διαθέσιμος αριθμός "
 "δεδομένων, καθώς και η ρύθμιση για τον μέγιστο αριθμό γραμμών και στηλών "
-"στην καρτέλα «Παρουσίαση», θα επηρεάσουν τον τελικό αριθμό."
+"στην καρτέλα «Παρουσίαση» (Presentation), θα επηρεάσουν τον τελικό αριθμό."
 
 #. 3.8->settings-schema.json->forecastHours->tooltip
 msgid ""
@@ -3190,8 +3190,8 @@ msgid ""
 msgstr ""
 "Αν θέλετε να το χρησιμοποιήσετε, φροντίστε να εισαγάγετε τις ακριβείς "
 "συντεταγμένες ή τη διεύθυνσή σας ως τοποθεσία, ώστε να διασφαλιστεί η "
-"ακρίβεια. Δείτε τον χάρτη δυνατοτήτων στον ιστότοπο για πληροφορίες σχετικά "
-"με την υποστήριξη για τον πάροχό σας"
+"ακρίβεια. Δείτε τον χάρτη δυνατοτήτων (Feature map) στον ιστότοπο για "
+"πληροφορίες σχετικά με την υποστήριξη για τον πάροχό σας"
 
 #. 3.8->settings-schema.json->showAlerts->description
 msgid "Enable displaying weather alerts"
@@ -3202,7 +3202,7 @@ msgid ""
 "Alerts button will be visible in the popup menu if there are any active "
 "alerts for your location."
 msgstr ""
-"Το κουμπί ειδοποιήσεων θα είναι ορατό στο αναδυόμενο μενού, εάν υπάρχουν "
+"Το κουμπί ειδοποιήσεων θα εμφανίζεται στο αναδυόμενο μενού, εάν υπάρχουν "
 "ενεργές ειδοποιήσεις για την τοποθεσία σας."
 
 #. 3.8->settings-schema.json->showBothTempUnits->description
@@ -3217,15 +3217,15 @@ msgid ""
 "Can be used if label does not fit on vertical panel, among other smart "
 "things."
 msgstr ""
-"Μερικές από τις διαθέσιμες τιμές είναι: {c} για την κατάσταση, {t} για τη "
-"θερμοκρασία και {u} για τη μονάδα μέτρησης. Η πλήρης λίστα των τιμών "
-"διατίθεται στον ιστότοπο της Cinnamon Spices.\n"
+"Ορισμένες από τις διαθέσιμες τιμές είναι: {c} για την κατάσταση, {t} για τη "
+"θερμοκρασία και {u} για τη μονάδα μέτρησης. Η πλήρης λίστα των τιμών είναι "
+"διαθέσιμη στον ιστότοπο των Cinnamon Spices.\n"
 "Μπορεί να χρησιμοποιηθεί, μεταξύ άλλων έξυπνων εφαρμογών, στις περιπτώσεις "
-"όπου η ετικέτα δεν χωράει στον κάθετο πίνακα."
+"όπου η ετικέτα δεν χωράει στο κατακόρυφο πλαίσιο."
 
 #. 3.8->settings-schema.json->tooltipTextOverride->description
 msgid "Override tooltip on panel"
-msgstr "Παράκαμψη εργαλείου συμβουλών στον πίνακα"
+msgstr "Παράκαμψη συμβουλών εργαλείων στον πίνακα"
 
 #. 3.8->settings-schema.json->tooltipTextOverride->tooltip
 msgid ""
@@ -3290,15 +3290,15 @@ msgstr "Καταχώριση αναζήτησης"
 
 #. 3.8->settings-schema.json->displayWindAsText->description
 msgid "Display wind direction as text"
-msgstr "Εμφάνιση της κατεύθυνσης του ανέμου ως κείμενο"
+msgstr "Εμφάνιση κατεύθυνσης ανέμου σαν κείμενο"
 
 #. 3.8->settings-schema.json->displayWindAsText->tooltip
 msgid "Like SE, N instead of direction icons."
-msgstr "Όπως το ΝΑ, Β αντί για εικονίδια κατεύθυνσης."
+msgstr "Όπως ΝΑ, Β αντί για εικονίδια κατεύθυνσης."
 
 #. 3.8->settings-schema.json->translateCondition->description
 msgid "Provider should translate conditions if available"
-msgstr "Ο πάροχος θα πρέπει να μεταφράσει τους όρους, εφόσον είναι διαθέσιμοι"
+msgstr "Ο πάροχος θα πρέπει να μεταφράσει τους όρους, εάν είναι διαθέσιμοι"
 
 #. 3.8->settings-schema.json->translateCondition->tooltip
 msgid ""
@@ -3328,10 +3328,11 @@ msgid ""
 "section by logging in with your Github account."
 msgstr ""
 "Για αναλυτικές πληροφορίες σχετικά με τη μικροεφαρμογή, επισκεφθείτε τον "
-"ιστότοπο του Spices, όπου θα βρείτε στοιχεία για γνωστά ζητήματα, "
+"ιστότοπο των Spices, όπου θα βρείτε στοιχεία για γνωστά ζητήματα, "
 "αντιμετώπιση προβλημάτων, ιστορικό αλλαγών και άλλα, κάνοντας κλικ στο "
-"παρακάτω κουμπί. Εκεί μπορείτε επίσης να υποβάλετε ερωτήσεις ή να κάνετε "
-"σχόλια, αφού συνδεθείτε με τον λογαριασμό σας στο GitHub."
+"παρακάτω κουμπί. Εκεί μπορείτε να υποβάλετε ερωτήσεις ή να κάνετε άλλες "
+"παρεμβάσεις στην ενότητα των σχολίων, αφού συνδεθείτε με τον λογαριασμό σας "
+"στο GitHub."
 
 #. 3.8->settings-schema.json->submitIssue->description
 msgid "Submit an Issue"
@@ -3343,8 +3344,8 @@ msgid ""
 "GitHub account.\n"
 " Please make sure that the issue is not already submitted."
 msgstr ""
-"Ανοίγει μια ιστοσελίδα όπου μπορείτε να καταχωρίσετε ένα νέο ζήτημα για τη "
-"μικροεφαρμογή. Απαιτείται λογαριασμός στο GitHub.\n"
+"Ανοίγει μια ιστοσελίδα όπου μπορείτε να υποβάλετε ένα νέο ζήτημα (issue) για "
+"τη μικροεφαρμογή. Απαιτείται λογαριασμός στο GitHub.\n"
 "Βεβαιωθείτε ότι το ζήτημα δεν έχει ήδη υποβληθεί."
 
 #. 3.8->settings-schema.json->maintainer->description
@@ -3369,13 +3370,14 @@ msgstr ""
 "\n"
 "Πριν ξεκινήσετε τη σύνταξη της αναφοράς, βεβαιωθείτε ότι το ζήτημα δεν έχει "
 "ήδη καταχωρηθεί στην ενότητα των ζητημάτων (issues) και ελέγξτε τα προ-"
-"συμπληρωμένα στοιχεία στην περιγραφή. Μην ξεχάσετε να προσθέσετε μια σύντομη "
-"περιγραφή στο πεδίο «Τίτλος» (Title) στο επάνω μέρος, δίπλα στο όνομα της "
-"εφαρμογής, ώστε να είναι σαφές σε όλους ποιο είναι το πρόβλημα. Επίσης, θα "
-"ήταν χρήσιμο να επισυνάψετε αρχεία καταγραφής (logs) επιπέδου Debug (τα "
-"οποία μπορείτε να αποθηκεύσετε σε αρχείο μέσω της παρακάτω επιλογής)."
+"συμπληρωμένα στοιχεία στην περιγραφή του ζητήματος. Μην ξεχάσετε να "
+"προσθέσετε μια σύντομη περιγραφή στο πεδίο «Τίτλος» (Title) στο επάνω μέρος, "
+"δίπλα στο όνομα της εφαρμογής, ώστε να είναι σαφές σε όλους ποιο είναι το "
+"ζήτημα. Επίσης, θα ήταν χρήσιμο να συμπεριλάβετε αρχεία καταγραφής (logs) "
+"επιπέδου αποσφαλμάτωσης/Debug (τα οποία μπορείτε να αποθηκεύσετε σε αρχείο "
+"μέσω της παρακάτω επιλογής)."
 
-# Δεν λείπει
+# Είναι εντάξει
 #. 3.8->settings-schema.json->loc-info->description
 msgid ""
 "Your location in most cases work automatically but you can enter it manually "
@@ -3388,7 +3390,7 @@ msgstr ""
 "Η τοποθεσία σας εντοπίζεται συνήθως αυτόματα, αλλά μπορείτε επίσης να την "
 "εισαγάγετε χειροκίνητα χρησιμοποιώντας συντεταγμένες «Γεωγραφικό πλάτος,"
 "Γεωγραφικό μήκος» (π.χ. 51.5085,-0.1257), τη μορφή «Πόλη,Κωδικός χώρας» (π."
-"χ. London,UK) ή συμπληρώνοντας τα στοιχεία: {Αριθμός} {Οδός} {Πόλη} "
+"χ. London,UK) ή εισάγοντας τα στοιχεία: {Αριθμός} {Οδός} {Πόλη} "
 "{Ταχυδρομικός κώδικας} {Χώρα}. Ο αλγόριθμος αναζήτησης είναι πολύ ευέλικτος "
 "ως προς τη μορφή των δεδομένων. Εάν παρέλθουν 3 δευτερόλεπτα χωρίς "
 "πληκτρολόγηση, η διεύθυνση που εισαγάγατε αντικαθίσταται αυτόματα, "
@@ -3405,20 +3407,20 @@ msgid ""
 "change it you are instructed or you know what you are doing."
 msgstr ""
 "Το «Info» αντιστοιχεί στην τυπική καταγραφή, το «Debug» αφορά τον εντοπισμό "
-"σφαλμάτων, ενώ το «Verbose» καταγράφει επιπλέον τα δεδομένα (payloads) των "
-"αιτημάτων δικτύου. Η αλλαγή αυτής της ρύθμισης θα επηρεάσει μόνο τις "
-"μελλοντικές καταγραφές. Προχωρήστε σε αλλαγή μόνο εάν σας έχει δοθεί σχετική "
-"οδηγία ή εάν γνωρίζετε ακριβώς τι κάνετε."
+"σφαλμάτων (debugging), ενώ το «Verbose» καταγράφει επιπλέον τα δεδομένα "
+"(payloads) των αιτημάτων δικτύου. Η αλλαγή αυτής της ρύθμισης θα επηρεάσει "
+"μόνο τις μελλοντικές καταγραφές. Προχωρήστε σε αλλαγή μόνο εάν σας έχει "
+"δοθεί σχετική οδηγία ή εάν γνωρίζετε ακριβώς τι κάνετε."
 
 #. 3.8->settings-schema.json->logLevel->options
 msgid "Verbose"
-msgstr "Λεπτομερής"
+msgstr "Αναλυτική"
 
 #. 3.8->settings-schema.json->fileSelect->description
 msgid "Click Save to save debug information to a file"
 msgstr ""
-"Κάντε κλικ στο «Αποθήκευση» για να αποθηκεύσετε τις πληροφορίες "
-"αποσφαλμάτωσης σε ένα αρχείο"
+"Κάντε κλικ στο «Αποθήκευση» για να αποθηκεύσετε τις πληροφορίες εντοπισμού "
+"σφαλμάτων σε ένα αρχείο"
 
 #. 3.8->settings-schema.json->fileSelect->tooltip
 msgid ""
@@ -3426,7 +3428,7 @@ msgid ""
 "redacted."
 msgstr ""
 "Αυτό περιλαμβάνει αρχεία καταγραφής (logs) για τη μικροεφαρμογή και τις "
-"τρέχουσες ρυθμίσεις, με το κλειδί API σας να έχει αφαιρεθεί/αποκρυφθεί."
+"τρέχουσες ρυθμίσεις, με το κλειδί API σας να έχει αποκρυφθεί."
 
 #. 3.8->settings-schema.json->selectedLogPath->description
 msgid "Selected path to save Logs"
@@ -3434,7 +3436,7 @@ msgstr "Επιλεγμένη διαδρομή για την αποθήκευση
 
 #. 3.8->settings-schema.json->userAgentStringOverride->description
 msgid "User Agent String Override"
-msgstr "Παράκαμψη συμβολοσειράς User Agent"
+msgstr "Παράκαμψη συμβολοσειράς παράγοντα χρήστη"
 
 #. 3.8->settings-schema.json->userAgentStringOverride->tooltip
 msgid ""
@@ -3444,10 +3446,10 @@ msgid ""
 "when the applet tries to get the weather data."
 msgstr ""
 "Αν αντιμετωπίζετε προβλήματα με τη σωστή λειτουργία της μικροεφαρμογής και "
-"γνωρίζετε ότι το πρόβλημα εντοπίζεται στη συμβολοσειρά User Agent, μπορείτε "
-"να δοκιμάσετε να την αντικαταστήσετε. Προχωρήστε σε αλλαγή μόνο εάν "
-"γνωρίζετε ακριβώς τι κάνετε. Πρόκειται για μια συμβολοσειρά που αποστέλλεται "
-"στον διακομιστή (server) όταν η μικροεφαρμογή επιχειρεί να λάβει τα δεδομένα "
+"γνωρίζετε ότι η αιτία είναι η συμβολοσειρά παράγοντα χρήστη, μπορείτε να "
+"δοκιμάσετε να την αντικαταστήσετε. Προχωρήστε σε αλλαγή μόνο εάν γνωρίζετε "
+"ακριβώς τι κάνετε. Πρόκειται για μια συμβολοσειρά που αποστέλλεται στον "
+"διακομιστή (server) όταν τη μικροεφαρμογή επιχειρεί να λάβει τα δεδομένα "
 "καιρού."
 
 #. 3.8->settings-schema.json->runScript->description
@@ -3473,32 +3475,31 @@ msgid ""
 "data to a file in /tmp."
 msgstr ""
 "Η μικροεφαρμογή θα εκτελεί την εντολή που ορίζετε κάθε φορά που "
-"ενημερώνονται τα καιρικά δεδομένα. Στην εντολή θα ενσωματώνονται τιμές με "
-"την ίδια μορφή που διατίθεται στις επιλογές παραμετροποίησης (overrides). "
-"Επιπλέον, παρέχεται η παράμετρος {full_data}, η οποία περιλαμβάνει το σύνολο "
-"των τρεχόντων καιρικών δεδομένων. Κατά την ενσωμάτωση, οι τιμές που "
-"περικλείονται σε μονές αγκύλες {xxx} παραμένουν ως έχουν, ενώ όσες "
-"περικλείονται σε διπλές αγκύλες {{xxxx}} τοποθετούνται εντός μονών "
-"εισαγωγικών ('), με τα τυχόν υπάρχοντα μονά εισαγωγικά στο εσωτερικό τους να "
-"διαφεύγονται (escaped). Μπορείτε να αξιοποιήσετε αυτή τη δυνατότητα για να "
-"ενσωματώσετε τα καιρικά δεδομένα σε άλλα τμήματα του συστήματός σας. "
-"Μπορείτε να δείτε την πλήρη δομή των καιρικών δεδομένων μέσω του συνδέσμου "
-"που περιλαμβάνεται στο αρχείο README.\n"
+"ενημερώνονται τα δεδομένα καιρού. Στην εντολή θα ενσωματώνονται τιμές με την "
+"ίδια μορφή που διατίθεται σε οποιαδήποτε από τις επιλογές παραμετροποίησης "
+"(overrides). Επιπλέον, παρέχεται η παράμετρος {full_data}, η οποία "
+"περιλαμβάνει το σύνολο των τρεχόντων δεδομένων καιρού. Στην περίπτωση χρήσης "
+"απλών αγκυλών {xxx}, οι τιμές εισάγονται απευθείας, ενώ με τη χρήση διπλών "
+"αγκυλών {{xxxx}}, οι τιμές περικλείονται σε απλά εισαγωγικά ('), με τυχόν "
+"υπάρχοντα απλά εισαγωγικά στο εσωτερικό τους να παραβλέπονται. Μπορείτε να "
+"αξιοποιήσετε αυτή τη δυνατότητα για να ενσωματώσετε τα δεδομένα καιρού σε "
+"άλλα τμήματα του συστήματός σας. Μπορείτε να δείτε την πλήρη δομή των "
+"δεδομένων καιρού μέσω του συνδέσμου που περιλαμβάνεται στο αρχείο README.\n"
 "\n"
 "Παράδειγμα: Η εντολή 'notify-send \"The weather is {c} and the temperature "
-"is {t}{u}\"' θα εμφανίσει μια ειδοποίηση με τις τρέχουσες καιρικές συνθήκες "
+"is {t}{u}\"' θα εμφανίσει μια ειδοποίηση με την τρέχουσα καιρική κατάσταση "
 "και τη θερμοκρασία.\n"
 "\n"
 "Παράδειγμα: Η εντολή 'echo {{full_data}} > /tmp/weather_data' θα αποθηκεύσει "
-"το σύνολο των καιρικών δεδομένων σε ένα αρχείο στον κατάλογο /tmp."
+"το σύνολο των δεδομένων καιρού σε ένα αρχείο στον κατάλογο /tmp."
 
 #. 3.8->settings-schema.json->testRunScript->description
 msgid "Test your command"
-msgstr "Δοκιμάστε την εντολή σας"
+msgstr "Δοκιμή της εντολής σου"
 
 #. 3.8->settings-schema.json->uvIndex->description
 msgid "Enable displaying UV Index"
-msgstr "Ενεργοποίηση εμφάνισης του Δείκτη UV"
+msgstr "Ενεργοποίηση εμφάνισης δείκτη UV"
 
 #. 3.8->settings-schema.json->uvIndex->tooltip
 msgid ""
