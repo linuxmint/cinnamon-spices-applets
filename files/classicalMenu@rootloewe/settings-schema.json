@@ -1,0 +1,266 @@
+{
+
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "appearance",
+            "applications",
+            "favorites",
+            "places",
+            "system"
+        ],
+        "appearance": {
+            "type": "page",
+            "title": "Appearance",
+            "sections": [
+                "appearance-section",
+                "panel-section"
+            ]
+        },
+        "applications": {
+            "type": "page",
+            "title": "Applications",
+            "sections": [
+                "applications-section",
+                "recent-files-section",
+                "menu-editor-section"
+            ]
+        },
+        "favorites": {
+            "type": "page",
+            "title": "Favorites",
+            "sections": [
+                "favorites-section"
+            ]
+        },
+        "places": {
+            "type": "page",
+            "title": "Places",
+            "sections": [
+                "places-content-section",
+                "places-appearance-section"
+            ]
+        },
+        "system": {
+            "type": "page",
+            "title": "System",
+            "sections": [
+                "system-section"
+            ]
+        },
+        "appearance-section": {
+            "type": "section",
+            "title": "Menu Buttons",
+            "keys": [
+                "show-applications",
+                "show-favorites",
+                "show-places",
+                "show-system"
+            ]
+        },
+        "panel-section": {
+            "type": "section",
+            "title": "Panel",
+            "keys": [
+                "bar-custom",
+                "bar-icon",
+                "bar-icon-size",
+                "bar-label"
+            ]
+        },
+        "applications-section": {
+            "type": "section",
+            "title": "Applications",
+            "keys": [
+                "category-icon-size",
+                "application-icon-size"
+            ]
+        },
+        "recent-files-section": {
+            "type": "section",
+            "title": "Recent Files",
+            "keys": [
+                "show-recent-files"
+            ]
+        },
+        "menu-editor-section": {
+            "type": "section",
+            "title": "Menu Editor",
+            "keys": [
+                "menu-editor-button"
+            ]
+        },
+        "favorites-section": {
+            "type": "section",
+            "title": "Favorites",
+            "keys": [
+                "favorites-icon-size"
+            ]
+        },
+        "places-content-section": {
+            "type": "section",
+            "title": "Content",
+            "keys": [
+                "show-personal-folder",
+                "show-desktop",
+                "show-documents",
+                "show-downloads",
+                "show-music",
+                "show-pictures",
+                "show-videos"
+            ]
+        },
+        "places-appearance-section": {
+            "type": "section",
+            "title": "Appearance",
+            "keys": [
+                "places-icon-size"
+            ]
+        },
+        "system-section": {
+            "type": "section",
+            "title": "System",
+            "keys": [
+                "system-icon-size"
+            ]
+        }
+    },
+    "show-applications": {
+        "type": "switch",
+        "default": true,
+        "description": "Applications"
+    },
+    "show-favorites": {
+        "type": "switch",
+        "default": true,
+        "description": "Favorites"
+    },
+    "show-places": {
+        "type": "switch",
+        "default": true,
+        "description": "Places"
+    },
+    "show-system": {
+        "type": "switch",
+        "default": true,
+        "description": "System"
+    },
+    "bar-custom": {
+        "type": "switch",
+        "default": false,
+        "description": "Use a custom icon and label"
+    },
+    "bar-icon": {
+        "type": "iconfilechooser",
+        "default": "cinnamon-symbolic",
+        "description": "Icon",
+        "dependency": "bar-custom"
+    },
+    "bar-icon-size": {
+        "type": "spinbutton",
+        "default": 16,
+        "min": 8,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Icon size",
+        "dependency": "bar-custom"
+    },
+    "bar-label": {
+        "type": "entry",
+        "default": "Applications",
+        "description": "Text",
+        "dependency": "bar-custom"
+    },
+    "category-icon-size": {
+        "type": "spinbutton",
+        "default": 16,
+        "min": 8,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Categories icon size"
+    },
+    "application-icon-size": {
+        "type": "spinbutton",
+        "default": 24,
+        "min": 16,
+        "max": 96,
+        "step": 1,
+        "units": "px",
+        "description": "Applications icon size"
+    },
+    "show-recent-files": {
+        "type": "switch",
+        "default": true,
+        "description": "Show recent items"
+    },
+    "menu-editor-button": {
+        "type": "button",
+        "description": "Open the menu editor",
+        "callback": "_launchMenuEditor",
+        "tooltip": "Customize the menu entries"
+    },
+    "show-personal-folder": {
+        "type": "switch",
+        "default": true,
+        "description": "Home"
+    },
+    "show-desktop": {
+        "type": "switch",
+        "default": true,
+        "description": "Desktop"
+    },
+    "show-documents": {
+        "type": "switch",
+        "default": true,
+        "description": "Documents"
+    },
+    "show-downloads": {
+        "type": "switch",
+        "default": true,
+        "description": "Downloads"
+    },
+    "show-music": {
+        "type": "switch",
+        "default": true,
+        "description": "Music"
+    },
+    "show-pictures": {
+        "type": "switch",
+        "default": true,
+        "description": "Pictures"
+    },
+    "show-videos": {
+        "type": "switch",
+        "default": true,
+        "description": "Videos"
+    },
+    "favorites-icon-size": {
+        "type": "spinbutton",
+        "default": 16,
+        "min": 8,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Icon size"
+    },
+    "places-icon-size": {
+        "type": "spinbutton",
+        "default": 16,
+        "min": 8,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Icon size"
+    },
+    "system-icon-size": {
+        "type": "spinbutton",
+        "default": 16,
+        "min": 8,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Icon size"
+    }
+}

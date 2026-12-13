@@ -1,0 +1,7 @@
+{
+    "uuid": "classicalMenu@rootloewe",
+    "name": "Classcal Menu",
+    "description": "GNOME 2 style menu bar with Applications, Favorites, Places and System",
+    "version": "0.1",
+    "multiple-instances": false
+}
