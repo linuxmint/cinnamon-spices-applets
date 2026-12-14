@@ -54,7 +54,7 @@ def _resolve_test_mode_file():
     """Per-user flag path. Never in world-writable /tmp: another local user
     could create the file and disable compose sequences for everyone."""
     run = os.environ.get('XDG_RUNTIME_DIR') or f'/run/user/{os.getuid()}'
-    base = Path(run) if Path(run).is_dir() else Path(f'/tmp/umlaut-{os.getuid()}')
+    base = Path(run) if Path(run).is_dir() else Path.home() / '.cache'
     return base / 'umlaut' / 'test_mode'
 
 
