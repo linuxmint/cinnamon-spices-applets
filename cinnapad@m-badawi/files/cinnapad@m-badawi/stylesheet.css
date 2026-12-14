@@ -1,0 +1,85 @@
+.cinnapad-label { color: #ffffff; text-align: center; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
+.cinnapad-halo { background-color: rgba(255, 255, 255, 0.20); border-radius: 18px; }
+.cinnapad-folder-icon { background-color: rgba(255, 255, 255, 0.24); border: 1px solid rgba(255, 255, 255, 0.10); }
+
+.cinnapad-search {
+    color: #ffffff;
+    caret-color: #ffffff;
+    selection-background-color: rgba(255, 255, 255, 0.35);
+    selected-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 20px;
+    font-size: 14px;
+    padding: 0 12px 0 15px;
+}
+.cinnapad-search StIcon { icon-size: 16px; color: #ffffff; padding: 0 10px 0 0; }
+.cinnapad-search .cinnapad-more { icon-size: 17px; color: rgba(255, 255, 255, 0.70); padding: 0; }
+.cinnapad-search .cinnapad-more:hover { color: #ffffff; }
+.cinnapad-hint { color: rgba(255, 255, 255, 0.70); font-size: 14px; }
+.cinnapad-empty { color: rgba(255, 255, 255, 0.75); font-size: 20px; text-align: center; }
+
+.cinnapad-dots { spacing: 2px; }
+.cinnapad-dot-button { padding: 6px; }
+.cinnapad-dot { width: 8px; height: 8px; border-radius: 4px; background-color: #ffffff; }
+
+.cinnapad-panel {
+    background-color: rgba(255, 255, 255, 0.17);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 30px;
+}
+.cinnapad-title {
+    color: #ffffff;
+    caret-color: #ffffff;
+    selection-background-color: rgba(255, 255, 255, 0.35);
+    selected-color: #ffffff;
+    font-size: 26px;
+    text-align: center;
+    padding: 6px 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background-color: transparent;
+}
+.cinnapad-title:hover { background-color: rgba(255, 255, 255, 0.08); }
+.cinnapad-title:focus { background-color: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.25); }
+
+.cinnapad-menu {
+    background-color: rgba(54, 56, 58, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 5px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.cinnapad-menu-item { color: #ffffff; font-size: 13px; padding: 4px 10px; border-radius: 7px; min-width: 120px; }
+.cinnapad-menu-item:active { background-color: #0a7aff; }
+.cinnapad-menu-icon { padding-right: 7px; }
+.cinnapad-menu-arrow { padding-left: 24px; }
+.cinnapad-menu-subtitle { color: rgba(255, 255, 255, 0.65); font-size: 11px; }
+.cinnapad-menu-item:active .cinnapad-menu-subtitle { color: #ffffff; }
+.cinnapad-menu-shortcut { color: rgba(255, 255, 255, 0.45); padding-left: 28px; }
+.cinnapad-menu-separator { height: 1px; background-color: rgba(255, 255, 255, 0.18); margin: 5px 10px; }
+
+.cinnapad-window {
+    background-color: rgb(38, 38, 44);
+    background-size: cover;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 26px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+.cinnapad-scrollbar { background-color: rgba(255, 255, 255, 0.40); border-radius: 3px; }
+.cinnapad-rename {
+    color: #ffffff;
+    caret-color: #ffffff;
+    selection-background-color: rgba(255, 255, 255, 0.40);
+    selected-color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 6px;
+    padding: 1px 6px;
+}
+.cinnapad-mark { color: #ffffff; background-color: #0a84ff; border: 1px solid #ffffff; text-align: center; }
+.cinnapad-count {
+    color: #ffffff; background-color: #ff3b30; font-size: 13px; font-weight: bold;
+    border-radius: 11px; min-width: 14px; height: 18px; padding: 2px 4px; text-align: center;
+}
+.cinnapad-menu-heading { color: rgba(255, 255, 255, 0.55); font-size: 12px; padding: 5px 12px 3px 12px; }
