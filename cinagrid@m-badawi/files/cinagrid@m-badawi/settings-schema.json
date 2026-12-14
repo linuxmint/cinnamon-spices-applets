@@ -1,0 +1,583 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "page-grid",
+            "page-open",
+            "page-icons",
+            "page-hidden",
+            "page-layout"
+        ],
+        "page-grid": {
+            "type": "page",
+            "title": "Grid",
+            "sections": [
+                "sec-mode",
+                "sec-full",
+                "sec-window",
+                "sec-behaviour",
+                "sec-look"
+            ]
+        },
+        "page-open": {
+            "type": "page",
+            "title": "Opening",
+            "sections": [
+                "sec-key",
+                "sec-corner",
+                "sec-pinch",
+                "sec-closing"
+            ]
+        },
+        "page-icons": {
+            "type": "page",
+            "title": "Panel and dock",
+            "sections": [
+                "sec-panel",
+                "sec-dock"
+            ]
+        },
+        "page-hidden": {
+            "type": "page",
+            "title": "Apps",
+            "sections": [
+                "sec-folders",
+                "sec-add",
+                "sec-hidden"
+            ]
+        },
+        "page-layout": {
+            "type": "page",
+            "title": "Layout and backup",
+            "sections": [
+                "sec-organize",
+                "sec-reset",
+                "sec-backup"
+            ]
+        },
+        "sec-mode": {
+            "type": "section",
+            "title": "Display",
+            "keys": [
+                "display-mode",
+                "screen"
+            ]
+        },
+        "sec-full": {
+            "type": "section",
+            "title": "Full screen",
+            "dependency": "display-mode=fullscreen",
+            "keys": [
+                "columns",
+                "rows",
+                "show-panels"
+            ]
+        },
+        "sec-window": {
+            "type": "section",
+            "title": "Window",
+            "dependency": "display-mode=window",
+            "keys": [
+                "window-size",
+                "window-columns",
+                "window-rows"
+            ]
+        },
+        "sec-behaviour": {
+            "type": "section",
+            "title": "Sorting and scrolling",
+            "keys": [
+                "sort",
+                "sort-reversed",
+                "sort-hint",
+                "folders-first",
+                "scroll-direction"
+            ]
+        },
+        "sec-look": {
+            "type": "section",
+            "title": "Look",
+            "keys": [
+                "hide-names",
+                "icon-scale",
+                "blur",
+                "dim",
+                "animation-time"
+            ]
+        },
+        "sec-key": {
+            "type": "section",
+            "title": "Shortcut",
+            "keys": [
+                "toggle-key"
+            ]
+        },
+        "sec-corner": {
+            "type": "section",
+            "title": "Hot corner",
+            "keys": [
+                "hot-corner",
+                "hot-corner-close",
+                "hot-corner-key"
+            ]
+        },
+        "sec-pinch": {
+            "type": "section",
+            "title": "Touchpad",
+            "keys": [
+                "pinch",
+                "pinch-hint"
+            ]
+        },
+        "sec-closing": {
+            "type": "section",
+            "title": "Closing and opening again",
+            "keys": [
+                "close-on-empty",
+                "return-home"
+            ]
+        },
+        "sec-panel": {
+            "type": "section",
+            "title": "Panel",
+            "keys": [
+                "panel-item",
+                "panel-hint",
+                "panel-icon-picker"
+            ]
+        },
+        "sec-dock": {
+            "type": "section",
+            "title": "Dock",
+            "keys": [
+                "dock-item",
+                "dock-icon-picker",
+                "dock-hint"
+            ]
+        },
+        "sec-hidden": {
+            "type": "section",
+            "title": "Hidden apps",
+            "keys": [
+                "hidden-list",
+                "search-hidden"
+            ]
+        },
+        "sec-organize": {
+            "type": "section",
+            "title": "Reorganize once",
+            "keys": [
+                "organize-hint",
+                "organize-by",
+                "organize-reversed",
+                "organize-folders",
+                "organize-inside",
+                "organize-ungroup",
+                "organize-button"
+            ]
+        },
+        "sec-reset": {
+            "type": "section",
+            "title": "Start over",
+            "keys": [
+                "reset-button"
+            ]
+        },
+        "sec-backup": {
+            "type": "section",
+            "title": "Import and export",
+            "keys": [
+                "backup-hint",
+                "export-button",
+                "import-button"
+            ]
+        },
+        "sec-folders": {
+            "type": "section",
+            "title": "App folders",
+            "keys": [
+                "folder-list"
+            ]
+        },
+        "sec-add": {
+            "type": "section",
+            "title": "Single apps",
+            "keys": [
+                "add-hint",
+                "add-button"
+            ]
+        }
+    },
+    "toggle-key": {
+        "type": "keybinding",
+        "default": "<Super>z",
+        "description": "Shortcut to open and close"
+    },
+    "display-mode": {
+        "type": "combobox",
+        "default": "fullscreen",
+        "description": "Open as",
+        "options": {
+            "Full screen": "fullscreen",
+            "Window": "window"
+        }
+    },
+    "screen": {
+        "type": "combobox",
+        "default": "pointer",
+        "description": "Open on",
+        "options": {
+            "Screen with the pointer": "pointer",
+            "Screen with the active window": "active",
+            "Main screen": "primary"
+        }
+    },
+    "columns": {
+        "type": "spinbutton",
+        "default": 15,
+        "min": 4,
+        "max": 15,
+        "step": 1,
+        "units": "",
+        "description": "Columns"
+    },
+    "rows": {
+        "type": "spinbutton",
+        "default": 7,
+        "min": 2,
+        "max": 15,
+        "step": 1,
+        "units": "",
+        "description": "Rows"
+    },
+    "show-panels": {
+        "type": "switch",
+        "default": false,
+        "description": "Keep the panels and dock visible",
+        "tooltip": "The grid then fills the space between them. Clicking a panel closes CinaGrid."
+    },
+    "window-size": {
+        "type": "scale",
+        "default": 65,
+        "min": 45,
+        "max": 95,
+        "step": 5,
+        "description": "Window size (% of the screen)"
+    },
+    "window-columns": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 4,
+        "max": 15,
+        "step": 1,
+        "units": "",
+        "description": "Columns"
+    },
+    "window-rows": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 2,
+        "max": 15,
+        "step": 1,
+        "units": "",
+        "description": "Rows"
+    },
+    "sort": {
+        "type": "combobox",
+        "default": "alphabetical",
+        "description": "Sort apps by",
+        "options": {
+            "Name": "alphabetical",
+            "Custom order": "manual",
+            "Date added (newest first)": "date-added",
+            "Last opened": "last-opened",
+            "Most used": "usage"
+        }
+    },
+    "sort-reversed": {
+        "type": "switch",
+        "default": false,
+        "description": "Reverse the order",
+        "dependency": "sort!=manual",
+        "tooltip": "Z to A, oldest first, or least used first."
+    },
+    "sort-hint": {
+        "type": "label",
+        "dependency": "sort=manual",
+        "description": "Drag icons in the grid to put them in any order. Pause over the middle of an app to make a folder."
+    },
+    "folders-first": {
+        "type": "switch",
+        "default": true,
+        "dependency": "sort!=manual",
+        "description": "Show folders before apps",
+        "tooltip": "When off, folders are sorted together with the apps."
+    },
+    "scroll-direction": {
+        "type": "combobox",
+        "default": "horizontal",
+        "description": "Scroll",
+        "options": {
+            "Sideways, in pages": "horizontal",
+            "Up and down": "vertical"
+        }
+    },
+    "hide-names": {
+        "type": "switch",
+        "default": false,
+        "description": "Hide app names"
+    },
+    "icon-scale": {
+        "type": "scale",
+        "default": 75,
+        "min": 60,
+        "max": 125,
+        "step": 5,
+        "description": "Icon size (%)"
+    },
+    "blur": {
+        "type": "scale",
+        "default": 30,
+        "min": 0,
+        "max": 40,
+        "step": 10,
+        "description": "Wallpaper blur (0 = sharp)"
+    },
+    "dim": {
+        "type": "scale",
+        "default": 30,
+        "min": 0,
+        "max": 80,
+        "step": 5,
+        "description": "Background darkness (%)"
+    },
+    "animation-time": {
+        "type": "scale",
+        "default": 100,
+        "min": 0,
+        "max": 250,
+        "step": 10,
+        "description": "Animation length (%)",
+        "tooltip": "Lower is faster. 0 turns animations off."
+    },
+    "panel-icon": {
+        "type": "generic",
+        "default": "cinnamon-all-applications-symbolic"
+    },
+    "panel-icon-picker": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "IconGallery",
+        "setting": "panel-icon",
+        "description": "Icon in the panel",
+        "dependency": "panel-item"
+    },
+    "dock-item": {
+        "type": "switch",
+        "default": true,
+        "description": "Show CinaGrid in the dock",
+        "tooltip": "Pins CinaGrid to the Grouped window list."
+    },
+    "dock-icon": {
+        "type": "generic",
+        "default": "cinnamon-all-applications-symbolic"
+    },
+    "custom-icons": {
+        "type": "generic",
+        "default": []
+    },
+    "dock-icon-picker": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "IconGallery",
+        "setting": "dock-icon",
+        "description": "Icon in the dock",
+        "dependency": "dock-item"
+    },
+    "dock-hint": {
+        "type": "label",
+        "dependency": "dock-item",
+        "description": "The dock item is also in the app menu, so it can be dragged to other docks, such as Plank."
+    },
+    "backup-hint": {
+        "type": "label",
+        "description": "The file holds these settings, your icons, folders, app names, custom order and hidden apps. Importing replaces what you have now."
+    },
+    "export-button": {
+        "type": "button",
+        "description": "Export to a file…",
+        "callback": "exportSettings"
+    },
+    "import-button": {
+        "type": "button",
+        "description": "Import from a file…",
+        "callback": "importSettings"
+    },
+    "hot-corner": {
+        "type": "combobox",
+        "default": "off",
+        "description": "Open from a corner of the screen",
+        "options": {
+            "Off": "off",
+            "Top left": "top-left",
+            "Top right": "top-right",
+            "Bottom left": "bottom-left",
+            "Bottom right": "bottom-right"
+        }
+    },
+    "hot-corner-key": {
+        "type": "combobox",
+        "default": "none",
+        "description": "Only while holding",
+        "options": {
+            "No key": "none",
+            "Ctrl": "ctrl",
+            "Alt": "alt",
+            "Shift": "shift",
+            "Super": "super"
+        },
+        "dependency": "hot-corner!=off",
+        "tooltip": "Prevents opening it by accident."
+    },
+    "pinch": {
+        "type": "combobox",
+        "default": "off",
+        "description": "Pinch to open, spread to close",
+        "options": {
+            "Off": "off",
+            "3 fingers": "3",
+            "4 or 5 fingers": "4-5",
+            "5 fingers": "5"
+        }
+    },
+    "pinch-hint": {
+        "type": "label",
+        "dependency": "pinch!=off",
+        "description": "Works without turning on Cinnamon's own gestures. If you use those too, choose a number of fingers that has no pinch there."
+    },
+    "close-on-empty": {
+        "type": "switch",
+        "default": true,
+        "description": "Close when clicking empty space"
+    },
+    "return-home": {
+        "type": "combobox",
+        "default": "always",
+        "description": "Go back to the first page",
+        "options": {
+            "Always": "always",
+            "After 5 seconds": "5",
+            "After 15 seconds": "15",
+            "After 30 seconds": "30",
+            "After 1 minute": "60",
+            "After 5 minutes": "300",
+            "Never": "never"
+        }
+    },
+    "panel-item": {
+        "type": "switch",
+        "default": true,
+        "description": "Show CinaGrid in the panel"
+    },
+    "panel-hint": {
+        "type": "label",
+        "dependency": "!panel-item",
+        "description": "These settings stay available in System Settings, under Applets."
+    },
+    "hidden-apps": {
+        "type": "generic",
+        "default": []
+    },
+    "hidden-list": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "HiddenApps",
+        "setting": "hidden-apps",
+        "description": "Right-click an app in the grid and choose Hide to add it here."
+    },
+    "search-hidden": {
+        "type": "switch",
+        "default": false,
+        "description": "Find hidden apps when searching"
+    },
+    "organize-hint": {
+        "type": "label",
+        "description": "Sorts everything once and keeps the result as your custom order, which you can then change by dragging. Your current layout is saved first."
+    },
+    "organize-by": {
+        "type": "combobox",
+        "default": "alphabetical",
+        "description": "Sort by",
+        "options": {
+            "Order shown now": "current",
+            "Name": "alphabetical",
+            "Date added (newest first)": "date-added",
+            "Last opened": "last-opened",
+            "Most used": "usage"
+        }
+    },
+    "organize-reversed": {
+        "type": "switch",
+        "default": false,
+        "description": "Reverse the order",
+        "dependency": "organize-by!=current"
+    },
+    "organize-folders": {
+        "type": "combobox",
+        "default": "mixed",
+        "description": "Folders",
+        "options": {
+            "Before the apps": "before",
+            "Mixed with the apps": "mixed",
+            "After the apps": "after"
+        }
+    },
+    "organize-inside": {
+        "type": "switch",
+        "default": true,
+        "description": "Also sort the apps in folders",
+        "dependency": "organize-by!=current"
+    },
+    "organize-ungroup": {
+        "type": "switch",
+        "default": false,
+        "description": "Ungroup all folders"
+    },
+    "organize-button": {
+        "type": "button",
+        "description": "Reorganize…",
+        "callback": "reorganize"
+    },
+    "reset-button": {
+        "type": "button",
+        "description": "Reset folders, names, order and hidden apps…",
+        "callback": "resetLayout"
+    },
+    "app-folders": {
+        "type": "generic",
+        "default": []
+    },
+    "folder-list": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "AppFolders",
+        "setting": "app-folders",
+        "description": "AppImages in these folders, and in the folders directly inside them, are added by themselves and made executable. They are removed again when you delete the file or stop using the folder."
+    },
+    "add-hint": {
+        "type": "label",
+        "description": "Adds an AppImage, program or script from anywhere. You can also do this from the menu in the search bar."
+    },
+    "add-button": {
+        "type": "button",
+        "description": "Add app…",
+        "callback": "addApp"
+    },
+    "hot-corner-close": {
+        "type": "switch",
+        "default": true,
+        "description": "Also close from the same corner",
+        "dependency": "hot-corner!=off",
+        "tooltip": "Move the pointer out of the corner and back into it."
+    }
+}

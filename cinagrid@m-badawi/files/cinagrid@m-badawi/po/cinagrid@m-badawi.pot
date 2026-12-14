@@ -1,0 +1,863 @@
+# CinaGrid
+# This file is distributed under the same license as CinaGrid.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: cinagrid@m-badawi 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 19:16+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: applet.js:174
+msgid "Turn off CinaGrid?"
+msgstr ""
+
+#: applet.js:175
+msgid ""
+"Your folders, names and settings are kept. To use it again, add it in System"
+" Settings under Applets."
+msgstr ""
+
+#. settings-schema.json->page-hidden->title
+#: applet.js:242
+msgid "Apps"
+msgstr ""
+
+#: applet.js:244
+msgid "All files"
+msgstr ""
+
+#: applet.js:256
+msgid "This app already has a launcher."
+msgstr ""
+
+#: applet.js:257
+msgid "The file could not be found."
+msgstr ""
+
+#: applet.js:258
+msgid "This file is not an app that can be run."
+msgstr ""
+
+#: applet.js:260
+#, javascript-format
+msgid "The app could not be added: %s"
+msgstr ""
+
+#: applet.js:263
+#, javascript-format
+msgid "%s was added."
+msgstr ""
+
+#: applet.js:276
+#, javascript-format
+msgid "%s could not be removed: %s"
+msgstr ""
+
+#: applet.js:291
+msgid "A copy of what you have now is saved first."
+msgstr ""
+
+#: applet.js:296
+#, javascript-format
+msgid "Done. To undo it, import %s"
+msgstr ""
+
+#: applet.js:298
+#, javascript-format
+msgid "The layout was not changed: %s"
+msgstr ""
+
+#: applet.js:306
+msgid "Reorganize all apps? This replaces your custom order."
+msgstr ""
+
+#: applet.js:315
+msgid ""
+"Remove all folders, app names, your custom order and the list of hidden "
+"apps?"
+msgstr ""
+
+#: applet.js:326 dock.js:65
+msgid "CinaGrid settings"
+msgstr ""
+
+#: applet.js:341
+#, javascript-format
+msgid "Settings exported to %s"
+msgstr ""
+
+#: applet.js:343
+#, javascript-format
+msgid "The settings could not be exported: %s"
+msgstr ""
+
+#: applet.js:371
+#, javascript-format
+msgid "Settings imported. Your previous ones are in %s"
+msgstr ""
+
+#: applet.js:373
+#, javascript-format
+msgid "The settings could not be imported: %s"
+msgstr ""
+
+#: dock.js:56
+msgid "Show all apps"
+msgstr ""
+
+#: menu.js:260
+msgid "Run with NVIDIA GPU"
+msgstr ""
+
+#: menu.js:280
+msgid "Remove from favorites"
+msgstr ""
+
+#: menu.js:281
+msgid "Add to favorites"
+msgstr ""
+
+#: menu.js:285
+msgid "Remove from dock"
+msgstr ""
+
+#: menu.js:286
+msgid "Add to dock"
+msgstr ""
+
+#: menu.js:290
+msgid "Add to panel"
+msgstr ""
+
+#: menu.js:294
+msgid "Add to desktop"
+msgstr ""
+
+#: menu.js:307
+msgid "Properties"
+msgstr ""
+
+#: menu.js:313
+msgid "Show in folder"
+msgstr ""
+
+#: menu.js:315
+msgid "Move to trash…"
+msgstr ""
+
+#: menu.js:317
+#, javascript-format
+msgid "Move %s to the trash?"
+msgstr ""
+
+#: menu.js:319
+msgid "Remove from CinaGrid…"
+msgstr ""
+
+#: menu.js:322
+#, javascript-format
+msgid "Remove %s from CinaGrid? The app itself is not deleted."
+msgstr ""
+
+#: menu.js:326
+msgid "Uninstall…"
+msgstr ""
+
+#: model.js:273 overlay.js:944
+msgid "New folder"
+msgstr ""
+
+#: overlay.js:208
+msgid "No results"
+msgstr ""
+
+#: overlay.js:229
+msgid "Search applications"
+msgstr ""
+
+#: overlay.js:890 overlay.js:899
+msgid "Open"
+msgstr ""
+
+#: overlay.js:891 overlay.js:900
+msgid "Rename"
+msgstr ""
+
+#: overlay.js:893
+msgid "Ungroup"
+msgstr ""
+
+#: overlay.js:903
+#, javascript-format
+msgid "Restore the name “%s”"
+msgstr ""
+
+#: overlay.js:912 overlay.js:917
+msgid "Clear selection"
+msgstr ""
+
+#: overlay.js:914
+#, javascript-format
+msgid "%d app selected"
+msgid_plural "%d apps selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: overlay.js:925
+msgid "Move to folder…"
+msgstr ""
+
+#: overlay.js:927
+msgid "Move out of folder"
+msgstr ""
+
+#: overlay.js:933
+msgid "Hide"
+msgstr ""
+
+#: overlay.js:933 settings_widgets.py:203
+msgid "Show again"
+msgstr ""
+
+#. settings-schema.json->sort->options
+#: overlay.js:981
+msgid "Custom order"
+msgstr ""
+
+#. settings-schema.json->sort->options
+#. settings-schema.json->organize-by->options
+#: overlay.js:982
+msgid "Name"
+msgstr ""
+
+#: overlay.js:982
+msgid "A to Z"
+msgstr ""
+
+#: overlay.js:982
+msgid "Z to A"
+msgstr ""
+
+#: overlay.js:983
+msgid "Date added"
+msgstr ""
+
+#: overlay.js:983
+msgid "Newest first"
+msgstr ""
+
+#: overlay.js:983
+msgid "Oldest first"
+msgstr ""
+
+#. settings-schema.json->sort->options
+#. settings-schema.json->organize-by->options
+#: overlay.js:984
+msgid "Last opened"
+msgstr ""
+
+#: overlay.js:984
+msgid "Most recent first"
+msgstr ""
+
+#: overlay.js:984
+msgid "Least recent first"
+msgstr ""
+
+#. settings-schema.json->sort->options
+#. settings-schema.json->organize-by->options
+#: overlay.js:985
+msgid "Most used"
+msgstr ""
+
+#: overlay.js:985
+msgid "Most used first"
+msgstr ""
+
+#: overlay.js:985
+msgid "Least used first"
+msgstr ""
+
+#: overlay.js:988
+msgid "Settings"
+msgstr ""
+
+#: overlay.js:989
+msgid "Ctrl+,"
+msgstr ""
+
+#. settings-schema.json->organize-by->description
+#: overlay.js:991
+msgid "Sort by"
+msgstr ""
+
+#: overlay.js:993
+msgid "Display mode"
+msgstr ""
+
+#. settings-schema.json->sec-full->title
+#. settings-schema.json->display-mode->options
+#: overlay.js:994
+msgid "Full screen"
+msgstr ""
+
+#. settings-schema.json->sec-window->title
+#. settings-schema.json->display-mode->options
+#: overlay.js:995
+msgid "Window"
+msgstr ""
+
+#: overlay.js:997
+msgid "Browsing style"
+msgstr ""
+
+#: overlay.js:998
+msgid "Pages"
+msgstr ""
+
+#. settings-schema.json->scroll-direction->description
+#: overlay.js:999
+msgid "Scroll"
+msgstr ""
+
+#. settings-schema.json->add-button->description
+#: overlay.js:1002
+msgid "Add app…"
+msgstr ""
+
+#: overlay.js:1003
+msgid "Reorganize layout…"
+msgstr ""
+
+#: overlay.js:1005
+msgid "Restart"
+msgstr ""
+
+#: overlay.js:1006
+msgid "Quit"
+msgstr ""
+
+#: overlay.js:1006
+msgid "Ctrl+Q"
+msgstr ""
+
+#: transfer.js:89
+msgid "This is not a CinaGrid settings file."
+msgstr ""
+
+#: transfer.js:91
+msgid "This file was made by a newer version of CinaGrid."
+msgstr ""
+
+#: settings_widgets.py:25
+msgid "All applications"
+msgstr ""
+
+#. settings-schema.json->page-grid->title
+#: settings_widgets.py:26
+msgid "Grid"
+msgstr ""
+
+#: settings_widgets.py:26
+msgid "Dots"
+msgstr ""
+
+#: settings_widgets.py:26
+msgid "Rocket"
+msgstr ""
+
+#: settings_widgets.py:27
+msgid "Colourful, light"
+msgstr ""
+
+#: settings_widgets.py:27
+msgid "Colourful, dark"
+msgstr ""
+
+#: settings_widgets.py:28
+msgid "Blue"
+msgstr ""
+
+#: settings_widgets.py:28
+msgid "Purple"
+msgstr ""
+
+#: settings_widgets.py:28
+msgid "Green"
+msgstr ""
+
+#: settings_widgets.py:29
+msgid "Rocket, silver"
+msgstr ""
+
+#: settings_widgets.py:29
+msgid "Rocket, night"
+msgstr ""
+
+#: settings_widgets.py:61
+msgid "Choose another icon…"
+msgstr ""
+
+#: settings_widgets.py:64
+msgid "Remove this icon"
+msgstr ""
+
+#: settings_widgets.py:194
+#, python-format
+msgid "Hidden apps: %d"
+msgstr ""
+
+#: settings_widgets.py:194
+msgid "No hidden apps"
+msgstr ""
+
+#: settings_widgets.py:230
+msgid "Add folder…"
+msgstr ""
+
+#: settings_widgets.py:244
+msgid "No folders yet"
+msgstr ""
+
+#: settings_widgets.py:250
+#, python-format
+msgid "%s (not found)"
+msgstr ""
+
+#: settings_widgets.py:252
+msgid "Remove"
+msgstr ""
+
+#: settings_widgets.py:259
+msgid "Choose a folder with AppImages"
+msgstr ""
+
+#. metadata.json->name
+msgid "CinaGrid"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"All your apps in one grid, full screen or in a window, with folders, search,"
+" drag and drop, sorting and renaming."
+msgstr ""
+
+#. settings-schema.json->page-open->title
+msgid "Opening"
+msgstr ""
+
+#. settings-schema.json->page-icons->title
+msgid "Panel and dock"
+msgstr ""
+
+#. settings-schema.json->page-layout->title
+msgid "Layout and backup"
+msgstr ""
+
+#. settings-schema.json->sec-mode->title
+msgid "Display"
+msgstr ""
+
+#. settings-schema.json->sec-behaviour->title
+msgid "Sorting and scrolling"
+msgstr ""
+
+#. settings-schema.json->sec-look->title
+msgid "Look"
+msgstr ""
+
+#. settings-schema.json->sec-key->title
+msgid "Shortcut"
+msgstr ""
+
+#. settings-schema.json->sec-corner->title
+msgid "Hot corner"
+msgstr ""
+
+#. settings-schema.json->sec-pinch->title
+msgid "Touchpad"
+msgstr ""
+
+#. settings-schema.json->sec-closing->title
+msgid "Closing and opening again"
+msgstr ""
+
+#. settings-schema.json->sec-panel->title
+msgid "Panel"
+msgstr ""
+
+#. settings-schema.json->sec-dock->title
+msgid "Dock"
+msgstr ""
+
+#. settings-schema.json->sec-hidden->title
+msgid "Hidden apps"
+msgstr ""
+
+#. settings-schema.json->sec-organize->title
+msgid "Reorganize once"
+msgstr ""
+
+#. settings-schema.json->sec-reset->title
+msgid "Start over"
+msgstr ""
+
+#. settings-schema.json->sec-backup->title
+msgid "Import and export"
+msgstr ""
+
+#. settings-schema.json->sec-folders->title
+msgid "App folders"
+msgstr ""
+
+#. settings-schema.json->sec-add->title
+msgid "Single apps"
+msgstr ""
+
+#. settings-schema.json->toggle-key->description
+msgid "Shortcut to open and close"
+msgstr ""
+
+#. settings-schema.json->display-mode->description
+msgid "Open as"
+msgstr ""
+
+#. settings-schema.json->screen->description
+msgid "Open on"
+msgstr ""
+
+#. settings-schema.json->screen->options
+msgid "Screen with the pointer"
+msgstr ""
+
+#. settings-schema.json->screen->options
+msgid "Screen with the active window"
+msgstr ""
+
+#. settings-schema.json->screen->options
+msgid "Main screen"
+msgstr ""
+
+#. settings-schema.json->columns->description
+#. settings-schema.json->window-columns->description
+msgid "Columns"
+msgstr ""
+
+#. settings-schema.json->rows->description
+#. settings-schema.json->window-rows->description
+msgid "Rows"
+msgstr ""
+
+#. settings-schema.json->show-panels->description
+msgid "Keep the panels and dock visible"
+msgstr ""
+
+#. settings-schema.json->show-panels->tooltip
+msgid ""
+"The grid then fills the space between them. Clicking a panel closes "
+"CinaGrid."
+msgstr ""
+
+#. settings-schema.json->window-size->description
+msgid "Window size (% of the screen)"
+msgstr ""
+
+#. settings-schema.json->sort->description
+msgid "Sort apps by"
+msgstr ""
+
+#. settings-schema.json->sort->options
+#. settings-schema.json->organize-by->options
+msgid "Date added (newest first)"
+msgstr ""
+
+#. settings-schema.json->sort-reversed->description
+#. settings-schema.json->organize-reversed->description
+msgid "Reverse the order"
+msgstr ""
+
+#. settings-schema.json->sort-reversed->tooltip
+msgid "Z to A, oldest first, or least used first."
+msgstr ""
+
+#. settings-schema.json->sort-hint->description
+msgid ""
+"Drag icons in the grid to put them in any order. Pause over the middle of an"
+" app to make a folder."
+msgstr ""
+
+#. settings-schema.json->folders-first->description
+msgid "Show folders before apps"
+msgstr ""
+
+#. settings-schema.json->folders-first->tooltip
+msgid "When off, folders are sorted together with the apps."
+msgstr ""
+
+#. settings-schema.json->scroll-direction->options
+msgid "Sideways, in pages"
+msgstr ""
+
+#. settings-schema.json->scroll-direction->options
+msgid "Up and down"
+msgstr ""
+
+#. settings-schema.json->hide-names->description
+msgid "Hide app names"
+msgstr ""
+
+#. settings-schema.json->icon-scale->description
+msgid "Icon size (%)"
+msgstr ""
+
+#. settings-schema.json->blur->description
+msgid "Wallpaper blur (0 = sharp)"
+msgstr ""
+
+#. settings-schema.json->dim->description
+msgid "Background darkness (%)"
+msgstr ""
+
+#. settings-schema.json->animation-time->description
+msgid "Animation length (%)"
+msgstr ""
+
+#. settings-schema.json->animation-time->tooltip
+msgid "Lower is faster. 0 turns animations off."
+msgstr ""
+
+#. settings-schema.json->panel-icon-picker->description
+msgid "Icon in the panel"
+msgstr ""
+
+#. settings-schema.json->dock-item->description
+msgid "Show CinaGrid in the dock"
+msgstr ""
+
+#. settings-schema.json->dock-item->tooltip
+msgid "Pins CinaGrid to the Grouped window list."
+msgstr ""
+
+#. settings-schema.json->dock-icon-picker->description
+msgid "Icon in the dock"
+msgstr ""
+
+#. settings-schema.json->dock-hint->description
+msgid ""
+"The dock item is also in the app menu, so it can be dragged to other docks, "
+"such as Plank."
+msgstr ""
+
+#. settings-schema.json->backup-hint->description
+msgid ""
+"The file holds these settings, your icons, folders, app names, custom order "
+"and hidden apps. Importing replaces what you have now."
+msgstr ""
+
+#. settings-schema.json->export-button->description
+msgid "Export to a file…"
+msgstr ""
+
+#. settings-schema.json->import-button->description
+msgid "Import from a file…"
+msgstr ""
+
+#. settings-schema.json->hot-corner->description
+msgid "Open from a corner of the screen"
+msgstr ""
+
+#. settings-schema.json->hot-corner->options
+#. settings-schema.json->pinch->options
+msgid "Off"
+msgstr ""
+
+#. settings-schema.json->hot-corner->options
+msgid "Top left"
+msgstr ""
+
+#. settings-schema.json->hot-corner->options
+msgid "Top right"
+msgstr ""
+
+#. settings-schema.json->hot-corner->options
+msgid "Bottom left"
+msgstr ""
+
+#. settings-schema.json->hot-corner->options
+msgid "Bottom right"
+msgstr ""
+
+#. settings-schema.json->hot-corner-key->description
+msgid "Only while holding"
+msgstr ""
+
+#. settings-schema.json->hot-corner-key->options
+msgid "No key"
+msgstr ""
+
+#. settings-schema.json->hot-corner-key->options
+msgid "Ctrl"
+msgstr ""
+
+#. settings-schema.json->hot-corner-key->options
+msgid "Alt"
+msgstr ""
+
+#. settings-schema.json->hot-corner-key->options
+msgid "Shift"
+msgstr ""
+
+#. settings-schema.json->hot-corner-key->options
+msgid "Super"
+msgstr ""
+
+#. settings-schema.json->hot-corner-key->tooltip
+msgid "Prevents opening it by accident."
+msgstr ""
+
+#. settings-schema.json->pinch->description
+msgid "Pinch to open, spread to close"
+msgstr ""
+
+#. settings-schema.json->pinch->options
+msgid "3 fingers"
+msgstr ""
+
+#. settings-schema.json->pinch->options
+msgid "4 or 5 fingers"
+msgstr ""
+
+#. settings-schema.json->pinch->options
+msgid "5 fingers"
+msgstr ""
+
+#. settings-schema.json->pinch-hint->description
+msgid ""
+"Works without turning on Cinnamon's own gestures. If you use those too, "
+"choose a number of fingers that has no pinch there."
+msgstr ""
+
+#. settings-schema.json->close-on-empty->description
+msgid "Close when clicking empty space"
+msgstr ""
+
+#. settings-schema.json->return-home->description
+msgid "Go back to the first page"
+msgstr ""
+
+#. settings-schema.json->return-home->options
+msgid "Always"
+msgstr ""
+
+#. settings-schema.json->return-home->options
+msgid "After 5 seconds"
+msgstr ""
+
+#. settings-schema.json->return-home->options
+msgid "After 15 seconds"
+msgstr ""
+
+#. settings-schema.json->return-home->options
+msgid "After 30 seconds"
+msgstr ""
+
+#. settings-schema.json->return-home->options
+msgid "After 1 minute"
+msgstr ""
+
+#. settings-schema.json->return-home->options
+msgid "After 5 minutes"
+msgstr ""
+
+#. settings-schema.json->return-home->options
+msgid "Never"
+msgstr ""
+
+#. settings-schema.json->panel-item->description
+msgid "Show CinaGrid in the panel"
+msgstr ""
+
+#. settings-schema.json->panel-hint->description
+msgid "These settings stay available in System Settings, under Applets."
+msgstr ""
+
+#. settings-schema.json->hidden-list->description
+msgid "Right-click an app in the grid and choose Hide to add it here."
+msgstr ""
+
+#. settings-schema.json->search-hidden->description
+msgid "Find hidden apps when searching"
+msgstr ""
+
+#. settings-schema.json->organize-hint->description
+msgid ""
+"Sorts everything once and keeps the result as your custom order, which you "
+"can then change by dragging. Your current layout is saved first."
+msgstr ""
+
+#. settings-schema.json->organize-by->options
+msgid "Order shown now"
+msgstr ""
+
+#. settings-schema.json->organize-folders->description
+msgid "Folders"
+msgstr ""
+
+#. settings-schema.json->organize-folders->options
+msgid "Before the apps"
+msgstr ""
+
+#. settings-schema.json->organize-folders->options
+msgid "Mixed with the apps"
+msgstr ""
+
+#. settings-schema.json->organize-folders->options
+msgid "After the apps"
+msgstr ""
+
+#. settings-schema.json->organize-inside->description
+msgid "Also sort the apps in folders"
+msgstr ""
+
+#. settings-schema.json->organize-ungroup->description
+msgid "Ungroup all folders"
+msgstr ""
+
+#. settings-schema.json->organize-button->description
+msgid "Reorganize…"
+msgstr ""
+
+#. settings-schema.json->reset-button->description
+msgid "Reset folders, names, order and hidden apps…"
+msgstr ""
+
+#. settings-schema.json->folder-list->description
+msgid ""
+"AppImages in these folders, and in the folders directly inside them, are "
+"added by themselves and made executable. They are removed again when you "
+"delete the file or stop using the folder."
+msgstr ""
+
+#. settings-schema.json->add-hint->description
+msgid ""
+"Adds an AppImage, program or script from anywhere. You can also do this from"
+" the menu in the search bar."
+msgstr ""
+
+#. settings-schema.json->hot-corner-close->description
+msgid "Also close from the same corner"
+msgstr ""
+
+#. settings-schema.json->hot-corner-close->tooltip
+msgid "Move the pointer out of the corner and back into it."
+msgstr ""
