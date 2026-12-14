@@ -1,13 +1,14 @@
-# CinnaPad
-# This file is distributed under the same license as CinnaPad.
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: cinnapad@m-badawi 1.0\n"
+"Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 19:16+0200\n"
+"POT-Creation-Date: 2026-12-14 20:55+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -173,273 +174,296 @@ msgstr ""
 msgid "Uninstall…"
 msgstr ""
 
-#: model.js:273 overlay.js:944
+#: model.js:273 overlay.js:945
 msgid "New folder"
 msgstr ""
 
-#: overlay.js:208
+#: overlay.js:209
 msgid "No results"
 msgstr ""
 
-#: overlay.js:229
+#: overlay.js:230
 msgid "Search applications"
 msgstr ""
 
-#: overlay.js:890 overlay.js:899
+#: overlay.js:891 overlay.js:900 settings_widgets.py:308
 msgid "Open"
 msgstr ""
 
-#: overlay.js:891 overlay.js:900
+#: overlay.js:892 overlay.js:901
 msgid "Rename"
 msgstr ""
 
-#: overlay.js:893
+#: overlay.js:894
 msgid "Ungroup"
 msgstr ""
 
-#: overlay.js:903
+#: overlay.js:904
 #, javascript-format
 msgid "Restore the name “%s”"
 msgstr ""
 
-#: overlay.js:912 overlay.js:917
+#: overlay.js:913 overlay.js:918
 msgid "Clear selection"
 msgstr ""
 
-#: overlay.js:914
+#: overlay.js:915
 #, javascript-format
 msgid "%d app selected"
 msgid_plural "%d apps selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: overlay.js:925
+#: overlay.js:926
 msgid "Move to folder…"
 msgstr ""
 
-#: overlay.js:927
+#: overlay.js:928
 msgid "Move out of folder"
 msgstr ""
 
-#: overlay.js:933
+#: overlay.js:934
 msgid "Hide"
 msgstr ""
 
-#: overlay.js:933 settings_widgets.py:203
+#: overlay.js:934 settings_widgets.py:205
 msgid "Show again"
 msgstr ""
 
 #. settings-schema.json->sort->options
-#: overlay.js:981
+#: overlay.js:982
 msgid "Custom order"
 msgstr ""
 
 #. settings-schema.json->sort->options
 #. settings-schema.json->organize-by->options
-#: overlay.js:982
+#: overlay.js:983
 msgid "Name"
 msgstr ""
 
-#: overlay.js:982
+#: overlay.js:983
 msgid "A to Z"
 msgstr ""
 
-#: overlay.js:982
+#: overlay.js:983
 msgid "Z to A"
 msgstr ""
 
-#: overlay.js:983
+#: overlay.js:984
 msgid "Date added"
 msgstr ""
 
-#: overlay.js:983
+#: overlay.js:984
 msgid "Newest first"
 msgstr ""
 
-#: overlay.js:983
+#: overlay.js:984
 msgid "Oldest first"
 msgstr ""
 
 #. settings-schema.json->sort->options
 #. settings-schema.json->organize-by->options
-#: overlay.js:984
+#: overlay.js:985
 msgid "Last opened"
 msgstr ""
 
-#: overlay.js:984
+#: overlay.js:985
 msgid "Most recent first"
 msgstr ""
 
-#: overlay.js:984
+#: overlay.js:985
 msgid "Least recent first"
 msgstr ""
 
 #. settings-schema.json->sort->options
 #. settings-schema.json->organize-by->options
-#: overlay.js:985
+#: overlay.js:986
 msgid "Most used"
 msgstr ""
 
-#: overlay.js:985
+#: overlay.js:986
 msgid "Most used first"
 msgstr ""
 
-#: overlay.js:985
+#: overlay.js:986
 msgid "Least used first"
 msgstr ""
 
-#: overlay.js:988
+#: overlay.js:989
 msgid "Settings"
 msgstr ""
 
-#: overlay.js:989
+#: overlay.js:990
 msgid "Ctrl+,"
 msgstr ""
 
 #. settings-schema.json->organize-by->description
-#: overlay.js:991
+#: overlay.js:992
 msgid "Sort by"
 msgstr ""
 
-#: overlay.js:993
+#: overlay.js:994
 msgid "Display mode"
 msgstr ""
 
 #. settings-schema.json->sec-full->title
 #. settings-schema.json->display-mode->options
-#: overlay.js:994
+#: overlay.js:995
 msgid "Full screen"
 msgstr ""
 
 #. settings-schema.json->sec-window->title
 #. settings-schema.json->display-mode->options
-#: overlay.js:995
+#: overlay.js:996
 msgid "Window"
 msgstr ""
 
-#: overlay.js:997
+#: overlay.js:998
 msgid "Browsing style"
 msgstr ""
 
-#: overlay.js:998
+#: overlay.js:999
 msgid "Pages"
 msgstr ""
 
 #. settings-schema.json->scroll-direction->description
-#: overlay.js:999
+#: overlay.js:1000
 msgid "Scroll"
 msgstr ""
 
 #. settings-schema.json->add-button->description
-#: overlay.js:1002
+#: overlay.js:1003
 msgid "Add app…"
 msgstr ""
 
-#: overlay.js:1003
+#: overlay.js:1004
 msgid "Reorganize layout…"
 msgstr ""
 
-#: overlay.js:1005
+#: overlay.js:1006
 msgid "Restart"
 msgstr ""
 
-#: overlay.js:1006
+#. settings-schema.json->page-about->title
+#. settings-schema.json->sec-about->title
+#: overlay.js:1007
+msgid "About"
+msgstr ""
+
+#: overlay.js:1008
 msgid "Quit"
 msgstr ""
 
-#: overlay.js:1006
+#: overlay.js:1008
 msgid "Ctrl+Q"
 msgstr ""
 
-#: transfer.js:89
+#: transfer.js:82
 msgid "This is not a CinnaPad settings file."
 msgstr ""
 
-#: transfer.js:91
+#: transfer.js:84
 msgid "This file was made by a newer version of CinnaPad."
 msgstr ""
 
-#: settings_widgets.py:25
+#: settings_widgets.py:27
 msgid "All applications"
 msgstr ""
 
 #. settings-schema.json->page-grid->title
-#: settings_widgets.py:26
+#: settings_widgets.py:28
 msgid "Grid"
 msgstr ""
 
-#: settings_widgets.py:26
+#: settings_widgets.py:28
 msgid "Dots"
 msgstr ""
 
-#: settings_widgets.py:26
+#: settings_widgets.py:28
 msgid "Rocket"
 msgstr ""
 
-#: settings_widgets.py:27
+#: settings_widgets.py:29
 msgid "Colourful, light"
 msgstr ""
 
-#: settings_widgets.py:27
+#: settings_widgets.py:29
 msgid "Colourful, dark"
 msgstr ""
 
-#: settings_widgets.py:28
+#: settings_widgets.py:30
 msgid "Blue"
 msgstr ""
 
-#: settings_widgets.py:28
+#: settings_widgets.py:30
 msgid "Purple"
 msgstr ""
 
-#: settings_widgets.py:28
+#: settings_widgets.py:30
 msgid "Green"
 msgstr ""
 
-#: settings_widgets.py:29
+#: settings_widgets.py:31
 msgid "Rocket, silver"
 msgstr ""
 
-#: settings_widgets.py:29
+#: settings_widgets.py:31
 msgid "Rocket, night"
 msgstr ""
 
-#: settings_widgets.py:61
+#: settings_widgets.py:63
 msgid "Choose another icon…"
 msgstr ""
 
-#: settings_widgets.py:64
+#: settings_widgets.py:66
 msgid "Remove this icon"
 msgstr ""
 
-#: settings_widgets.py:194
+#: settings_widgets.py:196
 #, python-format
 msgid "Hidden apps: %d"
 msgstr ""
 
-#: settings_widgets.py:194
+#: settings_widgets.py:196
 msgid "No hidden apps"
 msgstr ""
 
-#: settings_widgets.py:230
+#: settings_widgets.py:232
 msgid "Add folder…"
 msgstr ""
 
-#: settings_widgets.py:244
+#: settings_widgets.py:246
 msgid "No folders yet"
 msgstr ""
 
-#: settings_widgets.py:250
+#: settings_widgets.py:252
 #, python-format
 msgid "%s (not found)"
 msgstr ""
 
-#: settings_widgets.py:252
+#: settings_widgets.py:254
 msgid "Remove"
 msgstr ""
 
-#: settings_widgets.py:259
+#: settings_widgets.py:261
 msgid "Choose a folder with AppImages"
+msgstr ""
+
+#: settings_widgets.py:301
+#, python-format
+msgid "Version %s"
+msgstr ""
+
+#: settings_widgets.py:327
+msgid "Donate"
+msgstr ""
+
+#: settings_widgets.py:336
+msgid "Copy"
+msgstr ""
+
+#: settings_widgets.py:368
+msgid "Copied"
 msgstr ""
 
 #. metadata.json->name
@@ -522,6 +546,18 @@ msgstr ""
 
 #. settings-schema.json->sec-add->title
 msgid "Single apps"
+msgstr ""
+
+#. settings-schema.json->sec-links->title
+msgid "Links"
+msgstr ""
+
+#. settings-schema.json->sec-help->title
+msgid "Problems and ideas"
+msgstr ""
+
+#. settings-schema.json->sec-support->title
+msgid "Support CinnaPad"
 msgstr ""
 
 #. settings-schema.json->toggle-key->description
@@ -860,4 +896,40 @@ msgstr ""
 
 #. settings-schema.json->hot-corner-close->tooltip
 msgid "Move the pointer out of the corner and back into it."
+msgstr ""
+
+#. settings-schema.json->about->description
+msgid ""
+"All your apps in one grid, inspired by the macOS Launchpad. Made by "
+"m-badawi."
+msgstr ""
+
+#. settings-schema.json->about-licence->description
+msgid "Free and open source, under the GPL-3.0 licence."
+msgstr ""
+
+#. settings-schema.json->link-source->description
+msgid "Source code"
+msgstr ""
+
+#. settings-schema.json->link-news->description
+msgid "What's new"
+msgstr ""
+
+#. settings-schema.json->link-author->description
+msgid "m-badawi on GitHub"
+msgstr ""
+
+#. settings-schema.json->link-issues->description
+msgid "Report a problem or suggest something"
+msgstr ""
+
+#. settings-schema.json->system-details->description
+msgid ""
+"Copy the versions of CinnaPad, Cinnamon and your system, to paste into a "
+"report"
+msgstr ""
+
+#. settings-schema.json->link-donate->description
+msgid "CinnaPad is free. If you enjoy it, you can support it with a donation."
 msgstr ""

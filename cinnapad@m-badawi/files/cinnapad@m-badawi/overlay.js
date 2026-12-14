@@ -14,6 +14,7 @@ const {ContextMenu, appEntries} = require('./menu');
 
 const {EASE_OUT_QUAD, EASE_OUT_CUBIC, EASE_IN_QUAD} = Clutter.AnimationMode;
 const LAYOUT_PAGE = 4;         // the place of "Layout and backup" among the settings pages
+const ABOUT_PAGE = 5;
 const PARKED = -20000;         // see _park()
 const ZOOM = 1.12;             // the full-screen grid shrinks into place from this size when opening
 const WINDOW_ZOOM = 0.94;      // the window grows into place from this size
@@ -1003,6 +1004,7 @@ var Overlay = class Overlay {
             [_('Reorganize layout…'), () => this._openSettings(LAYOUT_PAGE)],
             null,
             [_('Restart'), () => { this.close(); this.actions.restart(); }],
+            [_('About'), () => this._openSettings(ABOUT_PAGE)],
             [_('Quit'), () => this._quit(), undefined, {shortcut: _('Ctrl+Q')}],
         ];
     }

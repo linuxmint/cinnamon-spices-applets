@@ -6,7 +6,8 @@
             "page-open",
             "page-icons",
             "page-hidden",
-            "page-layout"
+            "page-layout",
+            "page-about"
         ],
         "page-grid": {
             "type": "page",
@@ -205,6 +206,48 @@
             "keys": [
                 "add-hint",
                 "add-button"
+            ]
+        },
+        "page-about": {
+            "type": "page",
+            "title": "About",
+            "sections": [
+                "sec-about",
+                "sec-links",
+                "sec-help",
+                "sec-support"
+            ]
+        },
+        "sec-about": {
+            "type": "section",
+            "title": "About",
+            "keys": [
+                "about",
+                "about-licence"
+            ]
+        },
+        "sec-links": {
+            "type": "section",
+            "title": "Links",
+            "keys": [
+                "link-source",
+                "link-news",
+                "link-author"
+            ]
+        },
+        "sec-help": {
+            "type": "section",
+            "title": "Problems and ideas",
+            "keys": [
+                "link-issues",
+                "system-details"
+            ]
+        },
+        "sec-support": {
+            "type": "section",
+            "title": "Support CinnaPad",
+            "keys": [
+                "link-donate"
             ]
         }
     },
@@ -579,5 +622,56 @@
         "description": "Also close from the same corner",
         "dependency": "hot-corner!=off",
         "tooltip": "Move the pointer out of the corner and back into it."
+    },
+    "about": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "About",
+        "description": "All your apps in one grid, inspired by the macOS Launchpad. Made by m-badawi."
+    },
+    "about-licence": {
+        "type": "label",
+        "description": "Free and open source, under the GPL-3.0 licence."
+    },
+    "link-source": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "Link",
+        "description": "Source code",
+        "url": "https://github.com/m-badawi/CinnaPad"
+    },
+    "link-news": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "Link",
+        "description": "What's new",
+        "url": "https://github.com/m-badawi/CinnaPad/releases"
+    },
+    "link-author": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "Link",
+        "description": "m-badawi on GitHub",
+        "url": "https://github.com/m-badawi"
+    },
+    "link-issues": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "Link",
+        "description": "Report a problem or suggest something",
+        "url": "https://github.com/m-badawi/CinnaPad/issues"
+    },
+    "system-details": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "SystemDetails",
+        "description": "Copy the versions of CinnaPad, Cinnamon and your system, to paste into a report"
+    },
+    "link-donate": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "Donate",
+        "description": "CinnaPad is free. If you enjoy it, you can support it with a donation.",
+        "url": "https://paypal.me/mohamedbadawi1964"
     }
 }

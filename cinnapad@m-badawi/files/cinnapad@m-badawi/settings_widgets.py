@@ -1,14 +1,16 @@
-"""Widgets for the settings page: the icon picker, the app folders and the list of hidden apps."""
+"""Widgets for the settings page: the icon picker, the app folders, the list of hidden apps and the About page."""
 import gettext
 import hashlib
+import json
 import os
 import re
 import shutil
+import subprocess
 
 import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("XApp", "1.0")
-from gi.repository import GdkPixbuf, Gio, GLib, Gtk, Pango, XApp
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango, XApp
 
 from JsonSettingsWidgets import JSONSettingsBackend, SettingsWidget
 
@@ -272,3 +274,95 @@ class AppFolders(SettingsWidget, JSONSettingsBackend):
 
     def connect_widget_handlers(self, *_args):
         pass
+
+
+def dim_label(text):
+    label = Gtk.Label(label=text, xalign=0, wrap=True)
+    label.get_style_context().add_class("dim-label")
+    return label
+
+
+class About(SettingsWidget):
+    """The icon, name, version and description."""
+
+    def __init__(self, info, key, settings):
+        SettingsWidget.__init__(self)
+        folder = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(folder, "metadata.json"), encoding="utf-8") as file:
+            self.metadata = json.load(file)
+
+        self.set_spacing(16)
+        self.pack_start(IconGallery.image(os.path.join(folder, "icon.png"), 64), False, False, 0)
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER)
+        name = Gtk.Label(xalign=0)
+        name.set_markup("<span size='x-large' weight='bold'>%s</span>"
+                        % GLib.markup_escape_text(self.metadata["name"]))
+        texts.pack_start(name, False, False, 0)
+        texts.pack_start(Gtk.Label(label=_("Version %s") % self.metadata["version"], xalign=0), False, False, 0)
+        texts.pack_start(dim_label(info["description"]), False, False, 0)
+        self.pack_start(texts, True, True, 0)
+
+
+class Link(SettingsWidget):
+    """A description, with a button that opens a web page."""
+    label = _("Open")
+
+    def __init__(self, info, key, settings):
+        SettingsWidget.__init__(self)
+        self.url = info["url"]
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, valign=Gtk.Align.CENTER)
+        texts.pack_start(Gtk.Label(label=info["description"], xalign=0, wrap=True), False, False, 0)
+        texts.pack_start(dim_label(self.url.split("://")[-1]), False, False, 0)
+        self.pack_start(texts, True, True, 0)
+        button = Gtk.Button(label=self.label, tooltip_text=self.url, valign=Gtk.Align.CENTER)
+        button.get_accessible().set_name(info["description"])
+        button.connect("clicked", self.on_open)
+        self.pack_end(button, False, False, 0)
+
+    def on_open(self, *_args):
+        Gtk.show_uri_on_window(self.get_toplevel(), self.url, Gdk.CURRENT_TIME)
+
+
+class Donate(Link):
+    label = _("Donate")
+
+
+class SystemDetails(SettingsWidget):
+    """What a bug report needs. Nothing is sent, it only goes to the clipboard."""
+
+    def __init__(self, info, key, settings):
+        SettingsWidget.__init__(self)
+        self.pack_start(Gtk.Label(label=info["description"], xalign=0, wrap=True), True, True, 0)
+        self.button = Gtk.Button(label=_("Copy"), valign=Gtk.Align.CENTER)
+        self.button.connect("clicked", self.on_copy)
+        self.pack_end(self.button, False, False, 0)
+
+    @staticmethod
+    def details():
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "metadata.json"), encoding="utf-8") as file:
+            version = json.load(file)["version"]
+        try:
+            cinnamon = subprocess.run(["cinnamon", "--version"], capture_output=True, text=True,
+                                      timeout=5, check=False).stdout.strip()
+        except (OSError, subprocess.TimeoutExpired):
+            cinnamon = ""
+        display = Gdk.Display.get_default()
+        sizes = []
+        for i in range(display.get_n_monitors()):
+            monitor = display.get_monitor(i)
+            area, scale = monitor.get_geometry(), monitor.get_scale_factor()
+            sizes.append(f"{area.width * scale}x{area.height * scale}" + (f" at {scale * 100}%" if scale > 1 else ""))
+        # in English, for whoever reads the report
+        return "\n".join([
+            f"CinnaPad {version}",
+            cinnamon or "Cinnamon (unknown version)",
+            GLib.get_os_info("PRETTY_NAME") or "Unknown system",
+            f"Session: {os.environ.get('XDG_SESSION_TYPE') or 'unknown'}",
+            f"Screens: {', '.join(sizes)}",
+        ])
+
+    def on_copy(self, *_args):
+        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        clipboard.set_text(self.details(), -1)
+        clipboard.store()
+        self.button.set_label(_("Copied"))

@@ -8,7 +8,7 @@ For Cinnamon 5.8 and newer (Linux Mint 21.2 and newer).
 
 ## Installing
 
-1. Download `CinnaPad-1.0.zip` from the [latest release](https://github.com/m-badawi/CinnaPad/releases/latest).
+1. Download `CinnaPad-1.1.zip` from the [latest release](https://github.com/m-badawi/CinnaPad/releases/latest).
 2. Unpack it into `~/.local/share/cinnamon/applets/`, so that you get the folder `~/.local/share/cinnamon/applets/cinnapad@m-badawi`.
 3. Open **System Settings → Applets**, select **CinnaPad** and click **+** to add it to your panel.
 
@@ -90,6 +90,12 @@ Folders with AppImages, single apps, and the apps you have hidden.
 Sort everything once and keep the result as your own order, start over, or export everything to a file and import it on another computer.
 
 ![Layout and backup settings](screenshots/settings-layout.png)
+
+### About
+
+The version, links to the source code and to where you can report problems, the details a bug report needs, and a way to support CinnaPad. It's also in the menu in the search bar.
+
+![About page](screenshots/settings-about.png)
 
 ## Good to know
 
