@@ -2,7 +2,7 @@
 
 Panel applet for Ümlaut: system-wide keyboard compose sequences for Linux Mint (Cinnamon, X11).
 
-Hold your trigger key (default: Alt), press a decoration key (e.g. `;`), release, then press a target key (`a` → `ä`). Works in every application. Sequences can also expand text snippets.
+Hold your trigger key (default: Alt), press a decorator key (e.g. `;`), release, then press a target key (`a` → `ä`). Works in every application. Sequences can also expand text snippets.
 
 ## Why Ümlaut
 
