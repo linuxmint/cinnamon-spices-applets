@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="ag-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4285f4" />
+      <stop offset="50%" stop-color="#9b72cb" />
+      <stop offset="100%" stop-color="#d96570" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M48 6 C49.5 31 65 46.5 90 48 C65 49.5 49.5 65 48 90 C46.5 65 31 49.5 6 48 C31 46.5 46.5 31 48 6 Z"
+    fill="url(#ag-grad)" />
+</svg>
