@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="16" height="16" xmlns="http://www.w3.org/2000/svg">
- <g fill="#2e3436">
-  <path transform="translate(-172 32)" d="m180-32c-1.662 0-3 1.338-3 3v5c0 1.662 1.338 3 3 3 0.7733 0 1.4691-0.29821 2-0.77539v-0.22461h0.22461c0.47718-0.53088 0.77539-1.2267 0.77539-2v-5c0-1.662-1.338-3-3-3zm0 2c0.554 0 1 0.446 1 1v5c0 0.554-0.446 1-1 1s-1-0.446-1-1v-5c0-0.554 0.446-1 1-1zm-6 4v2.0098c0 2.9657 2.1654 5.4238 5 5.9004v2.0898h2v-2.0898c0.34423-0.05788 0.67819-0.14804 1-0.26172v-1.627c-0.60326 0.29708-1.2751 0.47852-2 0.47852-2.5067 0-4.5-1.9901-4.5-4.4902v-2.0098zm10.5 0v2.0098c0 0.72102-0.18244 1.3896-0.47852 1.9902h1.6289c0.22126-0.62364 0.34961-1.2908 0.34961-1.9902v-2.0098z" font-family="sans-serif" font-weight="400" opacity=".35" overflow="visible" style="font-feature-settings:normal;font-variant-alternates:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-variant-numeric:normal;font-variant-position:normal;isolation:auto;mix-blend-mode:normal;shape-padding:0;text-decoration-color:#000;text-decoration-line:none;text-decoration-style:solid;text-indent:0;text-orientation:mixed;text-transform:none;white-space:normal"/>
-  <path transform="translate(-172 32)" d="m183-21h1.375l1.125 1.0938 1.0938-1.0938h1.4062v1.4688l-1.0938 1.0625 1.0938 1.0625v1.4062h-1.4375l-1.0625-1.0625-1.0625 1.0625h-1.4375v-1.4062l1.0625-1.0625-1.0625-1.0625z" color="#bebebe" overflow="visible"/>
- </g>
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#bebebe">
+    <path opacity="0.35" d="M 8 0 C 6.338 0 5 1.338 5 3 V 8 C 5 9.662 6.338 11 8 11 C 8.7733 11 9.4691 10.70179 10 10.22461 V 10 H 10.22461 C 10.70179 9.46912 11 8.7733 11 8 V 3 C 11 1.338 9.662 0 8 0 Z M 8 2 C 8.554 2 9 2.446 9 3 V 8 C 9 8.554 8.554 9 8 9 C 7.446 9 7 8.554 7 8 V 3 C 7 2.446 7.446 2 8 2 Z M 2 6 V 8.0098 C 2 10.9755 4.1654 13.4336 7 13.9102 V 16 H 9 V 13.9102 C 9.34423 13.85232 9.67819 13.76216 10 13.64848 V 12.02148 C 9.39674 12.31856 8.7249 12.5 8 12.5 C 5.4933 12.5 3.5 10.5099 3.5 8.0098 V 6 Z M 12.5 6 V 8.0098 C 12.5 8.73082 12.31756 9.3994 12.02148 10 H 13.65038 C 13.87164 9.37636 14 8.7092 14 8.0098 V 6 Z"/>
+    <path d="M 11 11 H 12.375 L 13.5 12.0938 L 14.5938 11 H 16 V 12.4688 L 14.9062 13.5313 L 16 14.5938 V 16 H 14.5625 L 13.5 14.9375 L 12.4375 16 H 11 V 14.5938 L 12.0625 13.5313 L 11 12.4688 Z"/>
+  </g>
 </svg>

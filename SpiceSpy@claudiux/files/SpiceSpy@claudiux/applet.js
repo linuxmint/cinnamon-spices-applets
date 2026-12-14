@@ -28,6 +28,8 @@ const { to_string } = _require("./lib/to-string");
 //mainloopTools:
 const { timeout_add_seconds, setTimeout, clearTimeout, source_remove, remove_all_sources } = _require("./lib/mainloopTools");
 
+const { readFileAsync, readJSONAsync } = _require("./lib/readFileAsync");
+
 var MODULE_UUID; // Populated by main() function
 const USER_DATA_DIR = GLib.get_user_data_dir();
 
@@ -222,8 +224,20 @@ var SpiceMenuItem = class SpiceMenuItem extends PopupMenu.PopupBaseMenuItem {
       let issues_count = new St.Label({ text: spice.issues.toString() });
       issues_box.add_actor(issues_icon);
       issues_box.add_actor(issues_count);
-      let issues_tooltip = new Tooltips.Tooltip(issues_box, _("recent issues"));
-      issues_box.connect("enter-event", () => { this.url = "https://github.com/linuxmint/cinnamon-spices-"+this.spice.type+"/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+\""+this.spice.uuid+"\""; });
+      let issues_numbers = "";
+      if (spice.numbers) issues_numbers = spice["numbers"].join(" #");
+      if (issues_numbers.length > 0) issues_numbers = ": #" + issues_numbers;
+      let issues_urls = [];
+      if (spice.html_urls) issues_urls = spice["html_urls"];
+      let issues_tooltip = new Tooltips.Tooltip(issues_box, _("recent issues") + issues_numbers);
+      issues_box.connect("enter-event", () => {
+        this.url = ["https://github.com/linuxmint/cinnamon-spices-"+this.spice.type+"/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+\""+this.spice.uuid+"\""];
+        if (issues_urls.length > 0) {
+          for (let u of issues_urls) {
+            if (u.length > 0) this.url.push(u);
+          }
+        }
+      });
       this.addActor(issues_box);
       issues_box.opacity = (parseInt(spice.issues) != 0) ? 255 : this.parent.standard_opacity;
       if (this.new_issues) issues_box.set_style("color: %s;".format(this.parent.color_on_change));
@@ -270,7 +284,11 @@ var SpiceMenuItem = class SpiceMenuItem extends PopupMenu.PopupBaseMenuItem {
   }
 
   activate() {
-    Util.spawn(["xdg-open", this.url]);
+    if (typeof this.url === "string") {
+      Util.spawn(["xdg-open", this.url]);
+    } else {
+      for (let u of this.url) Util.spawn(["xdg-open", u]);
+    }
     this.update_comment_count(0);
     super.activate();
   }
@@ -343,6 +361,8 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
     Util.spawnCommandLine("/usr/bin/env bash -c 'cd "+ SCRIPTS_DIR + " && chmod 755 *.sh'");
     Util.spawnCommandLine(COPY_PNG_SCRIPT);
 
+    this.refresh_allowed = false;
+
     this.hovered = false;
     this.actor.connect('enter-event', (actor, event) => { this.hovered = true });
     this.actor.connect('leave-event', (actor, event) => { this.hovered = false });
@@ -378,7 +398,7 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
       this.update_interval = 0.5 * Math.round(this.settings.getValue("update-interval") / 30);
       this.settings.setValue("update-interval", -1);
     }
-    this.settings.bind("update-interruptible", "updateIsInterruptible");
+    this.settings.bind("update-interruptible", "updateIsInterruptible", () => { this.make_menu() });
     this.settings.bind("coloredIcon", "coloredIcon");
     this.coloredIcon = true; // forced.
     this.settings.bind("colorWhileRefreshing", "colorWhileRefreshing");
@@ -389,6 +409,7 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
     this.settings.bind("show-translations", "show_translations", () => { this._reload_this_applet() });
     this.settings.bind("show-commits", "show_commits", () => { this._reload_this_applet() });
     this.settings.bind("show-issues", "show_issues", () => { this._reload_this_applet() });
+    this.settings.bind("ignored-issues", "ignored_issues");
     this.settings.bind("sort-by", "sort_by");
     this.settings.bind("show-uuid", "show_uuid");
     this.settings.bind("translate-name", "translate_name");
@@ -413,6 +434,7 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
     const nbIssuesJobs = this.issuesJobsList.length;
     nbr_seconds = 15 * nbCommentsJobs;
     if (nbr_seconds > 0) {
+      this.refresh_allowed = this.updateIsInterruptible;
       let end_time = GLib.DateTime.new_now_local().add_seconds(Math.trunc(nbr_seconds / 15) * 15);
       let end_hour = end_time.get_hour();
       let end_minute = end_time.get_minute();
@@ -429,6 +451,7 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
         "\n<b>" + _formatHMS(end_hour, end_minute, end_second) +
         "</b>\n", true);
     } else {
+      this.refresh_allowed = true;
       if (this.future_loop_datetime != null) {
         let now = GLib.DateTime.new_now_local();
 
@@ -449,6 +472,7 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
           true
         );
       } else {
+        this.refresh_allowed = false;
         this.set_applet_tooltip(this.metadata.name + "\n" + _("Getting Started. Please wait..."));
       }
     }
@@ -638,28 +662,42 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
   do_issuesJob(type, uuid) {
     const jsonFilePath = `${HOME_DIR}/.config/cinnamon/spices/SpiceSpy@claudiux/issues/issues-${type}.json`
     const jsonFile = Gio.file_new_for_path(jsonFilePath);
-    if (!jsonFile.query_exists(null)) return;
 
-    let [success, jsonFileContents] = GLib.file_get_contents(jsonFilePath);
-    if (!success) {
-      GLib.free(jsonFileContents);
-      return;
-    }
-
-    const data = eval(to_string(jsonFileContents).replace(/\n/g, "")); //.replace(/\}\]\[\{/g, "},{"));
-    const fullName = uuid;
-    var issuesNumber = 0;
-
-    for (let d of data) {
-      if ((d["title"] && d["title"].includes(fullName)) || (d["body"] && d["body"].includes(fullName))) {
-        issuesNumber += 1;
+    readFileAsync(jsonFilePath).then( (jsonFileContents) => {
+      const data = JSON.parse(jsonFileContents.replace(/\n/g, "")); //.replace(/\}\]\[\{/g, "},{"));
+      const fullName = uuid;
+      var issuesNumber = 0;
+      var numbers = [];
+      var html_urls = [];
+      var ignored_issues = [];
+      for (let ii of this.ignored_issues) {
+        let id = ii["id"];
+        if (id) {
+          id = id.replace("#", "");
+          if (!isNaN(id))
+            ignored_issues.push(parseInt(id));
+        }
       }
-    }
-    if (this.spices_to_spy[type][uuid])
-      this.spices_to_spy[type][uuid]["issues"] = issuesNumber;
-    GLib.free(jsonFileContents);
-    if (!this.menu.isOpen)
-      this.make_menu();
+      //~ log("ignored_issues: " + ignored_issues, true);
+
+
+      for (let d of data) {
+        if ((d["number"] && ignored_issues.indexOf(d["number"]) == -1) && ((d["title"] && d["title"].includes(fullName)) || (d["body"] && d["body"].includes(fullName)))) {
+          issuesNumber += 1;
+          numbers.push(d["number"]);
+          if (d["html_url"]) {
+            html_urls.push(d["html_url"]);
+          }
+        }
+      }
+      if (this.spices_to_spy[type][uuid]) {
+        this.spices_to_spy[type][uuid]["issues"] = issuesNumber;
+        this.spices_to_spy[type][uuid]["numbers"] = numbers;
+        this.spices_to_spy[type][uuid]["html_urls"] = html_urls;
+      }
+      if (!this.menu.isOpen)
+        this.make_menu();
+    }).catch( e => { logError("do_issuesJob - Unable to read json: " + e); return } );
   } // End of do_issuesJob
 
   commentsJobs_loop() {
@@ -795,49 +833,58 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
       const INDEX = HOME_DIR + "/.cache/cinnamon/spices/" + type.slice(0, -1) + "/index.json";
       const jsonFile = Gio.file_new_for_path(INDEX);
 
-      if (jsonFile.query_exists(null)) {
-        let [success, array_chars] = GLib.file_get_contents(INDEX);
-        if (success) {
-          const spices = JSON.parse(to_string(array_chars));
-          for (let spice of Object.keys(spices)) {
-            let _uuid = (type!="themes") ? ""+spices[spice]["uuid"] : ""+spices[spice]["name"];
+      readFileAsync(INDEX).then( (array_chars) => {
+        const spices = JSON.parse(array_chars);
+        for (let spice of Object.keys(spices)) {
+          let _uuid = (type!="themes") ? ""+spices[spice]["uuid"] : ""+spices[spice]["name"];
 
-            if (this.uuids.indexOf(_uuid) > -1 || this.authors.indexOf(spices[spice]["author_user"]) > -1) {
-              let _nb_translations = 0;
-              if (type!="themes") { // No translations for themes.
-                var list_translations = [];
-                let _nb_translations_keys = Object.keys(spices[spice]["translations"]);
-                for (let tKey of _nb_translations_keys) {
-                  let t = tKey.slice(tKey.indexOf("_")+1);
-                  if (list_translations.indexOf(t) < 0)
-                    list_translations.push(t);
-                }
-                _nb_translations = list_translations.length;
+          if (this.uuids.indexOf(_uuid) > -1 || this.authors.indexOf(spices[spice]["author_user"]) > -1) {
+            let _nb_translations = 0;
+            if (type!="themes") { // No translations for themes.
+              var list_translations = [];
+              let _nb_translations_keys = Object.keys(spices[spice]["translations"]);
+              for (let tKey of _nb_translations_keys) {
+                let t = tKey.slice(tKey.indexOf("_")+1);
+                if (list_translations.indexOf(t) < 0)
+                  list_translations.push(t);
               }
-              _spices_to_spy[type][_uuid] = {
-                "type": type,
-                "uuid": _uuid,
-                "name": spices[spice]["name"],
-                "score": spices[spice]["score"],
-                "translations": _nb_translations,
-                "url": "https://cinnamon-spices.linuxmint.com/"+type+"/view/"+spices[spice]["spices-id"],
-                "comments": ( this.spices_to_spy[type] &&
-                              this.spices_to_spy[type][""+spices[spice]["uuid"]] &&
-                              this.spices_to_spy[type][""+spices[spice]["uuid"]]["comments"]
-                            ) ? this.spices_to_spy[type][""+spices[spice]["uuid"]]["comments"] : 0,
-                "issues": ( this.spices_to_spy[type] &&
-                              this.spices_to_spy[type][""+spices[spice]["uuid"]] &&
-                              this.spices_to_spy[type][""+spices[spice]["uuid"]]["issues"] != null
-                            ) ? this.spices_to_spy[type][""+spices[spice]["uuid"]]["issues"] : 0,
-                "last_commit": spices[spice]["last_commit"],
-              }
+              _nb_translations = list_translations.length;
+            }
+            _spices_to_spy[type][_uuid] = {
+              "type": type,
+              "uuid": _uuid,
+              "name": spices[spice]["name"],
+              "score": spices[spice]["score"],
+              "translations": _nb_translations,
+              "url": "https://cinnamon-spices.linuxmint.com/"+type+"/view/"+spices[spice]["spices-id"],
+              "comments": ( this.spices_to_spy[type] &&
+                            this.spices_to_spy[type][""+spices[spice]["uuid"]] &&
+                            this.spices_to_spy[type][""+spices[spice]["uuid"]]["comments"]
+                          ) ? this.spices_to_spy[type][""+spices[spice]["uuid"]]["comments"] : 0,
+              "issues": ( this.spices_to_spy[type] &&
+                            this.spices_to_spy[type][""+spices[spice]["uuid"]] &&
+                            this.spices_to_spy[type][""+spices[spice]["uuid"]]["issues"] != null
+                          ) ? this.spices_to_spy[type][""+spices[spice]["uuid"]]["issues"] : 0,
+              "last_commit": spices[spice]["last_commit"],
+              "numbers": ( this.spices_to_spy[type] &&
+                            this.spices_to_spy[type][""+spices[spice]["uuid"]] &&
+                            this.spices_to_spy[type][""+spices[spice]["uuid"]]["numbers"] != null
+                          ) ? this.spices_to_spy[type][""+spices[spice]["uuid"]]["numbers"] : [],
+              "html_urls": ( this.spices_to_spy[type] &&
+                            this.spices_to_spy[type][""+spices[spice]["uuid"]] &&
+                            this.spices_to_spy[type][""+spices[spice]["uuid"]]["html_urls"] != null
+                          ) ? this.spices_to_spy[type][""+spices[spice]["uuid"]]["html_urls"] : [],
             }
           }
         }
-        GLib.free(array_chars);
-      }
+        let sto = setTimeout(() => {
+            clearTimeout(sto);
+            this.spices_to_spy = _spices_to_spy;
+          },
+          2000
+        );
+      }).catch( e => logError("get_spices_to_spy - Unable to read json: " + e));
     }
-    this.spices_to_spy = _spices_to_spy;
   } // End of get_spices_to_spy
 
   update_comments() {
@@ -865,6 +912,18 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
       }
     }
   } // End of update_issues
+
+  reset_issue_numbers() {
+    for (let type of TYPES) {
+      let spices = this.spices_to_spy[type];
+      for (let uuid of Object.keys(spices)) {
+        this.spices_to_spy[type][uuid]["issues"] = 0;
+        try {
+          this.old_spices_to_spy[type][uuid]["issues"] = 0;
+        } catch(e) {}
+      }
+    }
+  } // End of reset_issue_numbers
 
   make_menu() {
     var total_diff_score = 0;
@@ -982,7 +1041,12 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
     }
 
     if (this.issuesJobsList.length === 0 && this.commentsJobsList.length === 0) {
-      let refresh = new PopupMenu.PopupIconMenuItem(_("Refresh"), "view-refresh-symbolic", St.IconType.SYMBOLIC);
+      let refresh = new PopupMenu.PopupIconMenuItem(
+        _("Refresh"),
+        "view-refresh-symbolic",
+        St.IconType.SYMBOLIC,
+        { reactive: this.refresh_allowed }
+      );
       refresh.connect("activate",
         () => {
           if (this.menu) this.menu.toggle(true);
@@ -994,7 +1058,7 @@ var SpiceSpy = class SpiceSpy extends Applet.TextIconApplet {
       this.menu.addMenuItem(refresh);
     } else {
       let refresh_in_progress;
-      if (this.updateIsInterruptible) {
+      if (this.updateIsInterruptible && this.refresh_allowed) {
         refresh_in_progress = new PopupMenu.PopupIconMenuItem(
           _("Refreshing in progress - Click to stop"),
           "hand-open-symbolic",

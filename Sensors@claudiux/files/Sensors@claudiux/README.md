@@ -67,6 +67,9 @@ All these tabs are directly accessible from the menu of this applet.
 
 ## FAQ
 
+### Using an Aqua Computer OCTO (HID adapter), tooltip only shows "Must be configured"
+Use a kernel 7.0+. Install it with `mintupdate` (View menu / Linux Kernels).
+
 ### How to display the temperature of each of my disks?
 
 #### Internal disks
@@ -174,7 +177,11 @@ If you have specific hardware, try to put into the `/etc/sensors.d/` folder (wit
 
 Any contribution or translation is welcome!
 
-### Translations
+### Contributors
+  * [@JEleniel](https://github.com/JEleniel): support for NVidia video cards.
+  * [@G4Zz0L1](https://github.com/G4Zz0L1): support for Cinnamon 6.8.
+
+## Translations
 
 [Status of translations](https://github.com/linuxmint/cinnamon-spices-applets/blob/translation-status-tables/.translation-tables/tables/Sensors%40claudiux.md#)
 

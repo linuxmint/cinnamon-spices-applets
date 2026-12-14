@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="16" height="16" xmlns="http://www.w3.org/2000/svg">
- <g fill="#2e3436">
-  <path transform="translate(-212 -228)" d="m213.53 228.47-1.061 1.061 14 14 1.062-1.062z"/>
-  <path transform="translate(-212 -228)" d="m220 228c-1.662 0-3 1.338-3 3v1.6445l5.2832 5.2832c0.44063-0.52193 0.7168-1.1881 0.7168-1.9277v-5c0-1.662-1.338-3-3-3zm-6 6v2.0098c0 2.9657 2.1654 5.4238 5 5.9004v2.0898h2v-2.0898c0.64598-0.10861 1.2498-0.33194 1.8086-0.62891l-1.1113-1.1113c-0.52336 0.21008-1.0937 0.33008-1.6973 0.33008-2.5067 0-4.5-1.9901-4.5-4.4902v-2.0098zm10.5 0v2.0098c0 1.1573-0.44099 2.1944-1.1484 2.9863l1.0527 1.0527c0.98372-1.0652 1.5957-2.4762 1.5957-4.0391v-2.0098zm-7.5 1.4727v0.52734c0 1.662 1.338 3 3 3 0.16422 0 0.3216-0.0237 0.47852-0.0488z" font-family="sans-serif" font-weight="400" overflow="visible" style="font-feature-settings:normal;font-variant-alternates:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-variant-numeric:normal;font-variant-position:normal;isolation:auto;mix-blend-mode:normal;shape-padding:0;text-decoration-color:#000;text-decoration-line:none;text-decoration-style:solid;text-indent:0;text-orientation:mixed;text-transform:none;white-space:normal"/>
- </g>
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#bebebe">
+    <path d="M 1.53 0.47 L 0.469 1.531 L 14.469 15.531 L 15.531 14.469 Z"/>
+    <path d="M 8 0 C 6.338 0 5 1.338 5 3 V 4.6445 L 10.2832 9.9277 C 10.72383 9.40577 11 8.7396 11 8 V 3 C 11 1.338 9.662 0 8 0 Z M 2 6 V 8.0098 C 2 10.9755 4.1654 13.4336 7 13.9102 V 16 H 9 V 13.9102 C 9.64598 13.80159 10.2498 13.57826 10.8086 13.28129 L 9.6973 12.16999 C 9.17394 12.38007 8.6036 12.50007 8 12.50007 C 5.4933 12.50007 3.5 10.50997 3.5 8.00987 V 6 Z M 12.5 6 V 8.0098 C 12.5 9.1671 12.05901 10.2042 11.3516 10.9961 L 12.4043 12.0488 C 13.38802 10.9836 14 9.5726 14 8.0097 V 6 Z M 5 7.4727 V 8.00004 C 5 9.66204 6.338 11.00004 8 11.00004 C 8.16422 11.00004 8.3216 10.97634 8.47852 10.95124 Z"/>
+  </g>
 </svg>

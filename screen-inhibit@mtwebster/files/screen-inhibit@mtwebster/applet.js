@@ -6,23 +6,51 @@ const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 const Settings = imports.ui.settings;
 const { PopupSwitchMenuItem, PopupSeparatorMenuItem } = imports.ui.popupMenu;
-//~ const Mainloop = imports.mainloop;
-const {
+const Extension = imports.ui.extension;
+
+function _require(relPath) {
+  if (Extension.getCurrentExtension) {
+    var Me = Extension.getCurrentExtension();
+    return Me.imports[relPath];
+  } else {
+    return require(relPath);
+  }
+}
+
+var {find_program_in_path} = _require("./lib/findProgramInPath");
+var Paths = {"cinnamon-screensaver-command": null};
+
+var populate_Paths = async function() {
+  for (let program of Object.keys(Paths)) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+populate_Paths()
+.then( () => {
+  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2));
+} )
+.catch( e => {global.log("populate_Paths() error: " + e)} );
+
+var {
   timeout_add_seconds,
   setInterval,
   clearInterval,
   source_exists,
   source_remove,
   remove_all_sources
-} = require("./lib/mainloopTools");
+} = _require("./lib/mainloopTools");
 
 const UUID = 'screen-inhibit@mtwebster';
 const Gettext = imports.gettext;
 const HOME_DIR = GLib.get_home_dir();
-const APPLET_DIR = HOME_DIR + "/.local/share/cinnamon/applets/" + UUID;
+const USER_DATA_DIR = GLib.get_user_data_dir();
+const APPLET_DIR = USER_DATA_DIR + "/cinnamon/applets/" + UUID;
 const ICONS_DIR = APPLET_DIR + "/icons";
 
-Gettext.bindtextdomain(UUID, HOME_DIR + "/.local/share/locale")
+Gettext.bindtextdomain(UUID, USER_DATA_DIR + "/locale");
 
 function _(str) {
   return Gettext.dgettext(UUID, str);
@@ -62,11 +90,11 @@ function SessionManager(initCallback, cancellable) {
 const versionCompare = (left, right) => {
     if (typeof left + typeof right != "stringstring")
         return false;
-    
+
     let a = left.split(".");
     let b = right.split(".");
     let len = Math.min(a.length, b.length);
-    
+
     for (let i = 0; i < len; i++) {
         let l = parseInt(a[i], 10);
         let r = parseInt(b[i], 10);
@@ -78,7 +106,7 @@ const versionCompare = (left, right) => {
             return -1;
         }
     }
-    
+
     return 0;
 };
 
@@ -100,7 +128,7 @@ const SCREENSAVER_IDLE_DELAY_KEY = "idle-delay";
     //~ SLEEP_DISPLAY_AC_KEY = "idle-delay";
 
 
-const SCREENSAVER_COMMAND = GLib.find_program_in_path("cinnamon-screensaver-command");
+var SCREENSAVER_COMMAND = () => { return Paths["cinnamon-screensaver-command"] };
 
 class ScreenSaverInhibitor extends Applet.IconApplet {
     constructor(metadata, orientation, panel_height, instance_id) {
@@ -152,8 +180,8 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
                                 "old_idle_delay");
         } catch (e) {
             this.settings = null;
-            this.off_icon = "screen-inhibit-symbolic"; // "video-display-symbolic";
-            this.on_icon =  "screen-inhibit-active-symbolic"; // "dialog-error-symbolic";
+            this.off_icon = "screen-inhibit-symbolic";
+            this.on_icon =  "screen-inhibit-active-symbolic";
             this.keybinding = null;
             this.icon_path_on = false;
             this.icon_path_off = false;
@@ -223,12 +251,12 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
                         this.lockinterval = 1;
                         break;
                     case "aggressive1":
-                        if (SCREENSAVER_COMMAND)
-                            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND+" -d");
+                        if (SCREENSAVER_COMMAND() != null)
+                            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -d");
                         break;
                     case "aggressive2":
-                        if (SCREENSAVER_COMMAND)
-                            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND+" -e");
+                        if (SCREENSAVER_COMMAND() != null)
+                            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -e");
                 }
             } else {
                 this.starting_time_in_minutes = 0;
@@ -282,7 +310,7 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
     _screen_menu() {
         Util.spawn(['cinnamon-settings', 'screensaver']);
     }
-    
+
     _power_menu() {
         Util.spawn(['cinnamon-settings', 'power']);
     }
@@ -293,16 +321,16 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
             this.sleep_inactive_ac_timeout = this.old_sleep_inactive_ac_timeout;
             this.idle_delay = this.old_idle_delay;
             this._sessionProxy.UninhibitRemote(this._inhibit);
-            if (SCREENSAVER_COMMAND)
-                Util.spawnCommandLineAsync(SCREENSAVER_COMMAND+" -a; "+SCREENSAVER_COMMAND+" -d");
+            if (SCREENSAVER_COMMAND() != null)
+                Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -a; "+SCREENSAVER_COMMAND()+" -d");
             this._inhibit = undefined;
             this.set_applet_tooltip(ALLOW_TT);
             this.inhibited = false;
         } else {
-			if (this.sleep_display_ac != 0)
-				this.old_sleep_display_ac = this.sleep_display_ac;
-			if (this.sleep_inactive_ac_timeout != 0)
-				this.old_sleep_inactive_ac_timeout = this.sleep_inactive_ac_timeout;
+            if (this.sleep_display_ac != 0)
+                this.old_sleep_display_ac = this.sleep_display_ac;
+            if (this.sleep_inactive_ac_timeout != 0)
+                this.old_sleep_inactive_ac_timeout = this.sleep_inactive_ac_timeout;
             if (this.idle_delay != 0)
                 this.old_idle_delay = this.idle_delay;
             this.sleep_display_ac = 0;
@@ -316,8 +344,8 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
                     9,
                     Lang.bind(this, this._onInhibit)
                 );
-                if (SCREENSAVER_COMMAND)
-                    Util.spawnCommandLineAsync(SCREENSAVER_COMMAND+" -e");
+                if (SCREENSAVER_COMMAND() != null)
+                    Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -e");
                 this.set_applet_tooltip(INHIBIT_TT);
                 this.inhibited = true;
             } catch(e) {
@@ -360,8 +388,8 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
           Lang.bind(this, this._onInhibit)
         );
 
-        if (SCREENSAVER_COMMAND)
-            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND+" -e");
+        if (SCREENSAVER_COMMAND() != null)
+            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -e");
 
         this.inhibited = true;
         this.sleep_display_ac = 0;
@@ -376,7 +404,7 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
 
         if (this.sleep_inactive_ac_timeout != 0 && this.sleep_inactive_ac_timeout != this.old_sleep_inactive_ac_timeout)
             this.old_sleep_inactive_ac_timeout = this.sleep_inactive_ac_timeout;
-            
+
         if (this.idle_delay != 0 && this.idle_delay != this.old_idle_delay)
             this.old_idle_delay = this.idle_delay;
 
@@ -436,7 +464,7 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
     set sleep_inactive_ac_timeout(value) {
         this.power_settings.set_int(POWER_SLEEP_INACTIVE_AC_TIMEOUT_KEY, Math.abs(value));
     }
-    
+
     get idle_delay() {
         var ret;
         try {
@@ -446,7 +474,7 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
         }
         return ret;
     }
-    
+
     set idle_delay(value) {
         try {
             this.screensaver_settings.set_uint(SCREENSAVER_IDLE_DELAY_KEY, Math.abs(value));

@@ -8,7 +8,7 @@
 # Simon Claessens <gagalago@gmail.com>, 2011.
 # ecyrbe <ecyrbe@gmail.com>, 2011.
 # Serdar Sağlam <teknomobil@yandex.com>, 2018.
-# Serkan ÖNDER <serkanonder@outlook.com>, 2021,2022,2023.2024.2025.
+# Serkan ÖNDER <serkanonder@outlook.com>, 2021,2022,2023.2024.2025.2026.
 #
 msgid ""
 msgstr ""
@@ -16,7 +16,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-02-14 14:22+0000\n"
-"PO-Revision-Date: 2025-06-16 18:55+0300\n"
+"PO-Revision-Date: 2026-12-10 14:57+0300\n"
 "Last-Translator: Serkan ÖNDER <serkanonder@outlook.com>\n"
 "Language-Team: \n"
 "Language: tr\n"
@@ -1532,7 +1532,7 @@ msgstr ""
 
 #. 3.8/weather-applet.js:9462
 msgid "Low"
-msgstr ""
+msgstr "Düşük"
 
 #. 3.8/weather-applet.js:9465
 msgid "Moderate"
@@ -1540,17 +1540,15 @@ msgstr "Ilımlı"
 
 #. 3.8/weather-applet.js:9468
 msgid "High"
-msgstr ""
+msgstr "Yüksek"
 
 #. 3.8/weather-applet.js:9471
-#, fuzzy
 msgid "Very High"
-msgstr "Çok iyi"
+msgstr "Çok Yüksek"
 
 #. 3.8/weather-applet.js:9474
-#, fuzzy
 msgid "Extreme"
-msgstr "Aşırı yağmur"
+msgstr "Aşırı"
 
 #. 3.0->settings-schema.json->windSpeedUnit->options
 #. 3.8->settings-schema.json->windSpeedUnit->options
@@ -1561,12 +1559,11 @@ msgstr "mil/s"
 #. 3.8->settings-schema.json->windSpeedUnit->options
 #. 3.8/weather-applet.js:9607
 msgid "km/h"
-msgstr ""
+msgstr "km/s"
 
 #. 3.8/weather-applet.js:9609
-#, fuzzy
 msgid "Knots"
-msgstr "deniz mili"
+msgstr "Deniz mili"
 
 #. 3.0->settings-schema.json->windSpeedUnit->options
 #. 3.8->settings-schema.json->windSpeedUnit->options
@@ -2030,10 +2027,10 @@ msgid "Met Office UK"
 msgstr "Met Office UK"
 
 #. 3.8/weather-applet.js:18216 3.8/weather-applet.js:18276
-#, fuzzy
 msgid "Could not obtain location, please see the logs in Looking Glass"
 msgstr ""
-"Konum Hizmeti konumunuzu bulamadı, lütfen Looking Glass'taki günlüklere bakın"
+"Konum Hizmeti konumunuzu bulamadınız, lütfen Looking Glass'taki günlüklere "
+"bakın"
 
 #. 3.8/weather-applet.js:18821
 msgid ""
@@ -2079,23 +2076,23 @@ msgstr "Yağış {precipStart} dakika içinde başlayacak"
 
 #. 3.8/weather-applet.js:19791
 msgid "Low Risk of Harm from sun exposure, UV Index: {uvIndex}"
-msgstr "Güneşe maruz kalmanın zararı Düşük, UV İndeksi: {uvIndex}"
+msgstr "UV İndeksi:Düşük {uvIndex}"
 
 #. 3.8/weather-applet.js:19795
 msgid "Moderate Risk of Harm from sun exposure, UV Index: {uvIndex}"
-msgstr "Güneşe maruz kalmanın zararı Orta, UV İndeksi: {uvIndex}"
+msgstr "UV İndeksi:Orta {uvIndex}"
 
 #. 3.8/weather-applet.js:19799
 msgid "High Risk of Harm from sun exposure, UV Index: {uvIndex}"
-msgstr "Güneşe maruz kalmanın zararı Yüksek, UV İndeksi: {uvIndex}"
+msgstr "UV İndeksi:Yüksek {uvIndex}"
 
 #. 3.8/weather-applet.js:19803
 msgid "Very High of Harm from sun exposure, Risk UV Index: {uvIndex}"
-msgstr "Güneşe maruz kalmanın zararı çok yüksek, Risk UV indeksi: {uvIndex}"
+msgstr "UV indeksi:Çok yüksek Risk {uvIndex}"
 
 #. 3.8/weather-applet.js:19807
 msgid "Extreme Risk of Harm from sun exposure, UV Index: {uvIndex}"
-msgstr "Güneşe maruz kalmanın zararı aşırı riski, UV İndeksi: {uvIndex}"
+msgstr "UV İndeksi:Aşırı Riskli {uvIndex}"
 
 #. 3.8/weather-applet.js:19925
 msgid "Forecast parsing failed, see logs for more details."
@@ -2664,9 +2661,8 @@ msgid "Swiss Météo (Switzerland only)"
 msgstr "İsviçre Meteo (sadece İsviçre)"
 
 #. 3.8->settings-schema.json->dataService->options
-#, fuzzy
 msgid "Met Office UK (key needed)"
-msgstr "Met Office UK (yalnızca İngiltere)"
+msgstr "Met Office Birleşik Krallık (anahtar gerekli)"
 
 #. 3.8->settings-schema.json->dataService->options
 msgid "OpenWeatherMap OneCall (key needed)"
@@ -2698,12 +2694,19 @@ msgid ""
 "provides global weather data with various parameters and forecast lengths. "
 "More information can be found at open-meteo.com."
 msgstr ""
+"Open-Meteo, API anahtarı gerektirmeyen ücretsiz bir hava durumu hizmetidir. "
+"Çeşitli parametreler ve tahmin süreleri ile küresel hava durumu verileri "
+"sunar. Daha fazla bilgiye open-meteo.com adresinden ulaşılabilir."
 
 #. 3.8->settings-schema.json->openweathermap_label->description
 msgid ""
 "Worldwide Online Weather service by OpenWeather Ltd founded in 2012 with "
 "headquarters in London UK. Read more about the service at openweathermap.org."
 msgstr ""
+"2012 yılında kurulan ve merkezi Birleşik Krallık'ın başkenti Londra'da "
+"bulunan OpenWeather Ltd tarafından sunulan, dünya çapında çevrim içi hava "
+"durumu hizmeti. Hizmet hakkında daha fazla bilgiyi openweathermap.org "
+"adresinden edinebilirsiniz."
 
 #. 3.8->settings-schema.json->metnorway_label->description
 msgid ""
@@ -2717,6 +2720,16 @@ msgid ""
 "there is a possibility that they are inaccurate sometimes.\n"
 " - Alerts are only available in Norway"
 msgstr ""
+"1866 yılında kurulan Norveç Meteoroloji Enstitüsü'nden ücretsiz meteorolojik "
+"veriler ve tahminler. Hizmet hakkında daha fazla bilgiyi www.met.no/en "
+"adresinden edinebilirsiniz.\n"
+"\n"
+" - Nowcast (anlık yağış ve detaylı gözlem verileri) hizmeti Norveç dışında "
+"sunulmamaktadır. Bu durumlarda, sonraki bir saate ait gözlem verileri "
+"gösterilir.\n"
+" - Günlük tahminler, 6 saatlik tahminlerden (her saat için) türetildiğinden, "
+"zaman zaman hatalı olma ihtimalleri bulunmaktadır.\n"
+" - Uyarılar yalnızca Norveç için geçerlidir"
 
 #. 3.8->settings-schema.json->dmidenmark_label->description
 msgid ""
@@ -2724,12 +2737,17 @@ msgid ""
 "forecasts and observations for Denmark, Greenland, and the Faroe Islands. "
 "Read more about the institute at www.dmi.dk."
 msgstr ""
+"1872 yılında kurulan Danimarka Meteoroloji Enstitüsü; Danimarka, Grönland ve "
+"Faroe Adaları için hava durumu tahminleri ve gözlemleri yapmaktadır. Enstitü "
+"hakkında daha fazla bilgiyi www.dmi.dk adresinden edinebilirsiniz."
 
 #. 3.8->settings-schema.json->deutscherwetterdienst_label->description
 msgid ""
-"German National Weather Provider. Read more about the institute at "
-"www.dwd.de."
+"German National Weather Provider. Read more about the institute at www.dwd."
+"de."
 msgstr ""
+"Almanya ulusal meteoroloji kurumu. Kurum hakkında daha fazla bilgiyi www.dwd."
+"de adresinden edinebilirsiniz."
 
 #. 3.8->settings-schema.json->usweather_label->description
 msgid ""
@@ -2742,26 +2760,49 @@ msgid ""
 " - Observations are quite spotty so it combines multiple observation "
 "stations if needed in a 50km area"
 msgstr ""
+"ABD Ulusal Hava Durumu Servisi (National Weather Service), 1861 yılında "
+"kurulmuş federal bir devlet kurumudur. Servis hakkında daha fazla bilgiyi "
+"www.weather.gov adresinden edinebilirsiniz.\n"
+"\n"
+" - Yalnızca ABD'yi kapsar.\n"
+" - Hava durumu verilerinin alınması bazen 10-15 saniye sürebilir; ilk "
+"yükleme sırasında lütfen sabırlı olun.\n"
+" - Gözlem verileri yer yer eksik olabildiğinden, gerektiğinde 50 km'lik bir "
+"alan içindeki birden fazla gözlem istasyonundan gelen veriler birleştirilir"
 
 #. 3.8->settings-schema.json->swissmeteo_label->description
 msgid ""
-"Swiss national weather service. Read more about the service at "
-"www.meteoswiss.admin.ch.\n"
+"Swiss national weather service. Read more about the service at www."
+"meteoswiss.admin.ch.\n"
 "\n"
 " - Only covers Switzerland\n"
 " - You need to use your post code instead of coordinates"
 msgstr ""
+"İsviçre ulusal hava durumu servisi. Servis hakkında daha fazla bilgiyi www."
+"meteoswiss.admin.ch adresinden edinebilirsiniz.\n"
+"\n"
+" - Yalnızca İsviçre'yi kapsar\n"
+" - Koordinatlar yerine posta kodunuzu kullanmanız gerekir"
 
 #. 3.8->settings-schema.json->metoffice_label->description
 msgid ""
 "The Meteorological Office, abbreviated as the Met Office, is the UK's "
-"national weather service founded in 1854. Read more about the service at "
-"www.metoffice.gov.uk.\n"
+"national weather service founded in 1854. Read more about the service at www."
+"metoffice.gov.uk.\n"
 "\n"
 " - You only have 360 calls a day free, the applet uses 2 at a time so "
 "minimum of 15 minutes refresh time is recommended.\n"
 " - To get API keys, register at datahub.metoffice.gov.uk"
 msgstr ""
+"Kısaca \"Met Office\" olarak bilinen Meteorological Office, 1854 yılında "
+"kurulmuş olan Birleşik Krallık'ın ulusal meteoroloji servisidir. Servis "
+"hakkında daha fazla bilgiyi www.metoffice.gov.uk adresinden "
+"edinebilirsiniz.\n"
+"\n"
+" - Günlük ücretsiz çağrı hakkınız 360 ile sınırlıdır; uygulama bir seferde 2 "
+"çağrı kullandığından, en az 15 dakikalık bir yenileme aralığı önerilir.\n"
+" - API anahtarlarınızı almak için datahub.metoffice.gov.uk adresinden kayıt "
+"olun"
 
 #. 3.8->settings-schema.json->openweathermap_onecall_label->description
 msgid ""
@@ -2769,6 +2810,10 @@ msgid ""
 "an API key. Make sure your call limit is 1000 calls/day to avoid charges. "
 "Read more about the service at openweathermap.org/api/one-call-api."
 msgstr ""
+"Daha fazla özellik destekleyen (önceki gibi) ancak bir API anahtarı "
+"gerektiren OpenWeatherMap sürümü. Ücretlendirmeyle karşılaşmamak için günlük "
+"çağrı limitinizin 1000 çağrı/gün olduğundan emin olun. Hizmet hakkında daha "
+"fazla bilgiyi openweathermap.org/api/one-call-api adresinden edinebilirsiniz."
 
 #. 3.8->settings-schema.json->pirateweather_label->description
 msgid ""
@@ -2776,6 +2821,9 @@ msgid ""
 "data that is compatible with the Dark Sky API. Read more about the service "
 "at pirateweather.net."
 msgstr ""
+"Pirate Weather, Dark Sky API ile uyumlu hava durumu verileri sağlayan, "
+"ücretsiz ve açık kaynaklı bir hava durumu hizmetidir. Hizmet hakkında daha "
+"fazla bilgiyi pirateweather.net adresinden edinebilirsiniz."
 
 #. 3.8->settings-schema.json->visualcrossing_label->description
 msgid ""
@@ -2786,6 +2834,12 @@ msgid ""
 " - Provides 1000 Free calls a day\n"
 " - Needs an API key"
 msgstr ""
+"Merkezi ABD ve Almanya'da bulunan, 2003 yılında kurulmuş Visual Crossing "
+"Corporation tarafından sunulan hava durumu hizmeti. Hizmet hakkında daha "
+"fazla bilgiyi visualcrossing.com adresinden edinebilirsiniz.\n"
+"\n"
+" - Günlük 1000 ücretsiz çağrı hakkı sunar\n"
+" - API anahtarı gerektirir"
 
 #. 3.8->settings-schema.json->weatherbit_label->description
 msgid ""
@@ -2798,16 +2852,34 @@ msgid ""
 " - Using alerts will increase call usage by 33%\n"
 " - Hourly Weather forecast is supported but requires a non-free account."
 msgstr ""
+"ABD merkezli Weatherbit LLC tarafından sağlanan geçmiş ve tahmini hava "
+"durumu veri hizmeti. Hizmet hakkında daha fazla bilgiyi weatherbit.io "
+"adresinden edinebilirsiniz.\n"
+"\n"
+" - Verilerin en az 1 saatlik aralıklarla yenilenmesi önerilir; aksi takdirde "
+"günlük kotanızı aşabilirsiniz. Ücretsiz API aboneliği, günlük 50 çağrı ile "
+"sınırlandırılmıştır. \n"
+" - API anahtarı gerektirir.\n"
+" - Uyarıların (alerts) kullanılması, çağrı kullanımını %33 oranında "
+"artırır.\n"
+" - Saatlik hava durumu tahmini desteklenmektedir ancak bunun için ücretli "
+"bir hesap gereklidir."
 
 #. 3.8->settings-schema.json->tomorrowio_label->description
 msgid ""
 "Meteorological data from American weather technology company with "
-"headquarters in Boston since 2016. Read more about the service at "
-"tomorrow.io.\n"
+"headquarters in Boston since 2016. Read more about the service at tomorrow."
+"io.\n"
 "\n"
 " - Free plan includes 1000 calls per day\n"
 " - Needs an API key"
 msgstr ""
+"2016 yılından bu yana Boston merkezli faaliyet gösteren, Amerikan hava "
+"durumu teknolojisi şirketine ait meteorolojik veriler. Hizmet hakkında daha "
+"fazla bilgiyi tomorrow.io adresinden edinebilirsiniz.\n"
+"\n"
+" - Ücretsiz plan, günlük 1000 çağrı hakkı içerir\n"
+" - API anahtarı gerektirir"
 
 #. 3.8->settings-schema.json->accuweather_label->description
 msgid ""
@@ -2819,6 +2891,14 @@ msgid ""
 "day, remaining number of calls are shown in the applet tooltip\n"
 " - Needs an API key"
 msgstr ""
+"1962 yılında kurulan ve merkezi ABD'de bulunan AccuWeather Inc. şirketinin "
+"sunduğu çevrim içi hizmet, küresel ölçekte hava durumu verileri sağlar. "
+"Hizmet hakkında daha fazla bilgiyi accuweather.com adresinden "
+"edinebilirsiniz.\n"
+"\n"
+" - Ücretsiz planda günlük çağrı sayısı oldukça sınırlıdır; kalan çağrı "
+"sayısı, uygulama aracının (applet) ipucu metninde (tooltip) gösterilir.\n"
+" - Bir API anahtarı gerektirir"
 
 #. 3.8->settings-schema.json->weatherunderground_label->description
 msgid ""
@@ -2831,113 +2911,112 @@ msgid ""
 " - Needs an API key\n"
 " - Current weather condition come from forecast"
 msgstr ""
+"Weather Underground, özel mülkiyetli, web tabanlı bir hava durumu bilgi "
+"şirketidir. Dünya genelinde pek çok konum için hava durumu gözlemleri ve "
+"tahminleri sunar. Merkezi, Amerika Birleşik Devletleri'nin Ann Arbor "
+"şehrinde bulunmaktadır. Hizmet hakkında daha fazla bilgiyi wunderground.com "
+"adresinden edinebilirsiniz.\n"
+"\n"
+" - Günde yalnızca 1500 çağrıya izin verildiğinden, 15 dakikalık bir yenileme "
+"döngüsü önerilir.\n"
+" - Bir API anahtarı gerektirir.\n"
+" - Mevcut hava durumu verileri, hava tahmini bilgilerinden elde edilir"
 
 #. 3.8->settings-schema.json->metoffice_forecast_apikey->description
-#, fuzzy
 msgid "Forecasts API Key"
-msgstr "Hatalı API Anahtarı"
+msgstr "Tahminler API Anahtarı"
 
 #. 3.8->settings-schema.json->metoffice_forecast_apikey->tooltip
 msgid ""
 "Subscribe to 'Site Specific' -> 'Global Spot' Free plan to get this key."
 msgstr ""
+"Bu anahtarı almak için 'Site Specific' -> 'Global Spot' ücretsiz planına "
+"abone olun."
 
 #. 3.8->settings-schema.json->metoffice_observations_apikey->description
 msgid "Observations API Key"
-msgstr ""
+msgstr "Gözlemler API Anahtarı"
 
 #. 3.8->settings-schema.json->metoffice_observations_apikey->tooltip
 msgid ""
 "Subscribe to 'Observations' -> 'Land Observations' Free plan to get this key."
 msgstr ""
+"Bu anahtarı almak için 'Observations' (Gözlemler) -> 'Land "
+"Observations' (Arazi Gözlemleri) kısmındaki ücretsiz plana abone olun."
 
 #. 3.8->settings-schema.json->openweathermap_onecall_apikey->description
-#, fuzzy
 msgid "OpenWeatherMap OneCall API Key"
-msgstr "OpenWeatherMap OneCall (anahtar gerekli)"
+msgstr "OpenWeatherMap OneCall API Anahtarı"
 
 #. 3.8->settings-schema.json->openweathermap_onecall_apikey->tooltip
-#, fuzzy
 msgid "Copy this from your account at openweathermap.org and paste it here."
 msgstr ""
-"Bunu kullanılan Veri hizmeti hesabınızdan kopyalayın ve buraya yapıştırın."
+"Bu şekilde kullanılan Veri hizmetinin hesaplarından kopyalayın ve saklayın."
 
 #. 3.8->settings-schema.json->pirateweather_apikey->description
-#, fuzzy
 msgid "Pirate Weather API Key"
-msgstr "Pirate Weather"
+msgstr "Pirate Weather API Anahtarı"
 
 #. 3.8->settings-schema.json->pirateweather_apikey->tooltip
-#, fuzzy
 msgid "Copy this from your account at pirateweather.net and paste it here."
 msgstr ""
-"Bunu kullanılan Veri hizmeti hesabınızdan kopyalayın ve buraya yapıştırın."
+"Bunu pirateweather.net adresindeki hesabınızdan kopyalayıp buraya yapıştırın."
 
 #. 3.8->settings-schema.json->visualcrossing_apikey->description
-#, fuzzy
 msgid "Visual Crossing API Key"
-msgstr "Görsel Geçiş"
+msgstr "Visual Crossing API Anahtarı"
 
 #. 3.8->settings-schema.json->visualcrossing_apikey->tooltip
-#, fuzzy
 msgid "Copy this from your account at visualcrossing.com and paste it here."
 msgstr ""
-"Bunu kullanılan Veri hizmeti hesabınızdan kopyalayın ve buraya yapıştırın."
+"Bunu visualcrossing.com'daki hesabınızdan kopyalayıp buraya yapıştırın."
 
 #. 3.8->settings-schema.json->weatherbit_apikey->description
-#, fuzzy
 msgid "Weatherbit API Key"
-msgstr "WeatherBit"
+msgstr "Weatherbit API Anahtarı"
 
 #. 3.8->settings-schema.json->weatherbit_apikey->tooltip
-#, fuzzy
 msgid "Copy this from your account at weatherbit.io and paste it here."
-msgstr ""
-"Bunu kullanılan Veri hizmeti hesabınızdan kopyalayın ve buraya yapıştırın."
+msgstr "Bunu weatherbit.io'daki hesabınızdan kopyalayıp buraya yapıştırın."
 
 #. 3.8->settings-schema.json->tomorrowio_apikey->description
-#, fuzzy
 msgid "Tomorrow.io API Key"
-msgstr "Tomorrow.io"
+msgstr "Tomorrow.io API Anahtarı"
 
 #. 3.8->settings-schema.json->tomorrowio_apikey->tooltip
-#, fuzzy
 msgid "Copy this from your account at tomorrow.io and paste it here."
-msgstr ""
-"Bunu kullanılan Veri hizmeti hesabınızdan kopyalayın ve buraya yapıştırın."
+msgstr "Bunu tomorrow.io'daki hesabınızdan kopyalayıp buraya yapıştırın."
 
 #. 3.8->settings-schema.json->accuweather_apikey->description
-#, fuzzy
 msgid "AccuWeather API Key"
-msgstr "AccuWeather"
+msgstr "AccuWeather API Anahtarı"
 
 #. 3.8->settings-schema.json->accuweather_apikey->tooltip
-#, fuzzy
 msgid ""
 "Copy this from your account at developer.accuweather.com and paste it here."
 msgstr ""
-"Bunu kullanılan Veri hizmeti hesabınızdan kopyalayın ve buraya yapıştırın."
+"Bunu developer.accuweather.com adresindeki hesabınızdan kopyalayıp buraya "
+"yapıştırın."
 
 #. 3.8->settings-schema.json->weatherunderground_apikey->description
-#, fuzzy
 msgid "Weather Underground API Key"
-msgstr "Weather Underground"
+msgstr "Weather Underground API Anahtarı"
 
 #. 3.8->settings-schema.json->weatherunderground_apikey->tooltip
-#, fuzzy
 msgid ""
 "Copy this from your account at www.wunderground.com/weather/api and paste it "
 "here."
 msgstr ""
-"Bunu kullanılan Veri hizmeti hesabınızdan kopyalayın ve buraya yapıştırın."
+"Bunu www.wunderground.com/weather/api adresindeki hesabınızdan kopyalayıp "
+"buraya yapıştırın."
 
 #. 3.8->settings-schema.json->apiKey->description
 msgid "API Key - Hidden, only for backwards compatibility"
-msgstr ""
+msgstr "API Anahtarı - Gizli, yalnızca geriye dönük uyumluluk içindir"
 
 #. 3.8->settings-schema.json->geoclue->description
 msgid "Prioritize GeoClue for location detection"
-msgstr ""
+msgstr "Konum tespiti için GeoClue'ya öncelik verin"
 
 #. 3.8->settings-schema.json->geoclue->tooltip
 msgid ""
@@ -2947,32 +3026,42 @@ msgid ""
 "fall back to IP-based location detection if GeoClue is not available or "
 "fails to provide location information."
 msgstr ""
+"Bunu etkinleştirirseniz, otomatik konum tespiti için öncelikle (eğer "
+"mevcutsa) GeoClue kullanılmaya çalışılır. Bu, destekleyici donanıma sahip "
+"cihazlarda daha hassas konum bilgisi sağlayabilir; ancak uygun donanımın "
+"bulunmadığı durumlarda oldukça hatalı sonuçlar verebilir. GeoClue'nun mevcut "
+"olmadığı veya konum bilgisi sağlayamadığı durumlarda ise sistem, otomatik "
+"olarak IP tabanlı konum tespitine geri döner."
 
 #. 3.8->settings-schema.json->autoloc_provider->description
 msgid "IP-based automatic location provider"
-msgstr ""
+msgstr "IP tabanlı otomatik konum sağlayıcı"
 
 #. 3.8->settings-schema.json->autoloc_provider->options
 msgid "geoip.fedoraproject.org"
-msgstr ""
+msgstr "geoip.fedoraproject.org"
 
 #. 3.8->settings-schema.json->autoloc_provider->options
 msgid "ipapi.com"
-msgstr ""
+msgstr "ipapi.com"
 
 #. 3.8->settings-schema.json->autoloc_provider->options
 msgid "geojs.io"
-msgstr ""
+msgstr "geojs.io"
 
 #. 3.8->settings-schema.json->autoloc_provider->options
 msgid "geoiplookup.io"
-msgstr ""
+msgstr "geoiplookup.io"
 
 #. 3.8->settings-schema.json->autoloc_provider->tooltip
 msgid ""
 "Usually this doesn't need changed, some users have reported better accuracy, "
 "corporate network support or various country-wide bans with one or other."
 msgstr ""
+"Genellikle bunun değiştirilmesi gerekmez; ancak bazı kullanıcılar, "
+"seçeneklerden birini tercih ettiklerinde daha iyi doğruluk oranı, kurumsal "
+"ağ desteği veya çeşitli ülkelerdeki engellemelerin aşılması gibi durumlar "
+"bildirdiler."
 
 #. 3.8->settings-schema.json->location->tooltip
 msgid ""
@@ -2980,15 +3069,15 @@ msgid ""
 "'City,Country-code' (e.g. London,UK) or try to enter {House number} {Street} "
 "{City/Town} {Postcode} {Country}. The search algorithm is very flexible with "
 "the format. After 3 seconds without typing the address you entered is "
-"replaced automatically for validating your choice. Powered by "
-"nominatim.openstreetmap.org."
+"replaced automatically for validating your choice. Powered by nominatim."
+"openstreetmap.org."
 msgstr ""
 "Koordinatları 'Enlem, Boylam' (ör. 51.5085, -0.1257) girebilir veya 'Şehir, "
 "Ülke kodu' (ör. Ankara, Türkiye) kullanabilir veya {Ev numarası} {Sokak} "
 "{Şehir/Kasaba} {Postakodu} {Ulke} girmeyi deneyebilirsiniz. Arama "
 "algoritması, formatı çok esnektir. Girdiğiniz adresi yazdıktan 3 saniye "
-"sonra, seçiminiz doğrulanır ve otomatik olarak kaydedilir. "
-"nominatim.openstreetmap.org tarafından desteklenmektedir."
+"sonra, seçiminiz doğrulanır ve otomatik olarak kaydedilir. nominatim."
+"openstreetmap.org tarafından desteklenmektedir."
 
 #. 3.8->settings-schema.json->locationDescription->description
 msgid ""
@@ -3070,7 +3159,6 @@ msgid "Show both temperature units at the same time"
 msgstr "Her iki sıcaklık birimini aynı anda göster"
 
 #. 3.8->settings-schema.json->tempTextOverride->tooltip
-#, fuzzy
 msgid ""
 "Some of the available values are: {c} is condition, {t} is temperature and "
 "{u} is unit. Full list of values are available on the Cinnamon spices "
@@ -3078,8 +3166,11 @@ msgid ""
 "Can be used if label does not fit on vertical panel, among other smart "
 "things."
 msgstr ""
-"Kullanılabilir değerler: {c} durum, {t} sıcaklık ve {u} birimdir.\n"
-"Etiket, diğer akıllı şeylerin yanı sıra dikey panele sığmazsa kullanılabilir."
+"Mevcut değerlerden bazıları şunlardır: {c} koşulu, {t} sıcaklığı ve {u} "
+"birimi temsil eder. Değerlerin tam listesine Cinnamon Spices web sitesinden "
+"ulaşılabilir.\n"
+"Etiketin dikey panele sığmadığı durumlar gibi çeşitli senaryolarda "
+"kullanılabilir."
 
 #. 3.8->settings-schema.json->tooltipTextOverride->description
 msgid "Override tooltip on panel"
@@ -3202,9 +3293,8 @@ msgstr ""
 "  Lütfen sorunun daha önce gönderilmediğinden emin olun."
 
 #. 3.8->settings-schema.json->maintainer->description
-#, fuzzy
 msgid "Current maintainer: ---"
-msgstr "Mevcut bakımcı: Gr3q"
+msgstr "Mevcut bakımcı: ---"
 
 #. 3.8->settings-schema.json->issue-reporting-explanation->description
 msgid ""
@@ -3231,11 +3321,11 @@ msgstr ""
 #. 3.8->settings-schema.json->loc-info->description
 msgid ""
 "Your location in most cases work automatically but you can enter it manually "
-"by coordinates 'Latitude,Longitude' (e.g. 51.5085,-0.1257) or use "
-"'City,Country-code' (e.g. London,UK) or try to enter {House number} {Street} "
-"{City/Town} {Postcode} {Country}. The search algorithm is very flexible with "
-"the format. After 3 seconds without typing the address you entered is "
-"replaced automatically for validating your choice."
+"by coordinates 'Latitude,Longitude' (e.g. 51.5085,-0.1257) or use 'City,"
+"Country-code' (e.g. London,UK) or try to enter {House number} {Street} {City/"
+"Town} {Postcode} {Country}. The search algorithm is very flexible with the "
+"format. After 3 seconds without typing the address you entered is replaced "
+"automatically for validating your choice."
 msgstr ""
 "Konumunuz çoğu durumda otomatik olarak çalışır, ancak 'Enlem, Boylam' (örn. "
 "51.5085, -0.1257) koordinatlarıyla manuel olarak girebilir veya 'Şehir, Ülke "

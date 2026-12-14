@@ -70,8 +70,12 @@ export class UIHourlyForecasts {
 		this.actor.connect("scroll-event", (owner, event) => {
 			const adjustment = hScroll.get_adjustment();
 			const direction = event.get_scroll_direction();
-			const newVal = adjustment.get_value() +
-				((direction === ScrollDirection.UP) ? -adjustment.step_increment : (direction === ScrollDirection.DOWN) ? adjustment.step_increment : 0);
+			let scrollDelta = 0;
+			if (direction === ScrollDirection.UP)
+				scrollDelta = -adjustment.step_increment;
+			else if (direction === ScrollDirection.DOWN)
+				scrollDelta = adjustment.step_increment;
+			const newVal = adjustment.get_value() + scrollDelta;
 
 			if (global.settings.get_boolean("desktop-effects-on-menus"))
 				addTween(adjustment, { value: newVal, time: 0.25 });
@@ -153,7 +157,10 @@ export class UIHourlyForecasts {
 			return true;
 
 		if (this.hourlyForecasts.length > forecasts.length) {
-			this.Rebuild(this.app.config, this.app.config.textColorStyle!, forecasts.length);
+			const textColorStyle = this.app.config.textColorStyle;
+			if (textColorStyle == null)
+				return false;
+			this.Rebuild(this.app.config, textColorStyle, forecasts.length);
 		}
 
 		this.hourlyForecastDates = [];
@@ -187,7 +194,8 @@ export class UIHourlyForecasts {
 			ui.PrecipVolume.text = this.GeneratePrecipitationVolume(hour.precipitation, config);
 		}
 
-		this.AdjustHourlyBoxItemWidth();
+		if (this.hourlyToggled)
+			this.AdjustHourlyBoxItemWidth();
 
 		return !(max <= 0);
 	}
@@ -199,6 +207,11 @@ export class UIHourlyForecasts {
 
 	private originalStyle: string | null | undefined = undefined;
 	public async Show(width: number, animate: boolean = true): Promise<void> {
+		// Clear widths measured for previous data before asking Clutter for
+		// the preferred size of the newly displayed labels.
+		for (const element of this.hourlyContainers)
+			element.set_width(-1);
+
 		// In some cases the preferred height is not calculated
 		// properly for the first time, so we work around by opening and closing it once
 		this.actor.show();
@@ -340,17 +353,16 @@ export class UIHourlyForecasts {
 			const percipVolumeWidth = ui.PrecipVolume.get_preferred_width(-1)[1];
 			const percipChanceWidth = ui.PrecipPercent.get_preferred_width(-1)[1];
 			const temperatureWidth = ui.Temperature.get_preferred_width(-1)[1];
-			const precipitationWidth = ui.PrecipPercent.get_preferred_width(-1)[1];
 
-			if (precipitationWidth == null || temperatureWidth == null ||
-                hourWidth == null || iconWidth == null ||
+			if (temperatureWidth == null || hourWidth == null || iconWidth == null ||
 				percipVolumeWidth == null || percipChanceWidth == null)
 				continue;
 
 			if (requiredWidth < hourWidth) requiredWidth = hourWidth;
 			if (requiredWidth < iconWidth) requiredWidth = iconWidth;
 			if (requiredWidth < temperatureWidth) requiredWidth = temperatureWidth;
-			if (requiredWidth < precipitationWidth) requiredWidth = precipitationWidth;
+			if (requiredWidth < percipChanceWidth) requiredWidth = percipChanceWidth;
+			if (requiredWidth < percipVolumeWidth) requiredWidth = percipVolumeWidth;
 		}
 		return requiredWidth;
 	}

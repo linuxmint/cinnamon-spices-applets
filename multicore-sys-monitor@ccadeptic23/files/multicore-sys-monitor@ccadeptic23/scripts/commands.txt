@@ -1049,3 +1049,7 @@ lsblk -A -b -O -J
     }
   ]
 }
+
+# Know lifetime_write_kbytes (only for ext4 filesystem):
+cat /sys/fs/ext4/nvme0n1p1/lifetime_write_kbytes
+cat /sys/fs/ext4/{$partition}/lifetime_write_kbytes

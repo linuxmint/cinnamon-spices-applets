@@ -1,3 +1,20 @@
+### v3.14.0~20261128
+  * Improves checkDependencies.js script.
+  * Uses Cinnamon.find_program_in_path() when exists.
+  * Prevents you from listening to the same station twice at the same time.
+
+### v3.13.3~20261122
+  * Fixes errors concerning programs not found.
+  * Fixes [#9311](https://github.com/linuxmint/cinnamon-spices-applets/issues/9311).
+  * Fixes [#9313](https://github.com/linuxmint/cinnamon-spices-applets/issues/9313).
+
+### v3.13.2~20261113
+  * Update checkDependencies.js script.
+
+### v3.13.1~20261112
+  * Improves Dependencies checking.
+  * Ready for Cinnamon 6.8.
+
 ### v3.13.0~20260624
   * For each radio station, users can set the number of seconds during which the sound is muted to skip ads when they start listening to that station.
   * Fixes [#8799](https://github.com/linuxmint/cinnamon-spices-applets/issues/8799).

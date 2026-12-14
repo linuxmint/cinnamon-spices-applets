@@ -114,6 +114,7 @@
       "title": "Panel",
       "keys": [
         "showtrack",
+        "singleline",
         "truncatetext",
         "toolongchars",
         "middleClickAction",
@@ -175,7 +176,8 @@
       "type": "section",
       "title": "Scrolling",
       "keys": [
-        "reverseScrolling"
+        "reverseScrolling",
+        "reverseScrollingTouchpad"
       ]
     },
     "sectionSound1": {
@@ -481,6 +483,12 @@
     "description": "Show song information on the panel",
     "dependency": "playerControl"
   },
+  "singleline": {
+    "type": "switch",
+    "default": false,
+    "description": "Show song information on a single line",
+    "dependency": "playerControl"
+  },
   "truncatetext": {
     "type": "spinbutton",
     "default": 30,
@@ -722,6 +730,12 @@
   "reverseScrolling": {
     "type": "switch",
     "description": "Reverse scrolling effect",
+    "tooltip": "",
+    "default": false
+  },
+  "reverseScrollingTouchpad": {
+    "type": "switch",
+    "description": "Reverse scrolling effect using Touchpad",
     "tooltip": "",
     "default": false
   },

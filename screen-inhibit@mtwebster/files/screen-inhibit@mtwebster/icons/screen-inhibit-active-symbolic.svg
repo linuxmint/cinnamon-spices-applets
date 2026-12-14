@@ -1,12 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-<svg width="16" xmlns="http://www.w3.org/2000/svg" version="1.1" height="16">
- <title>Gnome Symbolic Icon Theme</title>
- <g fill="#bebebe">
-  <path d="m3 4.001 4.5-2e-7v1l-3 3h3v1h-4.5v-1l3-3h-3z"/>
- </g>
- <path d="m8.5 4.002v1h3l-3 3h1.5l3-3v-1h-4.5z" fill="#bebebe"/>
- <path d="m2 0.0019531c-1.0907 0-2 0.9093-2 2v9c0 1.091 0.9093 2 2 2h6v-2h-6v-9h12v6h2v-6c0-1.0908-0.909-2-2-2h-12z" fill="#bebebe"/>
- <path d="m5 14.002c-0.5454 0-1 0.455-1 1v0.5h0.209c0.1787 0.28 0.4394 0.5 0.791 0.5h3v-2h-3z" fill="#bebebe"/>
- <path fill="#ef2929" d="m12.5 9.002a3.5 3.5 0 0 0 -3.5 3.5 3.5 3.5 0 0 0 3.5 3.5 3.5 3.5 0 0 0 3.5 -3.5 3.5 3.5 0 0 0 -3.5 -3.5zm-2.5 3h5v1h-5v-1z" class="error"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <!-- Screen and “Zz” letters: automatically recolored by GTK -->
+  <g fill="#bebebe">
+    <path d="M 3 4.001 H 7.5 V 5.001 L 4.5 8.001 H 7.5 V 9.001 H 3 V 8.001 L 6 5.001 H 3 Z"/>
+    <path d="M 8.5 4.002 V 5.002 H 11.5 L 8.5 8.002 H 10 L 13 5.002 V 4.002 H 8.5 Z"/>
+    <path d="M 2 0.0019531 C 0.9093 0.0019531 0 0.9112531 0 2.0019531 V 11.001953 C 0 12.092953 0.9093 13.001953 2 13.001953 H 8 V 11.001953 H 2 V 2.0019531 H 14 V 8.0019531 H 16 V 2.0019531 C 16 0.9111531 15.091 0.0019531 14 0.0019531 H 2 Z"/>
+    <path d="M 5 14.002 C 4.4546 14.002 4 14.457 4 15.002 V 15.502 H 4.209 C 4.3877 15.782 4.6484 16.002 5 16.002 H 8 V 14.002 H 5 Z"/>
+  </g>
+
+  <!-- Error badge (no entry): retains its semantic red color -->
+  <path class="error" fill="#ef2929" d="M 12.5 9.002 A 3.5 3.5 0 0 0 9 12.502 A 3.5 3.5 0 0 0 12.5 16.002 A 3.5 3.5 0 0 0 16 12.502 A 3.5 3.5 0 0 0 12.5 9.002 Z M 10 12.002 H 15 V 13.002 H 10 V 12.002 Z"/>
 </svg>

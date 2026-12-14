@@ -46,7 +46,6 @@ export class UIBar {
 	constructor(app: WeatherApplet) {
 		this.app = app;
 		this.actor = new BoxLayout({ vertical: false, style_class: STYLE_BAR });
-		(this.actor.get_layout_manager() as imports.gi.Clutter.BoxLayout).set_homogeneous(true);
 	}
 
 	public SwitchButtonToShow(): void {
@@ -182,8 +181,9 @@ export class UIBar {
 			this.HideHourlyToggle();
 		}
 
-		this.providerCreditButton = new WeatherButton({ label: _(ELLIPSIS), reactive: true });
-		this.providerCreditButton.actor.connect(SIGNAL_CLICKED, () => OpenUrl(this.providerCreditButton!));
+		const providerCreditButton = new WeatherButton({ label: _(ELLIPSIS), reactive: true });
+		this.providerCreditButton = providerCreditButton;
+		providerCreditButton.actor.connect(SIGNAL_CLICKED, () => OpenUrl(providerCreditButton));
 
 		const statusStyle = `font-size: ${config.CurrentFontSize + 6}px;`;
 
@@ -212,16 +212,18 @@ export class UIBar {
 		statusSlot.add_child(this.refreshProgress);
 		statusSlot.add_child(this.refreshError);
 
-		const rightBox = new BoxLayout({ vertical: false, y_align: Align.MIDDLE });
-		rightBox.add_actor(this.providerCreditButton.actor);
-		rightBox.add_actor(statusSlot);
-
-		this.actor.add(rightBox, {
+		this.actor.add(this.providerCreditButton.actor, {
 			x_fill: false,
 			x_align: Align.END,
 			y_align: Align.MIDDLE,
 			y_fill: false,
 			expand: true
+		});
+		this.actor.add(statusSlot, {
+			x_fill: false,
+			x_align: Align.END,
+			y_align: Align.MIDDLE,
+			y_fill: false,
 		});
 	}
 

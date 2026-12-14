@@ -1,13 +1,14 @@
-# SOME DESCRIPTIVE TITLE.
+# VPN SENTINEL
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# claudiux, 2023
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-30 21:56+0200\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-13 00:35+0100\n"
 "PO-Revision-Date: 2023-06-01 17:35+0800\n"
 "Last-Translator: Slinet6056 <slinet6056@gmail.com>\n"
 "Language-Team: \n"
@@ -18,140 +19,140 @@ msgstr ""
 "X-Generator: Poedit 3.3.1\n"
 
 #. metadata.json->name
-#: applet.js:56
+#. applet.js:77
 msgid "VPN Sentinel"
 msgstr "VPN Sentinel"
 
-#: applet.js:68
+#. applet.js:92
 msgid "Timestamp"
 msgstr "时间戳"
 
-#: applet.js:69
+#. applet.js:93
 msgid "Date and Time"
 msgstr "日期和时间"
 
-#: applet.js:70
+#. applet.js:94
 msgid "Message"
 msgstr "信息"
 
-#: applet.js:229
+#. applet.js:248
 msgid "VPN-Sentinel has just started."
 msgstr "VPN-Sentinel 已启动。"
 
-#: applet.js:233
+#. applet.js:252
 #, javascript-format
 msgid "Connected to VPN: %s"
 msgstr "已连接到 VPN：%s"
 
-#: applet.js:235
+#. applet.js:254
 #, javascript-format
 msgid "Connected to WIREGUARD: %s"
 msgstr "已连接到 WIREGUARD：%s"
 
-#: applet.js:237
+#. applet.js:256
 #, javascript-format
 msgid "Connected to: %s"
 msgstr "已链接到：%s"
 
-#: applet.js:589
+#. applet.js:590
 #, javascript-format
 msgid "%s has just been launched."
 msgstr "%s 已启动。"
 
-#: applet.js:645
+#. applet.js:617 applet.js:624
 #, javascript-format
 msgid "%s has just been stopped."
 msgstr "%s 已停止。"
 
-#: applet.js:667
+#. applet.js:646
 #, javascript-format
 msgid "%s stopped because the VPN link is idle."
 msgstr "%s 停止，因为 VPN 链接空闲。"
 
-#: applet.js:759
+#. applet.js:732
 #, javascript-format
 msgid "Connection lost. Attempt to reconnect to: %s"
 msgstr "连接丢失，尝试重新连接到：%s"
 
-#: applet.js:769
+#. applet.js:741
 msgid "Connection to: "
 msgstr "连接到："
 
-#: applet.js:776
+#. applet.js:747
 msgid "Connected to: "
 msgstr "已连接到："
 
-#: applet.js:790
+#. applet.js:760
 msgid "Disconnected from: "
 msgstr "断开连接："
 
-#: applet.js:808
+#. applet.js:776
 msgid "Switching to: "
 msgstr "切换到："
 
-#: applet.js:865 applet.js:890 applet.js:949 applet.js:963
+#. applet.js:833 applet.js:858 applet.js:914 applet.js:927
 msgid "(None)"
 msgstr "(无)"
 
-#: applet.js:1058
+#. applet.js:1018
 msgid "ENABLED"
 msgstr "已启用"
 
-#: applet.js:1058
+#. applet.js:1018
 msgid "DISABLED"
 msgstr "已禁用"
 
-#: applet.js:1058
+#. applet.js:1018
 msgid "TRANSIENT"
 msgstr "间断"
 
-#: applet.js:1076
+#. applet.js:1036
 msgid "Other active VPN links (select to disable):"
 msgstr "其他活动的 VPN 链接 (选择以禁用)："
 
-#: applet.js:1093
+#. applet.js:1053
 msgid "Connections"
 msgstr "连接"
 
-#: applet.js:1119
+#. applet.js:1079
 msgid "Connect to VPN as soon as this applet starts."
 msgstr "在小程序启动后立即连接到 VPN。"
 
 #. settings-schema.json->reconnect->description
-#: applet.js:1127
+#. applet.js:1087
 msgid "Try to reconnect to VPN when it shuts down incidentally."
 msgstr "意外关闭时尝试重新连接到 VPN。"
 
-#: applet.js:1136
+#. applet.js:1096
 msgid "VPN Policy"
 msgstr "VPN 策略"
 
 #. settings-schema.json->InternetPolicy->title
-#: applet.js:1143
+#. applet.js:1103
 msgid "Internet Apps Manager"
 msgstr "网络应用程序管理器"
 
-#: applet.js:1151
+#. applet.js:1111
 msgid "Open Activity Logs"
 msgstr "打开活动日志"
 
-#: applet.js:1160
+#. applet.js:1120
 msgid "Reload Country Flag"
 msgstr "重新加载国旗"
 
-#: applet.js:1162
+#. applet.js:1122
 msgid "Confirm this Country Flag"
 msgstr "确认此国旗"
 
-#: applet.js:1178
+#. applet.js:1133
 msgid "Network Settings"
 msgstr "网络设置"
 
-#: applet.js:1182
+#. applet.js:1137
 msgid "Network Connections"
 msgstr "网络连接"
 
-#: applet.js:1201
+#. applet.js:1156
 #, javascript-format
 msgid ""
 "VPN: %s\n"
@@ -162,7 +163,7 @@ msgstr ""
 " 设备：%s\n"
 " 自从：%s"
 
-#: applet.js:1207
+#. applet.js:1162
 #, javascript-format
 msgid ""
 "WIREGUARD: %s\n"
@@ -173,71 +174,76 @@ msgstr ""
 " 设备：%s\n"
 " 自从：%s"
 
-#: applet.js:1214
+#. applet.js:1169
 msgid "Disconnected"
 msgstr "已断开"
 
-#: applet.js:1216
+#. applet.js:1171
 msgid "Transient"
 msgstr "间断"
 
-#: applet.js:1218
+#. applet.js:1173
 msgid "Deactivated"
 msgstr "已停用"
 
-#: applet.js:1348
+#. applet.js:1300
 msgid "VPN-Sentinel re-loading requested."
 msgstr "需要重新加载 VPN-Sentinel。"
 
-#: applet.js:1361
+#. applet.js:1313
 msgid "VPN-Sentinel was stopped."
 msgstr "VPN-Sentinel 已停止。"
 
-#: applet.js:1365
+#. applet.js:1317
 #, javascript-format
 msgid "Still connected to VPN: %s"
 msgstr "仍然连接到 VPN：%s"
 
-#: applet.js:1367
+#. applet.js:1319
 #, javascript-format
 msgid "Still connected to WIREGUARD: %s"
 msgstr "仍然连接到 WIREGUARD：%s"
 
-#: applet.js:1369
+#. applet.js:1321
 #, javascript-format
 msgid "Still connected to: %s"
 msgstr "仍然连接到：%s"
 
-#: applet.js:1372
+#. applet.js:1324
 msgid "No VPN/WIREGUARD link."
 msgstr "没有 VPN/WIREGUARD 链接。"
 
-#: applet.js:1374
+#. applet.js:1326
 msgid "VPN/WIREGUARD Status: Transient."
 msgstr "VPN/WIREGUARD 状态：间断"
 
-#: lib/checkDependencies.js:267
+#. lib/checkDependencies.js:426
 #, javascript-format
 msgid "The applet %s is fully functional."
 msgstr "小程序 %s 功能齐全。"
 
-#: lib/checkDependencies.js:268
+#. lib/checkDependencies.js:427
 msgid "All dependencies are installed"
 msgstr "所有的依赖项都已安装"
 
-#: lib/checkDependencies.js:293
+#. lib/checkDependencies.js:457
 msgid ""
 "You appear to be missing some of the programs required for this applet to "
 "have all its features."
 msgstr "您似乎缺少一些这个小程序所需要的组件，导致其有些功能不可用。"
 
-#: lib/checkDependencies.js:294
+#. lib/checkDependencies.js:458
 msgid "Please execute, in the just opened terminal, the commands:"
 msgstr "请在刚刚打开的终端中，执行命令："
 
-#: lib/checkDependencies.js:295
+#. lib/checkDependencies.js:459
 msgid "Some dependencies are not installed!"
 msgstr "部分依赖项没有安装！"
+
+#. lib/util.js:244
+#, javascript-format
+msgid "Execution of '%s' failed:"
+msgstr ""
 
 #. metadata.json->description
 msgid ""
@@ -324,6 +330,10 @@ msgstr "不显示国旗，但保留其位置"
 #. settings-schema.json->labelWhenVPNisOff->options
 msgid "Show my Country's Flag"
 msgstr "展示我的国家的旗帜"
+
+#. settings-schema.json->labelWhenVPNisOff->tooltip
+msgid "(While VPN is OFF or in TRANSIENT mode)"
+msgstr ""
 
 #. settings-schema.json->useSoundAlert->description
 msgid "Emit an audible alert when VPN shuts down incidentally"
@@ -563,3 +573,7 @@ msgstr "仅 VPN"
 #. settings-schema.json->buttonPopulateClientsList->description
 msgid "Add all Menu/Internet applications"
 msgstr "添加所有菜单-互联网中的应用程序"
+
+#. scripts/watch-log2.sh:33
+msgid "-d"
+msgstr ""

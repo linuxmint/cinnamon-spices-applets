@@ -2528,6 +2528,9 @@ let configs;
 const initConfig = () => {
     configs = createConfig();
 };
+const destroyConfig = () => {
+    configs === null || configs === void 0 ? void 0 : configs.finalize();
+};
 const createConfig = () => {
     // all settings are saved to this object
     const settingsObject = {};
@@ -2564,7 +2567,7 @@ const createConfig = () => {
     appletSettings.bind('keep-volume-between-sessions', 'keepVolume');
     appletSettings.bind('initial-volume', 'customInitVolume');
     appletSettings.bind('last-volume', 'lastVolume');
-    appletSettings.bind('tree', 'userStations', (newVal) => {
+    const handleUserStationsChanged = (newVal) => {
         // temporariy solution to fix typo in settings-schema
         // @ts-ignore
         const trimmedStations = newVal.map(val => { var _a; return Object.assign(Object.assign({}, val), { url: ((_a = val.url) === null || _a === void 0 ? void 0 : _a.trim()) || val.ur.trim() }); });
@@ -2572,7 +2575,8 @@ const createConfig = () => {
             return;
         stationsHandler.forEach(changeHandler => changeHandler(trimmedStations));
         previousUserStations = trimmedStations;
-    });
+    };
+    appletSettings.bind('tree', 'userStations', handleUserStationsChanged);
     appletSettings.bind('last-url', 'lastUrl');
     appletSettings.bind('music-download-dir-select', 'musicDownloadDir');
     appletSettings.bind('youtube-download-cli', 'youtubeCli');
@@ -2587,9 +2591,16 @@ const createConfig = () => {
         const initialVolume = keepVolume ? lastVolume : customInitVolume;
         return initialVolume;
     }
+    // Assigning to a bound property only saves the value to the settings file. Cinnamon calls the bind callback only for changes made outside the applet (e.g. in the settings dialog), so the change handlers have to be called manually here.
+    function setUserStations(newStations) {
+        settingsObject.userStations = newStations;
+        handleUserStationsChanged(newStations);
+    }
     return {
         settingsObject,
+        finalize: () => appletSettings.finalize(),
         getInitialVolume,
+        setUserStations,
         addIconTypeChangeHandler: (newIconTypeChangeHandler) => {
             iconTypeChangeHandler.push(newIconTypeChangeHandler);
         },
@@ -2698,6 +2709,11 @@ const initMpvHandler = () => {
     }
     mpvHandler = createMpvHandler();
 };
+const destroyMpvHandler = () => {
+    mpvHandler === null || mpvHandler === void 0 ? void 0 : mpvHandler.deactivateAllListener();
+    mpvHandler === null || mpvHandler === void 0 ? void 0 : mpvHandler.stop();
+    mpvHandler = undefined;
+};
 function createMpvHandler() {
     const { settingsObject, getInitialVolume, addStationsListChangeHandler } = configs;
     /** the lastUrl is used to determine if mpv is initially (i.e. on cinnamon restart) running for radio purposes and not for something else. It is not sufficient to get the url from a dbus interface and check if the url is valid because some streams (such as .pls streams) change their url dynamically. This approach in not 100% foolproof but probably the best possible approach */
@@ -2773,6 +2789,7 @@ function createMpvHandler() {
             mediaProps === null || mediaProps === void 0 ? void 0 : mediaProps.disconnectSignal(mediaPropsListenerId);
         if (seekListenerId)
             mediaServerPlayer === null || mediaServerPlayer === void 0 ? void 0 : mediaServerPlayer.disconnectSignal(seekListenerId);
+        control.close();
     }
     function activateMprisPropsListener() {
         mediaPropsListenerId = mediaProps.connectSignal('PropertiesChanged', (proxy, nameOwner, [interfaceName, props]) => {
@@ -4616,9 +4633,9 @@ const { uiGroup, layoutManager, panelManager, pushModal, popModal } = imports.ui
 const { KEY_Escape } = imports.gi.Clutter;
 const { util_get_transformed_allocation } = imports.gi.Cinnamon;
 const { PanelLoc } = imports.ui.popupMenu;
-const onPopupMenuClosedHandlers = [];
 function createPopupMenu(props) {
     const { launcher } = props;
+    const onPopupMenuClosedHandlers = [];
     const box = new BoxLayout({
         style_class: 'popup-menu-content',
         vertical: true,
@@ -4746,6 +4763,10 @@ function createPopupMenu(props) {
     };
     box.addPopupMenuCloseHandler = addPopupMenuCloseHandler;
     box.toggle = toggle;
+    box.destroyMenu = () => {
+        close();
+        bin.destroy();
+    };
     // TODO: remove close
     box.close = close;
     return box;
@@ -5294,7 +5315,7 @@ const createChannelMenuItem = (props) => {
 const { BoxLayout: ChannelList_BoxLayout } = imports.gi.St;
 function createChannelList() {
     const { getPlaybackStatus, getCurrentChannelName: getCurrentChannel, addChannelChangeHandler, addPlaybackStatusChangeHandler, setUrl } = mpvHandler || {};
-    const { addStationsListChangeHandler, settingsObject } = configs;
+    const { addStationsListChangeHandler, setUserStations, settingsObject } = configs;
     const subMenu = createSubMenu({ text: 'My Stations' });
     const getUserStationNames = () => {
         return settingsObject.userStations.flatMap(station => station.inc ? [station.name] : []);
@@ -5306,8 +5327,8 @@ function createChannelList() {
         return channel.url;
     };
     const handleChannelRemoveClicked = (channelName) => {
-        const previousStations = configs.settingsObject.userStations;
-        configs.settingsObject.userStations = previousStations.filter((cnl) => cnl.name !== channelName);
+        const previousStations = settingsObject.userStations;
+        setUserStations(previousStations.filter((cnl) => cnl.name !== channelName));
     };
     // the channelItems are saved here to the map as well as to the container as on the container only the reduced name are shown. Theoretically it therefore couldn't be differentiated between two long channel names with the same first 30 (or so) characters   
     let channelItems = [];
@@ -5533,6 +5554,10 @@ const createMediaControlToolbar = () => {
 
 const { BoxLayout: RadioPopupMenu_BoxLayout } = imports.gi.St;
 let radioPopupMenu;
+const destroyRadioPopupMenu = () => {
+    radioPopupMenu === null || radioPopupMenu === void 0 ? void 0 : radioPopupMenu.destroyMenu();
+    radioPopupMenu = undefined;
+};
 const initRadioPopupMenu = (props) => {
     if (radioPopupMenu) {
         global.logWarning('radioPopupMenu already initiallized');
@@ -5858,6 +5883,9 @@ const getRadioAppletContainer = (props) => {
     appletContainer = createRadioAppletContainer(props);
     return appletContainer;
 };
+const resetRadioAppletContainer = () => {
+    appletContainer = undefined;
+};
 const createRadioAppletContainer = (props) => {
     let installationInProgress = false;
     const appletContainer = createAppletContainer(Object.assign({ onMiddleClick: handleMiddleClick, onRemoved: handleAppletRemoved, onClick: handleClick, onRightClick: () => {
@@ -5879,9 +5907,14 @@ const createRadioAppletContainer = (props) => {
     radioPopupMenu.connect("notify::visible", () => {
         radioPopupMenu.visible && tooltip.hide();
     });
+    // also runs when a panel is destroyed (e.g. monitor gone during suspend); main() is called again afterwards
     function handleAppletRemoved() {
-        mpvHandler === null || mpvHandler === void 0 ? void 0 : mpvHandler.deactivateAllListener();
-        mpvHandler === null || mpvHandler === void 0 ? void 0 : mpvHandler.stop();
+        contextMenu.destroyMenu();
+        destroyRadioPopupMenu();
+        destroyMpvHandler();
+        destroyConfig();
+        props.onAppletMovedCallbacks.splice(0);
+        resetRadioAppletContainer();
     }
     function handleMiddleClick() {
         const lastUrl = configs.settingsObject.lastUrl;

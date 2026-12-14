@@ -9,7 +9,8 @@ const UUID = "multicore-sys-monitor@ccadeptic23";
 const TAU = Math.PI * 2;
 
 const HOME_DIR = GLib.get_home_dir();
-Gettext.bindtextdomain(UUID, HOME_DIR + "/.local/share/locale");
+const USER_DATA_DIR = GLib.get_user_data_dir();
+Gettext.bindtextdomain(UUID, USER_DATA_DIR + "/locale");
 function _(str) {
     let customTrans = Gettext.dgettext(UUID, str);
     if (customTrans.length > 0 && customTrans !== str)
@@ -149,6 +150,26 @@ var GraphVBars = class GraphVBars {
     }
 
     bgColor = RGBa2rgba(bgColor);
+    if ( providerName == 'CPU' && this.applet.CPU_alertWhenStuckProcess ) {
+      if (this.applet.CPU_stuckMethod != "cpu" && this.applet.procs_blocked > 0) {
+        bgColor = RGBa2rgba(this.applet.CPU_bgColorStuckProcess);
+      }
+      if (this.applet.CPU_stuckMethod != "kernel") {
+        let _now = Date.now();
+        let maxDuration = 1000 * this.applet.CPU_durationStuckProcess;
+        let _unit = this.applet.CPU_unitStuckProcess;
+        if (_unit === "m")
+          maxDuration = 60 * maxDuration;
+        else if (_unit === "h")
+          maxDuration = 3600 * maxDuration;
+        for (let i=0; i<this.applet.CPU_stuckFromDate.length; i++) {
+          if ( _now - this.applet.CPU_stuckFromDate[i] >= maxDuration ) {
+            bgColor = RGBa2rgba(this.applet.CPU_bgColorStuckProcess);
+            break;
+          }
+        }
+      }
+    }
 
     if (typeof colorsList == "object") {
         for (let i=0, len=colorsList.length; i<len; i++)

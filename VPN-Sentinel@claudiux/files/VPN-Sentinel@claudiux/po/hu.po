@@ -1,13 +1,14 @@
-# SOME DESCRIPTIVE TITLE.
+# VPN SENTINEL
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# claudiux, 2023
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-02-03 15:53+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-13 00:35+0100\n"
 "PO-Revision-Date: 2024-02-08 15:02+0100\n"
 "Last-Translator: Vajda Örs <ors0092@gmail.com>\n"
 "Language-Team: \n"
@@ -18,140 +19,140 @@ msgstr ""
 "X-Generator: Poedit 3.0.1\n"
 
 #. metadata.json->name
-#: applet.js:56
+#. applet.js:77
 msgid "VPN Sentinel"
 msgstr "VPN Sentinel"
 
-#: applet.js:71
+#. applet.js:92
 msgid "Timestamp"
 msgstr "Időbélyeg"
 
-#: applet.js:72
+#. applet.js:93
 msgid "Date and Time"
 msgstr "Dátum és idő"
 
-#: applet.js:73
+#. applet.js:94
 msgid "Message"
 msgstr "Üzenet"
 
-#: applet.js:229
+#. applet.js:248
 msgid "VPN-Sentinel has just started."
 msgstr "A VPN-Sentinel elindult."
 
-#: applet.js:233
+#. applet.js:252
 #, javascript-format
 msgid "Connected to VPN: %s"
 msgstr "Kapcsolódva a VPN-hez: %s"
 
-#: applet.js:235
+#. applet.js:254
 #, javascript-format
 msgid "Connected to WIREGUARD: %s"
 msgstr "Kapcsolódva a WIREGUARD-hoz: %s"
 
-#: applet.js:237
+#. applet.js:256
 #, javascript-format
 msgid "Connected to: %s"
 msgstr "Kapcsolódva ehhez: „%s”"
 
-#: applet.js:589
+#. applet.js:590
 #, javascript-format
 msgid "%s has just been launched."
 msgstr "%s el lett indítva."
 
-#: applet.js:645
+#. applet.js:617 applet.js:624
 #, javascript-format
 msgid "%s has just been stopped."
 msgstr "%s le lett állítva."
 
-#: applet.js:668
+#. applet.js:646
 #, javascript-format
 msgid "%s stopped because the VPN link is idle."
 msgstr "A(z) %s leállt, mert a VPN kapcsolat inaktív állapotba került."
 
-#: applet.js:760
+#. applet.js:732
 #, javascript-format
 msgid "Connection lost. Attempt to reconnect to: %s"
 msgstr "A kapcsolat megszakadt. Ismételt csatlakozás: %s"
 
-#: applet.js:770
+#. applet.js:741
 msgid "Connection to: "
 msgstr "Kapcsolódás: "
 
-#: applet.js:777
+#. applet.js:747
 msgid "Connected to: "
 msgstr "Kapcsolódva: "
 
-#: applet.js:791
+#. applet.js:760
 msgid "Disconnected from: "
 msgstr "Kapcsolat bontva: "
 
-#: applet.js:809
+#. applet.js:776
 msgid "Switching to: "
 msgstr "Átváltás: "
 
-#: applet.js:866 applet.js:891 applet.js:950 applet.js:964
+#. applet.js:833 applet.js:858 applet.js:914 applet.js:927
 msgid "(None)"
 msgstr "(Nincs)"
 
-#: applet.js:1059
+#. applet.js:1018
 msgid "ENABLED"
 msgstr "Engedélyezve"
 
-#: applet.js:1059
+#. applet.js:1018
 msgid "DISABLED"
 msgstr "Letiltva"
 
-#: applet.js:1059
+#. applet.js:1018
 msgid "TRANSIENT"
 msgstr "Átváltás"
 
-#: applet.js:1077
+#. applet.js:1036
 msgid "Other active VPN links (select to disable):"
 msgstr "Egyéb aktív VPN-kapcsolatok (válassza ki a letiltáshoz):"
 
-#: applet.js:1094
+#. applet.js:1053
 msgid "Connections"
 msgstr "Kapcsolatok"
 
-#: applet.js:1120
+#. applet.js:1079
 msgid "Connect to VPN as soon as this applet starts."
 msgstr "Kisalkalmazás indulásakor azonnali kapcsolódás a VPN-kiszolgálóhoz."
 
 #. settings-schema.json->reconnect->description
-#: applet.js:1128
+#. applet.js:1087
 msgid "Try to reconnect to VPN when it shuts down incidentally."
 msgstr "Újra kapcsolódás, amikor véletlenül leáll a VPN-kapcsolat."
 
-#: applet.js:1137
+#. applet.js:1096
 msgid "VPN Policy"
 msgstr "VPN házirend"
 
 #. settings-schema.json->InternetPolicy->title
-#: applet.js:1144
+#. applet.js:1103
 msgid "Internet Apps Manager"
 msgstr "Internet-alkamazások kezelője"
 
-#: applet.js:1152
+#. applet.js:1111
 msgid "Open Activity Logs"
 msgstr "Tevékenység napló megnyitása"
 
-#: applet.js:1161
+#. applet.js:1120
 msgid "Reload Country Flag"
 msgstr "Országzászló újratöltése"
 
-#: applet.js:1163
+#. applet.js:1122
 msgid "Confirm this Country Flag"
 msgstr "Országzászló jóváhagyása"
 
-#: applet.js:1179
+#. applet.js:1133
 msgid "Network Settings"
 msgstr "Hálózati beállítások"
 
-#: applet.js:1183
+#. applet.js:1137
 msgid "Network Connections"
 msgstr "Hálózati kapcsolatok"
 
-#: applet.js:1202
+#. applet.js:1156
 #, javascript-format
 msgid ""
 "VPN: %s\n"
@@ -162,7 +163,7 @@ msgstr ""
 " Eyzköz: %s\n"
 " Kapcsolódva: %s"
 
-#: applet.js:1208
+#. applet.js:1162
 #, javascript-format
 msgid ""
 "WIREGUARD: %s\n"
@@ -173,59 +174,59 @@ msgstr ""
 " Eyzköz: %s\n"
 " Kapcsolódva: %s"
 
-#: applet.js:1215
+#. applet.js:1169
 msgid "Disconnected"
 msgstr "Bontva"
 
-#: applet.js:1217
+#. applet.js:1171
 msgid "Transient"
 msgstr "Átváltás"
 
-#: applet.js:1219
+#. applet.js:1173
 msgid "Deactivated"
 msgstr "Kikapcsolva"
 
-#: applet.js:1349
+#. applet.js:1300
 msgid "VPN-Sentinel re-loading requested."
 msgstr "VPN-Sentinel kisalkalmazás újratöltését kezdeményezték."
 
-#: applet.js:1362
+#. applet.js:1313
 msgid "VPN-Sentinel was stopped."
 msgstr "VPN-Sentinel leállt."
 
-#: applet.js:1366
+#. applet.js:1317
 #, javascript-format
 msgid "Still connected to VPN: %s"
 msgstr "Továbbra is kapcsolódott a VPN-kapcsolattal: „%s”"
 
-#: applet.js:1368
+#. applet.js:1319
 #, javascript-format
 msgid "Still connected to WIREGUARD: %s"
 msgstr "Továbbra is kapcsolódott a WIREGUARD-kapcsolattal: „%s”"
 
-#: applet.js:1370
+#. applet.js:1321
 #, javascript-format
 msgid "Still connected to: %s"
 msgstr "Továbbra is kapcsolódott ehhez: „%s”"
 
-#: applet.js:1373
+#. applet.js:1324
 msgid "No VPN/WIREGUARD link."
 msgstr "Nincs VPN/WIREGUARD kapcsolat."
 
-#: applet.js:1375
+#. applet.js:1326
 msgid "VPN/WIREGUARD Status: Transient."
 msgstr "VPN/WIREGUARD állapot: Átmeneti."
 
-#: lib/checkDependencies.js:292
+#. lib/checkDependencies.js:426
 #, javascript-format
 msgid "The applet %s is fully functional."
 msgstr "A kisalkalmazás (%s) teljesen működőképes."
 
-#: lib/checkDependencies.js:293
+#. lib/checkDependencies.js:427
 msgid "All dependencies are installed"
 msgstr "Minden függőség telepítve van"
 
-#: lib/checkDependencies.js:321
+#. lib/checkDependencies.js:457
 msgid ""
 "You appear to be missing some of the programs required for this applet to "
 "have all its features."
@@ -233,16 +234,16 @@ msgstr ""
 "Úgy tűnik, hogy hiányzik néhány program, amely szükséges ahhoz, hogy a "
 "kisalkalmazás minden funkcióval rendelkezzen."
 
-#: lib/checkDependencies.js:322
+#. lib/checkDependencies.js:458
 msgid "Please execute, in the just opened terminal, the commands:"
 msgstr ""
 "Kérjük, a most megnyitott terminálban hajtsa végre a következő parancsokat:"
 
-#: lib/checkDependencies.js:323
+#. lib/checkDependencies.js:459
 msgid "Some dependencies are not installed!"
 msgstr "Néhány függőség nincs telepítve!"
 
-#: lib/util.js:245
+#. lib/util.js:244
 #, javascript-format
 msgid "Execution of '%s' failed:"
 msgstr "A '%s' végrehajtása sikertelen:"
@@ -593,3 +594,7 @@ msgstr "Csak VPN"
 #. settings-schema.json->buttonPopulateClientsList->description
 msgid "Add all Menu/Internet applications"
 msgstr "Az összes Menü → Internet alkalmazás hozzáadása"
+
+#. scripts/watch-log2.sh:33
+msgid "-d"
+msgstr ""
