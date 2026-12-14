@@ -11,6 +11,7 @@ const {paths} = require('./store');
 const {PagedGrid, metrics} = require('./grid');
 const {BlurredWallpaper} = require('./background');
 const {ContextMenu, appEntries} = require('./menu');
+const {WindowResults, activateWindow} = require('./windows');
 
 const {EASE_OUT_QUAD, EASE_OUT_CUBIC, EASE_IN_QUAD} = Clutter.AnimationMode;
 const LAYOUT_PAGE = 4;         // the place of "Layout and backup" among the settings pages
@@ -42,8 +43,8 @@ var Overlay = class Overlay {
     constructor(model, config, actions) {
         this.model = model;
         this.actions = actions;
-        // displayMode, showPanels, screen, columns, rows, windowColumns, windowRows, windowSize, scrollDirection, iconScale,
-        // hideNames, dim, blur, animationTime, returnHome, closeOnEmpty
+        // displayMode, showPanels, screen, columns, rows, windowColumns, windowRows, windowSize, scrollDirection,
+        // folderScroll, iconScale, searchWindows, hideNames, dim, blur, animationTime, returnHome, closeOnEmpty
         this.config = config;
         this.isOpen = false;
         this.wallpaper = new BlurredWallpaper();
@@ -206,6 +207,13 @@ var Overlay = class Overlay {
         dots.set_position(0, m.top + this.grid.height + Math.round(height * 0.012));
         this.gridLayer.add_actor(dots);
 
+        this.rows = rows;
+        this.windows = new WindowResults(window => {
+            this.close(); // first, so the keyboard is free for the window
+            activateWindow(window);
+        });
+        this.gridLayer.add_actor(this.windows.actor);
+
         this.empty = new St.Label({text: _('No results'), style_class: 'cinnapad-empty', width, visible: false});
         this.empty.set_position(0, Math.round(height * 0.45));
         this.gridLayer.add_actor(this.empty);
@@ -255,9 +263,36 @@ var Overlay = class Overlay {
         if (!this.grid)
             return;
         const text = this.searchText();
-        const items = text ? this.model.search(text) : this.model.items();
+        const found = this.windows.find(this.config.searchWindows ? text : '', this.model);
+        const items = text ? this.model.search(text, !found) : this.model.items();
+        // the apps leave room for at least one row of windows
+        const m = this.metrics, room = found ? Math.ceil(this.windows.minHeight() / m.cellH) : 0;
+        this.grid.setRows(Math.max(1, this.rows - room));
         this.grid.setItems(items, animate);
-        this.empty.visible = !items.length;
+        const used = Math.min(this.grid.rows, Math.ceil(items.length / this.grid.columns)) * m.cellH;
+        const margin = this.grid.side + Math.round((m.cellW - m.icon) / 2); // in line with the icons
+        this.windows.show(margin, m.top + used, this.frame.width - margin * 2, this.rows * m.cellH - used);
+        this.empty.visible = !items.length && !found;
+    }
+
+    // With the arrow keys or Tab, from the apps to the open windows below them and back.
+    _moveSelection(grid, dx, dy, isTab) {
+        const {windows} = this;
+        if (windows.selected >= 0) {
+            if (!windows.moveSelection(dx, dy) && grid.order.length) {
+                windows.select(-1);
+                const last = Math.min(grid.order.length, (grid.page + 1) * grid.perPage) - 1;
+                grid.select(grid.order.includes(this._leftTile) ? this._leftTile : grid.order[last]);
+            }
+            return;
+        }
+        const before = grid.selected;
+        grid.moveSelection(dx, dy);
+        if (windows.cards.length && grid.selected === before && (dy > 0 || (isTab && dx > 0))) {
+            this._leftTile = before;
+            grid.select(null);
+            windows.select(0);
+        }
     }
 
     // Called when an app was opened, which can change the order.
@@ -531,6 +566,7 @@ var Overlay = class Overlay {
         this._searching = searching;
         this.refresh(false);
         this.grid.select(searching ? this.grid.order[0] : null);
+        this.windows.select(this.windows.cards.length && !this.grid.order.length ? 0 : -1);
     }
 
     // ---- keyboard, wheel, clicks on empty space ----
@@ -572,23 +608,26 @@ var Overlay = class Overlay {
             return Clutter.EVENT_STOP;
         case Clutter.KEY_Return:
         case Clutter.KEY_KP_Enter:
-            if (grid.selected)
+            if (this.windows.selected >= 0)
+                this.windows.activateSelected();
+            else if (grid.selected)
                 this._activate(grid.selected);
             return Clutter.EVENT_STOP;
         case Clutter.KEY_Page_Up:
         case Clutter.KEY_Page_Down:
+            this.windows.select(-1);
             grid.select(null);
-            grid.goTo(grid.page + (symbol === Clutter.KEY_Page_Up ? -1 : 1) * (this.vertical ? grid.rows : 1), true);
+            grid.goTo(grid.page + (symbol === Clutter.KEY_Page_Up ? -1 : 1) * (grid.vertical ? grid.rows : 1), true);
             return Clutter.EVENT_STOP;
         case Clutter.KEY_F2:
             if (grid.selected)
                 this._rename(grid, grid.selected);
             return Clutter.EVENT_STOP;
         case Clutter.KEY_Tab:
-            grid.moveSelection(1, 0);
+            this._moveSelection(grid, 1, 0, true);
             return Clutter.EVENT_STOP;
         case Clutter.KEY_ISO_Left_Tab:
-            grid.moveSelection(-1, 0);
+            this._moveSelection(grid, -1, 0, true);
             return Clutter.EVENT_STOP;
         }
         const arrow = {
@@ -596,7 +635,7 @@ var Overlay = class Overlay {
             [Clutter.KEY_Up]: [0, -1], [Clutter.KEY_Down]: [0, 1],
         }[symbol];
         if (arrow && !modified) {
-            grid.moveSelection(...arrow);
+            this._moveSelection(grid, ...arrow);
             return Clutter.EVENT_STOP;
         }
         return Clutter.EVENT_PROPAGATE;
@@ -617,7 +656,7 @@ var Overlay = class Overlay {
         }
         const grid = this.folder ? this.folder.grid : this.grid;
         this._endRename(true);
-        if (this.vertical) {
+        if (grid.vertical) {
             grid.select(null);
             if (touchpad) {
                 grid.scrollPixels(delta * TOUCHPAD_SPEED);
@@ -704,7 +743,8 @@ var Overlay = class Overlay {
         const room = this.frame.height - titleH - titleGap - pad * 2 - Math.round(44 * scale);
         const columns = Math.min(7, this.grid.columns, Math.max(4, Math.ceil(Math.sqrt(n * 2))));
         const rows = Math.max(1, Math.min(5, Math.floor(room / m.cellH), Math.ceil(n / columns)));
-        const paged = n > columns * rows, dotsH = paged && !this.vertical ? Math.round(24 * scale) : 0;
+        const vertical = this.config.folderScroll === 'vertical';
+        const paged = n > columns * rows, dotsH = paged && !vertical ? Math.round(24 * scale) : 0;
         const panelW = columns * m.cellW + pad * 2;
         const panelH = rows * m.cellH + pad * 2 + dotsH;
         const layerH = titleH + titleGap + panelH;
@@ -747,7 +787,7 @@ var Overlay = class Overlay {
             x1: left, y1: top + titleH + titleGap, x2: left + panelW, y2: top + layerH,
         }};
         view.grid = new PagedGrid({
-            columns, rows, metrics: m, side: pad, vertical: this.vertical,
+            columns, rows, metrics: m, side: pad, vertical,
             duration: ms => this.duration(ms),
             onPress: (t, event) => this._onTilePress(view.grid, t, event),
             stagePosition: () => [view.rect.x1, view.rect.y1 + pad],

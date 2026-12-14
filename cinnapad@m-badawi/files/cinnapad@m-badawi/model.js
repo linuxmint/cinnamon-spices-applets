@@ -29,7 +29,7 @@ const COMPARE = {
     'usage': (a, b) => total(b, 'count', (x, y) => x + y) - total(a, 'count', (x, y) => x + y) || byName(a, b),
 };
 
-const fold = s => (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase();
+var fold = s => (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase();
 
 const isText = x => typeof x === 'string';
 const isTextList = x => Array.isArray(x) && x.every(isText);
@@ -416,7 +416,8 @@ var Model = class Model {
 
     // ---- search ----
 
-    search(text) {
+    // guess: look for similar names when nothing matches
+    search(text, guess) {
         const query = fold(text).trim();
         const words = query.split(/\s+/);
         const scored = (score) => [...this.apps.values()]
@@ -440,7 +441,7 @@ var Model = class Model {
                 .filter(x => x).join(' ');
             return words.every(w => starts(name, w) || starts(extra, w)) ? 2 : 0;
         });
-        return exact.length || query.length < 3 ? exact : scored(a => {
+        return exact.length || !guess || query.length < 3 ? exact : scored(a => {
             const s = fuzzy(query, fold(a.name));
             return s > 0.6 ? s : 0;
         });

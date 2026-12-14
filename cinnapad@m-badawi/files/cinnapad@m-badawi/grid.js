@@ -180,6 +180,12 @@ var PagedGrid = class PagedGrid {
         }
     }
 
+    setRows(rows) {
+        this.rows = rows;
+        this.perPage = this.columns * rows;
+        this.height = this.actor.height = rows * this.metrics.cellH;
+    }
+
     setItems(items, animate) {
         const old = this.tiles;
         this.tiles = new Map();

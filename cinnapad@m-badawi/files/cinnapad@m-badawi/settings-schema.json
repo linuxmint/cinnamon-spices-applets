@@ -17,6 +17,7 @@
                 "sec-full",
                 "sec-window",
                 "sec-behaviour",
+                "sec-search",
                 "sec-look"
             ]
         },
@@ -92,7 +93,15 @@
                 "sort-reversed",
                 "sort-hint",
                 "folders-first",
-                "scroll-direction"
+                "scroll-direction",
+                "folder-scroll"
+            ]
+        },
+        "sec-search": {
+            "type": "section",
+            "title": "Search",
+            "keys": [
+                "search-windows"
             ]
         },
         "sec-look": {
@@ -364,6 +373,21 @@
             "Sideways, in pages": "horizontal",
             "Up and down": "vertical"
         }
+    },
+    "folder-scroll": {
+        "type": "combobox",
+        "default": "vertical",
+        "description": "Scroll in folders",
+        "options": {
+            "Sideways, in pages": "horizontal",
+            "Up and down": "vertical"
+        }
+    },
+    "search-windows": {
+        "type": "switch",
+        "default": false,
+        "description": "Also find open windows",
+        "tooltip": "Finds windows by their title or app, also when they are minimized or on another workspace."
     },
     "hide-names": {
         "type": "switch",

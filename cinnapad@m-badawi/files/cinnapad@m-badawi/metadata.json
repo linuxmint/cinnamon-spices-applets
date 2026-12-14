@@ -3,7 +3,7 @@
     "name": "CinnaPad",
     "description": "All your apps in one grid, full screen or in a window, with folders, search, drag and drop, sorting and renaming.",
     "max-instances": 1,
-    "version": "1.1",
+    "version": "1.2",
     "author": "m-badawi",
     "cinnamon-version": [
         "5.8",

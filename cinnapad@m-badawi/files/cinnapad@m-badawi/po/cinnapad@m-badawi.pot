@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 20:55+0200\n"
+"POT-Creation-Date: 2026-12-14 23:34+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -174,187 +174,187 @@ msgstr ""
 msgid "Uninstall…"
 msgstr ""
 
-#: model.js:273 overlay.js:945
+#: model.js:273 overlay.js:985
 msgid "New folder"
 msgstr ""
 
-#: overlay.js:209
+#: overlay.js:217
 msgid "No results"
 msgstr ""
 
-#: overlay.js:230
+#: overlay.js:238
 msgid "Search applications"
 msgstr ""
 
-#: overlay.js:891 overlay.js:900 settings_widgets.py:308
+#: overlay.js:931 overlay.js:940 settings_widgets.py:308
 msgid "Open"
 msgstr ""
 
-#: overlay.js:892 overlay.js:901
+#: overlay.js:932 overlay.js:941
 msgid "Rename"
 msgstr ""
 
-#: overlay.js:894
+#: overlay.js:934
 msgid "Ungroup"
 msgstr ""
 
-#: overlay.js:904
+#: overlay.js:944
 #, javascript-format
 msgid "Restore the name “%s”"
 msgstr ""
 
-#: overlay.js:913 overlay.js:918
+#: overlay.js:953 overlay.js:958
 msgid "Clear selection"
 msgstr ""
 
-#: overlay.js:915
+#: overlay.js:955
 #, javascript-format
 msgid "%d app selected"
 msgid_plural "%d apps selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: overlay.js:926
+#: overlay.js:966
 msgid "Move to folder…"
 msgstr ""
 
-#: overlay.js:928
+#: overlay.js:968
 msgid "Move out of folder"
 msgstr ""
 
-#: overlay.js:934
+#: overlay.js:974
 msgid "Hide"
 msgstr ""
 
-#: overlay.js:934 settings_widgets.py:205
+#: overlay.js:974 settings_widgets.py:205
 msgid "Show again"
 msgstr ""
 
 #. settings-schema.json->sort->options
-#: overlay.js:982
+#: overlay.js:1022
 msgid "Custom order"
 msgstr ""
 
 #. settings-schema.json->sort->options
 #. settings-schema.json->organize-by->options
-#: overlay.js:983
+#: overlay.js:1023
 msgid "Name"
 msgstr ""
 
-#: overlay.js:983
+#: overlay.js:1023
 msgid "A to Z"
 msgstr ""
 
-#: overlay.js:983
+#: overlay.js:1023
 msgid "Z to A"
 msgstr ""
 
-#: overlay.js:984
+#: overlay.js:1024
 msgid "Date added"
 msgstr ""
 
-#: overlay.js:984
+#: overlay.js:1024
 msgid "Newest first"
 msgstr ""
 
-#: overlay.js:984
+#: overlay.js:1024
 msgid "Oldest first"
 msgstr ""
 
 #. settings-schema.json->sort->options
 #. settings-schema.json->organize-by->options
-#: overlay.js:985
+#: overlay.js:1025
 msgid "Last opened"
 msgstr ""
 
-#: overlay.js:985
+#: overlay.js:1025
 msgid "Most recent first"
 msgstr ""
 
-#: overlay.js:985
+#: overlay.js:1025
 msgid "Least recent first"
 msgstr ""
 
 #. settings-schema.json->sort->options
 #. settings-schema.json->organize-by->options
-#: overlay.js:986
+#: overlay.js:1026
 msgid "Most used"
 msgstr ""
 
-#: overlay.js:986
+#: overlay.js:1026
 msgid "Most used first"
 msgstr ""
 
-#: overlay.js:986
+#: overlay.js:1026
 msgid "Least used first"
 msgstr ""
 
-#: overlay.js:989
+#: overlay.js:1029
 msgid "Settings"
 msgstr ""
 
-#: overlay.js:990
+#: overlay.js:1030
 msgid "Ctrl+,"
 msgstr ""
 
 #. settings-schema.json->organize-by->description
-#: overlay.js:992
+#: overlay.js:1032
 msgid "Sort by"
 msgstr ""
 
-#: overlay.js:994
+#: overlay.js:1034
 msgid "Display mode"
 msgstr ""
 
 #. settings-schema.json->sec-full->title
 #. settings-schema.json->display-mode->options
-#: overlay.js:995
+#: overlay.js:1035
 msgid "Full screen"
 msgstr ""
 
 #. settings-schema.json->sec-window->title
 #. settings-schema.json->display-mode->options
-#: overlay.js:996
+#: overlay.js:1036
 msgid "Window"
 msgstr ""
 
-#: overlay.js:998
+#: overlay.js:1038
 msgid "Browsing style"
 msgstr ""
 
-#: overlay.js:999
+#: overlay.js:1039
 msgid "Pages"
 msgstr ""
 
 #. settings-schema.json->scroll-direction->description
-#: overlay.js:1000
+#: overlay.js:1040
 msgid "Scroll"
 msgstr ""
 
 #. settings-schema.json->add-button->description
-#: overlay.js:1003
+#: overlay.js:1043
 msgid "Add app…"
 msgstr ""
 
-#: overlay.js:1004
+#: overlay.js:1044
 msgid "Reorganize layout…"
 msgstr ""
 
-#: overlay.js:1006
+#: overlay.js:1046
 msgid "Restart"
 msgstr ""
 
 #. settings-schema.json->page-about->title
 #. settings-schema.json->sec-about->title
-#: overlay.js:1007
+#: overlay.js:1047
 msgid "About"
 msgstr ""
 
-#: overlay.js:1008
+#: overlay.js:1048
 msgid "Quit"
 msgstr ""
 
-#: overlay.js:1008
+#: overlay.js:1048
 msgid "Ctrl+Q"
 msgstr ""
 
@@ -364,6 +364,10 @@ msgstr ""
 
 #: transfer.js:84
 msgid "This file was made by a newer version of CinnaPad."
+msgstr ""
+
+#: windows.js:71
+msgid "Open windows"
 msgstr ""
 
 #: settings_widgets.py:27
@@ -494,6 +498,10 @@ msgstr ""
 
 #. settings-schema.json->sec-behaviour->title
 msgid "Sorting and scrolling"
+msgstr ""
+
+#. settings-schema.json->sec-search->title
+msgid "Search"
 msgstr ""
 
 #. settings-schema.json->sec-look->title
@@ -641,11 +649,27 @@ msgid "When off, folders are sorted together with the apps."
 msgstr ""
 
 #. settings-schema.json->scroll-direction->options
+#. settings-schema.json->folder-scroll->options
 msgid "Sideways, in pages"
 msgstr ""
 
 #. settings-schema.json->scroll-direction->options
+#. settings-schema.json->folder-scroll->options
 msgid "Up and down"
+msgstr ""
+
+#. settings-schema.json->folder-scroll->description
+msgid "Scroll in folders"
+msgstr ""
+
+#. settings-schema.json->search-windows->description
+msgid "Also find open windows"
+msgstr ""
+
+#. settings-schema.json->search-windows->tooltip
+msgid ""
+"Finds windows by their title or app, also when they are minimized or on "
+"another workspace."
 msgstr ""
 
 #. settings-schema.json->hide-names->description

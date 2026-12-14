@@ -25,8 +25,8 @@ const GRID_SETTINGS = ['display-mode', 'show-panels', 'screen', 'columns', 'rows
     'window-rows', 'scroll-direction', 'icon-scale', 'hide-names', 'dim', 'blur'];
 const SORT_SETTINGS = ['sort', 'sort-reversed', 'folders-first', 'hidden-apps', 'search-hidden'];
 // these are only looked at when they're needed
-const PLAIN_SETTINGS = ['animation-time', 'return-home', 'close-on-empty', 'organize-by', 'organize-reversed',
-    'organize-folders', 'organize-inside', 'organize-ungroup'];
+const PLAIN_SETTINGS = ['animation-time', 'folder-scroll', 'search-windows', 'return-home', 'close-on-empty', 'organize-by',
+    'organize-reversed', 'organize-folders', 'organize-inside', 'organize-ungroup'];
 const FINGERS = {'off': [], '3': [3], '4-5': [4, 5], '5': [5]};
 const LOGIN_QUIET = 15; // seconds in which apps that start don't count as opened by the user
 

@@ -8,7 +8,7 @@ For Cinnamon 5.8 and newer (Linux Mint 21.2 and newer).
 
 ## Installing
 
-1. Download `CinnaPad-1.1.zip` from the [latest release](https://github.com/m-badawi/CinnaPad/releases/latest).
+1. Download `CinnaPad-1.2.zip` from the [latest release](https://github.com/m-badawi/CinnaPad/releases/latest).
 2. Unpack it into `~/.local/share/cinnamon/applets/`, so that you get the folder `~/.local/share/cinnamon/applets/cinnapad@m-badawi`.
 3. Open **System Settings → Applets**, select **CinnaPad** and click **+** to add it to your panel.
 
@@ -21,6 +21,10 @@ Click the icon in the panel or the dock, or press **Super+Z**. Start typing to s
 You can also open it from a corner of the screen, or with a pinch on the touchpad. These are off until you turn them on in the settings. The same corner also closes it again: move the pointer out of it and back in.
 
 ![Searching](screenshots/search.png)
+
+Search can also find your open windows by their title or app, and take you to them, also when they're minimized or on another workspace. To use this, turn on **Also find open windows** in the settings, under Grid.
+
+![Open windows in the search results](screenshots/windows.png)
 
 Like the newer macOS, it can also open as a window on your desktop:
 
@@ -63,7 +67,7 @@ Click **⋯** in the search bar and choose **Settings** (or press **Ctrl+,**), o
 
 ### Grid
 
-Full screen or window, up to 15 columns and 15 rows, sorting, scrolling sideways in pages or up and down, icon size, app names, and wallpaper blur and darkness.
+Full screen or window, up to 15 columns and 15 rows, sorting, scrolling sideways in pages or up and down (folders have their own setting), finding open windows, icon size, app names, and wallpaper blur and darkness.
 
 ![Grid settings](screenshots/settings-grid.png)
 
