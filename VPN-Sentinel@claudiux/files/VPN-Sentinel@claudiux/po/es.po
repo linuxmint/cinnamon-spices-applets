@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-13 00:35+0100\n"
-"PO-Revision-Date: 2024-02-04 10:32-0300\n"
+"PO-Revision-Date: 2026-12-14 11:33-0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.10\n"
 
 #. metadata.json->name
 #. applet.js:77
@@ -595,4 +595,4 @@ msgstr "Añadir todas las aplicaciones Menú/Internet"
 
 #. scripts/watch-log2.sh:33
 msgid "-d"
-msgstr ""
+msgstr "-d"
