@@ -763,6 +763,7 @@ class CobiAppButton {
     this.actor = new St.Widget({
       style_class: "grouped-window-list-item-box",
       track_hover: true,
+      clip_to_allocation: true,
       can_focus: true,
       reactive: true,
       layout_manager: new Clutter.FixedLayout()
