@@ -21,6 +21,7 @@ const AppletPath = (function() {
   return m ? m[1] : null;
 })();
 const UUID = AppletPath.split('/').pop();
+const ALERT_NOTIFY_POLLS = 2;  // consecutive alert-level polls before a temp notification fires
 imports.searchPath.unshift(AppletPath);
 
 // Graph colors — edit here to retheme all canvas graphs at once.
@@ -381,6 +382,7 @@ class YasmApplet extends Applet.Applet {
     this._orientation = orientation;
 
     this._instanceId = instanceId;
+    this._alertStreaks = {};  // key → consecutive polls at alert level (see _alertSustained)
     this._rateLimits   = {};  // key → last-fire monotonic ms (see _rateLimit)
     this._launchHandles = new Set();
     this._settings = new Settings.AppletSettings(this, UUID, instanceId);
@@ -407,6 +409,13 @@ class YasmApplet extends Applet.Applet {
   }
 
   _rateLimitReset(key) { this._rateLimits[key] = 0; }
+
+  // Counts consecutive polls with active=true; true once ALERT_NOTIFY_POLLS reached.
+  // Any poll with active=false resets the streak.
+  _alertSustained(key, active) {
+    this._alertStreaks[key] = active ? (this._alertStreaks[key] || 0) + 1 : 0;
+    return this._alertStreaks[key] >= ALERT_NOTIFY_POLLS;
+  }
 
   _getColoredIconSize() {
     // Icons in compact mode are load-bearing (no text alongside), so a
@@ -1131,8 +1140,9 @@ class YasmApplet extends Applet.Applet {
     const tempLevel = data.cpu.packageC >= (this._cpuTempAlert || 85) ? 'alert'
                     : data.cpu.packageC >= (this._cpuTempWarn  || 70) ? 'warn' : 'ok';
     this._applyThreshold(s.tile, tempLevel);
+    const cpuSustained = this._alertSustained('cpuTempAlert', tempLevel === 'alert');
     if (tempLevel === 'alert' && this._cpuTempAlertNotify !== false) {
-      if (this._rateLimit('cpuTempAlert', 30000)) {
+      if (cpuSustained && this._rateLimit('cpuTempAlert', 30000)) {
         try {
           Util.spawn(['notify-send', '-u', 'critical', '-i', 'dialog-warning',
              _("CPU Temperature"), _("CPU temp critical: %d°C").replace('%d', Math.round(data.cpu.packageC))]);
@@ -1228,8 +1238,9 @@ class YasmApplet extends Applet.Applet {
     const gpuTempC = primary.tempC;
     const gpuTempLevel = gpuTempC != null && gpuTempC >= (this._gpuTempAlert || 85) ? 'alert'
                       : gpuTempC != null && gpuTempC >= (this._gpuTempWarn  || 70) ? 'warn' : 'ok';
+    const gpuSustained = this._alertSustained('gpuTempAlert', gpuTempLevel === 'alert');
     if (gpuTempLevel === 'alert' && this._gpuTempAlertNotify !== false) {
-      if (this._rateLimit('gpuTempAlert', 30000)) {
+      if (gpuSustained && this._rateLimit('gpuTempAlert', 30000)) {
         try {
           Util.spawn(['notify-send', '-u', 'critical', '-i', 'dialog-warning',
              _("GPU Temperature"), _("GPU temp critical: %d°C").replace('%d', Math.round(gpuTempC))]);
