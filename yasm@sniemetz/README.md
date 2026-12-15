@@ -83,7 +83,7 @@ The refresh interval (default: **5 seconds**, configurable 3–30 s in settings)
 
 The per-data numbers in the table are **minimums**, not fixed cadences. Each tick checks whether enough time has elapsed since the last read; if the main loop ticks slower than the minimum, the data refreshes at the main-loop cadence. For example, setting refresh-interval to 30 s makes memory refresh every 30 s (not 15 s), and `df` fires on alternate ticks (every 30–60 s depending on timing).
 
-**Trade-off at longer intervals:** CPU %, network, and disk I/O are deltas averaged over the interval window — a 30 s refresh gives blockier sparklines and smooths over momentary spikes. CPU and GPU temperature alerts also fire at most once per tick, so a 30 s refresh means thermal notifications can be delayed up to 30 seconds.
+**Trade-off at longer intervals:** CPU %, network, and disk I/O are deltas averaged over the interval window — a 30 s refresh gives blockier sparklines and smooths over momentary spikes. CPU and GPU temperature notifications only fire after **2 consecutive polls** at or above the alert threshold (a single spike is ignored; a poll below the threshold resets the count), then at most once per 30 s. At the default 5 s interval that is ~5–10 s of sustained heat; at 30 s it is ~30–60 s.
 
 **Why 3 s is the floor:** below that, the applet's own subprocess spawns (nvidia-smi, df) and UI repaints start to show up in the very CPU and I/O metrics it's measuring — the observer affects the observed. **Why 5 s is the default:** compromise between graph precision (short enough to catch meaningful spikes) and overhead (long enough that YASM's own cost is lost in the noise). Push it to 15–30 s on laptops if you want to minimise wakeups and save battery.
 
