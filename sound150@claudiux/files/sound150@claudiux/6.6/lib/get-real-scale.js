@@ -2,11 +2,12 @@
 const Settings = imports.ui.settings;
 const Gio = imports.gi.Gio;
 const Lang = imports.lang;
+const Extension = imports.ui.extension;
 
 const display_config_well_known_name = "org.cinnamon.Muffin.DisplayConfig"
 const display_config_object_path = "/org/cinnamon/Muffin/DisplayConfig"
 
-// xml structure from: 
+// xml structure from:
 // https://sources.debian.org/src/muffin/5.6.4-1/src/org.cinnamon.Muffin.DisplayConfig.xml/
 // or the command:
 // gdbus introspect --session --dest org.cinnamon.Muffin.DisplayConfig --object-path /org/cinnamon/Muffin/DisplayConfig
@@ -72,7 +73,7 @@ function DisplayConfig(initCallback, cancellable) {
 function getRealScale() {
     var _displayProxy = null;
     var display_config_interface = DisplayConfig((obj, err) => {
-        _displayProxy = obj; 
+        _displayProxy = obj;
     }, null);
     let [serial, physical_monitors, logical_monitors, properties] = display_config_interface.GetCurrentState();
     for (let log_mon of logical_monitors) {
@@ -92,6 +93,6 @@ function getRealScale() {
     }
 }
 
-module.exports = {
+if (!Extension.getCurrentExtension) module.exports = {
     getRealScale
 }

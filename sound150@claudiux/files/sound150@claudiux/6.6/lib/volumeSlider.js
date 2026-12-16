@@ -10,8 +10,18 @@ const St = imports.gi.St;
 const Cvc = imports.gi.Cvc;
 const Clutter = imports.gi.Clutter;
 const Signals = imports.signals;
+const Extension = imports.ui.extension;
 
-const { ControlButton } = require("./lib/controlButton");
+function _require(relPath) {
+  if (Extension.getCurrentExtension) {
+    var Me = Extension.getCurrentExtension();
+    return Me.imports[relPath];
+  } else {
+    return require(relPath);
+  }
+}
+
+const { ControlButton } = _require("./lib/controlButton");
 
 const ENABLED_EXTENSIONS_KEY = "enabled-extensions";
 const EXTENSION_UUID = "OSD150@claudiux";
@@ -34,7 +44,7 @@ var IS_OSD150_INSTALLED = () => {
 }
 
 
-class VolumeSlider extends PopupMenu.PopupSliderMenuItem {
+var VolumeSlider = class VolumeSlider extends PopupMenu.PopupSliderMenuItem {
     constructor(applet, stream, tooltip, app_icon) {
         //~ logDebug("VolumeSlider constructor tooltip: "+tooltip);
         const startLevel = (tooltip == _("Microphone")) ? 1 * applet.mic_level.slice(0, -1) : 1 * applet.volume.slice(0, -1);
@@ -428,6 +438,6 @@ class VolumeSlider extends PopupMenu.PopupSliderMenuItem {
 }
 Signals.addSignalMethods(VolumeSlider.prototype);
 
-module.exports = {
+if (!Extension.getCurrentExtension) module.exports = {
     VolumeSlider
 }
