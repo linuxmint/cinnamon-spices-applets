@@ -2025,7 +2025,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             pendingSeparator = any;
         };
         const addEntry = (label, activate, sensitive, iconKey) => {
-            const item = new PopupMenu.PopupMenuItem(label);
+            const item = new PopupMenu.PopupIndicatorMenuItem(label);
             const iconName = appletIcon(iconKey);
             if (iconName) {
                 item._icon.icon_name = iconName;
