@@ -1,0 +1,325 @@
+# ENHANCED NIGHT LIGHT
+# This file is put in the public domain.
+# mfreeman72, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: enhanced-night-light@mfreeman72 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-16 07:14-0800\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. applet.js:110
+msgid "Reload Applet"
+msgstr ""
+
+#. applet.js:445 applet.js:452
+msgid "Could not update location"
+msgstr ""
+
+#. applet.js:459
+msgid "Transition to day"
+msgstr ""
+
+#. applet.js:460
+msgid "Transition to night"
+msgstr ""
+
+#. applet.js:461
+msgid "Night"
+msgstr ""
+
+#. applet.js:462
+msgid "Day"
+msgstr ""
+
+#. applet.js:463 applet.js:837
+msgid "Always"
+msgstr ""
+
+#. settings-schema.json->enabled->description
+#. applet.js:499
+msgid "Enabled"
+msgstr ""
+
+#. applet.js:506 applet.js:538
+msgid "Temp:"
+msgstr ""
+
+#. applet.js:517 applet.js:549
+msgid "Bright:"
+msgstr ""
+
+#. applet.js:525
+msgid "Brightness is not available on this device"
+msgstr ""
+
+#. settings-schema.json->enabledNight->description
+#. applet.js:531
+msgid "Night Enabled"
+msgstr ""
+
+#. settings-schema.json->iconLabel->description
+#. applet.js:579
+msgid "Show Label"
+msgstr ""
+
+#. applet.js:819 applet.js:833
+msgid "Unavailable"
+msgstr ""
+
+#. applet.js:828
+msgid "On"
+msgstr ""
+
+#. applet.js:828
+msgid "Off"
+msgstr ""
+
+#. applet.js:843
+#, javascript-format
+msgid "Day Temperature: %dK"
+msgstr ""
+
+#. applet.js:845
+#, javascript-format
+msgid "Day Brightness: %d%%"
+msgstr ""
+
+#. applet.js:847
+#, javascript-format
+msgid "Night Temperature: %dK"
+msgstr ""
+
+#. applet.js:849
+#, javascript-format
+msgid "Night Brightness: %d%%"
+msgstr ""
+
+#. applet.js:852
+#, javascript-format
+msgid "Temperature: %dK"
+msgstr ""
+
+#. applet.js:854
+#, javascript-format
+msgid "Brightness: %d%%"
+msgstr ""
+
+#. metadata.json->name
+msgid "Enhanced Night Light"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Control Cinnamon's built-in Night Light with a QRedshift-style interface."
+msgstr ""
+
+#. settings-schema.json->panel-options->title
+msgid "Settings"
+msgstr ""
+
+#. settings-schema.json->panel-location->title
+msgid "Location"
+msgstr ""
+
+#. settings-schema.json->panel-shortcuts->title
+msgid "Shortcuts"
+msgstr ""
+
+#. settings-schema.json->info-section->title
+msgid "Tips"
+msgstr ""
+
+#. settings-schema.json->opt-section->title
+msgid "Options"
+msgstr ""
+
+#. settings-schema.json->day-section->title
+msgid "Day Settings"
+msgstr ""
+
+#. settings-schema.json->night-section->title
+msgid "Night Settings"
+msgstr ""
+
+#. settings-schema.json->keybind-section->title
+msgid "Key Bindings"
+msgstr ""
+
+#. settings-schema.json->location-section->title
+msgid "Location Settings"
+msgstr ""
+
+#. settings-schema.json->enabled->tooltip
+msgid "Enable Cinnamon Night Light control"
+msgstr ""
+
+#. settings-schema.json->enableAtStartup->description
+msgid "Reactivate Enhanced Night Light as soon as Cinnamon starts up"
+msgstr ""
+
+#. settings-schema.json->enableAtStartup->tooltip
+msgid "Turn the applet on when Cinnamon starts"
+msgstr ""
+
+#. settings-schema.json->autoUpdate->description
+msgid "Auto Update"
+msgstr ""
+
+#. settings-schema.json->autoUpdate->tooltip
+msgid "Continuously adjust color temperature"
+msgstr ""
+
+#. settings-schema.json->autoUpdateInterval->units
+msgid "Seconds"
+msgstr ""
+
+#. settings-schema.json->autoUpdateInterval->description
+msgid "Update interval"
+msgstr ""
+
+#. settings-schema.json->labelScrollAction->description
+msgid "Icon Scroll Action"
+msgstr ""
+
+#. settings-schema.json->labelScrollAction->options
+msgid "Disabled"
+msgstr ""
+
+#. settings-schema.json->labelScrollAction->options
+#. settings-schema.json->keyToggle->description
+msgid "On/Off"
+msgstr ""
+
+#. settings-schema.json->labelScrollAction->options
+#. settings-schema.json->dayTemp->description
+#. settings-schema.json->nightTemp->description
+msgid "Temperature"
+msgstr ""
+
+#. settings-schema.json->labelScrollAction->options
+msgid "Bright"
+msgstr ""
+
+#. settings-schema.json->labelScrollAction->tooltip
+msgid "Action when scroll on applet icon."
+msgstr ""
+
+#. settings-schema.json->symbolicIcon->description
+msgid "Use symbolic icon"
+msgstr ""
+
+#. settings-schema.json->keyBrightnessUp->description
+msgid "Increase brightness level"
+msgstr ""
+
+#. settings-schema.json->keyBrightnessDown->description
+msgid "Decrease brightness level"
+msgstr ""
+
+#. settings-schema.json->keyTempUp->description
+msgid "Increase temperature level"
+msgstr ""
+
+#. settings-schema.json->keyTempDown->description
+msgid "Decrease temperature level"
+msgstr ""
+
+#. settings-schema.json->dayTemp->units
+#. settings-schema.json->nightTemp->units
+msgid "K"
+msgstr ""
+
+#. settings-schema.json->dayBrightness->units
+#. settings-schema.json->nightBrightness->units
+msgid "%"
+msgstr ""
+
+#. settings-schema.json->dayBrightness->description
+#. settings-schema.json->nightBrightness->description
+msgid "Brightness"
+msgstr ""
+
+#. settings-schema.json->smoothTransition->description
+msgid "Smooth transition between day and night"
+msgstr ""
+
+#. settings-schema.json->transitionDuration->units
+msgid "Minutes"
+msgstr ""
+
+#. settings-schema.json->transitionDuration->description
+msgid "Transition Duration"
+msgstr ""
+
+#. settings-schema.json->manualNightTime->description
+msgid "Use Manual Night Time"
+msgstr ""
+
+#. settings-schema.json->nightTimeStart->description
+msgid "Choose Start Time"
+msgstr ""
+
+#. settings-schema.json->nightTimeEnd->description
+msgid "Choose End Time"
+msgstr ""
+
+#. settings-schema.json->locationRemote->description
+msgid "Remote Location"
+msgstr ""
+
+#. settings-schema.json->locationRemote->tooltip
+msgid "Use geolocation-db.com to find your location"
+msgstr ""
+
+#. settings-schema.json->locationUpdate->description
+msgid "Update Location"
+msgstr ""
+
+#. settings-schema.json->locationUpdate->tooltip
+msgid "Get latitude and longitude from geolocation-db.com"
+msgstr ""
+
+#. settings-schema.json->locationLatitude->description
+msgid "Latitude"
+msgstr ""
+
+#. settings-schema.json->locationLongitude->description
+msgid "Longitude"
+msgstr ""
+
+#. settings-schema.json->aboutLocation->description
+msgid ""
+"Uses https://geolocation-db.com/ when Remote Location is enabled.\n"
+"Coordinates are also used for automatic sunrise and sunset times."
+msgstr ""
+
+#. settings-schema.json->textTips->description
+msgid ""
+"* Right-click the sliders to reset the default (neutral) value.\n"
+"* Brightness uses Cinnamon's screen brightness and is shown only when the "
+"device has a controllable backlight."
+msgstr ""
+
+#. settings-schema.json->textNightLight->description
+msgid ""
+"This applet controls Cinnamon's built-in Night Light. The applet uses Night "
+"Light's always-on mode to emulate day and night temperatures and smooth "
+"transitions."
+msgstr ""
+
+#. settings-schema.json->textInfo->description
+msgid ""
+"Enhanced Night Light is a fork of QRedshift by Raphael Quintão (2019), "
+"licensed under the Apache License 2.0. It controls Cinnamon Night Light "
+"instead of Redshift."
+msgstr ""

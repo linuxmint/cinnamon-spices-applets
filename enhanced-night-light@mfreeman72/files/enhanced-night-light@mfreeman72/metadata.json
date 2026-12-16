@@ -1,0 +1,12 @@
+{
+    "uuid": "enhanced-night-light@mfreeman72",
+    "name": "Enhanced Night Light",
+    "version": "1.0.0",
+    "description": "Control Cinnamon's built-in Night Light with a QRedshift-style interface.",
+    "multiversion": true,
+    "max-instances": 1,
+    "cinnamon-version": [
+        "6.4",
+        "6.6"
+    ]
+}
