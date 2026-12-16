@@ -69,7 +69,7 @@ function themeIconName(names) {
 
         let usable = false;
         try {
-            usable = iconTheme !== null && iconTheme.has_icon(name);
+            usable = iconTheme !== null && iconTheme.lookup_icon(name, 16, 0) !== null;
         } catch (e) {
             usable = false;
         }

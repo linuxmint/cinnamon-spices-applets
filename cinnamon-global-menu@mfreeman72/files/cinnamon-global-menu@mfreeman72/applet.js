@@ -21,21 +21,38 @@ const Main = imports.ui.main;
 const Meta = imports.gi.Meta;
 const PopupMenu = imports.ui.popupMenu;
 const Settings = imports.ui.settings;
+const DocInfo = imports.misc.docInfo;
+const Extension = imports.ui.extension;
 const St = imports.gi.St;
 const Util = imports.misc.util;
-
-const { MenuClient } = require('./dbusmenu');
-const { GtkMenuClient } = require('./gtkmenu');
 
 const UUID = 'cinnamon-global-menu@mfreeman72';
 const Gettext = imports.gettext;
 
-Gettext.bindtextdomain(UUID, GLib.get_home_dir() + '/.local/share/locale');
+Gettext.bindtextdomain(UUID, GLib.get_user_data_dir() + '/locale');
 
 function _(text) {
     return Gettext.dgettext(UUID, text);
 }
-const { Registrar } = require('./registrar');
+
+// Cinnamon 6.8 loads xlet modules through getCurrentExtension().imports.
+// Older Cinnamon versions load them through the xlet loader's old module
+// function; keep both paths so the applet works on each supported release.
+const currentExtension = typeof Extension.getCurrentExtension === 'function'
+    ? Extension.getCurrentExtension() : null;
+const legacyLoader = typeof require === 'function' ? require : null;
+
+function localModule(path) {
+    if (currentExtension && currentExtension.imports)
+        return currentExtension.imports[path.replace(/^\.\//, '')];
+    if (!legacyLoader)
+        throw new Error(`Global Menu: cannot load ${path}`);
+    return legacyLoader(path);
+}
+
+const { MenuClient } = localModule('./dbusmenu');
+const { GtkMenuClient } = localModule('./gtkmenu');
+const { Registrar } = localModule('./registrar');
 
 // How long to coalesce menu tree changes before touching the panel.
 const UPDATE_DELAY_MS = 30;
@@ -190,6 +207,31 @@ function cleanLabel(label) {
  */
 function menuText(label) {
     return cleanLabel(label).replace(/\s*(…|\.\.\.)\s*$/, '').trim();
+}
+
+/**
+ * menuTitle / menuKey:
+ * The panel builds File, Edit, View, Help and Options menus itself from a
+ * hamburger menu.  They show in the user's language, while the English name
+ * stays the key the panel orders and matches its menus by.
+ */
+function menuTitle(label) {
+    switch ((label || '').toLowerCase()) {
+    case 'file': return _('File');
+    case 'edit': return _('Edit');
+    case 'view': return _('View');
+    case 'help': return _('Help');
+    case 'options': return _('Options');
+    default: return label;
+    }
+}
+
+function menuKey(item) {
+    if (!item)
+        return '';
+    if (item.__menuKey)
+        return item.__menuKey;
+    return cleanLabel(item.label || '').trim().toLowerCase();
 }
 
 // Keys GTK names in full get the short name a menu uses, so a row stays narrow:
@@ -557,7 +599,7 @@ function fallbackIconName(label) {
             if (!fallbackIconCache.has(name)) {
                 let usable = false;
                 try {
-                    usable = Gtk.IconTheme.get_default().has_icon(name);
+                    usable = Gtk.IconTheme.get_default().lookup_icon(name, 16, 0) !== null;
                 } catch (e) {
                     usable = false;
                 }
@@ -960,6 +1002,50 @@ function writeTextFile(path, text) {
 }
 
 /**
+ * findProgramInPath:
+ * Find an executable on PATH without blocking the panel.
+ *
+ * Cinnamon 6.8 has Cinnamon.find_program_in_path(); older versions check PATH
+ * with asynchronous Gio file queries.
+ */
+function findProgramInPath(program, callback) {
+    if (typeof Cinnamon.find_program_in_path === 'function') {
+        Cinnamon.find_program_in_path(program, path => callback(path || null));
+        return;
+    }
+
+    const dirs = (GLib.getenv('PATH') || '').split(':');
+    let index = 0;
+
+    const next = () => {
+        if (index >= dirs.length) {
+            callback(null);
+            return;
+        }
+
+        const candidate = GLib.build_filenamev([dirs[index++] || '.', program]);
+        Gio.File.new_for_path(candidate).query_info_async(
+            Gio.FILE_ATTRIBUTE_STANDARD_TYPE + ',' + Gio.FILE_ATTRIBUTE_ACCESS_CAN_EXECUTE,
+            Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null,
+            (file, res) => {
+                let usable = false;
+                try {
+                    const info = file.query_info_finish(res);
+                    usable = info.get_file_type() !== Gio.FileType.DIRECTORY
+                        && info.get_attribute_boolean(Gio.FILE_ATTRIBUTE_ACCESS_CAN_EXECUTE);
+                } catch (e) {
+                    usable = false;
+                }
+                if (usable)
+                    callback(candidate);
+                else
+                    next();
+            });
+    };
+    next();
+}
+
+/**
  * GlobalMenuPopup:
  * A menu of the menu bar.
  *
@@ -1202,6 +1288,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._recentAppsSaveId = 0;
         this._recentManager = null;
         this._privacySettings = null;
+        this._programPaths = new Map(); // program name -> path found on PATH
         this._appNames = new Map();   // window id -> application name
         this._desktopNames = new Map(); // window class -> name from its desktop file
         this._updateId = 0;
@@ -1246,6 +1333,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         this._buildUI();
         this._syncButtonsReactive();
+        this._warmProgramPaths();
 
         this._focusId = global.display.connect('notify::focus-window', () => this._onFocusChanged());
         this._editModeId = global.settings.connect('changed::panel-edit-mode',
@@ -2017,7 +2105,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             const locations = [];
 
             for (const info of this._recentInfos()) {
-                const uri = info.get_uri() || '';
+                const uri = info.uri || '';
                 const scheme = uri.split(':', 1)[0].toLowerCase();
 
                 if (scheme === 'file') {
@@ -2031,13 +2119,17 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
             if (documents.length)
                 header(_('Recent Files'));
-            for (const info of documents)
-                add(this._recentLabel(info), () => this._openUri(info.get_uri()));
+            for (const info of documents) {
+                const uri = info.uri || '';
+                add(this._recentLabel(info), () => this._openUri(uri));
+            }
 
             if (locations.length) {
                 header(_('Recent Network Locations'));
-                for (const info of locations)
-                    add(this._recentLabel(info), () => this._openUri(info.get_uri()));
+                for (const info of locations) {
+                    const uri = info.uri || '';
+                    add(this._recentLabel(info), () => this._openUri(uri));
+                }
             }
         }
 
@@ -2051,33 +2143,16 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     _recentInfos() {
         try {
             if (!this._recentManager)
-                this._recentManager = Gtk.RecentManager.get_default();
+                this._recentManager = DocInfo.getDocManager();
 
-            return (this._recentManager.get_items() || [])
-                .slice()
-                .sort((a, b) => this._recentTime(b) - this._recentTime(a));
+            return (this._recentManager._infosByTimestamp || []).slice();
         } catch (e) {
             return [];
         }
     }
 
-    _recentTime(info) {
-        try {
-            const modified = info.get_modified();
-            if (modified && typeof modified.to_unix === 'function')
-                return modified.to_unix();
-            return Number(modified) || 0;
-        } catch (e) {
-            return 0;
-        }
-    }
-
     _recentLabel(info) {
-        try {
-            return info.get_display_name() || info.get_uri();
-        } catch (e) {
-            return '';
-        }
+        return info.name || info.uri || '';
     }
 
     _rememberRecents() {
@@ -2117,8 +2192,11 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return () => this._launchAppInfo(info);
 
         // Ubuntu's Settings has the same page behind "About".
-        if (GLib.find_program_in_path('gnome-control-center'))
-            return () => this._spawn(['gnome-control-center', 'info-overview']);
+        if (this._programPaths.get('gnome-control-center') !== null)
+            return () => this._findProgram('gnome-control-center', path => {
+                if (path)
+                    this._spawn([path, 'info-overview']);
+            });
 
         return null;
     }
@@ -2134,12 +2212,18 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return;
         }
 
-        for (const command of ['cinnamon-settings', 'gnome-control-center']) {
-            if (GLib.find_program_in_path(command)) {
-                this._spawn([command]);
+        const commands = ['cinnamon-settings', 'gnome-control-center'];
+        const tryNext = index => {
+            if (index >= commands.length)
                 return;
-            }
-        }
+            this._findProgram(commands[index], path => {
+                if (path)
+                    this._spawn([path]);
+                else
+                    tryNext(index + 1);
+            });
+        };
+        tryNext(0);
     }
 
     _launchSoftwareManager() {
@@ -2167,10 +2251,12 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     }
 
     _sleep() {
-        if (GLib.find_program_in_path('systemctl'))
-            this._spawn(['systemctl', 'suspend']);
-        else
-            this._spawn(['loginctl', 'suspend']);
+        this._findProgram('systemctl', path => {
+            if (path)
+                this._spawn([path, 'suspend']);
+            else
+                this._spawn(['loginctl', 'suspend']);
+        });
     }
 
     /**
@@ -2180,26 +2266,32 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * same thing directly.
      */
     _sessionQuit(flag) {
-        if (GLib.find_program_in_path('cinnamon-session-quit')) {
-            this._spawn(['cinnamon-session-quit', flag]);
-            return;
-        }
+        this._findProgram('cinnamon-session-quit', path => {
+            if (path) {
+                this._spawn([path, flag]);
+                return;
+            }
 
-        if (flag === '--logout') {
-            this._spawn(['loginctl', 'terminate-user', GLib.get_user_name()]);
-            return;
-        }
+            if (flag === '--logout') {
+                this._spawn(['loginctl', 'terminate-user', GLib.get_user_name()]);
+                return;
+            }
 
-        this._spawn(['systemctl', flag === '--reboot' ? 'reboot' : 'poweroff']);
+            this._spawn(['systemctl', flag === '--reboot' ? 'reboot' : 'poweroff']);
+        });
     }
 
     _lockScreen() {
-        if (GLib.find_program_in_path('cinnamon-screensaver-command')) {
-            this._spawn(['cinnamon-screensaver-command', '-l']);
-            return;
-        }
-        if (GLib.find_program_in_path('xdg-screensaver'))
-            this._spawn(['xdg-screensaver', 'lock']);
+        this._findProgram('cinnamon-screensaver-command', path => {
+            if (path) {
+                this._spawn([path, '-l']);
+                return;
+            }
+            this._findProgram('xdg-screensaver', fallback => {
+                if (fallback)
+                    this._spawn([fallback, 'lock']);
+            });
+        });
     }
 
     _userName() {
@@ -2251,7 +2343,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         const name = value || 'cinnamon-symbolic';
         try {
-            if (Gtk.IconTheme.get_default().has_icon(name))
+            if (Gtk.IconTheme.get_default().lookup_icon(name, this._iconSize || 16, 0) !== null)
                 return { icon_name: name };
         } catch (e) {
             // Take the name as it is.
@@ -2439,6 +2531,27 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         } catch (e) {
             // An incomplete command line does nothing.
         }
+    }
+
+    /**
+     * _warmProgramPaths:
+     * Look up the programs the system menu may start once, in the background.
+     */
+    _warmProgramPaths() {
+        for (const program of ['gnome-control-center', 'cinnamon-settings', 'systemctl',
+                'cinnamon-session-quit', 'cinnamon-screensaver-command', 'xdg-screensaver'])
+            this._findProgram(program, () => {});
+    }
+
+    _findProgram(program, callback) {
+        if (this._programPaths.has(program)) {
+            callback(this._programPaths.get(program));
+            return;
+        }
+        findProgramInPath(program, path => {
+            this._programPaths.set(program, path);
+            callback(path);
+        });
     }
 
     // ---------------------------------------------------------------------
@@ -4701,7 +4814,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         // Other menus the application exports stay beside it; _orderMenus puts
         // them after the common menus and before Help.
         const index = items.findIndex(item => item.type === 'submenu'
-            && /^options$/i.test(cleanLabel(item.label || '')));
+            && menuKey(item) === 'options');
         if (index === -1)
             return items;
 
@@ -4767,7 +4880,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             // A menu of that name the window exported itself takes the rows,
             // so the bar keeps the rows the application already put there.
             const at = kept.findIndex(item => item.type === 'submenu'
-                && cleanLabel(item.label || '').toLowerCase() === menu.label.toLowerCase());
+                && menuKey(item) === menu.label.toLowerCase());
             if (at === -1) {
                 created.push(this._submenuItem(menu.label, entries));
             } else {
@@ -4789,7 +4902,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const help = this._trimSeparators(groups.get('Help'));
         if (help.length > 0) {
             const at = kept.findIndex(item => item.type === 'submenu'
-                && /^help$/i.test(cleanLabel(item.label || '')));
+                && menuKey(item) === 'help');
             if (at === -1) {
                 kept.push(this._submenuItem('Help', help));
             } else {
@@ -4822,8 +4935,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const known = new Map();
 
         for (const item of items) {
-            const label = item.type === 'submenu'
-                ? cleanLabel(item.label || '').trim().toLowerCase() : '';
+            const label = item.type === 'submenu' ? menuKey(item) : '';
 
             if (label === 'help') {
                 help.push(item);
@@ -4852,7 +4964,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         return {
             type: 'submenu',
             id: 0,
-            label: label,
+            label: menuTitle(label),
+            __menuKey: (label || '').toLowerCase(),
             visible: true,
             enabled: true,
             childrenDisplay: 'submenu',
@@ -5000,7 +5113,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         for (const [target, nodes] of nodesByTarget) {
             const at = menus.findIndex(item => item.type === 'submenu'
-                && cleanLabel(item.label || '').toLowerCase() === target.toLowerCase());
+                && menuKey(item) === target.toLowerCase());
             if (at !== -1) {
                 menus[at] = copyMenuItem(menus[at], nodes.concat(menus[at].children || []));
                 continue;
@@ -5008,7 +5121,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
             const created = this._submenuItem(target, nodes);
             let pos = menus.findIndex(item => item.type === 'submenu'
-                && /^options$/i.test(cleanLabel(item.label || '')));
+                && menuKey(item) === 'options');
             if (pos === -1)
                 pos = menus.length;
             menus.splice(pos, 0, created);
@@ -5159,7 +5272,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         // An application that attaches a Help menu of its own to the hamburger
         // menu keeps it as written.
         const existing = items.find(item => item.type !== 'separator'
-            && /^help$/i.test(cleanLabel(item.label || '')));
+            && menuKey(item) === 'help');
         if (existing)
             return items;
 

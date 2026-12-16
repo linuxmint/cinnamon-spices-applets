@@ -169,6 +169,8 @@ var Registrar = class Registrar {
 
     _loadEntries(callback) {
         Gio.File.new_for_path(this._cachePath()).load_contents_async(null, (file, res) => {
+            if (this._stopped)
+                return;
             try {
                 const [, contents] = file.load_contents_finish(res);
                 const parsed = JSON.parse(ByteArray.toString(contents));
@@ -208,6 +210,8 @@ var Registrar = class Registrar {
                 'NameHasOwner', new GLib.Variant('(s)', [owner]), null,
                 Gio.DBusCallFlags.NONE, 500, null,
                 (conn, res) => {
+                    if (this._stopped)
+                        return;
                     let alive = true;
                     try {
                         alive = conn.call_finish(res).deep_unpack()[0];
@@ -270,6 +274,8 @@ var Registrar = class Registrar {
             'NameHasOwner', new GLib.Variant('(s)', [REGISTRAR_NAME]), null,
             Gio.DBusCallFlags.NONE, -1, null,
             (conn, res) => {
+                if (this._stopped || this._owner)
+                    return;
                 let owned = false;
                 try {
                     owned = conn.call_finish(res).deep_unpack()[0];
@@ -374,6 +380,8 @@ var Registrar = class Registrar {
             new GLib.Variant('(u)', [xid]), new GLib.VariantType('(so)'),
             Gio.DBusCallFlags.NONE, 500, null,
             (conn, res) => {
+                if (this._stopped)
+                    return;
                 let busName = null;
                 let path = null;
                 try {
