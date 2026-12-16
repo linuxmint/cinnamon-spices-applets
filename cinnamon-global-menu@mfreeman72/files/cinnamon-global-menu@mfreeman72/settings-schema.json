@@ -1,0 +1,92 @@
+{
+    "section-application": {
+        "type": "section",
+        "description": "Application menu"
+    },
+    "show-app-name": {
+        "type": "switch",
+        "default": true,
+        "description": "Show application name",
+        "tooltip": "Show the focused application's name at the left of the menu bar, like macOS does."
+    },
+    "bold-app-name": {
+        "type": "switch",
+        "default": true,
+        "description": "Bold application name",
+        "dependency": "show-app-name",
+        "tooltip": "Draw the application name in bold."
+    },
+    "show-app-icon": {
+        "type": "switch",
+        "default": false,
+        "description": "Show application icon",
+        "dependency": "show-app-name",
+        "tooltip": "Show the focused application's icon next to its name."
+    },
+    "section-system-menu": {
+        "type": "section",
+        "description": "System menu"
+    },
+    "show-system-menu": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the system menu",
+        "tooltip": "Show the system's own entries at the far left of the menu bar."
+    },
+    "system-menu-icon": {
+        "type": "iconfilechooser",
+        "default": "cinnamon-symbolic",
+        "default_icon": "cinnamon-symbolic",
+        "description": "System menu icon",
+        "dependency": "show-system-menu",
+        "tooltip": "The icon of the system menu button.  Choose an icon file, or type an icon name."
+    },
+    "app-icon-in-system-menu": {
+        "type": "switch",
+        "default": false,
+        "description": "Application icon as the system menu icon",
+        "dependency": "show-system-menu",
+        "tooltip": "Show the focused application's icon on the system menu button instead of next to the application name.  It stays on the system menu button while Show application icon is off; the configured icon returns when this option is turned off or the application shows no icon."
+    },
+    "icon-size": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 96,
+        "step": 1,
+        "units": "px",
+        "description": "Icon size",
+        "tooltip": "Size of the system menu and application icons, in pixels.  0 sizes them with the panel."
+    },
+    "software-manager-command": {
+        "type": "entry",
+        "default": "",
+        "description": "Software Manager program",
+        "dependency": "show-system-menu",
+        "tooltip": "Desktop file id or command for the Software Manager entry, such as mintinstall.desktop, gnome-software.desktop or synaptic.  Leave empty to use the installed software manager."
+    },
+    "section-clicking": {
+        "type": "section",
+        "description": "Menu clicking"
+    },
+    "menu-click-mode": {
+        "type": "combobox",
+        "default": "panel",
+        "description": "Menu click mode",
+        "tooltip": "Panel default uses the panel's own click rule, as the other applets do: a click on another button only closes the open menu.  Mac-like lets one click move an open menu to another button, and an open menu follows the mouse as it passes over the buttons.",
+        "options": {
+            "Panel default": "panel",
+            "Mac-like": "mac"
+        }
+    },
+    "section-ignored": {
+        "type": "section",
+        "description": "Ignored applications"
+    },
+    "ignored-apps": {
+        "type": "entry",
+        "default": "",
+        "description": "Applications to leave alone",
+        "tooltip": "Programs whose menus should stay in their own window, such as a program that only shows a sample menu for previewing themes.  Separate several names with commas.  The name the menu bar shows, the window class and the desktop file name all work."
+    }
+}
