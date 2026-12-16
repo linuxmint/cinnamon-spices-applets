@@ -617,6 +617,55 @@ function fallbackIconName(label) {
     return '';
 }
 
+const appletIconCache = new Map();
+
+// Symbolic icons for the rows the applet adds to its own menus.  Each row
+// lists preferred names first; the first icon the theme carries is used, so
+// an entry never shows a missing-image placeholder.
+const APPLET_ICONS = {
+    about: ['help-about-symbolic', 'help-browser-symbolic', 'computer-symbolic'],
+    settings: ['preferences-system-symbolic', 'emblem-system-symbolic'],
+    preferences: ['preferences-system-symbolic', 'emblem-system-symbolic'],
+    software: ['system-software-install-symbolic', 'system-software-install', 'applications-system-symbolic'],
+    recent: ['document-open-recent-symbolic', 'document-open-recent'],
+    clearRecent: ['edit-clear-all-symbolic', 'edit-clear-symbolic', 'user-trash-symbolic'],
+    forceQuit: ['process-stop-symbolic', 'window-close-symbolic'],
+    sleep: ['system-suspend-symbolic', 'weather-clear-night-symbolic', 'night-light-symbolic'],
+    restart: ['system-reboot-symbolic', 'view-refresh-symbolic'],
+    shutdown: ['system-shutdown-symbolic', 'system-shutdown'],
+    lock: ['system-lock-screen-symbolic', 'changes-prevent-symbolic'],
+    logout: ['system-log-out-symbolic', 'application-exit-symbolic'],
+    minimize: ['window-minimize-symbolic', 'window-restore-symbolic'],
+    showAll: ['view-restore-symbolic', 'window-restore-symbolic'],
+    quit: ['application-exit-symbolic', 'window-close-symbolic'],
+};
+
+function appletIconName(candidates) {
+    const key = candidates.join('\u0000');
+    if (appletIconCache.has(key))
+        return appletIconCache.get(key);
+
+    let found = '';
+    for (const name of candidates) {
+        let usable = false;
+        try {
+            usable = Gtk.IconTheme.get_default().lookup_icon(name, 16, 0) !== null;
+        } catch (e) {
+            usable = false;
+        }
+        if (usable) {
+            found = name;
+            break;
+        }
+    }
+    appletIconCache.set(key, found);
+    return found;
+}
+
+function appletIcon(key) {
+    return appletIconName(APPLET_ICONS[key] || []);
+}
+
 /**
  * menuHasIcons:
  * Whether any row of a menu tree sends an icon of its own.
@@ -1669,8 +1718,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const groupStart = () => {
             pendingSeparator = any;
         };
-        const addEntry = (label, activate, accel) => {
-            add(this._createAppEntry(label, activate, false, accel));
+        const addEntry = (label, activate, accel, iconKey) => {
+            add(this._createAppEntry(label, activate, true, accel, appletIcon(iconKey)));
         };
 
         // "About ..." entries are lifted out of the menus they live in
@@ -1679,7 +1728,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         for (const item of this._aboutItems) {
             setClient(item, this._client);
             addEntry(this._aboutLabel(item.label), () => this._activateItem(item),
-                item.accel);
+                item.accel, 'about');
         }
 
         // The preferences follow it, as macOS keeps "Settings…" under "About".
@@ -1687,22 +1736,22 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         for (const item of this._preferenceItems) {
             setClient(item, this._client);
             addEntry(cleanLabel(item.label), () => this._activateItem(item),
-                item.accel);
+                item.accel, 'preferences');
         }
 
         // Window controls come next, under the settings, as in macOS.  The
         // three rows are always there, greyed out when they have nothing to
         // act on, so the menu keeps its shape on the desktop as well.
         groupStart();
-        add(this._minimizeAppEntry(false));
-        add(this._minimizeOthersEntry(false));
-        add(this._showAllEntry(false));
+        add(this._minimizeAppEntry(true));
+        add(this._minimizeOthersEntry(true));
+        add(this._showAllEntry(true));
 
         if (this._appMenuHasQuit) {
             groupStart();
             addEntry(this._appNameText ? _('Quit %s').format(this._appNameText)
                     : _('Quit Application'),
-                () => this._quitApplication(), this._quitAccel);
+                () => this._quitApplication(), this._quitAccel, 'quit');
         }
 
         this._appMenuEmpty = !any;
@@ -1722,7 +1771,9 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const quitAt = this._lastQuitIndex(visible);
         const rows = this._trimSeparators(visible.slice(0, quitAt));
         const quitRows = this._trimSeparators(visible.slice(quitAt));
-        const iconColumn = this._usesIconColumn(host);
+        // The window controls below carry icons, so the Title menu always has
+        // a leading icon column.
+        const iconColumn = true;
 
         let any = false;
         const addRow = child => {
@@ -1737,8 +1788,9 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._appMenu.addMenuItem(item);
             any = true;
         };
-        const addEntry = (label, activate, sensitive) => {
-            const item = this._createAppEntry(label, activate, iconColumn);
+        const addEntry = (label, activate, sensitive, iconKey) => {
+            const item = this._createAppEntry(label, activate, iconColumn, undefined,
+                appletIcon(iconKey));
             item.setSensitive(sensitive !== false);
             this._appMenu.addMenuItem(item);
             any = true;
@@ -1756,9 +1808,9 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         // on.
         groupStart();
         addEntry(this._minimizeAppLabel(), () => this._minimizeApplication(),
-            this._hasMinimizableAppWindows());
+            this._hasMinimizableAppWindows(), 'minimize');
         addEntry(_('Minimize Others'), () => this._minimizeOtherApplications(),
-            this._hasOtherWindows());
+            this._hasOtherWindows(), 'minimize');
         this._appMenu.addMenuItem(this._showAllEntry(iconColumn));
         any = true;
 
@@ -1772,7 +1824,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             groupStart();
             addEntry(this._appNameText ? _('Quit %s').format(this._appNameText)
                     : _('Quit Application'),
-                () => this._quitApplication());
+                () => this._quitApplication(), true, 'quit');
         }
 
         this._appMenuEmpty = !any;
@@ -1827,7 +1879,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * when it has not.  PopupMenuItem adds its ornament after the label, so its
      * text cannot take that column at all.
      */
-    _createAppEntry(label, activate, iconColumn, accel) {
+    _createAppEntry(label, activate, iconColumn, accel, iconName) {
         const item = new PopupMenu.PopupIndicatorMenuItem(label);
         item.connect('activate', activate);
 
@@ -1838,8 +1890,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._placeAccel(item);
         }
 
-        if (iconColumn) {
-            this._useIconSlot(item._icon);
+        if (iconColumn || iconName) {
+            if (iconName) {
+                item._icon.icon_name = iconName;
+                item._icon.icon_type = St.IconType.SYMBOLIC;
+            } else {
+                this._useIconSlot(item._icon);
+            }
             item._ornament.set_width(this._menuSlotSize());
         } else {
             item.removeActor(item._ornament);
@@ -1967,8 +2024,16 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const addSeparator = () => {
             pendingSeparator = any;
         };
-        const addEntry = (label, activate, sensitive) => {
+        const addEntry = (label, activate, sensitive, iconKey) => {
             const item = new PopupMenu.PopupMenuItem(label);
+            const iconName = appletIcon(iconKey);
+            if (iconName) {
+                item._icon.icon_name = iconName;
+                item._icon.icon_type = St.IconType.SYMBOLIC;
+            } else {
+                this._useIconSlot(item._icon);
+            }
+            item._ornament.set_width(this._menuSlotSize());
             item.setSensitive(sensitive !== false);
             item.connect('activate', activate);
             add(item);
@@ -1976,30 +2041,30 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         const systemInformation = this._systemInformationAction();
         if (systemInformation)
-            addEntry(_('About This Computer'), systemInformation);
+            addEntry(_('About This Computer'), systemInformation, true, 'about');
         addSeparator();
 
-        addEntry(_('System Settings'), () => this._launchSystemSettings());
-        addEntry(_('Software Manager'), () => this._launchSoftwareManager());
+        addEntry(_('System Settings'), () => this._launchSystemSettings(), true, 'settings');
+        addEntry(_('Software Manager'), () => this._launchSoftwareManager(), true, 'software');
         addSeparator();
 
         add(this._recentItemsMenu());
-        addEntry(_('Clear Recent Items'), () => this._clearRecentItems());
+        addEntry(_('Clear Recent Items'), () => this._clearRecentItems(), true, 'clearRecent');
         addSeparator();
 
         const target = this._forceQuitTarget();
         addEntry(target ? _('Force Quit %s').format(target) : _('Force Quit'),
-            () => this._forceQuitApplication(), !!target);
+            () => this._forceQuitApplication(), !!target, 'forceQuit');
         addSeparator();
 
-        addEntry(_('Sleep'), () => this._sleep());
-        addEntry(_('Restart'), () => this._sessionQuit('--reboot'));
-        addEntry(_('Shut Down'), () => this._sessionQuit('--power-off'));
+        addEntry(_('Sleep'), () => this._sleep(), true, 'sleep');
+        addEntry(_('Restart'), () => this._sessionQuit('--reboot'), true, 'restart');
+        addEntry(_('Shut Down'), () => this._sessionQuit('--power-off'), true, 'shutdown');
         addSeparator();
 
-        addEntry(_('Lock Screen'), () => this._lockScreen());
+        addEntry(_('Lock Screen'), () => this._lockScreen(), true, 'lock');
         addEntry(_('Log Out %s').format(this._userName()),
-            () => this._sessionQuit('--logout'));
+            () => this._sessionQuit('--logout'), true, 'logout');
     }
 
     _forceQuitTarget() {
@@ -2031,6 +2096,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
     _recentItemsMenu() {
         const submenu = new PopupMenu.PopupSubMenuMenuItem(_('Recent Items'));
+        this._addSubMenuIcon(submenu,
+            { iconName: appletIcon('recent'), symbolic: true }, true);
         this._fillRecentItems(submenu.menu);
         return submenu;
     }
@@ -5754,6 +5821,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         const slot = new St.Bin({ width: this._menuSlotSize() });
         const icon = new St.Icon({ style_class: 'popup-menu-icon' });
+        if (item.symbolic)
+            icon.icon_type = St.IconType.SYMBOLIC;
 
         this._applyIcon(icon, item);
 
@@ -6072,7 +6141,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      */
     _minimizeAppEntry(iconColumn) {
         const item = this._createAppEntry(this._minimizeAppLabel(),
-            () => this._minimizeApplication(), iconColumn);
+            () => this._minimizeApplication(), iconColumn, undefined,
+            appletIcon('minimize'));
         item.setSensitive(this._hasMinimizableAppWindows());
         return item;
     }
@@ -6087,7 +6157,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      */
     _minimizeOthersEntry(iconColumn) {
         const item = this._createAppEntry(_('Minimize Others'),
-            () => this._minimizeOtherApplications(), iconColumn);
+            () => this._minimizeOtherApplications(), iconColumn, undefined,
+            appletIcon('minimize'));
         item.setSensitive(this._hasOtherWindows());
         return item;
     }
@@ -6102,7 +6173,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      */
     _showAllEntry(iconColumn) {
         const item = this._createAppEntry(_('Show All'), () => this._showAllWindows(),
-            iconColumn);
+            iconColumn, undefined, appletIcon('showAll'));
         item.setSensitive(this._hasAppWindows());
         return item;
     }
