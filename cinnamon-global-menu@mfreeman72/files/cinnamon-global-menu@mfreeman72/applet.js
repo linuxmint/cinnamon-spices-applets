@@ -760,7 +760,8 @@ function hamburgerMenuLabel(item) {
  * say nothing, "freebuff" names the desktop file.
  */
 const GENERIC_WM_CLASS_WORDS = new Set(['desktop', 'server', 'client', 'application',
-    'app', 'default', 'window', 'gtk', 'x11', 'xorg', 'electron', 'chromium']);
+    'app', 'default', 'window', 'gtk', 'gtk2', 'gtk3', 'gtk4', 'qt', 'qt5', 'qt6',
+    'python', 'python2', 'python3', 'x11', 'xorg', 'electron', 'chromium']);
 
 function wmClassTokens(wmClass) {
     return (wmClass || '').toLowerCase().split(/[-_.]+/)
