@@ -6,6 +6,8 @@ Enhanced Night Light is a Cinnamon applet forked from [QRedshift Cinnamon](https
 
 Install **Enhanced Night Light** from Cinnamon's Applet manager (**System Settings > Applets**), or install it from Cinnamon Spices. Then add it to a panel.
 
+Supported Cinnamon versions: 6.4, 6.6, and 6.8.
+
 On first run, the applet copies the current Night Light settings (enabled state, schedule mode, temperature, times, and coordinates) into its own settings. It does not change Night Light until you enable the applet.
 
 ## Remote location and privacy
