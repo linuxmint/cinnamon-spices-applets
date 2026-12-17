@@ -404,7 +404,7 @@ class vpnLookOut extends Applet.TextIconApplet {
             // get a terminal used on this system
             this.terminal = this.get_terminal();
 
-            // Check that all dependencies are installed (by presence of sox, xenity and xdg-utils)
+            // Check that all dependencies are installed (by presence of sox, xenity (or zenity or yad) and xdg-utils)
 
             if (this.are_dependencies_installed()) {
                  this.dependenciesMet = true;
@@ -502,7 +502,7 @@ class vpnLookOut extends Applet.TextIconApplet {
             soxmp3Installed = soxmp3WitnessFile.query_exists(null);
         }
         //return (soxmp3Installed && GLib.find_program_in_path("sox") && GLib.find_program_in_path("xenity") && GLib.find_program_in_path("xdg-open") && (GLib.find_program_in_path("gnome-system-log-pkexec") || GLib.find_program_in_path("gnome-system-log")))
-        return (soxmp3Installed && GLib.find_program_in_path("sox") && GLib.find_program_in_path("xenity") && GLib.find_program_in_path("xdg-open"))
+        return (soxmp3Installed && GLib.find_program_in_path("sox") && (GLib.find_program_in_path("xenity") || GLib.find_program_in_path("zenity") || GLib.find_program_in_path("yad")) && GLib.find_program_in_path("xdg-open"))
     }; // End of are_dependencies_installed
 
     execInstallLanguage() {
