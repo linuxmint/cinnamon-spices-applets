@@ -112,45 +112,40 @@ msgstr "Icone simboliche nel menù"
 
 #. settings-schema.json->menuOptions->description
 msgid "Menu Options"
-msgstr ""
+msgstr "Opzioni del menù"
 
 #. settings-schema.json->showLockScreen->description
-#, fuzzy
 msgid "Show Lock Screen option"
-msgstr "Blocca Schermo"
+msgstr "Mostra l'opzione Blocca Schermo"
 
 #. settings-schema.json->showSwitchUser->description
-#, fuzzy
 msgid "Show Switch User option"
-msgstr "Cambia utente"
+msgstr "Mostra l'opzione Cambia utente"
 
 #. settings-schema.json->showGuestSession->description
-#, fuzzy
 msgid "Show Guest Session option"
-msgstr "Sessione Ospite"
+msgstr "Mostra l'opzione Sessione Ospite"
 
 #. settings-schema.json->showLogOff->description
 msgid "Show Log Off option"
-msgstr ""
+msgstr "Mostra l'opzione Disconnetti"
 
 #. settings-schema.json->showSuspend->description
 msgid "Show Suspend option"
-msgstr ""
+msgstr "Mostra l'opzione Sospendi"
 
 #. settings-schema.json->showSleep->description
 msgid "Show Sleep option"
-msgstr ""
+msgstr "Mostra l'opzione Sospensione"
 
 #. settings-schema.json->showHibernate->description
-#, fuzzy
 msgid "Show Hibernate option"
-msgstr "Iberna"
+msgstr "Mostra l'opzione Iberna"
 
 #. settings-schema.json->showRestart->description
 msgid "Show Restart option"
-msgstr ""
+msgstr "Mostra l'opzione Riavvia"
 
 #. settings-schema.json->showShutDown->description
-#, fuzzy
 msgid "Show Shut Down option"
-msgstr "Arresta"
+msgstr "Mostra l'opzione Arresta"
