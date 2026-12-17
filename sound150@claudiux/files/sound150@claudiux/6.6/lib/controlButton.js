@@ -2,8 +2,9 @@
 
 const Tooltips = imports.ui.tooltips;
 const St = imports.gi.St;
+const Extension = imports.ui.extension;
 
-class ControlButton {
+var ControlButton = class ControlButton {
     constructor(icon, tooltip, callback, small = false) {
         this.destroyed = false;
         this.actor = new St.Bin();
@@ -84,6 +85,6 @@ class ControlButton {
     }
 }
 
-module.exports = {
+if (!Extension.getCurrentExtension) module.exports = {
     ControlButton
 }

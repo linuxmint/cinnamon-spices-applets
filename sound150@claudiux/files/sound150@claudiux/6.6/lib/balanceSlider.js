@@ -9,17 +9,27 @@ const St = imports.gi.St;
 const Cvc = imports.gi.Cvc;
 const Clutter = imports.gi.Clutter;
 const Signals = imports.signals;
+const Extension = imports.ui.extension;
 
-const { ControlButton } = require("./lib/controlButton");
+function _require(relPath) {
+  if (Extension.getCurrentExtension) {
+    var Me = Extension.getCurrentExtension();
+    return Me.imports[relPath];
+  } else {
+    return require(relPath);
+  }
+}
 
-class BalanceSlider extends PopupMenu.PopupSliderMenuItem {
+const { ControlButton } = _require("./lib/controlButton");
+
+var BalanceSlider = class BalanceSlider extends PopupMenu.PopupSliderMenuItem {
     constructor(applet) {
         const startLevel = 1 * applet.balance;
         super(startLevel);
         this.applet = applet;
         this.tooltipText = _("Balance");
         this.tooltip = new Tooltips.Tooltip(this.actor, this.tooltipText);
-        
+
         this.set_mark(0.5);
         Gtk.IconTheme.get_default().append_search_path("./icons");
         this.iconName = "balance";
@@ -43,9 +53,9 @@ class BalanceSlider extends PopupMenu.PopupSliderMenuItem {
             this.disconnect(dragendId);
             this.disconnect(changedId);
         });
-        
+
     }
-    
+
     _onValueInit() {
         var bal = 0.5;
         this.getChannelMap();
@@ -56,7 +66,7 @@ class BalanceSlider extends PopupMenu.PopupSliderMenuItem {
         this._value = bal;
         this.applet.balance = bal;
     }
-    
+
     _onValueChanged() {
         let bal = Math.round(this._value * 1000) / 1000;
         bal = this.adjust_bal(bal);
@@ -66,7 +76,7 @@ class BalanceSlider extends PopupMenu.PopupSliderMenuItem {
             this.channelMap.set_balance(2 * bal - 1);
         }
     }
-    
+
     _onDragEnd() {
         let bal = Math.round(this._value * 1000) / 1000;
         bal = this.adjust_bal(bal);
@@ -76,21 +86,21 @@ class BalanceSlider extends PopupMenu.PopupSliderMenuItem {
             this.channelMap.set_balance(2 * bal - 1);
         }
     }
-    
+
     getChannelMap() {
         this.channelMap = this.applet._channelMap;
     }
-    
+
     adjust_bal(bal) {
         if (Math.abs(bal - 0.5) < 0.025)
             return 0.5;
         else
             return Math.round(bal * 200) / 200;
     }
-    
+
 }
 Signals.addSignalMethods(BalanceSlider.prototype);
 
-module.exports = {
+if (!Extension.getCurrentExtension) module.exports = {
     BalanceSlider
 }

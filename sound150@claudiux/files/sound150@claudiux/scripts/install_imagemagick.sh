@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+
 function restart_applet() {
     ### Pause 1 second:
     sleep 1 ;

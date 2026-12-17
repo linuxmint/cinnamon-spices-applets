@@ -11,9 +11,11 @@ This *sound150@claudiux* applet is an enhancement of the Cinnamon system sound a
 
 **It can display icons indicating that the microphone is muted or activated.**
 
+**It can display an audio analyzer next to its icon.**
+
 **It avoids loud cracking sound at shutdown.**
 
-**Sound volume:**
+**Sound volume**
 
   * **The Volume Step can be redefined** (from 1% to 10%).
   * **All multiples of 25% (or only 100%) can be magnetized.**
@@ -51,6 +53,8 @@ This applet requires *playerctl*. If this package is not installed, the user can
 
 This applet also requires *imagemagick*. If this package is not installed, the user can install it using the 'Install imagemagick' option in the menu. If this option is absent from the menu, this means that *imagemagick* is already installed.
 
+This applet requires *cava* to display the audio analyzer. If this package is not installed, the user can install it using the 'Install cava' option in the menu. If this option is absent from the menu, this means that *cava* is already installed.
+
 
 ## Settings
 
@@ -86,6 +90,8 @@ We welcome any new translations or updates.
 
 ## Contributors
 
-Many thanks to [Rodrigo-Barros](https://github.com/Rodrigo-Barros) for his patch allowing to show the Spotify-player album art!
+Many thanks to:
 
-Thanks to [Erick (woodpile72)](https://github.com/woodpile72) for fixes to player controls, hidden seeker polling, cover image loading, menu sizing, and submenu registration.
+  * [Rodrigo-Barros](https://github.com/Rodrigo-Barros) for his patch allowing to show the Spotify-player album art!
+  * [Erick (woodpile72)](https://github.com/woodpile72) for fixes to player controls, hidden seeker polling, cover image loading, menu sizing, and submenu registration.
+  * [CrazySwede](https://github.com/crazyswede) for the code of the <code>audio-spectrum@crazyswede</code> applet.

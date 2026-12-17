@@ -1,6 +1,7 @@
 //!/usr/bin/cjs
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
+const Extension = imports.ui.extension;
 const XDG_RUNTIME_DIR = GLib.getenv("XDG_RUNTIME_DIR");
 
 function del_song_arts() {
@@ -24,6 +25,6 @@ function del_song_arts() {
     }
 }
 
-module.exports = {
+if (!Extension.getCurrentExtension) module.exports = {
     del_song_arts
 }
