@@ -21,12 +21,26 @@ install, reinstall, lock and remove your apps from the panel.
 - **Installed apps** list: click to launch. Each row has buttons to update, reinstall
   (`appman reinstall`), lock/unlock and remove (`appman -R`, after confirmation).
 - **Install** new apps by searching the AppMan database from the menu (`appman -i`).
+- **Checksum problems**: when a downloaded AppImage does not match the checksum published
+  upstream (AppMan marks it with ✖), the menu lists it with three choices: **download it again**,
+  reinstall it, or ignore the warning until the next version. Updates often cannot fix this by
+  themselves: with `appimageupdatetool` installed, AppMan's updater lets it follow the update
+  information embedded in the AppImage, which can point to another release than the one AppMan
+  tracks (a fixed tag, or the stable release of an app tracked on its nightly channel). So
+  "Download again", and from then on every update of that app, skips `appimageupdatetool` and
+  downloads exactly the file AppMan tracks. The old file is replaced only after a complete
+  download.
+- **Failed installations**: AppMan removes an app whose installation script fails, and still
+  exits without an error. The applet compares the installed apps before and after each
+  operation: an app that disappeared is reported, with a button to install it again.
 - **AppMan tools**: full update (`appman -u`), reinstall apps whose install script changed,
   update AppMan itself (`appman -s`), clean up (`appman -c`), open the apps folder.
 - **Terminal or background**: actions can open in your terminal so you see progress, or run
-  silently in background (`appman -y`). In background mode the panel icon shows progress, a
-  "last operation" row in the menu shows the result with the full log, and a red dot on the
-  icon flags failures. You don't depend on desktop notifications, which Do Not Disturb drops.
+  silently in background (`appman -y`). Installs and reinstalls always open a terminal, because
+  some installation scripts ask questions that `-y` does not answer (for example which build to
+  use). In background mode the panel icon shows progress, a "last operation" row in the menu
+  shows the result with the full log, and a red dot on the icon flags failures. You don't
+  depend on desktop notifications, which Do Not Disturb drops.
 
 ## Update schedule
 

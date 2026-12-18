@@ -155,7 +155,7 @@
         "type": "switch",
         "default": true,
         "description": "Run menu actions in a terminal window (shows progress)",
-        "tooltip": "When off, actions run silently in background with \"-y\" (assume yes). Progress shows in the panel icon; the result and full log appear in the menu (\"Last operation\"). Automatic updates always run in background."
+        "tooltip": "When off, actions run silently in background with \"-y\" (assume yes). Progress shows in the panel icon; the result and full log appear in the menu (\"Last operation\"). Automatic updates always run in background. Installs and reinstalls always open a terminal, because some installation scripts ask questions."
     },
     "terminal-command": {
         "type": "entry",

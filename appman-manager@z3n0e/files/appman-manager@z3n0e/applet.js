@@ -26,7 +26,7 @@ const MessageTray = imports.ui.messageTray;
 const ModalDialog = imports.ui.modalDialog;
 const Tooltips = imports.ui.tooltips;
 const Gettext = imports.gettext;
-const { Gio, GLib, St, Clutter, Pango, Cinnamon } = imports.gi;
+const { Gio, GLib, Gtk, St, Clutter, Pango, Cinnamon } = imports.gi;
 
 let UUID = 'appman-manager@z3n0e';   // replaced by metadata.uuid in main()
 let CACHE_DIR, STATE_FILE, STAMP_FILE, LOG_FILE;
@@ -127,7 +127,6 @@ function fmtTime(ts) {
 
 function detailText(code) {
     switch (code) {
-    case 'checksum': return _("checksum failed, will be downloaded again");
     case 'no-updater': return _("no AM-updater script");
     case 'nonstandard': return _("non-standard updater script");
     case 'unsafe': return _("updater script does more than a version lookup");
@@ -136,6 +135,17 @@ function detailText(code) {
     case 'ratelimit': return _("GitHub API limit reached");
     default: return code || '';
     }
+}
+
+// Symbolic icon names. The xsi-* icons (xapp-symbolic-icons) come with
+// Cinnamon 6.6; older versions get the standard names of the icon theme.
+const SYM_FALLBACK = { 'applications-preferences': 'preferences-system' };
+let haveXsi = null;
+
+function sym(name) {
+    if (haveXsi === null)
+        haveXsi = Gtk.IconTheme.get_default().lookup_icon('xsi-view-refresh-symbolic', 16, 0) !== null;
+    return haveXsi ? `xsi-${name}` : SYM_FALLBACK[name] || name;
 }
 
 function makeIcon(name, size = 16) {
@@ -188,7 +198,10 @@ class AppRow extends FlatItem {
         let box = new St.BoxLayout({ vertical: true, x_expand: true, y_align: Clutter.ActorAlign.CENTER });
         box.add_child(new St.Label({ text: app.name }));
         let sub = new St.BoxLayout({ style: 'spacing: 6px;' });
-        if (opts.kind === 'update') {
+        if (opts.kind === 'checksum') {
+            sub.add_child(new St.Label({ text: app.version, style_class: 'appman-dim' }));
+            sub.add_child(new St.Label({ text: _("checksum does not match"), style_class: 'appman-badge' }));
+        } else if (opts.kind === 'update') {
             sub.add_child(new St.Label({ text: `${app.version}  →`, style_class: 'appman-dim' }));
             sub.add_child(new St.Label({ text: opts.result.latest || '?', style_class: 'appman-version-new' }));
             if (opts.result.detail)
@@ -199,6 +212,8 @@ class AppRow extends FlatItem {
                 sub.add_child(new St.Label({ text: _("locked"), style_class: 'appman-badge' }));
             else if (app.state === 'self')
                 sub.add_child(new St.Label({ text: _("self-updating"), style_class: 'appman-badge' }));
+            if (app.verify === 'fail')
+                sub.add_child(new St.Label({ text: _("checksum does not match"), style_class: 'appman-badge' }));
             if (opts.result && opts.result.status === 'update' && app.state === 'updatable')
                 sub.add_child(new St.Label({ text: `→ ${opts.result.latest}`, style_class: 'appman-version-new' }));
         }
@@ -211,26 +226,58 @@ class AppRow extends FlatItem {
             cb();
         }, danger).actor);
 
-        if (opts.kind === 'update') {
-            add('xsi-changes-prevent', _("Keep the current version (lock)"), () => applet.lockApp(app.name, true));
+        if (opts.kind === 'checksum') {
+            if (app.state === 'updatable')
+                add(sym('folder-download'), _("Download again"), () => applet.redownloadApps([app.name]));
+            add(sym('view-refresh'), _("Reinstall"), () => applet.reinstallApp(app.name));
+            add(sym('window-close'), _("Ignore until the next version"), () => applet.ignoreChecksum(app));
+        } else if (opts.kind === 'update') {
+            add(sym('changes-prevent'), _("Keep the current version (lock)"), () => applet.lockApp(app.name, true));
         } else {
             if (app.state === 'updatable')
-                add('xsi-document-save', _("Update now"), () => applet.updateApps([app.name]));
-            add('xsi-view-refresh', _("Reinstall"), () => applet.reinstallApp(app.name));
+                add(sym('document-save'), _("Update now"), () => applet.updateApps([app.name]));
+            add(sym('view-refresh'), _("Reinstall"), () => applet.reinstallApp(app.name));
             if (app.state === 'locked')
-                add('xsi-changes-allow', _("Unlock updates"), () => applet.lockApp(app.name, false));
+                add(sym('changes-allow'), _("Unlock updates"), () => applet.lockApp(app.name, false));
             else if (app.state === 'updatable')
-                add('xsi-changes-prevent', _("Lock at the current version"), () => applet.lockApp(app.name, true));
-            add('xsi-user-trash', _("Remove"), () => applet.removeApp(app.name), true);
+                add(sym('changes-prevent'), _("Lock at the current version"), () => applet.lockApp(app.name, true));
+            add(sym('user-trash'), _("Remove"), () => applet.removeApp(app.name), true);
         }
         this.row.add_child(buttons);
 
         this.connect('activate', () => {
-            if (opts.kind === 'update')
+            if (opts.kind === 'checksum' && app.state === 'updatable')
+                applet.redownloadApps([app.name]);
+            else if (opts.kind === 'checksum')
+                applet.reinstallApp(app.name);
+            else if (opts.kind === 'update')
                 applet.updateApps([app.name]);
             else
                 applet.launchApp(app);
         });
+    }
+}
+
+/* A warning with its own action buttons. */
+class NoticeRow extends FlatItem {
+    constructor(applet, text) {
+        super();
+        this._applet = applet;
+        let icon = makeIcon(sym('dialog-warning'), 16);
+        icon.y_align = Clutter.ActorAlign.CENTER;
+        this.row.add_child(icon);
+        let label = new St.Label({ text, x_expand: true, y_align: Clutter.ActorAlign.CENTER });
+        label.clutter_text.line_wrap = true;
+        this.row.add_child(label);
+        this._buttons = new St.BoxLayout({ style_class: 'appman-row-buttons', y_align: Clutter.ActorAlign.CENTER });
+        this.row.add_child(this._buttons);
+    }
+
+    addButton(iconName, tip, cb) {
+        this._buttons.add_child(new IconButton(iconName, tip, () => {
+            this._applet.menu.close();
+            cb();
+        }).actor);
     }
 }
 
@@ -247,7 +294,7 @@ class ResultRow extends FlatItem {
         let desc = new St.Label({ text: entry.d, style_class: 'appman-desc' });
         desc.clutter_text.ellipsize = Pango.EllipsizeMode.END;
         box.add_child(desc);
-        let icon = makeIcon(installed ? 'xsi-emblem-ok' : 'xsi-list-add', 16);
+        let icon = makeIcon(installed ? sym('emblem-ok') : sym('list-add'), 16);
         icon.y_align = Clutter.ActorAlign.CENTER;
         this.row.add_child(icon);
         this.row.add_child(box);
@@ -268,7 +315,7 @@ class AppManApplet extends Applet.TextIconApplet {
         this._dir = metadata.path;
         this._helper = GLib.build_filenamev([this._dir, 'helper.sh']);
 
-        this._apps = [];          // [{name, version, state, icon, path}]
+        this._apps = [];          // [{name, version, state, icon, path, verify}]
         this._amVersion = '';
         this._appsPath = '';
         this._appmanPath = '';    // resolved by helper.sh (list header)
@@ -276,6 +323,9 @@ class AppManApplet extends Applet.TextIconApplet {
         this._results = {};       // name -> {status, latest, detail}
         this._lastCheck = 0;
         this._rateLimitReset = 0;  // when GitHub's API quota resets (Unix time)
+        this._direct = [];        // apps updated by direct download (see helper.sh)
+        this._ignored = {};       // name -> version whose checksum mismatch is ignored
+        this._lost = [];          // apps that an operation left uninstalled
         this._notified = [];
         this._nextDue = 0;
         this._lastAttempt = 0;
@@ -303,6 +353,10 @@ class AppManApplet extends Applet.TextIconApplet {
         // Defer all work until the session has settled. The list is cheap;
         // the check only runs if one is due.
         ensureCacheDir(() => this._loadState(() => {
+            if (this._destroyed)
+                return;
+            this._resumeOp(this._savedOp);
+            this._savedOp = null;
             this._setTimer('startup', 8, () => {
                 this._refreshList(() => {
                     this._rebuildDynamic();
@@ -357,6 +411,10 @@ class AppManApplet extends Applet.TextIconApplet {
                     this._lastOp = s.lastOp || null;
                     this._lastOpSeen = s.lastOpSeen !== false;
                     this._rateLimitReset = s.rateLimitReset || 0;
+                    this._direct = Array.isArray(s.direct) ? s.direct : [];
+                    this._ignored = s.ignored || {};
+                    this._lost = Array.isArray(s.lost) ? s.lost : [];
+                    this._savedOp = s.op || null;
                 } catch (e) {
                     global.logWarning(`${UUID}: ignoring a corrupt state file`);
                 }
@@ -372,17 +430,31 @@ class AppManApplet extends Applet.TextIconApplet {
         this._saveQueued = true;
         this._timers.save = GLib.idle_add(GLib.PRIORITY_LOW, () => {
             delete this._timers.save;
-            this._saveQueued = false;
-            saveText(STATE_FILE, JSON.stringify({
-                lastCheck: this._lastCheck,
-                results: this._results,
-                notified: this._notified,
-                lastOp: this._lastOp,
-                lastOpSeen: this._lastOpSeen,
-                rateLimitReset: this._rateLimitReset,
-            }));
+            this._writeState();
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    _writeState() {
+        this._saveQueued = false;
+        let op = this._op;
+        saveText(STATE_FILE, JSON.stringify({
+            lastCheck: this._lastCheck,
+            results: this._results,
+            notified: this._notified,
+            lastOp: this._lastOp,
+            lastOpSeen: this._lastOpSeen,
+            rateLimitReset: this._rateLimitReset,
+            direct: this._direct,
+            ignored: this._ignored,
+            lost: this._lost,
+            // The running operation, for an instance started while it runs.
+            op: op && op.before !== undefined ? {
+                id: op.id, kind: op.kind, title: op.title, apps: op.apps || null,
+                background: op.background, quiet: !!op.quiet, pid: op.pid || null, startedAt: op.startedAt,
+                before: op.before ? [...op.before] : null,
+            } : null,
+        }));
     }
 
     /* ---------------- timers ---------------- */
@@ -605,17 +677,26 @@ class AppManApplet extends Applet.TextIconApplet {
 
     /* ---------------- data ---------------- */
 
-    _refreshList(done) {
+    // fresh: done() needs a list read after this call, not one already being
+    // read (operations compare the apps before and after the command).
+    _refreshList(done, fresh = false) {
+        if (this._listing && fresh) {
+            (this._listNext = this._listNext || []).push(done);
+            return;
+        }
         if (done)
             (this._listWaiters = this._listWaiters || []).push(done);
         if (this._listing)
             return;
         this._listing = true;
-        this._capture(['bash', this._helper, 'list'], (out) => {
+        this._capture(['bash', this._helper, 'list'], (out, status) => {
             this._listing = false;
             if (this._destroyed)
                 return;
-            if (out !== null) {
+            // A list without its header line, or without an apps folder, is
+            // not trusted: operations would take every app for removed.
+            this._listOk = false;
+            if (out !== null && status === 0 && out.startsWith('#\t')) {
                 let apps = [];
                 for (let line of out.split('\n')) {
                     if (!line)
@@ -628,8 +709,9 @@ class AppManApplet extends Applet.TextIconApplet {
                         continue;
                     }
                     if (f.length >= 5)
-                        apps.push({ name: f[0], version: f[1], state: f[2], icon: f[3], path: f[4] });
+                        apps.push({ name: f[0], version: f[1], state: f[2], icon: f[3], path: f[4], verify: f[5] || '' });
                 }
+                this._listOk = this._appsPath !== '';
                 this._apps = apps;
                 this._listTime = nowSecs();
                 this._pruneResults();
@@ -638,18 +720,49 @@ class AppManApplet extends Applet.TextIconApplet {
             let waiters = this._listWaiters || [];
             this._listWaiters = [];
             waiters.forEach(w => w());
+            let next = this._listNext || [];
+            this._listNext = [];
+            if (next.length && !this._destroyed)
+                this._refreshList(() => next.forEach(w => w()));
         });
     }
 
-    // Drop results for removed apps and for apps updated outside the applet.
+    // Bring the saved state in line with a fresh app list: drop results for
+    // removed apps and for apps updated outside the applet, and remember the
+    // apps whose download failed the checksum, so that from now on they are
+    // updated by direct download (see _direct_downloads in helper.sh).
     _pruneResults() {
         let byName = new Map(this._apps.map(a => [a.name, a]));
         let changed = false;
         for (let n of Object.keys(this._results)) {
             let app = byName.get(n);
             let r = this._results[n];
-            if (!app || (r.status === 'update' && !r.detail && app.version === r.latest)) {
+            // 'checksum' came from older versions of helper.sh, which reported a
+            // failed checksum as an update.
+            if (!app || r.detail === 'checksum' || (r.status === 'update' && !r.detail && app.version === r.latest)) {
                 delete this._results[n];
+                changed = true;
+            }
+        }
+        let direct = this._direct.filter(n => byName.has(n));
+        for (let a of this._apps) {
+            if (a.verify === 'fail' && a.state === 'updatable' && !direct.includes(a.name))
+                direct.push(a.name);
+        }
+        if (direct.length !== this._direct.length || direct.some((n, i) => n !== this._direct[i])) {
+            this._direct = direct;
+            changed = true;
+        }
+        let lost = this._lost.filter(n => !byName.has(n));
+        if (lost.length !== this._lost.length) {
+            this._lost = lost;
+            changed = true;
+        }
+        // An ignored mismatch counts only for the version it was ignored at.
+        for (let n of Object.keys(this._ignored)) {
+            let app = byName.get(n);
+            if (!app || app.verify !== 'fail' || app.version !== this._ignored[n]) {
+                delete this._ignored[n];
                 changed = true;
             }
         }
@@ -665,6 +778,36 @@ class AppManApplet extends Applet.TextIconApplet {
     _errors() {
         return this._apps.filter(a => a.state === 'updatable' &&
             this._results[a.name] && this._results[a.name].status === 'error');
+    }
+
+    // Apps whose last download did not match the checksum published upstream,
+    // except locked ones (kept as they are on purpose) and ignored ones.
+    _checksumFailed() {
+        return this._apps.filter(a => a.verify === 'fail' && a.state !== 'locked' &&
+            this._ignored[a.name] !== a.version);
+    }
+
+    ignoreChecksum(app) {
+        this._ignored[app.name] = app.version;
+        this._saveState();
+        this._rebuildDynamic();
+    }
+
+    // Downloads the app again, directly (not with appimageupdatetool). AppMan
+    // itself forces the download when the last checksum failed.
+    redownloadApps(names) {
+        if (!names.length)
+            return;
+        for (let n of names) {
+            if (!this._direct.includes(n))
+                this._direct.push(n);
+        }
+        this._saveState();
+        this._runAppman(['-u'].concat(names), {
+            title: names.length === 1 ? _("Download %s again").format(names[0])
+                : _("Download %d apps again").format(names.length),
+            apps: names, kind: 'redownload',
+        });
     }
 
     // Apps not checked because the GitHub API quota was used up.
@@ -691,11 +834,16 @@ class AppManApplet extends Applet.TextIconApplet {
         // helper.sh lowers its own CPU and I/O priority.
         let argv = ['bash', this._helper, 'check'].concat(opts.apps || []);
         this._checkCancel = new Gio.Cancellable();
-        this._checkProc = this._capture(argv, (out) => {
+        this._checkProc = this._capture(argv, (out, status) => {
             this._checking = false;
             this._checkProc = null;
             if (this._destroyed)
                 return;
+            // A check that failed as a whole keeps the previous results.
+            if (status !== 0) {
+                global.logError(`${UUID}: update check failed (exit status ${status}): ${(out || '').slice(-300)}`);
+                out = null;
+            }
             if (out !== null) {
                 let fresh = {};
                 if (!opts.apps)
@@ -721,6 +869,8 @@ class AppManApplet extends Applet.TextIconApplet {
                 this._rebuildDynamic();
                 if (out !== null)
                     this._afterCheck(opts);
+                else if (opts.manual)
+                    this._notify(_("Could not check for updates"), _("The update check did not run. See the Cinnamon log (Looking Glass) for details."));
                 if (!opts.apps)
                     this._scheduleNext(false);
                 if (this._pendingAuto && !this._op)
@@ -830,30 +980,43 @@ class AppManApplet extends Applet.TextIconApplet {
         this._updateHeader();
         this._setTimer('watchdog', OP_WATCHDOG_SECS, () => this._finishOp(op, null, -1));
 
+        // Snapshot the apps right before the command, to find out afterwards
+        // what it really did: AppMan exits 0 even when an installation fails
+        // (and then deletes the app), and terminals report no exit status.
+        this._refreshList(() => {
+            if (this._op !== op || this._destroyed)
+                return;
+            op.before = this._listOk ? new Map(this._apps.map(a => [a.name, a.verify])) : null;
+            this._startOp(op, bin, background);
+            this._saveState();
+        }, true);
+    }
+
+    _startOp(op, bin, background) {
+        let args = op.args;
+        let direct = this._direct.join(',') || '-';
         if (background) {
             // No tty: give appman's tput/fold a terminal type and a width.
-            // helper.sh lowers the priority (idle I/O for automatic updates), then execs appman.
-            this._capture(['bash', this._helper, 'bg', op.auto ? 'auto' : 'user', bin, '-y'].concat(args),
+            // helper.sh lowers the priority (idle I/O for automatic updates), then runs appman.
+            let proc = this._capture(['bash', this._helper, 'bg', op.auto ? 'auto' : 'user', direct, bin, '-y'].concat(args),
                 (out, status) => this._finishOp(op, out, status), null, { TERM: 'dumb', COLUMNS: '100' });
+            op.pid = proc ? proc.get_identifier() : null;
             return;
         }
 
         // Terminal: completion comes back through the stamp file (inotify).
         try {
-            this._stampMon = Gio.File.new_for_path(STAMP_FILE).monitor_file(Gio.FileMonitorFlags.NONE, null);
-            this._stampMon.connect('changed', (m, f, o, ev) => {
-                if (ev === Gio.FileMonitorEvent.CHANGES_DONE_HINT || ev === Gio.FileMonitorEvent.CREATED)
-                    this._readStamp(op);
-            });
+            this._watchStamp(op);
             // "env bash" rather than "bash": some terminals (e.g. Ghostty)
             // inject shell integration flags when the command is bash itself.
-            let argv = this._terminalArgv().concat(['env', 'bash', this._helper, 'run', STAMP_FILE, op.id, bin]).concat(args);
+            let argv = this._terminalArgv().concat(['env', 'bash', this._helper, 'run', STAMP_FILE, op.id, direct, bin]).concat(args);
             // GSubprocess reaps the child by itself; nothing to wait for.
             this._launcher(Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE).spawnv(argv);
         } catch (e) {
             this._finishOp(op, null, -1);
-            this._notify(_("Could not open a terminal"),
-                _("Check the terminal setting, or turn off \"Run menu actions in a terminal window\"."));
+            this._notify(_("Could not open a terminal"), op.terminal
+                ? _("This action needs a terminal. Check \"Terminal command\" in the applet settings.")
+                : _("Check the terminal setting, or turn off \"Run menu actions in a terminal window\"."));
             return;
         }
         this._setTimer('opstart', OP_START_GRACE_SECS, () => {
@@ -865,6 +1028,80 @@ class AppManApplet extends Applet.TextIconApplet {
                 }
             });
         });
+    }
+
+    _watchStamp(op) {
+        this._stampMon = Gio.File.new_for_path(STAMP_FILE).monitor_file(Gio.FileMonitorFlags.NONE, null);
+        this._stampMon.connect('changed', (m, f, o, ev) => {
+            if (ev === Gio.FileMonitorEvent.CHANGES_DONE_HINT || ev === Gio.FileMonitorEvent.CREATED)
+                this._readStamp(op);
+        });
+    }
+
+    // An operation saved by a previous instance of the applet (reloaded or
+    // Cinnamon restarted while AppMan was running): wait for it to end, then
+    // check its outcome as usual, so that an app it removed is still reported.
+    _resumeOp(saved) {
+        if (!saved || !saved.id || this._op)
+            return;
+        let op = Object.assign({}, saved, {
+            before: Array.isArray(saved.before) ? new Map(saved.before) : null,
+            started: !!saved.background,
+            resumed: true,
+        });
+        this._op = op;
+        this._updatePanel();
+        let left = OP_WATCHDOG_SECS - (nowSecs() - (op.startedAt || 0));
+        if (left <= 0) {
+            this._finishOp(op, null, -1);
+            return;
+        }
+        this._setTimer('watchdog', left, () => this._finishOp(op, null, -1));
+        if (!op.background) {
+            // The stamp file says how far it got. Without a stamp for this
+            // operation the terminal never started it, unless it is still
+            // within its time to start.
+            this._watchStamp(op);
+            let giveUp = () => this._readStamp(op, () => {
+                if (this._op === op && !op.started)
+                    this._finishOp(op, null, -1);
+            });
+            this._readStamp(op, () => {
+                if (this._op !== op || op.started)
+                    return;
+                let grace = OP_START_GRACE_SECS - (nowSecs() - (op.startedAt || 0));
+                if (grace > 0)
+                    this._setTimer('opstart', grace, giveUp);
+                else
+                    this._finishOp(op, null, -1);
+            });
+            return;
+        }
+        // Its output is lost with the old instance; only the exit can be seen.
+        // This checks /proc every few seconds, and only while such a leftover
+        // operation runs.
+        let poll = () => {
+            if (this._op !== op || this._destroyed)
+                return;
+            let cmd = Gio.File.new_for_path(`/proc/${op.pid}/cmdline`);
+            cmd.load_contents_async(null, (f, res) => {
+                let alive = false;
+                try {
+                    let [, bytes] = f.load_contents_finish(res);
+                    alive = decoder.decode(bytes).includes('helper.sh');
+                } catch (e) {
+                    // the process is gone
+                }
+                if (alive)
+                    this._setTimer('resume', 10, poll);
+                else
+                    this._finishOp(op, null, 0);
+            });
+        };
+        if (op.pid)
+            poll();
+        else
+            this._finishOp(op, null, 0);
     }
 
     _readStamp(op, then = null) {
@@ -891,6 +1128,7 @@ class AppManApplet extends Applet.TextIconApplet {
         this._op = null;
         this._clearTimer('watchdog');
         this._clearTimer('opstart');
+        this._clearTimer('resume');
         if (this._stampMon) {
             this._stampMon.cancel();
             this._stampMon = null;
@@ -905,13 +1143,16 @@ class AppManApplet extends Applet.TextIconApplet {
         // be disabled (Do Not Disturb drops them entirely).
         let failed = status !== 0;
         let hasLog = false;
+        let notes = [];
         if (op.background && output !== null) {
             let clean = output.replace(ANSI_RE, '').replace(/\r/g, '\n').split('\n')
                 .map(l => l.trimEnd()).filter(l => l.trim() && !/^\s*[-─━=]{6,}\s*$/.test(l));
             // appman exits 0 even on errors, so read its messages. Its errors
             // carry ✖, 💀 or an upper-case ERROR; plain "cannot be" also
-            // matches warnings ("⚠️ Checksum cannot be verified").
-            failed = failed || clean.some(l => /✖|💀|\bERROR\b/.test(l));
+            // matches warnings ("⚠️ Checksum cannot be verified"). Checksum
+            // results are judged below from AM-VERIFIED, which also knows
+            // about ignored and locked apps.
+            failed = failed || clean.some(l => /✖|💀|\bERROR\b/.test(l) && !/Checksum/i.test(l));
             let started = GLib.DateTime.new_from_unix_local(op.startedAt).format('%Y-%m-%d %H:%M:%S');
             saveText(LOG_FILE, [
                 `# ${op.title}`,
@@ -920,16 +1161,82 @@ class AppManApplet extends Applet.TextIconApplet {
                 '',
             ].concat(clean).join('\n') + '\n');
             hasLog = true;
-            if (!op.quiet || failed) {
-                let tail = clean.filter(l => !/^\s*>>/.test(l)).slice(-5).map(l => l.trim()).join('\n');
-                this._notify(failed ? _("%s: finished with problems").format(op.title)
-                    : _("%s: done").format(op.title), tail);
-            }
+            notes.push(clean.filter(l => !/^\s*>>/.test(l)).slice(-5).map(l => l.trim()).join('\n'));
         }
-        this._lastOp = { title: op.title, ok: !failed, time: nowSecs(), log: hasLog };
-        this._lastOpSeen = !failed;
 
         this._refreshList(() => {
+            if (this._destroyed)
+                return;
+            // What the command really did, from the app folders. Only when it
+            // really ran, and when both lists can be trusted.
+            let ran = op.background || op.started;
+            let now = new Map(this._apps.map(a => [a.name, a]));
+            let before = op.before;
+            let lost = [], retry = [];
+            if (ran && before && this._listOk) {
+                let removedOnPurpose = op.kind === 'remove' ? op.apps || [] : [];
+                lost = [...before.keys()].filter(n => !now.has(n) && !removedOnPurpose.includes(n));
+                if (op.kind === 'install') {
+                    // A new app that did not install is only reported (not when
+                    // the user closed the terminal: exit code 130); one that an
+                    // earlier operation had removed stays listed in the menu
+                    // until it is back.
+                    let missing = (op.apps || []).filter(n => !now.has(n) && !lost.includes(n));
+                    lost = lost.concat(missing.filter(n => this._lost.includes(n)));
+                    retry = status === 130 ? [] : missing.filter(n => !this._lost.includes(n));
+                }
+                let kept = removedOnPurpose.filter(n => now.has(n));
+                if (kept.length) {
+                    failed = true;
+                    notes.push(_("Still installed: %s").format(kept.join(', ')));
+                }
+                if (lost.length || retry.length) {
+                    failed = true;
+                    this._lost = this._lost.filter(n => !lost.includes(n)).concat(lost);
+                    notes.push(_("Not installed after this operation: %s").format(lost.concat(retry).join(', ')));
+                }
+
+                // Checksum mismatches after the command (locked and ignored apps
+                // left out). For an app that already failed before, the command
+                // downloaded it directly (see _pruneResults), so the file is the
+                // one AppMan tracks and the published checksum is probably wrong.
+                if (['update', 'redownload', 'reinstall'].includes(op.kind)) {
+                    let watch = new Set(this._checksumFailed().map(x => x.name));
+                    // Without app names only a full update touches every app.
+                    let targets = op.apps || (op.kind === 'update' ? [...now.keys()] : []);
+                    let bad = targets.filter(n => watch.has(n));
+                    let stillBad = bad.filter(n => before.get(n) === 'fail');
+                    let newBad = bad.filter(n => before.get(n) !== 'fail');
+                    if (newBad.length)
+                        notes.push(_("Checksum mismatch: %s. Use \"Download again\" in the menu.").format(newBad.join(', ')));
+                    if (stillBad.length) {
+                        notes.push(_("The checksum of %s still does not match. The file is the one AppMan tracks: the checksum published upstream may be wrong. You can ignore the warning until the next version.")
+                            .format(stillBad.join(', ')));
+                    }
+                    if (bad.length)
+                        failed = true;
+                }
+            }
+
+            // An operation taken over from a previous instance ran without
+            // anyone reading its output: only the problems found above are
+            // known, so it is not reported as done.
+            let unknown = !!op.resumed && op.background && !failed;
+            if (!unknown) {
+                this._lastOp = { title: op.title, ok: !failed, time: nowSecs(), log: hasLog };
+                this._lastOpSeen = !failed;
+            }
+            let body = notes.filter(t => t).join('\n');
+            let again = lost.concat(retry);
+            if (again.length) {
+                this._notify(_("%s: finished with problems").format(op.title), body,
+                    [{ id: 'install', label: _("Install again"), cb: () => this.installApps(again) }]);
+            } else if (failed && (op.background || notes.length)) {
+                this._notify(_("%s: finished with problems").format(op.title), body);
+            } else if (op.background && !op.quiet && !unknown) {
+                this._notify(_("%s: done").format(op.title), body);
+            }
+
             this._rebuildDynamic();
             this._saveState();
             let limited = this._rateLimited().map(a => a.name);
@@ -937,7 +1244,7 @@ class AppManApplet extends Applet.TextIconApplet {
                 this.runCheck({ apps: limited });
             else if (this._pendingAuto)
                 this._autoCheck();
-        });
+        }, true);
     }
 
     // `appman apikey` asks for the token (hidden input), so it runs in a terminal.
@@ -962,12 +1269,43 @@ class AppManApplet extends Applet.TextIconApplet {
 
     installApp(name, desc) {
         this._confirm(_("Install \"%s\"?").format(name) + (desc ? `\n\n${desc}` : ''), () =>
-            this._runAppman(['-i', name], { title: _("Install %s").format(name), apps: [name], kind: 'install' }));
+            this._runAppman(['-i', name], { title: _("Install %s").format(name), apps: [name], kind: 'install', terminal: true }));
     }
 
+    // Installs again apps that an operation left uninstalled (no confirmation:
+    // the user asked for exactly this from a notification or the menu).
+    installApps(names) {
+        if (!names.length)
+            return;
+        this._runAppman(['-i'].concat(names), {
+            title: names.length === 1 ? _("Install %s").format(names[0]) : _("Install %d apps").format(names.length),
+            apps: names, kind: 'install', terminal: true,
+        });
+    }
+
+    dismissLost() {
+        this._lost = [];
+        this._saveState();
+        this._rebuildDynamic();
+    }
+
+    // Installation scripts can ask questions (which build to use, for
+    // example) that -y does not answer. Without a terminal the answer is
+    // empty, the script fails and AppMan deletes the app: so installs and
+    // reinstalls always run in a terminal.
     reinstallApp(name) {
-        this._confirm(_("Reinstall \"%s\"?\nAppMan removes it and installs it again from its database.").format(name), () =>
-            this._runAppman(['reinstall', name], { title: _("Reinstall %s").format(name), apps: [name], kind: 'reinstall' }));
+        this.reinstallApps([name]);
+    }
+
+    reinstallApps(names) {
+        if (!names.length)
+            return;
+        let what = names.length === 1 ? `"${names[0]}"` : names.join(', ');
+        this._confirm(_("Reinstall %s?\nAppMan removes it and installs it again from its database. If the installation fails, the app stays removed: the menu then offers to install it again.").format(what), () =>
+            this._runAppman(['reinstall'].concat(names), {
+                title: names.length === 1 ? _("Reinstall %s").format(names[0]) : _("Reinstall %d apps").format(names.length),
+                apps: names, kind: 'reinstall', terminal: true,
+            }));
     }
 
     removeApp(name) {
@@ -1069,6 +1407,9 @@ class AppManApplet extends Applet.TextIconApplet {
             tip.push(_("Checking for updates…"));
         else
             tip.push(count ? _("Updates available: %d").format(count) : _("All apps are up to date"));
+        let bad = this._checksumFailed().length;
+        if (bad)
+            tip.push(_("Checksum mismatch: %d (see the menu)").format(bad));
         tip.push(_("Last check: %s").format(fmtTime(this._lastCheck)));
         if (this._lastOp && !this._op) {
             tip.push(this._lastOp.ok ? _("Last operation: %s (done)").format(this._lastOp.title)
@@ -1127,18 +1468,18 @@ class AppManApplet extends Applet.TextIconApplet {
         this._header.actor.remove_style_pseudo_class('insensitive');
         this.menu.addMenuItem(this._header);
 
-        this._checkItem = new PopupMenu.PopupIconMenuItem(_("Check for updates"), 'xsi-view-refresh', St.IconType.SYMBOLIC);
+        this._checkItem = new PopupMenu.PopupIconMenuItem(_("Check for updates"), sym('view-refresh'), St.IconType.SYMBOLIC);
         this._checkItem.connect('activate', () => this.runCheck({ manual: true }));
         this.menu.addMenuItem(this._checkItem);
 
-        this._updateAllItem = new PopupMenu.PopupIconMenuItem(_("Update all"), 'xsi-document-save', St.IconType.SYMBOLIC);
+        this._updateAllItem = new PopupMenu.PopupIconMenuItem(_("Update all"), sym('document-save'), St.IconType.SYMBOLIC);
         this._updateAllItem.connect('activate', () => this.updateApps(this._updates().map(a => a.name)));
         this.menu.addMenuItem(this._updateAllItem);
 
         this._updatesSection = new PopupMenu.PopupMenuSection();
         this.menu.addMenuItem(this._updatesSection);
 
-        this._lastOpItem = new PopupMenu.PopupIconMenuItem('', 'xsi-emblem-ok', St.IconType.SYMBOLIC);
+        this._lastOpItem = new PopupMenu.PopupIconMenuItem('', sym('emblem-ok'), St.IconType.SYMBOLIC);
         this._lastOpItem.connect('activate', () => {
             if (this._lastOp && this._lastOp.log)
                 this._openUri(LOG_FILE);
@@ -1187,19 +1528,19 @@ class AppManApplet extends Applet.TextIconApplet {
             it.connect('activate', cb);
             tools.menu.addMenuItem(it);
         };
-        addTool(_("Full update (appman -u)"), 'xsi-document-save', () => this.fullUpdate());
-        addTool(_("Reinstall apps whose install script changed"), 'xsi-view-refresh',
-            () => this._runAppman(['reinstall'], { title: _("Reinstall changed apps"), kind: 'reinstall' }));
-        addTool(_("Update AppMan itself (appman -s)"), 'xsi-emblem-synchronizing',
+        addTool(_("Full update (appman -u)"), sym('document-save'), () => this.fullUpdate());
+        addTool(_("Reinstall apps whose install script changed"), sym('view-refresh'),
+            () => this._runAppman(['reinstall'], { title: _("Reinstall changed apps"), kind: 'reinstall', terminal: true }));
+        addTool(_("Update AppMan itself (appman -s)"), sym('emblem-synchronizing'),
             () => this._runAppman(['-s'], { title: _("Update AppMan"), kind: 'sync' }));
-        addTool(_("Clean up leftovers (appman -c)"), 'xsi-user-trash',
+        addTool(_("Clean up leftovers (appman -c)"), sym('user-trash'),
             () => this._runAppman(['-c'], { title: _("Clean up"), kind: 'clean' }));
-        addTool(_("Set GitHub token (appman apikey)"), 'xsi-dialog-password', () => this.setGithubToken());
-        addTool(_("Open the apps folder"), 'xsi-folder-open', () => {
+        addTool(_("Set GitHub token (appman apikey)"), sym('dialog-password'), () => this.setGithubToken());
+        addTool(_("Open the apps folder"), sym('folder-open'), () => {
             if (this._appsPath)
                 this._openUri(this._appsPath);
         });
-        addTool(_("Applet settings"), 'xsi-applications-preferences', () => this.configureApplet());
+        addTool(_("Applet settings"), sym('applications-preferences'), () => this.configureApplet());
         this.menu.addMenuItem(tools);
 
         this.menu.connect('open-state-changed', (m, open) => {
@@ -1254,7 +1595,7 @@ class AppManApplet extends Applet.TextIconApplet {
             if (lo.log)
                 text += '  ·  ' + _("show log");
             this._lastOpItem.label.set_text(text);
-            this._lastOpItem.setIconSymbolicName(lo.ok ? 'xsi-emblem-ok' : 'xsi-dialog-warning');
+            this._lastOpItem.setIconSymbolicName(lo.ok ? sym('emblem-ok') : sym('dialog-warning'));
             this._lastOpItem.setSensitive(!!lo.log);
         }
         this._checkItem.label.set_text(this._checking ? _("Checking…") : _("Check for updates"));
@@ -1280,6 +1621,30 @@ class AppManApplet extends Applet.TextIconApplet {
             more.label.add_style_class_name('appman-dim');
             this._updatesSection.addMenuItem(more);
         }
+        if (this._lost.length) {
+            let row = new NoticeRow(this, _("Not installed after a failed operation: %s").format(this._lost.join(', ')));
+            row.addButton(sym('list-add'), _("Install again"), () => this.installApps(this._lost.slice()));
+            row.addButton(sym('window-close'), _("Dismiss"), () => this.dismissLost());
+            row.connect('activate', () => this.installApps(this._lost.slice()));
+            this._updatesSection.addMenuItem(row);
+        }
+        // An app with an update pending gets fixed by that update (direct download).
+        let bad = this._checksumFailed().filter(a => !updates.includes(a));
+        if (bad.length) {
+            let head = new PopupMenu.PopupIconMenuItem(
+                _("Checksum mismatch: download the app again"),
+                sym('dialog-warning'), St.IconType.SYMBOLIC, { reactive: false });
+            this._updatesSection.addMenuItem(head);
+            for (let app of bad.slice(0, MAX_UPDATE_ROWS))
+                this._updatesSection.addMenuItem(new AppRow(this, app, { kind: 'checksum' }));
+            let fixable = bad.filter(a => a.state === 'updatable').map(a => a.name);
+            if (fixable.length > 1) {
+                let all = new PopupMenu.PopupIconMenuItem(_("Download all again (%d)").format(fixable.length),
+                    sym('folder-download'), St.IconType.SYMBOLIC);
+                all.connect('activate', () => this.redownloadApps(fixable));
+                this._updatesSection.addMenuItem(all);
+            }
+        }
         let limited = this._rateLimited();
         let errs = this._errors().filter(a => !limited.includes(a));
         if (errs.length) {
@@ -1291,10 +1656,10 @@ class AppManApplet extends Applet.TextIconApplet {
         if (limited.length) {
             let it = new PopupMenu.PopupIconMenuItem(
                 _("%s: %d apps not checked").format(this._rateLimitText(), limited.length),
-                'xsi-dialog-warning', St.IconType.SYMBOLIC, { reactive: false });
+                sym('dialog-warning'), St.IconType.SYMBOLIC, { reactive: false });
             this._updatesSection.addMenuItem(it);
             let tok = new PopupMenu.PopupIconMenuItem(_("Set a GitHub token to raise the limit (appman apikey)…"),
-                'xsi-dialog-password', St.IconType.SYMBOLIC);
+                sym('dialog-password'), St.IconType.SYMBOLIC);
             tok.label.add_style_class_name('appman-dim');
             tok.connect('activate', () => this.setGithubToken());
             this._updatesSection.addMenuItem(tok);
@@ -1402,6 +1767,11 @@ class AppManApplet extends Applet.TextIconApplet {
 
     on_applet_removed_from_panel() {
         this._destroyed = true;
+        // Write a pending state change now (a reload follows right away).
+        if (this._timers.save) {
+            this._clearTimer('save');
+            this._writeState();
+        }
         for (let name of Object.keys(this._timers))
             this._clearTimer(name);
         if (this._checkProc) {

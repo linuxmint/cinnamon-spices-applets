@@ -6,10 +6,15 @@
 # niced, with limited parallelism and hard timeouts.
 #
 #   helper.sh list                    installed apps (TSV); the header line also
-#                                     carries the resolved path of appman
+#                                     carries the resolved path of appman. The
+#                                     last column is AppMan's checksum result:
+#                                     ok, fail, or empty (not verified)
 #   helper.sh check [APP...]          check for updates without applying them (TSV)
-#   helper.sh bg auto|user CMD...     run CMD at lowered priority (background ops)
-#   helper.sh run STAMP ID CMD [ARGS...] run an AppMan command inside a terminal
+#   helper.sh bg auto|user DIRECT CMD...   run CMD at lowered priority (background ops)
+#   helper.sh run STAMP ID DIRECT CMD...   run an AppMan command inside a terminal
+#
+# DIRECT is a comma-separated list of apps to download directly instead of
+# with appimageupdatetool, or "-" for none: see _direct_downloads.
 #
 # Program lookups (appman, nice, ionice) happen here, in a separate process,
 # so the applet never blocks Cinnamon with synchronous PATH walks.
@@ -82,6 +87,50 @@ _gh_quota() {
 
 _uses_github_api() { grep -q 'api\.github\.com' "$APPSPATH/$1/AM-updater" 2>/dev/null; }
 
+# AM-updater scripts made from the AM templates first try
+#     appimageupdatetool -Or ./"$APP" && ... && echo "$version" > ./version && exit 0
+# and download "$version" with wget only when that fails or the tool is
+# missing. appimageupdatetool follows the update information embedded in the
+# AppImage, which can point to another release than the one AM tracks (a
+# fixed tag, or "latest" stable for an app AM follows on the nightly
+# channel). Then it keeps the wrong file while the script records the new
+# version, and AppMan's checksum check fails again on every update.
+#
+# For the apps in $1 (comma-separated), put first in PATH a stand-in
+# appimageupdatetool that fails, so their updater falls through to the
+# direct download of exactly the file AM tracks. Any other caller (another
+# app, "appman -u --launcher") gets the real tool. The updater replaces the
+# old file only after a complete download, so a failed download changes nothing.
+#
+# The real tool is called by absolute path: AppMan may put its own folders
+# before ours in PATH, and a lookup by name would find the stand-in again.
+DIRECT_DIR=""
+_direct_downloads() {
+	local list="" name real q="'"
+	local -a names
+	IFS=, read -r -a names <<< "${1:-}"
+	# The names are written into a script: accept plain app names only.
+	for name in "${names[@]}"; do
+		case "$name" in ''|-|*[!A-Za-z0-9._+-]*) continue ;; esac
+		list="$list,$name"
+	done
+	[ -n "$list" ] || return 0
+	real=$(command -v appimageupdatetool 2>/dev/null)
+	DIRECT_DIR=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/appman-applet-bin.XXXXXX") || { DIRECT_DIR=""; return 0; }
+	{
+		printf '#!/bin/sh\n'
+		printf 'case "%s," in *",${PWD##*/},"*) exit 1 ;; esac\n' "$list"
+		if [ -n "$real" ]; then
+			# Single-quoted for sh, whatever the path contains.
+			printf "exec '%s' \"\$@\"\n" "${real//$q/$q\\$q$q}"
+		else
+			printf 'exit 127\n'
+		fi
+	} > "$DIRECT_DIR/appimageupdatetool"
+	chmod 755 "$DIRECT_DIR/appimageupdatetool"
+	export PATH="$DIRECT_DIR:$PATH"
+}
+
 # Same version extraction as appman's _check_version_filters (AM 10.x),
 # so versions shown in the applet match `appman -f`.
 _version_filter() {
@@ -133,7 +182,7 @@ cmd_list() {
 	bin=$(_appman_bin)
 	[ -n "$bin" ] && amver=$(grep -m1 -oE '^AMVERSION="[^"]+"' "$bin" 2>/dev/null | cut -d'"' -f2)
 	printf '#\t%s\t%s\t%s\n' "${amver:-?}" "$APPSPATH" "$bin"
-	local d name ver state icon
+	local d f name ver state icon verify
 	while IFS= read -r d; do
 		name="${d##*/}"
 		if [ -f "$d/version" ]; then
@@ -149,13 +198,23 @@ cmd_list() {
 		fi
 		icon=""
 		for f in "$d"/icons/*; do [ -f "$f" ] && { icon="$f"; break; }; done
-		printf '%s\t%s\t%s\t%s\t%s\n' "$name" "${ver:--}" "$state" "$icon" "$d"
+		# AM-VERIFIED holds the hashes when the download matched the digest
+		# published upstream, and "Checksum failure" when it did not.
+		verify=""
+		if [ -f "$d/AM-VERIFIED" ]; then
+			if grep -q "Checksum failure" "$d/AM-VERIFIED"; then verify=fail; else verify=ok; fi
+		fi
+		printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "${ver:--}" "$state" "$icon" "$d" "$verify"
 	done < <(_app_dirs)
 }
 
 # Print one TSV line: app, status, latest (human), detail code.
 # Detail codes (translated by the applet): no-updater, nonstandard, unsafe,
-# failed, empty, checksum.
+# failed, empty, ratelimit.
+#
+# A failed checksum is not reported here as an update: "list" carries it, and
+# the applet offers to download the app again, directly (see _direct_downloads:
+# a plain `appman -u` can fail the same way again).
 _out() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "${3:-}" "${4:-}"; }
 
 _check_one() {
@@ -199,10 +258,6 @@ EOF
 	if [ -z "$raw" ]; then
 		_out "$app" error "" empty; return
 	fi
-	# A failed checksum makes `appman -u` re-download the app anyway.
-	if [ "$status" = current ] && grep -sq "Checksum failure" "$dir/AM-VERIFIED"; then
-		_out "$app" update "$(printf '%s\n' "$raw" | _human_version "$app")" checksum; return
-	fi
 	_out "$app" "$status" "$(printf '%s\n' "$raw" | _human_version "$app")" ""
 }
 
@@ -224,7 +279,8 @@ cmd_check() {
 	# Apps that query the GitHub API. With the quota known, check only as
 	# many as it allows; the others would fail anyway.
 	local gh=() budget=-1 reset="" quota limited=0
-	for n in "${apps[@]}"; do _uses_github_api "$n" && gh+=("$n"); done
+	local -A is_gh=()
+	for n in "${apps[@]}"; do _uses_github_api "$n" && { gh+=("$n"); is_gh[$n]=1; }; done
 	if [ ${#gh[@]} -gt 0 ]; then
 		quota=$(_gh_quota)
 		[ -n "$quota" ] && { budget=${quota% *}; reset=${quota#* }; }
@@ -233,7 +289,7 @@ cmd_check() {
 	local out="$WORKDIR/results.tsv" running=0
 	: > "$out"
 	for n in "${apps[@]}"; do
-		if [ "$budget" -ge 0 ] && _uses_github_api "$n"; then
+		if [ "$budget" -ge 0 ] && [ -n "${is_gh[$n]:-}" ]; then
 			if [ "$budget" -le 0 ]; then
 				_out "$n" error "" ratelimit >> "$out"
 				limited=1
@@ -272,19 +328,37 @@ cmd_check() {
 }
 
 # Background operations: lower priority (idle I/O for automatic ones), then
-# replace this shell with the command.
+# run the command. No terminal: stdin is at EOF, so a prompt that "-y" does
+# not answer gets an empty answer instead of waiting forever.
+#
+# This shell stays as the parent of the command (no exec): an applet started
+# while the command runs recognizes the operation by this process. SIGPIPE is
+# ignored, here and in the command: if Cinnamon restarts, nobody reads the
+# output any more, and AppMan must not be killed halfway for printing a line.
 cmd_bg() {
+	trap '' PIPE
 	if [ "$1" = auto ]; then _lower_priority 15 idle; else _lower_priority 10; fi
-	shift
-	exec "$@"
+	_direct_downloads "$2"
+	shift 2
+	trap '[ -n "$DIRECT_DIR" ] && rm -rf "$DIRECT_DIR"' EXIT
+	trap 'exit 143' HUP INT TERM
+	local rc=0
+	"$@" || rc=$?
+	exit "$rc"
 }
 
 # The applet watches STAMP (inotify, no polling): "start <id>" when the
 # command begins, "done <id> <rc>" when it ends or the window is closed.
 cmd_run() {
-	local stamp="$1" id="$2"; shift 2
+	local stamp="$1" id="$2"
+	_direct_downloads "$3"
+	shift 3
 	RUN_RC=130
-	_finish() { printf 'done %s %s\n' "$id" "$RUN_RC" > "$stamp" 2>/dev/null; }
+	_finish() {
+		printf 'done %s %s\n' "$id" "$RUN_RC" > "$stamp" 2>/dev/null
+		[ -n "$DIRECT_DIR" ] && rm -rf "$DIRECT_DIR"
+		DIRECT_DIR=""
+	}
 	trap _finish EXIT
 	trap 'exit 130' HUP INT TERM
 	printf 'start %s\n' "$id" > "$stamp" 2>/dev/null
@@ -308,5 +382,5 @@ case "${1:-}" in
 	check) shift; export LC_ALL=C; cmd_check "$@" ;;
 	bg) shift; export LC_ALL=C.UTF-8; cmd_bg "$@" ;;
 	run) shift; cmd_run "$@" ;;
-	*) echo "usage: $0 {list|check [APP...]|bg auto|user CMD...|run STAMP ID CMD...}" >&2; exit 2 ;;
+	*) echo "usage: $0 {list|check [APP...]|bg auto|user DIRECT CMD...|run STAMP ID DIRECT CMD...}" >&2; exit 2 ;;
 esac
