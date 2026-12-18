@@ -1,0 +1,698 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: healthtick-cinnamon@KanTakahiro\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 16:33+0900\n"
+"PO-Revision-Date: 2026-12-07 00:00+0900\n"
+"Last-Translator: KanTakahiro\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:23
+msgid "Get up and move around"
+msgstr "立ち上がって体を動かしましょう"
+
+#: applet.js:23
+msgid "Look into the distance and rest your eyes"
+msgstr "遠くを見て目を休めましょう"
+
+#: applet.js:23
+msgid "Drink some water and stretch your neck and shoulders"
+msgstr "水を飲んで首や肩を伸ばしましょう"
+
+#: applet.js:118 applet.js:151
+msgid "Starting…"
+msgstr "起動中…"
+
+#: applet.js:127 applet.js:144 applet.js:335
+msgid "Pause"
+msgstr "一時停止"
+
+#: applet.js:128 applet.js:145
+msgid "Continue working (skip quiet hours)"
+msgstr "作業を続ける（静音時間をスキップ）"
+
+#: applet.js:130 applet.js:146
+msgid "Take a break now"
+msgstr "今すぐ休憩"
+
+#: applet.js:131 applet.js:147
+msgid "Restart timer"
+msgstr "タイマーをリセット"
+
+#: applet.js:133 applet.js:148
+msgid "Settings…"
+msgstr "設定…"
+
+#: applet.js:134
+#, javascript-format
+msgid "Cannot open the settings window: %s"
+msgstr "設定ウィンドウを開けません: %s"
+
+#: applet.js:136 applet.js:149
+msgid "Statistics…"
+msgstr "統計…"
+
+#: applet.js:137
+#, javascript-format
+msgid "Cannot open the statistics window: %s"
+msgstr "統計ウィンドウを開けません: %s"
+
+#: applet.js:144 applet.js:335
+msgid "Resume"
+msgstr "再開"
+
+#: applet.js:158
+#, javascript-format
+msgid "HealthTick: %s"
+msgstr "HealthTick: %s"
+
+#: applet.js:159
+#, javascript-format
+msgid "Error: %s"
+msgstr "エラー: %s"
+
+#: applet.js:178
+msgid "Requires python3 and python3-gi."
+msgstr "python3 と python3-gi が必要です。"
+
+#: applet.js:193
+#, javascript-format
+msgid "%s Badge unlocked: %s"
+msgstr "%s バッジを獲得: %s"
+
+#: applet.js:199
+msgid "Data service did not start (requires python3)"
+msgstr "データサービスが起動しませんでした（python3 が必要です）"
+
+#: applet.js:202
+msgid "Failed to read settings"
+msgstr "設定の読み込みに失敗しました"
+
+#: applet.js:245
+#, javascript-format
+msgid "Long break in %d seconds"
+msgstr "%d 秒後に長い休憩"
+
+#: applet.js:245
+#, javascript-format
+msgid "Break in %d seconds"
+msgstr "%d 秒後に休憩"
+
+#: applet.js:325
+msgid "Break"
+msgstr "休憩"
+
+#: applet.js:327
+msgid "Done"
+msgstr "完了"
+
+#: applet.js:329
+msgid "Goal reached"
+msgstr "目標達成"
+
+#: applet.js:332
+#, javascript-format
+msgid "Done today: %d · Skipped: %d"
+msgstr "今日の完了: %d 回 · スキップ: %d 回"
+
+#: applet.js:333
+#, javascript-format
+msgid "Quiet hours, resuming in %s"
+msgstr "静音時間中、%s 後に再開"
+
+#: applet.js:334
+msgid "Working overtime"
+msgstr "時間外作業中"
+
+#: lib/overlay.js:23
+msgid "Time for a break"
+msgstr "休憩の時間です"
+
+#: lib/overlay.js:24
+msgid "Start break"
+msgstr "休憩を開始"
+
+#: lib/overlay.js:25
+msgid "Snooze 5 min"
+msgstr "5 分後に再通知"
+
+#: lib/overlay.js:26
+msgid "Skip"
+msgstr "スキップ"
+
+#: lib/overlay.js:27
+msgid "On break"
+msgstr "休憩中"
+
+#: lib/overlay.js:28
+msgid "On a long break"
+msgstr "長い休憩中"
+
+#: lib/overlay.js:29
+msgid "Activity detected, break paused"
+msgstr "操作を検出しました。休憩を一時停止します"
+
+#: lib/overlay.js:30
+msgid "Press Esc 3 times to end the break early"
+msgstr "Esc を 3 回押すと休憩を終了できます"
+
+#: lib/overlay.js:31
+msgid "Break complete"
+msgstr "休憩が完了しました"
+
+#: lib/overlay.js:32
+msgid "Back to work"
+msgstr "仕事に戻る"
+
+#: service/healthtick_service/badges.py:9
+msgid "First Steps"
+msgstr "はじめの一歩"
+
+#: service/healthtick_service/badges.py:9
+msgid "Beginner"
+msgstr "初心者"
+
+#: service/healthtick_service/badges.py:9
+msgid "Habit Forming"
+msgstr "習慣化"
+
+#: service/healthtick_service/badges.py:9
+msgid "Three-Week Pro"
+msgstr "3週間の達人"
+
+#: service/healthtick_service/badges.py:10
+msgid "Health Guardian"
+msgstr "健康の守護者"
+
+#: service/healthtick_service/badges.py:10
+msgid "Half-Century Pact"
+msgstr "五十日の約束"
+
+#: service/healthtick_service/badges.py:10
+msgid "Iron Will"
+msgstr "鉄の意志"
+
+#: service/healthtick_service/badges.py:10
+msgid "Quarter Champion"
+msgstr "四半期の王者"
+
+#: service/healthtick_service/badges.py:11
+msgid "Legendary Persistence"
+msgstr "伝説の継続力"
+
+#: service/healthtick_service/badges.py:11
+msgid "Half-Year Star"
+msgstr "半年の星"
+
+#: service/healthtick_service/badges.py:11
+msgid "Legend of the Year"
+msgstr "年間の伝説"
+
+#: service/healthtick_service/badges.py:14
+msgid "Getting Started"
+msgstr "積み上げの始まり"
+
+#: service/healthtick_service/badges.py:14
+msgid "Hitting Stride"
+msgstr "調子が出てきた"
+
+#: service/healthtick_service/badges.py:14
+msgid "Half-Century Mark"
+msgstr "五十回達成"
+
+#: service/healthtick_service/badges.py:14
+msgid "Hundred Milestone"
+msgstr "百回のマイルストーン"
+
+#: service/healthtick_service/badges.py:15
+msgid "Double Century"
+msgstr "二百回突破"
+
+#: service/healthtick_service/badges.py:15
+msgid "Road to 500"
+msgstr "500回への道"
+
+#: service/healthtick_service/badges.py:15
+msgid "Master of a Thousand"
+msgstr "千回の達人"
+
+#: service/healthtick_service/badges.py:15
+msgid "Peak of Two Thousand"
+msgstr "二千回の頂"
+
+#: service/healthtick_service/badges.py:16
+msgid "Legend of Five Thousand"
+msgstr "五千回の伝説"
+
+#: service/healthtick_service/badges.py:21
+#, python-format
+msgid "Daily goal met %d days in a row"
+msgstr "%d 日連続で目標達成"
+
+#: service/healthtick_service/badges.py:21
+#, python-format
+msgid "%d check-ins in total"
+msgstr "累計 %d 回"
+
+#: service/healthtick_settings/model.py:29
+msgid "Panel popup menu (default)"
+msgstr "パネルのポップアップメニュー（既定）"
+
+#: service/healthtick_settings/model.py:30
+msgid "Top-right card"
+msgstr "右上のカード"
+
+#: service/healthtick_settings/model.py:31
+msgid "Top-left card"
+msgstr "左上のカード"
+
+#: service/healthtick_settings/model.py:32
+msgid "Center-of-screen card"
+msgstr "画面中央のカード"
+
+#: service/healthtick_settings/model.py:33
+msgid "Fullscreen (blocks all keyboard and mouse input)"
+msgstr "全画面（キーボードとマウスの入力をすべて遮断）"
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Mon"
+msgstr "月"
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Tue"
+msgstr "火"
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Wed"
+msgstr "水"
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Thu"
+msgstr "木"
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Fri"
+msgstr "金"
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Sat"
+msgstr "土"
+
+#: service/healthtick_settings/model.py:139
+#: service/healthtick_settings/stats_window.py:27
+msgid "Sun"
+msgstr "日"
+
+#: service/healthtick_settings/stats_window.py:173
+#, python-format
+msgid "%(date)s: %(n)d check-ins"
+msgstr "%(date)s: %(n)d 回"
+
+#: service/healthtick_settings/stats_window.py:173
+#, python-format
+msgid "%(date)s: %(n)d min"
+msgstr "%(date)s: %(n)d 分"
+
+#: service/healthtick_settings/stats_window.py:180
+msgid "HealthTick Statistics"
+msgstr "HealthTick 統計"
+
+#: service/healthtick_settings/stats_window.py:189
+msgid "Completed today"
+msgstr "今日の完了"
+
+#: service/healthtick_settings/stats_window.py:189
+msgid "Current streak (days)"
+msgstr "連続日数"
+
+#: service/healthtick_settings/stats_window.py:189
+msgid "Longest streak (days)"
+msgstr "最長連続日数"
+
+#: service/healthtick_settings/stats_window.py:189
+msgid "Total completed"
+msgstr "累計完了"
+
+#: service/healthtick_settings/stats_window.py:190
+msgid "Weekly goal rate"
+msgstr "今週の達成率"
+
+#: service/healthtick_settings/stats_window.py:190
+msgid "Monthly goal rate"
+msgstr "今月の達成率"
+
+#: service/healthtick_settings/stats_window.py:190
+msgid "Daily average"
+msgstr "1日平均"
+
+#: service/healthtick_settings/stats_window.py:190
+msgid "Best single day"
+msgstr "1日の最高"
+
+#: service/healthtick_settings/stats_window.py:197
+msgid "Last 7 days"
+msgstr "直近 7 日間"
+
+#: service/healthtick_settings/stats_window.py:202
+msgid "Last 30 days"
+msgstr "直近 30 日間"
+
+#: service/healthtick_settings/stats_window.py:204
+msgid "Check-ins"
+msgstr "完了回数"
+
+#: service/healthtick_settings/stats_window.py:205
+msgid "Work time"
+msgstr "作業時間"
+
+#: service/healthtick_settings/stats_window.py:217
+msgid "Badges"
+msgstr "バッジ"
+
+#: service/healthtick_settings/stats_window.py:219
+msgid "Streak goals"
+msgstr "連続達成"
+
+#: service/healthtick_settings/stats_window.py:219
+msgid "Total check-ins"
+msgstr "累計"
+
+#: service/healthtick_settings/stats_window.py:256
+msgid "Shade: check-ins relative to the daily goal (darkest = goal reached)"
+msgstr "色の濃さ: 1日の目標に対する完了回数（目標達成が最も濃い）"
+
+#: service/healthtick_settings/stats_window.py:257
+msgid ""
+"Shade: relative to the longest work day in these 30 days; only finished work "
+"sessions are counted"
+msgstr "色の濃さ: 30 日間で最も作業時間が長い日を基準（終了した作業のみ集計）"
+
+#: service/healthtick_settings/stats_window.py:264
+#, python-format
+msgid "Next: %(icon)s %(name)s (%(n)d days to go)"
+msgstr "次: %(icon)s %(name)s（あと %(n)d 日）"
+
+#: service/healthtick_settings/stats_window.py:264
+#, python-format
+msgid "Next: %(icon)s %(name)s (%(n)d more check-ins)"
+msgstr "次: %(icon)s %(name)s（あと %(n)d 回）"
+
+#: service/healthtick_settings/stats_window.py:265
+msgid "All unlocked"
+msgstr "すべて獲得済み"
+
+#: service/healthtick_settings/stats_window.py:271
+#, python-format
+msgid "(%d to go)"
+msgstr "（あと %d）"
+
+#: service/healthtick_settings/stats_window.py:283
+#, python-format
+msgid ""
+"Failed to load statistics: %s (if the program was just updated, restart the "
+"data service)"
+msgstr ""
+"統計の読み込みに失敗しました: %s（更新直後の場合はデータサービスを再起動して"
+"ください）"
+
+#: service/healthtick_settings/stats_window.py:294
+#: service/healthtick_settings/stats_window.py:295
+#, python-format
+msgid "%(done)d / %(total)d days"
+msgstr "%(done)d / %(total)d 日"
+
+#: service/healthtick_settings/stats_window.py:319
+#: service/healthtick_settings/window.py:407
+msgid "Cannot connect to the HealthTick data service"
+msgstr "HealthTick データサービスに接続できません"
+
+#: service/healthtick_settings/stats_window.py:320
+#: service/healthtick_settings/window.py:408
+msgid "Make sure the HealthTick applet is loaded on the panel."
+msgstr ""
+"パネルに HealthTick アプレットが読み込まれていることを確認してください。"
+
+#: service/healthtick_settings/window.py:80
+msgid "HealthTick Settings"
+msgstr "HealthTick 設定"
+
+#: service/healthtick_settings/window.py:88
+msgid "Timer"
+msgstr "タイマー"
+
+#: service/healthtick_settings/window.py:89
+msgid "Reminders"
+msgstr "通知"
+
+#: service/healthtick_settings/window.py:90
+#: service/healthtick_settings/window.py:277
+msgid "Work hours"
+msgstr "勤務時間"
+
+#: service/healthtick_settings/window.py:91
+msgid "About"
+msgstr "バージョン情報"
+
+#: service/healthtick_settings/window.py:103
+#, python-format
+msgid "Failed to save: %s"
+msgstr "保存に失敗しました: %s"
+
+#: service/healthtick_settings/window.py:166
+msgid "Work duration"
+msgstr "作業時間"
+
+#: service/healthtick_settings/window.py:166
+msgid "minutes"
+msgstr "分"
+
+#: service/healthtick_settings/window.py:167
+msgid "Break duration"
+msgstr "休憩時間"
+
+#: service/healthtick_settings/window.py:167
+#: service/healthtick_settings/window.py:174
+msgid "seconds"
+msgstr "秒"
+
+#: service/healthtick_settings/window.py:168
+msgid "Daily goal"
+msgstr "1日の目標"
+
+#: service/healthtick_settings/window.py:168
+msgid "times"
+msgstr "回"
+
+#: service/healthtick_settings/window.py:169
+msgid "Pause after reaching goal"
+msgstr "目標達成後に自動で一時停止"
+
+#: service/healthtick_settings/window.py:169
+msgid "Stop the timer after the daily goal is met so you are not disturbed"
+msgstr "1日の目標を達成したらタイマーを止め、これ以上通知しません"
+
+#: service/healthtick_settings/window.py:172
+msgid "Enable long breaks"
+msgstr "長い休憩を有効にする"
+
+#: service/healthtick_settings/window.py:172
+msgid "Schedule a longer break after several work sessions"
+msgstr "数回の作業ごとに長めの休憩を挟みます"
+
+#: service/healthtick_settings/window.py:173
+msgid "work sessions"
+msgstr "回の作業ごと"
+
+#: service/healthtick_settings/window.py:175
+msgid "Long break interval"
+msgstr "長い休憩の間隔"
+
+#: service/healthtick_settings/window.py:176
+msgid "Long break duration"
+msgstr "長い休憩の時間"
+
+#: service/healthtick_settings/window.py:181
+msgid "System default"
+msgstr "システムの設定に従う"
+
+#: service/healthtick_settings/window.py:186
+msgid "Language"
+msgstr "言語"
+
+#: service/healthtick_settings/window.py:186
+msgid ""
+"Takes effect in the panel right away; open windows pick it up the next time "
+"they are opened"
+msgstr ""
+"パネルにはすぐ反映されます。開いているウィンドウには次に開いたときに反映され"
+"ます"
+
+#: service/healthtick_settings/window.py:197
+msgid "Reminder position"
+msgstr "通知の表示位置"
+
+#: service/healthtick_settings/window.py:197
+msgid ""
+"Default is the panel popup menu. Fullscreen covers every window and blocks "
+"all keyboard and mouse input until the break ends; press Esc 3 times within "
+"2 seconds to end it early"
+msgstr ""
+"既定はパネルのポップアップメニューです。全画面はすべてのウィンドウを覆い、休"
+"憩が終わるまでキーボードとマウスの入力をすべて遮断します。2 秒以内に Esc を "
+"3 回押すと途中で終了できます"
+
+#: service/healthtick_settings/window.py:199
+msgid "Require confirmation to start a break"
+msgstr "休憩の開始に確認を必要とする"
+
+#: service/healthtick_settings/window.py:200
+msgid "When off, the break starts automatically after the reminder"
+msgstr "オフの場合、通知後に自動で休憩が始まります"
+
+#: service/healthtick_settings/window.py:203
+msgid "Click here, then press a shortcut"
+msgstr "ここをクリックしてショートカットを押す"
+
+#: service/healthtick_settings/window.py:206
+msgid "Quick-confirm hotkey"
+msgstr "クイック確認ホットキー"
+
+#: service/healthtick_settings/window.py:206
+msgid ""
+"Press it when a reminder appears to start the break; Backspace disables it; "
+"it must include a modifier key"
+msgstr ""
+"通知が出たときに押すと休憩を開始します。Backspace で無効化。修飾キーが必要で"
+"す"
+
+#: service/healthtick_settings/window.py:210
+msgid "Notify before a break"
+msgstr "休憩前の予告通知"
+
+#: service/healthtick_settings/window.py:210
+msgid "Show a desktop notification before the break"
+msgstr "休憩の前にデスクトップ通知を表示します"
+
+#: service/healthtick_settings/window.py:211
+#: service/healthtick_settings/window.py:212
+msgid "seconds before"
+msgstr "秒前"
+
+#: service/healthtick_settings/window.py:213
+msgid "Notice before a regular break"
+msgstr "通常の休憩の予告"
+
+#: service/healthtick_settings/window.py:214
+msgid "Notice before a long break"
+msgstr "長い休憩の予告"
+
+#: service/healthtick_settings/window.py:219
+msgid "Reminder texts"
+msgstr "通知メッセージ"
+
+#: service/healthtick_settings/window.py:219
+msgid "One per line, picked at random; leave empty to use the built-in texts"
+msgstr "1行に1件。ランダムに選ばれます。空の場合は内蔵メッセージを使います"
+
+#: service/healthtick_settings/window.py:264
+msgid "Work days"
+msgstr "勤務日"
+
+#: service/healthtick_settings/window.py:267
+msgid "The timer stays paused all day on non-work days"
+msgstr "勤務日以外は終日タイマーを停止します"
+
+#: service/healthtick_settings/window.py:270
+msgid "Limit to work hours"
+msgstr "勤務時間を限定する"
+
+#: service/healthtick_settings/window.py:270
+msgid ""
+"Only count time within this range; pauses automatically after hours. Use "
+"“Continue working” in the panel menu to work overtime"
+msgstr ""
+"この時間帯のみ計測し、時間外は自動で一時停止します。パネルメニューの「作業を"
+"続ける」で時間外も作業できます"
+
+#: service/healthtick_settings/window.py:281
+msgid "Quiet hours"
+msgstr "静音時間"
+
+#: service/healthtick_settings/window.py:281
+msgid ""
+"The timer pauses during these periods (e.g. lunch, late night). An end time "
+"earlier than the start time means past midnight; no weekday selected means "
+"every day"
+msgstr ""
+"これらの時間帯はタイマーを停止します（昼休みや深夜など）。終了時刻が開始時刻"
+"より前の場合は日をまたぎます。曜日を選ばない場合は毎日です"
+
+#: service/healthtick_settings/window.py:287
+msgid "Add quiet period"
+msgstr "静音時間を追加"
+
+#: service/healthtick_settings/window.py:322
+msgid "Delete"
+msgstr "削除"
+
+#: service/healthtick_settings/window.py:354
+#, python-format
+msgid "Version %s"
+msgstr "バージョン %s"
+
+#: service/healthtick_settings/window.py:355
+msgid "A sedentary-work reminder for the Cinnamon panel."
+msgstr "Cinnamon パネル用の、座りっぱなしを防ぐリマインダーです。"
+
+#: service/healthtick_settings/window.py:356
+msgid ""
+"An independent Cinnamon reimplementation of HealthTick by lifedever. It is "
+"not an official upstream product."
+msgstr ""
+"lifedever 氏の HealthTick を Cinnamon 向けに独立して再実装したものです。上流"
+"の公式製品ではありません。"
+
+#: service/healthtick_settings/window.py:357
+msgid ""
+"Thanks to lifedever for creating HealthTick; its design and data format are "
+"the foundation of this project."
+msgstr ""
+"HealthTick を作ってくださった lifedever 氏に感謝します。本プロジェクトの設計"
+"とデータ形式は HealthTick に基づいています。"
+
+#: service/healthtick_settings/window.py:361
+msgid "Project home (GitLab)"
+msgstr "プロジェクトページ（GitLab）"
+
+#: service/healthtick_settings/window.py:361
+msgid "Report an issue"
+msgstr "問題を報告"
+
+#: service/healthtick_settings/window.py:362
+msgid "Upstream project (HealthTick)"
+msgstr "上流プロジェクト（HealthTick）"
+
+#: service/healthtick_settings/window.py:367
+msgid ""
+"Licensed under GPL-3.0. The icon is taken from the upstream project's logo."
+msgstr ""
+"GPL-3.0 でライセンスされています。アイコンは上流プロジェクトのロゴを使用して"
+"います。"
+
+#: service/healthtick_settings/window.py:384
+msgid ""
+"The hotkey must include at least one modifier key (Ctrl, Alt, Shift or "
+"Super)."
+msgstr ""
+"ホットキーには修飾キー（Ctrl、Alt、Shift、Super）を少なくとも 1 つ含めてくだ"
+"さい。"
