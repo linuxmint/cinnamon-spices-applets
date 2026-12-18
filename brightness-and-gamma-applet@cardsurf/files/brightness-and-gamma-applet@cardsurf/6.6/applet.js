@@ -40,7 +40,7 @@ function _require(relPath) {
 const uuid = "brightness-and-gamma-applet@cardsurf";
 
 var { find_program_in_path } = _require('./lib/findProgramInPath');
-var SunCalc = _require('./lib/suncalc');
+var SunCalc = _require('./lib/cxSuncalc');
 var AppletGui = _require('./lib/appletGui');
 var AppletConstants = _require('./lib/appletConstants');
 var Values = _require('./lib/values');
@@ -99,6 +99,8 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this.panel_orientation = orientation;
         this.applet_directory = this._get_applet_directory();
         this.is_running = true;
+
+        this.suncalc = new SunCalc.sunCalc();
 
         this.baga_icon = "baga"; //"sun"; //"baga";
         this.set_applet_icon_name(this.baga_icon + "-on");
@@ -227,7 +229,7 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     sunrise_sunset() {
-        let lat, lon;
+        var lat, lon;
         if (this.use_geoip_values) {
             lat = parseFloat(this.geolat);
             lon = parseFloat(this.geolon);
@@ -250,10 +252,12 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
           this.sunset = 20;
         } else {
           try {
-            var times = SunCalc.getTimes(new Date(), lat, lon);
+            var times = this.suncalc.getTimes(new Date(), lat, lon);
             this.sunrise = parseInt(times.sunrise.getHours()) + parseInt(times.sunrise.getMinutes()) / 60;
             this.sunset = parseInt(times.sunset.getHours()) + parseInt(times.sunset.getMinutes()) / 60;
+            //~ global.log("this.sunrise: " + this.sunrise + " - this.sunset: " + this.sunset);
           } catch(e) {
+            global.logError("cxSuncalc library doesn't work!!! " + e);
             let _sunset = this.gsettings.get_value("night-light-schedule-from").unpack(); // type (d)
             let _sunrise = this.gsettings.get_value("night-light-schedule-to").unpack(); // type (d)
             this.sunrise = Math.round(_sunrise * 4)/4;

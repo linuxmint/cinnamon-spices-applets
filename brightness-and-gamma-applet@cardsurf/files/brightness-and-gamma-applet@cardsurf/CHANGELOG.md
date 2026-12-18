@@ -1,3 +1,6 @@
+### v3.7.0~v20261218
+* Complete rewrite of the `suncalc` library.
+
 ### v3.6.2~20261212
 * Remove debug messages from `~/.xsession-errors` file.
 * Code cleanup.
