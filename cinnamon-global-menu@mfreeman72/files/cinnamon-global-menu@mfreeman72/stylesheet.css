@@ -45,6 +45,14 @@
     spacing: 4px;
 }
 
+/* Rows sit closer together than in the theme's own menus, so a long menu
+ * keeps its submenus on the screen and looks like the window's menu bar. */
+.globalmenu-menu .popup-menu-item,
+.globalmenu-menu .popup-sub-menu .popup-menu-item {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
 /* The keyboard shortcut at the end of an entry is quieter than its label. */
 .globalmenu-accel {
     color: #999999;

@@ -1127,6 +1127,7 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
         // applet does it.  The box keeps drawing the menu's background, border
         // and rounding, so themes and the blur extension see the menu they
         // know, and the scroll bar is drawn inside it.
+        this.box.add_style_class_name('globalmenu-menu');
         this._section = new PopupMenu.PopupMenuSection();
         this._scrollView = new St.ScrollView({
             style_class: 'globalmenu-menu-scroll vfade',

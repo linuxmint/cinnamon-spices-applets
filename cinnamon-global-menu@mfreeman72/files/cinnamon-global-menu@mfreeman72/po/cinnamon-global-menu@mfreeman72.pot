@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: cinnamon-global-menu@mfreeman72 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-16 11:51-0800\n"
+"POT-Creation-Date: 2026-12-18 11:17-0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -37,100 +37,100 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#. applet.js:1752 applet.js:1825
+#. applet.js:1753 applet.js:1826
 #, javascript-format
 msgid "Quit %s"
 msgstr ""
 
-#. applet.js:1753 applet.js:1826
+#. applet.js:1754 applet.js:1827
 msgid "Quit Application"
 msgstr ""
 
-#. applet.js:1812 applet.js:6159
+#. applet.js:1813 applet.js:6160
 msgid "Minimize Others"
 msgstr ""
 
-#. applet.js:1851
+#. applet.js:1852
 #, javascript-format
 msgid "About %s"
 msgstr ""
 
-#. applet.js:2044
+#. applet.js:2045
 msgid "About This Computer"
 msgstr ""
 
-#. applet.js:2047
+#. applet.js:2048
 msgid "System Settings"
 msgstr ""
 
-#. applet.js:2048
+#. applet.js:2049
 msgid "Software Manager"
 msgstr ""
 
-#. applet.js:2052
+#. applet.js:2053
 msgid "Clear Recent Items"
 msgstr ""
 
-#. applet.js:2056
+#. applet.js:2057
 #, javascript-format
 msgid "Force Quit %s"
 msgstr ""
 
-#. applet.js:2056
+#. applet.js:2057
 msgid "Force Quit"
 msgstr ""
 
-#. applet.js:2060
+#. applet.js:2061
 msgid "Sleep"
 msgstr ""
 
-#. applet.js:2061
+#. applet.js:2062
 msgid "Restart"
 msgstr ""
 
-#. applet.js:2062
+#. applet.js:2063
 msgid "Shut Down"
 msgstr ""
 
-#. applet.js:2065
+#. applet.js:2066
 msgid "Lock Screen"
 msgstr ""
 
-#. applet.js:2066
+#. applet.js:2067
 #, javascript-format
 msgid "Log Out %s"
 msgstr ""
 
-#. applet.js:2098
+#. applet.js:2099
 msgid "Recent Items"
 msgstr ""
 
-#. applet.js:2165
+#. applet.js:2166
 msgid "Recent Apps"
 msgstr ""
 
-#. applet.js:2188
+#. applet.js:2189
 msgid "Recent Files"
 msgstr ""
 
-#. applet.js:2195
+#. applet.js:2196
 msgid "Recent Network Locations"
 msgstr ""
 
-#. applet.js:2204
+#. applet.js:2205
 msgid "No Recent Items"
 msgstr ""
 
-#. applet.js:6151
+#. applet.js:6152
 #, javascript-format
 msgid "Minimize %s"
 msgstr ""
 
-#. applet.js:6151
+#. applet.js:6152
 msgid "Minimize"
 msgstr ""
 
-#. applet.js:6175
+#. applet.js:6176
 msgid "Show All"
 msgstr ""
 
