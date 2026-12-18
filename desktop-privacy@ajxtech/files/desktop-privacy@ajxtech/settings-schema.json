@@ -1,0 +1,22 @@
+{
+    "toggle-shortcut": {
+        "type": "keybinding",
+        "description": "Toggle desktop icons",
+        "tooltip": "Optional shortcut. Try Ctrl+Alt+H if available, or leave this blank.",
+        "default": ""
+    },
+    "show-status-text": {
+        "type": "switch",
+        "description": "Show status text on horizontal panels",
+        "default": false
+    },
+    "notify-on-toggle": {
+        "type": "switch",
+        "description": "Notify when the applet changes visibility",
+        "default": false
+    },
+    "restore-layout": {
+        "type": "generic",
+        "default": ""
+    }
+}
