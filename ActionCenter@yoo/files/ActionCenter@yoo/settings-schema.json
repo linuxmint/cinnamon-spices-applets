@@ -1,0 +1,1354 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "page-basic",
+            "page-topbtn",
+            "page-toggles",
+            "page-switch-settings",
+            "page-context",
+            "page-sections",
+            "page-deps"
+        ],
+        "page-basic": {
+            "type": "page",
+            "title": "Basic",
+            "sections": [
+                "sec-icon",
+                "sec-sect-manager",
+                "sec-smooth"
+            ]
+        },
+        "sec-sect-manager": {
+            "type": "section",
+            "title": "Sections",
+            "keys": [
+                "section-manager"
+            ]
+        },
+        "page-sections": {
+            "type": "page",
+            "title": "Section Settings",
+            "sections": [
+                "sec-sliders",
+                "sec-resource",
+                "sec-notif-extra"
+            ]
+        },
+        "sec-sliders": {
+            "type": "section",
+            "title": "Sliders",
+            "keys": [
+                "show-brightness",
+                "show-volume",
+                "slider-background"
+            ]
+        },
+        "sec-resource": {
+            "type": "section",
+            "title": "Resource Overview",
+            "keys": [
+                "res-cpu",
+                "res-ram",
+                "res-disk",
+                "res-gpu",
+                "res-net",
+                "res-sep",
+                "res-uptime"
+            ]
+        },
+        "sec-notif-extra": {
+            "type": "section",
+            "title": "Notifications",
+            "keys": [
+                "show-notif-clear",
+                "notifcenter-max-height"
+            ]
+        },
+        "page-toggles": {
+            "type": "page",
+            "title": "Toggle Switches",
+            "sections": [
+                "sec-toggles"
+            ]
+        },
+        "page-switch-settings": {
+            "type": "page",
+            "title": "Switch Settings",
+            "sections": [
+                "sec-refresh",
+                "sec-theme"
+            ]
+        },
+        "page-context": {
+            "type": "page",
+            "title": "Context Menu",
+            "sections": [
+                "sec-ctx-sound",
+                "sec-ctx-net",
+                "sec-ctx-printer",
+                "sec-ctx-notif"
+            ]
+        },
+        "page-deps": {
+            "type": "page",
+            "title": "Notes",
+            "sections": [
+                "sec-dep-display",
+                "sec-dep-system",
+                "sec-dep-readme"
+            ]
+        },
+        "page-topbtn": {
+            "type": "page",
+            "title": "Top Buttons",
+            "sections": [
+                "sec-topbtn-items",
+                "sec-topbtn-submenu",
+                "sec-other"
+            ]
+        },
+        "sec-topbtn-submenu": {
+            "type": "section",
+            "title": "Submenus",
+            "keys": [
+                "submenu-position",
+                "submenu-max-height"
+            ]
+        },
+        "sec-topbtn-items": {
+            "type": "section",
+            "title": "Visible Buttons",
+            "keys": [
+                "topbar-manager"
+            ]
+        },
+        "sec-icon": {
+            "type": "section",
+            "title": "Panel Icon",
+            "keys": [
+                "panel-icon",
+                "panel-icon-height"
+            ]
+        },
+        "sec-other": {
+            "type": "section",
+            "title": "Other",
+            "keys": [
+                "screenshot-command",
+                "power-mode"
+            ]
+        },
+        "sec-toggles": {
+            "type": "section",
+            "title": "Toggle Switches",
+            "keys": [
+                "toggle-icon-mode",
+                "toggle-icon-cols",
+                "toggle-manager"
+            ]
+        },
+        "sec-refresh": {
+            "type": "section",
+            "title": "Refresh Rate",
+            "keys": [
+                "refresh-rate-normal",
+                "refresh-rate-high"
+            ]
+        },
+        "sec-theme": {
+            "type": "section",
+            "title": "Dark Mode",
+            "keys": [
+                "dark-gtk-theme",
+                "dark-icon-theme",
+                "dark-cursor-theme",
+                "dark-cinnamon-theme",
+                "use-light-mode",
+                "light-gtk-theme",
+                "light-icon-theme",
+                "light-cursor-theme",
+                "light-cinnamon-theme"
+            ]
+        },
+        "sec-ctx-sound": {
+            "type": "section",
+            "title": "Sound",
+            "keys": [
+                "show-context-sound",
+                "show-context-mute-output",
+                "show-context-mute-input",
+                "show-context-sink-single"
+            ]
+        },
+        "sec-ctx-net": {
+            "type": "section",
+            "title": "Network",
+            "keys": [
+                "show-context-network",
+                "show-context-wired",
+                "show-context-wireless",
+                "show-context-wwan"
+            ]
+        },
+        "sec-ctx-printer": {
+            "type": "section",
+            "title": "Printer",
+            "keys": [
+                "show-context-printer"
+            ]
+        },
+        "sec-ctx-notif": {
+            "type": "section",
+            "title": "Notifications",
+            "keys": [
+                "show-context-notif-settings"
+            ]
+        },
+        "sec-dep-display": {
+            "type": "section",
+            "title": "Display Brightness",
+            "keys": [
+                "deps-display"
+            ]
+        },
+        "sec-dep-system": {
+            "type": "section",
+            "title": "System Tools",
+            "keys": [
+                "deps-system"
+            ]
+        },
+        "sec-dep-readme": {
+            "type": "section",
+            "title": "Documentation",
+            "keys": [
+                "open-readme"
+            ]
+        },
+        "sec-smooth": {
+            "type": "section",
+            "title": "Smooth Menu",
+            "keys": [
+                "smooth-animation"
+            ]
+        }
+    },
+    "panel-icon": {
+        "type": "iconfilechooser",
+        "default": "",
+        "description": "Panel Icon",
+        "tooltip": "Leave empty to use the built-in symbolic icon that follows the theme; or pick a custom image file"
+    },
+    "panel-icon-height": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "description": "Panel Icon Height (px, 0=auto)",
+        "tooltip": "0 = use panel icon size"
+    },
+    "screenshot-command": {
+        "type": "entry",
+        "default": "gnome-screenshot --interactive",
+        "description": "Screenshot Command",
+        "tooltip": "Command to run when clicking the screenshot button"
+    },
+    "show-player": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Player Module",
+        "tooltip": "Show/hide the MPRIS media player module"
+    },
+    "show-toggle-performance": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Power Mode Toggle"
+    },
+    "show-toggle-nightlight": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Night Light Toggle"
+    },
+    "show-toggle-darkmode": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Dark Mode Toggle"
+    },
+    "show-toggle-airplane": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Airplane Mode Toggle"
+    },
+    "show-toggle-focus": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Do Not Disturb Toggle",
+        "tooltip": "While enabled, notifications no longer pop up banners or play sounds, but are still collected into the notification list."
+    },
+    "focus-mode-active": {
+        "type": "switch",
+        "default": false,
+        "description": "Do Not Disturb state (internal)"
+    },
+    "show-toggle-refresh": {
+        "type": "switch",
+        "default": true,
+        "description": "Show High Refresh Mode Toggle",
+        "tooltip": "Switches the active output between the two rates below. X11 only (xrandr); hidden on Wayland."
+    },
+    "refresh-rate-normal": {
+        "type": "combobox",
+        "default": "60",
+        "description": "Normal Mode",
+        "tooltip": "Target rate for the normal state; the nearest rate actually supported by the current resolution is used",
+        "options": {
+            "50 Hz": "50",
+            "56 Hz": "56",
+            "60 Hz": "60",
+            "70 Hz": "70",
+            "72 Hz": "72",
+            "73 Hz": "73",
+            "75 Hz": "75",
+            "120 Hz": "120",
+            "144 Hz": "144",
+            "165 Hz": "165",
+            "180 Hz": "180"
+        }
+    },
+    "refresh-rate-high": {
+        "type": "combobox",
+        "default": "120",
+        "description": "High Refresh Mode",
+        "tooltip": "Target rate for the high-refresh state; the nearest rate actually supported by the current resolution is used",
+        "options": {
+            "50 Hz": "50",
+            "56 Hz": "56",
+            "60 Hz": "60",
+            "70 Hz": "70",
+            "72 Hz": "72",
+            "73 Hz": "73",
+            "75 Hz": "75",
+            "120 Hz": "120",
+            "144 Hz": "144",
+            "165 Hz": "165",
+            "180 Hz": "180"
+        }
+    },
+    "toggle-icon-mode": {
+        "type": "switch",
+        "default": false,
+        "description": "Icon Button Style",
+        "tooltip": "Show Power Mode, Night Light, Dark Mode, Airplane Mode (plus Do Not Disturb and High Refresh when available) as icon-only buttons stretched evenly across the full row width. Network and Bluetooth keep their wide rows."
+    },
+    "toggle-icon-cols": {
+        "type": "spinbutton",
+        "default": 6,
+        "min": 3,
+        "max": 8,
+        "step": 1,
+        "dependency": "toggle-icon-mode",
+        "description": "Icon Buttons Per Row",
+        "tooltip": "How many icon buttons to fit in one row when Icon Button Style is enabled (3–8)."
+    },
+    "toggle-manager": {
+        "type": "custom",
+        "file": "toggle_manager_widget.py",
+        "widget": "ToggleManager",
+        "description": "Arrange quick toggles"
+    },
+    "toggle-order": {
+        "type": "list",
+        "default": [
+            [
+                "performance"
+            ],
+            [
+                "nightlight"
+            ],
+            [
+                "darkmode"
+            ],
+            [
+                "airplane"
+            ],
+            [
+                "focus"
+            ],
+            [
+                "refresh"
+            ]
+        ],
+        "description": "Quick Toggle Order",
+        "columns": [
+            {
+                "id": "token",
+                "title": "Toggle",
+                "type": "string"
+            }
+        ]
+    },
+    "power-mode": {
+        "type": "switch",
+        "default": false,
+        "description": "Use System Dialog for Power Off",
+        "tooltip": "Yes: use cinnamon-session-quit dialog. No: show individual power items"
+    },
+    "dark-gtk-theme": {
+        "type": "combobox",
+        "default": "",
+        "description": "GTK Theme (dark mode)",
+        "tooltip": "GTK theme when Dark Mode is enabled",
+        "options": {
+            "(None)": "",
+            "Adwaita": "Adwaita",
+            "Adwaita-dark": "Adwaita-dark",
+            "Default": "Default",
+            "Emacs": "Emacs",
+            "HighContrast": "HighContrast",
+            "Mint-L": "Mint-L",
+            "Mint-L-Aqua": "Mint-L-Aqua",
+            "Mint-L-Blue": "Mint-L-Blue",
+            "Mint-L-Brown": "Mint-L-Brown",
+            "Mint-L-Dark": "Mint-L-Dark",
+            "Mint-L-Dark-Aqua": "Mint-L-Dark-Aqua",
+            "Mint-L-Dark-Blue": "Mint-L-Dark-Blue",
+            "Mint-L-Dark-Brown": "Mint-L-Dark-Brown",
+            "Mint-L-Dark-Grey": "Mint-L-Dark-Grey",
+            "Mint-L-Dark-Orange": "Mint-L-Dark-Orange",
+            "Mint-L-Dark-Pink": "Mint-L-Dark-Pink",
+            "Mint-L-Dark-Purple": "Mint-L-Dark-Purple",
+            "Mint-L-Dark-Red": "Mint-L-Dark-Red",
+            "Mint-L-Dark-Sand": "Mint-L-Dark-Sand",
+            "Mint-L-Dark-Teal": "Mint-L-Dark-Teal",
+            "Mint-L-Darker": "Mint-L-Darker",
+            "Mint-L-Darker-Aqua": "Mint-L-Darker-Aqua",
+            "Mint-L-Darker-Blue": "Mint-L-Darker-Blue",
+            "Mint-L-Darker-Brown": "Mint-L-Darker-Brown",
+            "Mint-L-Darker-Grey": "Mint-L-Darker-Grey",
+            "Mint-L-Darker-Orange": "Mint-L-Darker-Orange",
+            "Mint-L-Darker-Pink": "Mint-L-Darker-Pink",
+            "Mint-L-Darker-Purple": "Mint-L-Darker-Purple",
+            "Mint-L-Darker-Red": "Mint-L-Darker-Red",
+            "Mint-L-Darker-Sand": "Mint-L-Darker-Sand",
+            "Mint-L-Darker-Teal": "Mint-L-Darker-Teal",
+            "Mint-L-Grey": "Mint-L-Grey",
+            "Mint-L-Orange": "Mint-L-Orange",
+            "Mint-L-Pink": "Mint-L-Pink",
+            "Mint-L-Purple": "Mint-L-Purple",
+            "Mint-L-Red": "Mint-L-Red",
+            "Mint-L-Sand": "Mint-L-Sand",
+            "Mint-L-Teal": "Mint-L-Teal",
+            "Mint-X": "Mint-X",
+            "Mint-X-Aqua": "Mint-X-Aqua",
+            "Mint-X-Blue": "Mint-X-Blue",
+            "Mint-X-Brown": "Mint-X-Brown",
+            "Mint-X-Grey": "Mint-X-Grey",
+            "Mint-X-Orange": "Mint-X-Orange",
+            "Mint-X-Pink": "Mint-X-Pink",
+            "Mint-X-Purple": "Mint-X-Purple",
+            "Mint-X-Red": "Mint-X-Red",
+            "Mint-X-Sand": "Mint-X-Sand",
+            "Mint-X-Teal": "Mint-X-Teal",
+            "Mint-Y": "Mint-Y",
+            "Mint-Y-Aqua": "Mint-Y-Aqua",
+            "Mint-Y-Blue": "Mint-Y-Blue",
+            "Mint-Y-Dark": "Mint-Y-Dark",
+            "Mint-Y-Dark-Aqua": "Mint-Y-Dark-Aqua",
+            "Mint-Y-Dark-Blue": "Mint-Y-Dark-Blue",
+            "Mint-Y-Dark-Grey": "Mint-Y-Dark-Grey",
+            "Mint-Y-Dark-Orange": "Mint-Y-Dark-Orange",
+            "Mint-Y-Dark-Pink": "Mint-Y-Dark-Pink",
+            "Mint-Y-Dark-Purple": "Mint-Y-Dark-Purple",
+            "Mint-Y-Dark-Red": "Mint-Y-Dark-Red",
+            "Mint-Y-Dark-Sand": "Mint-Y-Dark-Sand",
+            "Mint-Y-Dark-Teal": "Mint-Y-Dark-Teal",
+            "Mint-Y-Grey": "Mint-Y-Grey",
+            "Mint-Y-Orange": "Mint-Y-Orange",
+            "Mint-Y-Pink": "Mint-Y-Pink",
+            "Mint-Y-Purple": "Mint-Y-Purple",
+            "Mint-Y-Red": "Mint-Y-Red",
+            "Mint-Y-Sand": "Mint-Y-Sand",
+            "Mint-Y-Teal": "Mint-Y-Teal",
+            "Nebula-Dark": "Nebula-Dark",
+            "Nebula-Dark-Studio": "Nebula-Dark-Studio",
+            "Nebula-Light": "Nebula-Light",
+            "Nebula-Light-Studio": "Nebula-Light-Studio"
+        }
+    },
+    "dark-icon-theme": {
+        "type": "combobox",
+        "default": "",
+        "description": "Icon Theme (dark mode)",
+        "tooltip": "Icon theme when Dark Mode is enabled",
+        "options": {
+            "(None)": "",
+            "Adwaita": "Adwaita",
+            "Bibata-Modern-Classic": "Bibata-Modern-Classic",
+            "Bibata-Modern-Ice": "Bibata-Modern-Ice",
+            "Bibata-Original-Classic": "Bibata-Original-Classic",
+            "Bibata-Original-Ice": "Bibata-Original-Ice",
+            "Breeze_Snow": "Breeze_Snow",
+            "DMZ-Black": "DMZ-Black",
+            "DMZ-White": "DMZ-White",
+            "GoogleDot-Black": "GoogleDot-Black",
+            "GoogleDot-White": "GoogleDot-White",
+            "HighContrast": "HighContrast",
+            "Humanity": "Humanity",
+            "Humanity-Dark": "Humanity-Dark",
+            "Infinity": "Infinity",
+            "LoginIcons": "LoginIcons",
+            "Mint-L": "Mint-L",
+            "Mint-L-Aqua": "Mint-L-Aqua",
+            "Mint-L-Blue": "Mint-L-Blue",
+            "Mint-L-Brown": "Mint-L-Brown",
+            "Mint-L-Grey": "Mint-L-Grey",
+            "Mint-L-Orange": "Mint-L-Orange",
+            "Mint-L-Pink": "Mint-L-Pink",
+            "Mint-L-Purple": "Mint-L-Purple",
+            "Mint-L-Red": "Mint-L-Red",
+            "Mint-L-Sand": "Mint-L-Sand",
+            "Mint-L-Teal": "Mint-L-Teal",
+            "Mint-L-Yellow": "Mint-L-Yellow",
+            "Mint-X": "Mint-X",
+            "Mint-X-Aqua": "Mint-X-Aqua",
+            "Mint-X-Blue": "Mint-X-Blue",
+            "Mint-X-Brown": "Mint-X-Brown",
+            "Mint-X-Grey": "Mint-X-Grey",
+            "Mint-X-Orange": "Mint-X-Orange",
+            "Mint-X-Pink": "Mint-X-Pink",
+            "Mint-X-Purple": "Mint-X-Purple",
+            "Mint-X-Red": "Mint-X-Red",
+            "Mint-X-Sand": "Mint-X-Sand",
+            "Mint-X-Teal": "Mint-X-Teal",
+            "Mint-X-Yellow": "Mint-X-Yellow",
+            "Mint-Y": "Mint-Y",
+            "Mint-Y-Aqua": "Mint-Y-Aqua",
+            "Mint-Y-Blue": "Mint-Y-Blue",
+            "Mint-Y-Cyan": "Mint-Y-Cyan",
+            "Mint-Y-Grey": "Mint-Y-Grey",
+            "Mint-Y-Navy": "Mint-Y-Navy",
+            "Mint-Y-Orange": "Mint-Y-Orange",
+            "Mint-Y-Pink": "Mint-Y-Pink",
+            "Mint-Y-Purple": "Mint-Y-Purple",
+            "Mint-Y-Red": "Mint-Y-Red",
+            "Mint-Y-Sand": "Mint-Y-Sand",
+            "Mint-Y-Teal": "Mint-Y-Teal",
+            "Mint-Y-Yaru": "Mint-Y-Yaru",
+            "Modern-Office-Night-Icons": "Modern-Office-Night-Icons",
+            "Numix-Circle": "Numix-Circle",
+            "Numix-Circle-Light": "Numix-Circle-Light",
+            "Numix-Square": "Numix-Square",
+            "Numix-Square-Light": "Numix-Square-Light",
+            "Papirus": "Papirus",
+            "Papirus-Dark": "Papirus-Dark",
+            "Papirus-Light": "Papirus-Light",
+            "XCursor-Pro-Dark": "XCursor-Pro-Dark",
+            "XCursor-Pro-Light": "XCursor-Pro-Light",
+            "Yaru": "Yaru",
+            "Yaru-bark": "Yaru-bark",
+            "Yaru-bark-dark": "Yaru-bark-dark",
+            "Yaru-blue": "Yaru-blue",
+            "Yaru-blue-dark": "Yaru-blue-dark",
+            "Yaru-dark": "Yaru-dark",
+            "Yaru-magenta": "Yaru-magenta",
+            "Yaru-magenta-dark": "Yaru-magenta-dark",
+            "Yaru-olive": "Yaru-olive",
+            "Yaru-olive-dark": "Yaru-olive-dark",
+            "Yaru-prussiangreen": "Yaru-prussiangreen",
+            "Yaru-prussiangreen-dark": "Yaru-prussiangreen-dark",
+            "Yaru-purple": "Yaru-purple",
+            "Yaru-purple-dark": "Yaru-purple-dark",
+            "Yaru-red": "Yaru-red",
+            "Yaru-red-dark": "Yaru-red-dark",
+            "Yaru-sage": "Yaru-sage",
+            "Yaru-sage-dark": "Yaru-sage-dark",
+            "Yaru-viridian": "Yaru-viridian",
+            "Yaru-viridian-dark": "Yaru-viridian-dark",
+            "breeze": "breeze",
+            "breeze-dark": "breeze-dark",
+            "breeze_cursors": "breeze_cursors",
+            "default": "default",
+            "ePapirus": "ePapirus",
+            "ePapirus-Dark": "ePapirus-Dark",
+            "hicolor": "hicolor",
+            "ubuntu-mono-dark": "ubuntu-mono-dark",
+            "ubuntu-mono-light": "ubuntu-mono-light"
+        }
+    },
+    "dark-cursor-theme": {
+        "type": "combobox",
+        "default": "",
+        "description": "Cursor Theme (dark mode)",
+        "tooltip": "Cursor theme when Dark Mode is enabled",
+        "options": {
+            "(None)": "",
+            "Adwaita": "Adwaita",
+            "Bibata-Modern-Classic": "Bibata-Modern-Classic",
+            "Bibata-Modern-Ice": "Bibata-Modern-Ice",
+            "Bibata-Original-Classic": "Bibata-Original-Classic",
+            "Bibata-Original-Ice": "Bibata-Original-Ice",
+            "Breeze_Snow": "Breeze_Snow",
+            "DMZ-Black": "DMZ-Black",
+            "DMZ-White": "DMZ-White",
+            "GoogleDot-Black": "GoogleDot-Black",
+            "GoogleDot-White": "GoogleDot-White",
+            "XCursor-Pro-Dark": "XCursor-Pro-Dark",
+            "XCursor-Pro-Light": "XCursor-Pro-Light",
+            "Yaru": "Yaru",
+            "breeze_cursors": "breeze_cursors"
+        }
+    },
+    "dark-cinnamon-theme": {
+        "type": "combobox",
+        "default": "",
+        "description": "Desktop Theme (dark mode)",
+        "tooltip": "Cinnamon desktop theme when Dark Mode is enabled",
+        "options": {
+            "(None)": "",
+            "Aura-Glass-Dark": "Aura-Glass-Dark",
+            "Mint-L": "Mint-L",
+            "Mint-L-Aqua": "Mint-L-Aqua",
+            "Mint-L-Blue": "Mint-L-Blue",
+            "Mint-L-Brown": "Mint-L-Brown",
+            "Mint-L-Dark": "Mint-L-Dark",
+            "Mint-L-Dark-Aqua": "Mint-L-Dark-Aqua",
+            "Mint-L-Dark-Blue": "Mint-L-Dark-Blue",
+            "Mint-L-Dark-Brown": "Mint-L-Dark-Brown",
+            "Mint-L-Dark-Grey": "Mint-L-Dark-Grey",
+            "Mint-L-Dark-Orange": "Mint-L-Dark-Orange",
+            "Mint-L-Dark-Pink": "Mint-L-Dark-Pink",
+            "Mint-L-Dark-Purple": "Mint-L-Dark-Purple",
+            "Mint-L-Dark-Red": "Mint-L-Dark-Red",
+            "Mint-L-Dark-Sand": "Mint-L-Dark-Sand",
+            "Mint-L-Dark-Teal": "Mint-L-Dark-Teal",
+            "Mint-L-Grey": "Mint-L-Grey",
+            "Mint-L-Orange": "Mint-L-Orange",
+            "Mint-L-Pink": "Mint-L-Pink",
+            "Mint-L-Purple": "Mint-L-Purple",
+            "Mint-L-Red": "Mint-L-Red",
+            "Mint-L-Sand": "Mint-L-Sand",
+            "Mint-L-Teal": "Mint-L-Teal",
+            "Mint-X": "Mint-X",
+            "Mint-X-Aqua": "Mint-X-Aqua",
+            "Mint-X-Blue": "Mint-X-Blue",
+            "Mint-X-Brown": "Mint-X-Brown",
+            "Mint-X-Grey": "Mint-X-Grey",
+            "Mint-X-Orange": "Mint-X-Orange",
+            "Mint-X-Pink": "Mint-X-Pink",
+            "Mint-X-Purple": "Mint-X-Purple",
+            "Mint-X-Red": "Mint-X-Red",
+            "Mint-X-Sand": "Mint-X-Sand",
+            "Mint-X-Teal": "Mint-X-Teal",
+            "Mint-Y": "Mint-Y",
+            "Mint-Y-Aqua": "Mint-Y-Aqua",
+            "Mint-Y-Blue": "Mint-Y-Blue",
+            "Mint-Y-Dark": "Mint-Y-Dark",
+            "Mint-Y-Dark-Aqua": "Mint-Y-Dark-Aqua",
+            "Mint-Y-Dark-Blue": "Mint-Y-Dark-Blue",
+            "Mint-Y-Dark-Grey": "Mint-Y-Dark-Grey",
+            "Mint-Y-Dark-Orange": "Mint-Y-Dark-Orange",
+            "Mint-Y-Dark-Pink": "Mint-Y-Dark-Pink",
+            "Mint-Y-Dark-Purple": "Mint-Y-Dark-Purple",
+            "Mint-Y-Dark-Red": "Mint-Y-Dark-Red",
+            "Mint-Y-Dark-Sand": "Mint-Y-Dark-Sand",
+            "Mint-Y-Dark-Teal": "Mint-Y-Dark-Teal",
+            "Mint-Y-Grey": "Mint-Y-Grey",
+            "Mint-Y-Orange": "Mint-Y-Orange",
+            "Mint-Y-Pink": "Mint-Y-Pink",
+            "Mint-Y-Purple": "Mint-Y-Purple",
+            "Mint-Y-Red": "Mint-Y-Red",
+            "Mint-Y-Sand": "Mint-Y-Sand",
+            "Mint-Y-Teal": "Mint-Y-Teal",
+            "Nebula-Dark": "Nebula-Dark",
+            "Nebula-Dark-Studio": "Nebula-Dark-Studio",
+            "Nebula-Light": "Nebula-Light",
+            "Nebula-Light-Studio": "Nebula-Light-Studio",
+            "Numix-Cinnamon-Semi-Transparent": "Numix-Cinnamon-Semi-Transparent",
+            "Numix-Cinnamon-Transparent": "Numix-Cinnamon-Transparent",
+            "Orchidea": "Orchidea"
+        }
+    },
+    "use-light-mode": {
+        "type": "switch",
+        "default": true,
+        "description": "Use Light Mode Themes",
+        "tooltip": "When on, the Dark Mode button switches between the configured dark and light themes. When off, it switches between the dark theme and the theme that was active before entering dark mode."
+    },
+    "light-gtk-theme": {
+        "type": "combobox",
+        "default": "",
+        "description": "GTK Theme (light mode)",
+        "tooltip": "GTK theme when Dark Mode is disabled",
+        "dependency": "use-light-mode",
+        "options": {
+            "(None)": "",
+            "Adwaita": "Adwaita",
+            "Adwaita-dark": "Adwaita-dark",
+            "Default": "Default",
+            "Emacs": "Emacs",
+            "HighContrast": "HighContrast",
+            "Mint-L": "Mint-L",
+            "Mint-L-Aqua": "Mint-L-Aqua",
+            "Mint-L-Blue": "Mint-L-Blue",
+            "Mint-L-Brown": "Mint-L-Brown",
+            "Mint-L-Dark": "Mint-L-Dark",
+            "Mint-L-Dark-Aqua": "Mint-L-Dark-Aqua",
+            "Mint-L-Dark-Blue": "Mint-L-Dark-Blue",
+            "Mint-L-Dark-Brown": "Mint-L-Dark-Brown",
+            "Mint-L-Dark-Grey": "Mint-L-Dark-Grey",
+            "Mint-L-Dark-Orange": "Mint-L-Dark-Orange",
+            "Mint-L-Dark-Pink": "Mint-L-Dark-Pink",
+            "Mint-L-Dark-Purple": "Mint-L-Dark-Purple",
+            "Mint-L-Dark-Red": "Mint-L-Dark-Red",
+            "Mint-L-Dark-Sand": "Mint-L-Dark-Sand",
+            "Mint-L-Dark-Teal": "Mint-L-Dark-Teal",
+            "Mint-L-Darker": "Mint-L-Darker",
+            "Mint-L-Darker-Aqua": "Mint-L-Darker-Aqua",
+            "Mint-L-Darker-Blue": "Mint-L-Darker-Blue",
+            "Mint-L-Darker-Brown": "Mint-L-Darker-Brown",
+            "Mint-L-Darker-Grey": "Mint-L-Darker-Grey",
+            "Mint-L-Darker-Orange": "Mint-L-Darker-Orange",
+            "Mint-L-Darker-Pink": "Mint-L-Darker-Pink",
+            "Mint-L-Darker-Purple": "Mint-L-Darker-Purple",
+            "Mint-L-Darker-Red": "Mint-L-Darker-Red",
+            "Mint-L-Darker-Sand": "Mint-L-Darker-Sand",
+            "Mint-L-Darker-Teal": "Mint-L-Darker-Teal",
+            "Mint-L-Grey": "Mint-L-Grey",
+            "Mint-L-Orange": "Mint-L-Orange",
+            "Mint-L-Pink": "Mint-L-Pink",
+            "Mint-L-Purple": "Mint-L-Purple",
+            "Mint-L-Red": "Mint-L-Red",
+            "Mint-L-Sand": "Mint-L-Sand",
+            "Mint-L-Teal": "Mint-L-Teal",
+            "Mint-X": "Mint-X",
+            "Mint-X-Aqua": "Mint-X-Aqua",
+            "Mint-X-Blue": "Mint-X-Blue",
+            "Mint-X-Brown": "Mint-X-Brown",
+            "Mint-X-Grey": "Mint-X-Grey",
+            "Mint-X-Orange": "Mint-X-Orange",
+            "Mint-X-Pink": "Mint-X-Pink",
+            "Mint-X-Purple": "Mint-X-Purple",
+            "Mint-X-Red": "Mint-X-Red",
+            "Mint-X-Sand": "Mint-X-Sand",
+            "Mint-X-Teal": "Mint-X-Teal",
+            "Mint-Y": "Mint-Y",
+            "Mint-Y-Aqua": "Mint-Y-Aqua",
+            "Mint-Y-Blue": "Mint-Y-Blue",
+            "Mint-Y-Dark": "Mint-Y-Dark",
+            "Mint-Y-Dark-Aqua": "Mint-Y-Dark-Aqua",
+            "Mint-Y-Dark-Blue": "Mint-Y-Dark-Blue",
+            "Mint-Y-Dark-Grey": "Mint-Y-Dark-Grey",
+            "Mint-Y-Dark-Orange": "Mint-Y-Dark-Orange",
+            "Mint-Y-Dark-Pink": "Mint-Y-Dark-Pink",
+            "Mint-Y-Dark-Purple": "Mint-Y-Dark-Purple",
+            "Mint-Y-Dark-Red": "Mint-Y-Dark-Red",
+            "Mint-Y-Dark-Sand": "Mint-Y-Dark-Sand",
+            "Mint-Y-Dark-Teal": "Mint-Y-Dark-Teal",
+            "Mint-Y-Grey": "Mint-Y-Grey",
+            "Mint-Y-Orange": "Mint-Y-Orange",
+            "Mint-Y-Pink": "Mint-Y-Pink",
+            "Mint-Y-Purple": "Mint-Y-Purple",
+            "Mint-Y-Red": "Mint-Y-Red",
+            "Mint-Y-Sand": "Mint-Y-Sand",
+            "Mint-Y-Teal": "Mint-Y-Teal",
+            "Nebula-Dark": "Nebula-Dark",
+            "Nebula-Dark-Studio": "Nebula-Dark-Studio",
+            "Nebula-Light": "Nebula-Light",
+            "Nebula-Light-Studio": "Nebula-Light-Studio"
+        }
+    },
+    "light-icon-theme": {
+        "type": "combobox",
+        "default": "",
+        "description": "Icon Theme (light mode)",
+        "tooltip": "Icon theme when Dark Mode is disabled",
+        "dependency": "use-light-mode",
+        "options": {
+            "(None)": "",
+            "Adwaita": "Adwaita",
+            "Bibata-Modern-Classic": "Bibata-Modern-Classic",
+            "Bibata-Modern-Ice": "Bibata-Modern-Ice",
+            "Bibata-Original-Classic": "Bibata-Original-Classic",
+            "Bibata-Original-Ice": "Bibata-Original-Ice",
+            "Breeze_Snow": "Breeze_Snow",
+            "DMZ-Black": "DMZ-Black",
+            "DMZ-White": "DMZ-White",
+            "GoogleDot-Black": "GoogleDot-Black",
+            "GoogleDot-White": "GoogleDot-White",
+            "HighContrast": "HighContrast",
+            "Humanity": "Humanity",
+            "Humanity-Dark": "Humanity-Dark",
+            "Infinity": "Infinity",
+            "LoginIcons": "LoginIcons",
+            "Mint-L": "Mint-L",
+            "Mint-L-Aqua": "Mint-L-Aqua",
+            "Mint-L-Blue": "Mint-L-Blue",
+            "Mint-L-Brown": "Mint-L-Brown",
+            "Mint-L-Grey": "Mint-L-Grey",
+            "Mint-L-Orange": "Mint-L-Orange",
+            "Mint-L-Pink": "Mint-L-Pink",
+            "Mint-L-Purple": "Mint-L-Purple",
+            "Mint-L-Red": "Mint-L-Red",
+            "Mint-L-Sand": "Mint-L-Sand",
+            "Mint-L-Teal": "Mint-L-Teal",
+            "Mint-L-Yellow": "Mint-L-Yellow",
+            "Mint-X": "Mint-X",
+            "Mint-X-Aqua": "Mint-X-Aqua",
+            "Mint-X-Blue": "Mint-X-Blue",
+            "Mint-X-Brown": "Mint-X-Brown",
+            "Mint-X-Grey": "Mint-X-Grey",
+            "Mint-X-Orange": "Mint-X-Orange",
+            "Mint-X-Pink": "Mint-X-Pink",
+            "Mint-X-Purple": "Mint-X-Purple",
+            "Mint-X-Red": "Mint-X-Red",
+            "Mint-X-Sand": "Mint-X-Sand",
+            "Mint-X-Teal": "Mint-X-Teal",
+            "Mint-X-Yellow": "Mint-X-Yellow",
+            "Mint-Y": "Mint-Y",
+            "Mint-Y-Aqua": "Mint-Y-Aqua",
+            "Mint-Y-Blue": "Mint-Y-Blue",
+            "Mint-Y-Cyan": "Mint-Y-Cyan",
+            "Mint-Y-Grey": "Mint-Y-Grey",
+            "Mint-Y-Navy": "Mint-Y-Navy",
+            "Mint-Y-Orange": "Mint-Y-Orange",
+            "Mint-Y-Pink": "Mint-Y-Pink",
+            "Mint-Y-Purple": "Mint-Y-Purple",
+            "Mint-Y-Red": "Mint-Y-Red",
+            "Mint-Y-Sand": "Mint-Y-Sand",
+            "Mint-Y-Teal": "Mint-Y-Teal",
+            "Mint-Y-Yaru": "Mint-Y-Yaru",
+            "Modern-Office-Night-Icons": "Modern-Office-Night-Icons",
+            "Numix-Circle": "Numix-Circle",
+            "Numix-Circle-Light": "Numix-Circle-Light",
+            "Numix-Square": "Numix-Square",
+            "Numix-Square-Light": "Numix-Square-Light",
+            "Papirus": "Papirus",
+            "Papirus-Dark": "Papirus-Dark",
+            "Papirus-Light": "Papirus-Light",
+            "XCursor-Pro-Dark": "XCursor-Pro-Dark",
+            "XCursor-Pro-Light": "XCursor-Pro-Light",
+            "Yaru": "Yaru",
+            "Yaru-bark": "Yaru-bark",
+            "Yaru-bark-dark": "Yaru-bark-dark",
+            "Yaru-blue": "Yaru-blue",
+            "Yaru-blue-dark": "Yaru-blue-dark",
+            "Yaru-dark": "Yaru-dark",
+            "Yaru-magenta": "Yaru-magenta",
+            "Yaru-magenta-dark": "Yaru-magenta-dark",
+            "Yaru-olive": "Yaru-olive",
+            "Yaru-olive-dark": "Yaru-olive-dark",
+            "Yaru-prussiangreen": "Yaru-prussiangreen",
+            "Yaru-prussiangreen-dark": "Yaru-prussiangreen-dark",
+            "Yaru-purple": "Yaru-purple",
+            "Yaru-purple-dark": "Yaru-purple-dark",
+            "Yaru-red": "Yaru-red",
+            "Yaru-red-dark": "Yaru-red-dark",
+            "Yaru-sage": "Yaru-sage",
+            "Yaru-sage-dark": "Yaru-sage-dark",
+            "Yaru-viridian": "Yaru-viridian",
+            "Yaru-viridian-dark": "Yaru-viridian-dark",
+            "breeze": "breeze",
+            "breeze-dark": "breeze-dark",
+            "breeze_cursors": "breeze_cursors",
+            "default": "default",
+            "ePapirus": "ePapirus",
+            "ePapirus-Dark": "ePapirus-Dark",
+            "hicolor": "hicolor",
+            "ubuntu-mono-dark": "ubuntu-mono-dark",
+            "ubuntu-mono-light": "ubuntu-mono-light"
+        }
+    },
+    "light-cursor-theme": {
+        "type": "combobox",
+        "default": "",
+        "description": "Cursor Theme (light mode)",
+        "tooltip": "Cursor theme when Dark Mode is disabled",
+        "dependency": "use-light-mode",
+        "options": {
+            "(None)": "",
+            "Adwaita": "Adwaita",
+            "Bibata-Modern-Classic": "Bibata-Modern-Classic",
+            "Bibata-Modern-Ice": "Bibata-Modern-Ice",
+            "Bibata-Original-Classic": "Bibata-Original-Classic",
+            "Bibata-Original-Ice": "Bibata-Original-Ice",
+            "Breeze_Snow": "Breeze_Snow",
+            "DMZ-Black": "DMZ-Black",
+            "DMZ-White": "DMZ-White",
+            "GoogleDot-Black": "GoogleDot-Black",
+            "GoogleDot-White": "GoogleDot-White",
+            "XCursor-Pro-Dark": "XCursor-Pro-Dark",
+            "XCursor-Pro-Light": "XCursor-Pro-Light",
+            "Yaru": "Yaru",
+            "breeze_cursors": "breeze_cursors"
+        }
+    },
+    "light-cinnamon-theme": {
+        "type": "combobox",
+        "default": "",
+        "description": "Desktop Theme (light mode)",
+        "tooltip": "Cinnamon desktop theme when Dark Mode is disabled",
+        "dependency": "use-light-mode",
+        "options": {
+            "(None)": "",
+            "Aura-Glass-Dark": "Aura-Glass-Dark",
+            "Mint-L": "Mint-L",
+            "Mint-L-Aqua": "Mint-L-Aqua",
+            "Mint-L-Blue": "Mint-L-Blue",
+            "Mint-L-Brown": "Mint-L-Brown",
+            "Mint-L-Dark": "Mint-L-Dark",
+            "Mint-L-Dark-Aqua": "Mint-L-Dark-Aqua",
+            "Mint-L-Dark-Blue": "Mint-L-Dark-Blue",
+            "Mint-L-Dark-Brown": "Mint-L-Dark-Brown",
+            "Mint-L-Dark-Grey": "Mint-L-Dark-Grey",
+            "Mint-L-Dark-Orange": "Mint-L-Dark-Orange",
+            "Mint-L-Dark-Pink": "Mint-L-Dark-Pink",
+            "Mint-L-Dark-Purple": "Mint-L-Dark-Purple",
+            "Mint-L-Dark-Red": "Mint-L-Dark-Red",
+            "Mint-L-Dark-Sand": "Mint-L-Dark-Sand",
+            "Mint-L-Dark-Teal": "Mint-L-Dark-Teal",
+            "Mint-L-Grey": "Mint-L-Grey",
+            "Mint-L-Orange": "Mint-L-Orange",
+            "Mint-L-Pink": "Mint-L-Pink",
+            "Mint-L-Purple": "Mint-L-Purple",
+            "Mint-L-Red": "Mint-L-Red",
+            "Mint-L-Sand": "Mint-L-Sand",
+            "Mint-L-Teal": "Mint-L-Teal",
+            "Mint-X": "Mint-X",
+            "Mint-X-Aqua": "Mint-X-Aqua",
+            "Mint-X-Blue": "Mint-X-Blue",
+            "Mint-X-Brown": "Mint-X-Brown",
+            "Mint-X-Grey": "Mint-X-Grey",
+            "Mint-X-Orange": "Mint-X-Orange",
+            "Mint-X-Pink": "Mint-X-Pink",
+            "Mint-X-Purple": "Mint-X-Purple",
+            "Mint-X-Red": "Mint-X-Red",
+            "Mint-X-Sand": "Mint-X-Sand",
+            "Mint-X-Teal": "Mint-X-Teal",
+            "Mint-Y": "Mint-Y",
+            "Mint-Y-Aqua": "Mint-Y-Aqua",
+            "Mint-Y-Blue": "Mint-Y-Blue",
+            "Mint-Y-Dark": "Mint-Y-Dark",
+            "Mint-Y-Dark-Aqua": "Mint-Y-Dark-Aqua",
+            "Mint-Y-Dark-Blue": "Mint-Y-Dark-Blue",
+            "Mint-Y-Dark-Grey": "Mint-Y-Dark-Grey",
+            "Mint-Y-Dark-Orange": "Mint-Y-Dark-Orange",
+            "Mint-Y-Dark-Pink": "Mint-Y-Dark-Pink",
+            "Mint-Y-Dark-Purple": "Mint-Y-Dark-Purple",
+            "Mint-Y-Dark-Red": "Mint-Y-Dark-Red",
+            "Mint-Y-Dark-Sand": "Mint-Y-Dark-Sand",
+            "Mint-Y-Dark-Teal": "Mint-Y-Dark-Teal",
+            "Mint-Y-Grey": "Mint-Y-Grey",
+            "Mint-Y-Orange": "Mint-Y-Orange",
+            "Mint-Y-Pink": "Mint-Y-Pink",
+            "Mint-Y-Purple": "Mint-Y-Purple",
+            "Mint-Y-Red": "Mint-Y-Red",
+            "Mint-Y-Sand": "Mint-Y-Sand",
+            "Mint-Y-Teal": "Mint-Y-Teal",
+            "Nebula-Dark": "Nebula-Dark",
+            "Nebula-Dark-Studio": "Nebula-Dark-Studio",
+            "Nebula-Light": "Nebula-Light",
+            "Nebula-Light-Studio": "Nebula-Light-Studio",
+            "Numix-Cinnamon-Semi-Transparent": "Numix-Cinnamon-Semi-Transparent",
+            "Numix-Cinnamon-Transparent": "Numix-Cinnamon-Transparent",
+            "Orchidea": "Orchidea"
+        }
+    },
+    "show-context-sound": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Sound Items"
+    },
+    "show-context-mute-output": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Output Mute Switch",
+        "dependency": "show-context-sound"
+    },
+    "show-context-mute-input": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Input Mute Switch",
+        "dependency": "show-context-sound"
+    },
+    "show-context-network": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Network Items"
+    },
+    "show-context-wired": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Wired Switch",
+        "dependency": "show-context-network"
+    },
+    "show-context-wireless": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Wireless Switch + Wi-Fi List",
+        "dependency": "show-context-network"
+    },
+    "show-context-wwan": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Mobile Broadband Switch",
+        "tooltip": "Off by default (most machines have no WWAN hardware)",
+        "dependency": "show-context-network"
+    },
+    "show-context-printer": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Printer Settings Item"
+    },
+    "show-context-notif-settings": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Notification Settings Item"
+    },
+    "show-section-topbar": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Top Bar",
+        "tooltip": "When off, the battery pill, shortcut buttons and power menu are all hidden"
+    },
+    "show-section-sliders": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Sliders"
+    },
+    "show-brightness": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Brightness"
+    },
+    "show-volume": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Volume"
+    },
+    "slider-background": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Slider Background",
+        "tooltip": "Turn off to drop the background highlight and vertical padding, making the two slider rows compact"
+    },
+    "show-section-toggles": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Quick Toggles"
+    },
+    "show-section-resource": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Resource Overview",
+        "tooltip": "CPU, RAM, Disk usage and network rates"
+    },
+    "res-cpu": {
+        "type": "switch",
+        "default": true,
+        "description": "Show CPU"
+    },
+    "res-ram": {
+        "type": "switch",
+        "default": true,
+        "description": "Show RAM"
+    },
+    "res-disk": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Disk"
+    },
+    "res-gpu": {
+        "type": "switch",
+        "default": true,
+        "description": "Show GPU"
+    },
+    "res-net": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Network"
+    },
+    "res-sep": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Separator"
+    },
+    "res-uptime": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Uptime"
+    },
+    "section-manager": {
+        "type": "custom",
+        "file": "section_manager.py",
+        "widget": "SectionManager",
+        "description": "Arrange menu sections"
+    },
+    "notifcenter-max-height": {
+        "type": "spinbutton",
+        "default": 200,
+        "min": 120,
+        "max": 600,
+        "step": 10,
+        "description": "Notification Center Max Height (px)",
+        "tooltip": "Notification cards scroll inside this height"
+    },
+    "show-notif-clear": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Clear Button (Notification Center)"
+    },
+    "order-topbar": {
+        "type": "spinbutton",
+        "default": 1,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "order-player": {
+        "type": "spinbutton",
+        "default": 2,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "order-sliders": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "order-resource": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "order-toggles": {
+        "type": "spinbutton",
+        "default": 4,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "order-notif": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "description": "Order",
+        "tooltip": "Position in the menu (smaller = higher)"
+    },
+    "topbar-manager": {
+        "type": "custom",
+        "file": "topbar_manager.py",
+        "widget": "TopbarManager",
+        "description": "Arrange top bar buttons"
+    },
+    "custom-buttons": {
+        "type": "list",
+        "default": [],
+        "description": "Custom Buttons",
+        "columns": [
+            {
+                "id": "uid",
+                "title": "ID",
+                "type": "string"
+            },
+            {
+                "id": "name",
+                "title": "Name",
+                "type": "string"
+            },
+            {
+                "id": "icon",
+                "title": "Icon (name or path)",
+                "type": "string"
+            },
+            {
+                "id": "command",
+                "title": "Command",
+                "type": "string"
+            },
+            {
+                "id": "show",
+                "title": "Show",
+                "type": "boolean",
+                "default": true
+            }
+        ]
+    },
+    "topbar-order": {
+        "type": "list",
+        "default": [
+            [
+                "notifications"
+            ],
+            [
+                "removable"
+            ],
+            [
+                "favorites"
+            ],
+            [
+                "screenshot"
+            ],
+            [
+                "colorpicker"
+            ],
+            [
+                "spacer"
+            ],
+            [
+                "lock"
+            ],
+            [
+                "power"
+            ]
+        ],
+        "description": "Top Bar Button Order",
+        "columns": [
+            {
+                "id": "token",
+                "title": "Button",
+                "type": "string"
+            }
+        ]
+    },
+    "submenu-position": {
+        "type": "combobox",
+        "default": "below",
+        "description": "Submenu Position",
+        "tooltip": "Whether inline submenus open below or above the top bar buttons",
+        "options": {
+            "Below buttons": "below",
+            "Above buttons": "above"
+        }
+    },
+    "submenu-max-height": {
+        "type": "spinbutton",
+        "default": 200,
+        "min": 120,
+        "max": 600,
+        "step": 10,
+        "description": "Submenu Max Height (px)",
+        "tooltip": "Variable options scroll inside this height"
+    },
+    "show-topbtn-notifications": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Notifications Button"
+    },
+    "show-notif-section": {
+        "type": "switch",
+        "default": false,
+        "description": "Use Notification Center",
+        "tooltip": "Phone-style notification list placed by Order below"
+    },
+    "show-topbtn-removable": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Removable Drives Button"
+    },
+    "show-topbtn-favorites": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Favorites Button"
+    },
+    "show-topbtn-screenshot": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Screenshot Button"
+    },
+    "show-topbtn-colorpicker": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Color Picker (X11) Button"
+    },
+    "show-topbtn-settings": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Settings Button"
+    },
+    "show-topbtn-lock": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Lock Button"
+    },
+    "show-topbtn-power": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Power Button"
+    },
+    "show-topbtn-battery": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Battery Button"
+    },
+    "show-topbtn-spacer": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Flexible Space"
+    },
+    "show-topbtn-neofetch": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Neofetch Button"
+    },
+    "show-topbtn-recent": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Recent Files Button"
+    },
+    "show-topbtn-updates": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Update Manager Button"
+    },
+    "has-battery": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Internal: battery detected (do not edit)"
+    },
+    "deps-display": {
+        "type": "label",
+        "description": "Built-in display uses the system backlight service (CSD D-Bus) first, falling back to brightnessctl. External monitors need ddcutil (after install: sudo usermod -aG i2c $USER, then re-login). The brightness slider hides automatically when no backend is available."
+    },
+    "deps-system": {
+        "type": "label",
+        "description": "Network (nmcli), Bluetooth (bluetoothctl), Power Mode (powerprofilesctl), battery (UPower) and the default screenshot command (gnome-screenshot) all use tools built into the system. Status updates are event-driven via system D-Bus signals."
+    },
+    "open-readme": {
+        "type": "custom",
+        "file": "readme_button.py",
+        "widget": "ReadmeButton",
+        "description": "Open the formatted project documentation (README) in your web browser"
+    },
+    "smooth-animation": {
+        "type": "switch",
+        "default": true,
+        "description": "Enable Animation Effects",
+        "tooltip": "Smooth expand/collapse animations for submenus and Wi-Fi list. Turn off on low-end machines."
+    },
+    "show-context-sink-single": {
+        "type": "switch",
+        "default": false,
+        "description": "Show Output Selector With Single Device",
+        "tooltip": "Show the output device submenu when only one device exists",
+        "dependency": "show-context-sound"
+    }
+}
