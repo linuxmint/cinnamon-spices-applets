@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-16 01:36+0100\n"
-"PO-Revision-Date: 2026-12-10 10:19-0300\n"
+"PO-Revision-Date: 2026-12-18 09:41-0300\n"
 "Last-Translator: claudiux\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -424,28 +424,24 @@ msgid "Mute"
 msgstr "Silenciar"
 
 #. 6.6/applet.js:189 scripts/install_cava.sh:35
-#, fuzzy
 msgid "Please install: cava"
-msgstr "Por favor instale: imagemagick"
+msgstr "Por favor instale: cava"
 
 #. 6.6/applet.js:790
 msgid "Show Audio Spectrum"
-msgstr ""
+msgstr "Mostrar espectro de audio"
 
 #. 6.6/applet.js:2357
-#, fuzzy
 msgid "The 'cava' package is required!"
-msgstr "¡Se necesita el paquete \"imagemagick\"!"
+msgstr "¡Se necesita el paquete 'cava'!"
 
 #. 6.6/applet.js:2358
-#, fuzzy
 msgid "Please select 'Install cava' in this menu"
-msgstr "Seleccione 'Instalar imagemagick' en este menú"
+msgstr "Seleccione 'Instalar cava' en este menú"
 
 #. 6.6/applet.js:2598
-#, fuzzy
 msgid "Install cava"
-msgstr "Instalar imagemagick"
+msgstr "Instalar cava"
 
 #. metadata.json->description
 msgid "Enhanced sound applet"
@@ -453,15 +449,15 @@ msgstr "Applet de sonido mejorado"
 
 #. metadata.json->contributors
 msgid "Rodrigo-Barros"
-msgstr ""
+msgstr "Rodrigo-Barros"
 
 #. metadata.json->contributors
 msgid "woodpile72"
-msgstr ""
+msgstr "woodpile72"
 
 #. metadata.json->contributors
 msgid "crazyswede"
-msgstr ""
+msgstr "crazyswede"
 
 #. _6.8->settings-schema.json->page_menus->title
 #. 6.6->settings-schema.json->page_menus->title
@@ -1822,164 +1818,163 @@ msgstr ""
 
 #. 6.6->settings-schema.json->sectionIcon1Spectrum->title
 msgid "Audio Spectrum"
-msgstr ""
+msgstr "Espectro de audio"
 
 #. 6.6->settings-schema.json->appletLabelFontSize->options
 msgid "XXS"
-msgstr ""
+msgstr "XXS"
 
 #. 6.6->settings-schema.json->appletLabelFontSize->options
 msgid "XS"
-msgstr ""
+msgstr "XS"
 
 #. 6.6->settings-schema.json->appletLabelFontSize->options
 msgid "S"
-msgstr ""
+msgstr "S"
 
 #. 6.6->settings-schema.json->appletLabelFontSize->options
 msgid "M"
-msgstr ""
+msgstr "M"
 
 #. 6.6->settings-schema.json->appletLabelFontSize->options
 msgid "L"
-msgstr ""
+msgstr "L"
 
 #. 6.6->settings-schema.json->appletLabelFontSize->options
 msgid "XL"
-msgstr ""
+msgstr "XL"
 
 #. 6.6->settings-schema.json->appletLabelFontSize->options
 msgid "XXL"
-msgstr ""
+msgstr "XXL"
 
 #. 6.6->settings-schema.json->appletLabelFontSize->description
 msgid "Font Size on Panel"
-msgstr ""
+msgstr "Tamaño de la fuente en el panel"
 
 #. 6.6->settings-schema.json->audioSpectrumEnabled->description
 msgid "Enable Audio Spectrum"
-msgstr ""
+msgstr "Habilitar el espectro de audio"
 
 #. 6.6->settings-schema.json->audioSpectrumBars->description
 msgid "Bar count"
-msgstr ""
+msgstr "Número de barras"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->description
 msgid "Bar Width"
-msgstr ""
+msgstr "Ancho de la barra"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "0 px"
-msgstr ""
+msgstr "0 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "0.5 px"
-msgstr ""
+msgstr "0.5 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "1 px"
-msgstr ""
+msgstr "1 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "2 px"
-msgstr ""
+msgstr "2 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "2.5 px"
-msgstr ""
+msgstr "2.5 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "3 px"
-msgstr ""
+msgstr "3 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "3.5 px"
-msgstr ""
+msgstr "3.5 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "4 px"
-msgstr ""
+msgstr "4 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "4.5 px"
-msgstr ""
+msgstr "4.5 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "5 px"
-msgstr ""
+msgstr "5 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "6 px"
-msgstr ""
+msgstr "6 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "7 px"
-msgstr ""
+msgstr "7 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "8 px"
-msgstr ""
+msgstr "8 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "9 px"
-msgstr ""
+msgstr "9 px"
 
 #. 6.6->settings-schema.json->audioSpectrumBarWidth->options
 msgid "10 px"
-msgstr ""
+msgstr "10 px"
 
 #. 6.6->settings-schema.json->audioSpectrumSeparator->units
 msgid "px"
-msgstr ""
+msgstr "px"
 
 #. 6.6->settings-schema.json->audioSpectrumSeparator->description
 msgid "Bar Separator"
-msgstr ""
+msgstr "Separación de las barras"
 
 #. 6.6->settings-schema.json->audioSpectrumFramerate->description
 msgid "Frames Per Second"
-msgstr ""
+msgstr "Fotogramas por segundo"
 
 #. 6.6->settings-schema.json->audioSpectrumFramerate->options
 msgid "20 fps"
-msgstr ""
+msgstr "20 fps"
 
 #. 6.6->settings-schema.json->audioSpectrumFramerate->options
 msgid "25 fps"
-msgstr ""
+msgstr "25 fps"
 
 #. 6.6->settings-schema.json->audioSpectrumFramerate->options
 msgid "30 fps"
-msgstr ""
+msgstr "30 fps"
 
 #. 6.6->settings-schema.json->audioSpectrumFramerate->options
 msgid "60 fps"
-msgstr ""
+msgstr "60 fps"
 
 #. 6.6->settings-schema.json->audioSpectrumSensitivity->description
-#, fuzzy
 msgid "Input Sensitivity"
-msgstr "Dispositivo de entrada"
+msgstr "Sensibilidad de entrada"
 
 #. 6.6->settings-schema.json->audioSpectrumSkin->description
 msgid "Design"
-msgstr ""
+msgstr "Diseño"
 
 #. 6.6->settings-schema.json->audioSpectrumSkin->options
 msgid "Discret"
-msgstr ""
+msgstr "Discreto"
 
 #. 6.6->settings-schema.json->audioSpectrumSkin->options
 msgid "1980s Digital"
-msgstr ""
+msgstr "Digital de los años 80"
 
 #. 6.6->settings-schema.json->audioSpectrumSkin->options
 msgid "Cassette Deck"
-msgstr ""
+msgstr "Reproductor de casetes"
 
 #. 6.6->settings-schema.json->audioSpectrumSkin->options
 msgid "Pixel Plasma"
-msgstr ""
+msgstr "Plasma de píxeles"
 
 #. 2.8->settings-schema.json->percentMaxVol->options
 #. 3.4->settings-schema.json->percentMaxVol->options
