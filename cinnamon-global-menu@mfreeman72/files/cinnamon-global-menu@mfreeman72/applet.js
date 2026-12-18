@@ -1152,6 +1152,9 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
         // What fills the menu before it opens, or null when its rows are
         // already there (see _queuePopulate).
         this._prepareOpen = null;
+        this._rowRecords = null;  // the rows of the menu, by item id
+        this._rowRoot = null;     // the item whose rows they are
+        this._structureSignature = ''; // shape of the rows that were built
         this._rowsLimit = 0;      // height the rows may take, in device pixels
         this._scrollSyncId = 0;
 
@@ -1276,6 +1279,9 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
             this._refillId = 0;
         }
         this._prepareOpen = null;
+        this._rowRecords = null;
+        this._rowRoot = null;
+        this._structureSignature = '';
         super.destroy();
     }
 };
@@ -3860,7 +3866,11 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._releaseClient();
         this._menuOwnerWindow = win || this._window;
         this._menuOwnerAppName = this._appNameOf(this._menuOwnerWindow);
-        this._client = new MenuClient(busName, path, () => this._scheduleUpdate());
+        let client = null;
+        client = new MenuClient(busName, path,
+            () => this._scheduleUpdate(),
+            ids => this._applyLiveUpdates(client, ids));
+        this._client = client;
     }
 
     _clearAppMenu() {
@@ -4286,10 +4296,22 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         // it is now, and what they show is kept for the next time it opens; a
         // menu that is being closed or is still shut starts from what the
         // application gave the last time (see _applyMemory).
-        const fill = live => this._populate(item, menu._section, false, undefined,
-            this._memoryFor(item.label), undefined, live);
+        const fill = live => this._populateMenu(item, menu, live);
 
         if (menu.isOpen) {
+            // An open menu whose rows still have the same shape is updated in
+            // place: shortcuts and greyed rows appear at once, and the rows do
+            // not get torn out from under the pointer.  Only a change of the
+            // rows themselves waits for the application to stop changing and
+            // builds the menu again.
+            if (!menu._refillId && menu._prepareOpen === null && menu._rowRecords
+                    && menu._rowRoot === item
+                    && menu._structureSignature === this._structureSignature(item)
+                    && this._patchOpenMenu(menu)) {
+                menu._warmSignature = signature;
+                return;
+            }
+
             // Not while the menu is being swept through: wait until the tree
             // has stopped changing.  If the menu closes first, the rows are
             // rebuilt when it is opened again instead.
@@ -4409,8 +4431,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             // A row that cannot be built must not stop the rest: the menu is
             // built again from the start when it is opened.
             try {
-                this._populate(item, menu._section, false, undefined,
-                    this._memoryFor(item.label), undefined, false);
+                this._populateMenu(item, menu, false);
                 // Measure the rows here as well.  Laying out the 45 rows of a
                 // menu of DaVinci Resolve takes the panel longer than building
                 // them, and the measurement would otherwise be made in the
@@ -4457,7 +4478,11 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * the answer that has just arrived.
      */
     _rowEnabled(item, live) {
-        if (!live && item.__enabled === false)
+        // A remembered disabled state stays until the live tree says otherwise:
+        // an application may publish the state only when the menu is shown, and
+        // a row the tree does not describe must not look enabled in between.
+        if (item.__enabled === false
+                && (!live || !item.properties || !('enabled' in item.properties)))
             return false;
         return item.enabled;
     }
@@ -4659,11 +4684,21 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      */
     _rememberRow(memory, rowPath, item, withState) {
         const accel = item.accel || '';
-        const enabled = item.enabled !== false;
+        const enabled = this._rowEnabled(item, true);
 
         // A row that shows nothing of its own is not worth a line in the file.
-        if (!accel && enabled)
+        if (!accel && enabled) {
+            if (withState) {
+                const key = rowPath.join('\u0002');
+                const known = memory.get(key);
+                if (known && known.enabled === false) {
+                    delete known.enabled;
+                    if (!known.accel)
+                        memory.delete(key);
+                }
+            }
             return;
+        }
 
         const key = rowPath.join('\u0002');
         let known = memory.get(key);
@@ -5498,8 +5533,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         // Built ahead of opening (see _warmStep), and from what the application
         // gave the last time when the build did not reach it.
-        menu._prepareOpen = () => this._populate(item, menu._section, false, undefined,
-            this._memoryFor(item.label), undefined, false);
+        menu._prepareOpen = () => this._populateMenu(item, menu, false);
         this._menuSignatures[this._menus.length] = this._itemSignature(item);
 
         this._menusManager.addMenu(menu);
@@ -5566,6 +5600,273 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     }
 
     /**
+     * _newRowRecords:
+     * A fresh list of the rows of a menu, with a lookup by item id.
+     */
+    _newRowRecords() {
+        return { list: [], byId: new Map() };
+    }
+
+    /**
+     * _trackRow:
+     * Remember the row built for @item, so a property change can update it
+     * where it is.
+     */
+    _trackRow(records, item, rowPath, memory) {
+        if (!records || !item)
+            return null;
+
+        const record = {
+            item: item,
+            rowPath: rowPath || [],
+            memory: memory || null,
+            kind: '',
+            widget: null,
+            label: '',
+            accel: '',
+            accelPlaced: false,
+            toggleState: !!item.toggleState,
+        };
+        records.list.push(record);
+
+        if (item.id !== undefined && item.id !== null) {
+            let list = records.byId.get(item.id);
+            if (!list) {
+                list = [];
+                records.byId.set(item.id, list);
+            }
+            list.push(record);
+        }
+
+        return record;
+    }
+
+    /**
+     * _populateMenu:
+     * Build a top-level menu's rows and remember them for in-place updates.
+     */
+    _populateMenu(item, menu, live) {
+        menu._rowRecords = null;
+        menu._rowRoot = null;
+        menu._structureSignature = '';
+
+        const records = this._newRowRecords();
+        this._populate(item, menu._section, false, undefined,
+            this._memoryFor(item.label), undefined, live, records);
+
+        menu._rowRecords = records;
+        menu._rowRoot = item;
+        menu._structureSignature = this._structureSignature(item);
+    }
+
+    /**
+     * _structureSignature:
+     * The shape of the rows @item shows: its labels, separators, icons and
+     * submenus, without the properties that can be changed on an open row
+     * (enabled, shortcut and toggle state).
+     *
+     * When this is unchanged, a menu that is already open can be updated in
+     * place instead of being built again.
+     */
+    _structureSignature(item, nested) {
+        if (!item)
+            return '';
+
+        const parts = [];
+        let lastSeparator = false;
+
+        for (const child of item.children || []) {
+            if (!child.visible)
+                continue;
+            if (!nested && (child.__about || child.__settings
+                    || this._leavesQuitRowOut(child)))
+                continue;
+            if (isBlankItem(child))
+                continue;
+
+            const separator = child.type === 'separator';
+            if (separator && (parts.length === 0 || lastSeparator))
+                continue;
+            if (separator) {
+                parts.push('-');
+                lastSeparator = true;
+                continue;
+            }
+            lastSeparator = false;
+
+            if (child.type === 'buttonRow') {
+                parts.push('B' + (child.buttons || []).map(button => [
+                    button.label, button.tooltip, button.icon || '',
+                    button.name || '', (button.classes || []).join(','),
+                    button.enabled ? 1 : 0, button.toggle ? 1 : 0,
+                    button.checked ? 1 : 0,
+                    button.item ? (button.item.id || '') : '',
+                ].join('\u0001')).join('\u0002'));
+                continue;
+            }
+
+            if (child.childrenDisplay === 'section') {
+                parts.push('S[' + this._structureSignature(child, nested) + ']');
+                continue;
+            }
+
+            const icon = child.iconKey || child.iconName
+                || this._entryIconName(child);
+            if ((child.children || []).length > 0
+                    || child.childrenDisplay === 'submenu') {
+                parts.push('M' + [cleanLabel(child.label), child.toggleType || '',
+                    child.symbolic ? 1 : 0, icon,
+                    this._structureSignature(child, true)].join('\u0001'));
+                continue;
+            }
+
+            parts.push('L' + [cleanLabel(child.label), child.type || '',
+                child.toggleType || '', icon].join('\u0001'));
+        }
+
+        while (parts.length > 0 && parts[parts.length - 1] === '-')
+            parts.pop();
+
+        return parts.join('\u0003');
+    }
+
+    /**
+     * _updateRowRecord:
+     * Put an item's current shortcut, enabled state and label on the row that
+     * was built for it.
+     */
+    _updateRowRecord(record, live) {
+        const item = record.item;
+        const row = record.widget;
+        if (!item || !row)
+            return false;
+
+        const actor = row.actor;
+        if (actor && actor.is_finalized && actor.is_finalized())
+            return false;
+
+        let changed = false;
+        const enabled = this._rowEnabled(item, live);
+        if (typeof row.setSensitive === 'function' && row.sensitive !== enabled) {
+            row.setSensitive(enabled);
+            changed = true;
+        }
+
+        if (record.kind === 'leaf') {
+            const label = cleanLabel(item.label);
+            if (record.label !== label && row.label && row.label.set_text) {
+                row.label.set_text(label);
+                record.label = label;
+                changed = true;
+            }
+
+            const accel = formatAccel(this._rowAccel(item));
+            if (accel !== (record.accel || '')) {
+                row.setAccel(accel);
+                if (accel && !record.accelPlaced && row._accel) {
+                    if (!row._accel.has_style_class_name('globalmenu-accel'))
+                        row._accel.add_style_class_name('globalmenu-accel');
+                    this._placeAccel(row);
+                    record.accelPlaced = true;
+                }
+                record.accel = accel;
+                changed = true;
+            }
+
+            if ((item.toggleType === 'checkmark' || item.toggleType === 'radio')
+                    && record.toggleState !== !!item.toggleState) {
+                this._applyOrnament(row, item);
+                record.toggleState = !!item.toggleState;
+                changed = true;
+            }
+        } else if (record.kind === 'submenu') {
+            const label = cleanLabel(item.label);
+            if (record.label !== label && row.label && row.label.set_text) {
+                row.label.set_text(label);
+                record.label = label;
+                changed = true;
+            }
+        }
+
+        if (live && record.memory && record.rowPath && record.rowPath.length)
+            this._rememberRow(record.memory, record.rowPath, item, true);
+
+        return changed;
+    }
+
+    /**
+     * _patchOpenMenu:
+     * Update the rows of an open menu from its current item tree.
+     *
+     * Returns FALSE when a row belongs to an item that is no longer in the
+     * client's tree: the menu then has to be built again.
+     */
+    _patchOpenMenu(menu) {
+        if (!menu._rowRecords)
+            return false;
+
+        const client = this._client;
+        if (client && typeof client.getItem === 'function') {
+            for (const record of menu._rowRecords.list) {
+                const item = record.item;
+                if (!item || !item.id)
+                    continue;
+                if (client.getItem(item.id) !== item)
+                    return false;
+            }
+        }
+
+        for (const record of menu._rowRecords.list)
+            this._updateRowRecord(record, true);
+        this._scheduleMemorySave();
+        return true;
+    }
+
+    /**
+     * _applyLiveUpdates:
+     * Update the rows of open menus as soon as the application reports a
+     * property change.
+     *
+     * DaVinci Resolve reports one row at a time when a menu is about to show.
+     * Updating that row at once means the shortcut or greyed state appears
+     * when the application gives it, without waiting for the delayed rebuild
+     * of the whole menu.
+     */
+    _applyLiveUpdates(client, ids) {
+        if (!client || client !== this._client || !ids || ids.length === 0)
+            return;
+
+        const menus = [];
+        for (const menu of this._menus) {
+            if (menu.isOpen && menu._rowRecords)
+                menus.push(menu);
+        }
+        if (this._appMenu && this._appMenu.isOpen && this._appMenu._rowRecords)
+            menus.push(this._appMenu);
+
+        let touched = false;
+        for (const menu of menus) {
+            const recordsById = menu._rowRecords.byId;
+            for (const id of ids) {
+                const list = recordsById.get(id);
+                if (!list)
+                    continue;
+                const current = typeof client.getItem === 'function'
+                    ? client.getItem(id) : null;
+                for (const record of list) {
+                    if (current && record.item !== current)
+                        continue;
+                    this._updateRowRecord(record, true);
+                    touched = true;
+                }
+            }
+        }
+
+        if (touched)
+            this._scheduleMemorySave();
+    }
+
+    /**
      * _populate:
      * Build the rows of @item in @container.
      *
@@ -5574,7 +5875,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * the menu is on the screen: its rows are then built from the tree as it is
      * now, and what they show is kept for the next time.
      */
-    _populate(item, container, nested, iconColumn, memory, rowPath, live) {
+    _populate(item, container, nested, iconColumn, memory, rowPath, live, records) {
         container.removeAll();
 
         if (iconColumn === undefined)
@@ -5623,7 +5924,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 continue;
 
             const shellItem = this._createShellItem(child, nested, iconColumn, memory,
-                rowPath.concat([cleanLabel(child.label)]), live);
+                rowPath.concat([cleanLabel(child.label)]), live, records);
             if (!shellItem)
                 continue;
 
@@ -5642,7 +5943,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._scheduleMemorySave();
     }
 
-    _createShellItem(item, nested, iconColumn, memory, rowPath, live) {
+    _createShellItem(item, nested, iconColumn, memory, rowPath, live, records) {
         if (item.type === 'separator')
             return new PopupMenu.PopupSeparatorMenuItem();
 
@@ -5651,19 +5952,35 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         if (live && memory)
             this._rememberRow(memory, rowPath, item, true);
 
-        if (item.type === 'buttonRow')
-            return this._createButtonRowItem(item);
+        if (item.type === 'buttonRow') {
+            const row = this._createButtonRowItem(item);
+            const record = this._trackRow(records, item, rowPath, memory);
+            if (record) {
+                record.kind = 'button';
+                record.widget = row;
+                record.label = cleanLabel(item.label);
+            }
+            return row;
+        }
 
         if (item.childrenDisplay === 'section') {
             const section = new PopupMenu.PopupMenuSection();
-            this._populate(item, section, nested, iconColumn, memory, rowPath, live);
+            this._populate(item, section, nested, iconColumn, memory, rowPath,
+                live, records);
             return section;
         }
 
         if (item.children.length > 0 || item.childrenDisplay === 'submenu') {
             const submenuItem = new PopupMenu.PopupSubMenuMenuItem(cleanLabel(item.label));
+            const record = this._trackRow(records, item, rowPath, memory);
+            if (record) {
+                record.kind = 'submenu';
+                record.widget = submenuItem;
+                record.label = cleanLabel(item.label);
+            }
             this._addSubMenuIcon(submenuItem, item, iconColumn);
-            this._populate(item, submenuItem.menu, true, undefined, memory, rowPath, live);
+            this._populate(item, submenuItem.menu, true, undefined, memory, rowPath,
+                live, records);
             submenuItem.menu.connect('open-state-changed', (menu, open) => {
                 if (open)
                     this._notifyOpened(item);
@@ -5682,12 +5999,22 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         }
 
         const menuItem = new PopupMenu.PopupIndicatorMenuItem(cleanLabel(item.label));
+        const record = this._trackRow(records, item, rowPath, memory);
 
         const accel = formatAccel(this._rowAccel(item));
         if (accel) {
             menuItem.setAccel(accel);
             menuItem._accel.add_style_class_name('globalmenu-accel');
             this._placeAccel(menuItem);
+        }
+
+        if (record) {
+            record.kind = 'leaf';
+            record.widget = menuItem;
+            record.label = cleanLabel(item.label);
+            record.accel = accel;
+            record.accelPlaced = !!accel;
+            record.toggleState = !!item.toggleState;
         }
 
         if (item.toggleType === 'checkmark' || item.toggleType === 'radio') {

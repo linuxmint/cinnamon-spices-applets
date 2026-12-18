@@ -216,6 +216,18 @@ var MenuItem = class MenuItem {
             this._readIcon();
     }
 
+    /**
+     * setProperties:
+     * Replace the item's properties with a fresh set from the application.
+     *
+     * Used when one menu is read again: the item keeps its identity, so the
+     * panel can update its row in place instead of building the menu again.
+     */
+    setProperties(properties) {
+        this.properties = properties || {};
+        this._readIcon();
+    }
+
     get label() {
         const value = this.properties.label;
         if (typeof value !== 'string')
@@ -284,13 +296,16 @@ var MenuItem = class MenuItem {
  * @onChanged: called whenever the application changed its menu
  */
 var MenuClient = class MenuClient {
-    constructor(busName, busPath, onChanged) {
+    constructor(busName, busPath, onChanged, onItemsUpdated) {
         this._busName = busName;
         this._busPath = busPath;
         this._onChanged = onChanged || function () {};
+        this._onItemsUpdated = onItemsUpdated || null;
         this._root = new MenuItem(0, {});
         this._proxy = null;
         this._refreshId = 0;
+        this._refreshParents = new Set();
+        this._refreshBusy = false;
         this._retryId = 0;
         this._proxyAttempts = 0;
         this._emptyAttempts = 0;
@@ -306,6 +321,14 @@ var MenuClient = class MenuClient {
 
     getRoot() {
         return this._root;
+    }
+
+    /**
+     * getItem:
+     * The item of the current tree with @id, or undefined.
+     */
+    getItem(id) {
+        return this._items.get(id);
     }
 
     /**
@@ -350,14 +373,45 @@ var MenuClient = class MenuClient {
         });
     }
 
-    refresh() {
-        if (!this._proxy || this._destroyed)
+    /**
+     * refresh:
+     * Read the menu again, or only the subtree of @parentId.
+     *
+     * Reading a single menu after AboutToShow keeps a large menu bar cheap:
+     * DaVinci Resolve's holds 1683 rows, and reading and rebuilding all of
+     * them just because one menu was shown took about a second before its
+     * shortcuts and greyed rows appeared.  The subtree is merged into the
+     * existing items, so their identity is kept and the rows of an open menu
+     * can be updated in place.
+     */
+    refresh(parentId, onDone) {
+        if (!this._proxy || this._destroyed) {
+            if (onDone)
+                onDone();
             return;
+        }
 
-        this._proxy.GetLayoutRemote(0, -1, [], (result, error) => {
-            if (this._destroyed)
+        parentId = parentId || 0;
+        let finished = false;
+        const done = () => {
+            if (finished)
                 return;
+            finished = true;
+            if (onDone)
+                onDone();
+        };
+
+        this._proxy.GetLayoutRemote(parentId, -1, [], (result, error) => {
+            if (this._destroyed) {
+                done();
+                return;
+            }
             if (error) {
+                if (parentId !== 0) {
+                    // An exporter may only serve the whole tree from the root.
+                    this.refresh(0, done);
+                    return;
+                }
                 // The window registered a menu that is not being served yet:
                 // ask again shortly, as for one that is still empty.
                 if (this._emptyAttempts < RETRY_ATTEMPTS) {
@@ -367,11 +421,29 @@ var MenuClient = class MenuClient {
                     global.log('Global Menu: reading the menu of ' + this._busName +
                                ' failed: ' + error.message);
                 }
+                done();
                 return;
             }
             this._errorLogged = false;
+            const layout = unwrap(result[1]);
+
+            if (parentId !== 0) {
+                const parent = this._items.get(parentId);
+                if (parent && layout && layout[0] === parentId) {
+                    this._reconcile(parent, layout);
+                    this._emptyAttempts = 0;
+                    this._notifyIfChanged();
+                    done();
+                    return;
+                }
+                // The menu is gone, or the answer was another node: read the
+                // whole tree, which repairs the top level as well.
+                this.refresh(0, done);
+                return;
+            }
+
             this._items = new Map();
-            const root = this._build(unwrap(result[1]));
+            const root = this._build(layout);
 
             // A menu that is served but still empty is being filled in; ask
             // again shortly rather than show nothing.
@@ -382,7 +454,48 @@ var MenuClient = class MenuClient {
 
             this._root = root;
             this._notifyIfChanged();
+            done();
         });
+    }
+
+    /**
+     * _reconcile:
+     * Put a freshly read subtree into an item that already exists.
+     *
+     * Items whose ids are still there are updated in place and keep their
+     * identity; added items are built, and removed ones are forgotten.
+     */
+    _reconcile(item, node) {
+        const [, properties, children] = node;
+        item.setProperties(unwrapProperties(properties));
+
+        const oldById = new Map();
+        for (const child of item.children || [])
+            oldById.set(child.id, child);
+
+        const next = [];
+        for (const childNode of children || []) {
+            const childLayout = unwrap(childNode);
+            const id = childLayout[0];
+            const existing = oldById.get(id);
+            if (existing) {
+                oldById.delete(id);
+                this._reconcile(existing, childLayout);
+                next.push(existing);
+            } else {
+                next.push(this._build(childLayout));
+            }
+        }
+
+        for (const child of oldById.values())
+            this._forget(child);
+        item.children = next;
+    }
+
+    _forget(item) {
+        this._items.delete(item.id);
+        for (const child of item.children || [])
+            this._forget(child);
     }
 
     /**
@@ -419,9 +532,11 @@ var MenuClient = class MenuClient {
      */
     _applyUpdates(updated, removed) {
         let readAgain = false;
+        const changed = [];
 
         for (const entry of updated || []) {
-            const item = this._items.get(entry[0]);
+            const id = entry[0];
+            const item = this._items.get(id);
             const properties = unwrapProperties(entry[1]);
 
             if (item === undefined) {
@@ -431,14 +546,21 @@ var MenuClient = class MenuClient {
             if ('children-display' in properties)
                 readAgain = true;
             item.applyProperties(properties, null);
+            changed.push(id);
         }
 
         for (const entry of removed || []) {
-            const item = this._items.get(entry[0]);
+            const id = entry[0];
+            const item = this._items.get(id);
 
-            if (item !== undefined)
+            if (item !== undefined) {
                 item.applyProperties(null, unwrap(entry[1]));
+                changed.push(id);
+            }
         }
+
+        if (changed.length && this._onItemsUpdated)
+            this._onItemsUpdated(changed);
 
         return readAgain;
     }
@@ -482,7 +604,7 @@ var MenuClient = class MenuClient {
             return;
         this._proxy.AboutToShowRemote(id, (result, error) => {
             if (!error && result && result[0])
-                this._scheduleRefresh();
+                this._scheduleRefresh(id);
         });
     }
 
@@ -492,6 +614,8 @@ var MenuClient = class MenuClient {
             GLib.source_remove(this._refreshId);
             this._refreshId = 0;
         }
+        this._refreshParents.clear();
+        this._refreshBusy = false;
         if (this._retryId) {
             GLib.source_remove(this._retryId);
             this._retryId = 0;
@@ -524,13 +648,58 @@ var MenuClient = class MenuClient {
             }));
     }
 
-    _scheduleRefresh() {
-        if (this._refreshId || this._destroyed)
+    /**
+     * _scheduleRefresh:
+     * Read the whole tree, or only @parentId's menu, after a short pause that
+     * puts a burst of changes into one read.  Reads run one after another, so
+     * a subtree read can never race with a whole-tree read.
+     */
+    _scheduleRefresh(parentId) {
+        if (this._destroyed)
+            return;
+
+        parentId = parentId || 0;
+        if (parentId === 0) {
+            this._refreshParents.clear();
+            this._refreshParents.add(0);
+        } else if (!this._refreshParents.has(0)) {
+            this._refreshParents.add(parentId);
+        }
+        this._kickRefresh();
+    }
+
+    _kickRefresh() {
+        if (this._destroyed || this._refreshId || this._refreshBusy
+                || this._refreshParents.size === 0)
             return;
         this._refreshId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 30, () => {
             this._refreshId = 0;
-            this.refresh();
+            this._runNextRefresh();
             return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _runNextRefresh() {
+        if (this._destroyed || this._refreshBusy || this._refreshParents.size === 0)
+            return;
+
+        const parents = Array.from(this._refreshParents);
+        let parentId;
+        if (parents.includes(0)) {
+            parentId = 0;
+            this._refreshParents.clear();
+        } else {
+            parentId = parents[0];
+            this._refreshParents.delete(parentId);
+        }
+
+        this._refreshBusy = true;
+        this.refresh(parentId, () => {
+            this._refreshBusy = false;
+            if (this._destroyed)
+                return;
+            if (this._refreshParents.size > 0)
+                this._kickRefresh();
         });
     }
 
