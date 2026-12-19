@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-  <path d="M9.4 2.2 A5.8 5.8 0 1 0 13.8 10.8 A4.5 4.5 0 1 1 9.4 2.2 Z" fill="#bebebe"/>
-  <path d="M12.3 2.5 L12.8 3.8 L14.1 4.3 L12.8 4.8 L12.3 6.1 L11.8 4.8 L10.5 4.3 L11.8 3.8 Z" fill="#bebebe"/>
+  <defs>
+    <mask id="moonCloudMask">
+      <rect x="0" y="0" width="16" height="16" fill="#ffffff"/>
+      <circle cx="5.2" cy="5.2" r="1.2" fill="#000000"/>
+      <circle cx="8.9" cy="4.9" r="0.85" fill="#000000"/>
+      <circle cx="5.0" cy="8.5" r="0.85" fill="#000000"/>
+      <path d="M5.6 15.0 H14.5 A3.0 3.0 0 0 0 14.8 9.2 A3.6 3.6 0 0 0 7.9 8.1 A3.0 3.0 0 0 0 5.6 15.0 Z" fill="#000000"/>
+    </mask>
+  </defs>
+  <circle cx="6.8" cy="6.8" r="5.1" fill="#bebebe" mask="url(#moonCloudMask)"/>
+  <path d="M6.8 14.3 H13.5 A2.2 2.2 0 0 0 13.8 10.0 A2.8 2.8 0 0 0 8.6 9.1 A2.2 2.2 0 0 0 6.8 14.3 Z" fill="#bebebe"/>
 </svg>

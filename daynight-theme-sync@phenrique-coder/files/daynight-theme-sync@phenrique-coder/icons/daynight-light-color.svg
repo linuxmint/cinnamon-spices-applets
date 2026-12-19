@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <radialGradient id="sunCore" cx="38%" cy="35%" r="65%">
+    <radialGradient id="sunCartCore" cx="38%" cy="34%" r="68%">
       <stop offset="0%" stop-color="#FFF59D"/>
-      <stop offset="55%" stop-color="#FFCA28"/>
-      <stop offset="100%" stop-color="#F57C00"/>
+      <stop offset="55%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
     </radialGradient>
-    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="40%" stop-color="#FFD54F" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#FF9800" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="dayCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E3F2FD"/>
+    </linearGradient>
   </defs>
-  <circle cx="32" cy="32" r="24" fill="url(#sunGlow)"/>
-  <g stroke="#FFB300" stroke-width="4.4" stroke-linecap="round">
-    <line x1="32" y1="6.5" x2="32" y2="12.5"/>
-    <line x1="32" y1="51.5" x2="32" y2="57.5"/>
-    <line x1="6.5" y1="32" x2="12.5" y2="32"/>
-    <line x1="51.5" y1="32" x2="57.5" y2="32"/>
-    <line x1="14" y1="14" x2="18.2" y2="18.2"/>
-    <line x1="45.8" y1="45.8" x2="50" y2="50"/>
-    <line x1="50" y1="14" x2="45.8" y2="18.2"/>
-    <line x1="18.2" y1="45.8" x2="14" y2="50"/>
+  <g stroke="#FF8F00" stroke-width="5.2" stroke-linecap="round">
+    <line x1="27" y1="6.5" x2="27" y2="11.5"/>
+    <line x1="27" y1="43.5" x2="27" y2="48.5"/>
+    <line x1="6.5" y1="27.5" x2="11.5" y2="27.5"/>
+    <line x1="43.5" y1="27.5" x2="48.5" y2="27.5"/>
+    <line x1="12.5" y1="13" x2="16" y2="16.5"/>
+    <line x1="38" y1="38.5" x2="41.5" y2="42"/>
+    <line x1="41.5" y1="13" x2="38" y2="16.5"/>
+    <line x1="16" y1="38.5" x2="12.5" y2="42"/>
   </g>
-  <circle cx="32" cy="32" r="14.5" fill="url(#sunCore)"/>
-  <circle cx="27.5" cy="27" r="4" fill="#FFFFFF" fill-opacity="0.35"/>
+  <circle cx="27" cy="27.5" r="14.5" fill="url(#sunCartCore)" stroke="#F57C00" stroke-width="2.2"/>
+  <path d="M19.5 21.5 A9.5 9.5 0 0 1 28 16.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26 55 H53 A8.5 8.5 0 0 0 54.5 38.2 A11 11 0 0 0 34 34.5 A8.5 8.5 0 0 0 26 55 Z" fill="url(#dayCloud)" stroke="#90A4AE" stroke-width="2" stroke-linejoin="round"/>
 </svg>
