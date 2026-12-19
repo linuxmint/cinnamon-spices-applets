@@ -23,6 +23,7 @@ const PopupMenu = imports.ui.popupMenu;
 const Settings = imports.ui.settings;
 const DocInfo = imports.misc.docInfo;
 const Extension = imports.ui.extension;
+const SignalManager = imports.misc.signalManager;
 const St = imports.gi.St;
 const Util = imports.misc.util;
 
@@ -73,6 +74,22 @@ const OPEN_MENU_REFILL_DELAY_MS = 120;
 // the step that opens it, which is what made a large menu look like it was
 // being made after the click.
 const PREWARM_GAP_MS = 60;
+
+// How long a menu must stay open before the application is asked for it
+// (AboutToShow).  Sweeping the pointer across the menu bar opens each menu for
+// a moment; asking for every one of them sends a burst of requests to the
+// application and can hold it up (DaVinci Resolve's window goes black).  A
+// menu that the pointer rests on is asked as usual.
+const ABOUT_TO_SHOW_DELAY_MS = 50;
+
+// How long to wait before trying again for the menu's modal grab, and how
+// many times to try.  Another program can hold the pointer or the keyboard for
+// a moment, which makes Cinnamon's grab fail and leaves the menu open without
+// the event handling that closes it and keeps a click from opening the next
+// menu.  Retrying gets the grab back instead of leaving the menu bar in the
+// wrong click mode until Cinnamon is restarted.
+const GRAB_RETRY_MS = 50;
+const GRAB_RETRY_MAX = 12;
 
 // How long the previous application's menus stay up while the newly focused
 // one is looked up.  Its menus are published a moment after the window gets
@@ -874,6 +891,100 @@ function wmClassTokens(wmClass) {
  * know about them.
  */
 var MenuClickManager = class MenuClickManager extends PopupMenu.PopupMenuManager {
+    _init(owner) {
+        super._init(owner);
+        this._grabRetryId = 0;
+        this._grabRetryCount = 0;
+    }
+
+    /**
+     * _grab:
+     * Take the modal grab a menu needs, with fallbacks for a failed grab.
+     *
+     * A program can hold the X keyboard, or the pointer for a moment.  DaVinci
+     * Resolve keeps the keyboard after some menu requests, and Cinnamon's
+     * full modal grab then fails.  A menu still works from the pointer without
+     * the keyboard, so try a pointer-only grab at once; an application holding
+     * the pointer is usually done in a moment, so retry the normal grab for a
+     * short time.  If no grab can be had, close the menu rather than leave it
+     * on screen without its event handling: that made every later click look
+     * like it switched menus on a single click.
+     */
+    _grab() {
+        if (this.grabbed)
+            return;
+
+        this._cancelGrabRetry();
+        if (!this._retryGrab())
+            this._scheduleGrabRetry();
+    }
+
+    _retryGrab() {
+        super._grab();
+        if (this.grabbed)
+            return true;
+
+        return this._grabPointerOnly();
+    }
+
+    _grabPointerOnly() {
+        const options = Meta.ModalOptions ? Meta.ModalOptions.KEYBOARD_ALREADY_GRABBED : 0;
+        if (!options || Meta.is_wayland_compositor())
+            return false;
+
+        if (!Main.pushModal(this._owner.actor, global.get_current_time(), options))
+            return false;
+
+        // The same connections PopupMenuManager._grab makes after its grab.
+        this._signals.connect(global.stage, 'captured-event', this._onEventCapture, this);
+        this._signals.connect(global.stage, 'enter-event', this._onEventCapture, this);
+        this._signals.connect(global.stage, 'leave-event', this._onEventCapture, this);
+        this._signals.connect(global.stage, 'notify::key-focus', this._onKeyFocusChanged, this);
+        this.grabbed = true;
+        return true;
+    }
+
+    _scheduleGrabRetry() {
+        if (this._grabRetryId)
+            return;
+
+        this._grabRetryId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, GRAB_RETRY_MS, () => {
+            this._grabRetryId = 0;
+            if (this.grabbed)
+                return GLib.SOURCE_REMOVE;
+
+            const menu = this._activeMenu;
+            if (!menu || !menu.isOpen || !menu.actor || menu.actor.is_finalized()) {
+                this._grabRetryCount = 0;
+                return GLib.SOURCE_REMOVE;
+            }
+
+            this._grabRetryCount++;
+            if (this._retryGrab()) {
+                this._grabRetryCount = 0;
+                menu.actor.grab_key_focus();
+                return GLib.SOURCE_REMOVE;
+            }
+
+            if (this._grabRetryCount >= GRAB_RETRY_MAX) {
+                this._grabRetryCount = 0;
+                this._closeMenu();
+                return GLib.SOURCE_REMOVE;
+            }
+
+            this._scheduleGrabRetry();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _cancelGrabRetry() {
+        if (this._grabRetryId) {
+            GLib.source_remove(this._grabRetryId);
+            this._grabRetryId = 0;
+        }
+        this._grabRetryCount = 0;
+    }
+
     /**
      * _onMenuSourceEnter:
      * The pointer moved onto another button while a menu is open.
@@ -926,8 +1037,14 @@ var MenuClickManager = class MenuClickManager extends PopupMenu.PopupMenuManager
      * nothing is left to swallow here.
      */
     _ungrab() {
+        this._cancelGrabRetry();
         super._ungrab();
         this._didPop = false;
+    }
+
+    destroy() {
+        this._cancelGrabRetry();
+        super.destroy();
     }
 
     _isButtonPressOutsideMenu(event) {
@@ -1127,7 +1244,6 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
         // applet does it.  The box keeps drawing the menu's background, border
         // and rounding, so themes and the blur extension see the menu they
         // know, and the scroll bar is drawn inside it.
-        this.box.add_style_class_name('globalmenu-menu');
         this._section = new PopupMenu.PopupMenuSection();
         this._scrollView = new St.ScrollView({
             style_class: 'globalmenu-menu-scroll vfade',
@@ -1144,7 +1260,7 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
 
         // A row of the section closes the menu it is in, as a row of the stock
         // menu does; the section only knows about its own rows.
-        this._section.connect('activate', () => {
+        this._signals.connect(this._section, 'activate', () => {
             if (this.isOpen)
                 this.close(true);
         });
@@ -1163,12 +1279,30 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
         // submenus let the menu's event handling through for the duration, and
         // so does this one.
         const vscroll = this._scrollView.get_vscroll_bar();
-        vscroll.connect('scroll-start', () => {
+        this._signals.connect(vscroll, 'scroll-start', () => {
             this.passEvents = true;
         });
-        vscroll.connect('scroll-stop', () => {
+        this._signals.connect(vscroll, 'scroll-stop', () => {
             this.passEvents = false;
         });
+    }
+
+    /**
+     * setCompressed:
+     * Turn the "Compress menu size" setting on or off for this menu.
+     *
+     * With it on, the menu box carries the class that makes the rows closer
+     * together than the theme's own; with it off the box has no extra class
+     * and the theme's spacing is left untouched.
+     */
+    setCompressed(compressed) {
+        if (!this.box || !this.actor || this.actor.is_finalized())
+            return;
+
+        if (compressed)
+            this.box.add_style_class_name('globalmenu-compressed');
+        else
+            this.box.remove_style_class_name('globalmenu-compressed');
     }
 
     /**
@@ -1282,6 +1416,15 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
         this._rowRecords = null;
         this._rowRoot = null;
         this._structureSignature = '';
+        // The rows live in a section inside the scroll view, not directly in
+        // the menu box, so PopupMenu.destroy() cannot reach them.  Destroy the
+        // section first to disconnect its signals and those of its submenus;
+        // otherwise their JS wrappers are finalized with signals still
+        // connected when the actor tree is collected.
+        if (this._section) {
+            this._section.destroy();
+            this._section = null;
+        }
         super.destroy();
     }
 };
@@ -1298,6 +1441,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._slotSize = 0;          // leading icon column of the menus
         this._appHasIcons = true;    // the application sends icons of its own
 
+        this._appSignals = new SignalManager.SignalManager(null);
         this._menusManager = null;  // manager for every menu of the applet
         this._menus = [];           // PopupMenus of the current application
         this._menuMemory = new Map(); // what each app published for each menu
@@ -1351,6 +1495,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._warmId = 0;           // timer building menus ahead of time
         this._warmIndex = 0;        // the menu that build is at
         this._warmSeen = 0;         // menus looked at in this pass
+        this._aboutToShowTimers = new Map(); // item -> delayed AboutToShow timer
         this._lookupToken = 0;
         this._actionWatchId = 0;     // timer raising a window a menu entry opened
         this._desktopFallback = false; // the desktop's menus stand in for a window
@@ -1372,6 +1517,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._onFocusChanged();
         });
         this.settings.bind('menu-click-mode', 'menuClickMode', () => {});
+        this.settings.bind('compress-menu-sizing', 'compressMenuSizing',
+            () => this._syncMenuCompression());
         this._ignoredKeys = ignoreKeys(this.ignoredApps);
 
         // The GTK modules read the list from a file next to themselves; write
@@ -1388,11 +1535,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._syncIconSize();
 
         this._buildUI();
+        this._syncMenuCompression();
         this._syncButtonsReactive();
         this._warmProgramPaths();
 
-        this._focusId = global.display.connect('notify::focus-window', () => this._onFocusChanged());
-        this._editModeId = global.settings.connect('changed::panel-edit-mode',
+        this._appSignals.connect(global.display, 'notify::focus-window',
+            () => this._onFocusChanged());
+        this._appSignals.connect(global.settings, 'changed::panel-edit-mode',
             () => this._onEditModeChanged());
 
         // The menus are built once the memory is read, so the first menu
@@ -1500,6 +1649,19 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         this._buildAppMenu();
         this._syncAppearance();
+    }
+
+    /**
+     * _syncMenuCompression:
+     * Apply the "Compress menu size" setting to every menu of the applet.
+     */
+    _syncMenuCompression() {
+        const compressed = this.compressMenuSizing !== false;
+        const menus = [this._systemMenu, this._appMenu].concat(this._menus || []);
+        for (const menu of menus) {
+            if (menu && typeof menu.setCompressed === 'function')
+                menu.setCompressed(compressed);
+        }
     }
 
     /**
@@ -1888,7 +2050,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      */
     _createAppEntry(label, activate, iconColumn, accel, iconName) {
         const item = new PopupMenu.PopupIndicatorMenuItem(label);
-        item.connect('activate', activate);
+        item._signals.connect(item, 'activate', activate);
 
         const text = formatAccel(accel);
         if (text) {
@@ -2042,7 +2204,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             }
             item._ornament.set_width(this._menuSlotSize());
             item.setSensitive(sensitive !== false);
-            item.connect('activate', activate);
+            item._signals.connect(item, 'activate', activate);
             add(item);
         };
 
@@ -2148,7 +2310,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const add = (label, activate) => {
             const item = new PopupMenu.PopupMenuItem(label);
             item.actor.add_style_class_name('globalmenu-recent-item');
-            item.connect('activate', activate);
+            item._signals.connect(item, 'activate', activate);
             menu.addMenuItem(item);
             added++;
         };
@@ -2835,6 +2997,19 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     }
 
     /**
+     * _hasOtherOpenMenu:
+     * Whether a menu opened by a different button is still on screen.
+     */
+    _hasOtherOpenMenu(button) {
+        const menus = [this._systemMenu, this._appMenu].concat(this._menus || []);
+        for (const menu of menus) {
+            if (menu && menu.isOpen && menu.sourceActor !== button)
+                return true;
+        }
+        return false;
+    }
+
+    /**
      * _openMenuOnPress:
      * Run @action when the first mouse button goes down on @button.
      *
@@ -2847,11 +3022,22 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * second time.
      */
     _openMenuOnPress(button, action) {
-        button.connect('button-press-event', (actor, event) => {
+        this._appSignals.connect(button, 'button-press-event', (actor, event) => {
             // A middle or right click still belongs to the applet and to the
             // panel: only the left button opens a menu.
             if (event.get_button() !== Clutter.BUTTON_PRIMARY)
                 return Clutter.EVENT_PROPAGATE;
+
+            // When the menu's grab is late, the manager has not seen this
+            // press yet.  Keep the panel click rule here too, so a click on
+            // another button cannot open the next menu in one click unless
+            // the setting asks for that.
+            if (this._hasOtherOpenMenu(button)) {
+                const switchOnClick = this._clickSwitchesMenus();
+                this._closeAllMenus();
+                if (!switchOnClick)
+                    return Clutter.EVENT_STOP;
+            }
 
             action();
             return Clutter.EVENT_STOP;
@@ -2860,7 +3046,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         // The press stops before St.Button sees it, so a mouse click reports no
         // click of its own.  The keyboard still does: Space or Enter on the
         // focused button must open the menu as before.
-        button.connect('clicked', () => action());
+        this._appSignals.connect(button, 'clicked', () => action());
     }
 
     /**
@@ -2881,7 +3067,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * shortcuts of its menus.
      */
     _trackMenuButton(button, menu, entry) {
-        menu.connect('open-state-changed', (m, open) => {
+        this._appSignals.connect(menu, 'open-state-changed', (m, open) => {
             const item = menu._barItem || entry;
 
             if (open) {
@@ -2902,7 +3088,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         // The pointer resting on a menu of the bar says which one comes next:
         // its rows are built before those of the menus further along.
-        button.connect('enter-event', () => {
+        this._appSignals.connect(button, 'enter-event', () => {
             this._warmMenu(menu);
             return Clutter.EVENT_PROPAGATE;
         });
@@ -3596,7 +3782,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
                 if (busName && path) {
                     if (!this._client || this._client._busName !== busName
-                            || this._client._menuPath !== path)
+                            || (this._client._menuPath || this._client._busPath) !== path)
                         this._loadClient(busName, path, win);
                     return;
                 }
@@ -3911,6 +4097,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._titleHost = null;
         this._titleHostSignature = '';
         this._menuSignature = '';
+        this._cancelAboutToShows();
         if (this._client) {
             this._client.destroy();
             this._client = null;
@@ -4102,6 +4289,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     }
 
     _destroyMenus() {
+        this._cancelAboutToShows();
         for (const menu of this._menus) {
             if (menu._refillId) {
                 GLib.source_remove(menu._refillId);
@@ -4298,15 +4486,16 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         // application gave the last time (see _applyMemory).
         const fill = live => this._populateMenu(item, menu, live);
 
+        const sameStructure = menu._rowRecords
+            && menu._structureSignature === this._structureSignature(item);
+
         if (menu.isOpen) {
             // An open menu whose rows still have the same shape is updated in
             // place: shortcuts and greyed rows appear at once, and the rows do
             // not get torn out from under the pointer.  Only a change of the
             // rows themselves waits for the application to stop changing and
             // builds the menu again.
-            if (!menu._refillId && menu._prepareOpen === null && menu._rowRecords
-                    && menu._rowRoot === item
-                    && menu._structureSignature === this._structureSignature(item)
+            if (!menu._refillId && menu._prepareOpen === null && sameStructure
                     && this._patchOpenMenu(menu)) {
                 menu._warmSignature = signature;
                 return;
@@ -4327,6 +4516,18 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                     }
                     return GLib.SOURCE_REMOVE;
                 });
+            return;
+        }
+
+        // A shut menu whose rows still have the same shape is updated in place
+        // too.  Rebuilding every row of a menu just because the application
+        // changed an enabled state or a shortcut makes hover-switching churn
+        // through hundreds of actors, which holds up the panel and can lose
+        // timers during garbage collection.  The rows of the next menu are
+        // then already up to date when it opens.
+        if (sameStructure && this._patchOpenMenu(menu, false)) {
+            menu._warmSignature = signature;
+            menu._prepareOpen = null;
             return;
         }
 
@@ -5340,7 +5541,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             else
                 btn.child = content;
 
-            btn.connect('clicked', () => {
+            row._signals.connect(btn, 'clicked', () => {
                 if (!this._client || button.item.__client !== this._client)
                     return;
                 this._activateItem(button.item);
@@ -5528,6 +5729,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         button.set_alignment(St.Align.MIDDLE, St.Align.MIDDLE);
 
         const menu = new GlobalMenuPopup(button, this._panelOrientation);
+        menu.setCompressed(this.compressMenuSizing !== false);
         menu._barItem = item;
         this._trackMenuButton(button, menu, item);
 
@@ -5796,12 +5998,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
     /**
      * _patchOpenMenu:
-     * Update the rows of an open menu from its current item tree.
+     * Update the rows of a menu from its current item tree.
      *
-     * Returns FALSE when a row belongs to an item that is no longer in the
-     * client's tree: the menu then has to be built again.
+     * @live is TRUE for a menu on the screen; a shut menu keeps the state it
+     * last showed.  Returns FALSE when a row belongs to an item that is no
+     * longer in the client's tree: the menu then has to be built again.
      */
-    _patchOpenMenu(menu) {
+    _patchOpenMenu(menu, live = true) {
         if (!menu._rowRecords)
             return false;
 
@@ -5811,14 +6014,40 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 const item = record.item;
                 if (!item || !item.id)
                     continue;
-                if (client.getItem(item.id) !== item)
+
+                const current = client.getItem(item.id);
+                if (!current)
                     return false;
+                if (current === item)
+                    continue;
+
+                // A whole-tree read builds new item objects with the same ids.
+                // Bind the row to the new object when it is still the same row,
+                // instead of building every row again.  A different label, or
+                // a row that changed kind, means the id was reused and the
+                // menu has to be built again.
+                if (cleanLabel(current.label) !== record.label)
+                    return false;
+                if (record.kind === 'button' && current.type !== 'buttonRow')
+                    return false;
+                if (record.kind === 'submenu'
+                        && !((current.children && current.children.length)
+                            || current.childrenDisplay === 'submenu'))
+                    return false;
+                if (record.kind === 'leaf' && current.type === 'separator')
+                    return false;
+
+                record.item = current;
+                setClient(current, client);
             }
         }
 
         for (const record of menu._rowRecords.list)
-            this._updateRowRecord(record, true);
-        this._scheduleMemorySave();
+            this._updateRowRecord(record, live);
+        if (menu._barItem)
+            menu._rowRoot = menu._barItem;
+        if (live)
+            this._scheduleMemorySave();
         return true;
     }
 
@@ -5893,46 +6122,68 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         const rows = [];
 
-        for (const child of item.children) {
-            if (!child.visible)
-                continue;
+        try {
+            for (const child of item.children) {
+                if (!child.visible)
+                    continue;
 
-            // Which client's tree this row belongs to, so a menu that is still
-            // on the panel during a switch cannot act on the new application.
-            setClient(child, this._client);
+                // Which client's tree this row belongs to, so a menu that is still
+                // on the panel during a switch cannot act on the new application.
+                setClient(child, this._client);
 
-            // Entries that move to the application menu (About, the
-            // preferences, and Quit/Exit, whose job the Title menu's Quit takes
-            // over) are left out of their menu, but only at the top level:
-            // inside a submenu the same label means something else.
-            if (!nested && (child.__about || child.__settings
-                    || this._leavesQuitRowOut(child)))
-                continue;
+                // Entries that move to the application menu (About, the
+                // preferences, and Quit/Exit, whose job the Title menu's Quit takes
+                // over) are left out of their menu, but only at the top level:
+                // inside a submenu the same label means something else.
+                if (!nested && (child.__about || child.__settings
+                        || this._leavesQuitRowOut(child)))
+                    continue;
 
-            // An entry with no text and no picture shows nothing; applications
-            // keep such placeholders in their trees (the first row of DaVinci
-            // Resolve's Help menu is one), and a blank row in a menu reads as a
-            // fault.
-            if (isBlankItem(child))
-                continue;
+                // An entry with no text and no picture shows nothing; applications
+                // keep such placeholders in their trees (the first row of DaVinci
+                // Resolve's Help menu is one), and a blank row in a menu reads as a
+                // fault.
+                if (isBlankItem(child))
+                    continue;
 
-            // Separators are dropped at the ends of a menu and next to each
-            // other, which leaves the ones that divide its groups.  A dropped
-            // separator is not built at all.
-            const separator = child.type === 'separator';
-            if (separator && (rows.length === 0 || rows[rows.length - 1].separator))
-                continue;
+                // Separators are dropped at the ends of a menu and next to each
+                // other, which leaves the ones that divide its groups.  A dropped
+                // separator is not built at all.
+                const separator = child.type === 'separator';
+                if (separator && (rows.length === 0 || rows[rows.length - 1].separator))
+                    continue;
 
-            const shellItem = this._createShellItem(child, nested, iconColumn, memory,
-                rowPath.concat([cleanLabel(child.label)]), live, records);
-            if (!shellItem)
-                continue;
+                const shellItem = this._createShellItem(child, nested, iconColumn, memory,
+                    rowPath.concat([cleanLabel(child.label)]), live, records);
+                if (!shellItem)
+                    continue;
 
-            rows.push({ item: shellItem, separator });
+                rows.push({ item: shellItem, separator });
+            }
+        } catch (e) {
+            // Rows built before the failure were never added to the menu, so
+            // destroy them here; otherwise their actors stay until GC finds
+            // their signal handlers.
+            for (const row of rows) {
+                try {
+                    row.item.destroy();
+                } catch (_) {
+                    // The row may have failed before it was complete.
+                }
+            }
+            throw e;
         }
 
-        while (rows.length > 0 && rows[rows.length - 1].separator)
-            rows.pop();
+        while (rows.length > 0 && rows[rows.length - 1].separator) {
+            const dropped = rows.pop();
+            if (dropped && dropped.item) {
+                try {
+                    dropped.item.destroy();
+                } catch (_) {
+                    // Nothing else holds this separator.
+                }
+            }
+        }
 
         for (const row of rows)
             container.addMenuItem(row.item);
@@ -5965,36 +6216,47 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         if (item.childrenDisplay === 'section') {
             const section = new PopupMenu.PopupMenuSection();
-            this._populate(item, section, nested, iconColumn, memory, rowPath,
-                live, records);
+            try {
+                this._populate(item, section, nested, iconColumn, memory, rowPath,
+                    live, records);
+            } catch (e) {
+                section.destroy();
+                throw e;
+            }
             return section;
         }
 
         if (item.children.length > 0 || item.childrenDisplay === 'submenu') {
             const submenuItem = new PopupMenu.PopupSubMenuMenuItem(cleanLabel(item.label));
-            const record = this._trackRow(records, item, rowPath, memory);
-            if (record) {
-                record.kind = 'submenu';
-                record.widget = submenuItem;
-                record.label = cleanLabel(item.label);
-            }
-            this._addSubMenuIcon(submenuItem, item, iconColumn);
-            this._populate(item, submenuItem.menu, true, undefined, memory, rowPath,
-                live, records);
-            submenuItem.menu.connect('open-state-changed', (menu, open) => {
-                if (open)
-                    this._notifyOpened(item);
-                else
-                    this._notifyClosed(item);
+            try {
+                const record = this._trackRow(records, item, rowPath, memory);
+                if (record) {
+                    record.kind = 'submenu';
+                    record.widget = submenuItem;
+                    record.label = cleanLabel(item.label);
+                }
+                this._addSubMenuIcon(submenuItem, item, iconColumn);
+                this._populate(item, submenuItem.menu, true, undefined, memory, rowPath,
+                    live, records);
+                submenuItem.menu._signals.connect(submenuItem.menu,
+                    'open-state-changed', (menu, open) => {
+                    if (open)
+                        this._notifyOpened(item);
+                    else
+                        this._notifyClosed(item);
 
-                // A submenu changes the height of the menu it is in, which may
-                // need its scroll bar now, or no longer.
-                const top = menu._getTopMenu ? menu._getTopMenu() : null;
-                if (top && top.scheduleScrollbarSync)
-                    top.scheduleScrollbarSync();
-            });
-            if (!this._rowEnabled(item, live))
-                submenuItem.setSensitive(false);
+                    // A submenu changes the height of the menu it is in, which may
+                    // need its scroll bar now, or no longer.
+                    const top = menu._getTopMenu ? menu._getTopMenu() : null;
+                    if (top && top.scheduleScrollbarSync)
+                        top.scheduleScrollbarSync();
+                });
+                if (!this._rowEnabled(item, live))
+                    submenuItem.setSensitive(false);
+            } catch (e) {
+                submenuItem.destroy();
+                throw e;
+            }
             return submenuItem;
         }
 
@@ -6035,7 +6297,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         if (!this._rowEnabled(item, live))
             menuItem.setSensitive(false);
 
-        menuItem.connect('activate', () => this._activateItem(item));
+        menuItem._signals.connect(menuItem, 'activate',
+            () => this._activateItem(item));
         return menuItem;
     }
 
@@ -6078,7 +6341,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         });
         Main.uiGroup.add_child(icon);
         const measured = [icon];
-        const rows = [];
+        const testItems = [];
 
         // The check box and the radio button are drawn by the row itself, so
         // its own ornament is measured.  The check box class is not used: from
@@ -6089,7 +6352,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             const item = new PopupMenu.PopupIndicatorMenuItem('');
             item.setOrnament(ornament, false);
             Main.uiGroup.add_child(item.actor);
-            rows.push(item.actor);
+            testItems.push(item);
             if (item._ornament)
                 measured.push(item._ornament);
         }
@@ -6099,9 +6362,9 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             for (const actor of measured)
                 size = Math.max(size, actor.get_preferred_width(-1)[1]);
         } finally {
-            for (const actor of rows) {
-                if (!actor.is_finalized())
-                    actor.destroy();
+            for (const item of testItems) {
+                if (item.actor && !item.actor.is_finalized())
+                    item.destroy();
             }
             if (!icon.is_finalized())
                 icon.destroy();
@@ -6310,12 +6573,83 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return;
         const timestamp = global.get_current_time();
         this._client.sendEvent(item.id, 'opened', new GLib.Variant('i', 0), timestamp);
-        this._client.aboutToShow(item.id);
+        this._scheduleAboutToShow(item);
+    }
+
+    /**
+     * _scheduleAboutToShow:
+     * Ask the application for @item's rows once it has stayed open for a
+     * moment.  A menu swept through in passing is not asked at all.
+     */
+    _scheduleAboutToShow(item) {
+        const client = this._client;
+        if (!client || item.__client !== client)
+            return;
+
+        this._cancelAboutToShow(item);
+        const id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ABOUT_TO_SHOW_DELAY_MS, () => {
+            this._aboutToShowTimers.delete(item);
+            if (this._removed || this._client !== client || !this._isItemShown(item))
+                return GLib.SOURCE_REMOVE;
+            client.aboutToShow(item.id,
+                () => this._client === client && this._isItemShown(item));
+            return GLib.SOURCE_REMOVE;
+        });
+        this._aboutToShowTimers.set(item, id);
+    }
+
+    _cancelAboutToShow(item) {
+        const id = this._aboutToShowTimers.get(item);
+        if (id) {
+            GLib.source_remove(id);
+            this._aboutToShowTimers.delete(item);
+        }
+    }
+
+    _cancelAboutToShows() {
+        for (const id of this._aboutToShowTimers.values())
+            GLib.source_remove(id);
+        this._aboutToShowTimers.clear();
+    }
+
+    /**
+     * _isItemShown:
+     * Whether @item is still open: the top-level menu of the bar, or a
+     * submenu that is open in a menu on the screen.
+     */
+    _isItemShown(item) {
+        if (!item || !this._client || item.__client !== this._client)
+            return false;
+
+        if (this._menus.some(menu => menu.isOpen && menu._barItem === item))
+            return true;
+
+        const menus = [this._appMenu, this._systemMenu].concat(this._menus);
+        for (const menu of menus) {
+            if (!menu || !menu.isOpen || !menu._rowRecords)
+                continue;
+            for (const record of menu._rowRecords.list) {
+                if (record.item !== item || record.kind !== 'submenu')
+                    continue;
+                const submenu = record.widget;
+                if (submenu && submenu.menu && submenu.menu.isOpen)
+                    return true;
+            }
+        }
+        return false;
     }
 
     _notifyClosed(item) {
         if (!this._client || item.__client !== this._client)
             return;
+        this._cancelAboutToShow(item);
+        const topLevel = this._menus.some(menu => menu._barItem === item)
+            || (this._appMenu && this._appMenu._barItem === item);
+        if (topLevel)
+            this._client.cancelSubtreeRefreshes();
+        else
+            this._client.cancelRefresh(item.id);
+
         this._client.sendEvent(item.id, 'closed', new GLib.Variant('i', 0),
             global.get_current_time());
 
@@ -6566,8 +6900,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     on_applet_removed_from_panel() {
         this._removed = true;
         this._lookupToken++;
+        this._appSignals.disconnectAllSignals();
         this._cancelStartupRetry();
         this._cancelRetries();
+        this._cancelAboutToShows();
         if (this._updateId) {
             GLib.source_remove(this._updateId);
             this._updateId = 0;
@@ -6581,15 +6917,6 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._actionWatchId = 0;
         }
         this._clearAppMenu();
-
-        if (this._focusId) {
-            global.display.disconnect(this._focusId);
-            this._focusId = 0;
-        }
-        if (this._editModeId) {
-            global.settings.disconnect(this._editModeId);
-            this._editModeId = 0;
-        }
 
         if (this._recentAppsSaveId) {
             GLib.source_remove(this._recentAppsSaveId);

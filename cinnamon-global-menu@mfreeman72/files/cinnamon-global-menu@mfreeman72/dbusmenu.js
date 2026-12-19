@@ -315,6 +315,8 @@ var MenuClient = class MenuClient {
         this._notifyId = 0;
         this._signalIds = [];
         this._errorLogged = false;
+        this._aboutToShowBusy = false;
+        this._queuedAboutToShow = null;
 
         this._openProxy();
     }
@@ -599,13 +601,55 @@ var MenuClient = class MenuClient {
             () => {});
     }
 
-    aboutToShow(id) {
+    aboutToShow(id, accept) {
         if (!this._proxy || this._destroyed)
             return;
+        // Only one query may be on its way to the application at a time.
+        // DaVinci Resolve does not answer a query quickly, and overlapping
+        // queries for menus that were already left can leave it holding the
+        // keyboard for the whole desktop.  The latest waiting query replaces
+        // an older one: the older menu is no longer on the screen then.
+        if (this._aboutToShowBusy) {
+            this._queuedAboutToShow = { id, accept };
+            return;
+        }
+        this._sendAboutToShow(id, accept);
+    }
+
+    _sendAboutToShow(id, accept) {
+        this._aboutToShowBusy = true;
         this._proxy.AboutToShowRemote(id, (result, error) => {
-            if (!error && result && result[0])
-                this._scheduleRefresh(id);
+            this._aboutToShowBusy = false;
+            if (!this._destroyed) {
+                if (!error && result && result[0] && (!accept || accept()))
+                    this._scheduleRefresh(id);
+
+                const next = this._queuedAboutToShow;
+                this._queuedAboutToShow = null;
+                if (next && (!next.accept || next.accept()))
+                    this._sendAboutToShow(next.id, next.accept);
+            }
         });
+    }
+
+    /**
+     * cancelRefresh:
+     * Drop a subtree read that has not started yet, for a menu that closed.
+     */
+    cancelRefresh(parentId) {
+        if (parentId)
+            this._refreshParents.delete(parentId);
+    }
+
+    /**
+     * cancelSubtreeRefreshes:
+     * Drop all pending subtree reads.  A whole-tree read is kept.
+     */
+    cancelSubtreeRefreshes() {
+        for (const parentId of Array.from(this._refreshParents)) {
+            if (parentId !== 0)
+                this._refreshParents.delete(parentId);
+        }
     }
 
     destroy() {
@@ -616,6 +660,8 @@ var MenuClient = class MenuClient {
         }
         this._refreshParents.clear();
         this._refreshBusy = false;
+        this._aboutToShowBusy = false;
+        this._queuedAboutToShow = null;
         if (this._retryId) {
             GLib.source_remove(this._retryId);
             this._retryId = 0;

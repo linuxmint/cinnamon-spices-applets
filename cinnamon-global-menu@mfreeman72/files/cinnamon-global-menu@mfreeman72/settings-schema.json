@@ -79,6 +79,16 @@
             "Mac-like": "mac"
         }
     },
+    "section-menu-size": {
+        "type": "section",
+        "description": "Menu size"
+    },
+    "compress-menu-sizing": {
+        "type": "switch",
+        "default": true,
+        "description": "Compress menu size",
+        "tooltip": "Use closer row spacing in menus than the theme's own menus, so long menus and their submenus stay on the screen.  When off, menus use the theme's normal spacing."
+    },
     "section-ignored": {
         "type": "section",
         "description": "Ignored applications"

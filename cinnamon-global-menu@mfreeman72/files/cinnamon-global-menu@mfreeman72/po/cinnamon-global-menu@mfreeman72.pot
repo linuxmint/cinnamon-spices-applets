@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: cinnamon-global-menu@mfreeman72 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-18 13:30-0800\n"
+"POT-Creation-Date: 2026-12-18 17:15-0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,120 +17,120 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. applet.js:220
+#. applet.js:237
 msgid "File"
 msgstr ""
 
-#. applet.js:221
+#. applet.js:238
 msgid "Edit"
 msgstr ""
 
-#. applet.js:222
+#. applet.js:239
 msgid "View"
 msgstr ""
 
-#. applet.js:223
+#. applet.js:240
 msgid "Help"
 msgstr ""
 
-#. applet.js:224
+#. applet.js:241
 msgid "Options"
 msgstr ""
 
-#. applet.js:1759 applet.js:1832
+#. applet.js:1921 applet.js:1994
 #, javascript-format
 msgid "Quit %s"
 msgstr ""
 
-#. applet.js:1760 applet.js:1833
+#. applet.js:1922 applet.js:1995
 msgid "Quit Application"
 msgstr ""
 
-#. applet.js:1819 applet.js:6487
+#. applet.js:1981 applet.js:6821
 msgid "Minimize Others"
 msgstr ""
 
-#. applet.js:1858
+#. applet.js:2020
 #, javascript-format
 msgid "About %s"
 msgstr ""
 
-#. applet.js:2051
+#. applet.js:2213
 msgid "About This Computer"
 msgstr ""
 
-#. applet.js:2054
+#. applet.js:2216
 msgid "System Settings"
 msgstr ""
 
-#. applet.js:2055
+#. applet.js:2217
 msgid "Software Manager"
 msgstr ""
 
-#. applet.js:2059
+#. applet.js:2221
 msgid "Clear Recent Items"
 msgstr ""
 
-#. applet.js:2063
+#. applet.js:2225
 #, javascript-format
 msgid "Force Quit %s"
 msgstr ""
 
-#. applet.js:2063
+#. applet.js:2225
 msgid "Force Quit"
 msgstr ""
 
-#. applet.js:2067
+#. applet.js:2229
 msgid "Sleep"
 msgstr ""
 
-#. applet.js:2068
+#. applet.js:2230
 msgid "Restart"
 msgstr ""
 
-#. applet.js:2069
+#. applet.js:2231
 msgid "Shut Down"
 msgstr ""
 
-#. applet.js:2072
+#. applet.js:2234
 msgid "Lock Screen"
 msgstr ""
 
-#. applet.js:2073
+#. applet.js:2235
 #, javascript-format
 msgid "Log Out %s"
 msgstr ""
 
-#. applet.js:2105
+#. applet.js:2267
 msgid "Recent Items"
 msgstr ""
 
-#. applet.js:2172
+#. applet.js:2334
 msgid "Recent Apps"
 msgstr ""
 
-#. applet.js:2195
+#. applet.js:2357
 msgid "Recent Files"
 msgstr ""
 
-#. applet.js:2202
+#. applet.js:2364
 msgid "Recent Network Locations"
 msgstr ""
 
-#. applet.js:2211
+#. applet.js:2373
 msgid "No Recent Items"
 msgstr ""
 
-#. applet.js:6479
+#. applet.js:6813
 #, javascript-format
 msgid "Minimize %s"
 msgstr ""
 
-#. applet.js:6479
+#. applet.js:6813
 msgid "Minimize"
 msgstr ""
 
-#. applet.js:6503
+#. applet.js:6837
 msgid "Show All"
 msgstr ""
 
@@ -255,6 +255,21 @@ msgstr ""
 
 #. settings-schema.json->menu-click-mode->options
 msgid "Mac-like"
+msgstr ""
+
+#. settings-schema.json->section-menu-size->description
+msgid "Menu size"
+msgstr ""
+
+#. settings-schema.json->compress-menu-sizing->description
+msgid "Compress menu size"
+msgstr ""
+
+#. settings-schema.json->compress-menu-sizing->tooltip
+msgid ""
+"Use closer row spacing in menus than the theme's own menus, so long menus "
+"and their submenus stay on the screen.  When off, menus use the theme's "
+"normal spacing."
 msgstr ""
 
 #. settings-schema.json->section-ignored->description

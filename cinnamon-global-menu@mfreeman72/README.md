@@ -68,6 +68,12 @@ Right-click the applet and choose **Configure**.
 | --- | --- |
 | Menu click mode | **Panel default** uses the panel's own click rule, as the other applets do: a click on another button only closes the open menu. **Mac-like** lets one click move an open menu to another button, and an open menu follows the mouse as it passes over the buttons. |
 
+**Menu size**
+
+| Option | Effect |
+| --- | --- |
+| Compress menu size | Use closer row spacing than the theme's own menus, so long menus and their submenus stay on screen. When off, menus use the theme's normal spacing. |
+
 **Ignored applications**
 
 | Option | Effect |

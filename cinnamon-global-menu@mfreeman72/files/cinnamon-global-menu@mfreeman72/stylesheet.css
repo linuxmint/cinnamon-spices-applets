@@ -45,10 +45,11 @@
     spacing: 4px;
 }
 
-/* Rows sit closer together than in the theme's own menus, so a long menu
- * keeps its submenus on the screen and looks like the window's menu bar. */
-.globalmenu-menu .popup-menu-item,
-.globalmenu-menu .popup-sub-menu .popup-menu-item {
+/* Compress menu size: rows sit closer together than in the theme's own
+ * menus, so a long menu keeps its submenus on the screen and looks like the
+ * window's menu bar.  The class is added only while the setting is on. */
+.globalmenu-compressed .popup-menu-item,
+.globalmenu-compressed .popup-sub-menu .popup-menu-item {
     padding-top: 4px;
     padding-bottom: 4px;
 }

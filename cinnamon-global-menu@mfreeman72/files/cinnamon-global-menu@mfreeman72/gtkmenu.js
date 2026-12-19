@@ -204,6 +204,14 @@ var GtkMenuClient = class GtkMenuClient {
         // through org.gtk.Menus.Changed instead.
     }
 
+    cancelRefresh() {
+        // The menu model is not read on demand, so there is nothing to cancel.
+    }
+
+    cancelSubtreeRefreshes() {
+        // The menu model is not read on demand, so there is nothing to cancel.
+    }
+
     /**
      * sendEvent:
      * The applet reports clicks through the same interface it uses for dbusmenu
