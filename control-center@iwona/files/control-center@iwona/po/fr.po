@@ -1,0 +1,197 @@
+# Translations of the "Control Center" Cinnamon applet (control-center@iwona).
+# Author of the applet: Iwona Czyżewska.
+# Automatic translation - a review by a native speaker is welcome.
+msgid ""
+msgstr ""
+"Project-Id-Version: control-center@iwona 1.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-22 12:00+0100\n"
+"PO-Revision-Date: 2026-11-22 12:00+0100\n"
+"Last-Translator: Automatic translation (needs review)\n"
+"Language-Team: fr\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: applet.js
+msgid "Configuration"
+msgstr "Configuration"
+
+#: applet.js
+msgid "Network settings"
+msgstr "Paramètres réseau"
+
+#: applet.js
+msgid "Network"
+msgstr "Réseau"
+
+#: applet.js
+msgid "Bluetooth configuration"
+msgstr "Configuration Bluetooth"
+
+#: applet.js
+msgid "Power settings"
+msgstr "Paramètres d'alimentation"
+
+#: applet.js
+msgid "No data"
+msgstr "Aucune donnée"
+
+#: applet.js
+msgid "System settings"
+msgstr "Paramètres système"
+
+#: applet.js
+msgid "Lock screen"
+msgstr "Verrouiller l'écran"
+
+#: applet.js
+msgid "Switch user"
+msgstr "Changer d'utilisateur"
+
+#: applet.js
+msgid "Log out"
+msgstr "Se déconnecter"
+
+#: applet.js
+msgid "Power off"
+msgstr "Éteindre"
+
+#: applet.js
+msgid "Night light"
+msgstr "Éclairage nocturne"
+
+#: applet.js
+msgid "Light theme"
+msgstr "Thème clair"
+
+#: applet.js
+msgid "Dark theme"
+msgstr "Thème sombre"
+
+#: applet.js
+msgid "No battery — mains power"
+msgstr "Pas de batterie — alimentation secteur"
+
+#. %s is a duration, e.g. "1 h 05 min"
+#: applet.js
+msgid "Estimated charging time to 100%: %s"
+msgstr "Temps de charge estimé jusqu'à 100 % : %s"
+
+#: applet.js
+msgid "Estimated charging time to 100%: calculating…"
+msgstr "Temps de charge estimé jusqu'à 100 % : calcul en cours…"
+
+#: applet.js
+msgid "Battery charged to 100%"
+msgstr "Batterie chargée à 100 %"
+
+#: applet.js
+msgid "Charging pending"
+msgstr "Charge en attente de démarrage"
+
+#. %s is a duration, e.g. "1 h 05 min"
+#: applet.js
+msgid "Battery is not charging (about %s remaining)"
+msgstr "La batterie ne charge pas (environ %s restantes)"
+
+#: applet.js
+msgid "Battery is not charging"
+msgstr "La batterie ne charge pas"
+
+#. %s is a device number
+#: applet.js
+msgid "Device %s"
+msgstr "Périphérique %s"
+
+#: applet.js
+msgid "No audio output devices detected"
+msgstr "Aucun périphérique de sortie audio détecté"
+
+#: applet.js
+msgid "Performance"
+msgstr "Performances"
+
+#: applet.js
+msgid "Balanced"
+msgstr "Équilibré"
+
+#: applet.js
+msgid "Power saver"
+msgstr "Économie d'énergie"
+
+#. First %s: hours, second %s: minutes (two digits)
+#: applet.js
+msgid "%s h %s min"
+msgstr "%s h %s min"
+
+#. %s is the number of minutes
+#: applet.js
+msgid "%s min"
+msgstr "%s min"
+
+#: applet.js
+msgid "Translate"
+msgstr "Traduire"
+
+#: applet.js
+msgid "Languages installed: %s. Restart Cinnamon (Ctrl+Alt+Esc) to apply."
+msgstr "Langues installées : %s. Redémarrez Cinnamon (Ctrl+Alt+Échap) pour appliquer."
+
+#: settings-schema.json
+msgid "General"
+msgstr "Général"
+
+#: settings-schema.json
+msgid "Switch themes automatically"
+msgstr "Changer de thème automatiquement"
+
+#: settings-schema.json
+msgid "Light theme start time"
+msgstr "Début du thème clair"
+
+#: settings-schema.json
+msgid "Dark theme start time"
+msgstr "Début du thème sombre"
+
+#: settings-schema.json
+msgid "Window controls theme"
+msgstr "Thème des contrôles de fenêtre"
+
+#: settings-schema.json
+msgid "Window borders theme"
+msgstr "Thème des bordures de fenêtre"
+
+#: settings-schema.json
+msgid "Desktop theme"
+msgstr "Thème du bureau"
+
+#: settings-schema.json
+msgid "Icon theme"
+msgstr "Thème d'icônes"
+
+#: settings-schema.json
+msgid "Change desktop background"
+msgstr "Changer le fond d'écran"
+
+#: settings-schema.json
+msgid "Wallpaper folder"
+msgstr "Dossier des fonds d'écran"
+
+#: settings-schema.json
+msgid "A picture from this folder will be chosen at random."
+msgstr "Une image de ce dossier sera choisie au hasard."
+
+#: applet.js
+msgid "Connected"
+msgstr "Connecté"
+
+#: applet.js
+msgid "No Wi-Fi networks found"
+msgstr "Aucun réseau Wi-Fi trouvé"
+
+#: applet.js
+msgid "No connected devices"
+msgstr "Aucun appareil connecté"

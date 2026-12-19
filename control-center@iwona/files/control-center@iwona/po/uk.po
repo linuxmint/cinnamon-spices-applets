@@ -1,0 +1,197 @@
+# Translations of the "Control Center" Cinnamon applet (control-center@iwona).
+# Author of the applet: Iwona Czyżewska.
+# Automatic translation - a review by a native speaker is welcome.
+msgid ""
+msgstr ""
+"Project-Id-Version: control-center@iwona 1.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-22 12:00+0100\n"
+"PO-Revision-Date: 2026-11-22 12:00+0100\n"
+"Last-Translator: Automatic translation (needs review)\n"
+"Language-Team: uk\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: applet.js
+msgid "Configuration"
+msgstr "Конфігурація"
+
+#: applet.js
+msgid "Network settings"
+msgstr "Налаштування мережі"
+
+#: applet.js
+msgid "Network"
+msgstr "Мережа"
+
+#: applet.js
+msgid "Bluetooth configuration"
+msgstr "Конфігурація Bluetooth"
+
+#: applet.js
+msgid "Power settings"
+msgstr "Налаштування живлення"
+
+#: applet.js
+msgid "No data"
+msgstr "Немає даних"
+
+#: applet.js
+msgid "System settings"
+msgstr "Налаштування системи"
+
+#: applet.js
+msgid "Lock screen"
+msgstr "Заблокувати екран"
+
+#: applet.js
+msgid "Switch user"
+msgstr "Змінити користувача"
+
+#: applet.js
+msgid "Log out"
+msgstr "Вийти"
+
+#: applet.js
+msgid "Power off"
+msgstr "Вимкнути"
+
+#: applet.js
+msgid "Night light"
+msgstr "Нічне світло"
+
+#: applet.js
+msgid "Light theme"
+msgstr "Світла тема"
+
+#: applet.js
+msgid "Dark theme"
+msgstr "Темна тема"
+
+#: applet.js
+msgid "No battery — mains power"
+msgstr "Немає батареї — живлення від мережі"
+
+#. %s is a duration, e.g. "1 h 05 min"
+#: applet.js
+msgid "Estimated charging time to 100%: %s"
+msgstr "Орієнтовний час заряджання до 100 %: %s"
+
+#: applet.js
+msgid "Estimated charging time to 100%: calculating…"
+msgstr "Орієнтовний час заряджання до 100 %: обчислення…"
+
+#: applet.js
+msgid "Battery charged to 100%"
+msgstr "Батарею заряджено на 100 %"
+
+#: applet.js
+msgid "Charging pending"
+msgstr "Заряджання очікує початку"
+
+#. %s is a duration, e.g. "1 h 05 min"
+#: applet.js
+msgid "Battery is not charging (about %s remaining)"
+msgstr "Батарея не заряджається (залишилося близько %s)"
+
+#: applet.js
+msgid "Battery is not charging"
+msgstr "Батарея не заряджається"
+
+#. %s is a device number
+#: applet.js
+msgid "Device %s"
+msgstr "Пристрій %s"
+
+#: applet.js
+msgid "No audio output devices detected"
+msgstr "Пристроїв виведення звуку не виявлено"
+
+#: applet.js
+msgid "Performance"
+msgstr "Продуктивність"
+
+#: applet.js
+msgid "Balanced"
+msgstr "Збалансований"
+
+#: applet.js
+msgid "Power saver"
+msgstr "Енергозбереження"
+
+#. First %s: hours, second %s: minutes (two digits)
+#: applet.js
+msgid "%s h %s min"
+msgstr "%s год %s хв"
+
+#. %s is the number of minutes
+#: applet.js
+msgid "%s min"
+msgstr "%s хв"
+
+#: applet.js
+msgid "Translate"
+msgstr "Перекласти"
+
+#: applet.js
+msgid "Languages installed: %s. Restart Cinnamon (Ctrl+Alt+Esc) to apply."
+msgstr "Встановлені мови: %s. Перезапустіть Cinnamon (Ctrl+Alt+Esc), щоб застосувати."
+
+#: settings-schema.json
+msgid "General"
+msgstr "Загальні"
+
+#: settings-schema.json
+msgid "Switch themes automatically"
+msgstr "Перемикати теми автоматично"
+
+#: settings-schema.json
+msgid "Light theme start time"
+msgstr "Початок світлої теми"
+
+#: settings-schema.json
+msgid "Dark theme start time"
+msgstr "Початок темної теми"
+
+#: settings-schema.json
+msgid "Window controls theme"
+msgstr "Тема елементів вікон"
+
+#: settings-schema.json
+msgid "Window borders theme"
+msgstr "Тема меж вікон"
+
+#: settings-schema.json
+msgid "Desktop theme"
+msgstr "Тема стільниці"
+
+#: settings-schema.json
+msgid "Icon theme"
+msgstr "Тема піктограм"
+
+#: settings-schema.json
+msgid "Change desktop background"
+msgstr "Змінювати шпалери"
+
+#: settings-schema.json
+msgid "Wallpaper folder"
+msgstr "Тека зі шпалерами"
+
+#: settings-schema.json
+msgid "A picture from this folder will be chosen at random."
+msgstr "Зображення з цієї теки буде вибрано випадково."
+
+#: applet.js
+msgid "Connected"
+msgstr "Підключено"
+
+#: applet.js
+msgid "No Wi-Fi networks found"
+msgstr "Мережі Wi-Fi не знайдено"
+
+#: applet.js
+msgid "No connected devices"
+msgstr "Немає підключених пристроїв"
