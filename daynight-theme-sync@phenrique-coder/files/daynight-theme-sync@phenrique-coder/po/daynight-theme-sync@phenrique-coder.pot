@@ -1,0 +1,288 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: daynight-theme-sync@phenrique-coder 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "DayNight Theme Sync"
+msgstr ""
+
+msgid "(Unchanged)"
+msgstr ""
+
+msgid "Current system themes saved for Light mode."
+msgstr ""
+
+msgid "Current system themes saved for Dark mode."
+msgstr ""
+
+msgid "Installed themes list refreshed."
+msgstr ""
+
+msgid "Dark Mode"
+msgstr ""
+
+msgid "Light Mode"
+msgstr ""
+
+msgid "Resume automatic sync now"
+msgstr ""
+
+msgid "Automation Mode"
+msgstr ""
+
+msgid "Manual only"
+msgstr ""
+
+msgid "Follow Night Light"
+msgstr ""
+
+msgid "Fixed schedule"
+msgstr ""
+
+msgid "Configure..."
+msgstr ""
+
+msgid "Night Light"
+msgstr ""
+
+msgid "Schedule"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Manual override active"
+msgstr ""
+
+msgid "Left-click: menu | Middle-click: toggle"
+msgstr ""
+
+msgid "Left-click: toggle | Middle-click: menu"
+msgstr ""
+
+msgid "Current"
+msgstr ""
+
+msgid "Automation"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Themes"
+msgstr ""
+
+msgid "Wallpaper"
+msgstr ""
+
+msgid "Apps & Commands"
+msgstr ""
+
+msgid "Panel & Shortcut"
+msgstr ""
+
+msgid "Automatic Switching"
+msgstr ""
+
+msgid "Screen Brightness"
+msgstr ""
+
+msgid "Quick Actions"
+msgstr ""
+
+msgid "Light Mode Themes"
+msgstr ""
+
+msgid "Dark Mode Themes"
+msgstr ""
+
+msgid "Wallpaper Sync"
+msgstr ""
+
+msgid "Single Image"
+msgstr ""
+
+msgid "Native Slideshow Folders"
+msgstr ""
+
+msgid "Third-Party App Themes"
+msgstr ""
+
+msgid "Custom Commands"
+msgstr ""
+
+msgid "Left-click action"
+msgstr ""
+
+msgid "Panel icon style"
+msgstr ""
+
+msgid "Colored (Sun & Moon)"
+msgstr ""
+
+msgid "Symbolic (Monochrome)"
+msgstr ""
+
+msgid "Animate icon when switching"
+msgstr ""
+
+msgid "Smooth screen transition (Crossfade)"
+msgstr ""
+
+msgid "Transition duration (ms)"
+msgstr ""
+
+msgid "Toggle Light/Dark immediately"
+msgstr ""
+
+msgid "Open quick status menu"
+msgstr ""
+
+msgid "Toggle Light/Dark shortcut"
+msgstr ""
+
+msgid "Automation mode"
+msgstr ""
+
+msgid "Follow Cinnamon Night Light"
+msgstr ""
+
+msgid "Switch to Light mode at"
+msgstr ""
+
+msgid "Switch to Dark mode at"
+msgstr ""
+
+msgid "Sync screen brightness"
+msgstr ""
+
+msgid "Light mode brightness (%)"
+msgstr ""
+
+msgid "Dark mode brightness (%)"
+msgstr ""
+
+msgid "Capture current system themes as Light"
+msgstr ""
+
+msgid "Capture current system themes as Dark"
+msgstr ""
+
+msgid "Refresh installed themes list"
+msgstr ""
+
+msgid "Applications (GTK) theme"
+msgstr ""
+
+msgid "Desktop (Cinnamon) theme"
+msgstr ""
+
+msgid "Icons theme"
+msgstr ""
+
+msgid "Mouse pointer (Cursor) theme"
+msgstr ""
+
+msgid "Enable Day/Night wallpaper sync"
+msgstr ""
+
+msgid "Wallpaper mode"
+msgstr ""
+
+msgid "Single image"
+msgstr ""
+
+msgid "Slideshow folder (native Cinnamon)"
+msgstr ""
+
+msgid "Light mode wallpaper image"
+msgstr ""
+
+msgid "Dark mode wallpaper image"
+msgstr ""
+
+msgid "Light mode wallpaper folder"
+msgstr ""
+
+msgid "Dark mode wallpaper folder"
+msgstr ""
+
+msgid "Slideshow interval"
+msgstr ""
+
+msgid "Play slideshow in random order"
+msgstr ""
+
+msgid "Enable third-party app theme sync"
+msgstr ""
+
+msgid "Refresh detected apps and installed themes"
+msgstr ""
+
+msgid "Detected apps and installed themes refreshed."
+msgstr ""
+
+msgid "Sync VS Code"
+msgstr ""
+
+msgid "VS Code Light theme"
+msgstr ""
+
+msgid "VS Code Dark theme"
+msgstr ""
+
+msgid "Sync Antigravity IDE"
+msgstr ""
+
+msgid "Antigravity Light theme"
+msgstr ""
+
+msgid "Antigravity Dark theme"
+msgstr ""
+
+msgid "Sync Zed Editor"
+msgstr ""
+
+msgid "Zed Light theme"
+msgstr ""
+
+msgid "Zed Dark theme"
+msgstr ""
+
+msgid "Sync Alacritty"
+msgstr ""
+
+msgid "Alacritty Light theme file path"
+msgstr ""
+
+msgid "Alacritty Dark theme file path"
+msgstr ""
+
+msgid "Sync Kitty"
+msgstr ""
+
+msgid "Kitty Light theme path"
+msgstr ""
+
+msgid "Kitty Dark theme path"
+msgstr ""
+
+msgid "Sync Ghostty"
+msgstr ""
+
+msgid "Ghostty Light theme"
+msgstr ""
+
+msgid "Ghostty Dark theme"
+msgstr ""
+
+msgid "Run custom shell commands on switch"
+msgstr ""
+
+msgid "Command for Light mode"
+msgstr ""
+
+msgid "Command for Dark mode"
+msgstr ""
