@@ -1,7 +1,7 @@
 # Panel Translator
 A translator applet for the Cinnamon desktop environment
 
-Uses [Google](https://translate.google.com/), [Bing](https://www.bing.com/translator) and others (via [translate-shell](https://github.com/soimort/translate-shell)) to translate text into more then 150 languages (depending on the version of translate-shell you install).
+Uses [Google](https://translate.google.com/), [Bing](https://www.bing.com/translator) and others (via [translate-shell](https://github.com/soimort/translate-shell)) to translate text into more then 150 languages (depending on the version of translate-shell you install). [DeepL](https://www.deepl.com/) can also be used if you have a DeepL API key.
 
 ## Features
 
@@ -11,6 +11,10 @@ Uses [Google](https://translate.google.com/), [Bing](https://www.bing.com/transl
 4. Ctrl + Middle mouse button can be configured to perform 8 different translation actions
 5. Hotkeys that can be configured to perform 8 different translation actions
 6. Smart language selection entry fields automatically finds language matches as you type, or use the up/down arrow keys to cycle through available languages
+7. Optional DeepL translation engine (requires a DeepL API key, see below)
+8. Adjustable text box font size, using the configuration dialog, the font size button in the popup (scroll to change, click to reset) or Ctrl+scroll over either text box
+9. Side by side or vertically stacked text box layout
+10. The translated text can be edited before copying it, an "edited" marker and a Revert button appear when the translation has been changed
 
 The translation action options include translating the current selection or the clipboard contents and then showing the panel popup, playing the translation or placing the translated text into the clipboard.
 
@@ -18,6 +22,7 @@ The translation action options include translating the current selection or the 
 
 1. The text boxes are limited to 2000 characters, but It seems like translation-shell can not perform "Text-to-Speech" when the text is more than than 200 characters. In such cases you may see an error message in the GUI, but reducing the size of the input text should allow the Text-to-Speech to work.
 2. In my testing, only the Goggle translate engine works consistently (but Bing worked most of the time), and it's the only one that would perform Text-to-Speech for me. I allow other engines to be selected in case some future versions of translate-shell (or different OS setups) works better then what I have seen.
+3. DeepL does not support Text-to-Speech, so when DeepL is selected the Play buttons still use translate-shell. DeepL also supports fewer languages than Google, if you select a language DeepL does not support you will see an error message at the bottom of the popup.
 
 ## Requirements
 
@@ -36,6 +41,15 @@ To enable Text-to-Speech one of these media players must be installed: mplayer, 
 ```
 sudo apt-get install mplayer
 ```
+
+## Using DeepL (optional)
+
+DeepL is not part of translate-shell, the applet talks to the DeepL API directly, so you need your own DeepL API key:
+
+1. Sign up for a DeepL API plan at https://www.deepl.com/pro-api (DeepL offers a free API plan, free plan keys end in ":fx")
+2. Open the Panel Translator configuration dialog, set the translation engine to "DeepL" and paste your key into the "DeepL API key" field
+
+Note that the key is stored as plain text in the applet's settings file. translate-shell is still required for Text-to-Speech and the list of languages.
 
 ## Installation
 1. Right click on the cinnamon panel that you wish to add PanelTranslator to and then click "Applets"

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+* Added DeepL as a translation engine option. DeepL requires your own API key (DeepL offers a free API plan) which can be entered in the configuration dialog. Text-to-Speech still uses translate-shell when DeepL is selected
+* The Translate button is disabled and a message is shown when DeepL is selected but no API key has been entered. DeepL errors (rejected key, character allowance used up, unsupported language, etc.) are shown at the bottom of the popup
+* Added a font size option for the text boxes. The size can also be changed by scrolling over the new font size button in the popup or using Ctrl+scroll over either text box, and clicking the font size button resets it to the default
+* Added a text box layout option to stack the text boxes vertically (one above the other) rather than side by side
+* The translated text can now be edited. An "edited" marker and a Revert button appear next to the target language when the translation has been changed by hand, and the Copy and Play buttons use the edited text
+
 ## 1.3.0
 
 * Use scrollbars when the text is too large for the text area

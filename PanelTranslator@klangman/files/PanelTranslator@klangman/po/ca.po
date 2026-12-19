@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PanelTranslator@klangman 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2025-02-02 12:30-0500\n"
+"POT-Creation-Date: 2025-02-02 12:36-0500\n"
 "PO-Revision-Date: 2025-02-13 20:45+0100\n"
 "Last-Translator: Odyssey <odysseyhyd@gmail.com>\n"
 "Language-Team: \n"
@@ -18,68 +18,126 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#. applet.js:108 applet.js:345 applet.js:347
+#. applet.js:201
+msgid "DeepL returned an unexpected response"
+msgstr ""
+
+#. applet.js:213
+msgid "Unable to connect to DeepL"
+msgstr ""
+
+#. applet.js:215
+msgid ""
+"DeepL rejected the API key, please check it in the Panel Translator settings"
+msgstr ""
+
+#. applet.js:217
+msgid "The DeepL character allowance for this API key has been used up"
+msgstr ""
+
+#. applet.js:219
+msgid "Too many requests to DeepL, please wait a moment and try again"
+msgstr ""
+
+#. applet.js:221
+msgid "DeepL does not support translating to this language"
+msgstr ""
+
+#. applet.js:223
+msgid "DeepL does not support translating from this language"
+msgstr ""
+
+#. applet.js:225
+msgid "DeepL error"
+msgstr ""
+
+#. applet.js:239 applet.js:492 applet.js:494
 msgid "Translator"
 msgstr "Traductor"
 
-#. applet.js:273
+#. applet.js:407
 msgid "Unable to query available languages from translate-shell"
 msgstr ""
 "No ha estat possible sol·licitar els idiomes disponibles de translate-shell"
 
-#. applet.js:284
+#. applet.js:418
 msgid "Required \"trans\" command not found, please install translate-shell"
 msgstr ""
 "No s'ha trobat l'ordre requerida \"trans\". Si us plau, instal·leu translate-"
 "shell"
 
-#. applet.js:288
+#. applet.js:422
 msgid "Error, the \"trans\" command returned an exit code of "
 msgstr "Error. L'ordre \"trans\" ha retornat el codi de sortida "
 
-#. applet.js:368
+#. applet.js:489
+msgid "Auto-detect"
+msgstr ""
+
+#. applet.js:527
 msgid "Swap Languages"
 msgstr "Intercanviar idiomes"
 
-#. applet.js:411
+#. applet.js:555
+msgid "{auto}"
+msgstr ""
+
+#. applet.js:572
+msgid "edited"
+msgstr ""
+
+#. applet.js:573
+msgid "Revert to the original translation"
+msgstr ""
+
+#. applet.js:586
 msgid "{Text to translate}"
 msgstr "{Text a traduir}"
 
-#. applet.js:422
+#. applet.js:598
 msgid "{Translated text}"
 msgstr "{Text traduït}"
 
-#. applet.js:436
+#. applet.js:614
 msgid "Configure"
 msgstr "Configura"
 
-#. applet.js:437
+#. applet.js:615
 msgid "Help"
 msgstr "Ajuda"
 
-#. applet.js:441
+#. applet.js:619
 msgid "Play"
 msgstr "Reproduir"
 
-#. applet.js:445
+#. applet.js:623
 msgid "Paste"
 msgstr "Enganxar"
 
-#. applet.js:449
+#. applet.js:627
 msgid "Clear"
 msgstr "Netejar"
 
-#. applet.js:453
+#. applet.js:631
 msgid "Translate"
 msgstr "Traduir"
 
-#. applet.js:458
+#. applet.js:636
 msgid "Copy"
 msgstr "Copiar"
 
-#. applet.js:464
+#. applet.js:642
 msgid "Play Translation"
 msgstr "Reproduir traducció"
+
+#. applet.js:659
+msgid "Font size: scroll to change, click to reset"
+msgstr ""
+
+#. applet.js:1207
+msgid ""
+"DeepL needs an API key, please enter it in the Panel Translator settings"
+msgstr ""
 
 #. metadata.json->name
 msgid "Panel Translator"
@@ -104,6 +162,10 @@ msgstr "Dreceres"
 #. settings-schema.json->engine-settings->title
 msgid "Translation Engine"
 msgstr "Motor de traduccions"
+
+#. settings-schema.json->appearance-settings->title
+msgid "Popup Appearance"
+msgstr ""
 
 #. settings-schema.json->action-settings->title
 msgid "Panel Button Actions"
@@ -130,6 +192,10 @@ msgid "Bing"
 msgstr "Bing"
 
 #. settings-schema.json->translate-engine->options
+msgid "DeepL"
+msgstr ""
+
+#. settings-schema.json->translate-engine->options
 msgid "Google"
 msgstr "Google"
 
@@ -150,14 +216,59 @@ msgid "Engine (Auto/Google recommended!)"
 msgstr "Motor (Es recomana Auto/Google!)"
 
 #. settings-schema.json->translate-engine->tooltip
+#, fuzzy
 msgid ""
 "Most engines don't support play back and some don't even translate, others "
 "just report HTTP errors. So it's best to use \"Auto\" and let translate-"
-"shell decide what translator to use."
+"shell decide what translator to use. DeepL needs your own API key, and play "
+"back still uses translate-shell."
 msgstr ""
 "La majoria de motors de traducció no suporten reproducció i alguns ni tan "
 "sols tradueixen o reporten errors HTTP. És millor utilitzar \"Auto\" i "
 "deixar que translate-shell esculli quin traductor utilitzar."
+
+#. settings-schema.json->deepl-api-key->description
+msgid "DeepL API key"
+msgstr ""
+
+#. settings-schema.json->deepl-api-key->tooltip
+msgid ""
+"DeepL offers a free API plan, get a key at https://www.deepl.com/pro-api "
+"(free plan keys end in \":fx\"). The key is stored as plain text in this "
+"applet's settings file."
+msgstr ""
+
+#. settings-schema.json->text-layout->options
+msgid "Horizontal (side by side)"
+msgstr ""
+
+#. settings-schema.json->text-layout->options
+msgid "Vertical (stacked)"
+msgstr ""
+
+#. settings-schema.json->text-layout->description
+msgid "Text box layout"
+msgstr ""
+
+#. settings-schema.json->text-layout->tooltip
+msgid ""
+"Show the text to translate and the translated text side by side, or one "
+"above the other"
+msgstr ""
+
+#. settings-schema.json->text-font-size->units
+msgid "pt"
+msgstr ""
+
+#. settings-schema.json->text-font-size->description
+msgid "Text box font size"
+msgstr ""
+
+#. settings-schema.json->text-font-size->tooltip
+msgid ""
+"The font size used in both text boxes. You can also scroll over the font "
+"size button or use Ctrl+scroll over a text box to change it."
+msgstr ""
 
 #. settings-schema.json->left-auto-paste->options
 msgid "Disabled"

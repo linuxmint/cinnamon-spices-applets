@@ -1,0 +1,11 @@
+/* "✎ edited" marker shown next to the target language when the translation was changed by hand */
+.translator-edited-label {
+    font-size: 0.9em;
+    font-style: italic;
+    padding: 0 4px;
+}
+
+/* The translation text box while it holds a hand edited translation */
+.translator-edited {
+    font-style: italic;
+}

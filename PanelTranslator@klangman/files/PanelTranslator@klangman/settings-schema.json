@@ -6,7 +6,7 @@
         "general-page" : {
             "type" : "page",
             "title" : "General",
-            "sections" : ["engine-settings", "action-settings"]
+            "sections" : ["engine-settings", "appearance-settings", "action-settings"]
         },
         "hotkey-page" : {
             "type" : "page",
@@ -17,7 +17,12 @@
         "engine-settings" : {
             "type" : "section",
             "title" : "Translation Engine",
-            "keys" : ["translate-engine"]
+            "keys" : ["translate-engine", "deepl-api-key"]
+        },
+        "appearance-settings" : {
+            "type" : "section",
+            "title" : "Popup Appearance",
+            "keys" : ["text-layout", "text-font-size"]
         },
         "action-settings" : {
             "type" : "section",
@@ -41,13 +46,42 @@
             "Aspell": 1,
             "Auto": 2,
             "Bing": 3,
+            "DeepL": 8,
             "Google": 4,
             "Hunspell": 5,
             "Spell": 6,
             "Yandex": 7
         },
         "description": "Engine (Auto/Google recommended!)",
-        "tooltip": "Most engines don't support play back and some don't even translate, others just report HTTP errors. So it's best to use \"Auto\" and let translate-shell decide what translator to use."
+        "tooltip": "Most engines don't support play back and some don't even translate, others just report HTTP errors. So it's best to use \"Auto\" and let translate-shell decide what translator to use. DeepL needs your own API key, and play back still uses translate-shell."
+    },
+    "deepl-api-key" : {
+        "type" : "entry",
+        "default" : "",
+        "description" : "DeepL API key",
+        "dependency" : "translate-engine=8",
+        "tooltip" : "DeepL offers a free API plan, get a key at https://www.deepl.com/pro-api (free plan keys end in \":fx\"). The key is stored as plain text in this applet's settings file."
+    },
+
+    "text-layout" : {
+        "type" : "combobox",
+        "default": "horizontal",
+        "options": {
+            "Horizontal (side by side)": "horizontal",
+            "Vertical (stacked)": "vertical"
+        },
+        "description": "Text box layout",
+        "tooltip": "Show the text to translate and the translated text side by side, or one above the other"
+    },
+    "text-font-size" : {
+        "type" : "spinbutton",
+        "default" : 11,
+        "min" : 6,
+        "max" : 32,
+        "step" : 1,
+        "units" : "pt",
+        "description" : "Text box font size",
+        "tooltip" : "The font size used in both text boxes. You can also scroll over the font size button or use Ctrl+scroll over a text box to change it."
     },
 
     "left-auto-paste" : {

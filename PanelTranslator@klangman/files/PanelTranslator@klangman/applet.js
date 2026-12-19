@@ -42,6 +42,11 @@ const ICONTHEME = Gtk.IconTheme.get_default();
 const UUID = "PanelTranslator@klangman";
 const ICON_SIZE = 16;
 
+// Text box font size (points), must match "text-font-size" in settings-schema.json
+const DEFAULT_FONT_SIZE = 11;
+const MIN_FONT_SIZE = 6;
+const MAX_FONT_SIZE = 32;
+
 const majorVersion = parseInt(Config.PACKAGE_VERSION.substring(0,1));
 
 const { hardcodedLanguages } = require('./languages_0_9_6_12.js');
@@ -92,7 +97,8 @@ const Engine = {
    Google: 4,
    Hunspell: 5,
    Spell: 6,
-   Yandex: 7
+   Yandex: 7,
+   DeepL: 8
 }
 
 Gettext.bindtextdomain(UUID, GLib.get_home_dir() + "/.local/share/locale");
@@ -108,6 +114,118 @@ function _(text) {
 function escapeQuotes(txt) {
    txt = txt.replace(/\"/g, "\\\"");
    return txt;
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// DeepL support. DeepL is called directly over HTTPS using libsoup (rather than spawning curl) so the API
+// key never appears on a command line. Cinnamon may have Soup 2.4 or Soup 3 loaded and only one version can
+// be used in a process, so use whichever is already loaded and handle both APIs. Soup is only imported the
+// first time DeepL is used.
+// ---------------------------------------------------------------------------------------------------------
+let Soup = null;
+let httpSession = null;
+
+// POST a JSON body, callback(statusCode, responseText). statusCode is 0 for network errors.
+function httpPostJson(url, headers, bodyObj, callback) {
+   if (!httpSession) {
+      Soup = imports.gi.Soup;
+      httpSession = new Soup.Session();
+   }
+   let msg = Soup.Message.new("POST", url);
+   let reqHeaders = msg.get_request_headers ? msg.get_request_headers() : msg.request_headers;
+   for (let name in headers)
+      reqHeaders.append(name, headers[name]);
+   let json = JSON.stringify(bodyObj);
+   if (Soup.MAJOR_VERSION >= 3) {
+      msg.set_request_body_from_bytes("application/json", new GLib.Bytes(new TextEncoder().encode(json)));
+      httpSession.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, null, (session, result) => {
+         let status, text;
+         try {
+            let bytes = session.send_and_read_finish(result);
+            let data = bytes.get_data();
+            status = msg.get_status();
+            text = data ? new TextDecoder().decode(data) : "";
+         } catch (e) {
+            status = 0;
+            text = e.message;
+         }
+         callback(status, text);
+      });
+   } else {
+      msg.set_request("application/json", Soup.MemoryUse.COPY, json);
+      httpSession.queue_message(msg, (session, m) => {
+         // Soup 2 uses status codes below 100 for transport errors (DNS failure, no connection, etc.)
+         callback(m.status_code >= 100 ? m.status_code : 0, m.response_body.data || "");
+      });
+   }
+}
+
+// Cancel any HTTP requests still in progress (called when the applet is removed)
+function abortHttpRequests() {
+   if (httpSession)
+      httpSession.abort();
+}
+
+// Convert a translate-shell language code to a DeepL code. DeepL target languages need a variant for
+// English and Portuguese, source languages only accept the base code. "" (auto-detect) stays "".
+function deeplLanguageCode(code, isTarget) {
+   if (!code)
+      return "";
+   let c = code.toUpperCase();
+   const aliases = { "NO": "NB", "IW": "HE", "ZH-CN": "ZH-HANS", "ZH-TW": "ZH-HANT" };
+   if (aliases[c])
+      c = aliases[c];
+   if (!isTarget)
+      return c.split("-")[0];
+   if (c == "EN")
+      return "EN-US";
+   if (c == "PT")
+      return "PT-BR";
+   return c;
+}
+
+// callback(translation, detectedSourceCode, errorMessage); translation is null on error
+function deeplTranslate(apiKey, text, fromCode, toCode, callback) {
+   // Free plan keys end in ":fx" and use their own host
+   let host = apiKey.endsWith(":fx") ? "api-free.deepl.com" : "api.deepl.com";
+   let body = { text: [text], target_lang: deeplLanguageCode(toCode, true) };
+   let source = deeplLanguageCode(fromCode, false);
+   if (source)
+      body.source_lang = source;   // leaving it out makes DeepL detect the source language
+   httpPostJson("https://" + host + "/v2/translate", { "Authorization": "DeepL-Auth-Key " + apiKey }, body, (status, data) => {
+      if (status == 200) {
+         try {
+            let translation = JSON.parse(data).translations[0];
+            callback(translation.text, translation.detected_source_language, null);
+         } catch (e) {
+            callback(null, null, _("DeepL returned an unexpected response"));
+         }
+         return;
+      }
+      let detail = "";
+      try {
+         detail = JSON.parse(data).message || "";
+      } catch (e) {
+         // Not JSON, ignore
+      }
+      let error;
+      if (status == 0) {
+         error = _("Unable to connect to DeepL") + (data ? ": " + data : "");
+      } else if (status == 401 || status == 403) {
+         error = _("DeepL rejected the API key, please check it in the Panel Translator settings");
+      } else if (status == 456) {
+         error = _("The DeepL character allowance for this API key has been used up");
+      } else if (status == 429) {
+         error = _("Too many requests to DeepL, please wait a moment and try again");
+      } else if (status == 400 && detail.includes("target_lang")) {
+         error = _("DeepL does not support translating to this language");
+      } else if (status == 400 && detail.includes("source_lang")) {
+         error = _("DeepL does not support translating from this language");
+      } else {
+         error = _("DeepL error") + " " + status + (detail ? ": " + detail : "");
+      }
+      callback(null, null, error);
+   });
 }
 
 class PanelTranslatorApp extends Applet.IconApplet {
@@ -152,6 +270,8 @@ class PanelTranslatorApp extends Applet.IconApplet {
    }
 
    on_applet_removed_from_panel() {
+      this._removed = true;   // Late DeepL replies must not touch the destroyed widgets
+      abortHttpRequests();
       this._updateHotkeys(false);
    }
 
@@ -232,6 +352,7 @@ class PanelTranslatorApp extends Applet.IconApplet {
 
    openPopupMenu(autoPaste, play) {
       this.infomenuitem.actor.hide();
+      this.translatorPopup.enableTranslateIfPossible();   // Re-shows the "DeepL API key needed" message if it applies
       if (this.languages.length == 0) {
          this.getLanguages();
       }
@@ -349,8 +470,18 @@ class PanelTranslatorApp extends Applet.IconApplet {
          case Engine.Yandex:
             ret = "yandex";
             break;
+         case Engine.DeepL:
+            ret = "deepl";   // Not a translate-shell engine, see TranslatorPopupItem._translate()
+            break;
       }
       this.engine = ret;
+   }
+
+   // The translate-shell engine used for speech. DeepL can't speak, so let translate-shell choose one.
+   speakEngine() {
+      if (this.engine == "deepl")
+         return (this.languages == hardcodedLanguages) ? "google" : "auto";
+      return this.engine;
    }
 
    updateTooltip(fromLanguageTxt, toLanguageTxt) {
@@ -372,11 +503,24 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       this._applet = applet;
 
       this.vertBox     = new St.BoxLayout({ important: true, vertical: true, x_expand: true, style: 'padding-right:10px;padding-left:10px;'});
-      this.languageBox = new St.BoxLayout({ important: true, vertical: false, style: 'border-width:2px;padding:2px;', x_align: Clutter.ActorAlign.FILL, x_expand: true});
-      this.textBox     = new St.BoxLayout({ important: true, vertical: false, style: 'border-width:2px;padding:2px;', x_align: Clutter.ActorAlign.FILL, x_expand: true});
+      // Each language selector and its text box form a "pair" (a vertical box). Both pairs sit in pairsBox,
+      // either side by side (horizontal layout) or stacked (vertical layout). Switching layouts just toggles
+      // pairsBox's "vertical" property (see _applyLayout()).
+      this.pairsBox    = new St.BoxLayout({ important: true, vertical: false, style: 'border-width:2px;padding:2px;', x_align: Clutter.ActorAlign.FILL, x_expand: true});
+      this.fromPair    = new St.BoxLayout({ vertical: true, x_expand: true });
+      this.toPair      = new St.BoxLayout({ vertical: true, x_expand: true });
+      this.fromLangRow = new St.BoxLayout({ vertical: false, x_expand: true });
+      this.toLangRow   = new St.BoxLayout({ vertical: false, x_expand: true });
+      // In the horizontal layout the language rows are moved out of the pairs into this row, with the swap button
+      // between them, so the button can be centred over the gap between the two text boxes (see _applyLayout())
+      this.langRowH    = new St.BoxLayout({ important: true, vertical: false, style: 'border-width:2px;padding:2px;', x_align: Clutter.ActorAlign.FILL, x_expand: true});
       this.actionBox   = new St.BoxLayout({ important: true, vertical: false, style: 'border-width:2px;padding:2px;', x_align: Clutter.ActorAlign.FILL, x_expand: true});
-      this.vertBox.add_child(this.languageBox);
-      this.vertBox.add_child(this.textBox);
+      this.fromPair.add_child(this.fromLangRow);
+      this.toPair.add_child(this.toLangRow);
+      this.pairsBox.add_child(this.fromPair);
+      this.pairsBox.add_child(this.toPair);
+      this.vertBox.add_child(this.langRowH);
+      this.vertBox.add_child(this.pairsBox);
       this.vertBox.add_child(this.actionBox);
 
       // Setup the language selection box
@@ -400,7 +544,7 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
          if (toText)
             this.fromTextBox.set_text(toText);
          if (fromText)
-            this.toTextBox.set_text(fromText);
+            this._setTranslation(fromText);
       });
 
       let monitor = this._applet.panel.monitor;
@@ -418,9 +562,21 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       this._searchToIcon = new St.Icon({ style_class: 'menu-search-entry-icon', icon_name: 'edit-find', icon_type: St.IconType.SYMBOLIC });
       this.fromSearchEntry.set_secondary_icon(this._searchFromIcon);
       this.toSearchEntry.set_secondary_icon(this._searchToIcon);
-      this.languageBox.add_child(this.fromSearchEntry);
-      this.languageBox.add_child(this.switchButton.getActor());
-      this.languageBox.add_child(this.toSearchEntry);
+      // The swap button is placed by _applyLayout(): between the language rows (horizontal layout) or at the
+      // end of the "from" language row (vertical layout)
+      this.fromLangRow.add_child(this.fromSearchEntry);
+      this.switchButton.getActor().set_y_align(Clutter.ActorAlign.CENTER);
+      this.toLangRow.add_child(this.toSearchEntry);
+      // "edited" marker and Revert button, only shown while the translation has been changed by hand
+      this.originalTranslation = "";
+      this.editedLabel = new St.Label({ text: "\u{270E} " + _("edited"), style_class: 'translator-edited-label', y_align: Clutter.ActorAlign.CENTER });
+      this.revert = new ControlButton("edit-undo-symbolic", _("Revert to the original translation"), () => {
+         this.toTextBox.set_text(this.originalTranslation);
+         });
+      this.toLangRow.add_child(this.editedLabel);
+      this.toLangRow.add_child(this.revert.getActor());
+      this.editedLabel.hide();
+      this.revert.getActor().hide();
 
       // Setup the from/to text boxes
       // Each text box is wrapped in a St.ScrollView. The ScrollView gets the fixed size, the Entry
@@ -434,24 +590,25 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       text.set_max_length(2000);
       text.connect('text-changed', () => {this.enableTranslateIfPossible();});
       text.connect('activate', (actor, event) => {
-         Util.spawnCommandLineAsyncIO( "trans -no-bidi -b -e " + this._applet.engine + " " + this._fromCode() + ":" + this.toLanguage.code + " \"" + escapeQuotes(this.fromTextBox.get_text()) + "\"", Lang.bind(this, this.readTranslation) );
+         this._translate((translation) => this._setTranslation(translation));
          });
       this.fromScrollView = this._createScrollView(this.fromTextBox, boxWidth, boxHeight, 'margin-right:2px;');
-      this.textBox.add_child(this.fromScrollView);
+      this.fromPair.add_child(this.fromScrollView);
 
       this.toTextBox = new St.Entry({x_expand: true, name: 'menu-search-entry', hint_text: _("{Translated text}")});
       text = this.toTextBox.get_clutter_text();
       text.set_line_wrap(true);
       text.set_single_line_mode(false);
-      text.set_editable(false);
+      text.set_editable(true);   // The translation can be corrected by hand (see _updateEditedState())
       text.set_max_length(2000);
       text.connect('text-changed', () => {
          let state = (this.toTextBox.get_text().length != 0 );
          this.copy.setEnabled(state);
          this.playTo.setEnabled(state);
+         this._updateEditedState();
          });
       this.toScrollView = this._createScrollView(this.toTextBox, boxWidth, boxHeight, 'margin-left:2px;');
-      this.textBox.add_child(this.toScrollView);
+      this.toPair.add_child(this.toScrollView);
 
       // Setup the action buttons
       this.config = new ControlButton("system-run", _("Configure"), () => {this._applet.menu.close(); this._applet.configureApplet()});
@@ -460,7 +617,7 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
          Util.spawnCommandLineAsync("/usr/bin/xdg-open https://cinnamon-spices.linuxmint.com/applets/view/385");
          });
       this.playFrom = new ControlButton("audio-speakers-symbolic", _("Play"), () => {
-         Util.spawnCommandLineAsyncIO("trans -no-translate -speak -e " + this._applet.engine + " " + (this.fromLanguage ? this.fromLanguage.code + ":" + this.fromLanguage.code : "") + " \"" + escapeQuotes(this.fromTextBox.get_text()) + "\"", Lang.bind(this, this.readSpeak));
+         Util.spawnCommandLineAsyncIO("trans -no-translate -speak -e " + this._applet.speakEngine() + " " + (this.fromLanguage ? this.fromLanguage.code + ":" + this.fromLanguage.code : "") + " \"" + escapeQuotes(this.fromTextBox.get_text()) + "\"", Lang.bind(this, this.readSpeak));
          });
       this.playFrom.setEnabled(false);
       this.paste = new ControlButton("edit-paste-symbolic", _("Paste"), () => {
@@ -469,10 +626,10 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
          });
       this.clear = new ControlButton("edit-clear", _("Clear"), () => {
          this.fromTextBox.set_text("");
-         this.toTextBox.set_text("");
+         this._setTranslation("");
          });
       this.translate = new ControlButton("media-playback-start-symbolic", _("Translate"), () => {
-         Util.spawnCommandLineAsyncIO( "trans -no-bidi -b -e " + this._applet.engine + " " + this._fromCode() + ":" + this.toLanguage.code + " \"" + escapeQuotes(this.fromTextBox.get_text()) + "\"", Lang.bind(this, this.readTranslation) );
+         this._translate((translation) => this._setTranslation(translation));
          });
       this.translate.setEnabled(false);
       let toBtnBox = new St.BoxLayout({x_align: Clutter.ActorAlign.END, x_expand: true});
@@ -483,9 +640,23 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       this.copy.setEnabled(false);
       this.copy.getActor().set_x_align(Clutter.ActorAlign.END);
       this.playTo = new ControlButton("audio-speakers-symbolic", _("Play Translation"), () => {
-         Util.spawnCommandLineAsyncIO("trans -no-translate -speak -e " + this._applet.engine + " " + this.toLanguage.code + ":" + this.toLanguage.code + " \"" + escapeQuotes(this.toTextBox.get_text()) + "\"", Lang.bind(this, this.readSpeak));
+         Util.spawnCommandLineAsyncIO("trans -no-translate -speak -e " + this._applet.speakEngine() + " " + this.toLanguage.code + ":" + this.toLanguage.code + " \"" + escapeQuotes(this.toTextBox.get_text()) + "\"", Lang.bind(this, this.readSpeak));
          });
       this.playTo.setEnabled(false);
+      // Font size button, shows the current size. Scroll over it to change the size, click to reset it.
+      // The icon is the first font icon found in the current icon theme
+      let fontIcon = ["preferences-desktop-font-symbolic", "font-x-generic-symbolic", "zoom-in-symbolic"].find(
+                        (name) => ICONTHEME.has_icon(name)) || "zoom-in-symbolic";
+      let fontButtonBox = new St.BoxLayout({ vertical: false });
+      fontButtonBox.add_child(new St.Icon({ icon_type: St.IconType.SYMBOLIC, icon_name: fontIcon, icon_size: ICON_SIZE,
+                                            y_align: Clutter.ActorAlign.CENTER }));
+      this.fontSizeLabel = new St.Label({ text: String(DEFAULT_FONT_SIZE), style: 'padding-left:3px;', y_align: Clutter.ActorAlign.CENTER });
+      fontButtonBox.add_child(this.fontSizeLabel);
+      this.fontButton = new St.Button({ style_class: 'menu-favorites-button', child: fontButtonBox,
+                                        reactive: true, can_focus: true, track_hover: true });
+      this.fontButton.connect('clicked', () => this._setFontSize(DEFAULT_FONT_SIZE));
+      this.fontButton.connect('scroll-event', (actor, event) => this._onFontScroll(event));
+      this.fontButtonTooltip = new Tooltips.Tooltip(this.fontButton, _("Font size: scroll to change, click to reset"));
 
       this.actionBox.add_child(this.config.getActor());
       this.actionBox.add_child(this.help.getActor());
@@ -495,10 +666,22 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       this.actionBox.add_child(this.translate.getActor());
       toBtnBox.add_child(this.copy.getActor());
       toBtnBox.add_child(this.playTo.getActor());
+      toBtnBox.add_child(this.fontButton);
       this.actionBox.add_child(toBtnBox);
 
       this.addActor(this.vertBox, {expand: true});
+      this._applet.settings.bind("text-layout", "textLayout", this._applyLayout.bind(this));
+      this._applet.settings.bind("text-font-size", "textFontSize", this._applyFontSize.bind(this));
+      this._applyLayout();
+      this._applyFontSize();
+      // Widths of the theme dependent widgets are only known once they are on stage, so redo the sizes on open
+      this._applet._signalManager.connect(this._applet.menu, "open-state-changed", (menu, open) => {
+         if (open) this._updateSearchWidths();
+         }, this);
       this._applet._signalManager.connect(this._applet.settings, "changed::translate-engine", this._applet.getEngine, this._applet);
+      // Connected after getEngine above so the engine is already updated when this runs
+      this._applet._signalManager.connect(this._applet.settings, "changed::translate-engine", this.enableTranslateIfPossible, this);
+      this._applet._signalManager.connect(this._applet.settings, "changed::deepl-api-key", this.enableTranslateIfPossible, this);
       this._applet._signalManager.connect(global, "scale-changed", this._onScaleChanged, this);
    }
 
@@ -514,8 +697,10 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       let text = entry.get_clutter_text();
       // A read-only box can still get key focus (so text can be selected/copied), but it should not show a text
       // cursor. St.Entry forces the cursor visible on focus, so instead make it zero width.
-      entry.set_style('border: none; border-image: none; background-color: transparent; background-gradient-direction: none;' +
-                      'box-shadow: none; padding: 0; margin: 0;' + (text.get_editable() ? '' : 'caret-size: 0px;'));
+      // The base style is kept so _applyFontSize() can add the font size to it rather than replacing it
+      entry._baseStyle = 'border: none; border-image: none; background-color: transparent; background-gradient-direction: none;' +
+                         'box-shadow: none; padding: 0; margin: 0;' + (text.get_editable() ? '' : 'caret-size: 0px;');
+      entry.set_style(entry._baseStyle);
       // Mirror the entry's focus state on the frame (the ScrollView) so the theme's focus highlight still shows
       text.connect('key-focus-in', () => scrollView.add_style_pseudo_class('focus'));
       text.connect('key-focus-out', () => scrollView.remove_style_pseudo_class('focus'));
@@ -537,6 +722,12 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
             text.set_cursor_position(-1);
             text.set_selection_bound(-1);
          }
+         return Clutter.EVENT_PROPAGATE;
+      });
+      // Ctrl+scroll changes the font size, a plain scroll still scrolls the text
+      scrollView.connect('scroll-event', (actor, event) => {
+         if (event.get_state() & Clutter.ModifierType.CONTROL_MASK)
+            return this._onFontScroll(event);
          return Clutter.EVENT_PROPAGATE;
       });
       text.set_ellipsize(Pango.EllipsizeMode.NONE);
@@ -610,16 +801,196 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
 
    onBoxResized(w,h) {
       w = Math.max(Math.trunc(w), 540);
-      h = Math.max(Math.trunc(h), 160);
-      this.fromScrollView.set_width((w/2-45)*global.ui_scale);
-      this.fromScrollView.set_height((h-90)*global.ui_scale);
-      this.fromScrollView._queueEntrySizeUpdate();
-
-      this.toScrollView.set_width((w/2-45)*global.ui_scale);
-      this.toScrollView.set_height((h-90)*global.ui_scale);
-      this.toScrollView._queueEntrySizeUpdate();
+      h = Math.max(Math.trunc(h), this._minPopupHeight());
+      this._updateBoxSizes(w, h);
       this._applet.settings.setValue("popup-width", w);
       this._applet.settings.setValue("popup-height", h);
+   }
+
+   _isVertical() {
+      return this._applet.settings.getValue("text-layout") == "vertical";
+   }
+
+   // The vertical layout has two text boxes stacked, so it needs more height to be usable
+   _minPopupHeight() {
+      return this._isVertical() ? 240 : 160;
+   }
+
+   // Size the text boxes (and language entries) for a popup of the given (unscaled) width/height
+   _updateBoxSizes(width, height) {
+      let scale = global.ui_scale;
+      let boxWidth, boxHeight;
+      if (this._isVertical()) {
+         // Full popup width, the height (less the extra language row) is shared by the two boxes
+         boxWidth  = (width-86)*scale;
+         boxHeight = Math.max((height-126)/2, 30)*scale;
+      } else {
+         boxWidth  = (width/2-45)*scale;
+         boxHeight = (height-90)*scale;
+      }
+      this._columnWidth = boxWidth;
+      for (let scrollView of [this.fromScrollView, this.toScrollView]) {
+         scrollView.set_width(boxWidth);
+         scrollView.set_height(boxHeight);
+         scrollView._queueEntrySizeUpdate();
+      }
+      this._updateSearchWidths();
+   }
+
+   // The language entries are normally 210px wide, but they must leave room for the swap button and the
+   // "edited" marker + Revert button in the narrower horizontal layout. Also centres the swap button there.
+   _updateSearchWidths() {
+      if (this._columnWidth === undefined)
+         return;
+      let scale = global.ui_scale;
+      let natWidth = (actor, fallback) => {
+         if (!actor.get_stage())
+            return fallback*scale;  // Theme widths are not known until the actor is on stage
+         return actor.get_preferred_width(-1)[1];
+      };
+      let swapWidth = natWidth(this.switchButton.getActor(), 32);
+      let rowWidth, fromReserve;
+      if (this._isVertical()) {
+         rowWidth = this._columnWidth;
+         fromReserve = swapWidth + 4*scale;
+         this.fromLangRow.set_width(-1);
+         this.toLangRow.set_width(-1);
+      } else {
+         // Each language row is as wide as its text box plus the 2px margin, less half the swap button,
+         // which puts the centre of the swap button over the centre of the gap between the text boxes
+         rowWidth = Math.floor(this._columnWidth + 2*scale - swapWidth/2);
+         fromReserve = 0;
+         this.fromLangRow.set_width(rowWidth);
+         this.toLangRow.set_width(rowWidth);
+      }
+      let toReserve = 0;
+      if (this.editedLabel.visible)
+         toReserve = natWidth(this.editedLabel, 60) + natWidth(this.revert.getActor(), 32) + 4*scale;
+      let fit = (reserve) => Math.floor(Math.max(120*scale, Math.min(210*scale, rowWidth - reserve)));
+      this.fromSearchEntry.set_width(fit(fromReserve));
+      this.toSearchEntry.set_width(fit(toReserve));
+   }
+
+   // Called at startup and when the "text-layout" setting changes
+   _applyLayout() {
+      let vertical = this._isVertical();
+      this.pairsBox.vertical = vertical;
+      let swap = this.switchButton.getActor();
+      let move = (actor, parent, index) => {
+         let oldParent = actor.get_parent();
+         if (oldParent == parent)
+            return;
+         if (oldParent)
+            oldParent.remove_child(actor);
+         parent.insert_child_at_index(actor, index);
+      };
+      if (vertical) {
+         // Each language row goes back to the top of its pair, the swap button at the end of the "from" row
+         move(this.fromLangRow, this.fromPair, 0);
+         move(this.toLangRow, this.toPair, 0);
+         move(swap, this.fromLangRow, -1);
+         this.fromLangRow.set_style('padding-bottom:4px;');
+         this.toLangRow.set_style('padding-bottom:4px;');
+         this.langRowH.hide();
+      } else {
+         move(this.fromLangRow, this.langRowH, 0);
+         move(swap, this.langRowH, 1);
+         move(this.toLangRow, this.langRowH, 2);
+         this.fromLangRow.set_style('');
+         this.toLangRow.set_style('');
+         this.langRowH.show();
+      }
+      if (vertical) {
+         // The "to" language entry sits on the left with the edited marker right after it
+         this.toSearchEntry.set_x_expand(false);
+         this.toSearchEntry.set_x_align(Clutter.ActorAlign.START);
+         this.fromScrollView.set_style('margin-bottom:4px;');
+         this.toScrollView.set_style('');
+      } else {
+         this.toSearchEntry.set_x_expand(true);
+         this.toSearchEntry.set_x_align(Clutter.ActorAlign.END);
+         this.fromScrollView.set_style('margin-right:2px;');
+         this.toScrollView.set_style('margin-left:2px;');
+      }
+      this.switchButton.setIcon(vertical ? "object-flip-vertical-symbolic" : "object-flip-horizontal-symbolic");
+      let monitor = this._applet.panel.monitor;
+      let width  = Math.min(monitor.width, this._applet.settings.getValue("popup-width"));
+      let height = Math.min(monitor.height, Math.max(this._applet.settings.getValue("popup-height"), this._minPopupHeight()));
+      this._updateBoxSizes(width, height);
+   }
+
+   // Called at startup and when the "text-font-size" setting changes (i.e. from the settings dialog)
+   _applyFontSize() {
+      let size = this._clampFontSize(this._applet.settings.getValue("text-font-size"));
+      for (let entry of [this.fromTextBox, this.toTextBox]) {
+         entry.set_style(entry._baseStyle + 'font-size: ' + size + 'pt;');  // triggers 'style-changed' which resizes the entry
+      }
+      this.fontSizeLabel.set_text(size.toLocaleString());
+   }
+
+   _clampFontSize(size) {
+      size = Math.round(Number(size));
+      if (isNaN(size))
+         return DEFAULT_FONT_SIZE;
+      return Math.max(MIN_FONT_SIZE, Math.min(MAX_FONT_SIZE, size));
+   }
+
+   // Every way of changing the font size ends up here, so the setting, button and text boxes stay in sync
+   _setFontSize(size) {
+      size = this._clampFontSize(size);
+      if (size != this._applet.settings.getValue("text-font-size"))
+         this._applet.settings.setValue("text-font-size", size);
+      this._applyFontSize();
+   }
+
+   // Scroll handler for the font size button and Ctrl+scroll over the text boxes
+   _onFontScroll(event) {
+      // Mice can generate both a discrete and an emulated smooth event for the same wheel click
+      if (event.is_pointer_emulated && event.is_pointer_emulated())
+         return Clutter.EVENT_STOP;
+      let step = 0;
+      let direction = event.get_scroll_direction();
+      if (direction == Clutter.ScrollDirection.UP) {
+         step = 1;
+      } else if (direction == Clutter.ScrollDirection.DOWN) {
+         step = -1;
+      } else if (direction == Clutter.ScrollDirection.SMOOTH) {
+         // Touchpads send many small deltas, so add them up and change the size by one per whole unit
+         let [, dy] = event.get_scroll_delta();
+         this._fontScrollAccum = (this._fontScrollAccum || 0) - dy;
+         if (Math.abs(this._fontScrollAccum) >= 1) {
+            step = Math.trunc(this._fontScrollAccum);
+            this._fontScrollAccum -= step;
+         }
+      }
+      if (step != 0)
+         this._setFontSize(this._applet.settings.getValue("text-font-size") + step);
+      return Clutter.EVENT_STOP;
+   }
+
+   // Set the translation box text as a new (unedited) translation
+   _setTranslation(text) {
+      this.originalTranslation = text;
+      this.toTextBox.set_text(text);
+      this._updateEditedState();  // text-changed is not emitted if the text did not change
+   }
+
+   // Show the "edited" marker and Revert button when the translation differs from what translate-shell returned
+   _updateEditedState() {
+      let edited = this.originalTranslation.length > 0 && this.toTextBox.get_text() != this.originalTranslation;
+      if (edited === this._edited)
+         return;
+      this._edited = edited;
+      if (edited) {
+         this.editedLabel.show();
+         this.revert.getActor().show();
+         this.toTextBox.add_style_class_name('translator-edited');
+      } else {
+         this.editedLabel.hide();
+         this.revert.getActor().hide();
+         this.toTextBox.remove_style_class_name('translator-edited');
+      }
+      this._updateSearchWidths();
    }
 
    _onScaleChanged() {
@@ -629,14 +1000,7 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       this._applet.settings.setValue("popup-width", width);
       this._applet.settings.setValue("popup-height", height);
 
-      this.fromSearchEntry.set_width(210*global.ui_scale);
-      this.toSearchEntry.set_width(210*global.ui_scale);
-      this.fromScrollView.set_width((width/2-45)*global.ui_scale);
-      this.fromScrollView.set_height((height-90)*global.ui_scale);
-      this.fromScrollView._queueEntrySizeUpdate();
-      this.toScrollView.set_width((width/2-45)*global.ui_scale);
-      this.toScrollView.set_height((height-90)*global.ui_scale);
-      this.toScrollView._queueEntrySizeUpdate();
+      this._updateBoxSizes(width, Math.max(height, this._minPopupHeight()));
 
       this.switchButton.updateDisabledIcon();
       this.config.updateDisabledIcon();
@@ -647,6 +1011,7 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       this.translate.updateDisabledIcon();
       this.copy.updateDisabledIcon();
       this.playTo.updateDisabledIcon();
+      this.revert.updateDisabledIcon();
    }
 
    // Handles key press events for the from/to language search entry widgets
@@ -722,7 +1087,7 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
             }
          } else {
             this.toLanguage = language;
-            this.toTextBox.set_text(""); // Clear the text box since the language has changed!
+            this._setTranslation(""); // Clear the text box since the language has changed!
             if (language) {
                this._applet.settings.setValue("default-to-language", useEnglish ? language.englishName : language.name);
             }
@@ -740,11 +1105,34 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       this._applet.updateTooltip(this.fromSearchEntry.get_text(), this.toSearchEntry.get_text());
    }
 
-   readTranslation(stdout, stderr, exitCode) {
-      if (exitCode===0) {
-         this.toTextBox.set_text( stdout.trim() );
+   // Translate the source text box with the selected engine. onDone(translation) is only called on success,
+   // errors are shown in the popup's info line.
+   _translate(onDone) {
+      let text = this.fromTextBox.get_text();
+      if (text.length == 0 || !this.toLanguage)
+         return;
+      this._applet.setInfoMessage(null);
+      if (this._applet.engine == "deepl") {
+         let apiKey = this._applet.settings.getValue("deepl-api-key").trim();
+         if (apiKey.length == 0) {
+            this._updateDeepLKeyMessage();
+            return;
+         }
+         deeplTranslate(apiKey, text, this._fromCode(), this.toLanguage.code, (translation, detected, error) => {
+            if (this._applet._removed)
+               return;
+            if (translation === null)
+               this._applet.setInfoMessage(error);
+            else
+               onDone(translation);
+         });
+      } else {
+         Util.spawnCommandLineAsyncIO( "trans -no-bidi -b -e " + this._applet.engine + " " + this._fromCode() + ":" + this.toLanguage.code + " \"" + escapeQuotes(text) + "\"",
+            (stdout, stderr, exitCode) => {
+               if (exitCode === 0)
+                  onDone(stdout.trim());
+            });
       }
-      return exitCode;
    }
 
    readSpeak(stdout, stderr, exitCode) {
@@ -754,16 +1142,14 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       return exitCode;
    }
 
-   playTranslation(stdout, stderr, exitCode) {
-      if (this.readTranslation(stdout, stderr, exitCode)==0) {
-         Util.spawnCommandLineAsync("trans -b -p -e " + this._applet.engine + " " + this.toLanguage.code + ":" + this.toLanguage.code + " \"" + escapeQuotes(this.toTextBox.get_text()) + "\"");
-      }
+   playTranslation(translation) {
+      this._setTranslation(translation);
+      Util.spawnCommandLineAsync("trans -b -p -e " + this._applet.speakEngine() + " " + this.toLanguage.code + ":" + this.toLanguage.code + " \"" + escapeQuotes(translation) + "\"");
    }
 
-   copyTranslation(stdout, stderr, exitCode) {
-      if (this.readTranslation(stdout, stderr, exitCode)==0) {
-         St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, this.toTextBox.get_text());
-      }
+   copyTranslation(translation) {
+      this._setTranslation(translation);
+      St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, translation);
    }
 
    translateClipboard(autoPaste, play, copy=false) {
@@ -780,14 +1166,14 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       this.fromTextBox.set_text(text.trim());
       if (translate) {
          if (play) {
-            Util.spawnCommandLineAsyncIO( "trans -no-bidi -b -e " + this._applet.engine + " " + this._fromCode() + ":" + this.toLanguage.code + " \"" + escapeQuotes(this.fromTextBox.get_text()) + "\"", Lang.bind(this, this.playTranslation) );
+            this._translate((translation) => this.playTranslation(translation));
          } else if (copy) {
-            Util.spawnCommandLineAsyncIO( "trans -no-bidi -b -e " + this._applet.engine + " " + this._fromCode() + ":" + this.toLanguage.code + " \"" + escapeQuotes(this.fromTextBox.get_text()) + "\"", Lang.bind(this, this.copyTranslation) );
+            this._translate((translation) => this.copyTranslation(translation));
          } else {
-            Util.spawnCommandLineAsyncIO( "trans -no-bidi -b -e " + this._applet.engine + " " + this._fromCode() + ":" + this.toLanguage.code + " \"" + escapeQuotes(this.fromTextBox.get_text()) + "\"", Lang.bind(this, this.readTranslation) );
+            this._translate((translation) => this._setTranslation(translation));
          }
       } else {
-         this.toTextBox.set_text("");
+         this._setTranslation("");
       }
    }
 
@@ -807,11 +1193,29 @@ class TranslatorPopupItem extends PopupMenu.PopupMenuSection {
       // An empty "from" language entry means translate-shell will auto-detect the source language. But if
       // text was entered that doesn't match any language, don't allow translating.
       let fromOk = this.fromLanguage || this.fromSearchEntry.get_text().length == 0;
-      let state = (this.fromTextBox.get_text().length != 0 && fromOk && this.toLanguage) ? true : false;
+      let keyOk = this._updateDeepLKeyMessage();
+      let state = (this.fromTextBox.get_text().length != 0 && fromOk && this.toLanguage && keyOk) ? true : false;
       this.playFrom.setEnabled(state);
       this.translate.setEnabled(state);
       // Can't swap when the "from" language is auto-detect, since the "to" language can't be auto
       this.switchButton.setEnabled(this.fromLanguage ? true : false);
+   }
+
+   // When DeepL is selected without an API key, show a message (and return false so Translate is disabled).
+   // Once that no longer applies, remove the message, but only if it is still the one being shown.
+   _updateDeepLKeyMessage() {
+      const message = _("DeepL needs an API key, please enter it in the Panel Translator settings");
+      let missing = this._applet.settings.getValue("translate-engine") == Engine.DeepL &&
+                    this._applet.settings.getValue("deepl-api-key").trim().length == 0;
+      let info = this._applet.infomenuitem;
+      if (!info)
+         return !missing;   // Still in the applet constructor, the message line doesn't exist yet
+      let showing = info.actor.visible && info.label.get_text() == message;
+      if (missing && !showing)
+         this._applet.setInfoMessage(message);
+      else if (!missing && showing)
+         this._applet.setInfoMessage(null);
+      return !missing;
    }
 
    // The translate-shell source language code, "" means auto-detect
@@ -863,6 +1267,17 @@ class ControlButton {
 
     getActor() {
         return this.actor;
+    }
+
+    // Change the icon (also rebuilds the greyed out icon used when disabled)
+    setIcon(icon) {
+        if (icon == this.icon_name)
+            return;
+        this.icon_name = icon;
+        this.icon.icon_name = icon;
+        this.disabledIcon = undefined;
+        this.updateDisabledIcon();
+        this.setEnabled(this.enabledStatus !== false);
     }
 
     setData(icon, tooltip) {
