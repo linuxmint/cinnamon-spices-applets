@@ -1,11 +1,3 @@
----
-id: 27d96a27-ff10-4206-9e19-d1ca9c3f6389
-title: VALIDATION
-tags: []
-pinned: false
-created: 2026-11-01T13:38:27.757045923+00:00
-modified: 2026-11-01T13:40:11.745659631+00:00
----
 # VALIDATION
 
 # Submission validation

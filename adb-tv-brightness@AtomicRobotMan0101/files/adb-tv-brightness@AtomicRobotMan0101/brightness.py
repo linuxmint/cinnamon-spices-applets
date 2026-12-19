@@ -12,6 +12,13 @@ UUID = 'adb-tv-brightness@AtomicRobotMan0101'
 CONFIG_PATH = Path(os.environ.get('XDG_STATE_HOME', Path.home() / '.local/state')) / UUID / 'confirmed-controller.json'
 ADB = 'adb'
 TIMEOUT = 6
+TCL_FINGERPRINT = 'TCL/G08_4K_GB/G08:14/UTT2.250416.001/AU02:user/release-keys'
+TCL_SERVICE = 'tcl_tv_display'
+TCL_GET_BACKLIGHT = '101'
+TCL_SET_BACKLIGHT = '100'
+TCL_CURRENT_MODE = '0'
+TCL_APPLY = '0'
+TCL_APPLY_AND_SAVE = '2'
 DEFAULTS = {'device': '', 'kind': 'settings', 'namespace': 'global',
             'key': 'picture_backlight', 'minimum': 0, 'maximum': 100, 'step': 5}
 
@@ -20,13 +27,15 @@ def validate_config(config):
     config = {**DEFAULTS, **config}
     if not isinstance(config['device'], str) or not re.fullmatch(r'[A-Za-z0-9_.:\[\]-]+', config['device']) or config['device'].startswith('-'):
         raise ValueError('Set a valid ADB serial or TV address:port in Configure')
-    if config['kind'] not in ('settings', 'sysfs'):
+    if config['kind'] not in ('settings', 'sysfs', 'tcl-g08'):
         raise ValueError('Unsupported brightness controller')
     if config['kind'] == 'settings':
         if config['namespace'] not in ('system', 'secure', 'global') or not re.fullmatch(r'[A-Za-z0-9_.]+', config['key']):
             raise ValueError('Invalid Android setting')
-    elif not re.fullmatch(r'/sys/(?:class/backlight|devices)/[A-Za-z0-9_./:-]+/brightness', config['key']) or '..' in config['key']:
+    elif config['kind'] == 'sysfs' and (not re.fullmatch(r'/sys/(?:class/backlight|devices)/[A-Za-z0-9_./:-]+/brightness', config['key']) or '..' in config['key']):
         raise ValueError('Invalid sysfs path')
+    if config['kind'] == 'tcl-g08':
+        config.update(minimum=0, maximum=100)
     for key in ('minimum', 'maximum', 'step'):
         if type(config[key]) is not int:
             raise ValueError('Brightness limits and step must be integers')
@@ -45,12 +54,26 @@ def adb(*args):
 def connect(config):
     if ':' in config['device']:
         adb('connect', config['device'])
+    if config['kind'] == 'tcl-g08':
+        fingerprint = adb('-s', config['device'], 'shell', 'getprop', 'ro.build.fingerprint')
+        if fingerprint != TCL_FINGERPRINT:
+            raise RuntimeError('TCL backlight controller is not verified for this firmware')
+
+
+def tcl_backlight(config, command, *args):
+    reply = adb('-s', config['device'], 'shell', 'service', 'call', TCL_SERVICE, command, *args)
+    match = re.match(r"^Result: Parcel\(\s*00000000\s+([0-9a-fA-F]{8})\b", reply)
+    if not match:
+        raise RuntimeError('TCL backlight service returned an unexpected reply')
+    return int(match[1], 16)
 
 
 def read_raw(config):
     prefix = ('-s', config['device'], 'shell')
     if config['kind'] == 'settings':
         raw = adb(*prefix, 'settings', 'get', config['namespace'], config['key'])
+    elif config['kind'] == 'tcl-g08':
+        raw = tcl_backlight(config, TCL_GET_BACKLIGHT)
     else:
         raw = adb(*prefix, 'cat', config['key'])
     value = int(raw)
@@ -59,12 +82,16 @@ def read_raw(config):
     return value
 
 
-def write_raw(config, value):
+def write_raw(config, value, *, persist=True):
     if not config['minimum'] <= value <= config['maximum']:
         raise ValueError('Brightness is outside the configured range')
     prefix = ('-s', config['device'], 'shell')
     if config['kind'] == 'settings':
         adb(*prefix, 'settings', 'put', config['namespace'], config['key'], str(value))
+    elif config['kind'] == 'tcl-g08':
+        action = TCL_APPLY_AND_SAVE if persist else TCL_APPLY
+        if tcl_backlight(config, TCL_SET_BACKLIGHT, 'i32', TCL_CURRENT_MODE, 'i32', str(value), 'i32', action) != 1:
+            raise RuntimeError('TCL backlight service rejected the requested brightness')
     else:
         adb(*prefix, f'echo {int(value)} > {config["key"]}')
 

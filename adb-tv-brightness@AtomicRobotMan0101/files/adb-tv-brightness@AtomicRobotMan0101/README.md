@@ -5,6 +5,14 @@ slider. Requires Python 3 and an authorised ADB connection. Tested with Cinnamon
 6.6.9 and a TV exposing `global/picture_backlight` (range 0-100). Support for other
 controllers must be confirmed interactively; Android TVs differ by manufacturer.
 
+## TCL Smart TV Pro (G08)
+
+In **Configure**, enter the ADB device and choose **TCL G08 picture backlight
+(AU02)**. This uses TCL's picture backlight for the current picture mode,
+with a fixed 0-100 range. The applet checks the exact firmware build before
+using this controller. If a TV update changes the build, the controller will
+need re-verification.
+
 ## ADB setup
 
 On Linux Mint, install the distribution package:

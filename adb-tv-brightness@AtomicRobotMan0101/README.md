@@ -3,10 +3,6 @@
 
 # ADB TV Brightness
 
-Ive a PC attached to the lounge rooms TV (via a Samsung soundbar). Its GLORIOUS for doing programming, browsing and watching movies... and techno!
-
-BUT the brightness at night is a PITA to control via the TVs remote. That also reeks of effort.
-
 Inspired by the other brightness Spices, I developed this to have a simple mouse-scrollable icon to increase/decrease the brightness of the TV easily :-)
 
 ## HOW TO USE IT
@@ -15,14 +11,20 @@ Scroll over the panel icon to adjust a compatible TV's brightness; click for a s
 
 ![screenshot|size=small](screenshot.png)
 
-![screenshot|size=medium](screenshot2.png)
-
 <!-- -->
 - Requires an authorised ADB connection.
 - Tested with Cinnamon 6.6.9 and a TV exposing `global/picture_backlight` (range 0-100).
 - Android TVs differ by manufacturer.
 
 Support for other controllers must be confirmed interactively - there is a script that tests for the possible targets. Run it.
+
+## TCL Smart TV Pro (G08)
+
+In **Configure**, enter the ADB device and choose **TCL G08 picture backlight
+(AU02)**. This uses TCL's picture backlight for the current picture mode,
+with a fixed 0-100 range. The applet checks the exact firmware build before
+using this controller. If a TV update changes the build, the controller will
+need re-verification.
 
 ## ADB setup
 

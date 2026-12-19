@@ -19,7 +19,8 @@
         "description": "Controller type",
         "options": {
             "Android setting": "settings",
-            "Sysfs backlight": "sysfs"
+            "Sysfs backlight": "sysfs",
+            "TCL G08 picture backlight (AU02)": "tcl-g08"
         }
     },
     "namespace": {
