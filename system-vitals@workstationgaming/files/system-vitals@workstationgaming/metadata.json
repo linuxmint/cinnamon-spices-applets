@@ -1,0 +1,18 @@
+{
+    "uuid": "system-vitals@workstationgaming",
+    "name": "System Vitals",
+    "description": "CPU, GPU, VRAM, RAM and drive temperatures at a glance. Readings turn yellow, then red, as they near their limits.",
+    "version": "1.0.1",
+    "max-instances": -1,
+    "website": "https://workstationgaming.com",
+    "cinnamon-version": [
+        "5.2",
+        "5.4",
+        "5.6",
+        "5.8",
+        "6.0",
+        "6.2",
+        "6.4",
+        "6.6"
+    ]
+}
