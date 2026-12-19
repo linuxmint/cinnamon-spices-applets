@@ -21,7 +21,7 @@ const {inDataDir, paths} = require('./store');
 const Transfer = require('./transfer');
 
 // changing any of these builds the grid again
-const GRID_SETTINGS = ['display-mode', 'show-panels', 'screen', 'columns', 'rows', 'window-size', 'window-columns',
+const GRID_SETTINGS = ['display-mode', 'show-panels', 'show-dock', 'dock-panel', 'screen', 'columns', 'rows', 'window-size', 'window-columns',
     'window-rows', 'scroll-direction', 'icon-scale', 'hide-names', 'dim', 'blur'];
 const SORT_SETTINGS = ['sort', 'sort-reversed', 'folders-first', 'hidden-apps', 'search-hidden'];
 // these are only looked at when they're needed
@@ -42,6 +42,11 @@ class CinnaPadApplet extends Applet.IconApplet {
         this.config = {};
         this.settings = new Settings.AppletSettings(this.config, metadata.uuid, instanceId);
         this._applied = {};
+        // up to version 1.2, one setting was for both
+        if (!this.settings.getValue('dock-separate')) {
+            this.settings.setValue('show-dock', this.settings.getValue('show-panels'));
+            this.settings.setValue('dock-separate', true);
+        }
         const bind = (keys, apply) => keys.forEach(key => this._bindSetting(key, apply));
         bind(GRID_SETTINGS, () => this._rebuild());
         bind(SORT_SETTINGS, () => this._applySorting());
@@ -357,6 +362,8 @@ class CinnaPadApplet extends Applet.IconApplet {
     _importFrom(path) {
         try {
             const {values, layout} = Transfer.parse(path, this.settings);
+            if (!('show-dock' in values) && 'show-panels' in values)
+                values['show-dock'] = values['show-panels']; // a file from version 1.2 or older
             const backup = this._backup('before-import.json');
             if (layout)
                 this.model.setLayout(layout);

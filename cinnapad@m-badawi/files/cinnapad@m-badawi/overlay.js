@@ -11,6 +11,7 @@ const {paths} = require('./store');
 const {PagedGrid, metrics} = require('./grid');
 const {BlurredWallpaper} = require('./background');
 const {ContextMenu, appEntries} = require('./menu');
+const {findPanels, holdOut, stackBelow, pictureOf} = require('./panels');
 const {WindowResults, activateWindow} = require('./windows');
 
 const {EASE_OUT_QUAD, EASE_OUT_CUBIC, EASE_IN_QUAD} = Clutter.AnimationMode;
@@ -43,7 +44,7 @@ var Overlay = class Overlay {
     constructor(model, config, actions) {
         this.model = model;
         this.actions = actions;
-        // displayMode, showPanels, screen, columns, rows, windowColumns, windowRows, windowSize, scrollDirection,
+        // displayMode, showPanels, showDock, dockPanel, screen, columns, rows, windowColumns, windowRows, windowSize, scrollDirection,
         // folderScroll, iconScale, searchWindows, hideNames, dim, blur, animationTime, returnHome, closeOnEmpty
         this.config = config;
         this.isOpen = false;
@@ -61,6 +62,8 @@ var Overlay = class Overlay {
         this._scroll = 0;
         this._scrollLock = 0;
         this._built = null;
+        this._heldPanels = [];
+        this._dockPictures = []; // of the windows of dock apps that stay visible
         this.picked = new Set(); // ids of the items picked with Ctrl+click
         this._lastPage = 0;
         this._closedAt = 0;
@@ -111,7 +114,7 @@ var Overlay = class Overlay {
     prepare() {
         const monitor = this._monitor();
         this.windowed = this.config.displayMode === 'window';
-        this.withPanels = !this.windowed && this.config.showPanels;
+        this.panels = this.windowed ? null : findPanels(monitor, this.config);
         const frame = this._frame(monitor);
         const key = JSON.stringify([monitor.x, monitor.y, monitor.width, monitor.height, global.ui_scale, frame]);
         if (this._built !== key) {
@@ -139,11 +142,11 @@ var Overlay = class Overlay {
 
     // The area the launcher covers, relative to the monitor.
     _frame(monitor) {
-        if (!this.windowed && !this.withPanels)
-            return {x: 0, y: 0, width: monitor.width, height: monitor.height};
+        if (!this.windowed) {
+            const {left, top, right, bottom} = this.panels.inset;
+            return {x: left, y: top, width: monitor.width - left - right, height: monitor.height - top - bottom};
+        }
         const area = global.workspace_manager.get_active_workspace().get_work_area_for_monitor(monitor.index);
-        if (this.withPanels)
-            return {x: area.x - monitor.x, y: area.y - monitor.y, width: area.width, height: area.height};
         const size = this.config.windowSize / 100, margin = 16 * global.ui_scale;
         const width = Math.round(Math.min(monitor.width * size, area.width - margin * 2));
         const height = Math.round(Math.min(monitor.height * size, area.height - margin * 2));
@@ -156,6 +159,7 @@ var Overlay = class Overlay {
 
     _build(monitor, frame) {
         this._reset();
+        this._removePictures();
         if (!this.isOpen)
             this._showWindows(true); // this ends any fading out, which would have shown them later
         this.root.destroy_all_children();
@@ -372,15 +376,21 @@ var Overlay = class Overlay {
         return GLib.get_monotonic_time() / 1e6 - this._closedAt < Number(returnHome);
     }
 
-    // Above everything, or just below the panels when those stay visible.
+    // Above everything, or just below the panels that stay visible.
     _stack() {
-        const panels = Main.panelManager.panels.filter(p => p).map(p => p.actor);
-        const lowest = this.withPanels && Main.uiGroup.get_children().find(c => panels.includes(c));
-        if (!lowest) {
+        this._removePictures();
+        if (this.windowed) {
             this.root.raise_top();
             return;
         }
-        Main.uiGroup.set_child_below_sibling(this.root, lowest);
+        stackBelow(this.root, this.panels);
+        const monitor = {x: this.root.x, y: this.root.y};
+        this._dockPictures = this.panels.windows.map(actor => pictureOf(actor, monitor, () => this.close()));
+        this._dockPictures.forEach(picture => this.root.add_actor(picture));
+        this._heldPanels = this.panels.shown;
+        if (!this._heldPanels.length)
+            return;
+        holdOut(this._heldPanels, true);
         // a click on a panel closes the launcher, and then does what it always does
         this._panelClickId = global.stage.connect('captured-event', (a, event) => {
             if (event.type() === Clutter.EventType.BUTTON_PRESS && !this.root.contains(event.get_source())) {
@@ -391,7 +401,14 @@ var Overlay = class Overlay {
         });
     }
 
+    _removePictures() {
+        this._dockPictures.forEach(picture => picture.destroy());
+        this._dockPictures = [];
+    }
+
     _unstack() {
+        holdOut(this._heldPanels, false);
+        this._heldPanels = [];
         if (this._panelClickId)
             global.stage.disconnect(this._panelClickId);
         this._panelClickId = 0;
@@ -400,6 +417,7 @@ var Overlay = class Overlay {
     // While closed, the screen waits outside the visible area instead of being hidden. Showing a
     // hidden screen again means styling and laying out every icon, a visible delay on opening.
     _park() {
+        this._removePictures();
         this.root.translation_y = PARKED;
     }
 

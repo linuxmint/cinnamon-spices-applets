@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 23:34+0200\n"
+"POT-Creation-Date: 2026-12-19 09:16+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,96 +18,96 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: applet.js:174
+#: applet.js:179
 msgid "Turn off CinnaPad?"
 msgstr ""
 
-#: applet.js:175
+#: applet.js:180
 msgid ""
 "Your folders, names and settings are kept. To use it again, add it in System"
 " Settings under Applets."
 msgstr ""
 
 #. settings-schema.json->page-hidden->title
-#: applet.js:242
+#: applet.js:247
 msgid "Apps"
 msgstr ""
 
-#: applet.js:244
+#: applet.js:249
 msgid "All files"
 msgstr ""
 
-#: applet.js:256
+#: applet.js:261
 msgid "This app already has a launcher."
 msgstr ""
 
-#: applet.js:257
+#: applet.js:262
 msgid "The file could not be found."
 msgstr ""
 
-#: applet.js:258
+#: applet.js:263
 msgid "This file is not an app that can be run."
 msgstr ""
 
-#: applet.js:260
+#: applet.js:265
 #, javascript-format
 msgid "The app could not be added: %s"
 msgstr ""
 
-#: applet.js:263
+#: applet.js:268
 #, javascript-format
 msgid "%s was added."
 msgstr ""
 
-#: applet.js:276
+#: applet.js:281
 #, javascript-format
 msgid "%s could not be removed: %s"
 msgstr ""
 
-#: applet.js:291
+#: applet.js:296
 msgid "A copy of what you have now is saved first."
 msgstr ""
 
-#: applet.js:296
+#: applet.js:301
 #, javascript-format
 msgid "Done. To undo it, import %s"
 msgstr ""
 
-#: applet.js:298
+#: applet.js:303
 #, javascript-format
 msgid "The layout was not changed: %s"
 msgstr ""
 
-#: applet.js:306
+#: applet.js:311
 msgid "Reorganize all apps? This replaces your custom order."
 msgstr ""
 
-#: applet.js:315
+#: applet.js:320
 msgid ""
 "Remove all folders, app names, your custom order and the list of hidden "
 "apps?"
 msgstr ""
 
-#: applet.js:326 dock.js:65
+#: applet.js:331 dock.js:65
 msgid "CinnaPad settings"
 msgstr ""
 
-#: applet.js:341
+#: applet.js:346
 #, javascript-format
 msgid "Settings exported to %s"
 msgstr ""
 
-#: applet.js:343
+#: applet.js:348
 #, javascript-format
 msgid "The settings could not be exported: %s"
 msgstr ""
 
-#: applet.js:371
+#: applet.js:378
 #, javascript-format
 msgid "Settings imported. Your previous ones are in %s"
 msgstr ""
 
-#: applet.js:373
+#: applet.js:380
 #, javascript-format
 msgid "The settings could not be imported: %s"
 msgstr ""
@@ -174,187 +174,187 @@ msgstr ""
 msgid "Uninstall…"
 msgstr ""
 
-#: model.js:273 overlay.js:985
+#: model.js:273 overlay.js:1003
 msgid "New folder"
 msgstr ""
 
-#: overlay.js:217
+#: overlay.js:221
 msgid "No results"
 msgstr ""
 
-#: overlay.js:238
+#: overlay.js:242
 msgid "Search applications"
 msgstr ""
 
-#: overlay.js:931 overlay.js:940 settings_widgets.py:308
+#: overlay.js:949 overlay.js:958 settings_widgets.py:308
 msgid "Open"
 msgstr ""
 
-#: overlay.js:932 overlay.js:941
+#: overlay.js:950 overlay.js:959
 msgid "Rename"
 msgstr ""
 
-#: overlay.js:934
+#: overlay.js:952
 msgid "Ungroup"
 msgstr ""
 
-#: overlay.js:944
+#: overlay.js:962
 #, javascript-format
 msgid "Restore the name “%s”"
 msgstr ""
 
-#: overlay.js:953 overlay.js:958
+#: overlay.js:971 overlay.js:976
 msgid "Clear selection"
 msgstr ""
 
-#: overlay.js:955
+#: overlay.js:973
 #, javascript-format
 msgid "%d app selected"
 msgid_plural "%d apps selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: overlay.js:966
+#: overlay.js:984
 msgid "Move to folder…"
 msgstr ""
 
-#: overlay.js:968
+#: overlay.js:986
 msgid "Move out of folder"
 msgstr ""
 
-#: overlay.js:974
+#: overlay.js:992
 msgid "Hide"
 msgstr ""
 
-#: overlay.js:974 settings_widgets.py:205
+#: overlay.js:992 settings_widgets.py:205
 msgid "Show again"
 msgstr ""
 
 #. settings-schema.json->sort->options
-#: overlay.js:1022
+#: overlay.js:1040
 msgid "Custom order"
 msgstr ""
 
 #. settings-schema.json->sort->options
 #. settings-schema.json->organize-by->options
-#: overlay.js:1023
+#: overlay.js:1041
 msgid "Name"
 msgstr ""
 
-#: overlay.js:1023
+#: overlay.js:1041
 msgid "A to Z"
 msgstr ""
 
-#: overlay.js:1023
+#: overlay.js:1041
 msgid "Z to A"
 msgstr ""
 
-#: overlay.js:1024
+#: overlay.js:1042
 msgid "Date added"
 msgstr ""
 
-#: overlay.js:1024
+#: overlay.js:1042
 msgid "Newest first"
 msgstr ""
 
-#: overlay.js:1024
+#: overlay.js:1042
 msgid "Oldest first"
 msgstr ""
 
 #. settings-schema.json->sort->options
 #. settings-schema.json->organize-by->options
-#: overlay.js:1025
+#: overlay.js:1043
 msgid "Last opened"
 msgstr ""
 
-#: overlay.js:1025
+#: overlay.js:1043
 msgid "Most recent first"
 msgstr ""
 
-#: overlay.js:1025
+#: overlay.js:1043
 msgid "Least recent first"
 msgstr ""
 
 #. settings-schema.json->sort->options
 #. settings-schema.json->organize-by->options
-#: overlay.js:1026
+#: overlay.js:1044
 msgid "Most used"
 msgstr ""
 
-#: overlay.js:1026
+#: overlay.js:1044
 msgid "Most used first"
 msgstr ""
 
-#: overlay.js:1026
+#: overlay.js:1044
 msgid "Least used first"
 msgstr ""
 
-#: overlay.js:1029
+#: overlay.js:1047
 msgid "Settings"
 msgstr ""
 
-#: overlay.js:1030
+#: overlay.js:1048
 msgid "Ctrl+,"
 msgstr ""
 
 #. settings-schema.json->organize-by->description
-#: overlay.js:1032
+#: overlay.js:1050
 msgid "Sort by"
 msgstr ""
 
-#: overlay.js:1034
+#: overlay.js:1052
 msgid "Display mode"
 msgstr ""
 
 #. settings-schema.json->sec-full->title
 #. settings-schema.json->display-mode->options
-#: overlay.js:1035
+#: overlay.js:1053
 msgid "Full screen"
 msgstr ""
 
 #. settings-schema.json->sec-window->title
 #. settings-schema.json->display-mode->options
-#: overlay.js:1036
+#: overlay.js:1054
 msgid "Window"
 msgstr ""
 
-#: overlay.js:1038
+#: overlay.js:1056
 msgid "Browsing style"
 msgstr ""
 
-#: overlay.js:1039
+#: overlay.js:1057
 msgid "Pages"
 msgstr ""
 
 #. settings-schema.json->scroll-direction->description
-#: overlay.js:1040
+#: overlay.js:1058
 msgid "Scroll"
 msgstr ""
 
 #. settings-schema.json->add-button->description
-#: overlay.js:1043
+#: overlay.js:1061
 msgid "Add app…"
 msgstr ""
 
-#: overlay.js:1044
+#: overlay.js:1062
 msgid "Reorganize layout…"
 msgstr ""
 
-#: overlay.js:1046
+#: overlay.js:1064
 msgid "Restart"
 msgstr ""
 
 #. settings-schema.json->page-about->title
 #. settings-schema.json->sec-about->title
-#: overlay.js:1047
+#: overlay.js:1065
 msgid "About"
 msgstr ""
 
-#: overlay.js:1048
+#: overlay.js:1066
 msgid "Quit"
 msgstr ""
 
-#: overlay.js:1048
+#: overlay.js:1066
 msgid "Ctrl+Q"
 msgstr ""
 
@@ -603,13 +603,53 @@ msgid "Rows"
 msgstr ""
 
 #. settings-schema.json->show-panels->description
-msgid "Keep the panels and dock visible"
+msgid "Keep the panels visible"
 msgstr ""
 
 #. settings-schema.json->show-panels->tooltip
 msgid ""
-"The grid then fills the space between them. Clicking a panel closes "
-"CinnaPad."
+"All panels except the dock. The grid then fills the space between them. "
+"Clicking a panel closes CinnaPad."
+msgstr ""
+
+#. settings-schema.json->show-dock->description
+msgid "Keep the dock visible"
+msgstr ""
+
+#. settings-schema.json->show-dock->tooltip
+msgid ""
+"The grid then fills the space next to it. Clicking the dock closes CinnaPad."
+msgstr ""
+
+#. settings-schema.json->dock-panel->options
+msgid "Detect automatically"
+msgstr ""
+
+#. settings-schema.json->dock-panel->options
+msgid "The bottom panel"
+msgstr ""
+
+#. settings-schema.json->dock-panel->options
+msgid "The left panel"
+msgstr ""
+
+#. settings-schema.json->dock-panel->options
+msgid "The right panel"
+msgstr ""
+
+#. settings-schema.json->dock-panel->options
+msgid "The top panel"
+msgstr ""
+
+#. settings-schema.json->dock-panel->description
+msgid "Which one is the dock"
+msgstr ""
+
+#. settings-schema.json->dock-panel->tooltip
+msgid ""
+"Detected automatically, it is a dock app such as Plank, or else the panel "
+"with the window list. If that is your only panel, it counts as both the dock"
+" and a panel."
 msgstr ""
 
 #. settings-schema.json->window-size->description

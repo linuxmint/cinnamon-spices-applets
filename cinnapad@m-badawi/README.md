@@ -8,7 +8,7 @@ For Cinnamon 5.8 and newer (Linux Mint 21.2 and newer).
 
 ## Installing
 
-1. Download `CinnaPad-1.2.zip` from the [latest release](https://github.com/m-badawi/CinnaPad/releases/latest).
+1. Download `CinnaPad-1.3.zip` from the [latest release](https://github.com/m-badawi/CinnaPad/releases/latest).
 2. Unpack it into `~/.local/share/cinnamon/applets/`, so that you get the folder `~/.local/share/cinnamon/applets/cinnapad@m-badawi`.
 3. Open **System Settings → Applets**, select **CinnaPad** and click **+** to add it to your panel.
 
@@ -68,6 +68,8 @@ Click **⋯** in the search bar and choose **Settings** (or press **Ctrl+,**), o
 ### Grid
 
 Full screen or window, up to 15 columns and 15 rows, sorting, scrolling sideways in pages or up and down (folders have their own setting), finding open windows, icon size, app names, and wallpaper blur and darkness.
+
+In full screen, the grid covers your panels and dock. **Keep the dock visible** and **Keep the panels visible** each leave theirs in place, and the grid uses the space that's left. The dock is a dock app, such as Plank, if you use one, and otherwise the panel with the window list. If that guess is wrong, choose the panel under **Which one is the dock**. If it's your only panel, it counts as both.
 
 ![Grid settings](screenshots/settings-grid.png)
 

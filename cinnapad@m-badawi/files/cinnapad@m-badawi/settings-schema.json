@@ -72,7 +72,9 @@
             "keys": [
                 "columns",
                 "rows",
-                "show-panels"
+                "show-dock",
+                "show-panels",
+                "dock-panel"
             ]
         },
         "sec-window": {
@@ -305,8 +307,31 @@
     "show-panels": {
         "type": "switch",
         "default": false,
-        "description": "Keep the panels and dock visible",
-        "tooltip": "The grid then fills the space between them. Clicking a panel closes CinnaPad."
+        "description": "Keep the panels visible",
+        "tooltip": "All panels except the dock. The grid then fills the space between them. Clicking a panel closes CinnaPad."
+    },
+    "show-dock": {
+        "type": "switch",
+        "default": false,
+        "description": "Keep the dock visible",
+        "tooltip": "The grid then fills the space next to it. Clicking the dock closes CinnaPad."
+    },
+    "dock-panel": {
+        "type": "combobox",
+        "default": "auto",
+        "options": {
+            "Detect automatically": "auto",
+            "The bottom panel": "bottom",
+            "The left panel": "left",
+            "The right panel": "right",
+            "The top panel": "top"
+        },
+        "description": "Which one is the dock",
+        "tooltip": "Detected automatically, it is a dock app such as Plank, or else the panel with the window list. If that is your only panel, it counts as both the dock and a panel."
+    },
+    "dock-separate": {
+        "type": "generic",
+        "default": false
     },
     "window-size": {
         "type": "scale",
