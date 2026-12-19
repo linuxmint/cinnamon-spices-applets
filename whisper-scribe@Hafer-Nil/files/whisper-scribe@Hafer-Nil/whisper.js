@@ -13,14 +13,14 @@ function _module(name) {
 }
 
 const {
-    delay, findProgram, waitProcess, run, runChecked, lastLines, loadBytes, saveBytes, deleteFile, fileSize,
+    delay, findProgram, waitProcess, run, runChecked, lastLines, loadBytes, fileSize,
     ensureDir,
 } = _module("util");
 const net = _module("net");
-const { silentWav } = _module("recorder");
-const { MODELS, MODELS_URL, ENGINE_PACKAGE, modelFileName } = _module("catalog");
+const { MODELS, MODELS_URL, ENGINE_PACKAGE, GPU_PACKAGE, modelFileName } = _module("catalog");
 
 const SERVER_START_TIMEOUT_S = 90;
+const GPU_TEST_TIMEOUT_S = 10;
 // The languages every model knows: the first ones of whisper.cpp's language table,
 // and offered while the number of a model's languages is not known.
 var COMMON_LANGUAGES = 99;
@@ -60,7 +60,6 @@ var WhisperEngine = class WhisperEngine {
     constructor(dataDir, cacheDir) {
         this._modelsDir = ensureDir(GLib.build_filenamev([dataDir, "models"]));
         this._serverLog = GLib.build_filenamev([cacheDir, "whisper-server.log"]);
-        this._probeWav = GLib.build_filenamev([cacheDir, "gpu-probe.wav"]);
         this._server = null;     // { key, proc, url }; url: a promise, resolved once the model is loaded
     }
 
@@ -72,18 +71,21 @@ var WhisperEngine = class WhisperEngine {
         return { server, cli };
     }
 
-    // Installs the distribution package; pkexec asks for the administrator password.
+    // Installs the distribution package, with graphics card support where the
+    // distribution offers it; pkexec asks for the administrator password.
     async installPackage() {
-        await runChecked(["pkexec", "apt-get", "install", "-y", ENGINE_PACKAGE]);
+        const packages = [ENGINE_PACKAGE];
+        if (await this._packageAvailable(GPU_PACKAGE))
+            packages.push(GPU_PACKAGE);
+        await runChecked(["pkexec", "apt-get", "install", "-y", ...packages]);
     }
 
-    // Resolves to the smallest installed model, or null.
-    async smallestModel() {
-        for (const id of Object.keys(MODELS)) {
-            if (await this.hasModel(id))
-                return id;
-        }
-        return null;
+    // Whether apt can install the package (as _package_available() in
+    // settings_widgets.py). LC_ALL=C: apt translates the word "Candidate".
+    async _packageAvailable(name) {
+        const { stdout } = await run(["env", "LC_ALL=C", "apt-cache", "policy", name]);
+        const match = /Candidate:\s*(\S+)/.exec(stdout);
+        return Boolean(match) && match[1] !== "(none)";
     }
 
     // How many languages a model knows: whisper.cpp reckons it from the size
@@ -111,25 +113,41 @@ var WhisperEngine = class WhisperEngine {
         }
     }
 
-    // Resolves to whether whisper.cpp can compute on a graphics card, that is
-    // whether it takes one up when it loads `model`. Distributions build it
-    // with or without GPU support, so the only reliable test is to try it, on
-    // a second of silence. Needs whisper-cli; rejects if the test itself failed.
-    async canUseGpu(binaries, model, cancellable) {
-        if (!binaries.cli)
+    // Resolves to whether whisper.cpp can compute on a graphics card.
+    // Distributions build it with or without GPU support, or load it as a
+    // separate package. Its compute backends list the graphics cards they find
+    // on stderr as soon as the program starts, so "--help" tells it in a tenth
+    // of a second and without a model: Vulkan as "ggml_vulkan: Found 1 Vulkan
+    // devices:", CUDA and ROCm as "ggml_cuda_init: found 1 CUDA devices:". A
+    // build without GPU support prints no such line. Rejects if the program
+    // cannot run or a graphics driver keeps it from ending.
+    async canUseGpu(binaries, cancellable) {
+        const program = binaries.cli || binaries.server;
+        if (!program)
             return false;
-        await saveBytes(this._probeWav, silentWav(1));
+        const test = new Gio.Cancellable();
+        const handlerId = cancellable.connect(() => test.cancel());
+        let timedOut = false;
+        const timerId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, GPU_TEST_TIMEOUT_S, () => {
+            timedOut = true;
+            test.cancel();
+            return GLib.SOURCE_REMOVE;
+        });
         try {
-            const { ok, stderr } = await run([binaries.cli, "-m", this.modelPath(model), "-f", this._probeWav,
-                "-nt", "-t", "1"], { cancellable });
-            if (!ok)
-                throw new Error(lastLines(stderr) || "whisper-cli failed");
-            // Logged by whisper.cpp 1.9 as "whisper_backend_init_gpu: using
-            // CUDA0 backend"; a CPU-only build prints no such line. (-np would
-            // hide it.)
-            return /whisper_backend_init_gpu: using \S+ backend/.test(stderr);
+            const { stderr } = await run([program, "--help"], { cancellable: test });
+            const found = /\bfound [1-9]\d* \w+ devices\b/i.test(stderr);
+            // Should a later whisper.cpp no longer list the devices here, the log tells why the option is gone.
+            if (!found)
+                global.log(`whisper-scribe: "${program} --help" reports no graphics card`);
+            return found;
+        } catch (e) {
+            if (timedOut)
+                throw new Error(`"${program} --help" did not end within ${GPU_TEST_TIMEOUT_S} s`);
+            throw e;
         } finally {
-            await deleteFile(this._probeWav);
+            if (!timedOut)
+                GLib.source_remove(timerId);
+            cancellable.disconnect(handlerId);
         }
     }
 

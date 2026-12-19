@@ -39,6 +39,8 @@ var MODELS = {
 
 // Distribution package with whisper-server and whisper-cli (Ubuntu 26.04 and the Linux Mint releases based on it).
 var ENGINE_PACKAGE = "whisper.cpp";
+// Its Vulkan backend, for a graphics card of any make (see DESIGN.md).
+var GPU_PACKAGE = "libggml0-backend-vulkan";
 
 // The name shown to the user (the model list in settings-schema.json and
 // MODEL_NAMES in settings_widgets.py use the same).

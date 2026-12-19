@@ -28,9 +28,11 @@ brought to the whole Cinnamon desktop.
 - **Names and terms**: words Whisper should spell correctly, such as names or
   technical terms (comma-separated). Whisper then uses these spellings more often.
 - **Threads**: automatic (about 80 % of the CPUs, max. 16) or a fixed number.
-- **Graphics card**: if the installed whisper.cpp was built with graphics card
-  support (the applet tests this), the option *Use the GPU* appears;
-  it is off by default.
+- **Graphics card**: if the installed whisper.cpp can use a graphics card (the
+  applet tests this), the option *Use the GPU* appears; it is off by default.
+  The *Install* button adds the package `libggml0-backend-vulkan` for this.
+  If you installed the `whisper.cpp` package yourself, install that package as
+  well.
 
 **Microphone and text**
 

@@ -123,7 +123,9 @@ def model_markup(template, model, *values):
 
 def _package_available():
     try:
-        result = subprocess.run(["apt-cache", "policy", ENGINE_PACKAGE], capture_output=True, text=True, timeout=20)
+        # LC_ALL=C: apt translates the word "Candidate".
+        result = subprocess.run(["apt-cache", "policy", ENGINE_PACKAGE], capture_output=True, text=True, timeout=20,
+                                env={**os.environ, "LC_ALL": "C"})
     except (OSError, subprocess.SubprocessError):
         return False
     match = re.search(r"Candidate:\s*(\S+)", result.stdout)
@@ -168,6 +170,7 @@ class SetupStatus(SettingsWidget):
         self.connect("map", self.on_map)
         self.connect("unmap", self.on_unmap)
         threading.Thread(target=self._find_package, daemon=True).start()
+        self._call("onSettingsOpened")
 
     def _make_row(self):
         box = Gtk.Box(spacing=10)

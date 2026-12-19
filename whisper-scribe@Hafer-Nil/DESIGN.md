@@ -16,8 +16,9 @@ Decisions that define the scope:
   the computer.
 - **No binaries in the applet and none downloaded by it.** The Spices rules
   forbid both. whisper.cpp comes from the distribution package; the applet
-  only offers to install it (`pkexec apt-get install whisper.cpp`, available
-  from Ubuntu 26.04 and the Linux Mint releases based on it). Model files are data, not programs.
+  only offers to install it (`pkexec apt-get install whisper.cpp`, plus its
+  Vulkan backend, see "Engine"; available from Ubuntu 26.04 and the Linux Mint
+  releases based on it). Model files are data, not programs.
 - **The output is never translated.** The dictation language defaults to
   "Automatic".
 - **Always the system's default microphone.** There is no device list; the
@@ -123,11 +124,22 @@ Things that are easy to break:
 
 ## Engine
 
-- `whisper-server` runs on `127.0.0.1` on a free port, on the CPU (`--no-gpu`).
+- `whisper-server` runs on `127.0.0.1` on a free port, on the CPU (`--no-gpu`)
+  unless *Use the GPU* is on.
   The model stays loaded for the time chosen in "Keep the model loaded". It is
   started while the user speaks (`_warmUpEngine`), so it is ready when the
   recording ends. The server is restarted when binary, model or thread count
   change (the `key` in `ensureServer`).
+- The option *Use the GPU* appears only if `whisper-cli --help` reports a
+  graphics card (see `canUseGpu`). The test runs at start, after an
+  installation and when the settings window opens (`onSettingsOpened`), the
+  only moments its answer can change. Only the Vulkan form of the report was
+  seen in practice; the CUDA and ROCm form follow the ggml source.
+- The *Install* button adds the Vulkan backend `libggml0-backend-vulkan` (about
+  55 MB) when the distribution offers it: the `whisper.cpp` package alone
+  computes on the CPU only, and Vulkan serves graphics cards of any make. The
+  CUDA backend is not in the Ubuntu archive, and the ROCm (HIP) one needs about
+  1.8 GB. Users who installed `whisper.cpp` before get only the README hint.
 - Without a server, or with "No, load it for every dictation", `whisper-cli`
   transcribes the file.
 - The glossary ("Names and terms") becomes a short "Glossary: …" prompt. It

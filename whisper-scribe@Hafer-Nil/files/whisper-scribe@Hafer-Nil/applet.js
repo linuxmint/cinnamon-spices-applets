@@ -164,7 +164,9 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
         this._dotsFrame = 0;
         this._ready = true;            // Whether the setup is complete.
         this._gpuProbing = false;
-        this._gpuProbeKey = null;      // What the last GPU test (also a failed one) ran with.
+        // Whether the GPU test is due: at start, after an installation and when
+        // the settings window opens, as only these can change its answer.
+        this._gpuTestDue = true;
         this._gpuCancellable = new Gio.Cancellable();
         for (const key of Object.keys(HOTKEYS))
             this.settings.connect(`changed::${key}`, () => this._bindHotkey(key));
@@ -195,6 +197,13 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
 
     _get(key) {
         return this.settings.getValue(key);
+    }
+
+    // Writes a setting only if its value changes: the setup refresh runs often,
+    // and every write rewrites the settings file and reloads the settings window.
+    _setIfChanged(key, value) {
+        if (JSON.stringify(this._get(key)) !== JSON.stringify(value))
+            this.settings.setValue(key, value);
     }
 
     // ---- Panel and notifications --------------------------------------
@@ -457,9 +466,7 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
             .map(code => [code, name(code)])
             .sort((a, b) => a[1].localeCompare(b[1], locale));
         const options = [["auto", _("Automatic")], ...languages];
-        // The refresh runs often; only a real change is written.
-        if (JSON.stringify(options) !== JSON.stringify(this._get("language-options")))
-            this.settings.setValue("language-options", options);
+        this._setIfChanged("language-options", options);
 
         const current = this._get("language");
         if (known !== null && languages.length > 0 && current !== "auto"
@@ -863,40 +870,33 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
         if (this._destroyed)
             return;
         const binaries = await this._engine.findBinaries();
-        this._ready = await this._isReady(binaries);
-        this._updateUi();
         this._detectServer(binaries);
         this._detectGpu(binaries);
+        this._ready = await this._isReady(binaries);
+        this._updateUi();
         this._updateLanguages();
     }
 
     // Shows the setting "Keep the model loaded" only if there is a whisper-server
     // to keep it in.
     _detectServer({ server }) {
-        if (!this._destroyed && this._get("server-available") !== Boolean(server))
-            this.settings.setValue("server-available", Boolean(server));
+        if (!this._destroyed)
+            this._setIfChanged("server-available", Boolean(server));
     }
 
     // Tests whether whisper.cpp can use a graphics card and shows the setting
-    // only if so. The test loads a model, so it runs once per session and
-    // again only when the programs or the smallest installed model change: a
-    // new build of whisper.cpp is noticed at the next login, and a test that
-    // failed is not repeated at every refresh.
+    // only if so. A test that is due while another runs waits for the next refresh.
     async _detectGpu(binaries) {
-        if (this._gpuProbing)
+        if (!this._gpuTestDue || this._gpuProbing)
             return;
+        this._gpuTestDue = false;
         this._gpuProbing = true;
         try {
-            const model = await this._engine.smallestModel();
-            const key = model ? `${binaries.server}|${binaries.cli}|${model}` : "";
-            if (this._destroyed || key === this._gpuProbeKey)
-                return;
-            this._gpuProbeKey = key;
-            const available = model ? await this._engine.canUseGpu(binaries, model, this._gpuCancellable) : false;
+            const available = await this._engine.canUseGpu(binaries, this._gpuCancellable);
             if (!this._destroyed)
-                this.settings.setValue("gpu-available", available);
+                this._setIfChanged("gpu-available", available);
         } catch (e) {
-            // The test itself failed (not: there is no GPU): the option keeps its last state.
+            // The program could not be run or took too long: the option keeps its last state.
             if (!isCancelled(e))
                 global.logError(e);
         } finally {
@@ -912,6 +912,13 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
         return this._job !== null;
     }
 
+    // Called by the settings window when it opens: it shows what the setup has
+    // now, for example a GPU backend installed in the meantime.
+    onSettingsOpened() {
+        this._gpuTestDue = true;
+        this._refreshSetup();
+    }
+
     // Installs the whisper.cpp package of the distribution (asks for the password).
     async onInstallEngineClicked() {
         if (this._jobRunning())
@@ -923,6 +930,7 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
         } catch (e) {
             this._notifyError(_("Installation failed"), e);
         } finally {
+            this._gpuTestDue = true;
             this._setJob(null);
         }
     }

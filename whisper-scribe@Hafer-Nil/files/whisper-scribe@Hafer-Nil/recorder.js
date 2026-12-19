@@ -84,27 +84,6 @@ var startRecording = async function (file) {
     throw new Error(lastError);
 };
 
-// A 16 kHz, 16-bit, mono WAV file of silence, as bytes.
-var silentWav = function (seconds) {
-    const dataSize = 16000 * 2 * seconds;
-    const wav = new Uint8Array(44 + dataSize);
-    const view = new DataView(wav.buffer);
-    const text = (offset, string) => wav.set(new TextEncoder().encode(string), offset);
-    text(0, "RIFF");
-    view.setUint32(4, 36 + dataSize, true);
-    text(8, "WAVEfmt ");
-    view.setUint32(16, 16, true);       // Size of the format chunk.
-    view.setUint16(20, 1, true);        // PCM.
-    view.setUint16(22, 1, true);        // Mono.
-    view.setUint32(24, 16000, true);    // Samples per second.
-    view.setUint32(28, 32000, true);    // Bytes per second.
-    view.setUint16(32, 2, true);        // Bytes per sample frame.
-    view.setUint16(34, 16, true);       // Bits per sample.
-    text(36, "data");
-    view.setUint32(40, dataSize, true);
-    return wav;
-};
-
 // Where the samples of a WAV file are: { start, length, sizeAt }, sizeAt
 // being the offset of the size field (-1 without a "data" chunk). It finds
 // the "data" chunk instead of assuming a 44-byte header.
