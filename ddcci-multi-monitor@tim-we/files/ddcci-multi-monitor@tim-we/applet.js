@@ -182,6 +182,11 @@ class DDCMultiMonitor extends Applet.TextIconApplet {
     constructor(metadata, orientation, panelHeight, instance_id) {
         super(orientation, panelHeight, instance_id);
 
+        // An icon and a popup menu work in a vertical panel too. The label does
+        // not fit there, so it is only shown in horizontal panels.
+        this.setAllowedLayout(Applet.AllowedLayout.BOTH);
+        this.set_show_label_in_vertical_panels(false);
+
         this.settings = new Settings.AppletSettings(this, UUID, instance_id);
         this._bind_settings();
 
