@@ -1,4 +1,4 @@
-
+const Extension = imports.ui.extension;
 const ByteArray = imports.byteArray;
 
 const Soup = imports.gi.Soup;
@@ -66,7 +66,7 @@ function searchSuggestions(pattern, callback) {
     } catch(e) {
         global.logError(e);
     }
-    
+
 }
 
-module.exports = {searchSuggestions};
+if (!Extension.getCurrentExtension) module.exports = {searchSuggestions};

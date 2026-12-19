@@ -9,9 +9,19 @@ const {PopupBaseMenuItem, PopupMenu, PopupSeparatorMenuItem} = imports.ui.popupM
 const {changeModeGFile} = imports.misc.fileUtils;
 const {SignalManager} = imports.misc.signalManager;
 const Util = imports.misc.util;
+const Extension = imports.ui.extension;
 
-const {_, launchPamacForApp} = require('./utils');
-const {MODABLE, MODED} = require('./emoji');
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
+
+const {_, launchPamacForApp} = _require('./utils');
+const {MODABLE, MODED} = _require('./emoji');
 
 class ContextMenuItem extends PopupBaseMenuItem {
     constructor(applet, label, iconName, action, insensitive = false) {
@@ -66,7 +76,7 @@ class ContextMenuItem extends PopupBaseMenuItem {
     }
 }
 
-class ContextMenu {
+var ContextMenu = class ContextMenu {
     constructor(applet) {
         this.applet = applet;
         this.menu = new PopupMenu(this.applet.actor /*,St.Side.TOP*/);
@@ -586,4 +596,4 @@ class ContextMenu {
     }
 }
 
-module.exports = {ContextMenu};
+if (!Extension.getCurrentExtension) module.exports = {ContextMenu};
