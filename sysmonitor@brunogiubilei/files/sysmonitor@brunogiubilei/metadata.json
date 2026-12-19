@@ -1,0 +1,9 @@
+{
+    "uuid": "sysmonitor@brunogiubilei",
+    "name": "System Monitor",
+    "description": "Mostra uso de CPU, RAM e disco no painel",
+    "max-instances": -1,
+    "version": "1.0",
+    "author": "BrunoGiubilei",
+    "cinnamon-version": ["5.8"]
+}
