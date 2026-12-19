@@ -54,6 +54,9 @@ const ICONS = {
 const DOT_FRAMES = [1, 2, 1, 3, 4, 3, 5, 6, 5, 0, 0, 0, 0];
 const DOT_FRAME_MS = 100;
 const SOUND_LEAD_MS = 300;     // The start sound ends before the microphone opens.
+// Between the virtual key presses: under Wayland a key sent in the same main
+// loop cycle as Ctrl loses the modifier (seen in Linux Mint 27: Ctrl+V gave "v").
+const KEY_GAP_MS = 10;
 
 const HOTKEYS = {
     "kb-dictate": applet => applet._toggleDictation(false),
@@ -63,11 +66,13 @@ const HOTKEYS = {
 
 // Terminals paste with Ctrl+Shift+V, other windows with Ctrl+V. Terminals are
 // recognised by the class of their window (lower-case), which stays the same
-// whatever the window title says.
+// whatever the window title says; under Wayland it is the app ID.
 const TERMINALS = new Set([
-    "gnome-terminal", "gnome-terminal-server", "mate-terminal", "xfce4-terminal", "tilix", "terminator",
-    "konsole", "kitty", "alacritty", "org.wezfurlong.wezterm", "guake", "tilda", "sakura", "lxterminal",
+    "gnome-terminal", "gnome-terminal-server", "org.gnome.terminal", "mate-terminal", "xfce4-terminal",
+    "tilix", "com.gexperts.tilix", "terminator", "konsole", "org.kde.konsole", "kitty", "alacritty",
+    "org.wezfurlong.wezterm", "com.mitchellh.ghostty", "guake", "tilda", "sakura", "lxterminal",
     "qterminal", "terminology", "kgx", "org.gnome.console", "ptyxis", "org.gnome.ptyxis", "foot",
+    "org.x.velocitty",
 ]);
 
 const RECENT_LANGUAGES = 5;      // Shown in the menu,
@@ -792,13 +797,18 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
         return this._keyboard;
     }
 
-    _pressKeys(keyvals) {
+    async _pressKeys(keyvals) {
         const keyboard = this._virtualKeyboard();
         const time = Clutter.get_current_event_time();
-        for (const keyval of keyvals)
-            keyboard.notify_keyval(time, keyval, Clutter.KeyState.PRESSED);
-        for (const keyval of [...keyvals].reverse())
-            keyboard.notify_keyval(time, keyval, Clutter.KeyState.RELEASED);
+        const events = [
+            ...keyvals.map(keyval => [keyval, Clutter.KeyState.PRESSED]),
+            ...[...keyvals].reverse().map(keyval => [keyval, Clutter.KeyState.RELEASED]),
+        ];
+        for (const [i, [keyval, state]] of events.entries()) {
+            if (i > 0)
+                await delay(KEY_GAP_MS);
+            keyboard.notify_keyval(time, keyval, state);
+        }
     }
 
     _getClipboard() {
@@ -818,19 +828,19 @@ class WhisperScribeApplet extends Applet.TextIconApplet {
         if (mode === "type" && await this._typeText(text)) {
             if (pressEnter) {
                 await delay(100);
-                this._pressKeys([Clutter.KEY_Return]);
+                await this._pressKeys([Clutter.KEY_Return]);
             }
             return;
         }
         const previous = this._get("restore-clipboard") ? await this._getClipboard() : null;
         clipboard.set_text(St.ClipboardType.CLIPBOARD, text);
         await delay(80);
-        this._pressKeys(focusIsTerminal()
+        await this._pressKeys(focusIsTerminal()
             ? [Clutter.KEY_Control_L, Clutter.KEY_Shift_L, Clutter.KEY_V]
             : [Clutter.KEY_Control_L, Clutter.KEY_v]);
         if (pressEnter) {
             await delay(150);
-            this._pressKeys([Clutter.KEY_Return]);
+            await this._pressKeys([Clutter.KEY_Return]);
         }
         if (previous !== null) {
             await delay(700);
