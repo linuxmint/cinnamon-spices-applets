@@ -1,0 +1,234 @@
+# PANEL PET
+# This file is put in the public domain.
+# ExecuteR1337, 2016
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: panel-pet@ExecuteR1337 0.3.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-13 17:57+0200\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. applet.js:536
+msgid "Still busy with the last command."
+msgstr ""
+
+#. applet.js:571
+#, javascript-format
+msgid "(could not read output: %s)"
+msgstr ""
+
+#. applet.js:623
+msgid "(no output)"
+msgstr ""
+
+#. metadata.json->name
+msgid "Panel Pet"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"A picture or animation that appears in your panel with customizable "
+"reactions."
+msgstr ""
+
+#. settings-schema.json->page-general->title
+msgid "General"
+msgstr ""
+
+#. settings-schema.json->page-hover->title
+msgid "Hover"
+msgstr ""
+
+#. settings-schema.json->page-click->title
+msgid "Click"
+msgstr ""
+
+#. settings-schema.json->page-command->title
+msgid "Command"
+msgstr ""
+
+#. settings-schema.json->sec-image->title
+msgid "Image"
+msgstr ""
+
+#. settings-schema.json->sec-idle->title
+msgid "Idle animation"
+msgstr ""
+
+#. settings-schema.json->sec-tooltip->title
+msgid "Tooltip"
+msgstr ""
+
+#. settings-schema.json->sec-hover-image->title
+msgid "Hover image"
+msgstr ""
+
+#. settings-schema.json->sec-click-anim->title
+msgid "On click animation"
+msgstr ""
+
+#. settings-schema.json->sec-message->title
+msgid "On click message"
+msgstr ""
+
+#. settings-schema.json->sec-command->title
+msgid "On click command"
+msgstr ""
+
+#. settings-schema.json->sec-command-output->title
+msgid "Command output"
+msgstr ""
+
+#. settings-schema.json->image->description
+msgid "Image (PNG, JPG, SVG or GIF)"
+msgstr ""
+
+#. settings-schema.json->reset-image->description
+msgid "Use Slime Chomski"
+msgstr ""
+
+#. settings-schema.json->size-percent->units
+msgid "%"
+msgstr ""
+
+#. settings-schema.json->size-percent->description
+msgid "Size relative to panel"
+msgstr ""
+
+#. settings-schema.json->pixel-art->description
+msgid "Sharp scaling (good for pixel art, turn off for photos)"
+msgstr ""
+
+#. settings-schema.json->idle-animate->description
+msgid "Animate (if turned off for GIF, will show only its first frame)"
+msgstr ""
+
+#. settings-schema.json->idle-speed->units
+#. settings-schema.json->hover-speed->units
+#. settings-schema.json->click-speed->units
+msgid "x"
+msgstr ""
+
+#. settings-schema.json->idle-speed->description
+#. settings-schema.json->hover-speed->description
+msgid "Speed"
+msgstr ""
+
+#. settings-schema.json->hover-tooltip->description
+msgid "Show tooltip"
+msgstr ""
+
+#. settings-schema.json->tooltip-text->description
+msgid "Tooltip text"
+msgstr ""
+
+#. settings-schema.json->hover-image-on->description
+msgid "Change image on hover"
+msgstr ""
+
+#. settings-schema.json->hover-image->description
+msgid "Hover image (PNG, JPG, SVG or GIF)"
+msgstr ""
+
+#. settings-schema.json->reset-hover-image->description
+msgid "Reset hover image"
+msgstr ""
+
+#. settings-schema.json->click-anim-on->description
+msgid "Play click animation"
+msgstr ""
+
+#. settings-schema.json->click-image->description
+msgid "Click image (PNG, JPG, SVG or GIF)"
+msgstr ""
+
+#. settings-schema.json->reset-click-image->description
+msgid "Reset click image"
+msgstr ""
+
+#. settings-schema.json->click-speed->description
+msgid ""
+"Speed (For a still image this defines how long it shows. At 1x, the image is "
+"shown for 0.6s)"
+msgstr ""
+
+#. settings-schema.json->click-loops->units
+msgid "times"
+msgstr ""
+
+#. settings-schema.json->click-loops->description
+msgid "Play"
+msgstr ""
+
+#. settings-schema.json->click-message-on->description
+msgid "Show a random message"
+msgstr ""
+
+#. settings-schema.json->message-title->description
+#. settings-schema.json->command-title->description
+msgid "Notification title"
+msgstr ""
+
+#. settings-schema.json->messages->description
+msgid "Messages"
+msgstr ""
+
+#. settings-schema.json->messages->columns->title
+msgid "Message"
+msgstr ""
+
+#. settings-schema.json->click-command-on->description
+msgid "Run a command"
+msgstr ""
+
+#. settings-schema.json->command->description
+msgid "Command (Hover on this option to see a tooltip)"
+msgstr ""
+
+#. settings-schema.json->command->tooltip
+msgid ""
+"This command will run as you in the background, meaning without a terminal, "
+"so it can't ask you anything: add '-y' to commands that would need a "
+"confirmation.\n"
+"For root use pkexec instead of sudo, example: 'pkexec apt update'. If you "
+"want to run several root commands, group them together, example: pkexec sh -"
+"c 'apt update && apt upgrade -y'"
+msgstr ""
+
+#. settings-schema.json->command-timeout->units
+msgid "s"
+msgstr ""
+
+#. settings-schema.json->command-timeout->description
+msgid "Stop it after"
+msgstr ""
+
+#. settings-schema.json->command-output-on->description
+msgid "Show output as a notification"
+msgstr ""
+
+#. settings-schema.json->command-lines->units
+msgid "lines"
+msgstr ""
+
+#. settings-schema.json->command-lines->description
+msgid "Show the last"
+msgstr ""
+
+#. settings-schema.json->command-template->description
+msgid ""
+"\n"
+"NOTE:\n"
+"{output} = the last n lines of the command's output.\n"
+"{code} = exit code of the command (either numeric or 'timeout').\n"
+"Enter or backslash+n for a new line.\n"
+msgstr ""
