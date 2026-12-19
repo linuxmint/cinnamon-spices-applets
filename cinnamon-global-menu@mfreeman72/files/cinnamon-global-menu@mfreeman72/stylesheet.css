@@ -1,0 +1,158 @@
+/* Global Menu applet */
+
+/*
+ * The applet itself does not carry the theme's "applet-box" class (applet.js
+ * takes it off, so the panel does not paint one highlight behind the whole menu
+ * bar).  The menu buttons carry that class instead and fill the panel height,
+ * so their padding, shape and hover highlight come from the panel theme exactly
+ * as they do for every other applet, whatever theme is in use.  Nothing about
+ * the highlight is drawn here.
+ */
+.globalmenu {
+    spacing: 4px;
+    padding: 0px;
+}
+
+/* Second line of defence for a theme that puts the class back on the applet. */
+.globalmenu.applet-box:hover {
+    background-color: transparent;
+}
+
+/* Menus of a window of the same application that has no menu of its own. */
+.globalmenu-inactive {
+    color: #8e8e8e;
+}
+
+.globalmenu-app {
+    spacing: 5px;
+}
+
+.globalmenu-app-icon,
+.globalmenu-system-icon {
+    icon-size: 1em;
+}
+
+.globalmenu-app-name {
+    padding: 0px;
+}
+
+.globalmenu-bold {
+    font-weight: bold;
+}
+
+/* A little air between the menus: their own padding is the theme's. */
+.globalmenu-menubar {
+    spacing: 4px;
+}
+
+/* Compress menu size: rows sit closer together than in the theme's own
+ * menus, so a long menu keeps its submenus on the screen and looks like the
+ * window's menu bar.  The class is added only while the setting is on. */
+.globalmenu-compressed .popup-menu-item,
+.globalmenu-compressed .popup-sub-menu .popup-menu-item {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+/* The keyboard shortcut at the end of an entry is quieter than its label. */
+.globalmenu-accel {
+    color: #999999;
+}
+
+/* A row of buttons inside a menu (see _createButtonRowItem). */
+.popup-menu-item.globalmenu-button-row-item {
+    padding: 4px 8px;
+}
+
+.globalmenu-button-row {
+    spacing: 4px;
+}
+
+/* Keep the same padding in every state, so a theme hover or focus rule cannot
+ * move the buttons in the row. */
+.globalmenu-layout-button {
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.globalmenu-layout-button:hover {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.globalmenu-layout-button:focus {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.globalmenu-layout-button:active {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.globalmenu-layout-button:checked {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.globalmenu-layout-button-content {
+    spacing: 3px;
+}
+
+.globalmenu-layout-button-content .globalmenu-layout-button-icon {
+    icon-size: 20px;
+}
+
+/* The terminal's style buttons are colour swatches; show the same swatch
+ * above the label. */
+.globalmenu-layout-swatch {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.globalmenu-layout-swatch-follow {
+    background-gradient-direction: horizontal;
+    background-gradient-start: #ffffff;
+    background-gradient-end: #202020;
+}
+
+.globalmenu-layout-swatch-light {
+    background-color: #ffffff;
+}
+
+.globalmenu-layout-swatch-dark {
+    background-color: #202020;
+}
+
+.globalmenu-layout-swatch-checked {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.globalmenu-layout-button-disabled {
+    color: #8e8e8e;
+}
+
+/*
+ * Recent Items: a quiet label for each group, with its entries indented under
+ * it.  The theme's own :ltr/:rtl padding is more specific than a single class,
+ * so the padding is set with the same pseudo-classes.
+ */
+.popup-menu-item.globalmenu-recent-header {
+    font-weight: bold;
+}
+
+.popup-menu-item.globalmenu-recent-item:ltr {
+    padding-left: 2em;
+}
+
+.popup-menu-item.globalmenu-recent-item:rtl {
+    padding-right: 2em;
+}
