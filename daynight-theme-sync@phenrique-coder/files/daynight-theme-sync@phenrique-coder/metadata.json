@@ -1,0 +1,16 @@
+{
+  "uuid": "daynight-theme-sync@phenrique-coder",
+  "name": "DayNight Theme Sync",
+  "description": "Switch between Light and Dark themes with automatic Night Light or schedule sync, wallpapers, third-party apps, custom commands, and brightness.",
+  "version": "1.0.0",
+  "max-instances": 1,
+  "author": "phenrique-coder",
+  "website": "https://github.com/phenrique-coder/DayNight-Theme-Sync-Cinnamon",
+  "cinnamon-version": [
+    "6.0",
+    "6.2",
+    "6.4",
+    "6.6",
+    "6.8"
+  ]
+}
