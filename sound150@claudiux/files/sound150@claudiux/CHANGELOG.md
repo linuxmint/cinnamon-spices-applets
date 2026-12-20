@@ -1,6 +1,13 @@
+### v17.1.0~20261220
+  * The Balance bar can now be hidden.
+  * The Reader's name can now be displayed on the (horizontal) panel.
+
+### v17.0.1~20261219
+  * Some changes in the s150PopupMenu library to avoid errors.
+
 ### v17.0.0~20261215
   * Can use `cava` to display audio spectrum (audio analyzer) next to the icon on the panel.
-  * A huge thank-you to @CrazySwede, the author of the `audio-spectrum@crazyswede` applet, for the code. @CrazySwede is now listed as a contributor in this applet's metadata.json file.
+  * A huge thank-you to CrazySwede87, the author of the `audio-spectrum` applet, for the code. CrazySwede is now listed as a contributor in this applet's metadata.json file.
 
 ### v16.6.0~20261207
   * Refactor icons (Cinnamon 6.6+).

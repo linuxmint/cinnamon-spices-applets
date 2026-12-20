@@ -84,7 +84,8 @@ function getRealScale() {
             if (linked_monitor_connector == monitor_connector) {
                 for (let monitor_mode of monitor_modes) {
                     let [mode_id, mode_width, mode_height, mode_refresh, mode_preferred_scale, mode_supported_scales, mode_properties] = monitor_mode;
-                    if (mode_properties.get("is-current", False)) {
+                    //~ if (mode_properties.get("is-current", False)) {
+                    if (mode_properties.get("is-current", false)) {
                         return scale;
                     }
                 }

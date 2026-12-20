@@ -73,6 +73,7 @@
         "viewFullAlbumArt",
         "shortenArtistTitle",
         "doNotUsePlayerctld",
+        "showBalanceBar",
         "keepAppListOpen",
         "appsNotToDisplayLabel",
         "appsNotToDisplay"
@@ -114,6 +115,8 @@
       "type": "section",
       "title": "Panel",
       "keys": [
+        "showVolumeLevelNearIcon",
+        "showplayername",
         "showtrack",
         "singleline",
         "truncatetext",
@@ -354,6 +357,11 @@
     "description": "Do not use playerctl",
     "tooltip": "When this option is checked, which is not recommended, playerctl installation is not required; playerctl will not be used, so this applet will run in degraded mode (artist, title or album art)."
   },
+  "showBalanceBar": {
+    "type": "switch",
+    "default": true,
+    "description": "Show the Balance bar"
+  },
   "keepAppListOpen": {
     "type": "switch",
     "default": false,
@@ -492,6 +500,12 @@
     "default": true,
     "description": "Execute asynchronously",
     "tooltip": "Enabled by default (recommended).\nDisable this option if you encounter running issues (rare)."
+  },
+  "showplayername": {
+    "type": "switch",
+    "default": false,
+    "description": "Show player's name on the panel",
+    "dependency": "playerControl"
   },
   "showtrack": {
     "type": "switch",
