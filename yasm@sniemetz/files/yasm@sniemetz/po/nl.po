@@ -656,3 +656,20 @@ msgstr "Label van de dedicated GPU"
 #. settings-schema.json->gpu-label-dgpu->tooltip
 msgid "Max 6 characters; the colon is added automatically. Blank = d"
 msgstr "Max. 6 tekens; de dubbele punt wordt automatisch toegevoegd. Leeg = d"
+
+#. applet.js
+#. settings-schema.json->polling-paused->description
+msgid "Pause polling"
+msgstr "Metingen pauzeren"
+
+#. applet.js
+msgid "paused"
+msgstr "gepauzeerd"
+
+#. settings-schema.json->polling-paused->tooltip
+msgid ""
+"Freezes all tiles and stops every metric read. Tiles show a pause icon until"
+" you turn this off."
+msgstr ""
+"Bevriest alle tegels en stopt alle metingen. De tegels tonen een "
+"pauzepictogram totdat u dit uitschakelt."

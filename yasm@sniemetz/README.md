@@ -81,11 +81,30 @@ The refresh interval (default: **5 seconds**, configurable 3–30 s in settings)
 | Memory, fan, battery log | Every 15 s |
 | Disk space (df) | Every 60 s |
 
+**Disabled tiles stop their expensive work.** Toggling a tile off in settings takes effect on the next tick (no restart). The costly reads that only that tile needs are skipped; cheap `/proc` and `/sys` reads always run. Re-enabling leaves a gap in that tile's history.
+
+| Tile off | Skipped |
+|----------|---------|
+| Battery | Battery read (embedded controller) and battery log writes |
+| CPU | CPU temperature (hwmon) reads and the top-processes scan (only feeds the CPU tooltip) |
+| Disk | `df` spawn |
+| Fan | Fan (hwmon) reads |
+| GPU | All GPU reads (sysfs, hwmon, `nvidia-smi` spawn); the battery tooltip's usage breakdown shows *GPU: off* and leaves GPU out of the total |
+
 The per-data numbers in the table are **minimums**, not fixed cadences. Each tick checks whether enough time has elapsed since the last read; if the main loop ticks slower than the minimum, the data refreshes at the main-loop cadence. For example, setting refresh-interval to 30 s makes memory refresh every 30 s (not 15 s), and `df` fires on alternate ticks (every 30–60 s depending on timing).
 
 **Trade-off at longer intervals:** CPU %, network, and disk I/O are deltas averaged over the interval window — a 30 s refresh gives blockier sparklines and smooths over momentary spikes. CPU and GPU temperature notifications only fire after **2 consecutive polls** at or above the alert threshold (a single spike is ignored; a poll below the threshold resets the count), then at most once per 30 s. At the default 5 s interval that is ~5–10 s of sustained heat; at 30 s it is ~30–60 s.
 
 **Why 3 s is the floor:** below that, the applet's own subprocess spawns (nvidia-smi, df) and UI repaints start to show up in the very CPU and I/O metrics it's measuring — the observer affects the observed. **Why 5 s is the default:** compromise between graph precision (short enough to catch meaningful spikes) and overhead (long enough that YASM's own cost is lost in the noise). Push it to 15–30 s on laptops if you want to minimise wakeups and save battery.
+
+### Pausing
+
+**Pause polling** is a master off switch: right-click the applet and toggle it in the menu, or use the toggle on the General settings tab (both are the same setting, so the choice survives a Cinnamon restart). While paused:
+
+- All polling stops: no timers, no process scan, no subprocesses, no file reads.
+- One ⏸ tile (with the text *paused* unless icon-only mode is active) replaces all tiles, whatever the layout. It has no tooltip and clicking it does nothing.
+- In single-tile mode the strip cannot be opened.
+- Resuming repaints the tiles right away. Sparklines and the battery log keep a gap for the paused period, and the first rates after resuming are not averaged over it.
 
 ### Battery log
 

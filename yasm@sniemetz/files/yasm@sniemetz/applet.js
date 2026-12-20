@@ -1,5 +1,6 @@
 const Applet     = imports.ui.applet;
 const Main       = imports.ui.main;
+const PopupMenu  = imports.ui.popupMenu;
 const Mainloop   = imports.mainloop;
 const Settings   = imports.ui.settings;
 const St         = imports.gi.St;
@@ -387,14 +388,29 @@ class YasmApplet extends Applet.Applet {
     this._launchHandles = new Set();
     this._settings = new Settings.AppletSettings(this, UUID, instanceId);
     this._bindSettings();
+    this._pausedApplied = !!this._pollingPaused;   // state the UI/timers currently reflect
     this._autoScanIfEmpty();
     this._buildSections();
+
+    // Master off switch: same setting as the General-tab toggle, kept in
+    // sync both ways. Cinnamon appends its own About/Configure/Remove items
+    // after anything added here.
+    this._pauseMenuItem = new PopupMenu.PopupSwitchMenuItem(_("Pause polling"), !!this._pollingPaused);
+    this._pauseMenuItem.connect('toggled', (item, state) => {
+      if (state === !!this._pollingPaused) return;
+      this._settings.setValue('polling-paused', state);
+      // setValue may not fire the bind callback for our own write; the
+      // handler is idempotent, so call it explicitly.
+      this._pollingPaused = state;
+      this._onPausedChanged();
+    });
+    this._applet_context_menu.addMenuItem(this._pauseMenuItem);
 
     this._manager = new MetricsManager(this, (data, history) => {
       this._updateSections(data, history);
     });
 
-    this._startPolling();
+    this._startPolling();   // no-op while paused
   }
 
   // Cooldown-style rate limiter. Returns true (and starts the cooldown)
@@ -436,6 +452,7 @@ class YasmApplet extends Applet.Applet {
   _bindSettings() {
     const bind = (key, prop, cb) => this._settings.bind(key, prop, cb || null);
     bind('refresh-interval', '_refreshInterval', () => this._restartPolling());
+    bind('polling-paused',   '_pollingPaused',   () => this._onPausedChanged());
     bind('panel-separator',   '_separator');
     bind('compact-mode',      '_compactMode', () => this._rebuildSections());
     bind('single-tile-mode',        '_singleTileMode',       () => this._onSingleTileModeChanged());
@@ -547,7 +564,7 @@ class YasmApplet extends Applet.Applet {
     }
     this.actor.get_children().forEach(c => this.actor.remove_actor(c));
     this._buildSections();
-    if (this._manager) this._manager.collect();
+    if (this._manager && !this._pollingPaused) this._manager.collect();
   }
 
   _buildSections() {
@@ -682,6 +699,80 @@ class YasmApplet extends Applet.Applet {
     }
 
     this._applySingleTileMode();
+    this._pausedTile = null;   // old actor was removed with the rebuild
+    if (this._pollingPaused) this._showPausedView();
+  }
+
+  // ---- Pause (master off switch) -----------------------------------------
+
+  _onPausedChanged() {
+    const paused = !!this._pollingPaused;
+    if (paused === !!this._pausedApplied) return;
+    this._pausedApplied = paused;
+    if (this._pauseMenuItem && this._pauseMenuItem.state !== paused)
+      this._pauseMenuItem.setToggleState(paused);
+    if (paused) {
+      this._cancelPollingTimers();
+      if (this._manager) this._manager.pause();
+      this._showPausedView();
+    } else {
+      this._hidePausedView();
+      if (this._manager) this._manager.resume();
+      this._restartPolling();   // immediate collect repaints the tiles
+    }
+  }
+
+  // While paused, one tile stands in for all of them: N identical
+  // "paused" tiles would say nothing. It takes the first tile's place;
+  // the single-tile trigger is hidden too, so the strip cannot open.
+  // Click does nothing and there is no tooltip.
+  _showPausedView() {
+    if (this._pausedTile) return;
+    if (this._strip) this._strip.close();
+    for (const s of Object.values(this._sections || {})) {
+      s.tile.hide();
+      s.sep.hide();
+    }
+    if (this._trigger) this._trigger.tile.hide();
+
+    const compact  = this._useCompactMode();
+    const iconSize = this._getColoredIconSize();
+    const tile = new St.BoxLayout({ reactive: false });
+    tile.add_style_class_name('yasm-label');
+    tile.add_style_class_name('threshold-ok');
+    if (this._isVertical()) tile.add_style_class_name('yasm-label-vertical');
+    if (compact)            tile.add_style_class_name('yasm-label-compact');
+    tile.set_y_align(Clutter.ActorAlign.CENTER);
+    const pad = Math.max(1, Math.round(iconSize * 0.12));
+    const brd = Math.max(1, Math.round(iconSize * 0.06));
+    tile.set_style(`padding: ${pad}px ${pad + 2}px; border-width: ${brd}px;`);
+    tile.spacing = Math.max(2, Math.round(iconSize * 0.12));
+
+    const icon = new St.Label({ text: '\u23F8\uFE0F' });
+    icon.add_style_class_name('yasm-tile-emoji');
+    icon.set_y_align(Clutter.ActorAlign.CENTER);
+    icon.set_style(
+      `font-size: ${iconSize}px; ` +
+      `font-family: "Noto Color Emoji", "Twemoji Mozilla", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;`);
+    tile.add_actor(icon);
+    if (!compact) {
+      const label = new St.Label({ text: _("paused") });
+      label.add_style_class_name('yasm-tile-text');
+      label.set_y_align(Clutter.ActorAlign.CENTER);
+      tile.add_actor(label);
+    }
+    this.actor.insert_child_at_index(tile, 0);
+    this._pausedTile = tile;
+  }
+
+  _hidePausedView() {
+    if (this._pausedTile) {
+      try { this.actor.remove_actor(this._pausedTile); this._pausedTile.destroy(); } catch(e) {}
+      this._pausedTile = null;
+    }
+    // Section tiles are re-shown by the next _updateSections; the trigger
+    // tile is not touched there.
+    if (this._trigger) this._trigger.tile.show();
   }
 
   // When the user turns off single-tile mode, reset the trigger-icon
@@ -913,7 +1004,13 @@ class YasmApplet extends Applet.Applet {
     this._strip = null;
   }
 
+  _cancelPollingTimers() {
+    if (this._timeout)      { Mainloop.source_remove(this._timeout);      this._timeout      = null; }
+    if (this._earlyTimeout) { Mainloop.source_remove(this._earlyTimeout); this._earlyTimeout = null; }
+  }
+
   _startPolling() {
+    if (this._pollingPaused) return;
     this._safeCollect();
     // Second collect after 1.5s catches the async df result so disk tile
     // appears immediately rather than waiting for the first full interval.
@@ -934,8 +1031,7 @@ class YasmApplet extends Applet.Applet {
   }
 
   _restartPolling() {
-    if (this._timeout)      { Mainloop.source_remove(this._timeout);      this._timeout      = null; }
-    if (this._earlyTimeout) { Mainloop.source_remove(this._earlyTimeout); this._earlyTimeout = null; }
+    this._cancelPollingTimers();
     this._startPolling();
   }
 
@@ -1100,7 +1196,8 @@ class YasmApplet extends Applet.Applet {
       usageLines.push('');
       usageLines.push(`<b>≈ ${_("Usage")}</b>`);
       if (d.pkgWatt != null) usageLines.push(`${_("CPU pkg:").padEnd(10)}${d.pkgWatt.toFixed(1)}W`);
-      if (d.gpuWatt)         usageLines.push(`${_("GPU:").padEnd(10)}${d.gpuWatt.toFixed(1)}W`);
+      if (d.gpuOff)          usageLines.push(`${_("GPU:").padEnd(10)}${_("off")}`);
+      else if (d.gpuWatt)    usageLines.push(`${_("GPU:").padEnd(10)}${d.gpuWatt.toFixed(1)}W`);
       usageLines.push(`${_("DRAM:").padEnd(10)}~${d.dram}W`);
       if (d.display)         usageLines.push(`${_("Display:").padEnd(10)}~${d.display}W`);
       usageLines.push(`${_("Total:").padEnd(10)}≈${Math.round(bat.usageW)}W`);

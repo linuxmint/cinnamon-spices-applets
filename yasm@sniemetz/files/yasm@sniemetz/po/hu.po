@@ -658,3 +658,20 @@ msgstr "Dedikált GPU címkéje"
 msgid "Max 6 characters; the colon is added automatically. Blank = d"
 msgstr ""
 "Legfeljebb 6 karakter; a kettőspontot automatikusan hozzáadjuk. Üres = d"
+
+#. applet.js
+#. settings-schema.json->polling-paused->description
+msgid "Pause polling"
+msgstr "Lekérdezés szüneteltetése"
+
+#. applet.js
+msgid "paused"
+msgstr "szünetel"
+
+#. settings-schema.json->polling-paused->tooltip
+msgid ""
+"Freezes all tiles and stops every metric read. Tiles show a pause icon until"
+" you turn this off."
+msgstr ""
+"Lefagyasztja az összes csempét, és leállítja a metrikák minden lekérdezését."
+" A csempéken szünet ikon látszik, amíg ezt ki nem kapcsolja."

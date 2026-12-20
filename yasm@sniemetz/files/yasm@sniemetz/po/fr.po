@@ -661,3 +661,20 @@ msgid "Max 6 characters; the colon is added automatically. Blank = d"
 msgstr ""
 "6 caractères maximum ; les deux-points sont ajoutés automatiquement. Vide = "
 "d"
+
+#. applet.js
+#. settings-schema.json->polling-paused->description
+msgid "Pause polling"
+msgstr "Suspendre la collecte"
+
+#. applet.js
+msgid "paused"
+msgstr "en pause"
+
+#. settings-schema.json->polling-paused->tooltip
+msgid ""
+"Freezes all tiles and stops every metric read. Tiles show a pause icon until"
+" you turn this off."
+msgstr ""
+"Fige toutes les tuiles et arrête toute lecture de métriques. Les tuiles "
+"affichent une icône de pause jusqu'à ce que vous désactiviez cette option."

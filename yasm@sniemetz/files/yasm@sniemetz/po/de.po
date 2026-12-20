@@ -657,3 +657,20 @@ msgstr "Bezeichnung der dedizierten GPU"
 msgid "Max 6 characters; the colon is added automatically. Blank = d"
 msgstr ""
 "Max. 6 Zeichen; der Doppelpunkt wird automatisch hinzugefügt. Leer = d"
+
+#. applet.js
+#. settings-schema.json->polling-paused->description
+msgid "Pause polling"
+msgstr "Abfragen pausieren"
+
+#. applet.js
+msgid "paused"
+msgstr "pausiert"
+
+#. settings-schema.json->polling-paused->tooltip
+msgid ""
+"Freezes all tiles and stops every metric read. Tiles show a pause icon until"
+" you turn this off."
+msgstr ""
+"Friert alle Kacheln ein und stoppt jede Messwert-Abfrage. Die Kacheln zeigen"
+" ein Pause-Symbol, bis dies wieder ausgeschaltet wird."

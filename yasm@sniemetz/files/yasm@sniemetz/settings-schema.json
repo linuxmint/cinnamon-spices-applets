@@ -81,6 +81,7 @@
       "title": "General Settings",
       "keys": [
         "applet-description",
+        "polling-paused",
         "refresh-interval",
         "panel-separator",
         "compact-mode",
@@ -301,6 +302,12 @@
     "type": "entry",
     "default": "",
     "description": "Separator between panel sections (blank = none)"
+  },
+  "polling-paused": {
+    "type": "switch",
+    "default": false,
+    "description": "Pause polling",
+    "tooltip": "Freezes all tiles and stops every metric read. Tiles show a pause icon until you turn this off."
   },
   "compact-mode": {
     "type": "combobox",
