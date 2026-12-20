@@ -743,12 +743,15 @@ class YasmApplet extends Applet.Applet {
     if (this._isVertical()) tile.add_style_class_name('yasm-label-vertical');
     if (compact)            tile.add_style_class_name('yasm-label-compact');
     tile.set_y_align(Clutter.ActorAlign.CENTER);
+    // Vertical panels stretch children to panel width; shrink-wrap so the
+    // border hugs the emoji instead of leaving blank space beside it.
+    if (this._isVertical()) tile.set_x_align(Clutter.ActorAlign.CENTER);
     const pad = Math.max(1, Math.round(iconSize * 0.12));
     const brd = Math.max(1, Math.round(iconSize * 0.06));
     tile.set_style(`padding: ${pad}px ${pad + 2}px; border-width: ${brd}px;`);
     tile.spacing = Math.max(2, Math.round(iconSize * 0.12));
 
-    const icon = new St.Label({ text: '\u23F8\uFE0F' });
+    const icon = new St.Label({ text: '\u23F8' });
     icon.add_style_class_name('yasm-tile-emoji');
     icon.set_y_align(Clutter.ActorAlign.CENTER);
     icon.set_style(
@@ -759,6 +762,8 @@ class YasmApplet extends Applet.Applet {
       const label = new St.Label({ text: _("paused") });
       label.add_style_class_name('yasm-tile-text');
       label.set_y_align(Clutter.ActorAlign.CENTER);
+      // Explicit gap: tile.spacing alone does not separate the two here.
+      label.set_style(`margin-left: ${Math.max(2, Math.round(iconSize * 0.2))}px;`);
       tile.add_actor(label);
     }
     this.actor.insert_child_at_index(tile, 0);
