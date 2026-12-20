@@ -7,7 +7,7 @@
 
 ### v17.0.0~20261215
   * Can use `cava` to display audio spectrum (audio analyzer) next to the icon on the panel.
-  * A huge thank-you to CrazySwede87, the author of the `audio-spectrum` applet, for the code. CrazySwede is now listed as a contributor in this applet's metadata.json file.
+  * A huge thank-you to CrazySwede87, the author of the `audio-spectrum` applet, for the code. CrazySwede87 is now listed as a contributor in this applet's metadata.json file.
 
 ### v16.6.0~20261207
   * Refactor icons (Cinnamon 6.6+).
