@@ -358,32 +358,37 @@ var VolumeSlider = class VolumeSlider extends PopupMenu.PopupSliderMenuItem {
     }
 
     _sliderRepaint(area) {
-        const rtl = this.actor.get_direction() === St.TextDirection.RTL;
+        var rtl = this.actor.get_direction() === St.TextDirection.RTL;
 
-        const cr = area.get_context();
-        const themeNode = area.get_theme_node();
-        var [width, height] = area.get_surface_size();
+        var cr = area.get_context();
+        var size = area.get_surface_size();
+        var width = size[0];
+        var height = size[1];
+        //~ global.log("area.get_stage(): " + area.get_stage());
+        if (area.get_theme_node == null || area.get_stage() == null || this.applet.actor.get_stage() == null) return;
+        var themeNode = area.get_theme_node();
+        //~ global.log("themeNode: " + themeNode);
 
-        const handleRadius = themeNode.get_length('-slider-handle-radius');
+        var handleRadius = themeNode.get_length('-slider-handle-radius');
 
-        const sliderWidth = width - 2 * handleRadius;
-        const sliderHeight = themeNode.get_length('-slider-height');
+        var sliderWidth = width - 2 * handleRadius;
+        var sliderHeight = themeNode.get_length('-slider-height');
 
-        const sliderBorderWidth = themeNode.get_length('-slider-border-width');
-        const sliderBorderRadius = Math.min(width, sliderHeight) / 2;
+        var sliderBorderWidth = themeNode.get_length('-slider-border-width');
+        var sliderBorderRadius = Math.min(width, sliderHeight) / 2;
 
-        const sliderBorderColor = themeNode.get_color('-slider-border-color');
-        const sliderColor = themeNode.get_color('-slider-background-color');
+        var sliderBorderColor = themeNode.get_color('-slider-border-color');
+        var sliderColor = themeNode.get_color('-slider-background-color');
 
-        const sliderActiveBorderColor = themeNode.get_color('-slider-active-border-color');
-        const sliderActiveColor = themeNode.get_color('-slider-active-background-color');
+        var sliderActiveBorderColor = themeNode.get_color('-slider-active-border-color');
+        var sliderActiveColor = themeNode.get_color('-slider-active-background-color');
 
-        const TAU = Math.PI * 2;
+        var TAU = Math.PI * 2;
 
-        const handleX = rtl ?
+        var handleX = rtl ?
             width - handleRadius - sliderWidth * this._value :
             handleRadius + sliderWidth * this._value;
-        const handleY = height / 2;
+        var handleY = height / 2;
 
         let sliderLeftBorderColor = sliderActiveBorderColor;
         let sliderLeftColor = sliderActiveColor;
@@ -416,19 +421,19 @@ var VolumeSlider = class VolumeSlider extends PopupMenu.PopupSliderMenuItem {
         cr.setLineWidth(sliderBorderWidth);
         cr.stroke();
 
-        const color = themeNode.get_foreground_color();
+        var color = themeNode.get_foreground_color();
         Clutter.cairo_set_source_color(cr, color);
         cr.arc(handleX, handleY, handleRadius, 0, TAU);
         cr.fill();
 
         // Draw a mark to indicate a certain value
         if (this._mark_position > 0) {
-            const markWidth = 2;
-            const markHeight = sliderHeight + 4;
-            const xMark = rtl ?
+            var markWidth = 2;
+            var markHeight = sliderHeight + 4;
+            var xMark = rtl ?
                 width - sliderWidth * this._mark_position - markWidth / 2 :
                 sliderWidth * this._mark_position + markWidth / 2;
-            const yMark = height / 2 - markHeight / 2;
+            var yMark = height / 2 - markHeight / 2;
             cr.rectangle(xMark, yMark, markWidth, markHeight);
             cr.fill();
         }

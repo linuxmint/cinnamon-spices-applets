@@ -161,7 +161,7 @@ function randomIntegerInInterval(min, max) {
  */
 
 function DEBUG() {
-    let _debug = Gio.file_new_for_path(USER_DATA_DIR + "/cinnamon/applets/" + UUID + "/DEBUG");
+    var _debug = Gio.file_new_for_path(USER_DATA_DIR + "/cinnamon/applets/" + UUID + "/DEBUG");
     return _debug.query_exists(null);
 };
 
@@ -173,7 +173,7 @@ function DEBUG() {
 Gettext.bindtextdomain(UUID, USER_DATA_DIR + "/locale");
 Gettext.bindtextdomain("cinnamon", "/usr/share/locale");
 function _(str) {
-    let customTrans = Gettext.dgettext(UUID, str);
+    var customTrans = Gettext.dgettext(UUID, str);
     if (customTrans.length > 0 && customTrans !== str)
         return customTrans;
     customTrans = Gettext.dgettext("cinnamon", str);
@@ -222,7 +222,7 @@ var players_without_seek_support = original_players_without_seek_support;
 var players_with_seek_support = original_players_with_seek_support;
 
 /* dummy vars for translation */
-let x = _("Playing");
+var x = _("Playing");
 x = _("Paused");
 x = _("Stopped");
 
@@ -234,7 +234,8 @@ const OVERAMPLIFICATION_KEY = "allow-amplified-volume";
 const VOLUME_SOUND_ENABLED_KEY = "volume-sound-enabled";
 const VOLUME_SOUND_FILE_KEY = "volume-sound-file";
 
-var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
+var Sound150Applet =
+class Sound150Applet extends Applet.TextIconApplet {
     constructor(metadata, orientation, panel_height, instanceId) {
         super(orientation, panel_height, instanceId);
 
@@ -254,9 +255,9 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.identify_path = null;
         this.convert_path = null;
         this.playerctl_path = null;
-        let _playerctl = this._playerctl;
-        let _imagemagick = this._imagemagick;
-        let _cava = this._cava;
+        var _playerctl = this._playerctl;
+        var _imagemagick = this._imagemagick;
+        var _cava = this._cava;
 
         this.themeNode = null;
 
@@ -280,7 +281,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             (connection, result) => {
                 try {
                     const [, physical_monitors, logical_monitors] = connection.call_finish(result).deep_unpack();
-                    let scale = 1.0;
+                    var scale = 1.0;
                     outer: for (const [, , lm_scale, , , linked_monitors_info] of logical_monitors) {
                         for (const [linked_connector] of linked_monitors_info) {
                             for (const [monitor_info, monitor_modes] of physical_monitors) {
@@ -384,6 +385,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this._on_reload_this_applet_pressed();
         });
 
+        this.settings.bind("showBalanceBar", "showBalanceBar", this._showFixedElements.bind(this));
+
         this.settings.bind("keepAppListOpen", "keepAppListOpen");
         this.settings.bind("appsNotToDisplay", "appsNotToDisplay", () => {
             this._on_reload_this_applet_pressed();
@@ -415,6 +418,9 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.seekerTooltipDelay = 500;
         this.settings.bind("soundATcinnamonDOTorg_is_loaded", "soundATcinnamonDOTorg_is_loaded");
         this.settings.bind("OsdWithNumberATJosephMcc_is_loaded", "OsdWithNumberATJosephMcc_is_loaded");
+        this.settings.bind("showplayername", "showplayername", () => {
+            this.on_settings_changed()
+        });
         this.settings.bind("showtrack", "showtrack", () => {
             this.on_settings_changed()
         });
@@ -561,9 +567,9 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.settings.bind("VOLUME_ADJUSTMENT_STEP", "VOLUME_ADJUSTMENT_STEP");
 
         this.settings.bind("stepVolume", "stepVolume", () => {
-            let sv = this.settings.getValue("stepVolume");
-            let vu = this.settings.getValue("volume-up");
-            let old_VAS = Math.round(this.VOLUME_ADJUSTMENT_STEP * 100);
+            var sv = this.settings.getValue("stepVolume");
+            var vu = this.settings.getValue("volume-up");
+            var old_VAS = Math.round(this.VOLUME_ADJUSTMENT_STEP * 100);
             this.VOLUME_ADJUSTMENT_STEP = sv / 100;
             if (old_VAS == 5 && sv != 5 && vu.length <= 2) {
                 this.settings.setValue("redefine-volume-keybindings", true);
@@ -577,7 +583,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.settings.bind("custom-commands-list", "custom_commands");
 
         // Whether sound@cinnamon.org is loaded:
-        let enabledApplets = global.settings.get_strv(ENABLED_APPLETS_KEY);
+        var enabledApplets = global.settings.get_strv(ENABLED_APPLETS_KEY);
         var _soundATcinnamonDOTorg_is_loaded = false;
         for (let appData of enabledApplets) {
             if (appData.toString().split(":")[3] === "sound@cinnamon.org") {
@@ -641,11 +647,11 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                 this._dbus = proxy;
 
                 // player DBus name pattern
-                let name_regex = /^org\.mpris\.MediaPlayer2\./;
+                var name_regex = /^org\.mpris\.MediaPlayer2\./;
                 // load players
                 this._dbus.ListNamesRemote((names) => {
                     for (let n in names[0]) {
-                        let name = names[0][n];
+                        var name = names[0][n];
                         if (name_regex.test(name) && !this._ignorePlayerName(name)) {
                             this._dbus.GetNameOwnerRemote(name, (owner) => this._addPlayer(name, owner[0]));
                         }
@@ -732,7 +738,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
         this._applet_context_menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        let easy_effects = this.get_effects("Easy Effects");
+        var easy_effects = this.get_effects("Easy Effects");
         if (easy_effects) {
             this.context_menu_item_easyEffects = new PopupMenu.PopupIconMenuItem(_("Easy Effects"), "easyeffects", St.IconType.SYMBOLIC);
             this.context_menu_item_easyEffects.connect("activate", async () => {
@@ -741,7 +747,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this._applet_context_menu.addMenuItem(this.context_menu_item_easyEffects);
         }
 
-        let pulse_effects = this.get_effects("PulseEffects");
+        var pulse_effects = this.get_effects("PulseEffects");
         if (pulse_effects) {
             this.context_menu_item_pulseEffects = new PopupMenu.PopupIconMenuItem(_("Pulse Effects"), "pulseeffects", St.IconType.SYMBOLIC);
             this.context_menu_item_pulseEffects.connect("activate", async () => {
@@ -799,7 +805,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
         // button Reload this applet
         this._applet_context_menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-        let _reload_button = new PopupMenu.PopupIconMenuItem(MSG_RELOAD, "restart", St.IconType.SYMBOLIC);
+        var _reload_button = new PopupMenu.PopupIconMenuItem(MSG_RELOAD, "restart", St.IconType.SYMBOLIC);
         _reload_button.connect("activate", (event) => this._on_reload_this_applet_pressed());
         this._applet_context_menu.addMenuItem(_reload_button);
 
@@ -814,12 +820,12 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
         this.set_show_label_in_vertical_panels(false);
 
-        let appsys = Cinnamon.AppSystem.get_default();
+        var appsys = Cinnamon.AppSystem.get_default();
         appsys.connect("installed-changed", () => this._updateLaunchPlayer());
 
         SYSTEM_SOUND_SETTINGS.connect("changed::" + OVERAMPLIFICATION_KEY, () => this._on_sound_settings_change());
 
-        let mv = 1 * this.maxVolume;
+        var mv = 1 * this.maxVolume;
         this._on_maxVolume_changed(mv);
     }
 
@@ -876,12 +882,12 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     on_icon_dir_changed() {
         if (!this.showalbum) return;
         const icon_dir = Gio.file_new_for_path(ICONDIR);
-        let children = icon_dir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
-        let icon = children.next_file(null);
+        var children = icon_dir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
+        var icon = children.next_file(null);
         if (icon != null) {
-            let name = icon.get_name();
-            let _icon_path = ICONDIR + "/" + name;
-            let _albumart_path = ALBUMART_PICS_DIR + "/" + name;
+            var name = icon.get_name();
+            var _icon_path = ICONDIR + "/" + name;
+            var _albumart_path = ALBUMART_PICS_DIR + "/" + name;
             if (this._players[this._activePlayer]) {
                 if (GLib.file_test(_albumart_path, GLib.FileTest.EXISTS)) {
                     this._players[this._activePlayer]._showCover(_albumart_path);
@@ -893,7 +899,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                 }
 
             }
-            let idto = setTimeout( () => {
+            var idto = setTimeout( () => {
                     if (idto && source_exists(idto))
                         clearTimeout(idto);
                     if (this._playerIcon && this._playerIcon[0]) {
@@ -912,21 +918,21 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         const icon_dir = Gio.file_new_for_path(ICONDIR);
         const art_dir = Gio.file_new_for_path(ARTDIR);
         const make_icon_script = `${PATH2SCRIPTS}/make_icon.sh`;
-        let children_icon = icon_dir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
-        let children_art = art_dir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
+        var children_icon = icon_dir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
+        var children_art = art_dir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
 
-        let art = children_art.next_file(null);
+        var art = children_art.next_file(null);
         if (art == null) {
             children_art.close(null);
             children_icon.close(null);
             return
         }
 
-        let name = art.get_name();
-        let _art_path = ARTDIR + "/" + name;
-        let _art = Gio.File.new_for_path(_art_path);
-        let _icon_path = ICONDIR + "/" + name;
-        let _icon = Gio.File.new_for_path(_icon_path);
+        var name = art.get_name();
+        var _art_path = ARTDIR + "/" + name;
+        var _art = Gio.File.new_for_path(_art_path);
+        var _icon_path = ICONDIR + "/" + name;
+        var _icon = Gio.File.new_for_path(_icon_path);
         if (! GLib.file_test(_icon_path, GLib.FileTest.EXISTS)) {
             _art_path = _art_path.replace("file://", "");
             Util.spawnCommandLineAsync(`${make_icon_script} "${_art_path}"`);
@@ -986,9 +992,9 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.onEnterEventInterval = setInterval( () => {
                 // The leave-event is lost while another applet's menu holds the grab,
                 // so check where the pointer really is.
-                let [x, y] = global.get_pointer();
-                let [ax, ay] = this.actor.get_transformed_position();
-                let [w, h] = this.actor.get_transformed_size();
+                var [x, y] = global.get_pointer();
+                var [ax, ay] = this.actor.get_transformed_position();
+                var [w, h] = this.actor.get_transformed_size();
                 if (x < ax || x >= ax + w || y < ay || y >= ay + h) {
                     clearInterval(this.onEnterEventInterval);
                     this.onEnterEventInterval = null;
@@ -1019,7 +1025,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         }
         this.isActorEntered = false;
 
-        let _to = setTimeout( () => {
+        var _to = setTimeout( () => {
             this.isActorEntered = false;
             if (_to && source_exists(_to))
                 clearTimeout(_to);
@@ -1039,7 +1045,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         if (!this.show_desklet) {
             Util.spawn(["touch", ALBUMART_ON]);
             if (!this.desklet_is_activated) {
-                let command, Button1, Button2, summary, body;
+                var command, Button1, Button2, summary, body;
                 if (!GLib.file_test(DESKLET_DIR + "/metadata.json", GLib.FileTest.EXISTS)) {
                     // The 'Album Art 3.0' desklet wasn't installed.
                     this._applet_context_menu.close();
@@ -1081,7 +1087,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         } else {
             Util.spawn(["rm", "-f", ALBUMART_ON]);
         }
-        let _to = setTimeout( () => {
+        var _to = setTimeout( () => {
             if (_to && source_exists(_to))
                 clearTimeout(_to);
             if (this.context_menu_item_configDesklet != null)
@@ -1152,16 +1158,16 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
     _on_remove_OsdWithNumber_from_extensions() {
         const TO_REMOVE = "OsdWithNumber@JosephMcc";
-        let dialog = new ModalDialog.ConfirmDialog(
+        var dialog = new ModalDialog.ConfirmDialog(
             _("Are you sure you want to remove '%s'?").format(TO_REMOVE),
             () => {
                 Extension.unloadExtension(TO_REMOVE, Extension.Type.EXTENSION, false, false);
 
-                let oldList = global.settings.get_strv(ENABLED_EXTENSIONS_KEY);
-                let newList = [];
+                var oldList = global.settings.get_strv(ENABLED_EXTENSIONS_KEY);
+                var newList = [];
 
                 for (let i = 0; i < oldList.length; i++) {
-                    let info = oldList[i];
+                    var info = oldList[i];
                     if (info != TO_REMOVE) {
                         newList.push(oldList[i]);
                     }
@@ -1175,16 +1181,16 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
     _on_remove_soundATcinnamonDOTorg_from_panels() {
         const TO_REMOVE = "sound@cinnamon.org";
-        let dialog = new ModalDialog.ConfirmDialog(
+        var dialog = new ModalDialog.ConfirmDialog(
             _("Are you sure you want to remove '%s'?").format(TO_REMOVE),
             () => {
                 Extension.unloadExtension(TO_REMOVE, Extension.Type.APPLET, false, false);
 
-                let oldList = global.settings.get_strv(ENABLED_APPLETS_KEY);
-                let newList = [];
+                var oldList = global.settings.get_strv(ENABLED_APPLETS_KEY);
+                var newList = [];
 
                 for (let i = 0; i < oldList.length; i++) {
-                    let info = oldList[i].split(":");
+                    var info = oldList[i].split(":");
                     if (info[3] != TO_REMOVE) {
                         newList.push(oldList[i]);
                     }
@@ -1199,12 +1205,12 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
     get_effects(name) {
         var commandline = null;
-        let appsys = Cinnamon.AppSystem.get_default();
+        var appsys = Cinnamon.AppSystem.get_default();
         const dirs = [];
         const iter = appsys.get_tree().get_root_directory().iter();
         const CMenu = imports.gi.CMenu;
 
-        let nextType;
+        var nextType;
         while ((nextType = iter.next()) !== CMenu.TreeItemType.INVALID) {
             if (nextType === CMenu.TreeItemType.DIRECTORY) {
                 dirs.push(iter.get_directory());
@@ -1215,7 +1221,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                     const dirId = dir.get_menu_id();
                     if (dirId === "Multimedia") {
                         const dirIter = dir.iter();
-                        let nextTypeDir;
+                        var nextTypeDir;
                         while ((nextTypeDir = dirIter.next()) !== CMenu.TreeItemType.INVALID) {
                             const entry = dirIter.get_entry();
                             if (entry == null) continue;
@@ -1237,7 +1243,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _balanceLeft() {
-        let bal = this.balance;
+        var bal = this.balance;
         this.balance = Math.max(
             0,
             bal - 0.05
@@ -1247,7 +1253,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _balanceRight() {
-        let bal = this.balance;
+        var bal = this.balance;
         this.balance = Math.min(
             1,
             bal + 0.05
@@ -1351,13 +1357,13 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     } // End of _setKeybinding
 
     _sendPlayerCommand(command) {
-        let player = this._players[this._activePlayer];
+        var player = this._players[this._activePlayer];
         if (!player || !player._mediaServerPlayer) return;
 
-        let remoteCommand = player._mediaServerPlayer[command + "Remote"];
+        var remoteCommand = player._mediaServerPlayer[command + "Remote"];
         if (!remoteCommand) return;
 
-        let sendRemoteCommand = () => {
+        var sendRemoteCommand = () => {
             try { remoteCommand.call(player._mediaServerPlayer); } catch(e) { logError(e); }
         };
 
@@ -1366,7 +1372,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             return;
         }
 
-        let socket = Gio.File.new_for_path(R30MPVSOCKET);
+        var socket = Gio.File.new_for_path(R30MPVSOCKET);
         socket.query_info_async(Gio.FILE_ATTRIBUTE_STANDARD_TYPE, Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null, (file, result) => {
             try {
                 file.query_info_finish(result);
@@ -1377,8 +1383,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                 return;
             }
 
-            let commandFile = Gio.File.new_for_path(RUNTIME_DIR + "/R30" + command);
-            let bytes = new GLib.Bytes(new TextEncoder().encode(""));
+            var commandFile = Gio.File.new_for_path(RUNTIME_DIR + "/R30" + command);
+            var bytes = new GLib.Bytes(new TextEncoder().encode(""));
             commandFile.replace_contents_bytes_async(bytes, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null, (file, result) => {
                 try {
                     file.replace_contents_finish(result);
@@ -1474,8 +1480,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             if (this.mute_in_switch)
                 this.mute_in_switch.actor.show();
             else if (this._recordingAppsNum === 0)
-            if (this.mute_in_switch)
-                this.mute_in_switch.actor.hide();
+                if (this.mute_in_switch)
+                    this.mute_in_switch.actor.hide();
 
         this._changeActivePlayer(this._activePlayer);
         this.setIcon();
@@ -1483,10 +1489,10 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
     on_applet_added_to_panel() {
         this.on_LabelFontSize_changed();
-        let _playerctl = this._playerctl;
-        let _imagemagick = this._imagemagick;
-        let _cava = this._cava;
-        let _to = setTimeout(() => {
+        var _playerctl = this._playerctl;
+        var _imagemagick = this._imagemagick;
+        var _cava = this._cava;
+        var _to = setTimeout(() => {
                 if (_to && source_exists(_to))
                     clearTimeout(_to);
                 this.themeNode = null;
@@ -1505,11 +1511,11 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                     this.players_without_seek_support = [];
                 }
 
-                let color = this.color0_100;
+                var color = this.color0_100;
                 try {
-                    if (this.themeNode == null && this.actor._get_stage() != null && this.actor.get_theme_node) {
+                    if (this.themeNode == null && this.actor.get_stage() != null && this.actor.get_theme_node != null) {
                         this.themeNode = this.actor.get_theme_node();
-                        let defaultColor = this.themeNode.get_foreground_color();
+                        var defaultColor = this.themeNode.get_foreground_color();
                         color = "rgba(" + defaultColor.red + "," + defaultColor.green + "," + defaultColor.blue + "," + defaultColor.alpha + ")";
                     }
                 } catch(e) {
@@ -1552,7 +1558,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             2100
         );
 
-        let _to2 = setTimeout(() => {
+        var _to2 = setTimeout(() => {
                 if (_to2 && source_exists(_to2))
                     clearTimeout(_to2);
                 this.startingUp = false;
@@ -1560,6 +1566,10 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             (this.actor.get_stage() != null) ? 2100 : 20000
         );
     }
+
+    //~ on_applet_reloaded(deleteConfig) {
+        //~ this.on_settings_changed();
+    //~ }
 
     on_applet_removed_from_panel(deleteConfig) {
         this.unmonitor_icon_dir();
@@ -1576,7 +1586,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             };
         }
 
-        let old_volume = this.volume;
+        var old_volume = this.volume;
         if (this.muteSoundOnClosing && this._output && !this._output.is_muted) {
             this.old_volume = this.volume;
             this._toggle_out_mute();
@@ -1655,7 +1665,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     on_applet_clicked(event) {
         this._openMenu();
         if (!this.menu.isOpen) return;
-        let kplo = this.settings.getValue("keepPlayerListOpen");
+        var kplo = this.settings.getValue("keepPlayerListOpen");
         if (this._chooseActivePlayerItem != null && !this._chooseActivePlayerItemActorIsHidden && this.settings.getValue("keepChoosePlayerOpen"))
             this._chooseActivePlayerItem.menu.open();
         if (this._launchPlayerItem != null && !this._launchPlayerItemActorIsHidden && kplo)
@@ -1664,7 +1674,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this._remove_OsdWithNumberATJosephMcc_button.actor.show();
         else
             this._remove_OsdWithNumberATJosephMcc_button.actor.hide();
-        this._balanceSection._onValueInit();
+        if (this.showBalanceBar)
+            this._balanceSection._onValueInit();
         this._setMenuWidth();
     }
 
@@ -1681,10 +1692,10 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         // logDebug("_toggle_out_mute()");
         if (!this._output || this.actor.get_stage() == null)
             return;
-        let iconName = "audio-volume-";
-        let icon, volume;
-        let _bar_level, _volume_str;
-        let _maxLevel = Math.round(this._volumeMax / this._volumeNorm * 100) / 100;
+        var iconName = "audio-volume-";
+        var icon, volume;
+        var _bar_level, _volume_str;
+        var _maxLevel = Math.round(this._volumeMax / this._volumeNorm * 100) / 100;
         if (this._output && this._output.is_muted) {
             this._output.change_is_muted(false);
             if (this.mute_out_switch)
@@ -1776,20 +1787,20 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             return;
         }
 
-        let newStatus = !this._input.is_muted;
+        var newStatus = !this._input.is_muted;
         this._input.change_is_muted(newStatus);
         if (this.mute_in_switch) this.mute_in_switch.setToggleState(newStatus);
         this._volumeChange(null);
     }
 
     _onScrollEvent(actor, event) {
-        let _event = event;
-        let _event_type = _event.type();
+        var _event = event;
+        var _event_type = _event.type();
         var touchpad_used = false;
-        let device = event.get_source_device();
+        var device = event.get_source_device();
         if (device) {
-            let deviceType = device.get_device_type();
-            let deviceName = device.get_device_name().toLowerCase();
+            var deviceType = device.get_device_type();
+            var deviceName = device.get_device_name().toLowerCase();
 
             // Vérifier s'il s'agit d'un pavé tactile
             if (deviceType === Clutter.InputDeviceType.TOUCHPAD_DEVICE ||
@@ -1798,14 +1809,14 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                 touchpad_used = true;
             }
         }
-        let modifiers = Cinnamon.get_event_state(event);
-        let shiftPressed = (modifiers & Clutter.ModifierType.SHIFT_MASK);
-        let ctrlPressed = (modifiers & Clutter.ModifierType.CONTROL_MASK);
+        var modifiers = Cinnamon.get_event_state(event);
+        var shiftPressed = (modifiers & Clutter.ModifierType.SHIFT_MASK);
+        var ctrlPressed = (modifiers & Clutter.ModifierType.CONTROL_MASK);
         if (ctrlPressed || shiftPressed) {
             this._inputVolumeSection._onScrollEvent(this._inputVolumeSection.actor, _event);
             return
         }
-        let direction = event.get_scroll_direction();
+        var direction = event.get_scroll_direction();
         var reverseScrolling = touchpad_used ? this.reverseScrollingTouchpad : this.reverseScrolling;
         if (reverseScrolling) {
             if (direction == Clutter.ScrollDirection.DOWN)
@@ -1828,15 +1839,15 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this.volumeSoundEnabled = SYSTEM_SOUND_SETTINGS.get_boolean(VOLUME_SOUND_ENABLED_KEY);
             this.volumeSoundFile = SYSTEM_SOUND_SETTINGS.get_string(VOLUME_SOUND_FILE_KEY);
         }
-        let currentVolume = this._output.volume;
-        let volumeChange = (direction === null) ? true : false;
-        let player = this._players[this._activePlayer];
+        var currentVolume = this._output.volume;
+        var volumeChange = (direction === null) ? true : false;
+        var player = this._players[this._activePlayer];
 
 
 
         if (direction !== null) {
             if (direction == Clutter.ScrollDirection.DOWN) {
-                let prev_muted = this._output.is_muted;
+                var prev_muted = this._output.is_muted;
                 this._output.volume = Math.max(0, currentVolume - this._volumeNorm * this.VOLUME_ADJUSTMENT_STEP);
                 if (this._output.volume < 1) {
                     this._output.volume = 0;
@@ -1889,8 +1900,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this._output.push_volume();
             this._notifyVolumeChange(this._output);
             this.setAppletTooltip();
-            let volume = parseInt(this.volume.slice(0, -1));
-            let icon_name = "audio-volume";
+            var volume = parseInt(this.volume.slice(0, -1));
+            var icon_name = "audio-volume";
             if (volume > 100) icon_name += "-overamplified";
             else if (volume < 1) {
                 icon_name += "-muted";
@@ -1909,16 +1920,16 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                 icon_name += "-with-mic-enabled";
             icon_name += "-symbolic";
             this._outputIcon = icon_name;
-            let icon = Gio.Icon.new_for_string(icon_name);
+            var icon = Gio.Icon.new_for_string(icon_name);
             if (! this.keepAlbumArtIcon) // Is it enough????
                 this.set_applet_icon_symbolic_name(icon_name);
-            let _bar_level = null;
-            let _volume_str = "";
+            var _bar_level = null;
+            var _volume_str = "";
             if (this.showVolumeValue === true)
                 _volume_str = "" + volume + this.PERCENT_CHAR;
             if (this.showBarLevel === true)
                 _bar_level = volume;
-            let _maxLevel = Math.round(this._volumeMax / this._volumeNorm * 100) / 100;
+            var _maxLevel = Math.round(this._volumeMax / this._volumeNorm * 100) / 100;
             if (this.showOSD && !this.is_fullscreen() && (this.showOSDonStartup || volume != parseInt(this.old_volume.slice(0, -1)))) {
                 try {
                     if (IS_OSD150_ENABLED())
@@ -1937,12 +1948,12 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                     clearTimeout(intervalId);
                 this.allowChangeArt = true;
                 if (this.playerControl && this._activePlayer && this._players)  {
-                    let dir = Gio.file_new_for_path(ALBUMART_PICS_DIR);
-                    let dir_children = dir.enumerate_children("standard::name,standard::type,standard::icon,time::modified", Gio.FileQueryInfoFlags.NONE, null);
-                    let file = dir_children.next_file(null);
-                    let dir2 = Gio.file_new_for_path(ARTDIR);
-                    let dir2_children = dir2.enumerate_children("standard::name,standard::type,standard::icon,time::modified", Gio.FileQueryInfoFlags.NONE, null);
-                    let file2 = dir2_children.next_file(null);
+                    var dir = Gio.file_new_for_path(ALBUMART_PICS_DIR);
+                    var dir_children = dir.enumerate_children("standard::name,standard::type,standard::icon,time::modified", Gio.FileQueryInfoFlags.NONE, null);
+                    var file = dir_children.next_file(null);
+                    var dir2 = Gio.file_new_for_path(ARTDIR);
+                    var dir2_children = dir2.enumerate_children("standard::name,standard::type,standard::icon,time::modified", Gio.FileQueryInfoFlags.NONE, null);
+                    var file2 = dir2_children.next_file(null);
                     if (file != null) {
                         this.setAppletTextIcon(this._players[this._activePlayer], ALBUMART_PICS_DIR + "/" + file.get_name());
                     } else if (file2 != null) {
@@ -1963,10 +1974,10 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _onButtonPressEvent(actor, event) {
-        let buttonId = event.get_button();
-        let modifiers = Cinnamon.get_event_state(event);
-        let shiftPressed = (modifiers & Clutter.ModifierType.SHIFT_MASK);
-        let ctrlPressed = (modifiers & Clutter.ModifierType.CONTROL_MASK);
+        var buttonId = event.get_button();
+        var modifiers = Cinnamon.get_event_state(event);
+        var shiftPressed = (modifiers & Clutter.ModifierType.SHIFT_MASK);
+        var ctrlPressed = (modifiers & Clutter.ModifierType.CONTROL_MASK);
 
         // mute or play / pause players on middle click
         if (buttonId === 2) {
@@ -2004,7 +2015,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _onKeyPressEvent(actor, event) {
-        let key = event.get_key_symbol();
+        var key = event.get_key_symbol();
         if (key == Clutter.KEY_Right ||
             key == Clutter.KEY_Left ||
             key == Clutter.KEY_AudioRaiseVolume ||
@@ -2088,9 +2099,9 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     set_applet_icon_path(icon_path) {
         //~ this._ensureIcon();
         try {
-            //~ let icon_path2 = icon_path.replace("AlbumArt/song-art", "sound150/icons");
-            let icon_path2 = icon_path.replace("AlbumArt/song-art", "sound150/arts");
-            let file;
+            //~ var icon_path2 = icon_path.replace("AlbumArt/song-art", "sound150/icons");
+            var icon_path2 = icon_path.replace("AlbumArt/song-art", "sound150/arts");
+            var file;
             if (GLib.file_test(icon_path2, GLib.FileTest.EXISTS))
                 file = Gio.file_new_for_path(icon_path2);
             else
@@ -2107,9 +2118,9 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     is_empty(path) {
-        let dir = Gio.file_new_for_path(path);
-        let children = dir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
-        let file = children.next_file(null);
+        var dir = Gio.file_new_for_path(path);
+        var children = dir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
+        var file = children.next_file(null);
         children.close(null);
         return (file == null);
     }
@@ -2135,10 +2146,10 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             return
         }
 
-        let subProcess = Util.spawnCommandLineAsyncIO("/usr/bin/env bash -c %s/get_album_art.sh".format(PATH2SCRIPTS), (stdout, stderr, exitCode) => {
+        var subProcess = Util.spawnCommandLineAsyncIO("/usr/bin/env bash -c %s/get_album_art.sh".format(PATH2SCRIPTS), (stdout, stderr, exitCode) => {
             if (exitCode === 0) {
                 this._trackCoverFile = "file://" + stdout;
-                let cover_path = decodeURIComponent(this._trackCoverFile);
+                var cover_path = decodeURIComponent(this._trackCoverFile);
                 cover_path = cover_path.replace("file://", "");
                 const file = Gio.File.new_for_path(cover_path);
                 try {
@@ -2238,20 +2249,23 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     setAppletText(player) {
-        //~ logDebug("setAppletText()");
+        //~ if (player)
+            //~ logDebug("setAppletText(player):" + "\n_playerStatus: " + player._playerStatus);
         this.title_text = "";
-        if (this.isHorizontal && this.showtrack && player && player._playerStatus != "Stopped") {
-            let _playerArtist = _("Unknown Artist");
+        if (this.isHorizontal && this.showtrack && player && player._playerStatus && player._playerStatus != "Stopped") {
+            var _playerName = "";
+            if (player._name && this.showplayername) _playerName = player._name + ' - ';
+            var _playerArtist = _("Unknown Artist");
             if (player._artist) _playerArtist = player._artist;
-            let _playerTitle = _("Unknown Title");
+            var _playerTitle = _("Unknown Title");
             if (player._title) _playerTitle = player._title;
             if (_playerArtist == _("Unknown Artist")) {
                 this.title_text = this._truncate(_playerTitle);
             } else {
                 if (this._panelHeight >= 40 && !this.singleline)
-                    this.title_text = this._truncate(_playerArtist) + "\n" + this._truncate(_playerTitle);
+                    this.title_text = this._truncate(_playerName + _playerArtist) + "\n" + this._truncate(_playerTitle);
                 else
-                    this.title_text = this._truncate(_playerTitle + ' - ' + _playerArtist);
+                    this.title_text = this._truncate(_playerName + _playerTitle + ' - ' + _playerArtist);
             }
         }
         if (this.title_text_old != this.title_text) {
@@ -2287,14 +2301,14 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                 tooltips.push(this.player._name + " - " + _(this.player._playerStatus));
             }
 
-            let _title = this.player._title.replace(/\&/g, "&amp;").replace(/\"/g, "");
+            var _title = this.player._title.replace(/\&/g, "&amp;").replace(/\"/g, "");
             this.tooltipForAdvDetectionOLD = this.tooltipForAdvDetection;
             this.tooltipForAdvDetection = this._clean_str(_title);
             if (this.adv_avoid && this.adv_list.length > 0) {
                 // Manage advertising:
                 var advList = [];
                 for (let a of this.adv_list) {
-                    let adv = a["adv"]
+                    var adv = a["adv"]
                     if (adv.length > 0)
                         advList.push(adv);
                 }
@@ -2366,7 +2380,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
     _clean_str(str) {
         //log("_clean_str");
-        let ret = str.replace(/\\'/gi, "'");
+        var ret = str.replace(/\\'/gi, "'");
         ret = ret.replace(/\\"/gi, '"');
 
         // Support &amp;, &quot;, &apos;, &lt; and &gt;, escape all other
@@ -2403,7 +2417,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         if (!this.playerControl || this._ignorePlayerName(busName)) return;
 
         if (this._players[owner]) {
-            let prevName = this._players[owner]._busName;
+            var prevName = this._players[owner]._busName;
             // HAVE: ADDING: ACTION:
             // master master reject, cannot happen
             // master instance upgrade to instance
@@ -2414,12 +2428,12 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             else
                 return;
         } else if (owner) {
-            let player = new Player(this, busName, owner);
+            var player = new Player(this, busName, owner);
 
             // Add the player to the list of active players in GUI.
             // We don't have the org.mpris.MediaPlayer2 interface set up at this point,
             // add the player's busName as a placeholder until we can get its Identity.
-            let item = new PopupMenu.PopupMenuItem(busName);
+            var item = new PopupMenu.PopupMenuItem(busName);
             item.activate = () => this._switchPlayer(player._owner);
             if (this._chooseActivePlayerItem)
                 this._chooseActivePlayerItem.menu.addMenuItem(item);
@@ -2453,9 +2467,9 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         if (this._playerItems.length <= 1 || !this._activePlayer) return;
 
         for (let i = 0, l = this._playerItems.length; i < l; ++i) {
-            let playerItem = this._playerItems[i];
+            var playerItem = this._playerItems[i];
             if (playerItem.player._owner === this._activePlayer) {
-                let selected = (i + 1) % l;
+                var selected = (i + 1) % l;
                 this._switchPlayer(this._playerItems[selected].player._owner);
                 return
             }
@@ -2465,7 +2479,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     _removePlayerItem(owner) {
         // Remove the player from the player switching list
         for (let i = 0, l = this._playerItems.length; i < l; ++i) {
-            let playerItem = this._playerItems[i];
+            var playerItem = this._playerItems[i];
             if (playerItem.player._owner === owner) {
                 try { playerItem.item.destroy() } catch(e) {};
                 this._playerItems.splice(i, 1);
@@ -2528,16 +2542,19 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
     _showFixedElements() {
         // The launch player list
-        this.menu.addMenuItem(this._launchPlayerItem);
+        var position = 1;
+        this.menu.addMenuItem(this._launchPlayerItem, position);
         this._updateLaunchPlayer();
 
         // The list to use when switching between active players
-        this.menu.addMenuItem(this._chooseActivePlayerItem);
+        position += 1;
+        this.menu.addMenuItem(this._chooseActivePlayerItem, position);
         this._chooseActivePlayerItem.actor.hide();
         this._chooseActivePlayerItemActorIsHidden = true;
 
         // between these two separators will be the player MenuSection (position 3)
-        this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        position += 1;
+        this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem(), position);
         this._outputVolumeSection = new VolumeSlider(this, null, _("Volume"), null);
         this._outputVolumeSection.connect("values-changed", (...args) => this._outputValuesChanged(...args));
 
@@ -2545,25 +2562,39 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this._appVolumeSection.actor.show();
         this._outputApplicationsMenu.actor.show();
         this._outputApplicationsMenu.menu.open();
-        this.menu.addMenuItem(this._appVolumeSection);
+        position += 1;
+        this.menu.addMenuItem(this._appVolumeSection, position);
 
-        this.menu.addMenuItem(this._outputVolumeSection);
-        this.menu.addMenuItem(this._inputVolumeSection);
+        position += 1;
+        this.menu.addMenuItem(this._outputVolumeSection, position);
+        position += 1;
+        this.menu.addMenuItem(this._inputVolumeSection, position);
 
-        this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        //~ this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        this._balanceSection = new BalanceSlider(this);
-        this.menu.addMenuItem(this._balanceSection);
+        position += 1;
+        if (this.showBalanceBar) {
+            if (this._balanceSection == null) {
+                this._balanceSection = new BalanceSlider(this);
+                this.menu.addMenuItem(this._balanceSection, position);
+                position += 1;
+            }
+            this._balanceSection.actor.show();
+        } else if (this._balanceSection != null) {
+            this._balanceSection.actor.hide()
+        }
 
-        this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-
-        this.menu.addSettingsAction(_("Sound Settings"), "sound");
+        if (!this.soundSettingsAlreadyInMenu) {
+            this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+            this.menu.addSettingsAction(_("Sound Settings"), "sound");
+            this.soundSettingsAlreadyInMenu = true;
+        }
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         // button "remove_soundATcinnamonDOTorg"
         if (this.soundATcinnamonDOTorg_is_loaded) {
-            let _remove_soundATcinnamonDOTorg_button = new PopupMenu.PopupIconMenuItem(_("Remove sound applet"), "edit-delete", St.IconType.SYMBOLIC);
+            var _remove_soundATcinnamonDOTorg_button = new PopupMenu.PopupIconMenuItem(_("Remove sound applet"), "edit-delete", St.IconType.SYMBOLIC);
             _remove_soundATcinnamonDOTorg_button.connect("activate", (event) => {
                 this._on_remove_soundATcinnamonDOTorg_from_panels()
             });
@@ -2582,20 +2613,20 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this._remove_OsdWithNumberATJosephMcc_button.actor.hide();
 
         //button Install playerctl (when it isn't installed)
-        let _to = setTimeout( () => {
+        var _to = setTimeout( () => {
             clearTimeout(_to);
             if (this.playerControl && !this._playerctl && !this.doNotUsePlayerctld) {
-                let _install_playerctl_button = this.menu.addAction(_("Install playerctl"), () => {
+                var _install_playerctl_button = this.menu.addAction(_("Install playerctl"), () => {
                     Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_playerctl.sh'".format(PATH2SCRIPTS));
                 });
             }
             if (!this._imagemagick) {
-                let _install_imagemagick_button = this.menu.addAction(_("Install imagemagick"), () => {
+                var _install_imagemagick_button = this.menu.addAction(_("Install imagemagick"), () => {
                     Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_imagemagick.sh'".format(PATH2SCRIPTS));
                 });
             }
             if (!this._cava) {
-                let _install_cava_button = this.menu.addAction(_("Install cava"), () => {
+                var _install_cava_button = this.menu.addAction(_("Install cava"), () => {
                     Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_cava.sh'".format(PATH2SCRIPTS));
                 });
             }
@@ -2603,12 +2634,12 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _updateLaunchPlayer() {
-        let availablePlayers = [];
+        var availablePlayers = [];
 
-        let appsys = Cinnamon.AppSystem.get_default();
+        var appsys = Cinnamon.AppSystem.get_default();
         //_knownPlayers is an array containing the paths of desktop files
         for (let i = 0, l = this._knownPlayers.length; i < l; ++i) {
-            let app = appsys.lookup_app(this._knownPlayers[i] + ".desktop");
+            var app = appsys.lookup_app(this._knownPlayers[i] + ".desktop");
             if (app)
                 availablePlayers.push(app);
         }
@@ -2617,8 +2648,8 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
         if (availablePlayers.length > 0) {
             for (var p = 0; p < availablePlayers.length; p++) {
-                let playerApp = availablePlayers[p];
-                let menuItem = new MediaPlayerLauncher(playerApp, this._launchPlayerItem.menu);
+                var playerApp = availablePlayers[p];
+                var menuItem = new MediaPlayerLauncher(playerApp, this._launchPlayerItem.menu);
                 this._launchPlayerItem.menu.addMenuItem(menuItem);
             }
         }
@@ -2630,7 +2661,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _updatePlayerMenuItems() {
-        let names = [];
+        var names = [];
 
         if (this.playerControl && this._activePlayer) {
             this._launchPlayerItem.actor.show();
@@ -2640,7 +2671,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
             // Show a dot on the active player in the switching menu
             for (let i = 0, l = this._playerItems.length; i < l; ++i) {
-                let playerItem = this._playerItems[i];
+                var playerItem = this._playerItems[i];
 
                 if (!this.avoidTwice || (this.avoidTwice && names.indexOf(playerItem.player._name) < 0)) {
                     playerItem.item.setLabel(playerItem.player._name);
@@ -2675,7 +2706,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
         this._activePlayer = player;
         if (this.playerControl && this._activePlayer != null) {
-            let menuItem = this._players[player];
+            var menuItem = this._players[player];
             this.menu.addMenuItem(menuItem, 2);
             this._icon_path = menuItem._cover_path || null;
         } else {
@@ -2687,7 +2718,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
     _notifyVolumeChange(stream) {
         if (this.volumeSoundEnabled) {
-            let volume;
+            var volume;
             if (typeof(this.volume) == "string") {
                 if (this.volume.endsWith("%"))
                     volume = parseInt(this.volume.slice(0, -1));
@@ -2713,21 +2744,21 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _theme_set() {
-        logDebug("_theme_set()");
-        let color = this.color0_100;
+        //~ logDebug("_theme_set()");
+        var color = this.color0_100;
         try {
-            if (!this.themeNode && this.actor._get_stage() != null && this.actor.get_theme_node) {
-                logDebug("this.themeNode was not defined.");
+            if (!this.themeNode && this.actor.get_stage() != null && this.actor.get_theme_node != null) {
+                //~ logDebug("this.themeNode was not defined.");
                 this.themeNode = this.actor.get_theme_node();
-                let defaultColor = this.themeNode.get_foreground_color();
-                logDebug("defaultColor: "+defaultColor.to_string());
+                var defaultColor = this.themeNode.get_foreground_color();
+                //~ logDebug("defaultColor: "+defaultColor.to_string());
                 color = defaultColor.to_string();
             }
         } catch(e) {
             color = this.color0_100;
         }
         this.color0_100 = color;
-        let _style = `color: ${color};`;
+        var _style = `color: ${color};`;
         //~ logDebug("_style: "+_style);
 
         //~ this.actor.style = _style;
@@ -2743,13 +2774,13 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         this.volume = percentage;
         this.setAppletTooltip();
 
-        let color = this.color0_100;
-        let changeColor = false;
+        var color = this.color0_100;
+        var changeColor = false;
 
         try {
-            if (!this.themeNode && this.actor._get_stage() != null && this.actor.get_theme_node) {
+            if (!this.themeNode && this.actor.get_stage() != null && this.actor.get_theme_node != null) {
                 this.themeNode = this.actor.get_theme_node();
-                let defaultColor = this.themeNode.get_foreground_color();
+                var defaultColor = this.themeNode.get_foreground_color();
                 color = "rgba(" + defaultColor.red + "," + defaultColor.green + "," + defaultColor.blue + "," + defaultColor.alpha + ")";
             }
         } catch(e) {
@@ -2760,7 +2791,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         changeColor = true;
 
         if (this.adaptColor) {
-            let pc = Math.round(percentage.split("%")[0]);
+            var pc = Math.round(percentage.split("%")[0]);
             if (pc > 130) {
                 color = this.color131_150; //Default is "red";
                 changeColor = true;
@@ -2775,7 +2806,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                 changeColor = true;
             }
         }
-        let _style = `color: ${color};`;
+        var _style = `color: ${color};`;
         if (color == this.color0_100)
             _style = null;
 
@@ -2852,7 +2883,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _onDeviceAdded(control, id, type) {
-        let device = this._control["lookup_" + type + "_id"](id);
+        var device = this._control["lookup_" + type + "_id"](id);
         //~ logDebug("_onDeviceAdded: " + device.description);
         var isUnwanted = false;
         var ignoredDevices;
@@ -2867,14 +2898,14 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
                 break;
             }
         }
-        let item = new PopupMenu.PopupMenuItem(device.description);
+        var item = new PopupMenu.PopupMenuItem(device.description);
         item.activate = () => this._control["change_" + type](device);
 
-        let bin = new St.Bin({
+        var bin = new St.Bin({
             x_align: St.Align.END,
             style_class: "popup-inactive-menu-item"
         });
-        let label = new St.Label({
+        var label = new St.Label({
             text: device.origin
         });
         bin.add_actor(label);
@@ -2888,7 +2919,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             logError("Unable to add actor bin to item!: " + e)
         }
 
-        let selectItem = this["_select" + type[0].toUpperCase() + type.slice(1) + "DeviceItem"];
+        var selectItem = this["_select" + type[0].toUpperCase() + type.slice(1) + "DeviceItem"];
         selectItem.menu.addMenuItem(item);
         // show the menu if we have more than two devices
         if (selectItem.menu.numMenuItems >= 1)
@@ -2906,13 +2937,13 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     _onDeviceRemoved(control, id, type) {
         for (let i = 0, l = this._devices.length; i < l; ++i) {
             if (this._devices[i].type === type && this._devices[i].id === id) {
-                let device = this._devices[i];
+                var device = this._devices[i];
                 if (device.item) {
                     try { device.item.destroy() } catch(e) {}
                 }
 
                 // hide submenu if showing them is unnecessary
-                let selectItem = this["_select" + type[0].toUpperCase() + type.slice(1) + "DeviceItem"];
+                var selectItem = this["_select" + type[0].toUpperCase() + type.slice(1) + "DeviceItem"];
                 if (selectItem.menu.numMenuItems < 1)
                     selectItem.actor.hide();
 
@@ -2932,9 +2963,9 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _onStreamAdded(control, id) {
-        let stream = this._control.lookup_stream_id(id);
-        let appId = stream.application_id;
-        let name = stream.name;
+        var stream = this._control.lookup_stream_id(id);
+        var appId = stream.application_id;
+        var name = stream.name;
 
         var unwanted = [];
         for (let u of this.appsNotToDisplay) {
@@ -2960,7 +2991,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
         if (stream instanceof Cvc.MixerSinkInput) {
             // for sink inputs, add a menuitem to the application submenu
-            let item = new StreamMenuSection(this, stream);
+            var item = new StreamMenuSection(this, stream);
             this._outputApplicationsMenu.menu.addMenuItem(item);
             this._appVolumeSection.actor.show();
             this._outputApplicationsMenu.actor.show();
@@ -2987,7 +3018,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     _onStreamRemoved(control, id) {
         for (let i = 0, l = this._streams.length; i < l; ++i) {
             if (this._streams[i].id === id) {
-                let stream = this._streams[i];
+                var stream = this._streams[i];
                 if (stream.item) {
                     try { stream.item.destroy() } catch(e) {}
                 }
@@ -3024,7 +3055,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
 
     _removeAllStreams() {
         for (let i = 0, l = this._streams.length; i < l; ++i) {
-            let stream = this._streams[i];
+            var stream = this._streams[i];
             if (! stream) continue;
             if (stream.item) {
                 try { stream.item.destroy() } catch(e) {}
@@ -3093,10 +3124,10 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             this.volume !== this.old_volume
         ) {
                 this.old_volume = this.volume;
-                let iconName = "audio-volume-";
-                let icon, volume;
-                let _bar_level, _volume_str;
-                let _maxLevel = Math.round(this._volumeMax / this._volumeNorm * 100) / 100;
+                var iconName = "audio-volume-";
+                var icon, volume;
+                var _bar_level, _volume_str;
+                var _maxLevel = Math.round(this._volumeMax / this._volumeNorm * 100) / 100;
                 volume = Math.round(this._output.volume / this._volumeNorm * 100);
                 if (volume < 1)
                     iconName += "muted";
@@ -3131,7 +3162,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
             //~ logDebug("this.old_volume: " + this.old_volume);
         }
         this.alreadyCalledBysetAppletTooltip = comesFrom == "setAppletTooltip()";
-        let label = "";
+        var label = "";
         if (this.showVolumeLevelNearIcon) {
             label = "" + this.volume;
             if (this._seeker && this._seeker.status == "Paused") label = "⏸ " + this.volume;
@@ -3209,7 +3240,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
         var enabledExtensions = global.settings.get_strv(ENABLED_EXTENSIONS_KEY);
         var extensionEEKline = "";
         for (let i = 0; i < enabledExtensions.length; i++) {
-            let name = enabledExtensions[i];
+            var name = enabledExtensions[i];
             if (name == EXTENSION_UUID) {
                 extensionEEKline = "" + enabledExtensions[i];
                 break;
@@ -3228,10 +3259,10 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _is_desklet_activated() {
-        let enabledDesklets = global.settings.get_strv(ENABLED_DESKLETS_KEY);
+        var enabledDesklets = global.settings.get_strv(ENABLED_DESKLETS_KEY);
         var ret = false;
         for (let i = 0; i < enabledDesklets.length; i++) {
-            let name = enabledDesklets[i].split(":")[0];
+            var name = enabledDesklets[i].split(":")[0];
             if (name == DESKLET_UUID) {
                 ret = true;
                 break;
@@ -3282,7 +3313,7 @@ var Sound150Applet = class Sound150Applet extends Applet.TextIconApplet {
     }
 
     get OsdWithNumberATJosephMcc_is_loaded_internal() {
-        let enabledExtensions = global.settings.get_strv(ENABLED_EXTENSIONS_KEY);
+        var enabledExtensions = global.settings.get_strv(ENABLED_EXTENSIONS_KEY);
         var _OsdWithNumberATJosephMcc_is_loaded = false;
         for (let extData of enabledExtensions) {
             if (extData === "OsdWithNumber@JosephMcc") {

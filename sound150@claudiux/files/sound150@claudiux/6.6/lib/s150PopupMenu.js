@@ -19,7 +19,7 @@ const HOME_DIR = GLib.get_home_dir();
 const APPLET_DIR = HOME_DIR + "/.local/share/cinnamon/applets/" + UUID;
 const PATH2SCRIPTS = APPLET_DIR + "/scripts";
 
-let HtmlEncodeDecode = _require("./lib/htmlEncodeDecode");
+var HtmlEncodeDecode = _require("./lib/htmlEncodeDecode");
 
 const XDG_RUNTIME_DIR = GLib.getenv("XDG_RUNTIME_DIR");
 const TMP_ALBUMART_DIR = XDG_RUNTIME_DIR + "/AlbumArt";
@@ -61,7 +61,7 @@ const MEDIA_PLAYER_2_PLAYER_NAME = "org.mpris.MediaPlayer2.Player";
 const RUNTIME_DIR = GLib.get_user_runtime_dir();
 const R30MPVSOCKET = RUNTIME_DIR + "/mpvradiosocket";
 
-const COVERBOX_LAYOUT_MANAGER = new Clutter.BinLayout({
+var COVERBOX_LAYOUT_MANAGER = new Clutter.BinLayout({
     x_align: Clutter.BinAlignment.FILL,
     y_align: Clutter.BinAlignment.END
 });
@@ -78,7 +78,7 @@ function kill_playerctld() {
 // Text wrapper
 const formatTextWrap = (text, maxLineLength) => {
     const words = text.replace(/[\r\n]+/g, " ").split(" ");
-    let lineLength = 0;
+    var lineLength = 0;
 
     // use functional reduce, instead of for loop
     return words.reduce((result, word) => {
@@ -104,7 +104,7 @@ function randomIntegerInInterval(min, max) {
 Gettext.bindtextdomain(UUID, HOME_DIR + "/.local/share/locale");
 Gettext.bindtextdomain("cinnamon", "/usr/share/locale");
 function _(str) {
-    let customTrans = Gettext.dgettext(UUID, str);
+    var customTrans = Gettext.dgettext(UUID, str);
     if (customTrans.length > 0 && customTrans !== str)
         return customTrans;
     customTrans = Gettext.dgettext("cinnamon", str);
@@ -119,8 +119,8 @@ var StreamMenuSection = class StreamMenuSection extends PopupMenu.PopupMenuSecti
     constructor(applet, stream) {
         super();
 
-        let iconName = stream.icon_name;
-        let name = stream.name;
+        var iconName = stream.icon_name;
+        var name = stream.name;
 
         // capitalize the stream name
         if (name.length > 2) {
@@ -177,7 +177,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         this._oldTitle = "";
         this._title = "";
 
-        let asyncReadyCb = (proxy, error, property) => {
+        var asyncReadyCb = (proxy, error, property) => {
             if (error)
                 global.logError(error);
             else {
@@ -207,11 +207,11 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         if (this._mediaServer.Identity) {
             this._name = this._mediaServer.Identity;
         } else {
-            let displayName = this._busName.replace("org.mpris.MediaPlayer2.", "");
+            var displayName = this._busName.replace("org.mpris.MediaPlayer2.", "");
             this._name = displayName.capitalize();
         }
 
-        let mainBox = new PopupMenu.PopupMenuSection();
+        var mainBox = new PopupMenu.PopupMenuSection();
 
         this.vertBox = new St.BoxLayout({
             style_class: "sound-player",
@@ -285,8 +285,8 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
             important: true,
             vertical: true
         });
-        let artistInfo = new St.BoxLayout();
-        let artistIcon = new St.Icon({
+        var artistInfo = new St.BoxLayout();
+        var artistIcon = new St.Icon({
             icon_type: St.IconType.SYMBOLIC,
             icon_name: "system-users",
             style_class: "popup-menu-icon"
@@ -311,8 +311,8 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         }
         artistInfo.add_actor(artistIcon);
         artistInfo.add_actor(this.artistLabel);
-        let titleInfo = new St.BoxLayout();
-        let titleIcon = new St.Icon({
+        var titleInfo = new St.BoxLayout();
+        var titleIcon = new St.Icon({
             icon_type: St.IconType.SYMBOLIC,
             icon_name: "audio-x-generic",
             style_class: "popup-menu-icon"
@@ -344,13 +344,13 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
 
         // If the actor is on stage, we set the layout manager
         // else we're waiting about 500 ms to retry.
-        if (this.actor && this.coverBox && this.actor.get_stage() != null) {
+        if (this.actor && this.coverBox && this._applet.actor.get_stage() != null) {
             this.coverBox.set_layout_manager(COVERBOX_LAYOUT_MANAGER);
         } else {
-            let _to = setTimeout(() => {
+            var _to = setTimeout(() => {
                 if (_to) {
                     clearTimeout(_to);
-                    if (this.actor && this.coverBox && this.actor.get_stage() != null) {
+                    if (this.actor && this.coverBox && this._applet.actor.get_stage() != null) {
                         this.coverBox.set_layout_manager(COVERBOX_LAYOUT_MANAGER);
                     }
                 }
@@ -365,7 +365,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         }
 
         // Playback controls
-        let trackControls = new St.Bin({
+        var trackControls = new St.Bin({
             x_align: St.Align.MIDDLE
         });
         this._prevButton = new ControlButton("media-skip-backward",
@@ -483,7 +483,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         if (!fallback) {
             if (!this._mediaServerPlayer) return;
 
-            let remoteCommand = this._mediaServerPlayer[command + "Remote"];
+            var remoteCommand = this._mediaServerPlayer[command + "Remote"];
             if (!remoteCommand) return;
 
             fallback = () => remoteCommand.call(this._mediaServerPlayer);
@@ -494,7 +494,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
             return;
         }
 
-        let socket = Gio.File.new_for_path(R30MPVSOCKET);
+        var socket = Gio.File.new_for_path(R30MPVSOCKET);
         socket.query_info_async(Gio.FILE_ATTRIBUTE_STANDARD_TYPE, Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null, (file, result) => {
             try {
                 file.query_info_finish(result);
@@ -505,8 +505,8 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
                 return;
             }
 
-            let commandFile = Gio.File.new_for_path(RUNTIME_DIR + "/R30" + command);
-            let bytes = new GLib.Bytes(new TextEncoder().encode(""));
+            var commandFile = Gio.File.new_for_path(RUNTIME_DIR + "/R30" + command);
+            var bytes = new GLib.Bytes(new TextEncoder().encode(""));
             commandFile.replace_contents_bytes_async(bytes, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null, (file, result) => {
                 try {
                     file.replace_contents_finish(result);
@@ -519,7 +519,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
     }
 
     _showCanRaise() {
-        let btn = new ControlButton("go-up", _("Open Player"), () => {
+        var btn = new ControlButton("go-up", _("Open Player"), () => {
             if (this._name.toLowerCase() === "spotify") {
                 // Spotify isn't able to raise via Dbus once its main UI is closed
                 Util.spawn(["spotify"]);
@@ -532,7 +532,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
     }
 
     _showCanQuit() {
-        let btn = new ControlButton("window-close", _("Quit Player"), () => {
+        var btn = new ControlButton("window-close", _("Quit Player"), () => {
             this._sendPlayerCommand("Stop", () => this._mediaServer.QuitRemote());
             this._applet.menu.close();
         }, true);
@@ -587,7 +587,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
             "|": " ",
             "'": " "
         };
-        let keys = Object.keys(dico);
+        var keys = Object.keys(dico);
         for (let k of keys) {
             while (ret.includes(k)) {
                 ret = ret.replace(k, dico[k]);
@@ -600,12 +600,12 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         if (!metadata || (this._applet.actor.get_stage() == null))
             return;
 
-        let trackid = ""; // D-Bus path: A unique identity for this track
+        var trackid = ""; // D-Bus path: A unique identity for this track
         if (metadata["mpris:trackid"]) {
             trackid = metadata["mpris:trackid"].unpack();
         }
 
-        let trackLength = 0; // Track length in secs
+        var trackLength = 0; // Track length in secs
         if (metadata["mpris:length"]) {
             trackLength = metadata["mpris:length"].unpack() / 1000000;
         }
@@ -636,18 +636,18 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         else
             this._album = _("Unknown Album");
 
-        let old_title = "" + this._title;
+        var old_title = "" + this._title;
         if (metadata["xesam:title"]) {
             this._title = metadata["xesam:title"].unpack();
             if (this._title.includes("xml")) {
-                let xml_string = this._title.replace(/>\s*</g, "><"); // deletes all useless spaces.
+                var xml_string = this._title.replace(/>\s*</g, "><"); // deletes all useless spaces.
 
                 try {
                     xml_string = HtmlEncodeDecode.decode(xml_string);
-                    let json_data = xml2json(xml_string);
+                    var json_data = xml2json(xml_string);
                     if (json_data["ZettaLite"]) {
-                        let json_title = "" + json_data["ZettaLite"]["LogEventCollection"]["LogEvent"][0]["Asset"]["Title"];
-                        let json_artist = "" + json_data["ZettaLite"]["LogEventCollection"]["LogEvent"][0]["Asset"]["Artist1"];
+                        var json_title = "" + json_data["ZettaLite"]["LogEventCollection"]["LogEvent"][0]["Asset"]["Title"];
+                        var json_artist = "" + json_data["ZettaLite"]["LogEventCollection"]["LogEvent"][0]["Asset"]["Artist1"];
                         if (json_title) {
                             this._title = this._clean_str(json_title.capitalize());
                         } else {
@@ -691,12 +691,12 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         this._seeker.setTrack(trackid, trackLength, old_title != this._title);
 
         if (metadata["xesam:url"]) {
-            let dontDisplayArtSites = this._applet.sitesNotDisplayingAlbumArt;
+            var dontDisplayArtSites = this._applet.sitesNotDisplayingAlbumArt;
             for (let site of dontDisplayArtSites) {
                 if (metadata["xesam:url"].unpack().toLowerCase().includes(site) ||
                     (metadata["mpris:artUrl"] && metadata["mpris:artUrl"].unpack().toLowerCase().includes(site))) {
                     if (this._applet.iconsWhenNotDisplayingAlbumArt[site].length > 0) {
-                        let siteIcon = this._applet.iconsWhenNotDisplayingAlbumArt[site];
+                        var siteIcon = this._applet.iconsWhenNotDisplayingAlbumArt[site];
                         this._trackCoverFile = `file://${siteIcon}`;
                         this._applet._icon_path = `${siteIcon}`;
                         this._applet.setAppletIcon(true, true);
@@ -730,10 +730,10 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
             }
         }
 
-        let change = false;
+        var change = false;
         if (metadata["mpris:artUrl"]) {
             if (this._oldTitle != this._title) {
-                let artUrl = metadata["mpris:artUrl"].unpack();
+                var artUrl = metadata["mpris:artUrl"].unpack();
                 if (this._trackCoverFile != artUrl) {
                     this._trackCoverFile = artUrl;
                     change = true;
@@ -750,7 +750,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
                         this._trackCoverFile = "file://" + stdout;
                         if (this._oldTrackCoverFile != this._trackCoverFile) {
                             this._oldTrackCoverFile = this._trackCoverFile;
-                            let cover_path = decodeURIComponent(this._trackCoverFile);
+                            var cover_path = decodeURIComponent(this._trackCoverFile);
                             cover_path = cover_path.replace("file://", "");
                             const file = Gio.File.new_for_path(cover_path);
                             try {
@@ -791,7 +791,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
                 this._trackCoverFileTmp = null;
             }
             if (this._trackCoverFile) {
-                let cover_path = "";
+                var cover_path = "";
                 if (this._trackCoverFile.match(/^http/)) {
                     if (!this._trackCoverFileTmp)
                         this._trackCoverFileTmp = Gio.file_new_tmp("XXXXXX.mediaplayer-cover")[0];
@@ -802,8 +802,8 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
                     // Method using HttpLib://FIXME!!! No image is loaded!
                     //~ global.log("!!! Using HttpLib !!!");
                     //~ var http = new HttpLib();
-                    //~ let response = await http.LoadAsync(this._trackCoverFile);
-                    //~ let _trackCoverFilePath = this._trackCoverFileTmp.get_path();
+                    //~ var response = await http.LoadAsync(this._trackCoverFile);
+                    //~ var _trackCoverFilePath = this._trackCoverFileTmp.get_path();
                     //~ if (response.Success) {
                         //~ GLib.file_set_contents(_trackCoverFilePath, response.Data);
                     //~ } else {
@@ -871,7 +871,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
     }
 
     _toggleLoopStatus() {
-        let mapping = {
+        var mapping = {
             "None": "Playlist",
             "Playlist": "Track",
             "Track": "None"
@@ -907,16 +907,16 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
 
     _onDownloadedCover() {
         if (!this._trackCoverFileTmp) return;
-        let cover_path = this._trackCoverFileTmp.get_path();
+        var cover_path = this._trackCoverFileTmp.get_path();
         this._showCover(cover_path);
     }
 
     _showCover(cover_path) {
-        let rnd, baseName;
+        var rnd, baseName;
         if (!cover_path || !GLib.file_test(cover_path, GLib.FileTest.EXISTS)) {
             del_song_arts();
             this._cover_load_handle = 0;
-            let genericCover = new St.Icon({
+            var genericCover = new St.Icon({
                 style_class: "sound-player-generic-coverart",
                 important: true,
                 icon_name: "media-optical",
@@ -931,9 +931,9 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
             this._applet.setAppletTextIcon(this, null);
         } else {
             baseName = (typeof(cover_path) === "string") ? cover_path.split("/").pop() : "";
-            //~ let dir = Gio.file_new_for_path(ALBUMART_PICS_DIR);
-            let dir = Gio.file_new_for_path(ARTS_DIR);
-            let dir_children = dir.enumerate_children("standard::name,standard::type,standard::icon,time::modified", Gio.FileQueryInfoFlags.NONE, null);
+            //~ var dir = Gio.file_new_for_path(ALBUMART_PICS_DIR);
+            var dir = Gio.file_new_for_path(ARTS_DIR);
+            var dir_children = dir.enumerate_children("standard::name,standard::type,standard::icon,time::modified", Gio.FileQueryInfoFlags.NONE, null);
             if ((dir_children.next_file(null)) == null) { // dir does not contain any file.
                 if (GLib.file_test(cover_path, GLib.FileTest.EXISTS)) {
                     if (! baseName.startsWith("R3SongArt")) {
@@ -994,7 +994,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
 
     _setCoverActor(actor) {
         if (this.coverBox != null && this.cover != null) {
-            let coverBoxChildren = this.coverBox.get_children();
+            var coverBoxChildren = this.coverBox.get_children();
             if (coverBoxChildren.length > 0 && coverBoxChildren.indexOf(this.cover) > -1)
                 try { this.coverBox.remove_child(this.cover) } catch(e) {}
         }
@@ -1030,7 +1030,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         // (and move the player controls as a result).
         //~ log("actor size (wxh): "+actor.width+"x"+actor.height);
         //~ actor.set_margin_bottom(Math.max(0, Math.trunc(300 * global.ui_scale - actor.height)));
-        let mb = 55;
+        var mb = 55;
         if (this._applet.viewFullAlbumArt) {
             switch (this._applet.real_ui_scale) {
                 case 0.75:
@@ -1174,8 +1174,8 @@ var Seeker = class Seeker extends Slider.Slider {
 
         this.actor.connect("enter-event", (event) => {
             this.show_target_time()
-            //~ // let [x,y] = event.get_position();
-            //~ let [x,y] = this.tooltip.mousePosition;
+            //~ // var [x,y] = event.get_position();
+            //~ var [x,y] = this.tooltip.mousePosition;
             //~ logDebug("enter-event - x: "+x);
             //~ this.tooltipText = ""+x;
             //~ this.tooltip.set_text(this.tooltipText);
@@ -1187,7 +1187,7 @@ var Seeker = class Seeker extends Slider.Slider {
         });
 
         this.actor.connect("leave-event", (event) => {
-            let id = setTimeout(() => {
+            var id = setTimeout(() => {
                 if (id) {
                     clearTimeout(id);
                     if (this.tooltip)
@@ -1221,11 +1221,11 @@ var Seeker = class Seeker extends Slider.Slider {
     }
 
     show_target_time() {
-        if (this.actor.get_stage() == null || this.destroyed) return;
+        if (this._applet.actor.get_stage() == null || this.destroyed) return;
         const [sliderX, sliderY] = this.actor.get_transformed_position();
         const width = this.actor.width;
         //~ this.actor.width = width * this._applet.real_ui_scale; // ADDED
-        let [x, y] = this.tooltip.mousePosition;
+        var [x, y] = this.tooltip.mousePosition;
         if (this.tooltip) {
             this.tooltip.hide();
             this.tooltipText = "" + this.time_for_label((x - sliderX) / width * this._length);
@@ -1234,7 +1234,7 @@ var Seeker = class Seeker extends Slider.Slider {
             this.tooltip.preventShow = false;
             this.tooltip.show();
         }
-        let id = setTimeout(() => {
+        var id = setTimeout(() => {
             if (id) {
                 clearTimeout(id);
                 if (this.tooltip)
@@ -1289,9 +1289,9 @@ var Seeker = class Seeker extends Slider.Slider {
     }
 
     time_for_label(sec) {
-        let milliseconds = 1000 * sec;
+        var milliseconds = 1000 * sec;
         var date = new Date(milliseconds);
-        let timeString = date.toISOString().substring(11, 19);
+        var timeString = date.toISOString().substring(11, 19);
         return ` ${timeString} `;
     }
 
@@ -1513,7 +1513,7 @@ var Seeker = class Seeker extends Slider.Slider {
             this._cantSeek();
             return
         }
-        let playback_rate = this._mediaServerPlayer.Rate;
+        var playback_rate = this._mediaServerPlayer.Rate;
         // Hide seek for non-standard speeds except: 0 may mean paused, Audacious returns null
         if (seek && (playback_rate == 1.0 || !playback_rate)) {
             this.canSeek = true;
@@ -1533,7 +1533,7 @@ var Seeker = class Seeker extends Slider.Slider {
             this._currentTime = value / 1000000;
             this._updateValue();
         } else {
-            let time = this._value * this._length * 1000000;
+            var time = this._value * this._length * 1000000;
             this._wantedSeekValue = time;
             if (this._mediaServerPlayer) this._mediaServerPlayer.SetPositionRemote(this._trackid, time);
         }
@@ -1551,7 +1551,7 @@ var Seeker = class Seeker extends Slider.Slider {
                 //~ logDebug("_getPosition position: "+position[0].get_int64());
                 this._setPosition(position[0].get_int64());
             } else {
-                let pos;
+                var pos;
                 try {
                     pos = position[0].get_int64();
                 } catch (e) {
@@ -1636,7 +1636,7 @@ var MediaPlayerLauncher = class MediaPlayerLauncher extends PopupMenu.PopupBaseM
     }
 
     _onActivate(event) {
-        let _time = event.time;
+        var _time = event.time;
         this._app.activate_full(-1, _time);
     }
 }
