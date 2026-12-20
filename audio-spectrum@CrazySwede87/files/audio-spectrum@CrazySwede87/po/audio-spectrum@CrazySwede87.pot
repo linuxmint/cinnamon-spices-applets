@@ -1,0 +1,247 @@
+# AUDIO SPECTRUM
+# This file is put in the public domain.
+# CrazySwede87, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: audio-spectrum@CrazySwede87 1.3\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-20 15:44+0100\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. metadata.json->name
+msgid "Audio Spectrum"
+msgstr ""
+
+#. metadata.json->description
+msgid "System audio spectrum visualizer for the Cinnamon panel"
+msgstr ""
+
+#. settings-schema.json->appearance->title
+msgid "Audio Spectrum — Display"
+msgstr ""
+
+#. settings-schema.json->appearance->description
+msgid "Audio Spectrum display settings"
+msgstr ""
+
+#. settings-schema.json->bar_count->units
+msgid "EQ bars"
+msgstr ""
+
+#. settings-schema.json->bar_count->description
+msgid "Visible spectrum bar count"
+msgstr ""
+
+#. settings-schema.json->sensitivity->units
+#. settings-schema.json->gravity->units
+msgid "%"
+msgstr ""
+
+#. settings-schema.json->sensitivity->description
+msgid "Audio Spectrum input sensitivity"
+msgstr ""
+
+#. settings-schema.json->bar_width->units
+#. settings-schema.json->height->units
+#. settings-schema.json->separator->units
+msgid "PX"
+msgstr ""
+
+#. settings-schema.json->bar_width->description
+msgid "Spectrum bar thickness"
+msgstr ""
+
+#. settings-schema.json->height_mode->description
+msgid "Spectrum height mode"
+msgstr ""
+
+#. settings-schema.json->height_mode->options
+msgid "Use full panel height"
+msgstr ""
+
+#. settings-schema.json->height_mode->options
+msgid "Use custom height"
+msgstr ""
+
+#. settings-schema.json->height->description
+msgid "Custom spectrum height"
+msgstr ""
+
+#. settings-schema.json->vertical_alignment->description
+msgid "Spectrum vertical position"
+msgstr ""
+
+#. settings-schema.json->vertical_alignment->options
+msgid "Align to panel top"
+msgstr ""
+
+#. settings-schema.json->vertical_alignment->options
+msgid "Center in panel"
+msgstr ""
+
+#. settings-schema.json->vertical_alignment->options
+msgid "Align to panel bottom"
+msgstr ""
+
+#. settings-schema.json->separator->description
+msgid "Gap between spectrum bars"
+msgstr ""
+
+#. settings-schema.json->skin->description
+msgid "Spectrum design"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Classic LED"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "80s Car Stereo"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Dot Matrix"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Classic Spectrum"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Fire"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Neon Line"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "VU Meter"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "1980s Digital"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Oscilloscope"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Classic Neon"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Vacuum Fluorescent"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Amber Analyzer"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "LED Tower"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Futuristic Dashboard"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Oscilloscope Blocks"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Cassette Deck"
+msgstr ""
+
+#. settings-schema.json->skin->options
+msgid "Pixel Plasma"
+msgstr ""
+
+#. settings-schema.json->panel_color_mode->description
+msgid "Panel color mode"
+msgstr ""
+
+#. settings-schema.json->panel_color_mode->tooltip
+msgid ""
+"Automatically detect the panel background, or force the light/dark skin "
+"variant"
+msgstr ""
+
+#. settings-schema.json->panel_color_mode->options
+msgid "Auto detect"
+msgstr ""
+
+#. settings-schema.json->panel_color_mode->options
+msgid "Light panel"
+msgstr ""
+
+#. settings-schema.json->panel_color_mode->options
+msgid "Dark panel"
+msgstr ""
+
+#. settings-schema.json->animation->title
+msgid "Audio Spectrum — Motion"
+msgstr ""
+
+#. settings-schema.json->animation->description
+msgid "Audio Spectrum motion settings"
+msgstr ""
+
+#. settings-schema.json->fps->description
+msgid "FPS"
+msgstr ""
+
+#. settings-schema.json->fps->options
+msgid "20 FPS"
+msgstr ""
+
+#. settings-schema.json->fps->options
+msgid "25 FPS"
+msgstr ""
+
+#. settings-schema.json->fps->options
+msgid "30 FPS"
+msgstr ""
+
+#. settings-schema.json->fps->options
+msgid "60 FPS"
+msgstr ""
+
+#. settings-schema.json->gravity->description
+msgid "Spectrum fall speed (higher is faster)"
+msgstr ""
+
+#. settings-schema.json->peak_hold->units
+msgid "ms"
+msgstr ""
+
+#. settings-schema.json->peak_hold->description
+msgid "Peak marker hold time (0 disables it)"
+msgstr ""
+
+#. settings-schema.json->reset->title
+msgid "Audio Spectrum — Reset"
+msgstr ""
+
+#. settings-schema.json->reset->description
+msgid "Audio Spectrum reset controls"
+msgstr ""
+
+#. settings-schema.json->restore_defaults->description
+msgid "Reset Audio Spectrum settings"
+msgstr ""
+
+#. settings-schema.json->restore_defaults->tooltip
+msgid "Reset every Audio Spectrum option to its original value"
+msgstr ""
