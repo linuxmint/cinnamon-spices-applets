@@ -1238,6 +1238,11 @@ var MCSM = class MCSM extends Applet.TextIconApplet {
                 systemMonitoringCenter.activate();
                 return
             }
+            systemMonitoringCenter = appSystem.lookup_app("org.x.superlight.desktop");
+            if (systemMonitoringCenter) {
+                systemMonitoringCenter.activate();
+                return
+            }
             gnomeSystemMonitor = appSystem.lookup_app("gnome-system-monitor.desktop");
             if (gnomeSystemMonitor) {
                 gnomeSystemMonitor.activate();

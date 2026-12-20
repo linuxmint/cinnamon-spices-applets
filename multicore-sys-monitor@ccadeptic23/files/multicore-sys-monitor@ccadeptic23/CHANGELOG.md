@@ -1,3 +1,7 @@
+### v3.21.1~20261220
+  * Add superlight as system monitor.
+  * Fixes [#9501](https://github.com/linuxmint/cinnamon-spices-applets/issues/9501)
+
 ### v3.21.0~20261211
   * Show Lifetime Writes (after 𓂃🖊) in tooltip (Disk I/O, only for ext4 partitions).
   * Remove useless line feeds in tooltip.
