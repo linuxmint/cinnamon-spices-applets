@@ -9,47 +9,51 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2025-02-02 12:36-0500\n"
-"PO-Revision-Date: 2025-02-01 22:31-0300\n"
+"PO-Revision-Date: 2026-12-19 21:15-0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.4.4\n"
+"X-Generator: Poedit 3.10\n"
 
 #. applet.js:201
 msgid "DeepL returned an unexpected response"
-msgstr ""
+msgstr "DeepL ha devuelto una respuesta inesperada"
 
 #. applet.js:213
 msgid "Unable to connect to DeepL"
-msgstr ""
+msgstr "No se puede conectar a DeepL"
 
 #. applet.js:215
 msgid ""
 "DeepL rejected the API key, please check it in the Panel Translator settings"
 msgstr ""
+"DeepL ha rechazado la clave API; compruébala en la configuración del Panel "
+"Translator."
 
 #. applet.js:217
 msgid "The DeepL character allowance for this API key has been used up"
-msgstr ""
+msgstr "Se ha agotado el límite de caracteres de DeepL para esta clave API"
 
 #. applet.js:219
 msgid "Too many requests to DeepL, please wait a moment and try again"
 msgstr ""
+"Se han enviado demasiadas solicitudes a DeepL. Por favor, espera un momento "
+"y vuelve a intentarlo."
 
 #. applet.js:221
 msgid "DeepL does not support translating to this language"
-msgstr ""
+msgstr "DeepL no admite la traducción a este idioma"
 
 #. applet.js:223
 msgid "DeepL does not support translating from this language"
-msgstr ""
+msgstr "DeepL no admite la traducción desde este idioma"
 
 #. applet.js:225
 msgid "DeepL error"
-msgstr ""
+msgstr "Error de DeepL"
 
 #. applet.js:239 applet.js:492 applet.js:494
 msgid "Translator"
@@ -69,7 +73,7 @@ msgstr "Error, el comando \"trans\" devuelve un código de salida de "
 
 #. applet.js:489
 msgid "Auto-detect"
-msgstr ""
+msgstr "Detección automática"
 
 #. applet.js:527
 msgid "Swap Languages"
@@ -77,15 +81,15 @@ msgstr "Intercambiar idiomas"
 
 #. applet.js:555
 msgid "{auto}"
-msgstr ""
+msgstr "{auto}"
 
 #. applet.js:572
 msgid "edited"
-msgstr ""
+msgstr "editado"
 
 #. applet.js:573
 msgid "Revert to the original translation"
-msgstr ""
+msgstr "Volver a la traducción original"
 
 #. applet.js:586
 msgid "{Text to translate}"
@@ -130,11 +134,14 @@ msgstr "Reproducir traducción"
 #. applet.js:659
 msgid "Font size: scroll to change, click to reset"
 msgstr ""
+"Tamaño de la fuente: desplázate para cambiarlo, haz clic para restablecerlo"
 
 #. applet.js:1207
 msgid ""
 "DeepL needs an API key, please enter it in the Panel Translator settings"
 msgstr ""
+"DeepL necesita una clave API; introdúcela en la configuración del Panel "
+"Translator."
 
 #. metadata.json->name
 msgid "Panel Translator"
@@ -162,7 +169,7 @@ msgstr "Motor de traducción"
 
 #. settings-schema.json->appearance-settings->title
 msgid "Popup Appearance"
-msgstr ""
+msgstr "Apariencia de la ventana emergente"
 
 #. settings-schema.json->action-settings->title
 msgid "Panel Button Actions"
@@ -190,7 +197,7 @@ msgstr "Bing"
 
 #. settings-schema.json->translate-engine->options
 msgid "DeepL"
-msgstr ""
+msgstr "DeepL"
 
 #. settings-schema.json->translate-engine->options
 msgid "Google"
@@ -213,20 +220,21 @@ msgid "Engine (Auto/Google recommended!)"
 msgstr "Motor (Auto/Google recomendado)"
 
 #. settings-schema.json->translate-engine->tooltip
-#, fuzzy
 msgid ""
 "Most engines don't support play back and some don't even translate, others "
 "just report HTTP errors. So it's best to use \"Auto\" and let translate-"
 "shell decide what translator to use. DeepL needs your own API key, and play "
 "back still uses translate-shell."
 msgstr ""
-"La mayoría de los motores no soportan la reproducción y algunos ni siquiera "
-"traducen, otros sólo informan de errores HTTP. Así que es mejor usar "
-"\"Auto\" y dejar que translate-shell decida qué traductor usar."
+"La mayoría de los motores no admiten la reproducción y algunos ni siquiera "
+"traducen; otros simplemente muestran errores HTTP. Por eso, lo mejor es "
+"utilizar la opción «Auto» y dejar que translate-shell decida qué traductor "
+"utilizar. DeepL necesita tu propia clave API, y la reproducción sigue "
+"utilizando translate-shell."
 
 #. settings-schema.json->deepl-api-key->description
 msgid "DeepL API key"
-msgstr ""
+msgstr "Clave de la API de DeepL"
 
 #. settings-schema.json->deepl-api-key->tooltip
 msgid ""
@@ -234,38 +242,47 @@ msgid ""
 "(free plan keys end in \":fx\"). The key is stored as plain text in this "
 "applet's settings file."
 msgstr ""
+"DeepL ofrece un plan API gratuito; puedes obtener una clave en https://"
+"www.deepl.com/pro-api (las claves del plan gratuito terminan en «:fx»). La "
+"clave se almacena como texto sin formato en el archivo de configuración de "
+"este applet."
 
 #. settings-schema.json->text-layout->options
 msgid "Horizontal (side by side)"
-msgstr ""
+msgstr "Horizontal (uno al lado del otro)"
 
 #. settings-schema.json->text-layout->options
 msgid "Vertical (stacked)"
-msgstr ""
+msgstr "Vertical (apilado)"
 
 #. settings-schema.json->text-layout->description
 msgid "Text box layout"
-msgstr ""
+msgstr "Diseño del cuadro de texto"
 
 #. settings-schema.json->text-layout->tooltip
 msgid ""
 "Show the text to translate and the translated text side by side, or one "
 "above the other"
 msgstr ""
+"Mostrar el texto que se va a traducir y el texto traducido uno al lado del "
+"otro, o uno encima del otro"
 
 #. settings-schema.json->text-font-size->units
 msgid "pt"
-msgstr ""
+msgstr "pt"
 
 #. settings-schema.json->text-font-size->description
 msgid "Text box font size"
-msgstr ""
+msgstr "Tamaño de la fuente del cuadro de texto"
 
 #. settings-schema.json->text-font-size->tooltip
 msgid ""
 "The font size used in both text boxes. You can also scroll over the font "
 "size button or use Ctrl+scroll over a text box to change it."
 msgstr ""
+"El tamaño de fuente utilizado en ambos cuadros de texto. También puedes "
+"pasar el cursor por encima del botón de tamaño de fuente o utilizar Ctrl + "
+"desplazamiento sobre un cuadro de texto para cambiarlo."
 
 #. settings-schema.json->left-auto-paste->options
 msgid "Disabled"
