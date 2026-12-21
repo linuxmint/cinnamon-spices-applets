@@ -5,10 +5,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: audio-spectrum@CrazySwede87 1.3\n"
+"Project-Id-Version: audio-spectrum@CrazySwede87 1.4\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-20 15:44+0100\n"
+"POT-Creation-Date: 2026-12-21 11:40+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: claudiux\n"
 "Language-Team: \n"
@@ -17,6 +17,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.9\n"
+
+#: applet.js:280
+#, javascript-format
+msgid "CAVA %s detected. For improved frequency analysis, update to CAVA 1.0 or later when available through your system's package manager."
+msgstr "CAVA %s détecté. Pour améliorer l’analyse des fréquences, mettez à jour CAVA vers la version 1.0 ou ultérieure dès qu’elle sera disponible dans le gestionnaire de paquets de votre système."
+
+#: applet.js:281
+msgid "Compatibility mode is active."
+msgstr "Le mode de compatibilité est actif."
+
+#: applet.js:283
+msgid "Audio Spectrum — CAVA compatibility"
+msgstr "Audio Spectrum — Compatibilité avec CAVA"
+
+#: applet.js:286
+msgid "Don't show this message again"
+msgstr "Ne plus afficher ce message"
+
+#: applet.js:289
+msgid "OK"
+msgstr "OK"
 
 #. metadata.json->name
 msgid "Audio Spectrum"

@@ -139,9 +139,9 @@
     },
     "gravity": {
         "type": "spinbutton",
-        "default": 400,
+        "default": 500,
         "min": 50,
-        "max": 600,
+        "max": 1000,
         "step": 25,
         "units": "%",
         "description": "Spectrum fall speed (higher is faster)"
@@ -168,5 +168,21 @@
         "description": "Reset Audio Spectrum settings",
         "callback": "_restoreDefaultSettings",
         "tooltip": "Reset every Audio Spectrum option to its original value"
+    },
+    "cava_profile": {
+        "type": "generic",
+        "default": ""
+    },
+    "legacy_sensitivity": {
+        "type": "generic",
+        "default": 23
+    },
+    "modern_sensitivity": {
+        "type": "generic",
+        "default": 650
+    },
+    "hide_cava_notice": {
+        "type": "generic",
+        "default": false
     }
 }
