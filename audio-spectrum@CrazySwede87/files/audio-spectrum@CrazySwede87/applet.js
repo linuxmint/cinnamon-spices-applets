@@ -258,8 +258,8 @@ AudioSpectrum.prototype = {
                     this._settings.setValue(previous + '_sensitivity', this._sensitivity);
                     const saved = this._settings.getValue(profile + '_sensitivity');
                     this._settings.setValue('sensitivity', saved);
-                } else if (this._legacyCava && this._sensitivity === DEFAULT_SENSITIVITY) {
-                    // First launch or upgrade from an applet without profiles.
+                } else if (this._legacyCava) {
+                    // The new EQ changes the gain. Reset once when creating the legacy profile.
                     this._settings.setValue('sensitivity', LEGACY_SENSITIVITY);
                 }
                 this._settings.setValue('cava_profile', profile);
