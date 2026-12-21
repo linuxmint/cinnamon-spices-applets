@@ -1,1 +1,0 @@
-# Cinnamon Panel Tweaker Applet

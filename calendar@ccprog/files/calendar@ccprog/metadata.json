@@ -1,8 +1,0 @@
-{
-    "uuid": "calendar@ccprog",
-    "name": "Calendar with public Holidays",
-    "description": "Calendar applet with public holiday data provided by Enrico service",
-    "max-instances": -1,
-    "version": "1.3.0",
-    "multiversion": true
-}

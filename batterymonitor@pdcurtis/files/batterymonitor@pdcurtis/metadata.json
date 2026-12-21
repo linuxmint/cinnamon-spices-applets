@@ -1,7 +1,0 @@
-{
-    "max-instances": "1",
-    "description": "Displays charge as percentage and allows alerts and actions",
-    "name": "Battery Applet with Monitoring and Shutdown (BAMS)",
-    "version": "2.2.0",
-    "uuid": "batterymonitor@pdcurtis"
-}

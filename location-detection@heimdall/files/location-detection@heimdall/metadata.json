@@ -1,5 +1,0 @@
-{
-    "description": "Shows the geographic location of your public IP and country-flag.", 
-    "uuid": "location-detection@heimdall", 
-    "name": "Location Detection + Flags"
-}
