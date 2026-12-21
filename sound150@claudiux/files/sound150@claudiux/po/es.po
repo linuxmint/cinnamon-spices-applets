@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-20 22:03+0100\n"
-"PO-Revision-Date: 2026-12-18 09:41-0300\n"
+"PO-Revision-Date: 2026-12-21 10:15-0300\n"
 "Last-Translator: claudiux\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -414,9 +414,8 @@ msgid "woodpile72"
 msgstr "woodpile72"
 
 #. metadata.json->contributors
-#, fuzzy
 msgid "CrazySwede87"
-msgstr "crazyswede"
+msgstr "CrazySwede87"
 
 #. 6.2->settings-schema.json->page_behavior->title
 #. 5.4->settings-schema.json->page_behavior->title
@@ -1313,7 +1312,7 @@ msgstr ""
 
 #. 6.6->settings-schema.json->showBalanceBar->description
 msgid "Show the Balance bar"
-msgstr ""
+msgstr "Mostrar la barra de equilibrio"
 
 #. 6.6->settings-schema.json->keepAppListOpen->description
 msgid "Keep the App Volume Control open"
@@ -1423,9 +1422,8 @@ msgstr ""
 "frecuente)."
 
 #. 6.6->settings-schema.json->showplayername->description
-#, fuzzy
 msgid "Show player's name on the panel"
-msgstr "Mostrar información de la canción en el panel"
+msgstr "Mostrar el nombre del reproductor en el panel"
 
 #. 6.6->settings-schema.json->singleline->description
 msgid "Show song information on a single line"
