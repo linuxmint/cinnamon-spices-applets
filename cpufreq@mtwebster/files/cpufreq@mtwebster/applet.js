@@ -35,13 +35,8 @@ const Signals = imports.signals;
 const Cinnamon = imports.gi.Cinnamon;
 const Applet = imports.ui.applet;
 const Settings = imports.ui.settings;
-let PanelMenu;
-if (typeof require !== 'undefined') {
-    PanelMenu = require('./panelMenu');
-} else {
-    const AppletDir = imports.ui.appletManager.applets['cpufreq@mtwebster'];
-    PanelMenu = AppletDir.panelMenu;
-}
+const AppletDir = imports.ui.appletManager.applets[UUID];
+const PanelMenu = AppletDir.panelMenu;
 
 const DEFAULT_STYLE = "2";
 const DEFAULT_DIGIT_TYPE = "0";
@@ -146,8 +141,7 @@ Panel_Indicator.prototype = {
 
     _init: function(name, parent, orientation) {
         PanelMenu.Button.prototype._init.call(this);
-        if (orientation)
-            this.menu._orientation = orientation;
+        this.panel_orientation = orientation;
         this.name = name
         this._parent = parent;
         this.buildit();
@@ -248,10 +242,10 @@ Panel_Indicator.prototype = {
         }
     },
     _onButtonPress: function(actor, event) {
-        if ((this.menu._orientation == 0))
-            this.menu.setOrientation(St.Side.BOTTOM);
-        else if ((this.menu._orientation == 2))
+        if (this.panel_orientation == St.Side.TOP)
             this.menu.setOrientation(St.Side.TOP);
+        else if (this.panel_orientation == St.Side.BOTTOM)
+            this.menu.setOrientation(St.Side.BOTTOM);
         if (global.settings.get_boolean("panel-edit-mode"))
             return false;
         if (event.get_button() == 3) {
@@ -262,8 +256,9 @@ Panel_Indicator.prototype = {
             // menu is higher then the screen; it's useful if part of the menu is
             // scrollable so the minimum height is smaller than the natural height
             let monitor = Main.layoutManager.primaryMonitor;
+            let panel_actor = Main.panel.actor || Main.panel;
             this.menu.actor.style = ('max-height: ' +
-                                     Math.round(monitor.height - Main.panel.actor.height) +
+                                     Math.round(monitor.height - panel_actor.get_height()) +
                                      'px;');
         }
         this.menu.toggle();
@@ -651,6 +646,18 @@ MyApplet.prototype = {
             this._panel_actor = null;
             this.rebuild();
         }));
+    },
+
+    on_orientation_changed: function(orientation) {
+        this.orientation = orientation;
+        for (let i in this.selectors) {
+            this.selectors[i].orientation = orientation;
+            this.selectors[i].indicator.panel_orientation = orientation;
+        }
+        if (this.summary) {
+            this.summary.orientation = orientation;
+            this.summary.indicator.panel_orientation = orientation;
+        }
     },
 
     on_applet_removed_from_panel: function() {
