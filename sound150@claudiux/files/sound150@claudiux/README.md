@@ -94,4 +94,4 @@ Many thanks to:
 
   * [Rodrigo-Barros](https://github.com/Rodrigo-Barros) for his patch allowing to show the Spotify-player album art!
   * [Erick (woodpile72)](https://github.com/woodpile72) for fixes to player controls, hidden seeker polling, cover image loading, menu sizing, and submenu registration.
-  * [CrazySwede87](https://github.com/CrazySwede87) for the code of the <code>audio-spectrum@crazyswede</code> applet.
+  * [CrazySwede87](https://github.com/CrazySwede87) for the code of the [audio-spectrum@CrazySwede87](https://cinnamon-spices.linuxmint.com/applets/view/465) applet.
