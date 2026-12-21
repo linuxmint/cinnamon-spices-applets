@@ -249,8 +249,14 @@ Panel_Indicator.prototype = {
         if (global.settings.get_boolean("panel-edit-mode"))
             return false;
         if (event.get_button() == 3) {
+            if (this.menu.isOpen)
+                this.menu.close(false);
             return false;
         }
+        // The context menu is anchored to the whole applet, so Cinnamon treats
+        // indicator clicks as clicks inside it instead of switching menus.
+        if (this._parent.applet._applet_context_menu.isOpen)
+            this._parent.applet._applet_context_menu.close(false);
         if (!this.menu.isOpen) {
             // Setting the max-height won't do any good if the minimum height of the
             // menu is higher then the screen; it's useful if part of the menu is
@@ -282,8 +288,9 @@ function CpufreqSelectorBase() {
 }
 CpufreqSelectorBase.prototype = {
     arg: { governor: '-g', freq: '-f' },
-    _init: function(cpu, orientation) {
+    _init: function(cpu, orientation, applet) {
         this.orientation = orientation;
+        this.applet = applet;
         this.cpunum = cpu.replace(/cpu/, '');
         this.cpufreq_path = cpu_path + '/' + cpu + '/cpufreq/';
         this.get_avail();
@@ -358,8 +365,9 @@ function CpufreqSelector() {
 CpufreqSelector.prototype = {
     __proto__: CpufreqSelectorBase.prototype,
 
-    _init: function(cpu, orientation, selectors) {
+    _init: function(cpu, orientation, selectors, applet) {
         this.orientation = orientation;
+        this.applet = applet;
         this.selectors = selectors
         this.cpunum = cpu.replace(/cpu/, '');
         this.cpufreq_path = cpu_path + '/' + cpu + '/cpufreq/';
@@ -602,13 +610,13 @@ MyApplet.prototype = {
                 if (pattern.test(cpu_child[i].get_name()))
                     this.cpu_ids.push(cpu_child[i].get_name());
             for (let i in this.cpu_ids) {
-                this.selectors[i] = new CpufreqSelectorBase(this.cpu_ids[i], this.orientation);
+                this.selectors[i] = new CpufreqSelectorBase(this.cpu_ids[i], this.orientation, this);
                 this.main_box.add_actor(this.selectors[i].indicator.actor);
-                Main.panel._menus.addMenu(this.selectors[i].indicator.menu);
+                this._menuManager.addMenu(this.selectors[i].indicator.menu);
             }
-            this.summary = new CpufreqSelector('cpu', this.orientation, this.selectors);
+            this.summary = new CpufreqSelector('cpu', this.orientation, this.selectors, this);
             this.main_box.add_actor(this.summary.indicator.actor);
-            Main.panel._menus.addMenu(this.summary.indicator.menu);
+            this._menuManager.addMenu(this.summary.indicator.menu);
             let visible = [];
             for (let i in this.selectors)
                 visible[i] = true;
