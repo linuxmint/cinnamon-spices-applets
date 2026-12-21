@@ -106,15 +106,6 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this.set_applet_icon_name(this.baga_icon + "-on");
         this.settingsWindow = undefined;
 
-        this.xsct_name = "xsct";
-        this.xrandr_name = "xrandr";
-        this.randr_name = "RandR";
-        this.Paths = {};
-        this.Paths[`${this.randr_name}`] = null,
-        this.Paths[`${this.xrandr_name}`] = null,
-        this.Paths[`${this.xsct_name}`] = null;
-        this.populate_Paths().then(() => {}).catch(e => {global.log("populate_Paths() error: " + e)});
-
         this.last_resume_date = "";
         this._last_period = "";
 
@@ -126,6 +117,20 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this.settings = new Settings.AppletSettings(this, metadata.uuid, instance_id);
         this.gsettings = Gio.Settings.new("org.cinnamon.settings-daemon.plugins.color");
         this._bind_settings();
+
+        this.xsct_name = "xsct";
+        this.xrandr_name = "xrandr";
+        this.randr_name = "RandR";
+        this.Paths = {};
+        this.Paths[`${this.randr_name}`] = (this.paths_randr == "null") ? null : this.paths_randr;
+        this.Paths[`${this.xrandr_name}`] = (this.paths_xrandr == "null") ? null : this.paths_xrandr;
+        this.Paths[`${this.xsct_name}`] = (this.paths_xsct == "null") ? null : this.paths_xsct;
+        this.populate_Paths().then(() => {
+            this.paths_xrandr = "" + this.Paths[`${this.xrandr_name}`];
+            this.paths_xsct = "" + this.Paths[`${this.xsct_name}`];
+            this.paths_randr = "" + this.Paths[`${this.randr_name}`];
+        }).catch(e => {global.log("populate_Paths() error: " + e)});
+
         this.on_gui_icon_changed();
 
         this._clipboard = St.Clipboard.get_default();
@@ -194,8 +199,8 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     async populate_Paths() {
-        for (let program of [this.randr_name, this.xrandr_name, this.xsct_name]) {
-            await find_program_in_path(`${program}`).then((result) => {this.Paths[`${program}`] = result});
+        for (let program of [this.xrandr_name, this.xsct_name, this.randr_name]) {
+            await find_program_in_path(program).then((result) => {this.Paths[program] = result});
         }
     }
 
@@ -365,6 +370,9 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
 
     _bind_settings() {
         for(let [property_name, callback] of [
+                        ["paths_xsct", null],
+                        ["paths_xrandr", null],
+                        ["paths_randr", null],
                         ["xsct_is_present", null],
                         ["disable_nightmode", this._run_apply_values_running],
                         ["smooth_duration", null],

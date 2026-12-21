@@ -1,3 +1,6 @@
+### v3.7.1~v20261221
+* A few optimizations.
+
 ### v3.7.0~v20261218
 * Complete rewrite of the `suncalc` library.
 
