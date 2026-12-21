@@ -501,5 +501,20 @@
     "last_resume_date": {
         "type": "generic",
         "default" : ""
+    },
+
+    "paths_randr": {
+        "type": "generic",
+        "default" : "null"
+    },
+
+    "paths_xrandr": {
+        "type": "generic",
+        "default" : "null"
+    },
+
+    "paths_xsct": {
+        "type": "generic",
+        "default" : "null"
     }
 }
