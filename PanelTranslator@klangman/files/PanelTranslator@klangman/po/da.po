@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2025-02-02 12:36-0500\n"
-"PO-Revision-Date: \n"
+"PO-Revision-Date: 2026-12-21 17:00+0100\n"
 "Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
 "Language-Team: \n"
 "Language: da\n"
@@ -20,36 +20,37 @@ msgstr ""
 
 #. applet.js:201
 msgid "DeepL returned an unexpected response"
-msgstr ""
+msgstr "DeepL returnerede et uventet svar"
 
 #. applet.js:213
 msgid "Unable to connect to DeepL"
-msgstr ""
+msgstr "Kan ikke forbinde til DeepL"
 
 #. applet.js:215
 msgid ""
 "DeepL rejected the API key, please check it in the Panel Translator settings"
 msgstr ""
+"DeepL afviste API-nøglen. Tjek den i indstillingerne for Paneloversætter"
 
 #. applet.js:217
 msgid "The DeepL character allowance for this API key has been used up"
-msgstr ""
+msgstr "Antallet af tegn, som DeepL tillader for denne API-nøgle, er nået"
 
 #. applet.js:219
 msgid "Too many requests to DeepL, please wait a moment and try again"
-msgstr ""
+msgstr "For mange forespørgsler til DeepL. Prøv igen om et øjeblik"
 
 #. applet.js:221
 msgid "DeepL does not support translating to this language"
-msgstr ""
+msgstr "DeepL understøtter ikke oversættelse til dette sprog"
 
 #. applet.js:223
 msgid "DeepL does not support translating from this language"
-msgstr ""
+msgstr "DeepL understøtter ikke oversættelse af dette sprog"
 
 #. applet.js:225
 msgid "DeepL error"
-msgstr ""
+msgstr "DeepL-fejl"
 
 #. applet.js:239 applet.js:492 applet.js:494
 msgid "Translator"
@@ -70,7 +71,7 @@ msgstr "Fejl - kommandoen “trans” returnerede exit-koden "
 
 #. applet.js:489
 msgid "Auto-detect"
-msgstr ""
+msgstr "Automatisk registrering"
 
 #. applet.js:527
 msgid "Swap Languages"
@@ -78,15 +79,15 @@ msgstr "Ombyt sprog"
 
 #. applet.js:555
 msgid "{auto}"
-msgstr ""
+msgstr "{auto}"
 
 #. applet.js:572
 msgid "edited"
-msgstr ""
+msgstr "redigeret"
 
 #. applet.js:573
 msgid "Revert to the original translation"
-msgstr ""
+msgstr "Vend tilbage til den oprindelige oversættelse"
 
 #. applet.js:586
 msgid "{Text to translate}"
@@ -130,12 +131,14 @@ msgstr "Afspil oversættelse"
 
 #. applet.js:659
 msgid "Font size: scroll to change, click to reset"
-msgstr ""
+msgstr "Skriftstørrelse: rul for at ændre, klik for at nulstille"
 
 #. applet.js:1207
 msgid ""
 "DeepL needs an API key, please enter it in the Panel Translator settings"
 msgstr ""
+"DeepL skal brugen en API-nøgle. Indtast den i indstillingerne for "
+"Paneloversætter"
 
 #. metadata.json->name
 msgid "Panel Translator"
@@ -163,7 +166,7 @@ msgstr "Oversættelsestjeneste"
 
 #. settings-schema.json->appearance-settings->title
 msgid "Popup Appearance"
-msgstr ""
+msgstr "Udseende af pop op"
 
 #. settings-schema.json->action-settings->title
 msgid "Panel Button Actions"
@@ -191,7 +194,7 @@ msgstr "Bing"
 
 #. settings-schema.json->translate-engine->options
 msgid "DeepL"
-msgstr ""
+msgstr "DeepL"
 
 #. settings-schema.json->translate-engine->options
 msgid "Google"
@@ -214,7 +217,6 @@ msgid "Engine (Auto/Google recommended!)"
 msgstr "Tjeneste (Auto/Google anbefales!)"
 
 #. settings-schema.json->translate-engine->tooltip
-#, fuzzy
 msgid ""
 "Most engines don't support play back and some don't even translate, others "
 "just report HTTP errors. So it's best to use \"Auto\" and let translate-"
@@ -223,11 +225,12 @@ msgid ""
 msgstr ""
 "De fleste tjenester understøtter ikke afspilning, og nogle oversætter slet "
 "ikke, mens andre blot viser HTTP-fejl. Derfor er det bedst at vælge “Auto” "
-"og lade translate-shell afgøre, hvilken oversætter der skal bruges."
+"og lade translate-shell afgøre, hvilken oversætter der skal bruges. DeepL "
+"skal bruge din egen API-nøgle, og afspilning anvender stadig translate-shell."
 
 #. settings-schema.json->deepl-api-key->description
 msgid "DeepL API key"
-msgstr ""
+msgstr "API-nøgle til DeepL"
 
 #. settings-schema.json->deepl-api-key->tooltip
 msgid ""
@@ -235,38 +238,47 @@ msgid ""
 "(free plan keys end in \":fx\"). The key is stored as plain text in this "
 "applet's settings file."
 msgstr ""
+"DeepL tilbyder en gratis API-abonnementstype. Du kan hente en nøgle på "
+"https://www.deepl.com/pro-api (nøgler til den gratis abonnementstype slutter "
+"på “:fx”). Nøglen gemmes som almindelig tekst i panelprogrammets "
+"indstillingsfil."
 
 #. settings-schema.json->text-layout->options
 msgid "Horizontal (side by side)"
-msgstr ""
+msgstr "Vandret (side om side)"
 
 #. settings-schema.json->text-layout->options
 msgid "Vertical (stacked)"
-msgstr ""
+msgstr "Lodret (stablet)"
 
 #. settings-schema.json->text-layout->description
 msgid "Text box layout"
-msgstr ""
+msgstr "Layout af tekstfelt"
 
 #. settings-schema.json->text-layout->tooltip
 msgid ""
 "Show the text to translate and the translated text side by side, or one "
 "above the other"
 msgstr ""
+"Vis den tekst, der skal oversættes, og den oversatte tekst side om side "
+"eller den ene over den anden"
 
 #. settings-schema.json->text-font-size->units
 msgid "pt"
-msgstr ""
+msgstr "pkt"
 
 #. settings-schema.json->text-font-size->description
 msgid "Text box font size"
-msgstr ""
+msgstr "Skriftstørrelse for tekstfelt"
 
 #. settings-schema.json->text-font-size->tooltip
 msgid ""
 "The font size used in both text boxes. You can also scroll over the font "
 "size button or use Ctrl+scroll over a text box to change it."
 msgstr ""
+"Skriftstørrelsen der bruges i begge tekstfelter. Du kan også holde markøren "
+"over knappen til skriftstørrelse eller bruge Ctrl+rulle over et tekstfelt "
+"for at ændre den."
 
 #. settings-schema.json->left-auto-paste->options
 msgid "Disabled"
