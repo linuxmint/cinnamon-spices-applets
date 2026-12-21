@@ -196,16 +196,16 @@ Panel_Indicator.prototype = {
         if ((this.graph.visible || this.box.visible) == false) {
             return;
         }
-        let [width, heigth] = this.graph.get_surface_size();
+        let [width, graph_height] = this.graph.get_surface_size();
         let cr = this.graph.get_context();
         let value = this._parent.avg_freq / this._parent.max;
         let [res, color] = Clutter.Color.from_string(background);
         Clutter.cairo_set_source_color(cr, color);
-        cr.rectangle(0, 0, width, height);
+        cr.rectangle(0, 0, width, graph_height);
         cr.fill();
         [res, color] = Clutter.Color.from_string(num_to_color(this._parent.avg_freq, this._parent.lower, this._parent.upper));
         Clutter.cairo_set_source_color(cr, color);
-        cr.rectangle(0, height * (1 - value), width, height);
+        cr.rectangle(0, graph_height * (1 - value), width, graph_height);
         cr.fill();
     },
 
@@ -442,6 +442,8 @@ MyApplet.prototype = {
 
     _init: function(metadata, orientation, panel_height, instance_id) {
         Applet.Applet.prototype._init.call(this, orientation, panel_height, instance_id);
+        this._panel_allocation_id = 0;
+        this._panel_actor = null;
         try {
             this.uuid = metadata['uuid'];
             this.orientation = orientation;
@@ -542,6 +544,11 @@ MyApplet.prototype = {
             null);
     },
 
+    _getPanelActor: function() {
+        // Older Cinnamon wraps the panel actor; newer Cinnamon uses the panel itself.
+        return this.panel.actor || this.panel;
+    },
+
     rebuild: function() {
         background = this.background;
         cpus_to_monitor = this.cpus;
@@ -555,6 +562,15 @@ MyApplet.prototype = {
         low_color = this.low_color;
         mid_color = this.med_color;
         hi_color = this.high_color;
+
+        try {
+            let panel_actor = this._getPanelActor();
+            let panel_size = this.panel.is_vertical ? panel_actor.get_width() : panel_actor.get_height();
+            if (panel_size > 0)
+                height = panel_size;
+        } catch (e) {
+            global.logError(e);
+        }
 
         if (this.atomic)
             return;
@@ -576,9 +592,6 @@ MyApplet.prototype = {
         this.selectors = [];
 
         try {
-            if (this._panelHeight)
-                height = Math.floor(this._panelHeight - (this._panelHeight * .05));
-
             this.main_box = new St.BoxLayout({ pack_start: true });
             this.actor.add(this.main_box);
             FileUtils.listDirAsync(cpu_dir, Lang.bind(this, this.add_cpus_frm_files));
@@ -627,10 +640,26 @@ MyApplet.prototype = {
     },
 
     on_panel_height_changed: function() {
-        this.rebuild();
+        // Panel size changes can arrive before its new actor allocation is applied.
+        if (this._panel_allocation_id) {
+            this._panel_actor.disconnect(this._panel_allocation_id);
+        }
+        this._panel_actor = this._getPanelActor();
+        this._panel_allocation_id = this._panel_actor.connect('notify::allocation', Lang.bind(this, function() {
+            this._panel_actor.disconnect(this._panel_allocation_id);
+            this._panel_allocation_id = 0;
+            this._panel_actor = null;
+            this.rebuild();
+        }));
     },
 
     on_applet_removed_from_panel: function() {
+        if (this._panel_allocation_id) {
+            this._panel_actor.disconnect(this._panel_allocation_id);
+            this._panel_allocation_id = 0;
+            this._panel_actor = null;
+        }
+
         if (this.main_box) {
             this.actor.remove_actor(this.main_box);
         }
