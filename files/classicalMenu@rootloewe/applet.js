@@ -29,6 +29,18 @@ const RECENT_LIMIT = 20;
 const CATEGORY_ICON_SIZE = 16;
 const APPLICATION_ICON_SIZE = 24;
 
+const ACCENT_COLORS = {
+    blue: "#3584e4",
+    teal: "#2190a4",
+    green: "#3a944a",
+    yellow: "#c88800",
+    orange: "#ed5b00",
+    red: "#e62d42",
+    pink: "#d56199",
+    purple: "#9141ac",
+    slate: "#6f8396"
+};
+
 const TREE_ITEM_INVALID = CMenu.TreeItemType.INVALID;
 const TREE_ITEM_ENTRY = CMenu.TreeItemType.ENTRY;
 const TREE_ITEM_DIRECTORY = CMenu.TreeItemType.DIRECTORY;
@@ -154,7 +166,16 @@ ClassicMenuApplet.prototype = {
             "showRecentFiles",
             this._onRecentFilesChanged.bind(this)
         );
-
+        this.settings.bind(
+            "search-bar-placement",
+            "searchBarPlacement",
+            this._rebuild.bind(this)
+        );
+        this.settings.bind(
+            "show-search-bar",
+            "showSearchBar",
+            this._rebuild.bind(this)
+        );
         this.settings.bind(
             "category-icon-size",
             "categoryIconSize",
@@ -389,7 +410,7 @@ ClassicMenuApplet.prototype = {
         this._categories = [];
         this._categoryRows = [];
         this._currentCategory = null;
-
+    
         const layout = new St.BoxLayout({
             vertical: true,
             style: "spacing: 6px; padding: 6px;"
@@ -398,10 +419,10 @@ ClassicMenuApplet.prototype = {
             vertical: false,
             style: "spacing: 8px;"
         });
-
+    
         this._categoryBox = new St.BoxLayout({ vertical: true });
         this._categoryBox.set_width(CATEGORY_WIDTH);
-
+    
         this._applicationScroll = new St.ScrollView({
             x_fill: true,
             y_fill: true,
@@ -412,26 +433,49 @@ ClassicMenuApplet.prototype = {
             St.PolicyType.AUTOMATIC
         );
         this._applicationScroll.set_size(APP_WIDTH, APP_HEIGHT);
-
+    
         this._applicationBox = new St.BoxLayout({ vertical: true });
         this._applicationBox.set_width(APP_WIDTH - 12);
         this._applicationScroll.add_actor(this._applicationBox);
-
+    
+        const showSearch = this.showSearchBar === true;
+        const searchOnTop = this.searchBarPlacement === "top";
+    
+        if (showSearch) {
+            this._searchEntry = this._createSearchEntry();
+        } else {
+            this._searchEntry = null;
+        }
+    
+        if (showSearch && searchOnTop) {
+            layout.add_actor(this._searchEntry);
+        }
+    
         columns.add_actor(this._categoryBox);
         columns.add_actor(this._applicationScroll);
         layout.add_actor(columns);
+    
+        if (showSearch && !searchOnTop) {
+            layout.add_actor(this._searchEntry);
+        }
+    
         menu.addActor(layout);
-
+    
         menu.connect("open-state-changed", (popupMenu, isOpen) => {
             if (isOpen) {
+                if (this._searchEntry) {
+                    this._searchEntry.set_text("");
+                }
                 this._loadCategories();
                 if (this._categories.length > 0) {
                     this._activateCategory(this._categories[0]);
                 }
             }
         });
-
+    
         this._loadCategories();
+        global.log(UUID + " search: show=" + this.showSearchBar + " placement=" + this.searchBarPlacement);
+
     },
 
     _loadCategories: function () {
@@ -632,6 +676,15 @@ ClassicMenuApplet.prototype = {
         }
     },
 
+    _getAccentColor: function () {
+        try {
+            const settings = new Gio.Settings({ schema_id: "org.gnome.desktop.interface" });
+            return ACCENT_COLORS[settings.get_string("accent-color")] || "#3d7dd6";
+        } catch (e) {
+            return "#3d7dd6";
+        }
+    },
+
     _launchMenuEditor: function () {
         Util.spawnCommandLine("cinnamon-menu-editor");
     },
@@ -770,6 +823,52 @@ ClassicMenuApplet.prototype = {
         return row;
     },
 
+    _createSearchEntry: function () {
+        const accent = this._getAccentColor();
+        const normalBorder = "border: 1px solid rgba(255, 255, 255, 0.2);";
+        const focusBorder = "border: 1px solid " + accent + ";";
+
+        const entry = new St.Entry({
+            name: "classicmenu-search-entry",
+            hint_text: _("Search Applications..."),
+            track_hover: true,
+            can_focus: true,
+            x_expand: true
+        });
+    
+        entry.clutter_text.connect("text-changed", () => {
+            this._onSearchChanged(entry.get_text());
+        });
+     
+        entry.clutter_text.connect("key-focus-in", () => {
+            global.log(UUID + " focus in, color=" + accent);
+            entry.set_style(focusBorder);
+        });
+        entry.clutter_text.connect("key-focus-out", () => {
+            entry.set_style(normalBorder);
+        });
+
+        this._searchEntry = entry;
+        return entry;
+    },
+
+    _onSearchChanged: function (text) {
+        const query = (text || "").trim().toLowerCase();
+    
+        if (query.length === 0) {
+            if (this._currentCategory) {
+                this._showCategoryContent(this._currentCategory);
+            }
+            return;
+        }
+    
+        const all = this._collectApplications({ isAllApplications: true });
+        const matches = all.filter(info =>
+            (info.get_name() || "").toLowerCase().indexOf(query) !== -1
+        );
+        this._showApplications(matches);
+    },
+    
     _showMenuError: function (message) {
         this._clearBox(this._categoryBox);
         this._categoryBox.add_actor(new St.Label({

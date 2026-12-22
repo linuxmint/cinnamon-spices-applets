@@ -1,5 +1,4 @@
 {
-
     "layout": {
         "type": "layout",
         "pages": [
@@ -14,6 +13,7 @@
             "title": "Appearance",
             "sections": [
                 "appearance-section",
+                "search-bar-section",
                 "panel-section"
             ]
         },
@@ -56,6 +56,14 @@
                 "show-favorites",
                 "show-places",
                 "show-system"
+            ]
+        },
+        "search-bar-section": {
+            "type": "section",
+            "title": "Search",
+            "keys": [
+                "show-search-bar",
+                "search-bar-placement"
             ]
         },
         "panel-section": {
@@ -144,6 +152,21 @@
         "type": "switch",
         "default": true,
         "description": "System"
+    },
+    "show-search-bar": {
+        "type": "switch",
+        "default": true,
+        "description": "Show search bar"
+    },
+    "search-bar-placement": {
+        "type": "combobox",
+        "default": "top",
+        "description": "Position of the search bar",
+        "options": {
+            "At the top": "top",
+            "At the bottom": "bottom"
+        },
+        "dependency": "show-search-bar"
     },
     "bar-custom": {
         "type": "switch",
