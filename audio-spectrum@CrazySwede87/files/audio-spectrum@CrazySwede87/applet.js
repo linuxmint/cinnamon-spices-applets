@@ -285,12 +285,14 @@ AudioSpectrum.prototype = {
             description: [details, mode].filter(Boolean).join('\n\n')
         }));
         const _hide = new CheckBox.CheckBox(this._("Don't show this message again"), null, true);
-        dialog.contentLayout.add_child(_hide);
+        const widget = _hide.actor ?? _hide;
+        widget.checked = true;
+        dialog.contentLayout.add_child(widget);
         dialog.setButtons([{
             label: this._("OK"),
             default: true,
             action: () => {
-                this._settings.setValue('hide_cava_notice', _hide.checked);
+                this._settings.setValue('hide_cava_notice', widget.checked);
                 dialog.close();
             }
         }]);
