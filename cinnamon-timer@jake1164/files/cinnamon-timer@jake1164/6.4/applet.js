@@ -393,14 +393,7 @@ class MyApplet extends Applet.TextIconApplet {
             this.menu.open();
         }
         if (this.SoundPromptOn) {
-            try {
-                Util.spawnCommandLine("play -v " + this.SoundVolume/100 + " " + this.SoundPath);
-            }
-            catch (e) {
-                // spawnCommandLine does not actually throw exception when a sound fails to play
-                // ie. sox not installed.
-                global.logError(e);
-            }
+            this.playSound();
         }
 
         if (this.MessagePromptOn) {
@@ -417,6 +410,23 @@ class MyApplet extends Applet.TextIconApplet {
             this.alarmOn = false;
             this.doStartTimer();
         }
+    }
+
+    playSound() {
+        let volume = this.SoundVolume / 100;
+        let command = null;
+
+        if (GLib.find_program_in_path("play"))
+            command = ["play", "-v", volume.toString(), this.SoundPath];
+        else if (GLib.find_program_in_path("paplay"))
+            command = ["paplay", "--volume", Math.round(volume * 65536).toString(), this.SoundPath];
+        else if (GLib.find_program_in_path("canberra-gtk-play"))
+            command = ["canberra-gtk-play", "--file", this.SoundPath, "--volume", (20 * Math.log10(volume)).toFixed(2)];
+
+        if (command)
+            Util.spawn(command);
+        else
+            global.logWarning("Cinnamon Timer: no sound player found. Install sox, pulseaudio-utils or libcanberra.");
     }
 
     doClearAlarm() {
