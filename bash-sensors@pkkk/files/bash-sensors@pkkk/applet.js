@@ -97,7 +97,7 @@ MyApplet.prototype = {
 
     update_cmd1: function (cmd_output, cmd_error, cmd_exit_code) {
         if(cmd_exit_code != 0) {
-            global.logError("[bash-sensors@pkkk]: update_cmd1: command failed with error:\n" + cmd_error);            
+            global.logError("[bash-sensors@pkkk]: update_cmd1: command failed with error:\n" + cmd_error);
             this.labels[0] = "Error!";
         } else {
             this.labels[0] = cmd_output.toString().replace(/\n/g, "").substring(0, 50).trimRight();
@@ -198,12 +198,18 @@ MyApplet.prototype = {
     autoupdate: function () {
         // Wait for startup command to finish
         if (!this.wait_for_startup_cmd) {
-        this.update();
+            this.update();
         }
 
-        if (this.refreshInterval) {
-            Mainloop.timeout_add_seconds(this.refreshInterval, Lang.bind(this, this.autoupdate));
+        if (this.refreshInterval && !this.interval) {
+            this.interval = Util.setInterval(() => {
+                this.autoupdate();
+            }, this.refreshInterval * 1000);
         }
+    },
+
+    on_applet_removed_from_panel: function () {
+        Util.clearInterval(this.interval);
     },
 
     bind_settings: function () {
