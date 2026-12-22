@@ -8,15 +8,41 @@ msgstr ""
 "Project-Id-Version: audio-spectrum@CrazySwede87 1.3\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-20 15:44+0100\n"
+"POT-Creation-Date: 2026-12-22 02:36+0100\n"
 "PO-Revision-Date: \n"
-"Last-Translator: \n"
+"Last-Translator: claudiux\n"
 "Language-Team: \n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.10\n"
+"X-Generator: Poedit 3.9\n"
+
+#. applet.js:281
+#, javascript-format
+msgid ""
+"CAVA %s detected. For improved frequency analysis, update to CAVA 1.0 or "
+"later when available through your system's package manager."
+msgstr ""
+"Se ha detectado CAVA %s. Para obtener un análisis de frecuencias más "
+"preciso, actualiza a CAVA 1.0 o una versión posterior cuando esté "
+"disponible a través del gestor de paquetes de tu sistema."
+
+#. applet.js:282
+msgid "Compatibility mode is active."
+msgstr "El modo de compatibilidad está activo."
+
+#. applet.js:284
+msgid "Audio Spectrum — CAVA compatibility"
+msgstr "Espectro de audio — Compatibilidad con CAVA"
+
+#. applet.js:287
+msgid "Don't show this message again"
+msgstr "No volver a mostrar este mensaje"
+
+#. applet.js:290
+msgid "OK"
+msgstr "OK"
 
 #. metadata.json->name
 msgid "Audio Spectrum"
@@ -194,6 +220,12 @@ msgstr "Panel claro"
 msgid "Dark panel"
 msgstr "Panel oscuro"
 
+#. settings-schema.json->cleanup_label->description
+msgid "Hover your mouse over this applet to remove its highlight."
+msgstr ""
+"Pasa el cursor por encima de este applet para que recupere su aspecto "
+"normal."
+
 #. settings-schema.json->animation->title
 msgid "Audio Spectrum — Motion"
 msgstr "Espectro de audio — Movimiento"
@@ -250,3 +282,7 @@ msgstr "Restablecer la configuración del espectro de audio"
 msgid "Reset every Audio Spectrum option to its original value"
 msgstr ""
 "Restablece todas las opciones del espectro de audio a su valor original"
+
+#. settings-schema.json->reload_button->description
+msgid "Refresh Display"
+msgstr "Actualizar la visualización"
