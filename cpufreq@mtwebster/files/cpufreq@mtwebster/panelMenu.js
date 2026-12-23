@@ -17,7 +17,7 @@ const PanelLoc = {
   right : 3
 };
 
-function ButtonBox(params) {
+var ButtonBox = function(params) {
     this._init.apply(this, arguments);
 };
 
@@ -100,9 +100,9 @@ ButtonBox.prototype = {
     },
 }
 
-function Button(menuAlignment) {
+var Button = function(menuAlignment) {
     this._init(menuAlignment);
-}
+};
 
 Button.prototype = {
     __proto__: ButtonBox.prototype,
@@ -131,8 +131,9 @@ Button.prototype = {
 
             if (Main.panel.panelPosition == PanelLoc.top || Main.panel.panelPosition == PanelLoc.bottom) // horizontal panel
             {
+            let panel_actor = Main.panel.actor || Main.panel;
             this.menu.actor.style = ('max-height: ' +
-                                     Math.round(monitor.height - Main.panel.actor.height) +
+                                     Math.round(monitor.height - panel_actor.get_height()) +
                                      'px;');
             }
             else

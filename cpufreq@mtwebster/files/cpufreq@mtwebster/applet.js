@@ -35,13 +35,8 @@ const Signals = imports.signals;
 const Cinnamon = imports.gi.Cinnamon;
 const Applet = imports.ui.applet;
 const Settings = imports.ui.settings;
-let PanelMenu;
-if (typeof require !== 'undefined') {
-    PanelMenu = require('./panelMenu');
-} else {
-    const AppletDir = imports.ui.appletManager.applets['cpufreq@mtwebster'];
-    PanelMenu = AppletDir.panelMenu;
-}
+const AppletDir = imports.ui.appletManager.applets[UUID];
+const PanelMenu = AppletDir.panelMenu;
 
 const DEFAULT_STYLE = "2";
 const DEFAULT_DIGIT_TYPE = "0";
@@ -146,11 +141,11 @@ Panel_Indicator.prototype = {
 
     _init: function(name, parent, orientation) {
         PanelMenu.Button.prototype._init.call(this);
-        if (orientation)
-            this.menu._orientation = orientation;
+        this.panel_orientation = orientation;
         this.name = name
         this._parent = parent;
         this.buildit();
+        this._parent.applet._indicatorMenuManager.addMenu(this.menu);
     },
 
     buildit: function() {
@@ -196,16 +191,16 @@ Panel_Indicator.prototype = {
         if ((this.graph.visible || this.box.visible) == false) {
             return;
         }
-        let [width, heigth] = this.graph.get_surface_size();
+        let [width, graph_height] = this.graph.get_surface_size();
         let cr = this.graph.get_context();
         let value = this._parent.avg_freq / this._parent.max;
         let [res, color] = Clutter.Color.from_string(background);
         Clutter.cairo_set_source_color(cr, color);
-        cr.rectangle(0, 0, width, height);
+        cr.rectangle(0, 0, width, graph_height);
         cr.fill();
         [res, color] = Clutter.Color.from_string(num_to_color(this._parent.avg_freq, this._parent.lower, this._parent.upper));
         Clutter.cairo_set_source_color(cr, color);
-        cr.rectangle(0, height * (1 - value), width, height);
+        cr.rectangle(0, graph_height * (1 - value), width, graph_height);
         cr.fill();
     },
 
@@ -221,6 +216,10 @@ Panel_Indicator.prototype = {
 
     add_menu_items: function() {
         this.menu_items = [];
+        let title = this.name == 'cpu' ? _("All CPUs") : _("CPU %s").format(this.name.replace(/^cpu/, ''));
+        let title_item = new PopupMenu.PopupMenuItem(title, { reactive: false });
+        this.menu.addMenuItem(title_item);
+
         for (let i in this._parent.avail_freqs) {
             let menu_item = new PopupMenu.PopupBaseMenuItem(null, { reactive: true });
             let val_label = new St.Label({ text: num_to_freq_menu(this._parent.avail_freqs[i]) });
@@ -248,22 +247,29 @@ Panel_Indicator.prototype = {
         }
     },
     _onButtonPress: function(actor, event) {
-        if ((this.menu._orientation == 0))
-            this.menu.setOrientation(St.Side.BOTTOM);
-        else if ((this.menu._orientation == 2))
+        if (this.panel_orientation == St.Side.TOP)
             this.menu.setOrientation(St.Side.TOP);
+        else if (this.panel_orientation == St.Side.BOTTOM)
+            this.menu.setOrientation(St.Side.BOTTOM);
         if (global.settings.get_boolean("panel-edit-mode"))
             return false;
         if (event.get_button() == 3) {
+            if (this.menu.isOpen)
+                this.menu.close(false);
             return false;
         }
+        // The context menu is anchored to the whole applet, so Cinnamon treats
+        // indicator clicks as clicks inside it instead of switching menus.
+        if (this._parent.applet._applet_context_menu.isOpen)
+            this._parent.applet._applet_context_menu.close(false);
         if (!this.menu.isOpen) {
             // Setting the max-height won't do any good if the minimum height of the
             // menu is higher then the screen; it's useful if part of the menu is
             // scrollable so the minimum height is smaller than the natural height
             let monitor = Main.layoutManager.primaryMonitor;
+            let panel_actor = Main.panel.actor || Main.panel;
             this.menu.actor.style = ('max-height: ' +
-                                     Math.round(monitor.height - Main.panel.actor.height) +
+                                     Math.round(monitor.height - panel_actor.get_height()) +
                                      'px;');
         }
         this.menu.toggle();
@@ -279,6 +285,8 @@ Panel_Indicator.prototype = {
             this._parent.disconnect(this.cur_changed_id);
             this.cur_changed_id = 0;
         }
+        if (this._parent.applet._indicatorMenuManager)
+            this._parent.applet._indicatorMenuManager.removeMenu(this.menu);
     }
 };
 
@@ -287,8 +295,9 @@ function CpufreqSelectorBase() {
 }
 CpufreqSelectorBase.prototype = {
     arg: { governor: '-g', freq: '-f' },
-    _init: function(cpu, orientation) {
+    _init: function(cpu, orientation, applet) {
         this.orientation = orientation;
+        this.applet = applet;
         this.cpunum = cpu.replace(/cpu/, '');
         this.cpufreq_path = cpu_path + '/' + cpu + '/cpufreq/';
         this.get_avail();
@@ -363,8 +372,9 @@ function CpufreqSelector() {
 CpufreqSelector.prototype = {
     __proto__: CpufreqSelectorBase.prototype,
 
-    _init: function(cpu, orientation, selectors) {
+    _init: function(cpu, orientation, selectors, applet) {
         this.orientation = orientation;
+        this.applet = applet;
         this.selectors = selectors
         this.cpunum = cpu.replace(/cpu/, '');
         this.cpufreq_path = cpu_path + '/' + cpu + '/cpufreq/';
@@ -442,6 +452,8 @@ MyApplet.prototype = {
 
     _init: function(metadata, orientation, panel_height, instance_id) {
         Applet.Applet.prototype._init.call(this, orientation, panel_height, instance_id);
+        this._panel_allocation_id = 0;
+        this._panel_actor = null;
         try {
             this.uuid = metadata['uuid'];
             this.orientation = orientation;
@@ -450,6 +462,7 @@ MyApplet.prototype = {
             this.cpu_ids = [];
             this.selectors = [];
             this.atomic = false;
+            this._indicatorMenuManager = null;
 
             this.summary = null;
             this.main_box = null;
@@ -542,6 +555,11 @@ MyApplet.prototype = {
             null);
     },
 
+    _getPanelActor: function() {
+        // Older Cinnamon wraps the panel actor; newer Cinnamon uses the panel itself.
+        return this.panel.actor || this.panel;
+    },
+
     rebuild: function() {
         background = this.background;
         cpus_to_monitor = this.cpus;
@@ -555,6 +573,15 @@ MyApplet.prototype = {
         low_color = this.low_color;
         mid_color = this.med_color;
         hi_color = this.high_color;
+
+        try {
+            let panel_actor = this._getPanelActor();
+            let panel_size = this.panel.is_vertical ? panel_actor.get_width() : panel_actor.get_height();
+            if (panel_size > 0)
+                height = panel_size;
+        } catch (e) {
+            global.logError(e);
+        }
 
         if (this.atomic)
             return;
@@ -574,11 +601,9 @@ MyApplet.prototype = {
 
         this.cpu_ids = [];
         this.selectors = [];
+        this._indicatorMenuManager = new PopupMenu.PopupMenuManager(this);
 
         try {
-            if (this._panelHeight)
-                height = Math.floor(this._panelHeight - (this._panelHeight * .05));
-
             this.main_box = new St.BoxLayout({ pack_start: true });
             this.actor.add(this.main_box);
             FileUtils.listDirAsync(cpu_dir, Lang.bind(this, this.add_cpus_frm_files));
@@ -593,14 +618,15 @@ MyApplet.prototype = {
             for (let i in cpu_child)
                 if (pattern.test(cpu_child[i].get_name()))
                     this.cpu_ids.push(cpu_child[i].get_name());
+            this.cpu_ids.sort(function(a, b) {
+                return parseInt(b.substring(3)) - parseInt(a.substring(3));
+            });
             for (let i in this.cpu_ids) {
-                this.selectors[i] = new CpufreqSelectorBase(this.cpu_ids[i], this.orientation);
+                this.selectors[i] = new CpufreqSelectorBase(this.cpu_ids[i], this.orientation, this);
                 this.main_box.add_actor(this.selectors[i].indicator.actor);
-                Main.panel._menus.addMenu(this.selectors[i].indicator.menu);
             }
-            this.summary = new CpufreqSelector('cpu', this.orientation, this.selectors);
+            this.summary = new CpufreqSelector('cpu', this.orientation, this.selectors, this);
             this.main_box.add_actor(this.summary.indicator.actor);
-            Main.panel._menus.addMenu(this.summary.indicator.menu);
             let visible = [];
             for (let i in this.selectors)
                 visible[i] = true;
@@ -627,10 +653,38 @@ MyApplet.prototype = {
     },
 
     on_panel_height_changed: function() {
-        this.rebuild();
+        // Panel size changes can arrive before its new actor allocation is applied.
+        if (this._panel_allocation_id) {
+            this._panel_actor.disconnect(this._panel_allocation_id);
+        }
+        this._panel_actor = this._getPanelActor();
+        this._panel_allocation_id = this._panel_actor.connect('notify::allocation', Lang.bind(this, function() {
+            this._panel_actor.disconnect(this._panel_allocation_id);
+            this._panel_allocation_id = 0;
+            this._panel_actor = null;
+            this.rebuild();
+        }));
+    },
+
+    on_orientation_changed: function(orientation) {
+        this.orientation = orientation;
+        for (let i in this.selectors) {
+            this.selectors[i].orientation = orientation;
+            this.selectors[i].indicator.panel_orientation = orientation;
+        }
+        if (this.summary) {
+            this.summary.orientation = orientation;
+            this.summary.indicator.panel_orientation = orientation;
+        }
     },
 
     on_applet_removed_from_panel: function() {
+        if (this._panel_allocation_id) {
+            this._panel_actor.disconnect(this._panel_allocation_id);
+            this._panel_allocation_id = 0;
+            this._panel_actor = null;
+        }
+
         if (this.main_box) {
             this.actor.remove_actor(this.main_box);
         }
@@ -642,5 +696,6 @@ MyApplet.prototype = {
         if (this.summary) {
             this.summary._destroy()
         }
+        this._indicatorMenuManager = null;
     }
 };
