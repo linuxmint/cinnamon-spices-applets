@@ -1,190 +1,213 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# CPU FREQUENCY APPLET
+# This file is put in the public domain.
+# mtwebster, 2016
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-04-20 10:31+0800\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Project-Id-Version: cpufreq@mtwebster 1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-23 23:14+0200\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: applet.js:280
+#. applet.js:218
+msgid "All CPUs"
+msgstr ""
+
+#. applet.js:218
+#, javascript-format
+msgid "CPU %s"
+msgstr ""
+
+#. applet.js:330
 msgid "CPU frequency scaling unavailable"
 msgstr ""
 
-#: applet.js:281
+#. applet.js:331
 msgid ""
-"Your system does not appear to support CPU frequency scaling.  Unfortunately"
-" this applet is of no use to you."
+"Your system does not appear to support CPU frequency scaling.  Unfortunately "
+"this applet is of no use to you."
 msgstr ""
 
-#: applet.js:421
-msgid "Configure Applet"
-msgstr ""
-
-#: applet.js:433
+#. applet.js:481
 msgid "CPU frequency switcher program not installed"
 msgstr ""
 
-#: applet.js:434
+#. applet.js:482
 msgid ""
-"You appear to be missing the required program, 'cpufreq-selector.'  This program is needed to perform scaling or governor switching.\n"
+"You appear to be missing the required program, 'cpufreq-selector.'  This "
+"program is needed to perform scaling or governor switching.\n"
 "\n"
 msgstr ""
 
-#: applet.js:435
+#. applet.js:483
 msgid ""
 "This program is ordinarily provided by the package: gnome-applets\n"
 "\n"
 msgstr ""
 
-#: applet.js:436
+#. applet.js:484
 msgid ""
-"If you're on Linux Mint or Ubuntu, you can install this using the following command:\n"
+"If you're on Linux Mint or Ubuntu, you can install this using the following "
+"command:\n"
 "\n"
 msgstr ""
 
-#: applet.js:437
+#. applet.js:485
 msgid "apt install --no-install-recommends gnome-applets"
 msgstr ""
 
-#. cpufreq@mtwebster->metadata.json->description
-msgid "Display and control cpu frequency"
-msgstr ""
-
-#. cpufreq@mtwebster->metadata.json->name
+#. metadata.json->name
 msgid "CPU Frequency Applet"
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->head->description
+#. metadata.json->description
+msgid "Display and control cpu frequency"
+msgstr ""
+
+#. settings-schema.json->head->description
 msgid "General"
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->med-color->description
-msgid "The medium level color for each graph bar:"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->med-color->tooltip
-msgid "Click the button to select a new medium level status color"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->low-color->description
-msgid "The low level color for each graph bar:"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->low-color->tooltip
-msgid "Click the button to select a new low level status color"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->description
-msgid "Show clock speed or percentage:"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->tooltip
-msgid "Display the clock speed or a percentage of the maximum clock speed."
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->options
-msgid "Percentage"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->options
-msgid "Clock speed"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->high-color->description
-msgid "The high level color for each graph bar:"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->high-color->tooltip
-msgid "Click the button to select a new high level status color"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->text-color->description
-msgid "The text color for the applet:"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->text-color->tooltip
-msgid "Click the button to select a text color"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->display-style->description
+#. settings-schema.json->display-style->description
 msgid "Display style:"
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->display-style->tooltip
-msgid "Select to show graphs only, values only, or both."
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->display-style->options
+#. settings-schema.json->display-style->options
 msgid "Graph"
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->display-style->options
+#. settings-schema.json->display-style->options
 msgid "Digit"
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->display-style->options
+#. settings-schema.json->display-style->options
 msgid "Both"
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->graph-width->description
-msgid "Width of individual bars:"
+#. settings-schema.json->display-style->tooltip
+msgid "Select to show graphs only, values only, or both."
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->graph-width->tooltip
-msgid "Move the slider to adjust the width of individual CPU graph bars"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->background->description
-msgid "The background color for each graph bar:"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->background->tooltip
-msgid "Click the button to select a new bar background color"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->colors-head->description
-msgid "Colors"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->refresh-rate->description
-msgid "Refresh rate:"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->refresh-rate->tooltip
-msgid ""
-"Move the slider to adjust how often the applet updates.  Note: this can have"
-" a large impact on system performance if you set it too low"
-msgstr ""
-
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->description
+#. settings-schema.json->cpus-to-monitor->description
 msgid "CPUs to display:"
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->tooltip
+#. settings-schema.json->cpus-to-monitor->options
+msgid "Summary and individual"
+msgstr ""
+
+#. settings-schema.json->cpus-to-monitor->options
+msgid "Individual only"
+msgstr ""
+
+#. settings-schema.json->cpus-to-monitor->options
+msgid "Summary only"
+msgstr ""
+
+#. settings-schema.json->cpus-to-monitor->tooltip
 msgid ""
 "Select to show individual CPUs and a summary, only individuals, or only a "
 "summary"
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->options
-msgid "Summary and individual"
+#. settings-schema.json->digit-type->description
+msgid "Show clock speed or percentage:"
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->options
-msgid "Summary only"
+#. settings-schema.json->digit-type->options
+msgid "Clock speed"
 msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->options
-msgid "Individual only"
+#. settings-schema.json->digit-type->options
+msgid "Percentage"
+msgstr ""
+
+#. settings-schema.json->digit-type->tooltip
+msgid "Display the clock speed or a percentage of the maximum clock speed."
+msgstr ""
+
+#. settings-schema.json->graph-width->description
+msgid "Width of individual bars:"
+msgstr ""
+
+#. settings-schema.json->graph-width->tooltip
+msgid "Move the slider to adjust the width of individual CPU graph bars"
+msgstr ""
+
+#. settings-schema.json->refresh-rate->description
+msgid "Refresh rate:"
+msgstr ""
+
+#. settings-schema.json->refresh-rate->tooltip
+msgid ""
+"Move the slider to adjust how often the applet updates.  Note: this can have "
+"a large impact on system performance if you set it too low"
+msgstr ""
+
+#. settings-schema.json->lower-border->description
+msgid "Lower border:"
+msgstr ""
+
+#. settings-schema.json->lower-border->tooltip
+msgid "Percentage of CPU to define low usage"
+msgstr ""
+
+#. settings-schema.json->upper-border->description
+msgid "Upper border:"
+msgstr ""
+
+#. settings-schema.json->upper-border->tooltip
+msgid "Percentage of CPU to define high usage"
+msgstr ""
+
+#. settings-schema.json->colors-head->description
+msgid "Colors"
+msgstr ""
+
+#. settings-schema.json->background->description
+msgid "The background color for each graph bar:"
+msgstr ""
+
+#. settings-schema.json->background->tooltip
+msgid "Click the button to select a new bar background color"
+msgstr ""
+
+#. settings-schema.json->low-color->description
+msgid "The low level color for each graph bar:"
+msgstr ""
+
+#. settings-schema.json->low-color->tooltip
+msgid "Click the button to select a new low level status color"
+msgstr ""
+
+#. settings-schema.json->med-color->description
+msgid "The medium level color for each graph bar:"
+msgstr ""
+
+#. settings-schema.json->med-color->tooltip
+msgid "Click the button to select a new medium level status color"
+msgstr ""
+
+#. settings-schema.json->high-color->description
+msgid "The high level color for each graph bar:"
+msgstr ""
+
+#. settings-schema.json->high-color->tooltip
+msgid "Click the button to select a new high level status color"
+msgstr ""
+
+#. settings-schema.json->text-color->description
+msgid "The text color for the applet:"
+msgstr ""
+
+#. settings-schema.json->text-color->tooltip
+msgid "Click the button to select a text color"
 msgstr ""

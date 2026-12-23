@@ -1,14 +1,15 @@
-# SOME DESCRIPTIVE TITLE.
+# CPU FREQUENCY APPLET
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# mtwebster, 2016
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-04-20 10:31+0800\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-23 23:14+0200\n"
 "PO-Revision-Date: 2025-10-11 23:52+0700\n"
 "Last-Translator: loccun <huynhloc.contact@gmail.com>\n"
 "Language-Team: \n"
@@ -18,11 +19,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: applet.js:280
+#. applet.js:218
+msgid "All CPUs"
+msgstr ""
+
+#. applet.js:218
+#, javascript-format
+msgid "CPU %s"
+msgstr ""
+
+#. applet.js:330
 msgid "CPU frequency scaling unavailable"
 msgstr "Không thể thay đổi tần số CPU"
 
-#: applet.js:281
+#. applet.js:331
 msgid ""
 "Your system does not appear to support CPU frequency scaling.  Unfortunately "
 "this applet is of no use to you."
@@ -30,15 +40,11 @@ msgstr ""
 "Hệ thống của bạn không hỗ trợ thay đổi tần số CPU. Rất tiếc, applet này sẽ "
 "không có tác dụng với bạn."
 
-#: applet.js:421
-msgid "Configure Applet"
-msgstr "Cấu hình Applet"
-
-#: applet.js:433
+#. applet.js:481
 msgid "CPU frequency switcher program not installed"
 msgstr "Chưa cài đặt chương trình chuyển tần số CPU"
 
-#: applet.js:434
+#. applet.js:482
 msgid ""
 "You appear to be missing the required program, 'cpufreq-selector.'  This "
 "program is needed to perform scaling or governor switching.\n"
@@ -48,7 +54,7 @@ msgstr ""
 "Chương trình này cần thiết để thay đổi tần số hoặc chế độ CPU.\n"
 "\n"
 
-#: applet.js:435
+#. applet.js:483
 msgid ""
 "This program is ordinarily provided by the package: gnome-applets\n"
 "\n"
@@ -56,7 +62,7 @@ msgstr ""
 "Chương trình này thường được cung cấp trong gói: gnome-applets\n"
 "\n"
 
-#: applet.js:436
+#. applet.js:484
 msgid ""
 "If you're on Linux Mint or Ubuntu, you can install this using the following "
 "command:\n"
@@ -65,115 +71,94 @@ msgstr ""
 "Nếu bạn đang dùng Linux Mint hoặc Ubuntu, có thể cài đặt bằng lệnh sau:\n"
 "\n"
 
-#: applet.js:437
+#. applet.js:485
 msgid "apt install --no-install-recommends gnome-applets"
 msgstr "apt install --no-install-recommends gnome-applets"
 
-#. cpufreq@mtwebster->metadata.json->description
-msgid "Display and control cpu frequency"
-msgstr "Hiển thị và điều khiển tần số CPU"
-
-#. cpufreq@mtwebster->metadata.json->name
+#. metadata.json->name
 msgid "CPU Frequency Applet"
 msgstr "Applet Tần số CPU"
 
-#. cpufreq@mtwebster->settings-schema.json->head->description
+#. metadata.json->description
+msgid "Display and control cpu frequency"
+msgstr "Hiển thị và điều khiển tần số CPU"
+
+#. settings-schema.json->head->description
 msgid "General"
 msgstr "Chung"
 
-#. cpufreq@mtwebster->settings-schema.json->med-color->description
-msgid "The medium level color for each graph bar:"
-msgstr "Màu mức trung bình cho mỗi cột đồ thị:"
-
-#. cpufreq@mtwebster->settings-schema.json->med-color->tooltip
-msgid "Click the button to select a new medium level status color"
-msgstr "Nhấp nút để chọn màu trạng thái mức trung bình mới"
-
-#. cpufreq@mtwebster->settings-schema.json->low-color->description
-msgid "The low level color for each graph bar:"
-msgstr "Màu mức thấp cho mỗi cột đồ thị:"
-
-#. cpufreq@mtwebster->settings-schema.json->low-color->tooltip
-msgid "Click the button to select a new low level status color"
-msgstr "Nhấp nút để chọn màu trạng thái mức thấp mới"
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->description
-msgid "Show clock speed or percentage:"
-msgstr "Hiển thị tốc độ xung hoặc phần trăm:"
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->tooltip
-msgid "Display the clock speed or a percentage of the maximum clock speed."
-msgstr "Hiển thị tốc độ xung hoặc phần trăm so với tốc độ tối đa."
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->options
-msgid "Percentage"
-msgstr "Phần trăm"
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->options
-msgid "Clock speed"
-msgstr "Tốc độ xung"
-
-#. cpufreq@mtwebster->settings-schema.json->high-color->description
-msgid "The high level color for each graph bar:"
-msgstr "Màu mức cao cho mỗi cột đồ thị:"
-
-#. cpufreq@mtwebster->settings-schema.json->high-color->tooltip
-msgid "Click the button to select a new high level status color"
-msgstr "Nhấp nút để chọn màu trạng thái mức cao mới"
-
-#. cpufreq@mtwebster->settings-schema.json->text-color->description
-msgid "The text color for the applet:"
-msgstr "Màu văn bản của applet:"
-
-#. cpufreq@mtwebster->settings-schema.json->text-color->tooltip
-msgid "Click the button to select a text color"
-msgstr "Nhấp nút để chọn màu văn bản"
-
-#. cpufreq@mtwebster->settings-schema.json->display-style->description
+#. settings-schema.json->display-style->description
 msgid "Display style:"
 msgstr "Kiểu hiển thị:"
 
-#. cpufreq@mtwebster->settings-schema.json->display-style->tooltip
-msgid "Select to show graphs only, values only, or both."
-msgstr "Chọn hiển thị chỉ đồ thị, chỉ giá trị hoặc cả hai."
-
-#. cpufreq@mtwebster->settings-schema.json->display-style->options
+#. settings-schema.json->display-style->options
 msgid "Graph"
 msgstr "Đồ thị"
 
-#. cpufreq@mtwebster->settings-schema.json->display-style->options
+#. settings-schema.json->display-style->options
 msgid "Digit"
 msgstr "Số"
 
-#. cpufreq@mtwebster->settings-schema.json->display-style->options
+#. settings-schema.json->display-style->options
 msgid "Both"
 msgstr "Cả hai"
 
-#. cpufreq@mtwebster->settings-schema.json->graph-width->description
+#. settings-schema.json->display-style->tooltip
+msgid "Select to show graphs only, values only, or both."
+msgstr "Chọn hiển thị chỉ đồ thị, chỉ giá trị hoặc cả hai."
+
+#. settings-schema.json->cpus-to-monitor->description
+msgid "CPUs to display:"
+msgstr "CPU hiển thị:"
+
+#. settings-schema.json->cpus-to-monitor->options
+msgid "Summary and individual"
+msgstr "Tổng quan và chi tiết"
+
+#. settings-schema.json->cpus-to-monitor->options
+msgid "Individual only"
+msgstr "Chỉ chi tiết"
+
+#. settings-schema.json->cpus-to-monitor->options
+msgid "Summary only"
+msgstr "Chỉ tổng quan"
+
+#. settings-schema.json->cpus-to-monitor->tooltip
+msgid ""
+"Select to show individual CPUs and a summary, only individuals, or only a "
+"summary"
+msgstr ""
+"Chọn hiển thị cả từng CPU và tổng quan, chỉ từng CPU hoặc chỉ tổng quan"
+
+#. settings-schema.json->digit-type->description
+msgid "Show clock speed or percentage:"
+msgstr "Hiển thị tốc độ xung hoặc phần trăm:"
+
+#. settings-schema.json->digit-type->options
+msgid "Clock speed"
+msgstr "Tốc độ xung"
+
+#. settings-schema.json->digit-type->options
+msgid "Percentage"
+msgstr "Phần trăm"
+
+#. settings-schema.json->digit-type->tooltip
+msgid "Display the clock speed or a percentage of the maximum clock speed."
+msgstr "Hiển thị tốc độ xung hoặc phần trăm so với tốc độ tối đa."
+
+#. settings-schema.json->graph-width->description
 msgid "Width of individual bars:"
 msgstr "Chiều rộng của từng cột:"
 
-#. cpufreq@mtwebster->settings-schema.json->graph-width->tooltip
+#. settings-schema.json->graph-width->tooltip
 msgid "Move the slider to adjust the width of individual CPU graph bars"
 msgstr "Di chuyển thanh trượt để điều chỉnh độ rộng của các cột CPU"
 
-#. cpufreq@mtwebster->settings-schema.json->background->description
-msgid "The background color for each graph bar:"
-msgstr "Màu nền cho mỗi cột đồ thị:"
-
-#. cpufreq@mtwebster->settings-schema.json->background->tooltip
-msgid "Click the button to select a new bar background color"
-msgstr "Nhấp nút để chọn màu nền mới cho cột"
-
-#. cpufreq@mtwebster->settings-schema.json->colors-head->description
-msgid "Colors"
-msgstr "Màu sắc"
-
-#. cpufreq@mtwebster->settings-schema.json->refresh-rate->description
+#. settings-schema.json->refresh-rate->description
 msgid "Refresh rate:"
 msgstr "Tốc độ làm mới:"
 
-#. cpufreq@mtwebster->settings-schema.json->refresh-rate->tooltip
+#. settings-schema.json->refresh-rate->tooltip
 msgid ""
 "Move the slider to adjust how often the applet updates.  Note: this can have "
 "a large impact on system performance if you set it too low"
@@ -181,24 +166,62 @@ msgstr ""
 "Di chuyển thanh trượt để điều chỉnh tần suất cập nhật applet.\n"
 "Lưu ý: đặt quá thấp có thể ảnh hưởng đến hiệu năng hệ thống."
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->description
-msgid "CPUs to display:"
-msgstr "CPU hiển thị:"
+#. settings-schema.json->lower-border->description
+msgid "Lower border:"
+msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->tooltip
-msgid ""
-"Select to show individual CPUs and a summary, only individuals, or only a "
-"summary"
-msgstr "Chọn hiển thị cả từng CPU và tổng quan, chỉ từng CPU hoặc chỉ tổng quan"
+#. settings-schema.json->lower-border->tooltip
+msgid "Percentage of CPU to define low usage"
+msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->options
-msgid "Summary and individual"
-msgstr "Tổng quan và chi tiết"
+#. settings-schema.json->upper-border->description
+msgid "Upper border:"
+msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->options
-msgid "Summary only"
-msgstr "Chỉ tổng quan"
+#. settings-schema.json->upper-border->tooltip
+msgid "Percentage of CPU to define high usage"
+msgstr ""
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->options
-msgid "Individual only"
-msgstr "Chỉ chi tiết"
+#. settings-schema.json->colors-head->description
+msgid "Colors"
+msgstr "Màu sắc"
+
+#. settings-schema.json->background->description
+msgid "The background color for each graph bar:"
+msgstr "Màu nền cho mỗi cột đồ thị:"
+
+#. settings-schema.json->background->tooltip
+msgid "Click the button to select a new bar background color"
+msgstr "Nhấp nút để chọn màu nền mới cho cột"
+
+#. settings-schema.json->low-color->description
+msgid "The low level color for each graph bar:"
+msgstr "Màu mức thấp cho mỗi cột đồ thị:"
+
+#. settings-schema.json->low-color->tooltip
+msgid "Click the button to select a new low level status color"
+msgstr "Nhấp nút để chọn màu trạng thái mức thấp mới"
+
+#. settings-schema.json->med-color->description
+msgid "The medium level color for each graph bar:"
+msgstr "Màu mức trung bình cho mỗi cột đồ thị:"
+
+#. settings-schema.json->med-color->tooltip
+msgid "Click the button to select a new medium level status color"
+msgstr "Nhấp nút để chọn màu trạng thái mức trung bình mới"
+
+#. settings-schema.json->high-color->description
+msgid "The high level color for each graph bar:"
+msgstr "Màu mức cao cho mỗi cột đồ thị:"
+
+#. settings-schema.json->high-color->tooltip
+msgid "Click the button to select a new high level status color"
+msgstr "Nhấp nút để chọn màu trạng thái mức cao mới"
+
+#. settings-schema.json->text-color->description
+msgid "The text color for the applet:"
+msgstr "Màu văn bản của applet:"
+
+#. settings-schema.json->text-color->tooltip
+msgid "Click the button to select a text color"
+msgstr "Nhấp nút để chọn màu văn bản"

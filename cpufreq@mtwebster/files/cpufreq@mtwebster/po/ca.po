@@ -1,14 +1,15 @@
-# SOME DESCRIPTIVE TITLE.
+# CPU FREQUENCY APPLET
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# mtwebster, 2016
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-04-20 10:31+0800\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-23 23:14+0200\n"
 "PO-Revision-Date: 2024-07-22 01:51+0200\n"
 "Last-Translator: Odyssey <odysseyhyd@gmail.com>\n"
 "Language-Team: \n"
@@ -18,11 +19,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: applet.js:280
+#. applet.js:218
+msgid "All CPUs"
+msgstr ""
+
+#. applet.js:218
+#, javascript-format
+msgid "CPU %s"
+msgstr ""
+
+#. applet.js:330
 msgid "CPU frequency scaling unavailable"
 msgstr "Escalat de la freqüència de la CPU no disponible"
 
-#: applet.js:281
+#. applet.js:331
 msgid ""
 "Your system does not appear to support CPU frequency scaling.  Unfortunately "
 "this applet is of no use to you."
@@ -30,15 +40,11 @@ msgstr ""
 "Sembla que el vostre sistema no suporta l'escalat de la freqüència de CPU.  "
 "Per tant, aquesta miniaplicació no us serveix de res."
 
-#: applet.js:421
-msgid "Configure Applet"
-msgstr "Configurar la miniaplicació"
-
-#: applet.js:433
+#. applet.js:481
 msgid "CPU frequency switcher program not installed"
 msgstr "El paquet per a canviar la freqüència de la CPU no està instal·lat"
 
-#: applet.js:434
+#. applet.js:482
 msgid ""
 "You appear to be missing the required program, 'cpufreq-selector.'  This "
 "program is needed to perform scaling or governor switching.\n"
@@ -47,7 +53,7 @@ msgstr ""
 "Us falta el paquet 'cpufreq-selector'.  És necessari per a l'escalat o els "
 "canvis de governador.\n"
 
-#: applet.js:435
+#. applet.js:483
 msgid ""
 "This program is ordinarily provided by the package: gnome-applets\n"
 "\n"
@@ -55,7 +61,7 @@ msgstr ""
 "Aquest programa és proveït pel paquet gnome-applets\n"
 "\n"
 
-#: applet.js:436
+#. applet.js:484
 msgid ""
 "If you're on Linux Mint or Ubuntu, you can install this using the following "
 "command:\n"
@@ -65,135 +71,59 @@ msgstr ""
 "ordre:\n"
 "\n"
 
-#: applet.js:437
+#. applet.js:485
 msgid "apt install --no-install-recommends gnome-applets"
 msgstr "apt install --no-install-recommends gnome-applets"
 
-#. cpufreq@mtwebster->metadata.json->description
-msgid "Display and control cpu frequency"
-msgstr "Mostra i controla la freqüència de la CPU"
-
-#. cpufreq@mtwebster->metadata.json->name
+#. metadata.json->name
 msgid "CPU Frequency Applet"
 msgstr "Miniaplicació de freqüència de CPU"
 
-#. cpufreq@mtwebster->settings-schema.json->head->description
+#. metadata.json->description
+msgid "Display and control cpu frequency"
+msgstr "Mostra i controla la freqüència de la CPU"
+
+#. settings-schema.json->head->description
 msgid "General"
 msgstr "General"
 
-#. cpufreq@mtwebster->settings-schema.json->med-color->description
-msgid "The medium level color for each graph bar:"
-msgstr "Color del nivell mitjà per cada barra del gràfic:"
-
-#. cpufreq@mtwebster->settings-schema.json->med-color->tooltip
-msgid "Click the button to select a new medium level status color"
-msgstr ""
-"Cliqueu el botó per seleccionar un color pel nivell mitjà per cada barra del "
-"gràfic"
-
-#. cpufreq@mtwebster->settings-schema.json->low-color->description
-msgid "The low level color for each graph bar:"
-msgstr "Color del nivell baix per cada barra del gràfic:"
-
-#. cpufreq@mtwebster->settings-schema.json->low-color->tooltip
-msgid "Click the button to select a new low level status color"
-msgstr ""
-"Cliqueu el botó per seleccionar un color pel nivell baix per cada barra del "
-"gràfic"
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->description
-msgid "Show clock speed or percentage:"
-msgstr "Mostrar velocitat del rellotge o percentatge:"
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->tooltip
-msgid "Display the clock speed or a percentage of the maximum clock speed."
-msgstr ""
-"Mostra la velocitat del rellotge o un percentatge sobre la seva velocitat "
-"màxima."
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->options
-msgid "Percentage"
-msgstr "Percentatge"
-
-#. cpufreq@mtwebster->settings-schema.json->digit-type->options
-msgid "Clock speed"
-msgstr "Velocitat del rellotge"
-
-#. cpufreq@mtwebster->settings-schema.json->high-color->description
-msgid "The high level color for each graph bar:"
-msgstr "Color del nivell alt per cada barra del gràfic:"
-
-#. cpufreq@mtwebster->settings-schema.json->high-color->tooltip
-msgid "Click the button to select a new high level status color"
-msgstr ""
-"Cliqueu el botó per seleccionar un color pel nivell alt per cada barra del "
-"gràfic"
-
-#. cpufreq@mtwebster->settings-schema.json->text-color->description
-msgid "The text color for the applet:"
-msgstr "Color pel text de la miniaplicació:"
-
-#. cpufreq@mtwebster->settings-schema.json->text-color->tooltip
-msgid "Click the button to select a text color"
-msgstr "Cliqueu el botó per seleccionar un color pel text de la miniaplicació"
-
-#. cpufreq@mtwebster->settings-schema.json->display-style->description
+#. settings-schema.json->display-style->description
 msgid "Display style:"
 msgstr "Estil de visualització:"
 
-#. cpufreq@mtwebster->settings-schema.json->display-style->tooltip
-msgid "Select to show graphs only, values only, or both."
-msgstr "Seleccioneu si mostrar només gràfics, valors, o ambdós."
-
-#. cpufreq@mtwebster->settings-schema.json->display-style->options
+#. settings-schema.json->display-style->options
 msgid "Graph"
 msgstr "Gràfic"
 
-#. cpufreq@mtwebster->settings-schema.json->display-style->options
+#. settings-schema.json->display-style->options
 msgid "Digit"
 msgstr "Numèric"
 
-#. cpufreq@mtwebster->settings-schema.json->display-style->options
+#. settings-schema.json->display-style->options
 msgid "Both"
 msgstr "Ambdós"
 
-#. cpufreq@mtwebster->settings-schema.json->graph-width->description
-msgid "Width of individual bars:"
-msgstr "Amplada de les barres individuals:"
+#. settings-schema.json->display-style->tooltip
+msgid "Select to show graphs only, values only, or both."
+msgstr "Seleccioneu si mostrar només gràfics, valors, o ambdós."
 
-#. cpufreq@mtwebster->settings-schema.json->graph-width->tooltip
-msgid "Move the slider to adjust the width of individual CPU graph bars"
-msgstr "Ajusteu l'amplada de cada barra dels gràfics"
-
-#. cpufreq@mtwebster->settings-schema.json->background->description
-msgid "The background color for each graph bar:"
-msgstr "Color de fons de cada barra del gràfic:"
-
-#. cpufreq@mtwebster->settings-schema.json->background->tooltip
-msgid "Click the button to select a new bar background color"
-msgstr "Seleccioneu el color de fons per les barres del gràfic"
-
-#. cpufreq@mtwebster->settings-schema.json->colors-head->description
-msgid "Colors"
-msgstr "Colors"
-
-#. cpufreq@mtwebster->settings-schema.json->refresh-rate->description
-msgid "Refresh rate:"
-msgstr "Interval de refresc:"
-
-#. cpufreq@mtwebster->settings-schema.json->refresh-rate->tooltip
-msgid ""
-"Move the slider to adjust how often the applet updates.  Note: this can have "
-"a large impact on system performance if you set it too low"
-msgstr ""
-"Com de sovint s'actualitzarà la miniaplicació. Un interval excessivament "
-"baix pot impactar negativament el rendiment del sistema"
-
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->description
+#. settings-schema.json->cpus-to-monitor->description
 msgid "CPUs to display:"
 msgstr "CPUs a mostrar:"
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->tooltip
+#. settings-schema.json->cpus-to-monitor->options
+msgid "Summary and individual"
+msgstr "Resum i individual"
+
+#. settings-schema.json->cpus-to-monitor->options
+msgid "Individual only"
+msgstr "Només individual"
+
+#. settings-schema.json->cpus-to-monitor->options
+msgid "Summary only"
+msgstr "Només resum"
+
+#. settings-schema.json->cpus-to-monitor->tooltip
 msgid ""
 "Select to show individual CPUs and a summary, only individuals, or only a "
 "summary"
@@ -201,14 +131,106 @@ msgstr ""
 "Seleccioneu si mostrar les CPUs individuals i un resum, només les CPUs o "
 "només un resum"
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->options
-msgid "Summary and individual"
-msgstr "Resum i individual"
+#. settings-schema.json->digit-type->description
+msgid "Show clock speed or percentage:"
+msgstr "Mostrar velocitat del rellotge o percentatge:"
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->options
-msgid "Summary only"
-msgstr "Només resum"
+#. settings-schema.json->digit-type->options
+msgid "Clock speed"
+msgstr "Velocitat del rellotge"
 
-#. cpufreq@mtwebster->settings-schema.json->cpus-to-monitor->options
-msgid "Individual only"
-msgstr "Només individual"
+#. settings-schema.json->digit-type->options
+msgid "Percentage"
+msgstr "Percentatge"
+
+#. settings-schema.json->digit-type->tooltip
+msgid "Display the clock speed or a percentage of the maximum clock speed."
+msgstr ""
+"Mostra la velocitat del rellotge o un percentatge sobre la seva velocitat "
+"màxima."
+
+#. settings-schema.json->graph-width->description
+msgid "Width of individual bars:"
+msgstr "Amplada de les barres individuals:"
+
+#. settings-schema.json->graph-width->tooltip
+msgid "Move the slider to adjust the width of individual CPU graph bars"
+msgstr "Ajusteu l'amplada de cada barra dels gràfics"
+
+#. settings-schema.json->refresh-rate->description
+msgid "Refresh rate:"
+msgstr "Interval de refresc:"
+
+#. settings-schema.json->refresh-rate->tooltip
+msgid ""
+"Move the slider to adjust how often the applet updates.  Note: this can have "
+"a large impact on system performance if you set it too low"
+msgstr ""
+"Com de sovint s'actualitzarà la miniaplicació. Un interval excessivament "
+"baix pot impactar negativament el rendiment del sistema"
+
+#. settings-schema.json->lower-border->description
+msgid "Lower border:"
+msgstr ""
+
+#. settings-schema.json->lower-border->tooltip
+msgid "Percentage of CPU to define low usage"
+msgstr ""
+
+#. settings-schema.json->upper-border->description
+msgid "Upper border:"
+msgstr ""
+
+#. settings-schema.json->upper-border->tooltip
+msgid "Percentage of CPU to define high usage"
+msgstr ""
+
+#. settings-schema.json->colors-head->description
+msgid "Colors"
+msgstr "Colors"
+
+#. settings-schema.json->background->description
+msgid "The background color for each graph bar:"
+msgstr "Color de fons de cada barra del gràfic:"
+
+#. settings-schema.json->background->tooltip
+msgid "Click the button to select a new bar background color"
+msgstr "Seleccioneu el color de fons per les barres del gràfic"
+
+#. settings-schema.json->low-color->description
+msgid "The low level color for each graph bar:"
+msgstr "Color del nivell baix per cada barra del gràfic:"
+
+#. settings-schema.json->low-color->tooltip
+msgid "Click the button to select a new low level status color"
+msgstr ""
+"Cliqueu el botó per seleccionar un color pel nivell baix per cada barra del "
+"gràfic"
+
+#. settings-schema.json->med-color->description
+msgid "The medium level color for each graph bar:"
+msgstr "Color del nivell mitjà per cada barra del gràfic:"
+
+#. settings-schema.json->med-color->tooltip
+msgid "Click the button to select a new medium level status color"
+msgstr ""
+"Cliqueu el botó per seleccionar un color pel nivell mitjà per cada barra del "
+"gràfic"
+
+#. settings-schema.json->high-color->description
+msgid "The high level color for each graph bar:"
+msgstr "Color del nivell alt per cada barra del gràfic:"
+
+#. settings-schema.json->high-color->tooltip
+msgid "Click the button to select a new high level status color"
+msgstr ""
+"Cliqueu el botó per seleccionar un color pel nivell alt per cada barra del "
+"gràfic"
+
+#. settings-schema.json->text-color->description
+msgid "The text color for the applet:"
+msgstr "Color pel text de la miniaplicació:"
+
+#. settings-schema.json->text-color->tooltip
+msgid "Click the button to select a text color"
+msgstr "Cliqueu el botó per seleccionar un color pel text de la miniaplicació"

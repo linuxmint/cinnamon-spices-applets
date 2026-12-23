@@ -215,6 +215,10 @@ Panel_Indicator.prototype = {
 
     add_menu_items: function() {
         this.menu_items = [];
+        let title = this.name == 'cpu' ? _("All CPUs") : _("CPU %s").format(this.name.replace(/^cpu/, ''));
+        let title_item = new PopupMenu.PopupMenuItem(title, { reactive: false });
+        this.menu.addMenuItem(title_item);
+
         for (let i in this._parent.avail_freqs) {
             let menu_item = new PopupMenu.PopupBaseMenuItem(null, { reactive: true });
             let val_label = new St.Label({ text: num_to_freq_menu(this._parent.avail_freqs[i]) });
@@ -280,6 +284,7 @@ Panel_Indicator.prototype = {
             this._parent.disconnect(this.cur_changed_id);
             this.cur_changed_id = 0;
         }
+        Main.panel._menus.removeMenu(this.menu);
     }
 };
 
@@ -612,11 +617,11 @@ MyApplet.prototype = {
             for (let i in this.cpu_ids) {
                 this.selectors[i] = new CpufreqSelectorBase(this.cpu_ids[i], this.orientation, this);
                 this.main_box.add_actor(this.selectors[i].indicator.actor);
-                this._menuManager.addMenu(this.selectors[i].indicator.menu);
+                Main.panel._menus.addMenu(this.selectors[i].indicator.menu);
             }
             this.summary = new CpufreqSelector('cpu', this.orientation, this.selectors, this);
             this.main_box.add_actor(this.summary.indicator.actor);
-            this._menuManager.addMenu(this.summary.indicator.menu);
+            Main.panel._menus.addMenu(this.summary.indicator.menu);
             let visible = [];
             for (let i in this.selectors)
                 visible[i] = true;
