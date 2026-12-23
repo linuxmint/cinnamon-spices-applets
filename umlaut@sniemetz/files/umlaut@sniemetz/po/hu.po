@@ -1,0 +1,200 @@
+# UMLAUT
+# This file is put in the public domain.
+# sniemetz, 2026
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: umlaut@sniemetz 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-14 17:24+0100\n"
+"PO-Revision-Date: 2026-12-14 17:25+0100\n"
+"Last-Translator: sniemetz (machine translation)\n"
+"Language-Team: none\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. applet.js:35
+msgid "🟢 Running"
+msgstr "🟢 Fut"
+
+#. applet.js:36
+msgid "⚪ Stopped"
+msgstr "⚪ Leállítva"
+
+#. applet.js:37
+msgid "🔴 Failed to start"
+msgstr "🔴 Az indítás sikertelen"
+
+#. applet.js:38
+msgid "🔴 Error - check log"
+msgstr "🔴 Hiba – nézd meg a naplót"
+
+#. applet.js:39
+msgid "⚙ Setup required"
+msgstr "⚙ Beállítás szükséges"
+
+#. applet.js:40
+msgid "⚠ Conflicts with system install"
+msgstr "⚠ Ütközik a rendszertelepítéssel"
+
+#. applet.js:115
+msgid "Status: Checking..."
+msgstr "Állapot: ellenőrzés…"
+
+#. applet.js:121
+msgid "Set up Ümlaut..."
+msgstr "Ümlaut beállítása…"
+
+#. applet.js:122
+msgid "Start"
+msgstr "Indítás"
+
+#. applet.js:123
+msgid "Stop"
+msgstr "Leállítás"
+
+#. applet.js:124
+msgid "Restart"
+msgstr "Újraindítás"
+
+#. applet.js:125
+msgid "Configure..."
+msgstr "Beállítások…"
+
+#. applet.js:126
+msgid "Remove setup..."
+msgstr "Beállítás eltávolítása…"
+
+#. applet.js:180
+msgid "Ümlaut: %s"
+msgstr "Ümlaut: %s"
+
+#. applet.js:184
+msgid "Uninstall the system version first."
+msgstr "Először távolítsd el a rendszerverziót."
+
+#. applet.js:185
+msgid "Missing: %s"
+msgstr "Hiányzik: %s"
+
+#. applet.js:237
+msgid "required packages"
+msgstr "szükséges csomagok"
+
+#. applet.js:238
+msgid "device access rule"
+msgstr "eszközhozzáférési szabály"
+
+#. applet.js:239
+msgid "daemon service"
+msgstr "démon szolgáltatás"
+
+#. applet.js:288
+msgid "Daemon failed to start"
+msgstr "A démon nem tudott elindulni"
+
+#. applet.js:323 applet.js:344 applet.js:367 applet.js:424
+msgid "Ümlaut"
+msgstr "Ümlaut"
+
+#. applet.js:323
+msgid "Command failed: %s"
+msgstr "A parancs sikertelen: %s"
+
+#. applet.js:323
+msgid "unknown error"
+msgstr "ismeretlen hiba"
+
+#. applet.js:344
+msgid "Failed to open config manager: %s"
+msgstr "A beállításkezelő megnyitása sikertelen: %s"
+
+#. applet.js:361
+msgid "⚙ Setting up..."
+msgstr "⚙ Beállítás…"
+
+#. applet.js:379 applet.js:394
+msgid "Setup failed: %s"
+msgstr "A beállítás sikertelen: %s"
+
+#. applet.js:379 applet.js:435
+msgid "user step failed"
+msgstr "a felhasználói lépés sikertelen"
+
+#. applet.js:381
+msgid "Setup complete. Ümlaut is starting."
+msgstr "A beállítás kész. Az Ümlaut elindul."
+
+#. applet.js:390
+msgid "Setup cancelled: authorization was not given."
+msgstr "A beállítás megszakítva: nem érkezett engedély."
+
+#. applet.js:391
+msgid "Setup failed: could not authenticate."
+msgstr "A beállítás sikertelen: a hitelesítés nem sikerült."
+
+#. applet.js:393
+msgid ""
+"Setup needs apt. Install manually: python3-evdev xdotool python3-gi "
+"gir1.2-gtk-3.0"
+msgstr ""
+"A beállításhoz apt szükséges. Telepítsd kézzel: python3-evdev xdotool "
+"python3-gi gir1.2-gtk-3.0"
+
+#. applet.js:394 applet.js:439
+msgid "privileged step failed"
+msgstr "a rendszergazdai lépés sikertelen"
+
+#. applet.js:404
+msgid ""
+"Remove the Ümlaut setup?\n"
+"\n"
+"This stops the daemon, removes its service and the device access rule (administrator password needed). Your settings in ~/.config/umlaut and installed packages are kept."
+msgstr ""
+"Eltávolítod az Ümlaut beállítását?\n"
+"\n"
+"Ez leállítja a démont, és eltávolítja a szolgáltatását és az eszközhozzáférési szabályt (rendszergazdai jelszó szükséges). A ~/.config/umlaut alatti beállításaid és a telepített csomagok megmaradnak."
+
+#. applet.js:417
+msgid "⚙ Removing setup..."
+msgstr "⚙ Beállítás eltávolítása…"
+
+#. applet.js:435 applet.js:439
+msgid "Removal failed: %s"
+msgstr "Az eltávolítás sikertelen: %s"
+
+#. applet.js:437
+msgid ""
+"Service removed, but the device access rule is still installed "
+"(authorization not given). Run \"Remove setup\" again to finish."
+msgstr ""
+"A szolgáltatás eltávolítva, de az eszközhozzáférési szabály még telepítve "
+"van (nem érkezett engedély). A befejezéshez futtasd újra a „Beállítás "
+"eltávolítása” parancsot."
+
+#. applet.js:438
+msgid ""
+"Service removed, but could not authenticate to remove the device access "
+"rule."
+msgstr ""
+"A szolgáltatás eltávolítva, de az eszközhozzáférési szabály eltávolításához "
+"a hitelesítés nem sikerült."
+
+#. applet.js:440
+msgid "Setup removed."
+msgstr "A beállítás eltávolítva."
+
+#. metadata.json->name
+msgid "Umlaut"
+msgstr "Umlaut"
+
+#. metadata.json->description
+msgid ""
+"Control panel for Umlaut, a system-wide compose-key daemon: type umlauts, "
+"accents and text snippets in any app"
+msgstr ""
+"Vezérlőpult az Umlauthoz, egy rendszerszintű compose-billentyű démonhoz: írj"
+" ékezetes betűket és szövegrészleteket bármely alkalmazásban"
