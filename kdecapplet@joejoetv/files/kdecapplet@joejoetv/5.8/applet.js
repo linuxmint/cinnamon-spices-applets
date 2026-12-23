@@ -160,7 +160,7 @@ function _(str) {
 class Device {
     #logger;
 
-    constructor(applet, id, name, compatMode, moduleOrders) {
+    constructor(applet, id, name, compatMode, moduleOrders, onLoaded) {
         this.applet = applet;
         this.id = id;
         this.name = name;
@@ -182,38 +182,67 @@ class Device {
         // Setup logging
         this.#logger = new Logging.Logger(Utils.UUID, `dev:${id}`);
 
-        // Create Device Proxy and get first values from DBus
-        try {
-            this.deviceProxy = new KDEConnectDeviceProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${this.id}`);
-
-            // Get device parameters
-            this.type = this.deviceProxy.type;
-            this.isReachable = this.deviceProxy.isReachable;
-            this.plugins = this.deviceProxy.loadedPluginsSync()[0];
-            this.iconName = this.deviceProxy.iconName;
-        } catch (error) {
-            this.#logger.error("Error while getting device parameters, falling back to default parameters", error);
-        }
-
-        // Connect Signals
-        if (this.deviceProxy) {
-            try {
-                this._onPluginsChanged = this.deviceProxy.connectSignal("pluginsChanged", this.onPluginsChanged.bind(this));
-                this._onReachableChanged = this.deviceProxy.connectSignal("reachableChanged", this.onReachableChanged.bind(this));
-                this._onTypeChanged = this.deviceProxy.connectSignal("typeChanged", this.onTypeChanged.bind(this));
-                this._onNameChanged = this.deviceProxy.connectSignal("nameChanged", this.onNameChanged.bind(this));
-            } catch (error) {
-                this.#logger.error("Error while connecting DBus signal callbacks", error);
-            }
-        }
-
         // Map of module ID's to module objects, so an object can only be added once
         this.modules = {};
 
-        // Initialize values to null and then create modules and menu item
+        // Initialize values to null, modules and menu item are created by build()
         this.menuItem = null;
         this.menuItemIcon = null;
 
+        // Create Device Proxy and get first values from DBus
+        try {
+            this.deviceProxy = Utils.createProxy(KDEConnectDeviceProxy, `/modules/kdeconnect/devices/${this.id}`, (proxy, error) => {
+                this._onProxyReady(error, onLoaded);
+            });
+        } catch (error) {
+            this.#logger.error("Error while getting device parameters, falling back to default parameters", error);
+            onLoaded();
+        }
+    }
+
+    /**
+     * Reads the device parameters, once the DBus proxy is initialized
+     * @param {?Error} error - Error of the proxy initialization
+     * @param {function} onLoaded - Called when all parameters are known
+     */
+    _onProxyReady(error, onLoaded) {
+        if (error !== null) {
+            this.#logger.error("Error while getting device parameters, falling back to default parameters", error);
+            onLoaded();
+            return;
+        }
+
+        try {
+            // Get device parameters
+            this.type = this.deviceProxy.type;
+            this.isReachable = this.deviceProxy.isReachable;
+            this.iconName = this.deviceProxy.iconName;
+
+            // Connect Signals
+            this._onPluginsChanged = this.deviceProxy.connectSignal("pluginsChanged", this.onPluginsChanged.bind(this));
+            this._onReachableChanged = this.deviceProxy.connectSignal("reachableChanged", this.onReachableChanged.bind(this));
+            this._onTypeChanged = this.deviceProxy.connectSignal("typeChanged", this.onTypeChanged.bind(this));
+            this._onNameChanged = this.deviceProxy.connectSignal("nameChanged", this.onNameChanged.bind(this));
+
+            this.deviceProxy.loadedPluginsRemote(([plugins], pluginsError) => {
+                if (pluginsError === null) {
+                    this.plugins = plugins;
+                } else {
+                    this.#logger.error("Error while getting the list of loaded plugins", pluginsError);
+                }
+
+                onLoaded();
+            });
+        } catch (initError) {
+            this.#logger.error("Error while getting device parameters, falling back to default parameters", initError);
+            onLoaded();
+        }
+    }
+
+    /**
+     * Creates the modules and the menu item from the loaded parameters
+     */
+    build() {
         try {
             this.createModules();
             this.createMenuItem();
@@ -329,13 +358,15 @@ class Device {
         this.#logger.debug("Plugin list changed!");
 
         if (this.deviceProxy) {
-            try {
-                this.plugins = this.deviceProxy.loadedPluginsSync()[0];
+            this.deviceProxy.loadedPluginsRemote(([plugins], error) => {
+                if (error !== null) {
+                    this.#logger.error("Error while updating list of loaded plugins", error);
+                    return;
+                }
 
+                this.plugins = plugins;
                 this.emit("plugins-changed");
-            } catch (error) {
-                this.#logger.error("Error while updating list of loaded plugins", error);
-            }
+            });
         }
     }
 
@@ -708,6 +739,11 @@ class KDEConnectApplet extends Applet.TextIconApplet {
         // We set it to undefined, so the state is undefined at first
         this.kdeconnectAvailable = undefined;
 
+        // DBus replies arrive later: these tell, if a reply is still relevant
+        this._removed = false;
+        this._stateRequest = 0;
+        this._deviceRequest = 0;
+
         /**
          * Initialize and bind Applet settings
          */
@@ -815,8 +851,22 @@ class KDEConnectApplet extends Applet.TextIconApplet {
         this.hide_applet_label(true);
 
         try {
-            this.dbusProxy = new FreedesktopDBusProxy(Gio.DBus.session, "org.freedesktop.DBus", "/org/freedesktop/DBus");
-            this.dbusProxy.NameHasOwnerRemote(Utils.KDECONNECT_DBUS_NAME, this._onNameOwnerFound.bind(this));
+            this.dbusProxy = new FreedesktopDBusProxy(Gio.DBus.session, "org.freedesktop.DBus", "/org/freedesktop/DBus", (proxy, error) => {
+                if (this._removed) {
+                    return;
+                }
+
+                if (error !== null) {
+                    KDEConnectApplet.LOGGER.error("Error while connecting to DBus", error);
+                    return;
+                }
+
+                proxy.NameHasOwnerRemote(Utils.KDECONNECT_DBUS_NAME, (result, errorObject) => {
+                    if (!this._removed) {
+                        this._onNameOwnerFound(result, errorObject);
+                    }
+                });
+            });
         } catch (error) {
             KDEConnectApplet.LOGGER.error("Error while connecting to DBus", error);
         }
@@ -900,19 +950,17 @@ class KDEConnectApplet extends Applet.TextIconApplet {
     on_applet_removed_from_panel() {
         KDEConnectApplet.LOGGER.info("Goodbye cruel world!");
 
+        // Ignore all pending DBus replies
+        this._removed = true;
+        this._stateRequest++;
+        this._deviceRequest++;
+
         this._signals.disconnectAllSignals();
         this.removeAllDevices();
         this.settings.finalize();
 
         // Disconnect DBus signal Callbacks
-        if (typeof this.kdecProxy !== "undefined") {
-            if (this._onAnnouncedNameChanged) {
-                this.kdecProxy.disconnectSignal(this._onAnnouncedNameChanged);
-            }
-            if (this._onDeviceListChanged) {
-                this.kdecProxy.disconnectSignal(this._onDeviceListChanged);
-            }
-        }
+        this._disconnectDaemonSignals();
 
         if (typeof this._onNameOwnerChanged !== "undefined" && typeof this.dbusProxy !== "undefined") {
             this.dbusProxy.disconnectSignal(this._onNameOwnerChanged);
@@ -933,79 +981,125 @@ class KDEConnectApplet extends Applet.TextIconApplet {
             // We're entering the available state, so set the flag to true
             this.kdeconnectAvailable = true;
 
+            const request = ++this._stateRequest;
+
             // Get KDE Connect version
             try {
-                let qtCoreProxy = new QCoreApplicationProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, "/MainApplication");
-                let kdecVersion = qtCoreProxy.applicationVersion;
-
-                if (kdecVersion == null) {
-                    // The KDE Connect version is null, so it isn't properly initialized (yet)
-                    this.validVersion = false;
-
-                    KDEConnectApplet.LOGGER.warn(`Invalid KDE Connect version returned, please try reloading the Applet and/or restarting KDE Connect! Returned version: ${kdecVersion}`);
-
-                    // Go into unavailable state
-                    this.enterUnavailableState();
-                    return;
-                }
-
-                this.validVersion = true;
-
-                this.KDEConnectVersionString = kdecVersion;
-                this.compatMode.versionLevel = this.getVersionLevel(kdecVersion.split("."));
-                KDEConnectApplet.LOGGER.info(`Compatability level: ${this.compatMode.versionLevel}`);
+                Utils.createProxy(QCoreApplicationProxy, "/MainApplication", (qtCoreProxy, error) => {
+                    if (request === this._stateRequest) {
+                        this._onVersionProxyReady(qtCoreProxy, error);
+                    }
+                });
             } catch (error) {
                 KDEConnectApplet.LOGGER.error("Error while getting KDE Connect version", error);
-                KDEConnectApplet.LOGGER.warn("Resorting to default version compat level(v1.3)");
             }
-
-            try {
-                this.kdecProxy = new KDEConnectDaemonProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, "/modules/kdeconnect");
-
-                this.ownIDString = this.kdecProxy.selfIdSync()[0];
-            } catch (error) {
-                KDEConnectApplet.LOGGER.error("Error while communicating with the KDE Connect DBus service", error);
-            }
-
-            // Build Context Menu
-            this.rebuildContextMenu();
-
-            // This is maybe not needed, but I'm doing it anyway
-            // Remove all devices and disconnect signals, etc.
-            this.removeAllDevices();
-
-            try {
-                // Get Device Map from KDE Connect proxy
-                this.devices = this.getDeviceMap();
-            } catch (error) {
-                KDEConnectApplet.LOGGER.error("Error while building device list", error);
-            }
-
-            this.doOrderCallback = false;
-
-            this.cleanDeviceOrder();
-            this.updateDevicesOrderArray();
-
-            this.doOrderCallback = true;
-
-            // Updated Panel information
-            this.updatePanel();
-
-            // Build main popout menu
-            this.rebuildPopupMenu();
-
-            // Connect signals for changes
-            try {
-                this._onAnnouncedNameChanged = this.kdecProxy.connectSignal("announcedNameChanged", this.onAnnouncedNameChanged.bind(this));
-                this._onDeviceListChanged = this.kdecProxy.connectSignal("deviceListChanged", this.onDeviceListChanged.bind(this));
-            } catch (error) {
-                KDEConnectApplet.LOGGER.error("Error while connecting callbacks for DBus signals", error);
-            }
-
-            KDEConnectApplet.LOGGER.debug("Entered Available State!");
         } else {
             KDEConnectApplet.LOGGER.warn("enterAvailableState called from available state, this shouldn't happen!");
         }
+    }
+
+    /**
+     * Second step of entering the available state: checks the KDE Connect version
+     * @param {?Gio.DBusProxy} qtCoreProxy - Proxy of the KDE Connect application object
+     * @param {?Error} proxyError - Error of the proxy initialization
+     */
+    _onVersionProxyReady(qtCoreProxy, proxyError) {
+        try {
+            if (proxyError !== null) {
+                throw proxyError;
+            }
+
+            let kdecVersion = qtCoreProxy.applicationVersion;
+
+            if (kdecVersion == null) {
+                // The KDE Connect version is null, so it isn't properly initialized (yet)
+                this.validVersion = false;
+
+                KDEConnectApplet.LOGGER.warn(`Invalid KDE Connect version returned, please try reloading the Applet and/or restarting KDE Connect! Returned version: ${kdecVersion}`);
+
+                // Go into unavailable state
+                this.enterUnavailableState();
+                return;
+            }
+
+            this.validVersion = true;
+
+            this.KDEConnectVersionString = kdecVersion;
+            this.compatMode.versionLevel = this.getVersionLevel(kdecVersion.split("."));
+            KDEConnectApplet.LOGGER.info(`Compatability level: ${this.compatMode.versionLevel}`);
+        } catch (error) {
+            KDEConnectApplet.LOGGER.error("Error while getting KDE Connect version", error);
+            KDEConnectApplet.LOGGER.warn("Resorting to default version compat level(v1.3)");
+        }
+
+        const request = this._stateRequest;
+
+        try {
+            this.kdecProxy = Utils.createProxy(KDEConnectDaemonProxy, "/modules/kdeconnect", (proxy, error) => {
+                if (request === this._stateRequest) {
+                    this._onDaemonProxyReady(error);
+                }
+            });
+        } catch (error) {
+            KDEConnectApplet.LOGGER.error("Error while communicating with the KDE Connect DBus service", error);
+        }
+    }
+
+    /**
+     * Last step of entering the available state: loads the content from the KDE Connect daemon
+     * @param {?Error} proxyError - Error of the proxy initialization
+     */
+    _onDaemonProxyReady(proxyError) {
+        if (proxyError !== null) {
+            KDEConnectApplet.LOGGER.error("Error while communicating with the KDE Connect DBus service", proxyError);
+        }
+
+        // Connect signals for changes before loading, so no change gets lost
+        try {
+            this._onAnnouncedNameChanged = this.kdecProxy.connectSignal("announcedNameChanged", this.onAnnouncedNameChanged.bind(this));
+            this._onDeviceListChanged = this.kdecProxy.connectSignal("deviceListChanged", this.onDeviceListChanged.bind(this));
+        } catch (error) {
+            KDEConnectApplet.LOGGER.error("Error while connecting callbacks for DBus signals", error);
+        }
+
+        const request = this._stateRequest;
+
+        try {
+            this.kdecProxy.selfIdRemote(([ownID], error) => {
+                if (request !== this._stateRequest) {
+                    return;
+                }
+
+                if (error === null) {
+                    this.ownIDString = ownID;
+                } else {
+                    KDEConnectApplet.LOGGER.error("Error while communicating with the KDE Connect DBus service", error);
+                }
+
+                // Build Context Menu
+                this.rebuildContextMenu();
+            });
+        } catch (error) {
+            KDEConnectApplet.LOGGER.error("Error while communicating with the KDE Connect DBus service", error);
+        }
+
+        this.refreshDevices();
+
+        KDEConnectApplet.LOGGER.debug("Entered Available State!");
+    }
+
+    _disconnectDaemonSignals() {
+        if (typeof this.kdecProxy !== "undefined") {
+            if (this._onAnnouncedNameChanged) {
+                this.kdecProxy.disconnectSignal(this._onAnnouncedNameChanged);
+            }
+            if (this._onDeviceListChanged) {
+                this.kdecProxy.disconnectSignal(this._onDeviceListChanged);
+            }
+        }
+
+        this._onAnnouncedNameChanged = undefined;
+        this._onDeviceListChanged = undefined;
     }
 
     /**
@@ -1021,15 +1115,12 @@ class KDEConnectApplet extends Applet.TextIconApplet {
 
             this.doOrderCallback = false;
 
+            // Ignore all pending DBus replies
+            this._stateRequest++;
+            this._deviceRequest++;
+
             // Disconnect global signals if present
-            if (typeof this.kdecProxy !== "undefined") {
-                if (this._onAnnouncedNameChanged) {
-                    this.kdecProxy.disconnectSignal(this._onAnnouncedNameChanged)
-                }
-                if (this._onDeviceListChanged) {
-                    this.kdecProxy.disconnectSignal(this._onDeviceListChanged)
-                }
-            }
+            this._disconnectDaemonSignals();
 
             // Clear menus
 
@@ -1548,26 +1639,47 @@ class KDEConnectApplet extends Applet.TextIconApplet {
         KDEConnectApplet.LOGGER.debug("Device list changed!");
 
         // Device List changed, we need to recreate the internal device list
+        this.refreshDevices();
+    }
 
-        // Remove all devices and disconnect signals, etc.
-        this.removeAllDevices();
+    /**
+     * Loads the device list from KDE Connect and replaces the current devices with it.
+     * The current devices stay in place until the new ones are loaded.
+     */
+    refreshDevices() {
+        const request = ++this._deviceRequest;
 
-        // Get Device Map from KDE Connect proxy
-        this.devices = this.getDeviceMap();
+        this.getDeviceMap((deviceMap) => {
+            // A newer request has been started or the devices aren't needed anymore
+            if (request !== this._deviceRequest) {
+                Object.values(deviceMap).forEach(device => device.destroy());
+                return;
+            }
 
-        this.doOrderCallback = false;
+            try {
+                // Remove all devices and disconnect signals, etc.
+                this.removeAllDevices();
 
-        // Clean settings device list and regenerate order array
-        this.cleanDeviceOrder();
-        this.updateDevicesOrderArray();
+                Object.values(deviceMap).forEach(device => device.build());
+                this.devices = deviceMap;
 
-        this.doOrderCallback = true;
+                this.doOrderCallback = false;
 
-        // Updated Panel information
-        this.updatePanel();
+                // Clean settings device list and regenerate order array
+                this.cleanDeviceOrder();
+                this.updateDevicesOrderArray();
 
-        // Build main popout menu
-        this.rebuildPopupMenu();
+                this.doOrderCallback = true;
+
+                // Updated Panel information
+                this.updatePanel();
+
+                // Build main popout menu
+                this.rebuildPopupMenu();
+            } catch (error) {
+                KDEConnectApplet.LOGGER.error("Error while building device list", error);
+            }
+        });
     }
 
     /**
@@ -1681,34 +1793,59 @@ class KDEConnectApplet extends Applet.TextIconApplet {
 
     /**
      * Gets the list of device ID'S and names from the KDE Connect DBus service and creates Device objects accordingly.
-     * @returns A map of device ID's to device objects
+     * @param {function} onLoaded - Called with a map of device ID's to device objects, once all of them are loaded
      */
-    getDeviceMap() {
-        let deviceMap = {};
+    getDeviceMap(onLoaded) {
+        const createDevices = (deviceIDs, deviceNames) => {
+            let deviceMap = {};
+            let pending = deviceIDs.length;
 
-        // Get array of device IDs and map of device IDs to names
-        let deviceIDs = [];
-        let deviceNames = {};
+            if (pending == 0) {
+                onLoaded(deviceMap);
+                return;
+            }
+
+            const onDeviceLoaded = () => {
+                pending -= 1;
+
+                if (pending == 0) {
+                    onLoaded(deviceMap);
+                }
+            };
+
+            deviceIDs.forEach(deviceID => {
+                let newDevice = new Device(this, deviceID, deviceNames[deviceID], this.compatMode, this.moduleOrders, onDeviceLoaded);
+
+                // Bind signal to onDeviceDataChanged function of the applet
+                newDevice._signals.connect(newDevice, "plugins-changed", this.onDevicePluginsChanged, this);
+                newDevice._signals.connect(newDevice, "reachable-changed", this.onDeviceReachableChanged, this);
+                newDevice._signals.connect(newDevice, "name-changed", this.onDeviceNameChanged, this);
+
+                deviceMap[deviceID] = newDevice;
+            });
+        };
 
         try {
-            deviceIDs = this.kdecProxy.devicesSync(false, true)[0];
-            deviceNames = this.kdecProxy.deviceNamesSync(false, true)[0];
+            // Get array of device IDs and map of device IDs to names
+            this.kdecProxy.devicesRemote(false, true, ([deviceIDs], idsError) => {
+                if (idsError !== null) {
+                    KDEConnectApplet.LOGGER.error("Error while getting list of devices", idsError);
+                    createDevices([], {});
+                    return;
+                }
+
+                this.kdecProxy.deviceNamesRemote(false, true, ([deviceNames], namesError) => {
+                    if (namesError !== null) {
+                        KDEConnectApplet.LOGGER.error("Error while getting list of devices", namesError);
+                    }
+
+                    createDevices(deviceIDs, deviceNames || {});
+                });
+            });
         } catch (error) {
             KDEConnectApplet.LOGGER.error("Error while getting list of devices", error);
+            createDevices([], {});
         }
-
-        deviceIDs.forEach(deviceID => {
-            let newDevice = new Device(this, deviceID, deviceNames[deviceID], this.compatMode, this.moduleOrders);
-
-            // Bind signal to onDeviceDataChanged function of the applet
-            newDevice._signals.connect(newDevice, "plugins-changed", this.onDevicePluginsChanged, this);
-            newDevice._signals.connect(newDevice, "reachable-changed", this.onDeviceReachableChanged, this);
-            newDevice._signals.connect(newDevice, "name-changed", this.onDeviceNameChanged, this);
-
-            deviceMap[deviceID] = newDevice;
-        });
-
-        return deviceMap;
     }
 
     /**

@@ -105,6 +105,18 @@ function getAvailableFilename(directory, filename, extension) {
 }
 
 /**
+ * Creates a proxy for a KDE Connect object without blocking the Cinnamon main loop.
+ * Cached properties are only available once `onReady` has been called.
+ * @param {function} ProxyWrapper - Class returned by `Gio.DBusProxy.makeProxyWrapper`
+ * @param {string} path - The DBus object path
+ * @param {function} onReady - Called with `(proxy, error)` after initialization
+ * @returns The proxy object, on which signals can already be connected
+ */
+function createProxy(ProxyWrapper, path, onReady) {
+    return new ProxyWrapper(Gio.DBus.session, KDECONNECT_DBUS_NAME, path, onReady);
+}
+
+/**
  * Opens `url` in the default program registered to open it.
  * @param {string} url URL to open
  */
