@@ -1,0 +1,15 @@
+{
+    "network-colors": {
+        "type": "custom",
+        "file": "network_colors.py",
+        "widget": "NetworkColors"
+    },
+    "colors": {
+        "type": "generic",
+        "default": {}
+    },
+    "default-color": {
+        "type": "generic",
+        "default": "#26a269"
+    }
+}
