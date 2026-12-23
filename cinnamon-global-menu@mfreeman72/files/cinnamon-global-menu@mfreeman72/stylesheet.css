@@ -40,6 +40,13 @@
     font-weight: bold;
 }
 
+/* Keep the other menu titles normal while the application name is bold, even
+ * when the panel theme makes applet text bold.  The class is added only while
+ * the setting is on. */
+.globalmenu-menubar.globalmenu-bold-app .globalmenu-menu-label {
+    font-weight: normal;
+}
+
 /* A little air between the menus: their own padding is the theme's. */
 .globalmenu-menubar {
     spacing: 4px;

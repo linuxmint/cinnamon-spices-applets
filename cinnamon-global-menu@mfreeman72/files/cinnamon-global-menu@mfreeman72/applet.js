@@ -2893,10 +2893,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             && !this._appIconTakesSystemMenu();
         this._appButton.visible = this._appMenuShown();
 
-        if (this.boldAppName)
+        if (this.boldAppName) {
             this._appLabel.add_style_class_name('globalmenu-bold');
-        else
+            this._menubar.add_style_class_name('globalmenu-bold-app');
+        } else {
             this._appLabel.remove_style_class_name('globalmenu-bold');
+            this._menubar.remove_style_class_name('globalmenu-bold-app');
+        }
 
         this._syncVisibility();
     }
