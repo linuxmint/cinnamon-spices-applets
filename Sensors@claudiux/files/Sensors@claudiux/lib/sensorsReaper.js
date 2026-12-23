@@ -344,7 +344,7 @@ var SensorsReaper = class SensorsReaper {
               }
             });
           })).then(() => {
-            this._sensors_reaped(JSON.stringify(results));
+            this._sensors_reaped(JSON.stringify(results), true);
           }).catch((error) => {
             global.logError(`ERROR ${error}`);
           });
@@ -354,7 +354,7 @@ var SensorsReaper = class SensorsReaper {
       }
   }
 
-  async _sensors_reaped(output) {
+  async _sensors_reaped(output, fromNvidia = false) {
     if (typeof(output) === "string")
       output = output.replace(/,\n.*}/g, "\n\t}").replace(/NaN/g, "null");
     this.raw_data = JSON.parse(output);
@@ -423,6 +423,16 @@ var SensorsReaper = class SensorsReaper {
     // CUSTOMS END //
 
     let chips = Object.keys(this.raw_data);
+    // HID addresses can change between samples. A separate nvidia-smi update
+    // must not clear the most recent lm-sensors readings.
+    if (!fromNvidia) {
+      for (let readings of Object.values(LOCAL_DATA)) {
+        for (let name of Object.keys(readings)) {
+          if (name.startsWith("HID adapter ")) delete readings[name];
+        }
+      }
+      this.hidChips = chips.filter(chip => this.raw_data[chip].Adapter === "HID adapter");
+    }
     var adapter = "";
     for (let chip of chips) {
       let features = Object.keys(this.raw_data[chip]);
@@ -515,7 +525,48 @@ var SensorsReaper = class SensorsReaper {
   }
 
   get_sensors_data() {
-    return this.data
+    if (this.hidChips && this.hidChips.length) return this.data_from_hid_chip();
+    return this.data;
+  }
+
+  data_from_hid_chip() {
+    // Match only a single saved and live device of the same model on the
+    // same bus. Keep the real address in reports and the saved keys in settings.
+    let data = Object.assign({}, this.data);
+    for (let chip of this.hidChips) {
+      let match = chip.match(/^([^:]+-hid-\d+-)[0-9a-f]+$/i);
+      if (!match || this.hidChips.some(other => other !== chip && other.startsWith(match[1]))) continue;
+
+      let prefix = "HID adapter " + match[1];
+      let selected = new Set();
+      let unselected = new Set();
+      for (let list of Object.values(this.applet.sensors_list)) {
+        for (let {sensor, show_in_panel, show_in_tooltip} of list.get_value()) {
+          if (typeof sensor !== "string" || !sensor.startsWith(prefix)) continue;
+          let address = sensor.slice(prefix.length).match(/^[0-9a-f]+(?=: )/i);
+          let addresses = show_in_panel || show_in_tooltip ? selected : unselected;
+          if (address) addresses.add(prefix + address[0]);
+        }
+      }
+      // Ignore unchecked rows added by refresh unless all sensors are hidden.
+      let saved = selected.size ? selected : unselected;
+      let live = "HID adapter " + chip;
+      if (saved.size !== 1 || saved.has(live)) continue;
+
+      let [previous] = saved;
+      for (let type of Object.keys(this.applet.sensors_list)) {
+        for (let name of Object.keys(data[type])) {
+          if (!name.startsWith(live + ": ")) continue;
+          let reading = data[type][name];
+          if (data[type] === this.data[type]) data[type] = Object.assign({}, data[type]);
+          delete data[type][name];
+          // Disconnected channels can have an offset but no reading.
+          if (reading[type === "intrusions" ? "alarm" : "input"] != null)
+            data[type][previous + name.slice(live.length)] = reading;
+        }
+      }
+    }
+    return data;
   }
 
   get_sensors_data_formatted_text() {

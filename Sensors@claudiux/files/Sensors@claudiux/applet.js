@@ -701,9 +701,13 @@ var SensorsApplet = class SensorsApplet extends Applet.Applet {
     if (this.data === undefined) return;
 
     let _sensors = Object.keys(this.data[type]);
+    // Read selections at save time in case they changed during the refresh delay.
+    const offlineHidSelections = () => this.sensors_list[type].get_value().filter(s =>
+      (s.show_in_panel || s.show_in_tooltip) && typeof s.sensor === "string" &&
+      s.sensor.startsWith("HID adapter ") && !_sensors.includes(s.sensor));
 
     if (_sensors.length === 0 && this.sensors_list[type].get_value().length != 0) {
-      this.sensors_list[type].set_value([]);
+      this.sensors_list[type].set_value(offlineHidSelections());
       return
     }
 
@@ -757,8 +761,7 @@ var SensorsApplet = class SensorsApplet extends Applet.Applet {
                                           (Math.ceil(this._get_crit_temp(this.data["temps"][name]))).toString().length);
         }
       } else {
-        toPush["show_in_panel"] = this.sensors_list[type].get_value()[index]["show_in_panel"];
-        toPush["show_in_tooltip"] = this.sensors_list[type].get_value()[index]["show_in_tooltip"];
+        toPush = Object.assign({}, this.sensors_list[type].get_value()[index]);
       }
 
       if (this.custom_names[name]) {
@@ -776,7 +779,7 @@ var SensorsApplet = class SensorsApplet extends Applet.Applet {
     let _to = setTimeout( () => {
       clearTimeout(_to);
       if (modified) {
-        this.sensors_list[type].set_value(ret);
+        this.sensors_list[type].set_value(ret.concat(offlineHidSelections()));
         this.updateUI();
       }
       ret = null;
@@ -1335,7 +1338,7 @@ var SensorsApplet = class SensorsApplet extends Applet.Applet {
       if (this.label_parts.length > 0) this.label_parts.push("");
 
       for (let f of this.fan_sensors) {
-        if (f["show_in_panel"]) {
+        if (f["show_in_panel"] && this.data["fans"][f["sensor"]] !== undefined) {
           _shown_name = "";
           if (this.show_fan_name) {
             if (vertical)
@@ -1385,7 +1388,7 @@ var SensorsApplet = class SensorsApplet extends Applet.Applet {
       if (this.label_parts.length > 0) this.label_parts.push("");
 
       for (let v of this.volt_sensors) {
-        if (v["show_in_panel"]) {
+        if (v["show_in_panel"] && this.data["voltages"][v["sensor"]] !== undefined) {
           let _voltage = 1.0*this.data["voltages"][v["sensor"]]["input"];
           _shown_name = "";
           if (this.show_volt_name) {
@@ -1439,7 +1442,7 @@ var SensorsApplet = class SensorsApplet extends Applet.Applet {
       if (this.label_parts.length > 0) this.label_parts.push("");
 
       for (let i of this.intrusion_sensors) {
-        if (i["show_in_panel"]) {
+        if (i["show_in_panel"] && this.data["intrusions"][i["sensor"]] !== undefined) {
           let _intrusion = this.data["intrusions"][i["sensor"]]["alarm"];
           _shown_name = "";
           if (this.show_intrusion_name) {
