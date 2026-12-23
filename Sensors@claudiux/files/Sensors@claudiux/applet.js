@@ -701,9 +701,13 @@ var SensorsApplet = class SensorsApplet extends Applet.Applet {
     if (this.data === undefined) return;
 
     let _sensors = Object.keys(this.data[type]);
+    // Read selections at save time in case they changed during the refresh delay.
+    const offlineHidSelections = () => this.sensors_list[type].get_value().filter(s =>
+      (s.show_in_panel || s.show_in_tooltip) && typeof s.sensor === "string" &&
+      s.sensor.startsWith("HID adapter ") && !_sensors.includes(s.sensor));
 
     if (_sensors.length === 0 && this.sensors_list[type].get_value().length != 0) {
-      this.sensors_list[type].set_value([]);
+      this.sensors_list[type].set_value(offlineHidSelections());
       return
     }
 
@@ -775,7 +779,7 @@ var SensorsApplet = class SensorsApplet extends Applet.Applet {
     let _to = setTimeout( () => {
       clearTimeout(_to);
       if (modified) {
-        this.sensors_list[type].set_value(ret);
+        this.sensors_list[type].set_value(ret.concat(offlineHidSelections()));
         this.updateUI();
       }
       ret = null;
