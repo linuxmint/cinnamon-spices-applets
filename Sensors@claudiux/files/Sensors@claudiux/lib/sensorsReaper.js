@@ -538,14 +538,18 @@ var SensorsReaper = class SensorsReaper {
       if (!match || this.hidChips.some(other => other !== chip && other.startsWith(match[1]))) continue;
 
       let prefix = "HID adapter " + match[1];
-      let saved = new Set();
+      let selected = new Set();
+      let unselected = new Set();
       for (let list of Object.values(this.applet.sensors_list)) {
-        for (let {sensor} of list.get_value()) {
+        for (let {sensor, show_in_panel, show_in_tooltip} of list.get_value()) {
           if (typeof sensor !== "string" || !sensor.startsWith(prefix)) continue;
           let address = sensor.slice(prefix.length).match(/^[0-9a-f]+(?=: )/i);
-          if (address) saved.add(prefix + address[0]);
+          let addresses = show_in_panel || show_in_tooltip ? selected : unselected;
+          if (address) addresses.add(prefix + address[0]);
         }
       }
+      // Ignore unchecked rows added by refresh unless all sensors are hidden.
+      let saved = selected.size ? selected : unselected;
       let live = "HID adapter " + chip;
       if (saved.size !== 1 || saved.has(live)) continue;
 
