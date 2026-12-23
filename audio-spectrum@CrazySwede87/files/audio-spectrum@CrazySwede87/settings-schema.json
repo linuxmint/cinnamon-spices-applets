@@ -11,7 +11,8 @@
             "vertical_alignment",
             "separator",
             "skin",
-            "panel_color_mode"
+            "panel_color_mode",
+            "cleanup_label"
         ],
         "description": "Audio Spectrum display settings"
     },
@@ -116,6 +117,10 @@
             "Dark panel": "dark"
         }
     },
+    "cleanup_label": {
+        "type": "label",
+        "description": "Hover your mouse over this applet to remove its highlight."
+    },
     "animation": {
         "type": "section",
         "title": "Audio Spectrum — Motion",
@@ -139,9 +144,9 @@
     },
     "gravity": {
         "type": "spinbutton",
-        "default": 400,
+        "default": 500,
         "min": 50,
-        "max": 600,
+        "max": 1000,
         "step": 25,
         "units": "%",
         "description": "Spectrum fall speed (higher is faster)"
@@ -168,5 +173,26 @@
         "description": "Reset Audio Spectrum settings",
         "callback": "_restoreDefaultSettings",
         "tooltip": "Reset every Audio Spectrum option to its original value"
+    },
+    "reload_button": {
+        "type": "button",
+        "description": "Refresh Display",
+        "callback": "_refreshDisplay"
+    },
+    "cava_profile": {
+        "type": "generic",
+        "default": ""
+    },
+    "legacy_sensitivity": {
+        "type": "generic",
+        "default": 23
+    },
+    "modern_sensitivity": {
+        "type": "generic",
+        "default": 650
+    },
+    "hide_cava_notice": {
+        "type": "generic",
+        "default": false
     }
 }

@@ -42,6 +42,16 @@ Audio Spectrum uses CAVA as its audio analysis backend. CAVA 1.0 or newer is rec
 
 On Debian, Ubuntu and Linux Mint systems, the distribution package can normally be installed with `sudo apt install cava`.
 
+Audio Spectrum checks the CAVA version at startup and when a CAVA executable changes on Cinnamon's search path. When it detects a new version, it restarts its own CAVA process automatically.
+
+Audio Spectrum remembers separate sensitivity settings for the two analysis engines. CAVA versions before 0.8 start at 23% and support up to 128 frequency bands per channel. CAVA 0.8 and later start at 650%. When switching back to a previously used engine, the applet restores your last sensitivity for that engine.
+
+**Upgrading from 1.3 with CAVA older than 0.8** resets sensitivity to 23% once, even if you previously adjusted it. This gives you a starting level calibrated for the new frequency balance. You can then adjust sensitivity as usual.
+
+On CAVA 0.7.x, Audio Spectrum also adjusts the frequency balance of the visualization to bring out bass and reduce excessive midrange peaks. Frequency resolution and bar positions can still differ from CAVA 1.0.
+
+Fall speed is controlled by the applet and ranges from 50% to 1000%. The default is 500%. This avoids applying two fall animations on older CAVA versions.
+
 ## Usage
 
 1. Add **Audio Spectrum** to the Cinnamon panel.

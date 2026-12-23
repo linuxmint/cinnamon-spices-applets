@@ -6,6 +6,28 @@ const Gio = imports.gi.Gio;
 const Mainloop = imports.mainloop;
 const Cairo = imports.cairo;
 const ByteArray = imports.byteArray;
+const ModalDialog = imports.ui.modalDialog;
+const Dialog = imports.ui.dialog;
+const CheckBox = imports.ui.checkBox;
+const Extension = imports.ui.extension;
+
+const LEGACY_SENSITIVITY = 23;
+const DEFAULT_SENSITIVITY = 650;
+const LEGACY_BANDS_PER_CHANNEL = 128;
+
+// Relative gains from low to high for the 0.7.x Pulse backend at 23%.
+// Its frequency bands shift with the bar count. Interpolate between
+// two profiles estimated with test tones and broadband noise at 44.1 kHz.
+const LEGACY_EQ_60 = [2.85, 2.45, 1.75, 1.70, 1.45, 1.25, 1.10, 0.90, 0.95, 0.90, 0.80, 0.75];
+const LEGACY_EQ_120 = [3.80, 2.40, 1.85, 1.20, 0.95, 0.85, 0.80, 0.85, 0.95, 0.90, 0.80, 0.75];
+
+function legacyEqualizer(bands) {
+    const mix = Math.max(0, Math.min(1, (bands - 60) / 60));
+    return LEGACY_EQ_60.map((gain, i) => {
+        const value = gain + mix * (LEGACY_EQ_120[i] - gain);
+        return (i + 1) + ' = ' + value.toFixed(2);
+    }).join('\n');
+}
 
 function AudioSpectrum(metadata, orientation, panelHeight, instanceId) {
     this._init(metadata, orientation, panelHeight, instanceId);
@@ -23,6 +45,13 @@ AudioSpectrum.prototype = {
         );
 
         this._metadata = metadata;
+        this._cavaReady = false;
+        this._versionProbe = null;
+        this._cavaVersion = null;
+        this._cavaMonitors = [];
+        this._versionCheckId = null;
+        this._compatibilityDialog = null;
+        this._legacyCava = false;
         this._cavaRestartInProgress = false;
         this._cavaRestartPending = false;
         this._removed = false;
@@ -41,13 +70,13 @@ AudioSpectrum.prototype = {
         this._barCount = 120;
 
         this._settings.bind("bar_count", "_barCount", this._onBarCountChanged.bind(this));
-        this._sensitivity = 100;
+        this._sensitivity = DEFAULT_SENSITIVITY;
         this._settings.bind("sensitivity", "_sensitivity", this._onSensitivityChanged.bind(this));
 
         this._fps = 25;
         this._settings.bind("fps", "_fps", this._onFpsChanged.bind(this));
 
-        this._gravity = 300;
+        this._gravity = 500;
         this._settings.bind("gravity", "_gravity", this._onGravityChanged.bind(this));
         this._skin = "classic";
         this._settings.bind("skin", "_skin", this._onSkinChanged.bind(this));
@@ -121,8 +150,157 @@ AudioSpectrum.prototype = {
         this._stream = null;
         this._animationId = null;
 
-        this._restartCava();
+        this._watchCava();
+        this._detectCava();
         this._animate();
+    },
+
+    _watchCava: function() {
+        // A new installation may take precedence over /usr/bin/cava in PATH.
+        // Watch only files named "cava", using the same search path as Gio.Subprocess.
+        const directories = new Set((GLib.getenv('PATH') || '').split(':'));
+        for (const directory of directories) {
+            if (!GLib.path_is_absolute(directory))
+                continue;
+            try {
+                const file = Gio.File.new_for_path(GLib.build_filenamev([directory, 'cava']));
+                const monitor = file.monitor_file(Gio.FileMonitorFlags.NONE, null);
+                const signal = monitor.connect('changed', () => this._scheduleVersionCheck());
+                this._cavaMonitors.push({ monitor, signal });
+            } catch (e) {
+                global.logError('Audio Spectrum: could not monitor ' + directory + '/cava: ' + e);
+            }
+        }
+    },
+
+    _scheduleVersionCheck: function(retries = 2) {
+        if (this._removed)
+            return;
+
+        // Package managers can delete, replace and chmod the file in one update.
+        if (this._versionCheckId)
+            Mainloop.source_remove(this._versionCheckId);
+        this._versionCheckId = Mainloop.timeout_add(2000, () => {
+            if (this._versionProbe && !this._removed)
+                return GLib.SOURCE_CONTINUE;
+            this._versionCheckId = null;
+            if (!this._removed)
+                this._detectCava(retries);
+            return GLib.SOURCE_REMOVE;
+        });
+    },
+
+    _detectCava: function(retries = 0) {
+        const applyVersion = version => {
+            if (!version && retries > 0 && !this._versionCheckId) {
+                this._scheduleVersionCheck(retries - 1);
+                return;
+            }
+            this._configureCava(version);
+        };
+        this._probeVersion(['cava', '-v'], output => {
+            // CAVA 0.7.4 sets the terminal title even when stdout is a pipe.
+            const version = output.replace(/\x1b\]0;[^\x07]*\x07/g, '').trim();
+            // Some Debian/Ubuntu builds print just "cava" without a version.
+            if (version.toLowerCase() === 'cava' || (output && !version)) {
+                this._probeVersion(['dpkg-query', '-W', '-f=${Version}', 'cava'], applyVersion);
+            } else {
+                applyVersion(version);
+            }
+        });
+    },
+
+    _probeVersion: function(argv, callback) {
+        let process;
+        try {
+            process = Gio.Subprocess.new(argv,
+                Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE);
+        } catch (e) {
+            callback('');
+            return;
+        }
+
+        this._versionProbe = process;
+        process.communicate_utf8_async(null, null, (source, result) => {
+            let output = '';
+            try {
+                const [stdout, stderr] = source.communicate_utf8_finish(result).slice(-2);
+                if (source.get_successful())
+                    output = (stdout || '').trim() || (stderr || '').trim();
+            } catch (e) {
+                if (!this._removed)
+                    global.logError('Audio Spectrum: CAVA version check failed: ' + e);
+            }
+            this._versionProbe = null;
+            if (!this._removed)
+                callback(output);
+        });
+    },
+
+    _configureCava: function(output) {
+        const match = output.trim().match(/^(?:cava\s+)?(?:\d+:)?v?((\d+)\.(\d+)(?:\.\d+)?)/i);
+        // An update can temporarily leave the executable unavailable.
+        // Keep the running process until we can identify its replacement.
+        if (this._cavaReady && (!match || match[1] === this._cavaVersion))
+            return;
+
+        const previous = this._settings.getValue('cava_profile');
+        // CAVA 0.8 introduced the new analysis engine. Only the earlier
+        // engine needs the lower sensitivity and the 256-value stereo limit.
+        this._legacyCava = match
+            ? Number(match[2]) === 0 && Number(match[3]) < 8
+            : previous === 'legacy';
+
+        if (match) {
+            this._cavaVersion = match[1];
+            const profile = this._legacyCava ? 'legacy' : 'modern';
+            if (profile !== previous) {
+                if (previous === 'legacy' || previous === 'modern') {
+                    this._settings.setValue(previous + '_sensitivity', this._sensitivity);
+                    const saved = this._settings.getValue(profile + '_sensitivity');
+                    this._settings.setValue('sensitivity', saved);
+                } else if (this._legacyCava) {
+                    // The new EQ changes the gain. Reset once when creating the legacy profile.
+                    this._settings.setValue('sensitivity', LEGACY_SENSITIVITY);
+                }
+                this._settings.setValue('cava_profile', profile);
+            }
+        }
+
+        this._cavaReady = true;
+        this._restartCava();
+        if (this._compatibilityDialog && match && Number(match[2]) >= 1)
+            this._compatibilityDialog.close();
+        if (match && Number(match[2]) === 0 && !this._compatibilityDialog &&
+            !this._settings.getValue('hide_cava_notice'))
+            this._showCavaNotice(match[1]);
+    },
+
+    _showCavaNotice: function(version) {
+        const dialog = new ModalDialog.ModalDialog();
+        const details = this._("CAVA %s detected. For improved frequency analysis, update to CAVA 1.0 or later when available through your system's package manager.").replace('%s', version);
+        const mode = this._legacyCava ? this._("Compatibility mode is active.") : '';
+        dialog.contentLayout.add_child(new Dialog.MessageDialogContent({
+            title: this._("Audio Spectrum — CAVA compatibility"),
+            description: [details, mode].filter(Boolean).join('\n\n')
+        }));
+        const _hide = new CheckBox.CheckBox(this._("Don't show this message again"), null, true);
+        const widget = _hide.actor ?? _hide;
+        widget.checked = true;
+        dialog.contentLayout.add_child(widget);
+        dialog.setButtons([{
+            label: this._("OK"),
+            default: true,
+            action: () => {
+                this._settings.setValue('hide_cava_notice', widget.checked);
+                dialog.close();
+            }
+        }]);
+        dialog.connect('destroy', () => { this._compatibilityDialog = null; });
+        if (dialog.open())
+            this._compatibilityDialog = dialog;
+        else
+            dialog.destroy();
     },
 
     _onSkinChanged: function() {
@@ -160,7 +338,7 @@ AudioSpectrum.prototype = {
     },
 
     _restartCava: function() {
-        if (this._removed)
+        if (this._removed || !this._cavaReady)
             return;
 
         if (this._cavaRestartInProgress) {
@@ -183,10 +361,12 @@ AudioSpectrum.prototype = {
 
         let templateFile = Gio.File.new_for_path(templateConfig);
         let runtimeFile = Gio.File.new_for_path(runtimeConfig);
-        let rawBarCount = this._barCount * 2;
+        const bands = this._legacyCava
+            ? Math.min(this._barCount, LEGACY_BANDS_PER_CHANNEL)
+            : this._barCount;
+        let rawBarCount = bands * 2;
         let sensitivity = this._sensitivity;
         let fps = this._fps;
-        let gravity = this._gravity;
 
         templateFile.load_contents_async(null, (source, result) => {
             try {
@@ -214,10 +394,13 @@ AudioSpectrum.prototype = {
                     /^framerate\s*=\s*\d+/m,
                     "framerate = " + fps
                 );
-                contents = contents.replace(
-                    /^gravity\s*=\s*\d+/m,
-                    "gravity = " + gravity
-                );
+                if (this._legacyCava) {
+                    // Balance the bands before CAVA clips its raw output to 100.
+                    contents = contents.replace(
+                        /^\[eq\]\s*\n(?:\d+\s*=[^\n]*\n?)+/m,
+                        '[eq]\n' + legacyEqualizer(bands) + '\n'
+                    );
+                }
 
                 let bytes = new GLib.Bytes(
                     ByteArray.fromString(contents)
@@ -350,7 +533,9 @@ AudioSpectrum.prototype = {
     _restoreDefaultSettings: function() {
         const defaults = {
             bar_count: 60,
-            sensitivity: 650,
+            sensitivity: this._legacyCava ? LEGACY_SENSITIVITY : DEFAULT_SENSITIVITY,
+            legacy_sensitivity: LEGACY_SENSITIVITY,
+            modern_sensitivity: DEFAULT_SENSITIVITY,
             bar_width: 4,
             height_mode: "auto",
             height: 24,
@@ -359,7 +544,7 @@ AudioSpectrum.prototype = {
             skin: "classic",
             panel_color_mode: "auto",
             fps: "25",
-            gravity: 400,
+            gravity: 500,
             peak_hold: 0
         };
 
@@ -373,11 +558,15 @@ AudioSpectrum.prototype = {
         // Recalculate final geometry after all settings have been
         // restored. Individual setting callbacks may run while other
         // settings still contain their previous values.
-        this._updateWidth();
+        this._onBarCountChanged();
         this._updateHeight();
 
         if (this._drawingArea)
             this._drawingArea.queue_repaint();
+    },
+
+    _refreshDisplay: function() {
+        Extension.reloadExtension(this._metadata.uuid, Extension.Type.APPLET);
     },
 
     _updateWidth: function() {
@@ -489,13 +678,19 @@ AudioSpectrum.prototype = {
         // stronger magnitude prevents opposite-polarity stereo
         // signals from cancelling each other.
         let channelBars = Math.floor(values.length / 2);
+        if (channelBars === 0)
+            return;
 
         for (let i = 0; i < this._barCount; i++) {
+            // Stretch the available bands across the panel on older CAVA.
+            const band = channelBars < this._barCount
+                ? Math.floor(i * channelBars / this._barCount)
+                : i;
             // CAVA stereo output is mirrored:
             // left channel runs high -> low, right runs low -> high.
             // Reverse the left half so corresponding frequencies align.
-            let left = values[channelBars - 1 - i];
-            let right = values[channelBars + i];
+            let left = values[channelBars - 1 - band];
+            let right = values[channelBars + band];
 
             if (!isNaN(left) || !isNaN(right)) {
                 if (isNaN(left))
@@ -524,7 +719,7 @@ AudioSpectrum.prototype = {
             target = Math.pow(target / 100, 0.90) * 100;
 
             // Smooth bar movement while keeping transients responsive.
-            // Attack is faster than decay.
+            // Attack stays fixed across the full range of fall speeds.
             let smoothing;
 
             if (target > current) {
@@ -1915,9 +2110,27 @@ AudioSpectrum.prototype = {
         this._updateHeight();
     },
 
+    on_applet_added_to_panel: function() {
+        this.enterEventId = this.actor.connect("enter-event", (actor, event) => this.on_enter_event(actor, event));
+        this.leaveEventId = this.actor.connect("leave-event", (actor, event) => this.on_leave_event(actor, event));
+    },
+
     on_applet_removed_from_panel: function() {
         this._removed = true;
         this._cavaRestartPending = false;
+        for (const { monitor, signal } of this._cavaMonitors) {
+            monitor.disconnect(signal);
+            monitor.cancel();
+        }
+        this._cavaMonitors = [];
+        if (this._versionCheckId) {
+            Mainloop.source_remove(this._versionCheckId);
+            this._versionCheckId = null;
+        }
+        if (this._versionProbe)
+            this._versionProbe.force_exit();
+        if (this._compatibilityDialog)
+            this._compatibilityDialog.close();
 
         if (this._animationId) {
             Mainloop.source_remove(
@@ -1937,6 +2150,29 @@ AudioSpectrum.prototype = {
         }
 
         this._stream = null;
+
+        if (this.enterEventId)
+            this.actor.disconnect(this.enterEventId);
+        if (this.leaveEventId)
+            this.actor.disconnect(this.leaveEventId);
+    },
+
+    /**
+     * highlight:
+     * @highlight (boolean): whether to turn on or off
+     *
+     * Turns on/off the highlight of the applet
+     */
+    highlight: function(highlight) {
+        this.actor.change_style_pseudo_class("highlight", highlight);
+    },
+
+    on_enter_event: function(actor, event) {
+        this.highlight(false);
+    },
+
+    on_leave_event: function(actor, event) {
+        this.highlight(false);
     }
 };
 
