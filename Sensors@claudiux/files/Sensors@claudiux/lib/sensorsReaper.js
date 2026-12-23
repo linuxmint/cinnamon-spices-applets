@@ -525,8 +525,11 @@ var SensorsReaper = class SensorsReaper {
   }
 
   get_sensors_data() {
-    if (!this.hidChips || !this.hidChips.length) return this.data;
+    if (this.hidChips && this.hidChips.length) return this.data_from_hid_chip();
+    return this.data;
+  }
 
+  data_from_hid_chip() {
     // Match only a single saved and live device of the same model on the
     // same bus. Keep the real address in reports and the saved keys in settings.
     let data = Object.assign({}, this.data);
