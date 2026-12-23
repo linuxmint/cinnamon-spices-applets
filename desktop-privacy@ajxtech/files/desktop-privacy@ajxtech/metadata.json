@@ -1,0 +1,10 @@
+{
+    "uuid": "desktop-privacy@ajxtech",
+    "name": "Desktop Privacy",
+    "description": "Hide desktop icons while recording and restore them from the panel. MIT licensed.",
+    "version": "1.0.0",
+    "author": "Asad Bilal",
+    "contributors": "Asad Bilal",
+    "cinnamon-version": ["6.6"],
+    "max-instances": 1
+}
