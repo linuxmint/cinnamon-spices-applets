@@ -1,4 +1,5 @@
 ### v17.1.1~20261223
+  * The audio spectrum is now disabled by default.
   * Suggests installing `cava` only while the audio spectrum is enabled.
 
 ### v17.1.0~20261220
