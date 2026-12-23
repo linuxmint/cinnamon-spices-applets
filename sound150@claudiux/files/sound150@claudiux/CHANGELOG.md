@@ -1,3 +1,6 @@
+### v17.1.1~20261223
+  * Suggests installing `cava` only while the audio spectrum is enabled.
+
 ### v17.1.0~20261220
   * The Balance bar can now be hidden.
   * The Reader's name can now be displayed on the (horizontal) panel.
