@@ -119,6 +119,7 @@ var GtkMenuClient = class GtkMenuClient {
 
         this._models = new Map();   // "sub:menu" -> array of item attribute dictionaries
         this._entries = new Map();  // generated item id -> action name
+        this._items = new Map();    // generated item id -> item of the current tree
         this._actionInfo = new Map();  // "path name" -> { signature } of an action
         this._actionNames = new Set();  // "path name" of every action a group holds
         this._actionGroups = new Set();   // paths whose actions were read
@@ -152,6 +153,16 @@ var GtkMenuClient = class GtkMenuClient {
 
     getRoot() {
         return this._root;
+    }
+
+    /**
+     * getItem:
+     * The item of the current tree with @id, or undefined.  The menu bar uses
+     * it to bind its rows to the new tree after a reload, so their shortcut,
+     * enabled state and check mark can be updated in place.
+     */
+    getItem(id) {
+        return this._items.get(id);
     }
 
     get layout() {
@@ -398,6 +409,7 @@ var GtkMenuClient = class GtkMenuClient {
         this._signalIds = [];
         this._models.clear();
         this._entries.clear();
+        this._items.clear();
     }
 
     // -------------------------------------------------------------------
@@ -566,6 +578,7 @@ var GtkMenuClient = class GtkMenuClient {
             return;
 
         this._entries.clear();
+        this._items.clear();
         this._nextId = 1;
         this._root = { children: this._buildChildren(0, 0, 0, new Set()) };
         this._loadActions();
@@ -617,7 +630,8 @@ var GtkMenuClient = class GtkMenuClient {
                 continue;  // an empty filler item
 
             const toggle = attributes['toggle-state'];
-            children.push({
+            const toggleType = attributes['toggle-type'];
+            const item = {
                 type: 'item',
                 id: this._register(attributes, raw),
                 action: attributes.action || '',
@@ -629,9 +643,14 @@ var GtkMenuClient = class GtkMenuClient {
                 children: [],
                 accel: attributes.accel || '',
                 iconName: this._iconName(raw),
-                toggleType: (toggle === 0 || toggle === 1) ? 'checkmark' : 'none',
+                toggleType: toggleType === 'radio'
+                    ? 'radio'
+                    : ((toggle === 0 || toggle === 1) ? 'checkmark' : 'none'),
                 toggleState: toggle === 1,
-            });
+            };
+            children.push(item);
+            if (item.id)
+                this._items.set(item.id, item);
         }
 
         return children;
