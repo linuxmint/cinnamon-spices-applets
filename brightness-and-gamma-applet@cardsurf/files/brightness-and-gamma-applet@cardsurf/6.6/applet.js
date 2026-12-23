@@ -20,6 +20,7 @@ const Clutter = imports.gi.Clutter;
 const Settings = imports.ui.settings;
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
+const { Display } = imports.gi.Gdk;
 const Main = imports.ui.main;
 const Meta = imports.gi.Meta;
 const Gettext = imports.gettext;
@@ -138,11 +139,11 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this.bagaShortcuts = [];
         this.screen_outputs = {};
         this.menu_item_screen_position = 0;
-        this.menu_item_outputs_position = 1;
-        this.menu_item_presets_position = 2;
-        this.menu_item_configure_presets_position = 3;
-        this.menu_item_reload_applet_position = 4;
-        this.menu_item_toggle_applet_position = 5;
+        //~ this.menu_item_outputs_position = 1;
+        this.menu_item_presets_position = 1; // 2;
+        this.menu_item_configure_presets_position = 2 // 3;
+        this.menu_item_reload_applet_position = 3 // 4;
+        this.menu_item_toggle_applet_position = 4 // 5;
         this.menu_item_screen = null;
         this.menu_item_outputs = null;
         this.menu_sliders = null;
@@ -163,13 +164,30 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this.gamma_separator = ":";
         this.output_indexes_separator = "^";
 
-        this.default_screen_name = "";
+        var defDisplay = Display.get_default();
+        var defScreen = defDisplay.get_default_screen();
+        this.defScreenName = defDisplay.get_name().split([":"])[1].trim();
+        var nbOfMonitors = defDisplay.get_n_monitors();
+        this.defMonitor = defDisplay.get_monitor(defDisplay.get_name()).get_model();
+        // var defSeats = Util.getGObjectPropertyValues(defDisplay.list_seats());
+        var defSeat = defDisplay.get_default_seat();
+        //~ global.log("Default Screen Name: " + this.defScreenName);
+        //~ global.log("Number of Monitors: " + nbOfMonitors);
+        //~ global.log("Model of Monitor: " + this.defMonitor);
+        //~ // global.log("List of Seats: " + JSON.stringify(defSeats, null, 2));
+        //~ global.log("Default Seat: " + defSeat.get_display ().get_name());
+
+        //~ this.default_screen_name = "";
+        this.default_screen_name = "" + this.defScreenName;
         this.default_output_indexes = [];
+        this.default_output_indexes.push("" + this.defMonitor);
         this.minimum_brightness = 10;
         this.maximum_brightness = 100;
         this.minimum_gamma = 10;
         this.maximum_gamma = 100;
         this.default_save_every = 60;
+
+
         this.screen_name = this.default_screen_name;
         this.output_indexes = this.default_output_indexes;
         this.brightness = this.maximum_brightness;
@@ -824,7 +842,7 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     is_screen_output_default() {
-        return this.screen_name == this.default_screen_name && this.output_indexes == this.default_output_indexes;
+        return (this.screen_name == this.default_screen_name) && (this.output_indexes == this.default_output_indexes);
     }
 
     set_connected_screen() {
@@ -885,7 +903,7 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
 
     _init_context_menu() {
         this._init_menu_item_screen();
-        this._init_menu_item_outputs();
+        //~ this._init_menu_item_outputs();
         this._init_menu_item_presets();
         this._init_menu_item_configure_presets();
         this._init_menu_item_reload_applet();
@@ -1073,11 +1091,18 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     _init_menu_item_screen() {
-        let screen_names = this.get_screen_names();
-        this.menu_item_screen = new AppletGui.RadioMenuItem(_("Screen"), screen_names);
-        this.menu_item_screen.set_callback_option_clicked(this, this.on_menu_item_screen_clicked);
-        this.set_menu_item_screen_option();
+        this.menu_item_screen = new PopupMenu.PopupMenuItem(
+            _("Screen") + " " +
+            this.default_screen_name + " " +
+            this.defMonitor
+        );
         this._applet_context_menu.addMenuItem(this.menu_item_screen, this.menu_item_screen_position);
+
+        //~ let screen_names = this.get_screen_names();
+        //~ this.menu_item_screen = new AppletGui.RadioMenuItem(_("Screen"), screen_names);
+        //~ this.menu_item_screen.set_callback_option_clicked(this, this.on_menu_item_screen_clicked);
+        //~ this.set_menu_item_screen_option();
+        //~ this._applet_context_menu.addMenuItem(this.menu_item_screen, this.menu_item_screen_position);
     }
 
     get_screen_names() {
@@ -1157,10 +1182,10 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     _init_menu_item_outputs() {
-        this.menu_item_outputs = new AppletGui.CheckboxMenuItem(_("Outputs"));
-        this.menu_item_outputs.set_callback_option_toggled(this, this.on_menu_item_outputs_toggled);
-        this.reload_menu_item_outputs();
-        this._applet_context_menu.addMenuItem(this.menu_item_outputs, this.menu_item_outputs_position);
+        //~ this.menu_item_outputs = new AppletGui.CheckboxMenuItem(_("Outputs"));
+        //~ this.menu_item_outputs.set_callback_option_toggled(this, this.on_menu_item_outputs_toggled);
+        //~ this.reload_menu_item_outputs();
+        //~ this._applet_context_menu.addMenuItem(this.menu_item_outputs, this.menu_item_outputs_position);
     }
 
     on_menu_item_outputs_toggled(option_index, option_name, checked) {
@@ -1314,12 +1339,19 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     update_xrandr() {
-        for(let output_index of this.output_indexes) {
-            let valid = this.is_screen_output_valid(output_index);
-            if(valid) {
-                this.update_xrandr_output(output_index);
-            }
-        }
+        let argv =  [this.xrandr_name, "--screen", this.defScreenName,
+                                      "--output", this.defMonitor,
+                                      "--brightness", this._get_brightness_parameter(),
+                                      "--gamma", this._get_gamma_parameter()
+                    ];
+        this.spawn_xrandr_process(argv);
+
+        //~ for(let output_index of this.output_indexes) {
+            //~ let valid = this.is_screen_output_valid(output_index);
+            //~ if(valid) {
+                //~ this.update_xrandr_output(output_index);
+            //~ }
+        //~ }
     }
 
     update_xsct() {
