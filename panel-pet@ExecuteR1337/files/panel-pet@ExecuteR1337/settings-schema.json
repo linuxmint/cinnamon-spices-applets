@@ -1,0 +1,222 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["page-general", "page-hover", "page-click", "page-command"],
+
+        "page-general": { "type": "page", "title": "General", "sections": ["sec-image", "sec-idle"] },
+        "page-hover":   { "type": "page", "title": "Hover",   "sections": ["sec-tooltip", "sec-hover-image"] },
+        "page-click":   { "type": "page", "title": "Click",   "sections": ["sec-click-anim", "sec-message"] },
+        "page-command": { "type": "page", "title": "Command", "sections": ["sec-command", "sec-command-output"] },
+
+        "sec-image":          { "type": "section", "title": "Image", "keys": ["image", "reset-image", "size-percent", "pixel-art"] },
+        "sec-idle":           { "type": "section", "title": "Idle animation", "dependency": "image-animated", "keys": ["idle-animate", "idle-speed"] },
+        "sec-tooltip":        { "type": "section", "title": "Tooltip", "keys": ["hover-tooltip", "tooltip-text"] },
+        "sec-hover-image":    { "type": "section", "title": "Hover image", "keys": ["hover-image-on", "hover-image", "reset-hover-image", "hover-speed"] },
+        "sec-click-anim":     { "type": "section", "title": "On click animation", "keys": ["click-anim-on", "click-image", "reset-click-image", "click-speed", "click-loops"] },
+        "sec-message":        { "type": "section", "title": "On click message", "keys": ["click-message-on", "message-title", "messages"] },
+        "sec-command":        { "type": "section", "title": "On click command", "keys": ["click-command-on", "command", "command-timeout"] },
+        "sec-command-output": { "type": "section", "title": "Command output", "dependency": "click-command-on", "keys": ["command-output-on", "command-title", "command-lines", "command-template"] }
+    },
+
+    "image": {
+        "type": "filechooser",
+        "default": "",
+        "description": "Image (PNG, JPG, SVG or GIF)"
+    },
+    "reset-image": {
+        "type": "button",
+        "description": "Use Slime Chomski",
+        "callback": "resetImage"
+    },
+    "size-percent": {
+        "type": "spinbutton",
+        "default": 100,
+        "min": 20,
+        "max": 100,
+        "step": 5,
+        "units": "%",
+        "description": "Size relative to panel"
+    },
+    "pixel-art": {
+        "type": "switch",
+        "default": false,
+        "description": "Sharp scaling (good for pixel art, turn off for photos)"
+    },
+
+    "idle-animate": {
+        "type": "switch",
+        "default": true,
+        "description": "Animate (if turned off for GIF, will show only its first frame)"
+    },
+    "idle-speed": {
+        "type": "spinbutton",
+        "default": 1.0,
+        "min": 0.10,
+        "max": 4.0,
+        "step": 0.10,
+        "units": "x",
+        "description": "Speed",
+        "dependency": "idle-animate"
+    },
+
+    "hover-tooltip": {
+        "type": "switch",
+        "default": true,
+        "description": "Show tooltip"
+    },
+    "tooltip-text": {
+        "type": "entry",
+        "default": "Plap!",
+        "description": "Tooltip text",
+        "dependency": "hover-tooltip"
+    },
+
+    "hover-image-on": {
+        "type": "switch",
+        "default": true,
+        "description": "Change image on hover"
+    },
+    "hover-image": {
+        "type": "filechooser",
+        "default": "",
+        "description": "Hover image (PNG, JPG, SVG or GIF)",
+        "dependency": "hover-image-on"
+    },
+    "reset-hover-image": {
+        "type": "button",
+        "description": "Reset hover image",
+        "callback": "resetHoverImage",
+        "dependency": "hover-image-on"
+    },
+    "hover-speed": {
+        "type": "spinbutton",
+        "default": 1.0,
+        "min": 0.10,
+        "max": 4.0,
+        "step": 0.10,
+        "units": "x",
+        "description": "Speed",
+        "dependency": "hover-animated"
+    },
+
+    "click-anim-on": {
+        "type": "switch",
+        "default": true,
+        "description": "Play click animation"
+    },
+    "click-image": {
+        "type": "filechooser",
+        "default": "",
+        "description": "Click image (PNG, JPG, SVG or GIF)",
+        "dependency": "click-anim-on"
+    },
+    "reset-click-image": {
+        "type": "button",
+        "description": "Reset click image",
+        "callback": "resetClickImage",
+        "dependency": "click-anim-on"
+    },
+    "click-speed": {
+        "type": "spinbutton",
+        "default": 1.0,
+        "min": 0.10,
+        "max": 4.0,
+        "step": 0.10,
+        "units": "x",
+        "description": "Speed (For a still image this defines how long it shows. At 1x, the image is shown for 0.6s)",
+        "dependency": "click-anim-on"
+    },
+    "click-loops": {
+        "type": "spinbutton",
+        "default": 1,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "units": "times",
+        "description": "Play",
+        "dependency": "click-anim-on"
+    },
+
+    "click-message-on": {
+        "type": "switch",
+        "default": false,
+        "description": "Show a random message"
+    },
+    "message-title": {
+        "type": "entry",
+        "default": "Slime Chomski",
+        "description": "Notification title",
+        "dependency": "click-message-on"
+    },
+    "messages": {
+        "type": "list",
+        "description": "Messages",
+        "dependency": "click-message-on",
+        "columns": [
+            { "id": "text", "title": "Message", "type": "string" }
+        ],
+        "default": []
+    },
+
+    "click-command-on": {
+        "type": "switch",
+        "default": false,
+        "description": "Run a command"
+    },
+    "command": {
+        "type": "entry",
+        "default": "echo hi; exit 0",
+        "expand-width": true,
+        "description": "Command (Hover on this option to see a tooltip)",
+        "tooltip": "This command will run as you in the background, meaning without a terminal, so it can't ask you anything: add '-y' to commands that would need a confirmation.\nFor root use pkexec instead of sudo, example: 'pkexec apt update'. If you want to run several root commands, group them together, example: pkexec sh -c 'apt update && apt upgrade -y'",
+        "dependency": "click-command-on"
+    },
+    "command-timeout": {
+        "type": "spinbutton",
+        "default": 30,
+        "min": 1,
+        "max": 3600,
+        "step": 1,
+        "units": "s",
+        "description": "Stop it after",
+        "dependency": "click-command-on"
+    },
+
+    "command-output-on": {
+        "type": "switch",
+        "default": true,
+        "description": "Show output as a notification"
+    },
+    "command-title": {
+        "type": "entry",
+        "default": "Slime Chomski",
+        "description": "Notification title",
+        "dependency": "command-output-on"
+    },
+    "command-lines": {
+        "type": "spinbutton",
+        "default": 1,
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "units": "lines",
+        "description": "Show the last",
+        "dependency": "command-output-on"
+    },
+    "command-template": {
+        "type": "textview",
+        "height": 65,
+        "default": "Boop! Here's what happened:\n{output}\nExit code: {code}",
+        "description": "\nNOTE:\n{output} = the last n lines of the command's output.\n{code} = exit code of the command (either numeric or 'timeout').\nEnter or backslash+n for a new line.\n",
+        "dependency": "command-output-on"
+    },
+
+    "image-animated": {
+        "type": "generic",
+        "default": true
+    },
+    "hover-animated": {
+        "type": "generic",
+        "default": true
+    }
+}
