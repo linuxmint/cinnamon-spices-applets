@@ -1,0 +1,70 @@
+.pulse-panel {
+    spacing: 2px;
+}
+
+.pulse-panel-symbol {
+    width: 13px;
+    height: 13px;
+}
+
+.pulse-reading-row {
+    padding: 4px 8px;
+}
+
+.pulse-reading-layout {
+    spacing: 8px;
+}
+
+.pulse-reading-heading {
+    spacing: 6px;
+}
+
+.pulse-reading-title {
+    font-weight: bold;
+    padding-bottom: 2px;
+}
+
+.pulse-reading-details {
+    font-size: 1em;
+}
+
+.pulse-metric-value {
+    width: 92px;
+    font-size: 1em;
+}
+
+.pulse-metric-column-1 { width: 104px; }
+.pulse-metric-column-2 { width: 96px; }
+.pulse-metric-column-4 { width: 108px; }
+
+.pulse-chart-box,
+.pulse-chart-plot {
+    width: 160px;
+}
+
+.pulse-chart-plot {
+    height: 44px;
+}
+
+.pulse-chart-scale {
+    font-size: 0.9em;
+    padding-bottom: 2px;
+}
+
+.pulse-chart-latest {
+    background-color: #222c33;
+    border: 1px solid #536571;
+    border-radius: 4px;
+    color: #f0f3f5;
+    font-size: 0.9em;
+    margin-right: 10px;
+    padding: 1px 4px;
+}
+
+.pulse-chart-cpu { color: #699de4; }
+.pulse-chart-gpu { color: #df896c; }
+.pulse-chart-disk { color: #56ae91; }
+.pulse-chart-inference { color: #af8cdb; }
+.pulse-chart-network { color: #43b8bc; }
+.pulse-chart-memory { color: #c9ab5d; }
+.pulse-chart-pressure { color: #d688a2; }
