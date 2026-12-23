@@ -145,6 +145,7 @@ Panel_Indicator.prototype = {
         this.name = name
         this._parent = parent;
         this.buildit();
+        this._parent.applet._indicatorMenuManager.addMenu(this.menu);
     },
 
     buildit: function() {
@@ -284,7 +285,8 @@ Panel_Indicator.prototype = {
             this._parent.disconnect(this.cur_changed_id);
             this.cur_changed_id = 0;
         }
-        Main.panel._menus.removeMenu(this.menu);
+        if (this._parent.applet._indicatorMenuManager)
+            this._parent.applet._indicatorMenuManager.removeMenu(this.menu);
     }
 };
 
@@ -460,6 +462,7 @@ MyApplet.prototype = {
             this.cpu_ids = [];
             this.selectors = [];
             this.atomic = false;
+            this._indicatorMenuManager = null;
 
             this.summary = null;
             this.main_box = null;
@@ -598,6 +601,7 @@ MyApplet.prototype = {
 
         this.cpu_ids = [];
         this.selectors = [];
+        this._indicatorMenuManager = new PopupMenu.PopupMenuManager(this);
 
         try {
             this.main_box = new St.BoxLayout({ pack_start: true });
@@ -614,14 +618,15 @@ MyApplet.prototype = {
             for (let i in cpu_child)
                 if (pattern.test(cpu_child[i].get_name()))
                     this.cpu_ids.push(cpu_child[i].get_name());
+            this.cpu_ids.sort(function(a, b) {
+                return parseInt(b.substring(3)) - parseInt(a.substring(3));
+            });
             for (let i in this.cpu_ids) {
                 this.selectors[i] = new CpufreqSelectorBase(this.cpu_ids[i], this.orientation, this);
                 this.main_box.add_actor(this.selectors[i].indicator.actor);
-                Main.panel._menus.addMenu(this.selectors[i].indicator.menu);
             }
             this.summary = new CpufreqSelector('cpu', this.orientation, this.selectors, this);
             this.main_box.add_actor(this.summary.indicator.actor);
-            Main.panel._menus.addMenu(this.summary.indicator.menu);
             let visible = [];
             for (let i in this.selectors)
                 visible[i] = true;
@@ -691,5 +696,6 @@ MyApplet.prototype = {
         if (this.summary) {
             this.summary._destroy()
         }
+        this._indicatorMenuManager = null;
     }
 };
