@@ -21,6 +21,7 @@
 
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
+const ByteArray = imports.byteArray;
 const St = imports.gi.St;
 const Clutter = imports.gi.Clutter;
 const UUID = "cpufreq@mtwebster";
@@ -29,37 +30,41 @@ const Main = imports.ui.main;
 const Util = imports.misc.util;
 const FileUtils = imports.misc.fileUtils;
 const Gettext = imports.gettext;
-const Lang = imports.lang;
 const Mainloop = imports.mainloop;
 const Signals = imports.signals;
-const Cinnamon = imports.gi.Cinnamon;
 const Applet = imports.ui.applet;
 const Settings = imports.ui.settings;
 const AppletDir = imports.ui.appletManager.applets[UUID];
 const PanelMenu = AppletDir.panelMenu;
 
-const DEFAULT_STYLE = "2";
-const DEFAULT_DIGIT_TYPE = "0";
-const DEFAULT_CPUS = "0";
-// global settings variables;
+const DISPLAY_STYLE = { GRAPH: 0, DIGIT: 1, BOTH: 2 };
+const DIGIT_TYPE = { FREQUENCY: 0, PERCENTAGE: 1 };
+const CPU_DISPLAY = {
+    SUMMARY_AND_INDIVIDUAL: 0,
+    INDIVIDUAL_ONLY: 1,
+    SUMMARY_ONLY: 2
+};
 
-let refresh_time = 2000;
+const DEFAULT_STYLE = DISPLAY_STYLE.BOTH;
+const DEFAULT_DIGIT_TYPE = DIGIT_TYPE.FREQUENCY;
+const DEFAULT_CPUS = CPU_DISPLAY.SUMMARY_AND_INDIVIDUAL;
+const LIMITS_REFRESH_INTERVAL_MS = 30000;
+const CPU_PATH = '/sys/devices/system/cpu/';
+const cpu_dir = Gio.file_new_for_path(CPU_PATH);
+
+// global settings variables
 let background = '#FFFFFF80';
 let style = DEFAULT_STYLE;
-let graph_width = '6';
+let graph_width = 6;
 let lower_border = 20;
 let upper_border = 80;
 let digit_type = DEFAULT_DIGIT_TYPE;
 let cpus_to_monitor = DEFAULT_CPUS;
 let text_color = '#FFFF80';
-let low_color = '#00FF00'; // green
-let mid_color = '#FFFF00'; // yellow
-let hi_color = '#FF0000'; //
-
-const cpu_path = '/sys/devices/system/cpu/';
-const cpu_dir = Gio.file_new_for_path(cpu_path);
+let low_color = '#00FF00';
+let mid_color = '#FFFF00';
+let hi_color = '#FF0000';
 let height = 22;
-const DEC_WHITE = 16777215;
 
 const formatNumPanel = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format;
 const formatNumMenu = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format;
@@ -71,23 +76,51 @@ function _(str) {
     return Gettext.dgettext(UUID, str);
 }
 
-//basic functions
-
-function d2h(d) { return '#' + d.toString(16); }
-function h2d(h) { return parseInt(h.replace('#', ''), 16); }
-
 function parseInts(strs) {
     let rec = [];
-    for (let i in strs)
+    for (let i in strs) {
         rec.push(parseInt(strs[i]));
+    }
     return rec;
 }
-function rd_frm_file(file) {
-    return Cinnamon.get_file_contents_utf8_sync(file).replace(/\n/g, '').replace(/ +/g, ' ').replace(/ +$/g, '').split(' ');
+
+function readTextTokensAsync(file, cancellable) {
+    return new Promise(function(resolve, reject) {
+        let gio_file = Gio.file_new_for_path(file);
+        gio_file.load_contents_async(cancellable, function(source, result) {
+            try {
+                let [success, contents] = gio_file.load_contents_finish(result);
+                if (!success) {
+                    throw new Error("Unable to read " + file);
+                }
+
+                let text = ByteArray.toString(contents).trim();
+                resolve(text ? text.split(/\s+/) : []);
+            } catch (e) {
+                reject(e);
+            }
+        });
+    });
 }
-function rd_nums_frm_file(file) {
-    return parseInts(rd_frm_file(file));
+
+function readIntValuesAsync(file, cancellable) {
+    return readTextTokensAsync(file, cancellable).then(parseInts);
 }
+
+function readOptionalTokensAsync(file, cancellable) {
+    return readTextTokensAsync(file, cancellable).catch(error => {
+        if (typeof error.matches === 'function' &&
+            error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND)) return [];
+        throw error;
+    });
+}
+
+function areArraysEqual(first, second) {
+    return first.length == second.length && first.every(function(value, index) {
+        return value == second[index];
+    });
+}
+
 function num_to_freq_panel(num) {
     num = Math.round(num);
     let units;
@@ -105,6 +138,7 @@ function num_to_freq_panel(num) {
     }
     return formatNumPanel(num) + ' ' + units;
 }
+
 function num_to_freq_menu(num) {
     num = Math.round(num);
     let units;
@@ -122,33 +156,28 @@ function num_to_freq_menu(num) {
     }
     return formatNumMenu(num) + ' ' + units;
 }
-function percent_to_hex(str, num) {
-    return str.format(Math.min(Math.floor(num * 256), 255)).replace(' ', '0');
-}
+
 function num_to_color(num, lower, upper) {
-    if (num > upper)
+    if (num > upper) {
         return hi_color;
-    if (num < lower)
+    }
+    if (num < lower) {
         return low_color;
+    }
     return mid_color;
 }
 
-function Panel_Indicator() {
-    this._init.apply(this, arguments);
-}
-Panel_Indicator.prototype = {
-    __proto__: PanelMenu.Button.prototype,
-
-    _init: function(name, parent, orientation) {
-        PanelMenu.Button.prototype._init.call(this);
+class PanelIndicator extends PanelMenu.Button {
+    constructor(name, parent, orientation) {
+        super();
         this.panel_orientation = orientation;
         this.name = name
-        this._parent = parent;
+        this._parent = parent; // CpuSelectorBase
         this.buildit();
         this._parent.applet._indicatorMenuManager.addMenu(this.menu);
-    },
+    }
 
-    buildit: function() {
+    buildit() {
         this.actor.has_tooltip = true;
         this.actor.tooltip_text = this.name;
         this.actor.remove_style_class_name('panel-button');
@@ -160,15 +189,13 @@ Panel_Indicator.prototype = {
         this.graph = new St.DrawingArea({ reactive: false });
         this.graph.height = height;
         this.box = new St.BoxLayout();
-        this.repaint_id = this.graph.connect('repaint', Lang.bind(this, this._draw));
-        this.box.connect('show', Lang.bind(this.graph, function() {
-            this.queue_repaint();
-        }));
+        this.repaint_id = this.graph.connect('repaint', () => this._draw());
+        this.box.connect('show', () => this.graph.queue_repaint());
 
         this.label.visible = false; // override for now - show-text
 
-        this.graph.visible = style == 0 || style == 2;
-        this.digit.visible = style == 1 || style == 2;
+        this.graph.visible = style === DISPLAY_STYLE.GRAPH || style === DISPLAY_STYLE.BOTH;
+        this.digit.visible = style === DISPLAY_STYLE.DIGIT || style === DISPLAY_STYLE.BOTH;
         this.graph.width = graph_width;
 
         this.box.add_actor(this.label);
@@ -177,20 +204,18 @@ Panel_Indicator.prototype = {
         this.actor.add_actor(this.box);
         this.add_menu_items();
 
-        this.set_digit = digit_type == 0 ? function() {
+        this.set_digit = digit_type === DIGIT_TYPE.FREQUENCY ? function() {
             this.digit.text = ' ' + num_to_freq_panel(this._parent.avg_freq);
         } : function() {
             this.digit.text = ' ' + Math.round(this._parent.avg_freq / this._parent.max * 100) + '%';
         };
 
         this._onChange();
-        this.cur_changed_id = this._parent.connect('cur-changed', Lang.bind(this, this._onChange));
-    },
+        this.cur_changed_id = this._parent.connect('cur-changed', () => this._onChange());
+    }
 
-    _draw: function() {
-        if ((this.graph.visible || this.box.visible) == false) {
-            return;
-        }
+    _draw() {
+        if ((this.graph.visible || this.box.visible) == false) return;
         let [width, graph_height] = this.graph.get_surface_size();
         let cr = this.graph.get_context();
         let value = this._parent.avg_freq / this._parent.max;
@@ -202,9 +227,9 @@ Panel_Indicator.prototype = {
         Clutter.cairo_set_source_color(cr, color);
         cr.rectangle(0, graph_height * (1 - value), width, graph_height);
         cr.fill();
-    },
+    }
 
-    _onChange: function() {
+    _onChange() {
         for (let i in this.menu_items) {
             let type = this.menu_items[i].type;
             let id = this.menu_items[i].id;
@@ -212,9 +237,9 @@ Panel_Indicator.prototype = {
         }
         this.set_digit();
         this.graph.queue_repaint();
-    },
+    }
 
-    add_menu_items: function() {
+    add_menu_items() {
         this.menu_items = [];
         let title = this.name == 'cpu' ? _("All CPUs") : _("CPU %s").format(this.name.replace(/^cpu/, ''));
         let title_item = new PopupMenu.PopupMenuItem(title, { reactive: false });
@@ -229,8 +254,11 @@ Panel_Indicator.prototype = {
             this.menu.addMenuItem(menu_item);
             this.menu_items.push(menu_item);
         }
-        this._parent.avail_freqs.length && this._parent.avail_governors.length &&
+
+        if (this._parent.avail_freqs.length && this._parent.avail_governors.length) {
             this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        }
+
         for (let i in this._parent.avail_governors) {
             let menu_item = new PopupMenu.PopupBaseMenuItem(null, { reactive: true });
             let val_label = new St.Label({ text: this._parent.avail_governors[i] });
@@ -240,28 +268,32 @@ Panel_Indicator.prototype = {
             this.menu.addMenuItem(menu_item);
             this.menu_items.push(menu_item);
         }
+
         for (let i in this.menu_items) {
-            this.menu_items[i].connect('activate', Lang.bind(this, function(item) {
+            this.menu_items[i].connect('activate', item => {
                 this._parent.set(item.type, item.id);
-            }));
+            });
         }
-    },
-    _onButtonPress: function(actor, event) {
-        if (this.panel_orientation == St.Side.TOP)
+    }
+
+    _onButtonPress(actor, event) {
+        if (this.panel_orientation == St.Side.TOP) {
             this.menu.setOrientation(St.Side.TOP);
-        else if (this.panel_orientation == St.Side.BOTTOM)
+        } else if (this.panel_orientation == St.Side.BOTTOM) {
             this.menu.setOrientation(St.Side.BOTTOM);
-        if (global.settings.get_boolean("panel-edit-mode"))
-            return false;
-        if (event.get_button() == 3) {
-            if (this.menu.isOpen)
+        }
+        if (global.settings.get_boolean("panel-edit-mode")) return false;
+        if (event.get_button() == Clutter.BUTTON_SECONDARY) {
+            if (this.menu.isOpen) {
                 this.menu.close(false);
+            }
             return false;
         }
         // The context menu is anchored to the whole applet, so Cinnamon treats
         // indicator clicks as clicks inside it instead of switching menus.
-        if (this._parent.applet._applet_context_menu.isOpen)
+        if (this._parent.applet._applet_context_menu.isOpen) {
             this._parent.applet._applet_context_menu.close(false);
+        }
         if (!this.menu.isOpen) {
             // Setting the max-height won't do any good if the minimum height of the
             // menu is higher then the screen; it's useful if part of the menu is
@@ -269,14 +301,14 @@ Panel_Indicator.prototype = {
             let monitor = Main.layoutManager.primaryMonitor;
             let panel_actor = Main.panel.actor || Main.panel;
             this.menu.actor.style = ('max-height: ' +
-                                     Math.round(monitor.height - panel_actor.get_height()) +
-                                     'px;');
+                Math.round(monitor.height - panel_actor.get_height()) +
+                'px;');
         }
         this.menu.toggle();
         return true;
-    },
+    }
 
-    _destroy: function() {
+    _destroy() {
         if (this.repaint_id > 0) {
             this.graph.disconnect(this.repaint_id);
             this.repaint_id = 0;
@@ -288,105 +320,123 @@ Panel_Indicator.prototype = {
         if (this._parent.applet._indicatorMenuManager)
             this._parent.applet._indicatorMenuManager.removeMenu(this.menu);
     }
-};
-
-function CpufreqSelectorBase() {
-    this._init.apply(this, arguments);
 }
-CpufreqSelectorBase.prototype = {
-    arg: { governor: '-g', freq: '-f' },
-    _init: function(cpu, orientation, applet) {
+
+class CpuSelectorBase {
+    constructor(cpu, orientation, applet, generation) {
         this.orientation = orientation;
         this.applet = applet;
+        this.generation = generation;
+        this.cpu = cpu;
         this.cpunum = cpu.replace(/cpu/, '');
-        this.cpufreq_path = cpu_path + '/' + cpu + '/cpufreq/';
-        this.get_avail();
-        this.get_cur();
-        this.indicator = new Panel_Indicator(cpu, this, orientation);
-        // if ('timeout' in this)
-        // Mainloop.source_remove(this.timeout);
-        this.timeout = Mainloop.timeout_add(refresh_time, Lang.bind(this, this.update));
-    },
+        this.cpufreq_path = CPU_PATH + cpu + '/cpufreq/';
+        this.indicator = null;
+        this._read_error_logged = false;
+    }
 
-    get_avail: function() {
-        try {
-            this.max = rd_nums_frm_file(this.cpufreq_path + '/scaling_max_freq')[0];
-            this.min = rd_nums_frm_file(this.cpufreq_path + '/scaling_min_freq')[0];
+    initializeAsync(cancellable) {
+        return Promise.all([
+            this.loadAvailableSettings(cancellable),
+            this.loadCurrentSettings(cancellable)
+        ]).then(() => {
+            this.orientation = this.applet.orientation;
+            this.indicator = new PanelIndicator(this.cpu, this, this.orientation);
+            return this;
+        });
+    }
+
+    loadAvailableSettings(cancellable) {
+        let base_path = this.cpufreq_path;
+        return Promise.all([
+            readIntValuesAsync(base_path + '/scaling_max_freq', cancellable),
+            readIntValuesAsync(base_path + '/scaling_min_freq', cancellable),
+            readOptionalTokensAsync(base_path + '/scaling_available_governors', cancellable),
+            readOptionalTokensAsync(base_path + '/scaling_available_frequencies', cancellable).then(parseInts),
+        ]).then(values => {
+            this.max = values[0][0];
+            this.min = values[1][0];
+            this.avail_governors = values[2];
+            this.avail_freqs = values[3];
             this.range = this.max - this.min;
             this.upper = this.min + this.range * upper_border / 100;
             this.lower = this.min + this.range * lower_border / 100;
-            this.avail_governors = rd_frm_file(this.cpufreq_path + '/scaling_available_governors');
-            try {
-                this.avail_freqs = rd_nums_frm_file(this.cpufreq_path + '/scaling_available_frequencies');
-            } catch (e) {
-                this.avail_freqs = [];
-            }
-        } catch (e) {
-            let icon = new St.Icon({
-                icon_name: 'error',
-                icon_type: St.IconType.FULLCOLOR,
-                icon_size: 36
+        });
+    }
+
+    loadCurrentSettings(cancellable) {
+        return Promise.all([
+            readIntValuesAsync(this.cpufreq_path + '/scaling_cur_freq', cancellable),
+            readTextTokensAsync(this.cpufreq_path + '/scaling_governor', cancellable)
+        ]).then(values => {
+            this.cur_freq = values[0];
+            this.avg_freq = this.cur_freq[0];
+            this.cur_governor = values[1];
+        });
+    }
+
+    refreshCurrentSettings(cancellable) {
+        let old_freq = this.cur_freq.slice();
+        let old_governor = this.cur_governor.slice();
+        return this.loadCurrentSettings(cancellable)
+            .then(() => {
+                this._read_error_logged = false;
+                if (!areArraysEqual(old_freq, this.cur_freq) || !areArraysEqual(old_governor, this.cur_governor)) {
+                    this.emit('cur-changed');
+                }
+            }, error => {
+                if (this.generation == this.applet._generation && !this._read_error_logged) {
+                    global.logError(error);
+                    this._read_error_logged = true;
+                }
             });
-            Main.criticalNotify(_("CPU frequency scaling unavailable"),
-                                _("Your system does not appear to support CPU frequency scaling.  Unfortunately this applet is of no use to you."),
-                                icon);
-        }
-    },
+    }
 
-    get_cur: function() {
-        this.cur_freq = rd_nums_frm_file(this.cpufreq_path + '/scaling_cur_freq');
-        this.avg_freq = this.cur_freq[0];
-        this.cur_governor = rd_frm_file(this.cpufreq_path + '/scaling_governor');
-    },
+    refreshFrequencyLimits(cancellable) {
+        return Promise.all([
+            readIntValuesAsync(this.cpufreq_path + '/scaling_max_freq', cancellable),
+            readIntValuesAsync(this.cpufreq_path + '/scaling_min_freq', cancellable)
+        ]).then(values => {
+            let limits_changed = this.max != values[0][0] || this.min != values[1][0];
+            this.max = values[0][0];
+            this.min = values[1][0];
+            this.range = this.max - this.min;
+            this.upper = this.min + this.range * upper_border / 100;
+            this.lower = this.min + this.range * lower_border / 100;
+            if (limits_changed) {
+                this.emit('cur-changed');
+            }
+        }, error => {
+            if (this.generation == this.applet._generation && !this._read_error_logged) {
+                global.logError(error);
+                this._read_error_logged = true;
+            }
+        });
+    }
 
-    set: function(type, index) {
+    set(type, index) {
         Util.spawn(['cpufreq-selector', '-c', this.cpunum.toString(), this.arg[type], this['avail_' + type + 's'][index].toString()]);
-    },
+    }
 
-    update: function() {
-        let old_freq = this.cur_freq;
-        let old_governor = this.cur_governor;
-        this.get_cur();
-        if (old_freq != this.cur_freq || old_governor != this.cur_governor)
-            this.emit('cur-changed');
-        return true;
-    },
-
-    _destroy: function() {
+    _destroy() {
         if (this.indicator) {
             this.indicator._destroy();
             this.indicator = null;
         }
-
-        if (this.timeout) {
-            Mainloop.source_remove(this.timeout);
-            this.timeout = 0;
-        }
     }
-};
-Signals.addSignalMethods(CpufreqSelectorBase.prototype);
-
-function CpufreqSelector() {
-    this._init.apply(this, arguments);
 }
-CpufreqSelector.prototype = {
-    __proto__: CpufreqSelectorBase.prototype,
+CpuSelectorBase.prototype.arg = { governor: '-g', freq: '-f' };
+Signals.addSignalMethods(CpuSelectorBase.prototype);
 
-    _init: function(cpu, orientation, selectors, applet) {
-        this.orientation = orientation;
-        this.applet = applet;
+class CpuSummarySelector extends CpuSelectorBase {
+    constructor(cpu, orientation, selectors, applet) {
+        super(cpu, orientation, applet);
         this.selectors = selectors
-        this.cpunum = cpu.replace(/cpu/, '');
-        this.cpufreq_path = cpu_path + '/' + cpu + '/cpufreq/';
-        this.get_avail();
-        this.get_cur();
-        this.indicator = new Panel_Indicator(cpu, this, orientation);
-        // if ('timeout' in this)
-        // Mainloop.source_remove(this.timeout);
-        this.timeout = Mainloop.timeout_add(refresh_time, Lang.bind(this, this.update));
-    },
+        this.aggregateAvailableSettings();
+        this.aggregateCurrentSettings();
+        this.indicator = new PanelIndicator(cpu, this, orientation);
+    }
 
-    get_avail: function() {
+    aggregateAvailableSettings() {
         this.max = 0;
         this.min = 0;
         let freqs = {};
@@ -395,22 +445,26 @@ CpufreqSelector.prototype = {
             let selector = this.selectors[i];
             this.max += selector.max;
             this.min += selector.min;
-            for (let j in selector.avail_freqs)
+            for (let j in selector.avail_freqs) {
                 freqs[selector.avail_freqs[j]] = 1;
-            for (let j in selector.avail_governors)
+            }
+            for (let j in selector.avail_governors) {
                 governors[selector.avail_governors[j]] = 1;
+            }
         }
         this.max /= this.selectors.length;
         this.min /= this.selectors.length;
         this.avail_freqs = [];
         this.avail_governors = [];
-        for (let freq in freqs)
+        for (let freq in freqs) {
             this.avail_freqs.push(freq);
-        for (let governor in governors)
+        }
+        for (let governor in governors) {
             this.avail_governors.push(governor);
-    },
+        }
+    }
 
-    get_cur: function() {
+    aggregateCurrentSettings() {
         this.avg_freq = 0;
         this.cur_freq = [];
         this.cur_governor = [];
@@ -420,38 +474,50 @@ CpufreqSelector.prototype = {
             let selector = this.selectors[i];
             this.avg_freq += selector.avg_freq;
             freqs[selector.avg_freq] = 1;
-            for (let j in selector.cur_governor)
+            for (let j in selector.cur_governor) {
                 governors[selector.cur_governor[j]] = 1;
+            }
         }
         this.avg_freq /= this.selectors.length;
-        for (let freq in freqs)
+        for (let freq in freqs) {
             this.cur_freq.push(freq);
-        for (let governor in governors)
+        }
+        for (let governor in governors) {
             this.cur_governor.push(governor);
-    },
+        }
+    }
 
-    set: function(type, index) {
-        for (let i in this.selectors)
+    refreshAggregateState() {
+        let old_freq = this.cur_freq.slice();
+        let old_governor = this.cur_governor.slice();
+        let old_max = this.max;
+        let old_min = this.min;
+        this.aggregateAvailableSettings();
+        this.aggregateCurrentSettings();
+        if (old_max != this.max
+            || old_min != this.min
+            || old_freq.length != this.cur_freq.length
+            || old_freq.some(function(freq, index) { return freq != this.cur_freq[index]; }, this)
+            || !areArraysEqual(old_governor, this.cur_governor)) {
+            this.emit('cur-changed');
+        }
+    }
+
+    set(type, index) {
+        for (let i in this.selectors) {
             this.selectors[i].set(type, index);
-    },
-};
-
+        }
+    }
+}
 
 
 function main(metadata, orientation, panel_height, instance_id) {
-    let myApplet = new MyApplet(metadata, orientation, panel_height, instance_id);
-    return myApplet;
+    return new CpuFreqApplet(metadata, orientation, panel_height, instance_id);
 }
 
-function MyApplet(metadata, orientation, panel_height, instance_id) {
-    this._init(metadata, orientation, panel_height, instance_id);
-}
-
-MyApplet.prototype = {
-    __proto__: Applet.Applet.prototype,
-
-    _init: function(metadata, orientation, panel_height, instance_id) {
-        Applet.Applet.prototype._init.call(this, orientation, panel_height, instance_id);
+class CpuFreqApplet extends Applet.Applet {
+    constructor(metadata, orientation, panel_height, instance_id) {
+        super(orientation, panel_height, instance_id);
         this._panel_allocation_id = 0;
         this._panel_actor = null;
         try {
@@ -461,17 +527,31 @@ MyApplet.prototype = {
 
             this.cpu_ids = [];
             this.selectors = [];
-            this.atomic = false;
             this._indicatorMenuManager = null;
+            this._generation = 0;
+            this._cancellable = null;
+            this._poll_timeout = 0;
+            this._polling = false;
+            this._limits_refresh_elapsed = 0;
+            this._scaling_error_notified = false;
+            this._theme_set_id = 0;
+            this._theme_rebuild_timeout = 0;
 
             this.summary = null;
             this.main_box = null;
 
             this._initialize_settings();
             this.rebuild();
-            Main.themeManager.connect('theme-set', Lang.bind(this, function() {
-                Mainloop.timeout_add(500, Lang.bind(this, this.rebuild));
-            }));
+            this._theme_set_id = Main.themeManager.connect('theme-set', () => {
+                if (this._theme_rebuild_timeout) {
+                    Mainloop.source_remove(this._theme_rebuild_timeout);
+                }
+                this._theme_rebuild_timeout = Mainloop.timeout_add(500, () => {
+                    this._theme_rebuild_timeout = 0;
+                    this.rebuild();
+                    return false;
+                });
+            });
 
             if (!GLib.find_program_in_path("cpufreq-selector")) {
                 let icon = new St.Icon({
@@ -480,7 +560,7 @@ MyApplet.prototype = {
                     icon_size: 36
                 });
                 Main.criticalNotify(_("CPU frequency switcher program not installed"),
-                    _("You appear to be missing the required program, 'cpufreq-selector.'  This program is needed to perform scaling or governor switching.\n\n") +
+                    _("You appear to be missing the required program, 'cpufreq-selector'. This program is needed to perform scaling or governor switching.\n\n") +
                     _("This program is ordinarily provided by the package: gnome-applets\n\n") +
                     _("If you're on Linux Mint or Ubuntu, you can install this using the following command:\n\n") +
                     _("apt install --no-install-recommends gnome-applets"),
@@ -489,9 +569,9 @@ MyApplet.prototype = {
         } catch (e) {
             global.logError(e);
         }
-    },
+    }
 
-    _initialize_settings: function() {
+    _initialize_settings() {
         this.settings = new Settings.AppletSettings(this, this.uuid, this.instance_id);
         this.settings.bindProperty(Settings.BindingDirection.IN,
             "display-style",
@@ -553,17 +633,16 @@ MyApplet.prototype = {
             "text_color",
             this.rebuild,
             null);
-    },
+    }
 
-    _getPanelActor: function() {
+    _getPanelActor() {
         // Older Cinnamon wraps the panel actor; newer Cinnamon uses the panel itself.
         return this.panel.actor || this.panel;
-    },
+    }
 
-    rebuild: function() {
+    rebuild() {
         background = this.background;
         cpus_to_monitor = this.cpus;
-        refresh_time = this.refresh_rate;
         style = this.style;
         graph_width = this.graph_width
         lower_border = this.lower_border;
@@ -577,16 +656,26 @@ MyApplet.prototype = {
         try {
             let panel_actor = this._getPanelActor();
             let panel_size = this.panel.is_vertical ? panel_actor.get_width() : panel_actor.get_height();
-            if (panel_size > 0)
+            if (panel_size > 0) {
                 height = panel_size;
+            }
         } catch (e) {
             global.logError(e);
         }
 
-        if (this.atomic)
-            return;
-
-        this.atomic = true; // hackity hack - make sure only one rebuild is happening at a time,
+        this._generation++;
+        let generation = this._generation;
+        if (this._cancellable) {
+            this._cancellable.cancel();
+        }
+        this._cancellable = new Gio.Cancellable();
+        this._polling = false;
+        this._limits_refresh_elapsed = 0;
+        this._scaling_error_notified = false;
+        if (this._poll_timeout) {
+            Mainloop.source_remove(this._poll_timeout);
+            this._poll_timeout = 0;
+        }
         if (this.main_box) {
             this.actor.remove_actor(this.main_box);
         }
@@ -602,71 +691,136 @@ MyApplet.prototype = {
         this.cpu_ids = [];
         this.selectors = [];
         this._indicatorMenuManager = new PopupMenu.PopupMenuManager(this);
+        this.summary = null;
 
         try {
             this.main_box = new St.BoxLayout({ pack_start: true });
             this.actor.add(this.main_box);
-            FileUtils.listDirAsync(cpu_dir, Lang.bind(this, this.add_cpus_frm_files));
+            FileUtils.listDirAsync(cpu_dir, cpu_child => {
+                this.initializeCpuSelectors(cpu_child, generation, this._cancellable);
+            });
         } catch (e) {
             global.logError(e);
         }
-    },
+    }
 
-    add_cpus_frm_files(cpu_child) {
+    initializeCpuSelectors(cpu_child, generation, cancellable) {
+        if (generation != this._generation) return;
+
         try {
             let pattern = /^cpu[0-9]+/
-            for (let i in cpu_child)
-                if (pattern.test(cpu_child[i].get_name()))
+            for (let i in cpu_child) {
+                if (pattern.test(cpu_child[i].get_name())) {
                     this.cpu_ids.push(cpu_child[i].get_name());
+                }
+            }
             this.cpu_ids.sort(function(a, b) {
                 return parseInt(b.substring(3)) - parseInt(a.substring(3));
             });
-            for (let i in this.cpu_ids) {
-                this.selectors[i] = new CpufreqSelectorBase(this.cpu_ids[i], this.orientation, this);
-                this.main_box.add_actor(this.selectors[i].indicator.actor);
-            }
-            this.summary = new CpufreqSelector('cpu', this.orientation, this.selectors, this);
-            this.main_box.add_actor(this.summary.indicator.actor);
-            let visible = [];
-            for (let i in this.selectors)
-                visible[i] = true;
-            visible[-1] = true;
-            switch (cpus_to_monitor) {
-                case 0:
-                    break;
-                case 2:
-                    for (let i = 0; i < visible.length; i++) {
-                        visible[i] = false;
+
+            let initialized = this.cpu_ids.map(cpu => {
+                let selector = new CpuSelectorBase(cpu, this.orientation, this, generation);
+                return selector.initializeAsync(cancellable).then(() => {
+                    return selector;
+                }, error => {
+                    if (generation == this._generation) {
+                        global.logError(error);
                     }
-                    break;
-                case 1:
-                    visible[-1] = false;
-                    break;
-            }
-            for (let i in this.selectors)
-                this.selectors[i].indicator.actor.visible = visible[i];
-            this.summary.indicator.actor.visible = visible[-1];
+                    return null;
+                });
+            });
+            Promise.all(initialized)
+                .then(selectors => {
+                    if (generation != this._generation) return;
+
+                    this.selectors = selectors.filter(function(selector) {
+                        return selector !== null;
+                    });
+                    if (!this.selectors.some(selector => selector.avail_governors.length || selector.avail_freqs.length) &&
+                        !this._scaling_error_notified) {
+                        Main.criticalNotify(_("CPU frequency scaling unavailable"),
+                            _("Your system does not appear to support CPU frequency scaling. Unfortunately this applet is of no use to you."));
+                        this._scaling_error_notified = true;
+                    }
+                    if (!this.selectors.length) return;
+
+                    for (let i in this.selectors) {
+                        this.selectors[i].orientation = this.orientation;
+                        this.selectors[i].indicator.panel_orientation = this.orientation;
+                        this.main_box.add_actor(this.selectors[i].indicator.actor);
+                    }
+
+                    this.summary = new CpuSummarySelector('cpu', this.orientation, this.selectors, this);
+                    this.main_box.add_actor(this.summary.indicator.actor);
+
+                    let visible = [];
+                    this.summary.indicator.actor.visible =
+                        visible[-1] = cpus_to_monitor === CPU_DISPLAY.SUMMARY_AND_INDIVIDUAL || cpus_to_monitor === CPU_DISPLAY.SUMMARY_ONLY;
+                    for (let i in this.selectors) {
+                        this.selectors[i].indicator.actor.visible =
+                            visible[i] = cpus_to_monitor === CPU_DISPLAY.SUMMARY_AND_INDIVIDUAL || cpus_to_monitor === CPU_DISPLAY.INDIVIDUAL_ONLY;
+                    }
+
+                    this._poll_timeout = Mainloop.timeout_add(this.refresh_rate, () => this.pollCpuSelectors());
+                }).then(null, error => {
+                    if (generation == this._generation) {
+                        global.logError(error);
+                    }
+                });
         } catch (e) {
             global.logError(e);
         }
-        this.atomic = false;
-    },
+    }
 
-    on_panel_height_changed: function() {
+    pollCpuSelectors() {
+        if (!this.summary) return true;
+        if (this._polling) return true;
+
+        this._polling = true;
+        let generation = this._generation;
+        this._limits_refresh_elapsed += this.refresh_rate;
+        let refreshLimits = this._limits_refresh_elapsed >= LIMITS_REFRESH_INTERVAL_MS;
+        if (refreshLimits) {
+            this._limits_refresh_elapsed = 0;
+        }
+
+        let updates = this.selectors.map(function(selector) {
+            let tasks = [selector.refreshCurrentSettings(this._cancellable)];
+            if (refreshLimits) {
+                tasks.push(selector.refreshFrequencyLimits(this._cancellable));
+            }
+            return Promise.all(tasks);
+        }, this);
+
+        Promise.all(updates).then(() => {
+            if (generation == this._generation && this.summary) {
+                this.summary.refreshAggregateState();
+                this._polling = false;
+            }
+        }).then(null, error => {
+            if (generation == this._generation) {
+                global.logError(error);
+                this._polling = false;
+            }
+        });
+        return true;
+    }
+
+    on_panel_height_changed() {
         // Panel size changes can arrive before its new actor allocation is applied.
         if (this._panel_allocation_id) {
             this._panel_actor.disconnect(this._panel_allocation_id);
         }
         this._panel_actor = this._getPanelActor();
-        this._panel_allocation_id = this._panel_actor.connect('notify::allocation', Lang.bind(this, function() {
+        this._panel_allocation_id = this._panel_actor.connect('notify::allocation', () => {
             this._panel_actor.disconnect(this._panel_allocation_id);
             this._panel_allocation_id = 0;
             this._panel_actor = null;
             this.rebuild();
-        }));
-    },
+        });
+    }
 
-    on_orientation_changed: function(orientation) {
+    on_orientation_changed(orientation) {
         this.orientation = orientation;
         for (let i in this.selectors) {
             this.selectors[i].orientation = orientation;
@@ -676,9 +830,26 @@ MyApplet.prototype = {
             this.summary.orientation = orientation;
             this.summary.indicator.panel_orientation = orientation;
         }
-    },
+    }
 
-    on_applet_removed_from_panel: function() {
+    on_applet_removed_from_panel() {
+        this._generation++;
+        if (this._theme_set_id) {
+            Main.themeManager.disconnect(this._theme_set_id);
+            this._theme_set_id = 0;
+        }
+        if (this._theme_rebuild_timeout) {
+            Mainloop.source_remove(this._theme_rebuild_timeout);
+            this._theme_rebuild_timeout = 0;
+        }
+        if (this._cancellable) {
+            this._cancellable.cancel();
+        }
+        if (this._poll_timeout) {
+            Mainloop.source_remove(this._poll_timeout);
+            this._poll_timeout = 0;
+        }
+
         if (this._panel_allocation_id) {
             this._panel_actor.disconnect(this._panel_allocation_id);
             this._panel_allocation_id = 0;
@@ -698,4 +869,4 @@ MyApplet.prototype = {
         }
         this._indicatorMenuManager = null;
     }
-};
+}
