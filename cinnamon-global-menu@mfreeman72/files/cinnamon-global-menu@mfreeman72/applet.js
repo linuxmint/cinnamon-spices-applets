@@ -6074,6 +6074,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * _treeSignature:
      * A cheap description of everything the panel shows for a menu tree, used
      * to skip updates that would change nothing.
+     *
+     * The item id and action are part of it: a client can keep the same labels
+     * and still renumber its items, and an old row would then run another
+     * command.
      */
     _treeSignature(items) {
         return items.map(item => this._itemSignature(item)).join('\u0003');
@@ -6088,7 +6092,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 button.checked ? 1 : 0, button.item ? (button.item.id || '') : ''].join('\u0001')).join('\u0002');
         }
 
-        return [item.label, item.type, item.enabled ? 1 : 0, item.toggleState ? 1 : 0,
+        return [item.id || 0, item.action || '', item.label, item.type,
+            item.enabled ? 1 : 0, item.toggleState ? 1 : 0,
             item.accel || '', item.iconKey || item.iconName || this._entryIconName(item),
             item.children.map(child => this._itemSignature(child)).join('\u0002')]
             .join('\u0001');
