@@ -1,0 +1,26 @@
+.classicmenu-applet {
+    padding: 0px;
+    margin: 0px;
+}
+
+.classicmenu-bar-button.popup-menu-item {
+    padding: 0px 6px;
+    margin: 0px;
+    border: 0px;
+    border-radius: 0px;
+}
+.classicmenu-bar {
+    background-color: transparent;
+    border: none;
+}
+
+.classicmenu-bar-button {
+    border: 0px;
+    border-radius: 4px;
+}
+
+.classicmenu-bar-button {
+    border: 0px;
+    border-radius: 0px;
+}
+
