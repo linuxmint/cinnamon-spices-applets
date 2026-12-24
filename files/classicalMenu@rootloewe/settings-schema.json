@@ -115,7 +115,13 @@
                 "show-downloads",
                 "show-music",
                 "show-pictures",
-                "show-videos"
+                "show-videos",
+                "show-custom-place",
+                "custom-place-path-1",
+                "custom-place-path-2",
+                "custom-place-path-3",
+                "custom-place-path-4",
+                "custom-place-path-5"
             ]
         },
         "places-appearance-section": {
@@ -258,6 +264,53 @@
         "type": "switch",
         "default": true,
         "description": "Videos"
+    },
+    "custom-place-paths": {
+        "type": "textview",
+        "default": "",
+        "description": "File Path",
+        "tooltip": "One absolute path per line, e.g. /home/user/projects",
+        "dependency": "show-custom-place"
+    },
+    "show-custom-place": {
+        "type": "switch",
+        "default": false,
+        "description": "Places"
+    },
+    "custom-place-path-1": {
+        "type": "entry",
+        "default": "",
+        "description": "File Path",
+        "tooltip": "Absolute path 1, e.g. /home/user/Projects",
+        "dependency": "show-custom-place"
+    },
+    "custom-place-path-2": {
+        "type": "entry",
+        "default": "",
+        "description": "File Path",
+        "tooltip": "Absolute path 2, e.g. /home/user/Projects",
+        "dependency": "show-custom-place"
+    },
+    "custom-place-path-3": {
+        "type": "entry",
+        "default": "",
+        "description": "File Path",
+        "tooltip": "Absolute path 3, e.g. /home/user/Projects",
+        "dependency": "show-custom-place"
+    },
+    "custom-place-path-4": {
+        "type": "entry",
+        "default": "",
+        "description": "File Path",
+        "tooltip": "Absolute path 4, e.g. /home/user/Projects",
+        "dependency": "show-custom-place"
+    },
+    "custom-place-path-5": {
+        "type": "entry",
+        "default": "",
+        "description": "File Path",
+        "tooltip": "Absolute path 5, e.g. /home/user/Projects",
+        "dependency": "show-custom-place"
     },
     "favorites-icon-size": {
         "type": "spinbutton",

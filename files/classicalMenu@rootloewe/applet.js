@@ -227,6 +227,21 @@ ClassicMenuApplet.prototype = {
             this._rebuild.bind(this)
         );
         this.settings.bind(
+            "custom-place-paths",
+            "customPlacePaths",
+            this._rebuild.bind(this)
+        );
+        this.settings.bind(
+            "show-custom-place",
+            "showCustomPlace",
+            this._rebuild.bind(this));
+                for (let i = 1; i <= 5; i++) {
+                    this.settings.bind(`custom-place-path-${i}`,
+                        `customPlacePath${i}`,
+                        this._rebuild.bind(this));
+                };
+
+        this.settings.bind(
             "show-personal-folder",
             "showPersonalFolder",
             this._rebuild.bind(this)
@@ -1014,8 +1029,41 @@ ClassicMenuApplet.prototype = {
                 addPlace(label, icon, uri);
             }
         }
-    },
 
+        this._addCustomPlaces(menu);
+    },
+    
+    _addCustomPlaces(menu) {
+        for (let i = 1; i <= 5; i++) {
+            let path = this.settings.getValue("custom-place-path-" + i);
+            if (!path || path.trim() === "")
+                continue;
+
+            let dir = Gio.File.new_for_path(path.trim());
+            let info;
+            try {
+                info = dir.query_info("standard::display-name,standard::type",
+                                      Gio.FileQueryInfoFlags.NONE, null);
+            } catch (e) {
+                continue;
+            }
+            if (info.get_file_type() !== Gio.FileType.DIRECTORY)
+                continue;
+
+            const item = this._fillItem(
+                menu,
+                info.get_display_name(),
+                "folder",
+                () => Gio.AppInfo.launch_default_for_uri(dir.get_uri(), null),
+                true
+            );
+
+            if (item._icon) {
+                item._icon.set_icon_size(this.placesIconSize);
+            }
+        }
+    },
+    
     _buildSystem: function (menu) {
         const add = (label, icon, callback) => {
             const item = this._fillItem(
