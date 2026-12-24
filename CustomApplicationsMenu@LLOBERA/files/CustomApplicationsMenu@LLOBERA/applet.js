@@ -201,8 +201,12 @@ MyApplet.prototype = {
             return;
         }
 
-        if (typeof(application.command) === "undefined")
-            application.command = appInfo.get_commandline();
+        if (typeof(application.command) === "undefined") {
+            var commandLine = appInfo.get_commandline();
+            // Remove file/URI placeholders: the menu launches the app without any file argument.
+            if (commandLine)
+                application.command = commandLine.replace(/\s*%[fFuU]/g, "").trim();
+        }
 
         if (typeof(application.displayName) === "undefined")
             application.displayName = appInfo.get_name();
