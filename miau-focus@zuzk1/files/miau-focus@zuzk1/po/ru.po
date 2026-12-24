@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: miau-focus@zuzk1 0.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-24 12:00-0600\n"
+"PO-Revision-Date: 2026-12-24 12:00-0600\n"
+"Last-Translator: Zuzk1\n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Start"
+msgstr "Начало"
+
+msgid "End"
+msgstr "Конец"
+
+msgid "Session finished"
+msgstr "Сессия завершена"
+
+#, c-format
+msgid "Focus blocks completed: %d"
+msgstr "Завершено блоков концентрации: %d"
+
+#, c-format
+msgid "Until %s"
+msgstr "До %s"
+
+msgid "Time to focus"
+msgstr "Время сосредоточиться"
+
+msgid "Time for a break"
+msgstr "Время отдохнуть"
+
+msgid "Study schedule"
+msgstr "Время учёбы"
+
+#, c-format
+msgid "%d min"
+msgstr "%d мин"
+
+msgid "Start session"
+msgstr "Начать"
+
+msgid "Now"
+msgstr "Сейчас"
+
+msgid "Focus"
+msgstr "Концентрация"
+
+msgid "Break"
+msgstr "Перерыв"
+
+#, c-format
+msgid "Starts at %s"
+msgstr "Начало в %s"
+
+msgid "Paused"
+msgstr "Пауза"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Конец в %s"
+
+msgid "Resume"
+msgstr "Продолжить"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Appearance"
+msgstr "Внешний вид"
+
+msgid "Show the remaining time in the panel"
+msgstr "Показывать оставшееся время на панели"
+
+msgid "Show the cat in the window"
+msgstr "Показывать кота в окне"
+
+msgid "Animate the cat"
+msgstr "Анимировать кота"
+
+msgid "Accent color"
+msgstr "Акцентный цвет"
+
+msgid "When a block ends"
+msgstr "По окончании блока"
+
+msgid "Show a notification"
+msgstr "Показывать уведомление"
+
+msgid "Play a sound"
+msgstr "Воспроизводить звук"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "What are you going to study?"
+msgstr "Что будете изучать?"
+
+#, c-format
+msgid "Focusing on: %s"
+msgstr "В фокусе: %s"
+
+msgid "A quiet study timer: choose when you start and when you finish, and it splits the time into focus and breaks"
+msgstr "Спокойный таймер для учёбы: выберите время начала и конца, и он разделит его на концентрацию и перерывы"
+
+msgid "Blue"
+msgstr "Синий"
+
+msgid "Green"
+msgstr "Зелёный"
+
+msgid "Cocoa"
+msgstr "Какао"
+
+msgid "Orange"
+msgstr "Оранжевый"
+
+msgid "Red"
+msgstr "Красный"
+
+msgid "Eucalyptus"
+msgstr "Эвкалипт"
+
+msgid "Purple"
+msgstr "Пурпурный"
+
+msgid "Pink"
+msgstr "Розовый"
+
+msgid "Navy blue"
+msgstr "Тёмно-синий"
+
+msgid "Mustard"
+msgstr "Горчичный"
+
+msgid "Vanilla"
+msgstr "Ваниль"
+
+msgid "Turquoise"
+msgstr "Бирюзовый"
+
+msgid "Aquamarine"
+msgstr "Аквамарин"
+
+msgid "Graphite"
+msgstr "Графит"
+
+msgid "Sage"
+msgstr "Шалфей"
+
+msgid "Coral"
+msgstr "Коралловый"
+
+msgid "Denim"
+msgstr "Деним"
+
+msgid "Lavender"
+msgstr "Лаванда"
+
+msgid "Petrol"
+msgstr "Петроль"
+
+msgid "Eggplant"
+msgstr "Баклажан"
+
+msgid "Crimson"
+msgstr "Малиновый"
+
+msgid "Sand"
+msgstr "Песочный"
+
+msgid "Violet"
+msgstr "Фиолетовый"
+
+msgid "Midnight"
+msgstr "Полночь"
+
+msgid "Neon"
+msgstr "Неон"
+
+msgid "Ultramarine"
+msgstr "Ультрамарин"
+
+msgid "Lime"
+msgstr "Лайм"

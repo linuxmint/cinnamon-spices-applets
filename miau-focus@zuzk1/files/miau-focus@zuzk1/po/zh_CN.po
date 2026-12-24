@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: miau-focus@zuzk1 0.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-24 12:00-0600\n"
+"PO-Revision-Date: 2026-12-24 12:00-0600\n"
+"Last-Translator: Zuzk1\n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "End"
+msgstr "结束"
+
+msgid "Session finished"
+msgstr "学习已结束"
+
+#, c-format
+msgid "Focus blocks completed: %d"
+msgstr "已完成的专注时段：%d"
+
+#, c-format
+msgid "Until %s"
+msgstr "直到 %s"
+
+msgid "Time to focus"
+msgstr "该专注了"
+
+msgid "Time for a break"
+msgstr "该休息了"
+
+msgid "Study schedule"
+msgstr "学习时间"
+
+#, c-format
+msgid "%d min"
+msgstr "%d 分钟"
+
+msgid "Start session"
+msgstr "开始学习"
+
+msgid "Now"
+msgstr "现在"
+
+msgid "Focus"
+msgstr "专注"
+
+msgid "Break"
+msgstr "休息"
+
+#, c-format
+msgid "Starts at %s"
+msgstr "%s 开始"
+
+msgid "Paused"
+msgstr "已暂停"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "%s 结束"
+
+msgid "Resume"
+msgstr "继续"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "Show the remaining time in the panel"
+msgstr "在面板中显示剩余时间"
+
+msgid "Show the cat in the window"
+msgstr "在窗口中显示小猫"
+
+msgid "Animate the cat"
+msgstr "让小猫动起来"
+
+msgid "Accent color"
+msgstr "强调色"
+
+msgid "When a block ends"
+msgstr "时段结束时"
+
+msgid "Show a notification"
+msgstr "显示通知"
+
+msgid "Play a sound"
+msgstr "播放声音"
+
+msgid "Sound"
+msgstr "声音"
+
+msgid "What are you going to study?"
+msgstr "你要学习什么？"
+
+#, c-format
+msgid "Focusing on: %s"
+msgstr "正在专注：%s"
+
+msgid "A quiet study timer: choose when you start and when you finish, and it splits the time into focus and breaks"
+msgstr "安静的学习计时器：选择开始和结束时间，它会把时间分成专注和休息"
+
+msgid "Blue"
+msgstr "蓝色"
+
+msgid "Green"
+msgstr "绿色"
+
+msgid "Cocoa"
+msgstr "可可"
+
+msgid "Orange"
+msgstr "橙色"
+
+msgid "Red"
+msgstr "红色"
+
+msgid "Eucalyptus"
+msgstr "桉叶绿"
+
+msgid "Purple"
+msgstr "紫色"
+
+msgid "Pink"
+msgstr "粉色"
+
+msgid "Navy blue"
+msgstr "藏青"
+
+msgid "Mustard"
+msgstr "芥末黄"
+
+msgid "Vanilla"
+msgstr "香草"
+
+msgid "Turquoise"
+msgstr "松石绿"
+
+msgid "Aquamarine"
+msgstr "海蓝"
+
+msgid "Graphite"
+msgstr "石墨灰"
+
+msgid "Sage"
+msgstr "鼠尾草绿"
+
+msgid "Coral"
+msgstr "珊瑚色"
+
+msgid "Denim"
+msgstr "牛仔蓝"
+
+msgid "Lavender"
+msgstr "薰衣草"
+
+msgid "Petrol"
+msgstr "墨绿"
+
+msgid "Eggplant"
+msgstr "茄紫"
+
+msgid "Crimson"
+msgstr "绯红"
+
+msgid "Sand"
+msgstr "沙色"
+
+msgid "Violet"
+msgstr "紫罗兰"
+
+msgid "Midnight"
+msgstr "午夜蓝"
+
+msgid "Neon"
+msgstr "霓虹"
+
+msgid "Ultramarine"
+msgstr "群青"
+
+msgid "Lime"
+msgstr "青柠"
