@@ -8,7 +8,7 @@ For Cinnamon 5.8 and newer (Linux Mint 21.2 and newer).
 
 ## Installing
 
-1. Download `CinnaPad-1.3.zip` from the [latest release](https://github.com/m-badawi/CinnaPad/releases/latest).
+1. Download `CinnaPad-1.4.zip` from the [latest release](https://github.com/m-badawi/CinnaPad/releases/latest).
 2. Unpack it into `~/.local/share/cinnamon/applets/`, so that you get the folder `~/.local/share/cinnamon/applets/cinnapad@m-badawi`.
 3. Open **System Settings → Applets**, select **CinnaPad** and click **+** to add it to your panel.
 

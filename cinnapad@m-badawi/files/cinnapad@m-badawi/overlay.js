@@ -63,6 +63,7 @@ var Overlay = class Overlay {
         this._scrollLock = 0;
         this._built = null;
         this._heldPanels = [];
+        this._hiddenWindows = [];
         this._dockPictures = []; // of the windows of dock apps that stay visible
         this.picked = new Set(); // ids of the items picked with Ctrl+click
         this._lastPage = 0;
@@ -165,6 +166,7 @@ var Overlay = class Overlay {
         this.root.destroy_all_children();
         this.root.set_position(monitor.x, monitor.y);
         this.root.set_size(monitor.width, monitor.height);
+        this._screen = {x: monitor.x, y: monitor.y, width: monitor.width, height: monitor.height};
 
         this._searching = false;
         this.vertical = this.config.scrollDirection === 'vertical';
@@ -173,7 +175,7 @@ var Overlay = class Overlay {
         const rows = this.windowed ? this.config.windowRows : this.config.rows;
 
         const cover = this.windowed ? frame : monitor;
-        this.wallpaper.configure(cover.width, cover.height, this.config.dim / 100, this.config.blur);
+        this.wallpaper.configure(monitor, cover.width, cover.height, this.config.dim / 100, this.config.blur);
         this.backdrop = new Clutter.Actor({width: cover.width, height: cover.height, opacity: 0});
         if (!this.windowed)
             this.backdrop.content = this.wallpaper.content;
@@ -335,6 +337,7 @@ var Overlay = class Overlay {
     open() {
         if (this.isOpen || this.actions.isLocked())
             return;
+        this.wallpaper.check(); // in case a change went unnoticed
         this.prepare();
         if (this._isParked()) { // otherwise it is still fading out, so carry on from there
             this._reset();
@@ -476,8 +479,29 @@ var Overlay = class Overlay {
                             }});
     }
 
+    // Hides the windows on this screen while the grid covers it, so that they needn't be drawn.
+    // The other screens stay as they are.
     _showWindows(show) {
-        global.window_group.visible = show;
+        if (show) {
+            const alive = new Set(global.get_window_actors());
+            this._hiddenWindows.forEach(actor => {
+                if (alive.has(actor) && !actor.get_meta_window().minimized)
+                    actor.show();
+            });
+            this._hiddenWindows = [];
+            return;
+        }
+        const s = this._screen;
+        global.get_window_actors().forEach(actor => {
+            const window = actor.get_meta_window();
+            if (!actor.visible || !window)
+                return;
+            const r = window.get_frame_rect();
+            if (r.x >= s.x && r.y >= s.y && r.x + r.width <= s.x + s.width && r.y + r.height <= s.y + s.height) {
+                actor.hide();
+                this._hiddenWindows.push(actor);
+            }
+        });
     }
 
     // While anything holds the keyboard, Cinnamon runs global shortcuts itself, as soon as the key

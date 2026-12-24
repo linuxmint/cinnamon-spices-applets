@@ -5,6 +5,8 @@ const GLib = imports.gi.GLib;
 const GdkPixbuf = imports.gi.GdkPixbuf;
 const Clutter = imports.gi.Clutter;
 const Cogl = imports.gi.Cogl;
+const Meta = imports.gi.Meta;
+const Main = imports.ui.main;
 
 const FULL_BLUR = 30; // the strength at which a picture 320 pixels wide is blurred by 7 pixels
 
@@ -16,18 +18,35 @@ var BlurredWallpaper = class BlurredWallpaper {
         this.onChanged = null;
         this.content = new Clutter.Image();
         this._settings = new Gio.Settings({schema_id: 'org.cinnamon.desktop.background'});
-        this._ids = ['picture-uri', 'picture-options', 'primary-color'].map(key =>
-            this._settings.connect('changed::' + key, () => this.refresh()));
+        // Since Cinnamon 6.8, every screen can have its own wallpaper, kept in picture-uri-list.
+        this._hasList = this._settings.settings_schema.has_key('picture-uri-list');
+        const keys = ['picture-uri', 'picture-options', 'primary-color'];
+        if (this._hasList)
+            keys.push('picture-uri-list', 'background-mode');
+        this._ids = keys.map(key => this._settings.connect('changed::' + key, () => this.refresh()));
+        // what Cinnamon 6.8 actually shows, also during a slideshow
+        const manager = Main.backgroundManager;
+        this._managerId = manager && typeof manager.getBackgroundSummary === 'function'
+            ? manager.connect('changed', () => this.check()) : 0;
         this._aspect = 16 / 9;
         this._cancel = null;
+        this._fileMonitor = null;
+        this._monitorTimer = 0;
+        this._loadedAs = null; // what the picture was made from, see _signature()
+        this._screen = {index: 0, x: 0, y: 0, width: 1920, height: 1080};
     }
 
-    // width and height: of the area to cover; dim: how much to darken, 0 to 1; blur: strength, 0 to 40
-    configure(width, height, dim, blur) {
+    // screen: the monitor it's shown on; width and height: of the area to cover; dim: how much to darken,
+    // 0 to 1; blur: strength, 0 to 40
+    configure(screen, width, height, dim, blur) {
         const aspect = width / height;
-        if (this._loaded && Math.abs(aspect - this._aspect) < 0.01 && dim === this._dim &&
-                blur === this._blurStrength && (blur || width === this._screenWidth))
+        const sameScreen = ['index', 'x', 'y', 'width', 'height'].every(key => screen[key] === this._screen[key]);
+        this._screen = {index: screen.index, x: screen.x, y: screen.y, width: screen.width, height: screen.height};
+        if (this._loaded && sameScreen && Math.abs(aspect - this._aspect) < 0.01 && dim === this._dim &&
+                blur === this._blurStrength && (blur || width === this._screenWidth)) {
+            this.check();
             return;
+        }
         this._aspect = aspect;
         this._dim = dim;
         this._blurStrength = blur;
@@ -37,21 +56,127 @@ var BlurredWallpaper = class BlurredWallpaper {
         this.refresh();
     }
 
+    // Makes the picture again if the wallpaper is no longer the one it was made from. Cheap enough
+    // to call each time the grid opens.
+    check() {
+        if (this._loaded && this._signature(this._source()) !== this._loadedAs)
+            this.refresh();
+    }
+
+    // The wallpaper of this screen: {uri, options, color, area, part}. area is the size the picture
+    // covers, part the place of this screen in it: the whole desktop when one picture is spread over all screens.
+    _source() {
+        const screen = this._screen;
+        const own = {x: 0, y: 0, width: screen.width, height: screen.height};
+        let uri = this._settings.get_string('picture-uri');
+        let options = this._settings.get_string('picture-options');
+        let color = this._settings.get_string('primary-color');
+        let area = own, part = own;
+        if (!this._hasList)
+            return {uri, options, color, area, part};
+
+        const mode = this._settings.get_string('background-mode');
+        const manager = Meta.MonitorManager.get();
+        const isThisScreen = connector => connector && manager.get_monitor_for_connector(connector) === screen.index;
+        let entries = [];
+        try {
+            entries = this._settings.get_value('picture-uri-list').recursiveUnpack();
+        } catch (e) {
+            global.logWarning('CinnaPad: cannot read the wallpaper list: ' + e.message);
+        }
+        const entry = (mode === 'independent' &&
+            (entries.find(e => isThisScreen(e.connector)) || entries.find(e => e.index === screen.index))) ||
+            entries[0] || {};
+        uri = entry['picture-uri'] || uri;
+        options = entry['picture-options'] || options;
+        color = entry['primary-color'] || color;
+        // the picture that is on the screen right now, which a slideshow changes
+        const proxy = Main.backgroundManager && Main.backgroundManager._daemonProxy;
+        const shown = proxy && proxy.rendered_layout ? proxy.rendered_layout.deepUnpack()[1] : [];
+        const now = (mode === 'independent' && shown.find(([connector]) => isThisScreen(connector))) || shown[0];
+        if (now && now[2])
+            uri = now[2];
+        if (mode === 'spanned') {
+            const monitors = Main.layoutManager.monitors;
+            const left = Math.min(...monitors.map(m => m.x)), top = Math.min(...monitors.map(m => m.y));
+            area = {x: 0, y: 0, width: Math.max(...monitors.map(m => m.x + m.width)) - left,
+                height: Math.max(...monitors.map(m => m.y + m.height)) - top};
+            part = {x: screen.x - left, y: screen.y - top, width: screen.width, height: screen.height};
+        }
+        return {uri, options, color, area, part};
+    }
+
+    // Changes when the wallpaper does, also when a new picture is saved under the same name.
+    _signature(source) {
+        let changed = 0;
+        if (source.uri && source.uri.startsWith('file://')) {
+            try {
+                changed = Gio.File.new_for_uri(source.uri).query_info('time::modified', 0, null)
+                    .get_attribute_uint64('time::modified');
+            } catch (e) {
+                changed = -1; // missing
+            }
+        }
+        return JSON.stringify([source, changed]);
+    }
+
+    // Notices a new picture saved under the same name, as Firefox does with "Set as wallpaper".
+    _watch(uri) {
+        if (this._watched === uri)
+            return;
+        this._unwatch();
+        this._watched = uri;
+        if (!uri || !uri.startsWith('file://'))
+            return;
+        try {
+            this._fileMonitor = Gio.File.new_for_uri(uri).monitor_file(0, null);
+            this._fileMonitor.connect('changed', () => {
+                if (this._monitorTimer)
+                    GLib.source_remove(this._monitorTimer);
+                // a file that is being written changes many times
+                this._monitorTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
+                    this._monitorTimer = 0;
+                    this.check();
+                    return GLib.SOURCE_REMOVE;
+                });
+            });
+        } catch (e) {
+            this._fileMonitor = null;
+        }
+    }
+
+    _unwatch() {
+        if (this._monitorTimer)
+            GLib.source_remove(this._monitorTimer);
+        this._monitorTimer = 0;
+        if (this._fileMonitor)
+            this._fileMonitor.cancel();
+        this._fileMonitor = null;
+        this._watched = null;
+    }
+
     refresh() {
+        if (!this._width) // not configured yet
+            return;
         if (this._cancel)
             this._cancel.cancel();
         const cancel = this._cancel = new Gio.Cancellable();
-        const uri = this._settings.get_string('picture-uri');
+        const source = this._source0 = this._source();
+        this._loadedAs = this._signature(source);
         this._loaded = true;
+        this._watch(source.uri);
 
-        if (!uri || this._settings.get_string('picture-options') === 'none') {
+        if (!source.uri || source.options === 'none') {
             this._plain();
             return;
         }
-        Gio.File.new_for_uri(uri).read_async(0, cancel, (file, res) => {
+        // a part of a bigger picture needs that much more of it
+        const share = Math.max(1, source.area.width / source.part.width);
+        const width = Math.round((this._width > 640 ? this._width : this._width * 2) * share);
+        Gio.File.new_for_uri(source.uri).read_async(0, cancel, (file, res) => {
             try {
                 const stream = file.read_finish(res);
-                GdkPixbuf.Pixbuf.new_from_stream_at_scale_async(stream, this._width > 640 ? this._width : this._width * 2, -1, true, cancel,
+                GdkPixbuf.Pixbuf.new_from_stream_at_scale_async(stream, width, -1, true, cancel,
                     (source, result) => {
                         try {
                             this._blur(GdkPixbuf.Pixbuf.new_from_stream_finish(result));
@@ -74,7 +199,7 @@ var BlurredWallpaper = class BlurredWallpaper {
     }
 
     _plain() {
-        const [ok, c] = Clutter.Color.from_string(this._settings.get_string('primary-color'));
+        const [ok, c] = Clutter.Color.from_string(this._source0 ? this._source0.color : '');
         this.content.set_bytes(new Uint8Array((ok ? [c.red, c.green, c.blue] : [30, 30, 36]).map(v => v * (1 - this._dim))),
             Cogl.PixelFormat.RGB_888, 1, 1, 3);
         this.file = null;
@@ -117,14 +242,9 @@ var BlurredWallpaper = class BlurredWallpaper {
     }
 
     _blur(pixbuf) {
-        // crop to the shape of the screen, like the "zoom" wallpaper mode
-        let w = pixbuf.width, h = pixbuf.height;
-        if (w / h > this._aspect)
-            w = Math.round(h * this._aspect);
-        else
-            h = Math.round(w / this._aspect);
+        const {x, y, w, h} = this._crop(pixbuf.width, pixbuf.height);
         const outW = this._width, outH = Math.max(1, Math.round(outW / this._aspect));
-        const cropped = pixbuf.new_subpixbuf((pixbuf.width - w) >> 1, (pixbuf.height - h) >> 1, w, h);
+        const cropped = pixbuf.new_subpixbuf(x, y, w, h);
         if (!this._blurStrength) {
             const opacity = Math.round(255 * (1 - this._dim));
             this._show(cropped.composite_color_simple(outW, outH, GdkPixbuf.InterpType.BILINEAR, opacity, 64, 0, 0));
@@ -152,9 +272,39 @@ var BlurredWallpaper = class BlurredWallpaper {
             outW, outH, outW * 3));
     }
 
+    // The part of the picture that this screen shows, in the shape of the area to cover.
+    _crop(width, height) {
+        const {options, area, part} = this._source0;
+        let sx, sy;
+        if (options === 'stretched') {
+            sx = area.width / width;
+            sy = area.height / height;
+        } else { // like "zoom", which fills the screen
+            sx = sy = Math.max(area.width / width, area.height / height);
+        }
+        let x = ((width * sx - area.width) / 2 + part.x) / sx, y = ((height * sy - area.height) / 2 + part.y) / sy;
+        let w = part.width / sx, h = part.height / sy;
+        // the window can have another shape than the screen
+        if (w / h > this._aspect * sy / sx) {
+            const narrower = h * this._aspect * sy / sx;
+            x += (w - narrower) / 2;
+            w = narrower;
+        } else {
+            const lower = w / (this._aspect * sy / sx);
+            y += (h - lower) / 2;
+            h = lower;
+        }
+        x = Math.max(0, Math.round(x));
+        y = Math.max(0, Math.round(y));
+        return {x, y, w: Math.max(1, Math.min(width - x, Math.round(w))), h: Math.max(1, Math.min(height - y, Math.round(h)))};
+    }
+
     destroy() {
         if (this._cancel)
             this._cancel.cancel();
+        this._unwatch();
+        if (this._managerId)
+            Main.backgroundManager.disconnect(this._managerId);
         this._ids.forEach(id => this._settings.disconnect(id));
     }
 };
