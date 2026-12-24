@@ -18,6 +18,7 @@ const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 const Gtk = imports.gi.Gtk;
 const Main = imports.ui.main;
+const MessageTray = imports.ui.messageTray;
 const Meta = imports.gi.Meta;
 const PopupMenu = imports.ui.popupMenu;
 const Settings = imports.ui.settings;
@@ -1174,6 +1175,77 @@ function writeTextFile(path, text) {
  * Cinnamon 6.8 has Cinnamon.find_program_in_path(); older versions check PATH
  * with asynchronous Gio file queries.
  */
+/**
+ * appmenuGtkModuleInstalled:
+ * Whether the appmenu-gtk3-module package is installed.
+ *
+ * The package puts libappmenu-gtk-module.so in the GTK 3 module directory,
+ * which is under /usr/lib/<triplet>/ on Debian and Ubuntu and under
+ * /usr/lib64/ on Fedora.  The installer checks the same files.
+ */
+function appmenuGtkModuleInstalled() {
+    for (const base of ['/usr/lib', '/usr/lib64', '/usr/local/lib']) {
+        let enumerator = null;
+        try {
+            if (Gio.File.new_for_path(
+                GLib.build_filenamev([base, 'gtk-3.0', 'modules',
+                    'libappmenu-gtk-module.so'])).query_exists(null))
+                return true;
+
+            enumerator = Gio.File.new_for_path(base).enumerate_children(
+                'standard::name,standard::type',
+                Gio.FileQueryInfoFlags.NONE, null);
+            let info;
+            while ((info = enumerator.next_file(null))) {
+                if (info.get_file_type() !== Gio.FileType.DIRECTORY)
+                    continue;
+                if (Gio.File.new_for_path(GLib.build_filenamev([base,
+                    info.get_name(), 'gtk-3.0', 'modules',
+                    'libappmenu-gtk-module.so'])).query_exists(null))
+                    return true;
+            }
+        } catch (e) {
+            // The directory is absent, or cannot be read.
+        } finally {
+            if (enumerator) {
+                try {
+                    enumerator.close(null);
+                } catch (e) {
+                    // Nothing left to close.
+                }
+            }
+        }
+    }
+
+    return false;
+}
+
+/**
+ * GlobalMenuWarningSource:
+ * The notification source for warnings the applet sends.
+ *
+ * Clicking the banner does not open anything, so the warning stays on
+ * screen until the user closes it with its own close button.
+ */
+var GlobalMenuWarningSource = class GlobalMenuWarningSource extends MessageTray.Source {
+    constructor() {
+        super(_('Cinnamon Global Menu'));
+        this._globalMenuModuleWarning = true;
+    }
+
+    createNotificationIcon() {
+        return new St.Icon({
+            icon_name: 'xsi-dialog-warning-symbolic',
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: this.ICON_SIZE,
+        });
+    }
+
+    open() {
+        // Keep the warning on screen; only its close button dismisses it.
+    }
+};
+
 function findProgramInPath(program, callback) {
     if (typeof Cinnamon.find_program_in_path === 'function') {
         Cinnamon.find_program_in_path(program, path => callback(path || null));
@@ -1530,6 +1602,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._registrar = new Registrar();
         this._registrar.start();
 
+        this._warnIfAppmenuModuleMissing();
+
         // The size the icons get before the panel lays them out.
         this._editing = global.settings.get_boolean('panel-edit-mode');
         this._syncIconSize();
@@ -1550,6 +1624,34 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             if (!this._removed)
                 this._onFocusChanged();
         });
+    }
+
+    /**
+     * _warnIfAppmenuModuleMissing:
+     * Show a warning that does not go away on its own when the package that
+     * exports GTK3 menus is not installed.
+     */
+    _warnIfAppmenuModuleMissing() {
+        if (appmenuGtkModuleInstalled())
+            return;
+
+        // A reload must not stack another copy on the warning already shown.
+        const shown = Main.messageTray._notification;
+        const pending = Main.messageTray._notificationQueue || [];
+        const warnings = shown ? pending.concat([shown]) : pending;
+        if (warnings.some(notification => notification.source
+                && notification.source._globalMenuModuleWarning))
+            return;
+
+        const source = new GlobalMenuWarningSource();
+        Main.messageTray.add(source);
+        const notification = new MessageTray.Notification(
+            source,
+            _('Cinnamon Global Menu'),
+            _("You do not have the appmenu-gtk3-module package installed. Please run 'sudo apt install appmenu-gtk3-module' from the terminal."));
+        notification.setUrgency(MessageTray.Urgency.CRITICAL);
+        notification.setResident(true);
+        source.notify(notification);
     }
 
     // ---------------------------------------------------------------------
