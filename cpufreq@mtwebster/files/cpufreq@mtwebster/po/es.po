@@ -19,35 +19,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 
-#. applet.js:218
+#. applet.js:244
 msgid "All CPUs"
 msgstr "Todas las CPU"
 
-#. applet.js:218
+#. applet.js:244
 #, javascript-format
 msgid "CPU %s"
 msgstr "CPU %s"
 
-#. applet.js:330
-msgid "CPU frequency scaling unavailable"
-msgstr "Escalado de frecuencia de CPU no disponible"
-
-#. applet.js:331
-msgid ""
-"Your system does not appear to support CPU frequency scaling.  Unfortunately "
-"this applet is of no use to you."
-msgstr ""
-"Su sistema no parece soportar el escalado de frecuencia de la CPU.  "
-"Lamentablemente, este applet no le será de utilidad."
-
-#. applet.js:481
+#. applet.js:562
 msgid "CPU frequency switcher program not installed"
 msgstr ""
 "El programa de conmutación de la frecuencia de la CPU no está instalado"
 
-#. applet.js:482
+#. applet.js:563
 msgid ""
-"You appear to be missing the required program, 'cpufreq-selector.'  This "
+"You appear to be missing the required program, 'cpufreq-selector'. This "
 "program is needed to perform scaling or governor switching.\n"
 "\n"
 msgstr ""
@@ -55,7 +43,7 @@ msgstr ""
 "programa es necesario para realizar escalado o conmutación de gobernador.\n"
 "\n"
 
-#. applet.js:483
+#. applet.js:564
 msgid ""
 "This program is ordinarily provided by the package: gnome-applets\n"
 "\n"
@@ -63,7 +51,7 @@ msgstr ""
 "Este programa normalmente lo proporciona el paquete: gnome-applets\n"
 "\n"
 
-#. applet.js:484
+#. applet.js:565
 msgid ""
 "If you're on Linux Mint or Ubuntu, you can install this using the following "
 "command:\n"
@@ -73,9 +61,22 @@ msgstr ""
 "comando:\n"
 "\n"
 
-#. applet.js:485
+#. applet.js:566
 msgid "apt install --no-install-recommends gnome-applets"
 msgstr "apt install --no-install-recommends gnome-applets"
+
+#. applet.js:741
+msgid "CPU frequency scaling unavailable"
+msgstr "Escalado de frecuencia de CPU no disponible"
+
+#. applet.js:742
+#, fuzzy
+msgid ""
+"Your system does not appear to support CPU frequency scaling. Unfortunately "
+"this applet is of no use to you."
+msgstr ""
+"Su sistema no parece soportar el escalado de frecuencia de la CPU.  "
+"Lamentablemente, este applet no le será de utilidad."
 
 #. metadata.json->name
 msgid "CPU Frequency Applet"

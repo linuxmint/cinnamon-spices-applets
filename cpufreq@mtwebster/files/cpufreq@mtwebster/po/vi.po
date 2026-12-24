@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-23 23:14+0200\n"
+"POT-Creation-Date: 2026-12-24 03:17+0200\n"
 "PO-Revision-Date: 2025-10-11 23:52+0700\n"
 "Last-Translator: loccun <huynhloc.contact@gmail.com>\n"
 "Language-Team: \n"
@@ -19,34 +19,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#. applet.js:218
+#. applet.js:244
 msgid "All CPUs"
 msgstr ""
 
-#. applet.js:218
+#. applet.js:244
 #, javascript-format
 msgid "CPU %s"
 msgstr ""
 
-#. applet.js:330
-msgid "CPU frequency scaling unavailable"
-msgstr "Không thể thay đổi tần số CPU"
-
-#. applet.js:331
-msgid ""
-"Your system does not appear to support CPU frequency scaling.  Unfortunately "
-"this applet is of no use to you."
-msgstr ""
-"Hệ thống của bạn không hỗ trợ thay đổi tần số CPU. Rất tiếc, applet này sẽ "
-"không có tác dụng với bạn."
-
-#. applet.js:481
+#. applet.js:562
 msgid "CPU frequency switcher program not installed"
 msgstr "Chưa cài đặt chương trình chuyển tần số CPU"
 
-#. applet.js:482
+#. applet.js:563
 msgid ""
-"You appear to be missing the required program, 'cpufreq-selector.'  This "
+"You appear to be missing the required program, 'cpufreq-selector'. This "
 "program is needed to perform scaling or governor switching.\n"
 "\n"
 msgstr ""
@@ -54,7 +42,7 @@ msgstr ""
 "Chương trình này cần thiết để thay đổi tần số hoặc chế độ CPU.\n"
 "\n"
 
-#. applet.js:483
+#. applet.js:564
 msgid ""
 "This program is ordinarily provided by the package: gnome-applets\n"
 "\n"
@@ -62,7 +50,7 @@ msgstr ""
 "Chương trình này thường được cung cấp trong gói: gnome-applets\n"
 "\n"
 
-#. applet.js:484
+#. applet.js:565
 msgid ""
 "If you're on Linux Mint or Ubuntu, you can install this using the following "
 "command:\n"
@@ -71,9 +59,21 @@ msgstr ""
 "Nếu bạn đang dùng Linux Mint hoặc Ubuntu, có thể cài đặt bằng lệnh sau:\n"
 "\n"
 
-#. applet.js:485
+#. applet.js:566
 msgid "apt install --no-install-recommends gnome-applets"
 msgstr "apt install --no-install-recommends gnome-applets"
+
+#. applet.js:741
+msgid "CPU frequency scaling unavailable"
+msgstr "Không thể thay đổi tần số CPU"
+
+#. applet.js:742
+msgid ""
+"Your system does not appear to support CPU frequency scaling. Unfortunately "
+"this applet is of no use to you."
+msgstr ""
+"Hệ thống của bạn không hỗ trợ thay đổi tần số CPU. Rất tiếc, applet này sẽ "
+"không có tác dụng với bạn."
 
 #. metadata.json->name
 msgid "CPU Frequency Applet"

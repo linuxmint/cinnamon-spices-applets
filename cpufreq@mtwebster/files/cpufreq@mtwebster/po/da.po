@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-23 23:14+0200\n"
+"POT-Creation-Date: 2026-12-24 03:17+0200\n"
 "PO-Revision-Date: 2017-07-21 13:18+0200\n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: \n"
@@ -19,34 +19,22 @@ msgstr ""
 "X-Generator: Poedit 1.8.7.1\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. applet.js:218
+#. applet.js:244
 msgid "All CPUs"
 msgstr ""
 
-#. applet.js:218
+#. applet.js:244
 #, javascript-format
 msgid "CPU %s"
 msgstr ""
 
-#. applet.js:330
-msgid "CPU frequency scaling unavailable"
-msgstr "Skalering af CPU-frekvens er ikke tilgængelig"
-
-#. applet.js:331
-msgid ""
-"Your system does not appear to support CPU frequency scaling.  Unfortunately "
-"this applet is of no use to you."
-msgstr ""
-"Det lader ikke til, dit system tillader skalering af CPU-frekvensen. "
-"Desværre er dette panelprogram ikke til nogen nytte for dig."
-
-#. applet.js:481
+#. applet.js:562
 msgid "CPU frequency switcher program not installed"
 msgstr "Program til ændring af CPU-frekvensen er ikke installeret"
 
-#. applet.js:482
+#. applet.js:563
 msgid ""
-"You appear to be missing the required program, 'cpufreq-selector.'  This "
+"You appear to be missing the required program, 'cpufreq-selector'. This "
 "program is needed to perform scaling or governor switching.\n"
 "\n"
 msgstr ""
@@ -55,7 +43,7 @@ msgstr ""
 "\n"
 "\n"
 
-#. applet.js:483
+#. applet.js:564
 msgid ""
 "This program is ordinarily provided by the package: gnome-applets\n"
 "\n"
@@ -63,7 +51,7 @@ msgstr ""
 "Dette program er normalt en del af pakken \"gnome-applets\"\n"
 "\n"
 
-#. applet.js:484
+#. applet.js:565
 msgid ""
 "If you're on Linux Mint or Ubuntu, you can install this using the following "
 "command:\n"
@@ -73,9 +61,21 @@ msgstr ""
 "kommando:\n"
 "\n"
 
-#. applet.js:485
+#. applet.js:566
 msgid "apt install --no-install-recommends gnome-applets"
 msgstr "apt install --no-install-recommends gnome-applets"
+
+#. applet.js:741
+msgid "CPU frequency scaling unavailable"
+msgstr "Skalering af CPU-frekvens er ikke tilgængelig"
+
+#. applet.js:742
+msgid ""
+"Your system does not appear to support CPU frequency scaling. Unfortunately "
+"this applet is of no use to you."
+msgstr ""
+"Det lader ikke til, dit system tillader skalering af CPU-frekvensen. "
+"Desværre er dette panelprogram ikke til nogen nytte for dig."
 
 #. metadata.json->name
 msgid "CPU Frequency Applet"

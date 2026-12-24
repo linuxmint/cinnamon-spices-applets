@@ -17,35 +17,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#. applet.js:218
+#. applet.js:244
 msgid "All CPUs"
 msgstr "Tous les CPUs"
 
-#. applet.js:218
+#. applet.js:244
 #, javascript-format
 msgid "CPU %s"
 msgstr "CPU %s"
 
-#. applet.js:330
-msgid "CPU frequency scaling unavailable"
-msgstr "Mise à l'échelle de la fréquence du processeur indisponible"
-
-#. applet.js:331
-msgid ""
-"Your system does not appear to support CPU frequency scaling.  Unfortunately "
-"this applet is of no use to you."
-msgstr ""
-"Votre système ne semble pas prendre en charge la mise à l'échelle de la "
-"fréquence du processeur. Malheureusement, cette applet ne vous est d'aucune "
-"utilité."
-
-#. applet.js:481
+#. applet.js:562
 msgid "CPU frequency switcher program not installed"
 msgstr "Le programme de commutation de fréquence CPU n'est pas installé"
 
-#. applet.js:482
+#. applet.js:563
 msgid ""
-"You appear to be missing the required program, 'cpufreq-selector.'  This "
+"You appear to be missing the required program, 'cpufreq-selector'. This "
 "program is needed to perform scaling or governor switching.\n"
 "\n"
 msgstr ""
@@ -54,7 +41,7 @@ msgstr ""
 "commutation de gouverneur.\n"
 "\n"
 
-#. applet.js:483
+#. applet.js:564
 msgid ""
 "This program is ordinarily provided by the package: gnome-applets\n"
 "\n"
@@ -62,7 +49,7 @@ msgstr ""
 "Ce programme est généralement fourni par le package : gnome-applets\n"
 "\n"
 
-#. applet.js:484
+#. applet.js:565
 msgid ""
 "If you're on Linux Mint or Ubuntu, you can install this using the following "
 "command:\n"
@@ -72,9 +59,22 @@ msgstr ""
 "de la commande suivante :\n"
 "\n"
 
-#. applet.js:485
+#. applet.js:566
 msgid "apt install --no-install-recommends gnome-applets"
 msgstr "apt install --no-install-recommends gnome-applets"
+
+#. applet.js:741
+msgid "CPU frequency scaling unavailable"
+msgstr "Mise à l'échelle de la fréquence du processeur indisponible"
+
+#. applet.js:742
+msgid ""
+"Your system does not appear to support CPU frequency scaling. Unfortunately "
+"this applet is of no use to you."
+msgstr ""
+"Votre système ne semble pas prendre en charge la mise à l'échelle de la "
+"fréquence du processeur. Malheureusement, cette applet ne vous est d'aucune "
+"utilité."
 
 #. metadata.json->name
 msgid "CPU Frequency Applet"
