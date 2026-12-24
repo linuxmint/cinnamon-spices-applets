@@ -2,7 +2,7 @@
 """Claude Code status line that also feeds the PC Pulse panel applet.
 
 Claude Code passes a JSON blob on stdin to its statusLine command. On plans
-with usage limits it includes `rate_limits.five_hour` and `rate_limits.seven_day`
+with usage limits it includes `rate_limits.seven_day`
 (`used_percentage`, `resets_at` in epoch seconds). This script saves those to
   ~/.cache/pc-pulse/claude-limits.json
 which the applet reads, and prints a short status line.
@@ -29,34 +29,55 @@ CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.
 OUT = os.path.join(CACHE, "claude-limits.json")
 
 
-def merge(old, new):
-    """Keep the higher reading for the same window: several open sessions can
-    report an older, lower figure, and usage within one window never goes down."""
-    out = dict(new)
-    for name, win in (old or {}).items():
-        cur = out.get(name)
-        if not isinstance(win, dict) or not isinstance(cur, dict):
-            continue
-        if cur.get("resets_at") == win.get("resets_at") and \
-                (win.get("used_percentage") or 0) > (cur.get("used_percentage") or 0):
-            out[name] = win
-    return out
+SESSIONS = os.path.join(CACHE, "claude-limit-sessions.json")
 
 
-def save(limits):
-    os.makedirs(CACHE, exist_ok=True)
-    old = {}
-    try:
-        with open(OUT) as f:
-            old = json.load(f).get("rate_limits") or {}
-    except (OSError, ValueError):
-        pass
-    data = {"saved_at": time.time(), "rate_limits": merge(old, limits)}
-    tmp = OUT + ".tmp"
+def _write(path, obj):
+    tmp = path + ".tmp"
     with open(tmp, "w") as f:
-        json.dump(data, f)
-    os.replace(tmp, OUT)
-    return data["rate_limits"]
+        json.dump(obj, f)
+    os.replace(tmp, path)
+
+
+def freshest(sid, limits):
+    """Each open session reports the limits it saw on its own last request, so
+    an idle session can hold an old figure. Remember when each session's weekly
+    reading last changed and use the session whose reading changed most
+    recently: the newest word from the server, whether usage went up or the
+    week was reset down without moving its reset time."""
+    now = time.time()
+    try:
+        with open(SESSIONS) as f:
+            db = json.load(f)
+        if not isinstance(db, dict):
+            db = {}
+    except (OSError, ValueError):
+        db = {}
+    week = limits.get("seven_day") or {}
+    key = [week.get("used_percentage"), week.get("resets_at")]
+    old = db.get(sid)
+    if not isinstance(old, dict) or old.get("v") != key:
+        db[sid] = {"v": key, "changed": now, "limits": limits}
+    else:
+        old["limits"] = limits
+    db = {k: v for k, v in db.items() if isinstance(v, dict) and now - v.get("changed", 0) < 8 * 86400}
+
+    def live(v):
+        r = ((v.get("limits") or {}).get("seven_day") or {}).get("resets_at")
+        return not isinstance(r, (int, float)) or r > now
+
+    pool = [v for v in db.values() if live(v)] or [db[sid]]
+    best = max(pool, key=lambda v: (v.get("changed", 0),
+                                    ((v.get("limits") or {}).get("seven_day") or {}).get("used_percentage") or 0))
+    _write(SESSIONS, db)
+    return best["limits"]
+
+
+def save(sid, limits):
+    os.makedirs(CACHE, exist_ok=True)
+    limits = freshest(sid, {k: v for k, v in limits.items() if k == "seven_day"})
+    _write(OUT, {"saved_at": time.time(), "rate_limits": limits})
+    return limits
 
 
 def main():
@@ -68,7 +89,7 @@ def main():
     limits = info.get("rate_limits") or {}
     if limits:
         try:
-            limits = save(limits)
+            limits = save(info.get("session_id") or "unknown", limits)
         except OSError:
             pass
 
@@ -83,10 +104,9 @@ def main():
     model = (info.get("model") or {}).get("display_name")
     if model:
         parts.append(model)
-    for key, label in (("five_hour", "5h"), ("seven_day", "wk")):
-        win = limits.get(key)
-        if isinstance(win, dict) and win.get("used_percentage") is not None:
-            parts.append("%s %d%%" % (label, round(win["used_percentage"])))
+    win = limits.get("seven_day")
+    if isinstance(win, dict) and win.get("used_percentage") is not None:
+        parts.append("wk %d%%" % round(win["used_percentage"]))
     print(" | ".join(parts) or "Claude")
 
 

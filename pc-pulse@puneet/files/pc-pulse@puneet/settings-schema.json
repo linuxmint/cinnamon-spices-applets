@@ -4,111 +4,109 @@
     "pages": [
       "pg_widgets",
       "pg_look",
-      "pg_text",
-      "pg_behaviour"
+      "pg_clicks",
+      "pg_advanced"
     ],
     "pg_widgets": {
-      "type": "page",
+      "type": "custom",
       "title": "Widgets",
-      "sections": [
-        "sec_widgets"
-      ]
+      "file": "SettingsUI.py",
+      "widget": "WidgetsPage"
     },
     "pg_look": {
       "type": "page",
-      "title": "Background",
+      "title": "Look",
       "sections": [
+        "sec_style",
+        "sec_size",
         "sec_glass",
-        "sec_shape",
-        "sec_graphics"
+        "sec_text"
       ]
     },
-    "pg_text": {
+    "pg_clicks": {
       "type": "page",
-      "title": "Text and colours",
+      "title": "Clicks and warnings",
       "sections": [
-        "sec_text",
+        "sec_click",
+        "sec_menu",
         "sec_alerts"
       ]
     },
-    "pg_behaviour": {
+    "pg_advanced": {
       "type": "page",
-      "title": "Behaviour",
+      "title": "Advanced",
       "sections": [
         "sec_update",
-        "sec_click",
+        "sec_shape",
+        "sec_graphics",
         "sec_claude",
-        "sec_weather",
         "sec_devices"
       ]
     },
-    "sec_widgets": {
+    "sec_style": {
       "type": "section",
-      "title": "Widgets in the strip, left to right. Add, remove, reorder and edit them here.",
+      "title": "Style",
       "keys": [
-        "widgets",
-        "widgets_help"
+        "compact",
+        "show_captions",
+        "show_units",
+        "separators"
+      ]
+    },
+    "sec_size": {
+      "type": "section",
+      "title": "Size",
+      "keys": [
+        "value_size",
+        "caption_size",
+        "gfx_size",
+        "seg_spacing"
       ]
     },
     "sec_glass": {
       "type": "section",
-      "title": "Glass",
+      "title": "Background",
       "keys": [
         "glass_on",
+        "glass_opacity",
         "glass_top",
         "glass_bottom",
-        "glass_opacity",
-        "border_color",
-        "border_width",
-        "shadow_on"
-      ]
-    },
-    "sec_shape": {
-      "type": "section",
-      "title": "Shape and spacing",
-      "keys": [
-        "compact",
-        "strip_height",
-        "v_offset",
-        "radius",
-        "pad_x",
-        "pad_y",
-        "seg_spacing",
-        "separators",
-        "separator_color"
-      ]
-    },
-    "sec_graphics": {
-      "type": "section",
-      "title": "Rings, bars and graphs",
-      "keys": [
-        "gfx_size",
-        "ring_width",
-        "bar_width",
-        "graph_width",
-        "graph_points",
-        "track_color",
-        "graph_fill"
+        "border_color"
       ]
     },
     "sec_text": {
       "type": "section",
       "title": "Text",
       "keys": [
-        "font_family",
-        "show_captions",
-        "caption_size",
-        "caption_color",
-        "value_size",
         "value_color",
-        "value_min_width",
-        "text_shadow",
-        "show_units"
+        "caption_color",
+        "font_family",
+        "text_shadow"
+      ]
+    },
+    "sec_click": {
+      "type": "section",
+      "title": "Clicks",
+      "keys": [
+        "left_click",
+        "middle_click",
+        "custom_click_cmd",
+        "ram_click_cmd",
+        "drag_reorder"
+      ]
+    },
+    "sec_menu": {
+      "type": "section",
+      "title": "Menu",
+      "keys": [
+        "menu_details",
+        "menu_toggles",
+        "stats_cmd"
       ]
     },
     "sec_alerts": {
       "type": "section",
-      "title": "Alert colours (percent widgets and temperatures in °C)",
+      "title": "Warning colours, for percentages and temperatures",
       "keys": [
         "warn_at",
         "warn_color",
@@ -119,42 +117,48 @@
     },
     "sec_update": {
       "type": "section",
-      "title": "Updating",
+      "title": "How often things update",
       "keys": [
         "refresh_ms",
-        "smooth_samples",
-        "custom_every"
+        "weather_every",
+        "custom_every",
+        "smooth_samples"
       ]
     },
-    "sec_click": {
+    "sec_shape": {
       "type": "section",
-      "title": "Clicks",
+      "title": "Shape and position",
       "keys": [
-        "drag_reorder",
-        "left_click",
-        "middle_click",
-        "custom_click_cmd",
-        "menu_details",
-        "menu_toggles"
+        "strip_height",
+        "v_offset",
+        "radius",
+        "pad_x",
+        "pad_y",
+        "border_width",
+        "shadow_on",
+        "separator_color",
+        "value_min_width"
+      ]
+    },
+    "sec_graphics": {
+      "type": "section",
+      "title": "Rings, bars and graphs",
+      "keys": [
+        "ring_width",
+        "bar_width",
+        "graph_width",
+        "graph_points",
+        "track_color",
+        "graph_fill"
       ]
     },
     "sec_claude": {
       "type": "section",
       "title": "Claude Code",
       "keys": [
-        "claude_file",
-        "claude_stale_hours",
         "claude_show_reset",
-        "stats_cmd"
-      ]
-    },
-    "sec_weather": {
-      "type": "section",
-      "title": "Weather (Open-Meteo, no key needed)",
-      "keys": [
-        "weather_units",
-        "weather_every",
-        "weather_caption"
+        "claude_stale_hours",
+        "claude_file"
       ]
     },
     "sec_devices": {
@@ -169,74 +173,11 @@
   "widgets": {
     "type": "list",
     "description": "Widgets",
-    "height": 420,
     "columns": [
-      {
-        "id": "enabled",
-        "title": "On",
-        "type": "boolean",
-        "default": true
-      },
       {
         "id": "type",
         "title": "Widget",
-        "type": "string",
-        "options": {
-          "Claude weekly limit": "claude_week",
-          "Claude 5 hour limit": "claude_5h",
-          "Uptime": "uptime",
-          "CPU usage": "cpu",
-          "CPU temperature": "cpu_temp",
-          "Load average": "load",
-          "RAM": "ram",
-          "Swap": "swap",
-          "GPU usage": "gpu",
-          "GPU temperature": "gpu_temp",
-          "GPU memory (VRAM)": "vram",
-          "Disk space": "disk",
-          "Disk read+write": "disk_io",
-          "Network download": "net_down",
-          "Network upload": "net_up",
-          "Battery (laptop)": "battery",
-          "Bluetooth / wireless device battery": "device_bat",
-          "Weather": "weather",
-          "Clock / date": "clock",
-          "Custom command": "custom"
-        },
-        "default": "cpu"
-      },
-      {
-        "id": "style",
-        "title": "Style",
-        "type": "string",
-        "options": {
-          "Default for type": "auto",
-          "Ring": "ring",
-          "Bar": "bar",
-          "Graph (history)": "graph",
-          "Weather icon": "weather",
-          "Clock face": "clock",
-          "Text only": "text"
-        },
-        "default": "auto"
-      },
-      {
-        "id": "label",
-        "title": "Caption (blank = default)",
-        "type": "string",
-        "default": ""
-      },
-      {
-        "id": "color",
-        "title": "Colour (#hex, blank = default)",
-        "type": "string",
-        "default": ""
-      },
-      {
-        "id": "arg",
-        "title": "Option",
-        "type": "string",
-        "default": ""
+        "type": "string"
       }
     ],
     "default": [
@@ -246,15 +187,17 @@
         "label": "",
         "style": "ring",
         "color": "#D97757",
-        "arg": ""
+        "arg": "",
+        "place": ""
       },
       {
         "enabled": true,
-        "type": "uptime",
+        "type": "weather",
         "label": "",
         "style": "auto",
-        "color": "",
-        "arg": ""
+        "color": "#FFD54F",
+        "arg": "",
+        "place": ""
       },
       {
         "enabled": true,
@@ -262,7 +205,8 @@
         "label": "",
         "style": "graph",
         "color": "#5AA9FF",
-        "arg": ""
+        "arg": "",
+        "place": ""
       },
       {
         "enabled": true,
@@ -270,7 +214,8 @@
         "label": "",
         "style": "ring",
         "color": "#B48CFF",
-        "arg": ""
+        "arg": "",
+        "place": ""
       },
       {
         "enabled": true,
@@ -278,103 +223,8 @@
         "label": "",
         "style": "ring",
         "color": "#4CD6A0",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "weather",
-        "label": "",
-        "style": "auto",
-        "color": "#FFD54F",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "device_bat",
-        "label": "",
-        "style": "ring",
-        "color": "#81C784",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "claude_5h",
-        "label": "",
-        "style": "ring",
-        "color": "#D97757",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "cpu_temp",
-        "label": "",
-        "style": "bar",
-        "color": "#FF8A65",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "gpu_temp",
-        "label": "",
-        "style": "bar",
-        "color": "#4CD6A0",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "vram",
-        "label": "",
-        "style": "ring",
-        "color": "#26C6DA",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "swap",
-        "label": "",
-        "style": "ring",
-        "color": "#9575CD",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "load",
-        "label": "",
-        "style": "graph",
-        "color": "#FFD54F",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "disk",
-        "label": "",
-        "style": "bar",
-        "color": "#90A4AE",
-        "arg": "/"
-      },
-      {
-        "enabled": false,
-        "type": "disk_io",
-        "label": "",
-        "style": "graph",
-        "color": "#F06292",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "net_down",
-        "label": "",
-        "style": "graph",
-        "color": "#4FC3F7",
-        "arg": ""
-      },
-      {
-        "enabled": false,
-        "type": "net_up",
-        "label": "",
-        "style": "graph",
-        "color": "#AED581",
-        "arg": ""
+        "arg": "",
+        "place": ""
       },
       {
         "enabled": false,
@@ -382,29 +232,45 @@
         "label": "",
         "style": "ring",
         "color": "#81C784",
-        "arg": ""
+        "arg": "",
+        "place": ""
       },
       {
         "enabled": false,
-        "type": "clock",
+        "type": "bat_time",
         "label": "",
         "style": "text",
-        "color": "",
-        "arg": "%H:%M"
+        "color": "#81C784",
+        "arg": "",
+        "place": ""
       },
       {
         "enabled": false,
-        "type": "custom",
-        "label": "KERNEL",
-        "style": "text",
+        "type": "bat_power",
+        "label": "",
+        "style": "graph",
+        "color": "#FFB74D",
+        "arg": "",
+        "place": ""
+      },
+      {
+        "enabled": true,
+        "type": "uptime",
+        "label": "",
+        "style": "auto",
         "color": "",
-        "arg": "uname -r"
+        "arg": "",
+        "place": ""
       }
     ]
   },
-  "widgets_help": {
-    "type": "label",
-    "description": "Option column: Disk space = mount path (/). Network = interface (blank = all). Battery (laptop) = device name from /sys/class/power_supply (blank = first). Bluetooth / wireless device battery = part of the device name, for example NuPhy or MX Vertical (blank = first found; hover the widget to see names). Weather = latitude,longitude, for example 51.51,-0.13 (fetched from Open-Meteo). Clock = strftime format (%H:%M, %a %d). Custom command = shell command; first line of output is shown, a bare number 0 to 100 also fills the ring. CPU/GPU temperature = hwmon sensor name to force (k10temp, coretemp, amdgpu)."
+  "edit_widget": {
+    "type": "generic",
+    "default": ""
+  },
+  "first_run_done": {
+    "type": "generic",
+    "default": false
   },
   "glass_on": {
     "type": "switch",
@@ -414,12 +280,14 @@
   "glass_top": {
     "type": "colorchooser",
     "default": "rgb(140,155,195)",
-    "description": "Glass colour, top"
+    "description": "Colour, top",
+    "dependency": "glass_on"
   },
   "glass_bottom": {
     "type": "colorchooser",
     "default": "rgb(115,130,172)",
-    "description": "Glass colour, bottom"
+    "description": "Colour, bottom",
+    "dependency": "glass_on"
   },
   "glass_opacity": {
     "type": "scale",
@@ -428,12 +296,14 @@
     "max": 100,
     "step": 1,
     "show-value": true,
-    "description": "Glass opacity (%)"
+    "description": "Opacity (%)",
+    "dependency": "glass_on"
   },
   "border_color": {
     "type": "colorchooser",
     "default": "rgba(255,255,255,0.38)",
-    "description": "Border colour"
+    "description": "Border colour",
+    "dependency": "glass_on"
   },
   "border_width": {
     "type": "spinbutton",
@@ -452,7 +322,8 @@
   "compact": {
     "type": "switch",
     "default": true,
-    "description": "Compact (short captions like KB, MS, UPT and tighter spacing)"
+    "description": "Compact",
+    "tooltip": "Short names such as KB, UPT and WX, and tighter spacing"
   },
   "strip_height": {
     "type": "spinbutton",
@@ -511,12 +382,12 @@
   "separators": {
     "type": "switch",
     "default": true,
-    "description": "Dividers between widgets"
+    "description": "Lines between widgets"
   },
   "separator_color": {
     "type": "colorchooser",
     "default": "rgba(255,255,255,0.30)",
-    "description": "Divider colour"
+    "description": "Line colour"
   },
   "gfx_size": {
     "type": "spinbutton",
@@ -525,7 +396,7 @@
     "max": 34,
     "step": 1,
     "units": "px",
-    "description": "Ring size"
+    "description": "Ring and graph size"
   },
   "ring_width": {
     "type": "spinbutton",
@@ -582,7 +453,7 @@
   "show_captions": {
     "type": "switch",
     "default": true,
-    "description": "Show captions above values"
+    "description": "Show names above the numbers"
   },
   "caption_size": {
     "type": "spinbutton",
@@ -591,12 +462,14 @@
     "max": 14,
     "step": 0.5,
     "units": "pt",
-    "description": "Caption size"
+    "description": "Name size",
+    "dependency": "show_captions"
   },
   "caption_color": {
     "type": "colorchooser",
     "default": "rgba(255,255,255,0.80)",
-    "description": "Caption colour"
+    "description": "Name colour",
+    "dependency": "show_captions"
   },
   "value_size": {
     "type": "spinbutton",
@@ -605,12 +478,12 @@
     "max": 20,
     "step": 0.5,
     "units": "pt",
-    "description": "Value size"
+    "description": "Number size"
   },
   "value_color": {
     "type": "colorchooser",
     "default": "rgb(255,255,255)",
-    "description": "Value colour"
+    "description": "Number colour"
   },
   "value_min_width": {
     "type": "spinbutton",
@@ -619,7 +492,7 @@
     "max": 120,
     "step": 1,
     "units": "px",
-    "description": "Value minimum width (stops jitter)"
+    "description": "Minimum number width (stops the strip shifting)"
   },
   "text_shadow": {
     "type": "switch",
@@ -629,7 +502,7 @@
   "show_units": {
     "type": "switch",
     "default": true,
-    "description": "Show units (%, °C, GB)"
+    "description": "Show units (%, W, GB)"
   },
   "warn_at": {
     "type": "spinbutton",
@@ -662,7 +535,7 @@
   "color_value_text": {
     "type": "switch",
     "default": true,
-    "description": "Colour the value text too"
+    "description": "Colour the number too"
   },
   "refresh_ms": {
     "type": "spinbutton",
@@ -671,7 +544,7 @@
     "max": 10000,
     "step": 250,
     "units": "ms",
-    "description": "Refresh every"
+    "description": "Refresh the panel every"
   },
   "smooth_samples": {
     "type": "spinbutton",
@@ -719,7 +592,13 @@
   "custom_click_cmd": {
     "type": "entry",
     "default": "gnome-system-monitor",
-    "description": "Custom click command"
+    "description": "Command for \"Run custom command\""
+  },
+  "ram_click_cmd": {
+    "type": "entry",
+    "default": "",
+    "description": "Command for clicking RAM (optional)",
+    "tooltip": "Blank: a click on RAM does the same as a left click anywhere. Example: gnome-system-monitor, or ram-monitor to open RAM Monitor"
   },
   "menu_details": {
     "type": "switch",
@@ -735,7 +614,7 @@
     "type": "entry",
     "default": "",
     "description": "Limits file (blank = auto)",
-    "tooltip": "JSON with rate_limits.seven_day / five_hour, written by the bundled claude-statusline.py (see README). Auto reads ~/.cache/pc-pulse/claude-limits.json"
+    "tooltip": "JSON with rate_limits.seven_day, written by the bundled claude-statusline.py. Auto reads ~/.cache/pc-pulse/claude-limits.json"
   },
   "claude_stale_hours": {
     "type": "spinbutton",
@@ -744,12 +623,12 @@
     "max": 168,
     "step": 1,
     "units": "h",
-    "description": "Dim the figure when older than"
+    "description": "Dim the reading when older than"
   },
   "claude_show_reset": {
     "type": "switch",
     "default": true,
-    "description": "Show time to reset in the caption"
+    "description": "Show days until the limit resets"
   },
   "drag_reorder": {
     "type": "switch",
@@ -760,7 +639,7 @@
   "logi_enabled": {
     "type": "switch",
     "default": true,
-    "description": "Read exact % from Logitech devices (HID++)",
+    "description": "Ask Logitech devices for their exact charge",
     "tooltip": "The Linux driver gives only Full/High/Low for some Logitech mice; this asks the device itself through the receiver"
   },
   "logi_every": {

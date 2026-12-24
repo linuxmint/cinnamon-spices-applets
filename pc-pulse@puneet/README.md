@@ -1,6 +1,6 @@
 # PC Pulse
 
-A glass strip for the Cinnamon panel that puts your Claude Code usage limit next to the numbers you actually glance at: uptime, CPU, RAM, GPU, weather and the battery of your wireless keyboard and mouse. Every part of it can be changed, and you can drag widgets around right on the panel.
+A glass strip for the Cinnamon panel that puts your Claude Code usage limit next to the numbers you actually glance at: weather, laptop battery (with watts and time left), CPU, RAM, GPU and the battery of your wireless keyboard and mouse. Every part of it can be changed, and you can drag widgets around right on the panel.
 
 ![PC Pulse on the panel](screenshot.png)
 
@@ -8,44 +8,49 @@ A glass strip for the Cinnamon panel that puts your Claude Code usage limit next
 
 Turn on as many as you like, in any order, as many times as you like.
 
-| Widget | What it shows | Option column |
+| Widget | What it shows | You can choose |
 |---|---|---|
-| Claude weekly limit | Weekly usage limit %, days to reset | |
-| Claude 5 hour limit | Session limit % (when your plan has one) | |
-| Weather | Condition icon, temperature, today's low/high | `latitude,longitude` |
-| Uptime | Time since boot, with a live clock face | |
-| CPU usage | % with a history graph | |
-| CPU temperature | °C from k10temp, coretemp, zenpower... | sensor name to force |
-| Load average | 1 minute load | |
+| Weather | Condition icon, temperature, today's low/high | city, units, small text |
+| Laptop battery | Charge % | battery |
+| Battery time left | Estimated time until empty, or until full while charging | |
+| Battery watts | Power drawn from the battery, or going in while charging | |
+| Battery health | Full charge today compared with new, charge cycles in the tooltip | |
+| Keyboard, mouse or headset battery | Charge of a wireless device | device |
+| CPU usage / temperature / speed | %, °C, average GHz | sensor |
 | RAM / Swap | % used, GB in the tooltip | |
-| GPU usage | % (AMD via sysfs, NVIDIA via nvidia-smi), smoothed | |
-| GPU temperature / VRAM | °C, video memory used | sensor name |
-| Disk space | % used of a mount | mount path, e.g. `/home` |
-| Disk read+write | Combined throughput | |
-| Network download / upload | Throughput | interface, blank = all |
-| Battery (laptop) | Charge % | device from `/sys/class/power_supply` |
-| Bluetooth / wireless device battery | Keyboards, mice, headsets seen by UPower | part of the device name |
-| Clock / date | Any strftime format | e.g. `%a %d %b` |
+| GPU usage / temperature / memory / watts | AMD via sysfs, NVIDIA via nvidia-smi | sensor |
+| Fan speed | Turns per minute, where the board reports it | sensor |
+| Disk space / activity | % used of a drive, read and write speed | drive |
+| Network download / upload | Speed | connection |
+| Wi-Fi signal | Strength in %, dBm in the tooltip | |
+| Uptime / Load average | Time since boot, 1 minute load | |
+| Clock or date | Ready-made or your own format | format |
+| Claude weekly limit | Weekly usage limit %, days to reset | |
 | Custom command | First line of any shell command; a bare 0 to 100 fills a ring | the command |
 
 Each widget can be drawn as a ring, bar, history graph, weather icon, clock face or plain text, with its own caption and colour.
 
-Compact mode (on by default) uses short captions such as KB, MS, UPT, WX and CL, and tighter spacing. Turn it off under Background for full names.
+Compact mode (on by default) uses short names such as KB, MS, UPT, WX and CL, and tighter spacing. Turn it off under Look for full names.
 
-## Customising
+## Setting it up
 
-Click the strip for a menu with live details, on/off switches for every widget and shortcuts to the settings. Right click > Configure opens the full settings:
+On first start PC Pulse looks at the computer and keeps the widgets it can fill: battery widgets on a laptop, GPU only if there is a readable one, Claude only if Claude Code is installed.
 
-- **Widgets**: add, remove, reorder and edit the list.
-- **Background**: glass colours and opacity, border, corner radius, padding, spacing, dividers, ring and graph sizes.
-- **Text and colours**: font, sizes, colours, text shadow, warning and critical colours and thresholds.
-- **Behaviour**: refresh rate, click actions, GPU smoothing, weather units and caption, how often device batteries are checked.
+**Weather location:** click **Set city** on the panel. Take the suggested city from your time zone, or type yours and pick it from the list. To change it later, click the strip (or right click it) and choose **Weather location**.
 
-**Drag to reorder:** hold the left button on a widget, drag it sideways and let go. A white line shows where it will land. Switch this off under Behaviour if you prefer.
+**Widgets:** click the strip > **Add or change widgets**. Click a widget to unfold its options, use the arrows to reorder, the minus to take it off the panel, and **Add** to put another one on. Clicking a line in the menu opens that widget directly.
+
+**Look**, **Clicks and warnings** and **Advanced** hold colours, sizes, click actions, warning levels and update times.
+
+**Drag to reorder:** hold the left button on a widget, drag it sideways and let go. A white line shows where it will land. Switch this off under Clicks and warnings if you prefer.
 
 ## Claude Code usage
 
-Claude Code sends your plan's usage limits to its status line command. PC Pulse ships a small status line script that saves them where the applet can read them. Add this to `~/.claude/settings.json`:
+Claude Code sends your plan's usage limits to its status line command. PC Pulse ships a small status line script that saves them where the applet can read them.
+
+Click the Claude widget and press **Connect Claude Code**. It backs up `~/.claude/settings.json`, adds the script and the hooks for the buddy below, and keeps a status line you already have. **Disconnect** takes out only what it added.
+
+To do it by hand instead, add this to `~/.claude/settings.json`:
 
 ```json
 "statusLine": {
@@ -62,6 +67,19 @@ If you already have a status line, keep it and chain it:
 
 The figure updates while a Claude Code session is open. When the reading is older than 6 hours (adjustable) the widget dims, and after the reset time passes it shows 0%.
 
+## Claude buddy
+
+An optional pixel critter in Claude's clay colour. It hammers away while a Claude Code session is working, holds up a "!" when one is waiting for your answer or a permission, blinks when idle and sleeps when no session is running. From 1 December to 6 January it wears a Santa hat and has a little Christmas tree beside it. To use it, set **Draw as** to "Claude buddy (animated)" on the Claude weekly limit widget: the critter takes the place of the ring, with the % beside it.
+
+It learns what Claude Code is doing from a small hook script, `claude-activity.py`. The Connect button sets it up. By hand: add it to `~/.claude/settings.json` under `"hooks"` for each of these events: `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Notification`, `Stop`, `SessionStart` and `SessionEnd` (use `"matcher": "*"` for the two tool events):
+
+```json
+{ "type": "command", "async": true, "timeout": 5,
+  "command": "python3 -I -S ~/.local/share/cinnamon/applets/pc-pulse@puneet/claude-activity.py" }
+```
+
+The script writes `~/.cache/pc-pulse/claude-activity.json`, takes about 15 ms, prints nothing and never blocks Claude Code. If you interrupt Claude and walk away, the buddy keeps hammering for up to 20 minutes before it settles.
+
 ## Logitech mice and keyboards
 
 For some Logitech devices on a Unifying or Bolt receiver, the Linux driver only reports a coarse level such as "Full". PC Pulse asks the device for its exact percentage over HID++ using the bundled `logi_battery.py`. This needs read and write access to the receiver's `/dev/hidraw` node. Most desktops grant that to the logged-in user automatically. If yours does not, this udev rule does it:
@@ -71,15 +89,15 @@ For some Logitech devices on a Unifying or Bolt receiver, the Linux driver only 
 KERNEL=="hidraw*", ATTRS{idVendor}=="046d", TAG+="uaccess"
 ```
 
-Turn it off under Behaviour > Wireless device batteries if you do not need it.
+Turn it off under Advanced > Wireless device batteries if you do not need it.
 
 ## Requirements
 
 - Cinnamon (tested on Cinnamon 6.6, Linux Mint 22.3)
 - `python3` (Logitech battery reader and the Claude Code status line script)
-- `curl` (only for the weather widget)
+- `curl` or `wget` (only for the weather widget)
 - `nvidia-smi` (only for NVIDIA GPU figures)
 
 ## Privacy
 
-Nothing leaves your computer except the weather request to [Open-Meteo](https://open-meteo.com/) (no key, no account), and only when the weather widget is on. Custom commands run exactly what you type.
+Nothing leaves your computer except requests to [Open-Meteo](https://open-meteo.com/) (no key, no account): the city you type in the location search, and the weather for the place you picked while the widget is on. The suggested city comes from your time zone setting, without going online. Custom commands run exactly what you type.
