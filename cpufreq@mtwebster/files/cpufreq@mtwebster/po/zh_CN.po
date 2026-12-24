@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-23 23:14+0200\n"
+"POT-Creation-Date: 2026-12-24 03:17+0200\n"
 "PO-Revision-Date: 2017-04-20 10:53+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -19,32 +19,22 @@ msgstr ""
 "X-Generator: Poedit 1.8.11\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. applet.js:218
+#. applet.js:244
 msgid "All CPUs"
 msgstr ""
 
-#. applet.js:218
+#. applet.js:244
 #, javascript-format
 msgid "CPU %s"
 msgstr ""
 
-#. applet.js:330
-msgid "CPU frequency scaling unavailable"
-msgstr "CPU频率调节不可用"
-
-#. applet.js:331
-msgid ""
-"Your system does not appear to support CPU frequency scaling.  Unfortunately "
-"this applet is of no use to you."
-msgstr "您的系统似乎不支持CPU频率调节。不幸的是这个小程序对你没有用。"
-
-#. applet.js:481
+#. applet.js:562
 msgid "CPU frequency switcher program not installed"
 msgstr "CPU频率切换程序未安装"
 
-#. applet.js:482
+#. applet.js:563
 msgid ""
-"You appear to be missing the required program, 'cpufreq-selector.'  This "
+"You appear to be missing the required program, 'cpufreq-selector'. This "
 "program is needed to perform scaling or governor switching.\n"
 "\n"
 msgstr ""
@@ -52,7 +42,7 @@ msgstr ""
 "换。\n"
 "\n"
 
-#. applet.js:483
+#. applet.js:564
 msgid ""
 "This program is ordinarily provided by the package: gnome-applets\n"
 "\n"
@@ -60,7 +50,7 @@ msgstr ""
 "该程序通常由软件包：gnome-applets提供\n"
 "\n"
 
-#. applet.js:484
+#. applet.js:565
 msgid ""
 "If you're on Linux Mint or Ubuntu, you can install this using the following "
 "command:\n"
@@ -69,9 +59,19 @@ msgstr ""
 "如果您在Linux Mint或Ubuntu，您可以使用以下命令安装：\n"
 "\n"
 
-#. applet.js:485
+#. applet.js:566
 msgid "apt install --no-install-recommends gnome-applets"
 msgstr "apt install --no-install-recommends gnome-applets"
+
+#. applet.js:741
+msgid "CPU frequency scaling unavailable"
+msgstr "CPU频率调节不可用"
+
+#. applet.js:742
+msgid ""
+"Your system does not appear to support CPU frequency scaling. Unfortunately "
+"this applet is of no use to you."
+msgstr "您的系统似乎不支持CPU频率调节。不幸的是这个小程序对你没有用。"
 
 #. metadata.json->name
 msgid "CPU Frequency Applet"
