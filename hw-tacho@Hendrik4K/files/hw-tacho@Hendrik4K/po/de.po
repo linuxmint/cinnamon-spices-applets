@@ -1,0 +1,170 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the hw-tacho@Hendrik4K package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hw-tacho@Hendrik4K\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 15:02+0100\n"
+"PO-Revision-Date: 2026-12-09 12:00+0100\n"
+"Last-Translator: Hendrik4K\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:68
+msgid "GPU"
+msgstr "GPU"
+
+#: applet.js:69
+msgid "Core"
+msgstr "Kern"
+
+#: applet.js:70 applet.js:256
+msgid "Memory"
+msgstr "Speicher"
+
+#: applet.js:71 applet.js:255
+msgid "Chip"
+msgstr "Chip"
+
+#: applet.js:72 applet.js:255
+msgid "Hotspot"
+msgstr "Hotspot"
+
+#: applet.js:73
+msgid "SoC"
+msgstr "SoC"
+
+#: applet.js:74 applet.js:76
+msgid "Voltage regulator"
+msgstr "Spannungswandler"
+
+#: applet.js:75
+msgid "Coolant"
+msgstr "Kühlflüssigkeit"
+
+#: applet.js:77
+msgid "Mainboard (PROCHOT)"
+msgstr "Mainboard (PROCHOT)"
+
+#: applet.js:184
+msgid "{name} {temp} °C – {diff} °C above max ({max} °C)"
+msgstr "{name} {temp} °C – {diff} °C über Max ({max} °C)"
+
+#: applet.js:185
+msgid "{name} {temp} °C – {diff} °C below max ({max} °C)"
+msgstr "{name} {temp} °C – {diff} °C unter Max ({max} °C)"
+
+#: applet.js:186
+msgid "{name} {temp} °C – exactly at max ({max} °C)"
+msgstr "{name} {temp} °C – genau am Max ({max} °C)"
+
+#: applet.js:193
+msgid "{name} {temp} °C – {left} °C left to max ({max} °C)"
+msgstr "{name} {temp} °C – noch {left} °C bis Max ({max} °C)"
+
+#: applet.js:289
+msgid "Max. power reached: {power} of {cap} W"
+msgstr "Max. Leistung erreicht: {power} von {cap} W"
+
+#: applet.js:291
+msgid "Max. power (watts) reached"
+msgstr "Max. Leistung (Watt) erreicht"
+
+#: applet.js:294
+msgid "Max. current (amps) of the power supply reached"
+msgstr "Max. Stromstärke (Ampere) der Spannungsversorgung erreicht"
+
+#: applet.js:297
+msgid "{name} too hot"
+msgstr "{name} zu heiß"
+
+#: applet.js:335 applet.js:337
+msgid "Temperature"
+msgstr "Temperatur"
+
+#. metadata.json->name
+msgid "Hardware Tacho"
+msgstr "Hardware-Tacho"
+
+#. metadata.json->description
+msgid ""
+"Tiny gauges for GPU load, VRAM, CPU load and RAM. The colour follows the "
+"temperature, a flame shows heat throttling, a star the power limit."
+msgstr ""
+"Kleine Tachos für GPU-Last, VRAM, CPU-Last und RAM. Die Farbe folgt der "
+"Temperatur, eine Flamme zeigt Drosselung wegen Hitze, ein Stern das "
+"Leistungslimit."
+
+#. settings-schema.json->head-display->description
+msgid "Display"
+msgstr "Anzeige"
+
+#. settings-schema.json->show-gpu->description
+msgid "Show GPU gauges"
+msgstr "GPU-Tachos zeigen"
+
+#. settings-schema.json->show-gpu->tooltip
+msgid ""
+"Needs an AMD Radeon graphics card (amdgpu driver). With other graphics cards "
+"this part stays hidden."
+msgstr ""
+"Braucht eine AMD-Radeon-Grafikkarte (Treiber amdgpu). Bei anderen "
+"Grafikkarten bleibt dieser Teil ausgeblendet."
+
+#. settings-schema.json->show-cpu->description
+msgid "Show CPU gauges"
+msgstr "CPU-Tachos zeigen"
+
+#. settings-schema.json->show-memory->description
+msgid "Show memory gauges (VRAM and RAM)"
+msgstr "Speicher-Tachos zeigen (VRAM und RAM)"
+
+#. settings-schema.json->head-behaviour->description
+msgid "Behaviour"
+msgstr "Verhalten"
+
+#. settings-schema.json->update-interval->description
+msgid "Update every"
+msgstr "Aktualisieren alle"
+
+#. settings-schema.json->update-interval->tooltip
+msgid "Longer intervals use even less CPU time."
+msgstr "Längere Abstände brauchen noch weniger Rechenzeit."
+
+#. settings-schema.json->update-interval->options
+msgid "1 second"
+msgstr "1 Sekunde"
+
+#. settings-schema.json->update-interval->options
+msgid "2 seconds"
+msgstr "2 Sekunden"
+
+#. settings-schema.json->update-interval->options
+msgid "3 seconds"
+msgstr "3 Sekunden"
+
+#. settings-schema.json->update-interval->options
+msgid "5 seconds"
+msgstr "5 Sekunden"
+
+#. settings-schema.json->smooth->description
+msgid "Smooth needle movement"
+msgstr "Nadeln gleiten weich"
+
+#. settings-schema.json->smooth->tooltip
+msgid "Switch off to save a little more CPU time."
+msgstr "Ausschalten spart noch etwas Rechenzeit."
+
+#. settings-schema.json->click-command->description
+msgid "Command on click"
+msgstr "Befehl beim Klick"
+
+#. settings-schema.json->click-command->tooltip
+msgid "Leave empty to open the system monitor."
+msgstr "Leer lassen, um die Systemüberwachung zu öffnen."

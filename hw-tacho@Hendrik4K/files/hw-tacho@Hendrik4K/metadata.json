@@ -1,0 +1,8 @@
+{
+    "uuid": "hw-tacho@Hendrik4K",
+    "name": "Hardware Tacho",
+    "description": "Tiny gauges for GPU load, VRAM, CPU load and RAM. The colour follows the temperature, a flame shows heat throttling, a star the power limit.",
+    "max-instances": 1,
+    "version": "1.0.1",
+    "website": "https://github.com/Hendrik4K/hardware-tacho"
+}
