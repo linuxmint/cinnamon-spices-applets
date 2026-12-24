@@ -1535,7 +1535,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._optionsRetryId = 0;
         this._optionsLoadId = 0;
         this._optionsFallback = null;  // used when a menu bar turns out empty
-        this._window = null;
+        this._window = null;        // window whose menus the panel shows
+        this._focusWindow = null;   // window that has the focus right now
+        this._probeWindow = null;   // focused window whose menus are checked
+        this._probeClient = null;   // client of the focused window before shown
+        this._probeIsOptions = false;
+        this._probeDesktop = false;
+        this._probeOptionsFallback = null;
         this._removed = false;      // the applet has left the panel
         this._app = null;
         this._appNameText = '';
@@ -1545,6 +1551,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._menuOwnerWindow = null; // window the panel's menus come from
         this._menuOwnerAppName = '';  // and the application it belongs to
         this._inactive = false;       // menus greyed out (a dialog has focus)
+        this._keptMenus = false;      // menus kept from another window, greyed out
         this._menuIsOptions = false;  // the menus came from a hamburger button
         this._aboutItems = [];        // "About ..." entries, shown in the app menu
         this._aboutLabels = '';
@@ -1989,8 +1996,12 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const groupStart = () => {
             pendingSeparator = any;
         };
-        const addEntry = (label, activate, accel, iconKey) => {
-            add(this._createAppEntry(label, activate, true, accel, appletIcon(iconKey)));
+        const addEntry = (label, activate, accel, iconKey, stayActive) => {
+            const item = this._createAppEntry(label, activate, true, accel,
+                appletIcon(iconKey));
+            if (this._inactive && !stayActive)
+                item.setSensitive(false);
+            add(item);
         };
 
         // "About ..." entries are lifted out of the menus they live in
@@ -2022,7 +2033,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             groupStart();
             addEntry(this._appNameText ? _('Quit %s').format(this._appNameText)
                     : _('Quit Application'),
-                () => this._quitApplication(), this._quitAccel, 'quit');
+                () => this._quitApplication(), this._quitAccel, 'quit', true);
         }
 
         this._appMenuEmpty = !any;
@@ -2047,11 +2058,17 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const iconColumn = true;
 
         let any = false;
-        const addRow = child => {
+        const addRow = (child, stayActive) => {
             setClient(child, this._client);
             const item = this._createShellItem(child, false, iconColumn);
             if (!item)
                 return;
+            // While the menu bar is greyed out, only Quit stays usable in the
+            // Application menu; About, settings and the application's own rows
+            // are greyed out with the menus they came from.
+            if (this._inactive && !stayActive
+                    && typeof item.setSensitive === 'function')
+                item.setSensitive(false);
             // PopupIndicatorMenuItem has no setLabel; its text is its own
             // St.Label.
             if (isAboutItem(child) && item.label && item.label.set_text)
@@ -2088,7 +2105,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         if (quitRows.length) {
             groupStart();
             for (const child of quitRows)
-                addRow(child);
+                addRow(child, true);
         } else if (this._window && !this._desktopFallback) {
             // The application's title menu has no Quit of its own: the panel's
             // own ends the menu, where the application would keep it.
@@ -3054,16 +3071,20 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const editing = this._editing;
         const reactive = !this._inactive && !editing;
 
+        // The application menu belongs to the focused window, so it keeps
+        // working while the menus kept from another window are greyed out.
         if (this._appButton)
-            this._appButton.reactive = reactive;
+            this._appButton.reactive = !editing;
 
         // The system menu belongs to the session, not to the window in focus, so
         // it keeps working while the window's menus are greyed out.
         if (this._systemButton)
             this._systemButton.reactive = !editing;
 
-        for (const button of this._buttons)
+        for (const button of this._buttons) {
             button.reactive = reactive;
+            button.can_focus = reactive;
+        }
     }
 
     /**
@@ -3260,9 +3281,6 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     _onFocusChanged() {
         const focused = global.display.focus_window;
         const appWindow = isAppWindow(focused) ? focused : null;
-        // Whether the panel is showing the desktop's menus right now.  They
-        // belong to no application and are never kept for the next one.
-        const wasDesktop = this._desktopFallback;
 
         // Without an application window in focus the desktop's own menus are
         // shown, so the menu bar is never empty: not at login, and not when
@@ -3270,8 +3288,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const desktop = appWindow ? null : this._desktopWindow();
         const win = appWindow || desktop;
 
-        this._desktopFallback = desktop !== null;
-        this._window = win;
+        this._focusWindow = win;
 
         // At login the desktop window may not exist yet; keep looking for it.
         if (win)
@@ -3286,74 +3303,198 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._cancelRetries();
         this._optionsFallback = null;
         this._resubscribed = false;
+        this._discardProbe();
 
         // A program the settings list as one to leave alone keeps its menus in
         // its own window: the panel shows its name and its Title menu, and no
         // menu bar.  The GTK modules leave its buttons alone as well, so the
         // program keeps every menu it draws itself.
         if (win && this._appIsIgnored(win)) {
+            this._desktopFallback = desktop !== null;
+            this._window = win;
             this._clearAppMenu();
             this._adoptWindow();
             return;
         }
 
+        if (!win) {
+            this._desktopFallback = false;
+            this._window = null;
+            this._adoptWindow();
+            this._clearAppMenu();
+            return;
+        }
+
         // Focus came back to the window the panel's menus come from.
-        if (win && this._client && win === this._menuOwnerWindow) {
+        if (win === this._menuOwnerWindow && this._client && !this._keptMenus) {
             this._setMenusInactive(false);
             this._adoptWindow();
             return;
         }
 
-        // Another window of the same application - a dialog, say.  Dialogs have
-        // no menu of their own, so instead of emptying the panel the menus of the
-        // application stay, greyed out and not openable, until focus goes back to
-        // the window they belong to.
-        //
-        // Two windows are not dialogs here, whatever their type says: the
-        // desktop, which belongs to Nemo but has the desktop's own menus, and
-        // another normal window of the application, which either has menus of
-        // its own or is about to publish them.
-        if (win && this._client && !this._desktopFallback &&
-                this._sameApplication(win, this._menuOwnerWindow)) {
-            // Dialogs never have a menu bar of their own, and the empty menu bar
-            // appmenu-gtk3-module gives them would only replace the menus with
-            // nothing: grey the menus out straight away.  The application name
-            // and its menu are left as they are, so the panel keeps saying
-            // "LibreOffice Writer" over a Writer dialog.
-            if (win.get_window_type() !== Meta.WindowType.NORMAL) {
-                this._setMenusInactive(true);
-                this._syncVisibility();
-                return;
+        // A dialog has no menu of its own and must not change the panel.  The
+        // application name and its menu stay as they are, mirrored over a dialog
+        // of the same application.  A normal window of the application is
+        // checked like any other window, so one with no menus is ignored too.
+        if (this._client && !this._desktopFallback
+                && this._sameApplication(win, this._menuOwnerWindow)
+                && win.get_window_type() !== Meta.WindowType.NORMAL) {
+            this._setMenusInactive(true);
+            this._syncVisibility();
+            return;
+        }
+
+        // Check the focused window's menus before changing anything on the
+        // panel.  A window with no menu content never replaces the current
+        // application name or menu; it only greys the menus out like a dialog.
+        this._setMenusInactive(true);
+        this._startProbe(win, token);
+    }
+
+    _discardProbe() {
+        if (this._probeClient) {
+            try {
+                this._probeClient.destroy();
+            } catch (e) {
+                // The client was already gone.
             }
-
-            this._releaseClient();
-            this._followWindow(win, token);
-            this._lookupMenus(win, token, null);
-            this._retryMenuLookup(win, token, 0);
-            return;
+            this._probeClient = null;
         }
+        this._probeWindow = null;
+        this._probeIsOptions = false;
+        this._probeDesktop = false;
+        this._probeOptionsFallback = null;
+    }
 
-        // The previous application's menus stay on the panel until this one
-        // publishes its own (see _beginMenuSwitch).
-        this._releaseClient();
-
-        if (!win) {
-            this._adoptWindow();
-            this._clearAppMenu();
-            return;
-        }
-
-        // The desktop's menus are not an application's: when a program gets
-        // the focus they are dropped at once, so a program without a menu bar
-        // never shows Nemo's menus while it is being looked up.
-        if (wasDesktop) {
-            this._adoptWindow();
-            this._destroyMenus();
-        } else {
-            this._followWindow(win, token);
-        }
+    _startProbe(win, token) {
+        this._probeWindow = win;
+        this._probeIsOptions = false;
+        this._probeDesktop = win.get_window_type() === Meta.WindowType.DESKTOP;
+        this._probeOptionsFallback = null;
         this._lookupMenus(win, token, null);
         this._retryMenuLookup(win, token, 0);
+    }
+
+    _menuClientForWindow() {
+        return this._probeWindow ? this._probeClient : this._client;
+    }
+
+    _setLookupFallback(fallback) {
+        if (this._probeWindow)
+            this._probeOptionsFallback = fallback;
+        else
+            this._optionsFallback = fallback;
+    }
+
+    /**
+     * _clientHasMenuContent:
+     * Whether @client has anything to show beyond the application name and
+     * Quit: a menu bar row, an About or preferences entry for the Application
+     * menu, or any other command.
+     */
+    _clientHasMenuContent(client) {
+        const root = client && client.getRoot ? client.getRoot() : null;
+        if (!root)
+            return false;
+
+        for (const item of root.children || []) {
+            if (!item.visible || item.type === 'separator')
+                continue;
+            if (item.type === 'buttonRow') {
+                if (item.buttons && item.buttons.length > 0)
+                    return true;
+                continue;
+            }
+
+            let found = false;
+            let extra = false;
+            const visit = (node, top) => {
+                for (const child of node.children || []) {
+                    if (!child.visible || child.type === 'separator')
+                        continue;
+                    if (child.type === 'buttonRow') {
+                        if (child.buttons && child.buttons.length > 0)
+                            found = true;
+                        if (found)
+                            return;
+                        continue;
+                    }
+                    if (isBlankItem(child))
+                        continue;
+                    if (top && (isAboutItem(child) || isPreferenceItem(child))) {
+                        extra = true;
+                        continue;
+                    }
+                    if (top && isQuitLikeItem(child))
+                        continue;
+                    if (child.childrenDisplay === 'section'
+                            || (child.children && child.children.length)) {
+                        visit(child, top && child.childrenDisplay !== 'submenu');
+                        if (found)
+                            return;
+                        continue;
+                    }
+                    found = true;
+                    return;
+                }
+            };
+            visit(item, true);
+            if (found || extra)
+                return true;
+        }
+
+        return false;
+    }
+
+    _checkProbe() {
+        if (!this._probeWindow || !this._probeClient)
+            return;
+
+        if (this._clientHasMenuContent(this._probeClient)) {
+            this._commitProbe();
+            return;
+        }
+
+        if (this._probeOptionsFallback) {
+            const fallback = this._probeOptionsFallback;
+            this._probeOptionsFallback = null;
+            fallback();
+        }
+    }
+
+    _commitProbe() {
+        const win = this._probeWindow;
+        const client = this._probeClient;
+        if (!win || !client)
+            return;
+
+        const isOptions = this._probeIsOptions;
+        const isDesktop = this._probeDesktop;
+
+        this._probeWindow = null;
+        this._probeClient = null;
+        this._probeIsOptions = false;
+        this._probeDesktop = false;
+        this._probeOptionsFallback = null;
+
+        this._cancelRetries();
+        this._cancelMenuSwitch();
+        this._optionsFallback = null;
+        this._resubscribed = false;
+
+        this._releaseClient();
+        this._keptMenus = false;
+        this._desktopFallback = isDesktop;
+        this._window = win;
+        this._focusWindow = win;
+        this._menuOwnerWindow = win;
+        this._menuOwnerAppName = this._appNameOf(win);
+        this._menuIsOptions = isOptions;
+        this._client = client;
+        this._inactive = false;
+        this._applyInactiveStyle();
+        this._adoptWindow();
+        this._updateMenus();
     }
 
     /**
@@ -3395,8 +3536,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                     if (optionsBus && optionsPath) {
                         this._loadOptionsMenu(win, token, () => {
                             if (this._loadGtkMenu(win, token, true)) {
-                                this._optionsFallback = () => this._loadOptionsMenu(win, token,
-                                    () => this._retryGtkMenu(win, token, 0));
+                                this._setLookupFallback(() => this._loadOptionsMenu(win,
+                                    token, () => this._retryGtkMenu(win, token, 0)));
                                 return;
                             }
                             if (onMissing)
@@ -3409,8 +3550,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                     // so the menu bar is shown for now and taken over when the
                     // export shows up.
                     if (this._loadGtkMenu(win, token, true)) {
-                        this._optionsFallback = () => this._loadOptionsMenu(win, token,
-                            () => this._retryGtkMenu(win, token, 0));
+                        this._setLookupFallback(() => this._loadOptionsMenu(win, token,
+                            () => this._retryGtkMenu(win, token, 0)));
                         this._preferOptionsMenu(win, token, 0);
                         return;
                     }
@@ -3428,8 +3569,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 // appmenu-gtk3-module as well; if that model has nothing in it,
                 // fall back to the Options menu (see _updateMenus), and if that
                 // does not exist either, come back to the menu bar.
-                this._optionsFallback = () => this._loadOptionsMenu(win, token,
-                    () => this._retryGtkMenu(win, token, 0));
+                this._setLookupFallback(() => this._loadOptionsMenu(win, token,
+                    () => this._retryGtkMenu(win, token, 0)));
                 return;
             }
 
@@ -3494,8 +3635,9 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
             if (busName && path) {
                 // Already showing this very export.
-                if (this._client && this._client._busName === busName
-                        && this._client._menuPath === path)
+                const current = this._menuClientForWindow();
+                if (current && current._busName === busName
+                        && current._menuPath === path)
                     return;
                 this._loadOptionsMenu(win, token, null, 1);
                 return;
@@ -3520,9 +3662,78 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return;
 
         this._inactive = inactive;
-        if (inactive)
+        if (inactive) {
             this._closeOpenMenus();
+            if (this._appMenu && this._appMenu.isOpen)
+                this._appMenu.close(true);
+        }
         this._applyInactiveStyle();
+        if (this._appMenu)
+            this._buildAppMenu();
+    }
+
+    /**
+     * _hasAppMenuExtras:
+     * Whether the focused window contributes anything to the Title menu
+     * beyond its name and Quit: About, the preferences or entries of a title
+     * menu it exports itself.
+     */
+    _hasAppMenuExtras() {
+        if (this._aboutItems && this._aboutItems.length > 0)
+            return true;
+        if (this._preferenceItems && this._preferenceItems.length > 0)
+            return true;
+        if (!this._titleHost)
+            return false;
+
+        return (this._titleHost.children || []).some(child => child.visible
+            && !isBlankItem(child) && child.type !== 'separator'
+            && !isQuitLikeItem(child));
+    }
+
+    /**
+     * _isMinimalWindow:
+     * Whether the focused window shows nothing but its name and Quit in the
+     * Title menu and exports no menu bar of its own.
+     */
+    _isMinimalWindow() {
+        if (!this._window || this._desktopFallback)
+            return false;
+        if (this._hasAppMenuExtras())
+            return false;
+
+        // Menus of the focused window's own client already on the panel mean
+        // it is not a window without menus.
+        return !(this._client && this._menusClient === this._client
+            && this._menus.length > 0);
+    }
+
+    /**
+     * _keepMenusInactive:
+     * Keep the last menu bar of a window that had menus on the panel, greyed
+     * out and not usable, for a focused window with no menus of its own.
+     */
+    _keepMenusInactive() {
+        if (this._menus.length > 0) {
+            this._keptMenus = true;
+            this._setMenusInactive(true);
+        } else {
+            this._keptMenus = false;
+            this._setMenusInactive(false);
+        }
+        this._syncVisibility();
+    }
+
+    /**
+     * _clearKeptMenus:
+     * Stop keeping another window's menus greyed out, before menus of a
+     * window that has some replace them.
+     */
+    _clearKeptMenus() {
+        if (!this._keptMenus)
+            return;
+        this._keptMenus = false;
+        this._setMenusInactive(false);
     }
 
     _applyInactiveStyle() {
@@ -3826,12 +4037,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return;
 
         this._retryLater('_gtkRetryId', () => {
-            if (token !== this._lookupToken || this._window !== win || this._client)
+            if (token !== this._lookupToken || this._focusWindow !== win
+                    || this._menuClientForWindow())
                 return;
 
             if (this._loadGtkMenu(win, token, true)) {
-                this._optionsFallback = () => this._loadOptionsMenu(win, token,
-                    () => this._retryGtkMenu(win, token, 0));
+                this._setLookupFallback(() => this._loadOptionsMenu(win, token,
+                    () => this._retryGtkMenu(win, token, 0)));
                 return;
             }
 
@@ -3861,7 +4073,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return;
 
         this._retryLater('_menuRetryId', () => {
-            if (token !== this._lookupToken || this._window !== win)
+            if (token !== this._lookupToken || this._focusWindow !== win)
                 return;
 
             // A client that published no menu yet is not an answer: it may be
@@ -3871,7 +4083,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             // menu under another path; without this the panel kept the old,
             // empty client and showed only the application name until the
             // focus changed.
-            if (this._client && this._client.getRoot().children.length)
+            const current = this._menuClientForWindow();
+            if (current && current.getRoot().children.length)
                 return;
 
             const xid = windowXid(win);
@@ -3882,12 +4095,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             // retries of the first lookup, so one that appears later is picked
             // up within half a second of it being there.
             this._registrar.lookup(xid, (busName, path) => {
-                if (token !== this._lookupToken || this._window !== win)
+                if (token !== this._lookupToken || this._focusWindow !== win)
                     return;
 
                 if (busName && path) {
-                    if (!this._client || this._client._busName !== busName
-                            || (this._client._menuPath || this._client._busPath) !== path)
+                    const client = this._menuClientForWindow();
+                    if (!client || client._busName !== busName
+                            || (client._menuPath || client._busPath) !== path)
                         this._loadClient(busName, path, win);
                     return;
                 }
@@ -3897,11 +4111,12 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 // appmenu export stays empty, and its menus come from the
                 // Options module, which can register after the window.  Only
                 // a window without a client is given one here.
-                if (!this._client && this._loadGtkMenu(win, token, true))
+                if (!this._menuClientForWindow()
+                        && this._loadGtkMenu(win, token, true))
                     return;
 
                 this._registrar.lookupOptions(xid, (optionsBus, optionsPath) => {
-                    if (token !== this._lookupToken || this._window !== win)
+                    if (token !== this._lookupToken || this._focusWindow !== win)
                         return;
 
                     if (optionsBus && optionsPath) {
@@ -3947,10 +4162,43 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const menuPath = menubarPath || (windowPath ? `${windowPath}/menus/menubar` : null);
         if (!busName || !menuPath)
             return false;
+
+        const probing = !!this._probeWindow;
+        const current = probing ? this._probeClient : this._client;
         // Already following this very model.
-        if (this._client && this._client._busName === busName
-                && this._client._menuPath === menuPath)
+        if (current && current._busName === busName
+                && current._menuPath === menuPath)
             return true;
+
+        if (probing) {
+            if (this._probeClient) {
+                this._probeClient.destroy();
+                this._probeClient = null;
+            }
+            let client = null;
+            client = new GtkMenuClient(
+                busName,
+                menuPath,
+                {
+                    window: windowPath,
+                    app: win.get_gtk_application_object_path
+                        ? win.get_gtk_application_object_path() : null,
+                },
+                () => {
+                    if (this._client === client && !this._probeWindow) {
+                        this._scheduleUpdate();
+                        return;
+                    }
+                    if (token !== this._lookupToken || this._probeClient !== client)
+                        return;
+                    this._checkProbe();
+                },
+                { retries: menubarPath ? 12 : 2 });
+            this._probeClient = client;
+            this._probeIsOptions = false;
+            return true;
+        }
+
         this._releaseClient();
         this._menuOwnerWindow = win;
         this._menuOwnerAppName = this._appNameOf(win);
@@ -4002,6 +4250,40 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                     return;
 
                 if (busName && path) {
+                    if (this._probeWindow) {
+                        const current = this._probeClient;
+                        if (current && current._busName === busName
+                                && current._menuPath === path)
+                            return;
+                        if (this._probeClient) {
+                            this._probeClient.destroy();
+                            this._probeClient = null;
+                        }
+                        let client = null;
+                        client = new GtkMenuClient(
+                            busName,
+                            path,
+                            {
+                                window: win.get_gtk_window_object_path
+                                    ? win.get_gtk_window_object_path() : null,
+                                app: win.get_gtk_application_object_path
+                                    ? win.get_gtk_application_object_path() : null,
+                            },
+                            () => {
+                                if (this._client === client && !this._probeWindow) {
+                                    this._scheduleUpdate();
+                                    return;
+                                }
+                                if (token !== this._lookupToken
+                                        || this._probeClient !== client)
+                                    return;
+                                this._checkProbe();
+                            },
+                            { retries: 3 });
+                        this._probeClient = client;
+                        this._probeIsOptions = true;
+                        return;
+                    }
                     // Already following this very export.
                     if (this._client && this._client._busName === busName
                             && this._client._menuPath === path)
@@ -4154,6 +4436,36 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     // ---------------------------------------------------------------------
 
     _loadClient(busName, path, win) {
+        if (this._probeWindow) {
+            const current = this._probeClient;
+            if (current && current._busName === busName
+                    && (current._menuPath || current._busPath) === path)
+                return;
+            if (this._probeClient) {
+                this._probeClient.destroy();
+                this._probeClient = null;
+            }
+            const token = this._lookupToken;
+            let client = null;
+            client = new MenuClient(busName, path,
+                () => {
+                    if (this._client === client && !this._probeWindow) {
+                        this._scheduleUpdate();
+                        return;
+                    }
+                    if (token !== this._lookupToken || this._probeClient !== client)
+                        return;
+                    this._checkProbe();
+                },
+                ids => {
+                    if (this._client === client && !this._probeWindow)
+                        this._applyLiveUpdates(client, ids);
+                });
+            this._probeClient = client;
+            this._probeIsOptions = false;
+            return;
+        }
+
         this._releaseClient();
         this._menuOwnerWindow = win || this._window;
         this._menuOwnerAppName = this._appNameOf(this._menuOwnerWindow);
@@ -4166,6 +4478,9 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
     _clearAppMenu() {
         this._cancelMenuSwitch();
+        this._discardProbe();
+        this._keptMenus = false;
+        this._inactive = false;
         this._releaseClient();
         this._destroyMenus();
     }
@@ -4188,10 +4503,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         }
         this._menuOwnerWindow = null;
         this._menuOwnerAppName = '';
-        // Clear the greyed-out style too, not just the flag: the labels are
-        // reused for the next application's menus, and a menu greyed out once
-        // would otherwise stay grey because the flag says it is active again.
-        this._inactive = false;
+        // Clear the greyed-out style too, not just the flag, unless the panel is
+        // keeping another window's menus up; then they stay grey until menus of
+        // a window that has some replace them.
+        const keepInactive = this._keptMenus && this._menus.length > 0;
+        this._inactive = keepInactive;
+        if (!keepInactive)
+            this._keptMenus = false;
         this._applyInactiveStyle();
         this._menuIsOptions = false;
         this._aboutItems = [];
@@ -4230,6 +4548,15 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return;
         }
 
+        // A previously seen window without menus keeps the menu bar already
+        // on the panel, greyed out, instead of taking it down.
+        if (cached.length === 0) {
+            this._adoptWindow();
+            this._keepMenusInactive();
+            return;
+        }
+
+        this._clearKeptMenus();
         this._adoptWindow();
         this._buildBarFromLabels(cached);
     }
@@ -4327,7 +4654,12 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             if (this._switchToken !== this._lookupToken)
                 return GLib.SOURCE_REMOVE;
 
-            const pending = this._pendingWindow;
+            // The switch may already have adopted the window when an empty
+            // menu client arrived first, which clears _pendingWindow.  The
+            // current window is still the one this switch belongs to.
+            const pendingWindow = !!(this._window
+                && this._switchToken === this._lookupToken);
+            const pending = this._window;
             this._switchPending = false;
 
             // The window's menus did not come in time: its name and Title menu
@@ -4335,19 +4667,25 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             // program's menus down (see _followWindow).
             this._adoptPending();
 
-            // The menus still on the panel were built from the application
-            // that was focused before.  A program that publishes none of its
-            // own - a header bar program such as System Settings, whose
-            // exported menu bar is empty - never sends a tree to replace them,
-            // and the lookups can end without one as well, so they have to
-            // come down here: the panel would otherwise show this program's
-            // name above the previous program's commands.
-            if (this._menus.length > 0 && this._menusClient !== this._client)
+            const minimal = pendingWindow && this._isMinimalWindow();
+
+            if (minimal) {
+                // The window has nothing but its name and Quit to show.  Keep
+                // the previous program's menu bar, greyed out and not usable,
+                // instead of leaving the panel with only a name and Quit.
+                this._keepMenusInactive();
+            } else if (this._menus.length > 0 && this._menusClient !== this._client) {
+                // The menus still on the panel were built from the application
+                // that was focused before.  A program that publishes no menu
+                // bar of its own - such as System Settings, whose exported bar
+                // is empty - has to take those menus down here.
+                this._clearKeptMenus();
                 this._destroyMenus();
+            }
 
             // The window had no menu bar within the switch; the next time it is
             // focused the panel starts from that rather than waiting again.
-            if (pending && pending === this._window)
+            if (pendingWindow)
                 this._rememberBar(pending, []);
 
             this._scheduleUpdate();
@@ -4441,7 +4779,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._adoptPending();
 
         if (!this._client) {
-            this._destroyMenus();
+            if (!(this._keptMenus && this._menus.length > 0))
+                this._destroyMenus();
             this._syncVisibility();
             return;
         }
@@ -4485,12 +4824,18 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._rememberBar(this._menuOwnerWindow || this._window,
             items.map(item => item.label || ''));
 
+        const minimal = items.length === 0 && !this._hasAppMenuExtras()
+            && !this._desktopFallback;
+
         // The previous application's menus are not this window's: as soon as
         // its own tree says it has none, they come down, rather than waiting
-        // for the switch to end.
-        if (items.length === 0 && this._menus.length > 0
-                && this._menusClient !== this._client)
+        // for the switch to end.  A window with only a name and Quit keeps
+        // those menus greyed out instead (see below).
+        if (!minimal && items.length === 0 && this._menus.length > 0
+                && this._menusClient !== this._client) {
+            this._clearKeptMenus();
             this._destroyMenus();
+        }
 
         // A model can come back empty for a moment while the application
         // publishes a new one: LibreOffice replaces the Start Center with the
@@ -4532,6 +4877,24 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._syncVisibility();
             return;
         }
+
+        if (minimal) {
+            // The window exports nothing useful beyond the name and Quit in
+            // its Title menu.  Keep the last menu bar that had menus, greyed
+            // out and not usable, instead of showing an empty bar.
+            if (this._menus.length > 0 && !this._keptMenus
+                    && this._menusClient === this._client) {
+                // The menus belong to this very window and went away.
+                this._setMenusInactive(false);
+                this._destroyMenus();
+            } else {
+                this._keepMenusInactive();
+            }
+            this._syncVisibility();
+            return;
+        }
+
+        this._clearKeptMenus();
 
         // Applications that push an unchanged tree would otherwise make the
         // panel rebuild its menus, which closes whichever menu is open.
