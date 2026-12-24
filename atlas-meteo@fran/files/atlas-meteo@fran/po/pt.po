@@ -1,0 +1,1206 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: atlas-meteo@fran\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 17:17+0100\n"
+"PO-Revision-Date: 2026-12-24 12:15+0100\n"
+"Last-Translator: François Billard\n"
+"Language-Team: none\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "+ {n} more"
+msgstr "+ {n} mais"
+
+msgid "12-hour (AM/PM)"
+msgstr "12 horas (AM/PM)"
+
+msgid "15-day and hourly forecast"
+msgstr "Previsão para 15 dias e por hora"
+
+msgid "15-day forecast"
+msgstr "Previsão para 15 dias"
+
+msgid ""
+"15-day forecast worldwide, rain in the next hour, confidence index, animated "
+"globe and clickable maps of every country."
+msgstr ""
+"Previsão mundial para 15 dias, chuva na próxima hora, índice de confiança, "
+"globo animado e mapas clicáveis de todos os países."
+
+msgid ""
+"15-day forecast, rain in the next hour, confidence index and map of France."
+msgstr ""
+"Previsão para 15 dias, chuva na próxima hora, índice de confiança e mapa da "
+"França."
+
+msgid "15-day list"
+msgstr "Lista de 15 dias"
+
+msgid "24-hour"
+msgstr "24 horas"
+
+msgid "ADVICE"
+msgstr "CONSELHOS"
+
+msgid "About"
+msgstr "Sobre"
+
+#, javascript-format
+msgid ""
+"Across scenarios: high {a} to {b}, low {c} to {d} · rain in {p}% of cases"
+msgstr ""
+"Segundo os cenários: máx. {a} a {b}, mín. {c} a {d} · chuva em {p}% dos casos"
+
+msgid "Add “{place}” to favourites"
+msgstr "Adicionar “{place}” aos favoritos"
+
+msgid "Animate the globe when opening the map and changing place"
+msgstr "Animar o globo ao abrir o mapa e ao mudar de lugar"
+
+msgid "Animated globe and weather of the main cities worldwide."
+msgstr "Globo animado e tempo das principais cidades do mundo."
+
+msgid "Applet settings"
+msgstr "Configurações do applet"
+
+msgid "Apr"
+msgstr "abr"
+
+msgid "Atlas Meteo"
+msgstr "Atlas Meteo"
+
+msgid "Aug"
+msgstr "ago"
+
+msgid "Aurora"
+msgstr "Aurora"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Avalanches"
+msgstr "Avalanches"
+
+msgid "Back to {place}"
+msgstr "Voltar a {place}"
+
+msgid ""
+"Backup forecast from MET Norway, and refresh as soon as the network is back."
+msgstr "Previsão reserva da MET Norway e atualização assim que a rede volta."
+
+msgid "Backup forecast: MET Norway (CC BY 4.0)."
+msgstr "Previsão de reserva: MET Norway (CC BY 4.0)."
+
+msgid ""
+"Backup: MET Norway, Open-Meteo is not responding (today = rest of the day)"
+msgstr "Reserva: MET Norway, o Open-Meteo não responde (hoje = resto do dia)"
+
+msgid "Beaufort"
+msgstr "Beaufort"
+
+msgid "Better display on small screens and on Cinnamon 6.0."
+msgstr "Melhor exibição em telas pequenas e no Cinnamon 6.0."
+
+msgid "Black"
+msgstr "Preto"
+
+msgid "Brighter size slider, easier to spot and to grab."
+msgstr "Controle de tamanho mais luminoso, mais fácil de ver e de arrastar."
+
+msgid "British (mm, miles)"
+msgstr "Britânico (mm, milhas)"
+
+msgid "By {name}"
+msgstr "Por {name}"
+
+msgid "Celsius (°C)"
+msgstr "Celsius (°C)"
+
+msgid "Choice of units and time format, according to your region by default."
+msgstr "Escolha de unidades e formato de hora, conforme sua região por padrão."
+
+msgid "Cinnamon could crash when the map was closed right after being opened."
+msgstr "O Cinnamon podia travar ao fechar o mapa logo depois de abri-lo."
+
+msgid ""
+"City temperatures: Open-Meteo. French town under the click: geo.api.gouv.fr. "
+"Search by name: Open-Meteo geocoding (GeoNames); by French postcode: geo.api."
+"gouv.fr. Outlines: IGN via france-geojson (regions), Natural Earth (globe "
+"and world cities)."
+msgstr ""
+"Temperaturas das cidades: Open-Meteo. Município francês sob o clique: geo."
+"api.gouv.fr. Busca por nome: geocodificação do Open-Meteo (GeoNames); por "
+"código postal francês: geo.api.gouv.fr. Contornos: IGN via france-geojson "
+"(regiões), Natural Earth (globo e cidades do mundo)."
+
+msgid "City, town, French postcode…"
+msgstr "Cidade, município, código postal francês…"
+
+msgid "Clear sky"
+msgstr "Céu limpo"
+
+msgid "Click a day for its hour-by-hour details."
+msgstr "Clique em um dia para ver os detalhes hora a hora."
+
+msgid ""
+"Click a day for its hourly details, the scenario ranges and the share of "
+"rainy scenarios."
+msgstr ""
+"Clique em um dia para ver os detalhes por hora, os intervalos dos cenários e "
+"a proporção de cenários chuvosos."
+
+msgid "Click anywhere on the globe to see the forecast there, in any country."
+msgstr ""
+"Clique em qualquer ponto do globo para ver a previsão desse local, em "
+"qualquer país."
+
+msgid "Click anywhere on the map, or on a city, to see its forecast."
+msgstr ""
+"Clique em qualquer ponto do mapa, ou em uma cidade, para ver a previsão."
+
+msgid "Click for the forecast at this point"
+msgstr "Clique para ver a previsão neste ponto"
+
+msgid "Click the globe to skip the animation."
+msgstr "Clique no globo para pular a animação."
+
+msgid "Colour theme"
+msgstr "Tema de cores"
+
+msgid "Colour themes"
+msgstr "Temas de cores"
+
+msgid "Compact"
+msgstr "Compacta"
+
+msgid ""
+"Compact view: current weather, rain in the next hour and the next 5 days at "
+"a glance."
+msgstr ""
+"Visão compacta: tempo atual, chuva na próxima hora e 5 dias em um relance."
+
+msgid "Confidence index"
+msgstr "Índice de confiança"
+
+msgid ""
+"Confidence index (1 to 5): agreement between the 51 scenarios of the ECMWF "
+"ensemble (grey: n/a)."
+msgstr ""
+"Índice de confiança (1 a 5): concordância entre os 51 cenários do conjunto "
+"ECMWF (cinza: n/d)."
+
+msgid "Confidence {n}/5"
+msgstr "Confiança {n}/5"
+
+msgid "Copied ✓"
+msgstr "Copiado ✓"
+
+msgid "Copy the information"
+msgstr "Copiar as informações"
+
+msgid "Could not get the forecast ({error})."
+msgstr "Não foi possível obter a previsão ({error})."
+
+msgid ""
+"Current icon and temperature. “☂ 14:25”: rain expected at that time within "
+"the coming hour. A notification can warn you that rain is coming "
+"(adjustable)."
+msgstr ""
+"Ícone e temperatura atuais. “☂ 14:25”: chuva esperada nesse horário dentro "
+"da próxima hora. Uma notificação pode avisar da chegada da chuva (ajustável)."
+
+msgid "Current temperature"
+msgstr "Temperatura atual"
+
+msgid "DATA SOURCES"
+msgstr "FONTES DE DADOS"
+
+msgid "Data credits"
+msgstr "Créditos dos dados"
+
+msgid "Data sources & help"
+msgstr "Fontes de dados e ajuda"
+
+msgid "Data unavailable"
+msgstr "Dados indisponíveis"
+
+msgid "Data: Open-Meteo.com (Météo-France, ECMWF, DWD… models)"
+msgstr "Dados: Open-Meteo.com (modelos Météo-France, ECMWF, DWD…)"
+
+msgid "Day"
+msgstr "Dia"
+
+msgid "Daylight"
+msgstr "Luz do dia"
+
+msgid "Dec"
+msgstr "dez"
+
+msgid "Design"
+msgstr "Concepção"
+
+msgid "Details"
+msgstr "Detalhes"
+
+msgid "Deutsch"
+msgstr "Deutsch"
+
+msgid "Displayed name"
+msgstr "Nome exibido"
+
+msgid "Drizzle"
+msgstr "Garoa"
+
+msgid "Dusk"
+msgstr "Crepúsculo"
+
+msgid "E"
+msgstr "E"
+
+msgid ""
+"Eight colour themes, including two light ones: click the palette next to the "
+"size slider."
+msgstr ""
+"Oito temas de cores, incluindo dois claros: clique na paleta ao lado do "
+"controle de tamanho."
+
+msgid "English"
+msgstr "English"
+
+msgid "Español"
+msgstr "Español"
+
+msgid ""
+"Europe: MeteoAlarm (EUMETNET), which brings together the national services, "
+"including Météo-France warnings by département. Germany: DWD via Bright Sky. "
+"United States: National Weather Service. Elsewhere, the applet shows “not "
+"available”. A “⚠” appears in the panel from the orange level."
+msgstr ""
+"Europa: MeteoAlarm (EUMETNET), que reúne os serviços nacionais, incluindo os "
+"alertas da Météo-France por departamento. Alemanha: DWD via Bright Sky. "
+"Estados Unidos: National Weather Service. Em outros lugares, o applet mostra "
+"“não disponível”. Um “⚠” aparece no painel a partir do nível laranja."
+
+msgid "Every country on the map"
+msgstr "Todos os países no mapa"
+
+msgid "Extreme cold"
+msgstr "Frio extremo"
+
+msgid "Extreme heat"
+msgstr "Calor extremo"
+
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenheit (°F)"
+
+msgid "Favourites"
+msgstr "Favoritos"
+
+msgid "Feb"
+msgstr "fev"
+
+msgid "Feels like {t}"
+msgstr "Sensação {t}"
+
+msgid "First version"
+msgstr "Primeira versão"
+
+msgid "Fixed"
+msgstr "Corrigido"
+
+msgid "Flooding"
+msgstr "Inundação"
+
+msgid "Fog"
+msgstr "Nevoeiro"
+
+msgid "Forecast"
+msgstr "Previsão"
+
+msgid "Forecast update interval"
+msgstr "Intervalo de atualização da previsão"
+
+msgid ""
+"Forecasts are provided for information only. In dangerous situations, check "
+"your national weather service (Météo-France in France)."
+msgstr ""
+"As previsões são apenas informativas. Em situações de perigo, consulte o "
+"serviço meteorológico do seu país (Météo-France na França)."
+
+msgid "Français"
+msgstr "Français"
+
+msgid "Freezing drizzle"
+msgstr "Garoa congelante"
+
+msgid "Freezing fog"
+msgstr "Nevoeiro congelante"
+
+msgid "Freezing rain"
+msgstr "Chuva congelante"
+
+msgid "Fri"
+msgstr "sex"
+
+msgid "Friday"
+msgstr "Sexta-feira"
+
+msgid "Full"
+msgstr "Completa"
+
+msgid "General"
+msgstr "Geral"
+
+msgid ""
+"Geography: French region outlines from IGN Admin Express via france-geojson, "
+"API Découpage administratif (geo.api.gouv.fr): Licence Ouverte 2.0 / Etalab. "
+"World countries and cities: Natural Earth (public domain). Place search: "
+"GeoNames (CC BY 4.0)."
+msgstr ""
+"Geografia: contornos das regiões francesas do IGN Admin Express via france-"
+"geojson, API Découpage administratif (geo.api.gouv.fr): Licence Ouverte "
+"2.0 / Etalab. Países e cidades do mundo: Natural Earth (domínio público). "
+"Busca de lugares: GeoNames (CC BY 4.0)."
+
+msgid ""
+"German, Spanish, Italian and Portuguese, in addition to English and French."
+msgstr "Alemão, espanhol, italiano e português, além do inglês e do francês."
+
+msgid "Graphite"
+msgstr "Grafite"
+
+msgid "Gusts"
+msgstr "Rajadas"
+
+msgid "HOW TO READ THE APPLET"
+msgstr "COMO LER O APPLET"
+
+msgid "Heavy drizzle"
+msgstr "Garoa intensa"
+
+msgid "Heavy freezing drizzle"
+msgstr "Garoa congelante intensa"
+
+msgid "Heavy freezing rain"
+msgstr "Chuva congelante forte"
+
+msgid "Heavy rain"
+msgstr "Chuva forte"
+
+msgid "Heavy rainfall"
+msgstr "Chuvas fortes"
+
+msgid "Heavy snow"
+msgstr "Neve forte"
+
+msgid "Heavy snow showers"
+msgstr "Pancadas de neve fortes"
+
+msgid "Hover over a weather icon or the confidence bars to see what they mean."
+msgstr ""
+"Passe o mouse sobre um ícone do tempo ou as barras de confiança para ver o "
+"que significam."
+
+msgid ""
+"Hover over a weather icon or the confidence bars to see what they mean. In "
+"the full window, click the version number under the applet's name to read "
+"the release notes."
+msgstr ""
+"Passe o mouse sobre um ícone do tempo ou as barras de confiança para ver o "
+"que significam. Na janela completa, clique no número da versão, abaixo do "
+"nome do applet, para ler as notas da versão."
+
+msgid "Humidity"
+msgstr "Umidade"
+
+msgid "Improved"
+msgstr "Melhorado"
+
+msgid "Italiano"
+msgstr "Italiano"
+
+msgid "Jan"
+msgstr "jan"
+
+msgid "Jul"
+msgstr "jul"
+
+msgid "Jun"
+msgstr "jun"
+
+msgid "Keyboard shortcut to open the applet"
+msgstr "Atalho de teclado para abrir o applet"
+
+msgid "Keyboard shortcut, weather in words and monochrome icon in the panel."
+msgstr "Atalho de teclado, tempo em palavras e ícone monocromático no painel."
+
+msgid "Knots"
+msgstr "Nós"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Latest version"
+msgstr "Última versão"
+
+msgid "Latitude"
+msgstr "Latitude"
+
+msgid "Lavender"
+msgstr "Lavanda"
+
+msgid "Light drizzle"
+msgstr "Garoa leve"
+
+msgid "Light rain"
+msgstr "Chuva fraca"
+
+msgid "Light showers"
+msgstr "Pancadas fracas"
+
+msgid "Light snow"
+msgstr "Neve fraca"
+
+msgid "Loading the forecast for {place}…"
+msgstr "Carregando a previsão para {place}…"
+
+msgid "Loading…"
+msgstr "Carregando…"
+
+msgid "Longitude"
+msgstr "Longitude"
+
+msgid "Looking up the town…"
+msgstr "Procurando o município…"
+
+msgid "Map & places"
+msgstr "Mapa e lugares"
+
+msgid "Map and search"
+msgstr "Mapa e busca"
+
+msgid "Mar"
+msgstr "mar"
+
+msgid "May"
+msgstr "mai"
+
+msgid "Medium"
+msgstr "Média"
+
+msgid "Metric (mm, km)"
+msgstr "Métrico (mm, km)"
+
+msgid "Moderate rain"
+msgstr "Chuva moderada"
+
+msgid "Moderate snow"
+msgstr "Neve moderada"
+
+msgid "Mon"
+msgstr "seg"
+
+msgid "Monday"
+msgstr "Segunda-feira"
+
+msgid "Monochrome icon in the panel"
+msgstr "Ícone monocromático no painel"
+
+msgid "More reliable, everywhere"
+msgstr "Mais confiável, em qualquer lugar"
+
+msgid "Mostly clear"
+msgstr "Pouco nublado"
+
+msgid ""
+"Météo-France AROME / AROME-PI models (nowcasting) via Open-Meteo, completed "
+"outside France by ICON-D2 (DWD, Central Europe) and HRRR (NOAA, United "
+"States and southern Canada), in 15-minute steps over the coming hour (strip "
+"of 12 interpolated 5-minute cells). Each value is the total of the quarter "
+"hour, converted to an intensity (mm/h). Thresholds: light < 2.5 mm/h, "
+"moderate < 7.6 mm/h, heavy above. To limit false alarms, an isolated trace "
+"(0.1 mm in a single quarter hour) is ignored and, where AROME HD (1.3 km) is "
+"available, rain is only announced if it also predicts some within ±15 min; "
+"otherwise the summary says “drizzle / shower possible” and the cells of the "
+"strip stay pale. These are model forecasts, not a radar extrapolation like "
+"RainToday: less accurate in the very short term."
+msgstr ""
+"Modelos AROME / AROME-PI da Météo-France (previsão imediata) via Open-Meteo, "
+"completados fora da França pelo ICON-D2 (DWD, Europa Central) e pelo HRRR "
+"(NOAA, Estados Unidos e sul do Canadá), em passos de 15 minutos na próxima "
+"hora (faixa de 12 células interpoladas de 5 minutos). Cada valor é o total "
+"do quarto de hora, convertido em intensidade (mm/h). Limiares: fraca < 2,5 "
+"mm/h, moderada < 7,6 mm/h, forte acima. Para limitar os falsos alarmes, um "
+"traço isolado (0,1 mm em um único quarto de hora) é ignorado e, onde o AROME "
+"HD (1,3 km) está disponível, a chuva só é anunciada se ele também a prevê a "
+"±15 min; caso contrário, o resumo indica “garoa / pancada possível” e as "
+"células da faixa ficam claras. São previsões de modelo, não uma extrapolação "
+"de radar como o RainToday: menos precisas a curtíssimo prazo."
+
+msgid "N"
+msgstr "N"
+
+msgid "NE"
+msgstr "NE"
+
+msgid "NW"
+msgstr "NO"
+
+msgid "Near {place}"
+msgstr "Perto de {place}"
+
+msgid "New"
+msgstr "Novo"
+
+msgid "New name, Atlas Meteo, and new logo."
+msgstr "Novo nome, Atlas Meteo, e novo logotipo."
+
+msgid "Next 24 hours"
+msgstr "Próximas 24 horas"
+
+msgid "Next hour, in 5-minute steps"
+msgstr "Próxima hora, em passos de 5 minutos"
+
+msgid "Night"
+msgstr "Noite"
+
+msgid ""
+"No 15-minute model covers this place. This forecast exists for France and "
+"its neighbours, Central Europe, the United States and southern Canada. "
+"Hourly precipitation is still shown below."
+msgstr ""
+"Nenhum modelo de 15 minutos cobre este lugar. Esta previsão existe para a "
+"França e seus vizinhos, a Europa Central, os Estados Unidos e o sul do "
+"Canadá. A precipitação por hora continua sendo exibida abaixo."
+
+msgid ""
+"No API key or account: only the coordinates of the places shown and the text "
+"of your searches are sent to the data services."
+msgstr ""
+"Sem chave de API nem conta: apenas as coordenadas dos lugares exibidos e o "
+"texto das suas buscas são enviados aos serviços de dados."
+
+msgid ""
+"No favourites yet.\n"
+"Click ☆ next to the place name to add it."
+msgstr ""
+"Nenhum favorito ainda.\n"
+"Clique em ☆ ao lado do nome do lugar para adicioná-lo."
+
+msgid ""
+"No more umbrella in the panel when it is already raining: the weather icon "
+"shows it."
+msgstr ""
+"Sem guarda-chuva no painel quando já está chovendo: o ícone do tempo mostra "
+"isso."
+
+msgid "No rain expected in the next hour"
+msgstr "Sem chuva prevista na próxima hora"
+
+msgid "No results for “{q}”"
+msgstr "Nenhum resultado para “{q}”"
+
+msgid "Not available"
+msgstr "Não disponível"
+
+msgid "Notify for an orange or red warning"
+msgstr "Notificar em caso de alerta laranja ou vermelho"
+
+msgid "Notify when rain is coming within the hour"
+msgstr "Notificar quando a chuva chegar dentro de uma hora"
+
+msgid "Nov"
+msgstr "nov"
+
+msgid "Now"
+msgstr "Agora"
+
+msgid ""
+"Numerical models: Météo-France (AROME, ARPEGE), ECMWF (IFS and ENS "
+"ensemble), DWD (ICON), NOAA (GFS)."
+msgstr ""
+"Modelos numéricos: Météo-France (AROME, ARPEGE), ECMWF (IFS e conjunto ENS), "
+"DWD (ICON), NOAA (GFS)."
+
+msgid "Oct"
+msgstr "out"
+
+msgid "Official warnings"
+msgstr "Alertas oficiais"
+
+msgid "Official warnings and your units"
+msgstr "Alertas oficiais e suas unidades"
+
+msgid "Official warnings: loading…"
+msgstr "Alertas oficiais: carregando…"
+
+msgid "Official warnings: none in force"
+msgstr "Alertas oficiais: nenhum em vigor"
+
+msgid "Official warnings: not available for this country"
+msgstr "Alertas oficiais: não disponíveis para este país"
+
+msgid "Official warnings: not available, retrying in a moment"
+msgstr "Alertas oficiais: não disponíveis, nova tentativa em instantes"
+
+msgid "Official weather warnings in Europe and the United States."
+msgstr "Alertas meteorológicos oficiais na Europa e nos Estados Unidos."
+
+msgid "Official website ↗"
+msgstr "Site oficial ↗"
+
+msgid "On first launch, the country of the suggested city is now shown."
+msgstr "Na primeira execução, o país da cidade sugerida agora é exibido."
+
+msgid "Open on GitHub"
+msgstr "Abrir no GitHub"
+
+msgid ""
+"Open-Meteo Ensemble API, ECMWF IFS ENS model (0.25°): 51 scenarios computed "
+"from slightly different starting conditions, over 15 days. The more they "
+"agree, the more reliable the forecast."
+msgstr ""
+"API Ensemble do Open-Meteo, modelo ECMWF IFS ENS (0,25°): 51 cenários "
+"calculados com condições iniciais ligeiramente diferentes, em 15 dias. "
+"Quanto mais concordam, mais confiável é a previsão."
+
+msgid ""
+"Open-Meteo Forecast API, “best match” mode: it automatically combines the "
+"most accurate models for the place. In France: AROME (1.3 km grid, ~2 days) "
+"and ARPEGE from Météo-France for the short term, then ICON (DWD), IFS "
+"(ECMWF) and GFS (NOAA) beyond."
+msgstr ""
+"API Forecast do Open-Meteo, modo “melhor modelo”: combina automaticamente os "
+"modelos mais precisos para o lugar. Na França: AROME (malha de 1,3 km, ~2 "
+"dias) e ARPEGE da Météo-France a curto prazo, depois ICON (DWD), IFS (ECMWF) "
+"e GFS (NOAA)."
+
+msgid "Orange warning"
+msgstr "Alerta laranja"
+
+msgid ""
+"Outside France, the place under the click is named after the nearest city in "
+"a list bundled with the applet, without any online request."
+msgstr ""
+"Fora da França, o lugar sob o clique recebe o nome da cidade mais próxima em "
+"uma lista incluída no applet, sem nenhuma consulta on-line."
+
+msgid "Overcast"
+msgstr "Encoberto"
+
+msgid "Panel"
+msgstr "Painel"
+
+msgid "Panel and notifications"
+msgstr "Painel e notificações"
+
+msgid "Paper"
+msgstr "Papel"
+
+msgid "Partly cloudy"
+msgstr "Parcialmente nublado"
+
+msgid "Place"
+msgstr "Lugar"
+
+msgid "Place guessed from your time zone. Search for your city below."
+msgstr "Lugar estimado pelo seu fuso horário. Procure sua cidade abaixo."
+
+msgid "Places and favourites"
+msgstr "Lugares e favoritos"
+
+msgid "Português"
+msgstr "Português"
+
+msgid "Pressure"
+msgstr "Pressão"
+
+msgid "Previous versions"
+msgstr "Versões anteriores"
+
+msgid "Problems already reported"
+msgstr "Problemas já relatados"
+
+msgid "Rain and distances"
+msgstr "Chuva e distâncias"
+
+msgid "Rain in the next hour"
+msgstr "Chuva na próxima hora"
+
+msgid "Rain in the next hour update interval"
+msgstr "Intervalo de atualização da chuva na próxima hora"
+
+msgid "Rain in the next hour: not available"
+msgstr "Chuva na próxima hora: não disponível"
+
+msgid "Ready for Linux Mint 27 and Cinnamon 6.8."
+msgstr "Pronta para o Linux Mint 27 e o Cinnamon 6.8."
+
+msgid "Red warning"
+msgstr "Alerta vermelho"
+
+msgid "Release notes"
+msgstr "Notas da versão"
+
+msgid "Release notes: click the version number to see what has changed."
+msgstr "Notas da versão: clique no número da versão para ver o que mudou."
+
+msgid "Remove “{place}” from favourites"
+msgstr "Remover “{place}” dos favoritos"
+
+msgid "Report a problem"
+msgstr "Relatar um problema"
+
+msgid ""
+"Reports are public. Your places, favourites and searches are not included. "
+"Check that the problem has not already been reported."
+msgstr ""
+"Os relatos são públicos. Seus lugares, favoritos e buscas não são incluídos. "
+"Verifique se o problema já não foi relatado."
+
+msgid "S"
+msgstr "S"
+
+msgid "SE"
+msgstr "SE"
+
+msgid "SEARCH FOR A PLACE"
+msgstr "PROCURAR UM LUGAR"
+
+msgid "SW"
+msgstr "SO"
+
+msgid "Sat"
+msgstr "sáb"
+
+msgid "Saturday"
+msgstr "Sábado"
+
+msgid ""
+"Score = 55% agreement on temperatures (standard deviation of highs and lows "
+"between scenarios) + 45% agreement on rain (share of scenarios with 1 mm or "
+"more, 50/50 = uncertain). Scaled from 1 to 5."
+msgstr ""
+"Pontuação = 55% concordância nas temperaturas (desvio padrão das máximas e "
+"mínimas entre cenários) + 45% concordância na chuva (proporção de cenários "
+"com 1 mm ou mais, 50/50 = incerto). Escala de 1 a 5."
+
+msgid "Sea and coast"
+msgstr "Mar e litoral"
+
+msgid "Searching for “{q}”…"
+msgstr "Procurando “{q}”…"
+
+msgid "See the forecast"
+msgstr "Ver a previsão"
+
+msgid "Sep"
+msgstr "set"
+
+msgid "Service temporarily unreachable. Retrying automatically in a moment."
+msgstr ""
+"Serviço temporariamente inacessível. Nova tentativa automática em instantes."
+
+msgid ""
+"Several copies of the applet can now use different units, themes or "
+"languages."
+msgstr ""
+"Várias cópias do applet agora podem usar unidades, temas ou idiomas "
+"diferentes."
+
+msgid "Severe thunderstorms with hail"
+msgstr "Trovoadas fortes com granizo"
+
+msgid "Show official weather warnings (Europe, United States)"
+msgstr "Mostrar os alertas meteorológicos oficiais (Europa, Estados Unidos)"
+
+msgid "Show the temperature in the panel"
+msgstr "Mostrar a temperatura no painel"
+
+msgid "Show the weather in words in the panel (“Overcast”)"
+msgstr "Mostrar o tempo em palavras no painel (“Encoberto”)"
+
+msgid "Show the whole country"
+msgstr "Ver o país inteiro"
+
+msgid "Show upcoming rain in the panel (☂ 14:25)"
+msgstr "Mostrar a chegada da chuva no painel (☂ 14:25)"
+
+msgid "Showers"
+msgstr "Pancadas de chuva"
+
+msgid "Six languages"
+msgstr "Seis idiomas"
+
+msgid "Snow and ice"
+msgstr "Neve e gelo"
+
+msgid "Snow grains"
+msgstr "Grãos de neve"
+
+msgid "Snow showers"
+msgstr "Pancadas de neve"
+
+msgid "Source: {name}"
+msgstr "Fonte: {name}"
+
+msgid "Subtitle"
+msgstr "Subtítulo"
+
+msgid "Sun"
+msgstr "dom"
+
+msgid "Sunday"
+msgstr "Domingo"
+
+msgid "Sunrise"
+msgstr "Nascer do sol"
+
+msgid "Sunset"
+msgstr "Pôr do sol"
+
+msgid "Technical information included"
+msgstr "Informações técnicas incluídas"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgid ""
+"Temperature bar: position of the low and high relative to the whole 15 days, "
+"coloured by temperature; the white dot shows the current temperature."
+msgstr ""
+"Barra de temperaturas: posição da mínima e da máxima em relação aos 15 dias, "
+"colorida pela temperatura; o ponto branco mostra a temperatura atual."
+
+msgid "Texts no longer overlap when the page scrolls on a small screen."
+msgstr ""
+"Os textos não se sobrepõem mais quando a página rola em uma tela pequena."
+
+msgid ""
+"The Day and Night icons are computed from the hourly forecast, because the "
+"daily code provided by the source keeps the worst weather of the 24 hours, "
+"night included."
+msgstr ""
+"Os ícones Dia e Noite são calculados a partir da previsão por hora, pois o "
+"código diário da fonte guarda o pior tempo das 24 horas, noite incluída."
+
+msgid ""
+"The button below opens a pre-filled form on GitHub in your browser. The "
+"applet sends nothing itself: describe the problem, check the text, then "
+"submit it. A GitHub account is needed."
+msgstr ""
+"O botão abaixo abre no navegador um formulário já preenchido no GitHub. O "
+"applet não envia nada sozinho: descreva o problema, confira o texto e envie. "
+"É necessária uma conta no GitHub."
+
+msgid "The button on the map now shows the whole country, wherever you are."
+msgstr "O botão do mapa agora mostra o país inteiro, onde quer que você esteja."
+
+msgid "The globe moves straight to the chosen city and zooms in on it."
+msgstr "O globo vai direto à cidade escolhida e a amplia."
+
+msgid "The model returned no data for the coming hour."
+msgstr "O modelo não retornou dados para a próxima hora."
+
+msgid "The palette next to the slider changes the colour theme, on every page."
+msgstr ""
+"A paleta ao lado do controle deslizante muda o tema de cores, em todas as "
+"páginas."
+
+msgid ""
+"The small slider at the bottom right of the forecast sets the window size: "
+"compact, medium or full."
+msgstr ""
+"O pequeno controle deslizante no canto inferior direito da previsão define o "
+"tamanho da janela: compacta, média ou completa."
+
+msgid "The window at your size"
+msgstr "A janela do seu tamanho"
+
+msgid "The window closes properly when the applet is removed from the panel."
+msgstr "A janela fecha corretamente quando o applet é removido do painel."
+
+msgid "The world on a globe"
+msgstr "O mundo em um globo"
+
+msgid ""
+"This is a model forecast, not a radar animation: a very local shower can be "
+"off by a few kilometres or minutes. Where no model computes 15-minute steps, "
+"the applet shows “Not available”. Updated every {n} min."
+msgstr ""
+"É uma previsão de modelo, não uma animação de radar: uma pancada muito local "
+"pode se desviar alguns quilômetros ou minutos. Onde nenhum modelo calcula em "
+"passos de 15 minutos, o applet mostra “Não disponível”. Atualização a cada "
+"{n} min."
+
+msgid ""
+"Three window sizes: compact, medium and full, with the slider at the bottom "
+"right."
+msgstr ""
+"Três tamanhos de janela: compacta, média e completa, com o controle no canto "
+"inferior direito."
+
+msgid "Thu"
+msgstr "qui"
+
+msgid "Thunderstorms"
+msgstr "Trovoadas"
+
+msgid "Thunderstorms with hail"
+msgstr "Trovoadas com granizo"
+
+msgid "Thursday"
+msgstr "Quinta-feira"
+
+msgid "Time format"
+msgstr "Formato da hora"
+
+msgid ""
+"Tip: the easiest way is to choose the place from the applet's map or search."
+msgstr ""
+"Dica: o mais simples é escolher o lugar pelo mapa ou pela busca do applet."
+
+msgid "Today"
+msgstr "Hoje"
+
+msgid "Tomorrow"
+msgstr "Amanhã"
+
+msgid "Tooltips"
+msgstr "Dicas"
+
+msgid "Tue"
+msgstr "ter"
+
+msgid "Tuesday"
+msgstr "Terça-feira"
+
+msgid ""
+"Two icons: the day (sunrise → sunset) and, smaller, the following night "
+"(sunset → next sunrise). 💧 total precipitation expected over 24 h."
+msgstr ""
+"Dois ícones: o dia (nascer → pôr do sol) e, menor, a noite seguinte (pôr → "
+"nascer do sol). 💧 precipitação total prevista em 24 h."
+
+msgid "US (inches, miles)"
+msgstr "EUA (polegadas, milhas)"
+
+msgid "UV index"
+msgstr "Índice UV"
+
+msgid "Units and language"
+msgstr "Unidades e idioma"
+
+msgid "Updated at {time}"
+msgstr "Atualizado às {time}"
+
+msgid ""
+"Updated every {n} min (adjustable). If Open-Meteo does not respond, the "
+"applet shows the backup forecast from MET Norway (about 9 days), flagged at "
+"the bottom of the window, and keeps retrying on its own."
+msgstr ""
+"Atualização a cada {n} min (ajustável). Se o Open-Meteo não responder, o "
+"applet mostra a previsão de reserva da MET Norway (cerca de 9 dias), "
+"indicada na parte inferior da janela, e continua tentando sozinho."
+
+msgid "Updates"
+msgstr "Atualizações"
+
+msgid "Version {v} · Cinnamon applet"
+msgstr "Versão {v} · applet do Cinnamon"
+
+msgid "Violent showers"
+msgstr "Pancadas violentas"
+
+msgid "Visibility"
+msgstr "Visibilidade"
+
+msgid "W"
+msgstr "O"
+
+msgid "Waiting for data…"
+msgstr "Aguardando dados…"
+
+msgid "Warnings are turned off in the settings."
+msgstr "Os alertas estão desativados nas configurações."
+
+msgid ""
+"Warnings come from national weather services and may arrive late: in case of "
+"danger, follow the instructions of the authorities."
+msgstr ""
+"Os alertas vêm dos serviços meteorológicos nacionais e podem chegar com "
+"atraso: em caso de perigo, siga as instruções das autoridades."
+
+msgid ""
+"Warnings: EUMETNET – MeteoAlarm (CC BY 4.0), DWD via Bright Sky, National "
+"Weather Service."
+msgstr ""
+"Alertas: EUMETNET – MeteoAlarm (CC BY 4.0), DWD via Bright Sky, National "
+"Weather Service."
+
+msgid "Weather data: Open-Meteo.com, licensed under CC BY 4.0."
+msgstr "Dados meteorológicos: Open-Meteo.com, sob licença CC BY 4.0."
+
+msgid ""
+"Weather icons drawn specially for the applet (SVG). Interface and charts "
+"rendered with St and Cairo."
+msgstr ""
+"Ícones meteorológicos desenhados especialmente para o applet (SVG). "
+"Interface e gráficos gerados com St e Cairo."
+
+msgid "Weather not available"
+msgstr "Tempo não disponível"
+
+msgid "Wed"
+msgstr "qua"
+
+msgid "Wednesday"
+msgstr "Quarta-feira"
+
+msgid "Wildfire"
+msgstr "Incêndios florestais"
+
+msgid "Wind"
+msgstr "Vento"
+
+msgid ""
+"Wind: the arrow shows where the wind is going (↗ = south-westerly wind). "
+"Orange ▲: gusts of {speed} or more."
+msgstr ""
+"Vento: a seta mostra para onde o vento vai (↗ = vento de sudoeste). ▲ "
+"laranja: rajadas de {speed} ou mais."
+
+msgid "Window size"
+msgstr "Tamanho da janela"
+
+msgid ""
+"Worldwide 15-day forecast, rain in the next hour, official weather warnings, "
+"animated globe and clickable maps of every country. No API key needed."
+msgstr ""
+"Previsão mundial para 15 dias, chuva na próxima hora, avisos oficiais, globo "
+"animado e mapas clicáveis de todos os países. Sem chave de API."
+
+msgid "Yellow warning"
+msgstr "Alerta amarelo"
+
+msgid "drizzle possible around {time}"
+msgstr "garoa possível por volta das {time}"
+
+msgid "fair"
+msgstr "média"
+
+msgid "from {time}"
+msgstr "a partir de {time}"
+
+msgid "good"
+msgstr "boa"
+
+msgid "hPa"
+msgstr "hPa"
+
+msgid "heavy"
+msgstr "forte"
+
+msgid "hour by hour"
+msgstr "hora a hora"
+
+msgid "inHg"
+msgstr "inHg"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "light"
+msgstr "fraca"
+
+msgid "low"
+msgstr "baixa"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "min"
+msgstr "min"
+
+msgid "mmHg"
+msgstr "mmHg"
+
+msgid "moderate"
+msgstr "moderada"
+
+msgid "mph"
+msgstr "mph"
+
+msgid "n/a"
+msgstr "n/d"
+
+msgid "ongoing"
+msgstr "em curso"
+
+msgid "ongoing, until {time}"
+msgstr "em curso, até {time}"
+
+msgid "shower possible around {time}"
+msgstr "pancada possível por volta das {time}"
+
+msgid "tomorrow"
+msgstr "amanhã"
+
+msgid "very good"
+msgstr "muito boa"
+
+msgid "very low"
+msgstr "muito baixa"
+
+msgid "{rain} for the whole hour"
+msgstr "{rain} durante toda a hora"
+
+msgid "{rain} from {time}"
+msgstr "{rain} a partir das {time}"
+
+msgid "{rain}, ending around {time}"
+msgstr "{rain}, até por volta das {time}"
+
+msgid "°"
+msgstr "°"
+
+msgid ""
+"“Map & places”: click anywhere on the map, on a city, or search: the globe "
+"flies to the chosen place, then “See the forecast” shows its detailed "
+"weather. Click the globe to skip the animation. ☆ next to the name adds the "
+"place to your favourites; “Favourites” lists them with their weather, ✕ "
+"removes one."
+msgstr ""
+"“Mapa e lugares”: clique em qualquer ponto do mapa, em uma cidade, ou faça "
+"uma busca: o globo voa até o lugar escolhido e “Ver a previsão” mostra o "
+"tempo detalhado. Clique no globo para pular a animação. ☆ ao lado do nome "
+"adiciona o lugar aos favoritos; “Favoritos” os mostra com o tempo atual, ✕ "
+"remove um."
+
+msgid ""
+"“Report a problem” page: it prepares a report for GitHub, without your "
+"places or searches."
+msgstr ""
+"Página “Relatar um problema”: prepara um relato para o GitHub, sem seus "
+"lugares nem suas buscas."
+
+msgid ""
+"▮▮▮▮▮ confidence index (green = reliable, orange/red = uncertain, grey = not "
+"available)."
+msgstr ""
+"▮▮▮▮▮ índice de confiança (verde = confiável, laranja/vermelho = incerto, "
+"cinza = não disponível)."
+
+#~ msgid "Map of France"
+#~ msgstr "Mapa da França"
+
+#~ msgid "FAVOURITES"
+#~ msgstr "FAVORITOS"
+
+#~ msgid "No favourites yet. Click ☆ next to the name to add the place shown."
+#~ msgstr ""
+#~ "Nenhum favorito ainda. Clique em ☆ ao lado do nome para adicionar o lugar "
+#~ "exibido."

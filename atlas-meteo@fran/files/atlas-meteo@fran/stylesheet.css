@@ -1,0 +1,447 @@
+/* ---------- Atlas Meteo: dark "glass" theme, independent of the desktop theme ---------- */
+
+.m15-root {
+    background-gradient-direction: vertical;
+    background-gradient-start: #1c2d48;
+    background-gradient-end: #0e1626;
+    border-radius: 14px;
+    padding: 14px 16px 12px 16px;
+    color: #e8eef7;
+    font-size: 13px;
+    spacing: 12px;
+}
+
+/* ----- Header ----- */
+.m15-header { spacing: 10px; }
+.m15-brand { padding-right: 14px; margin-right: 4px; border-right: 1px solid rgba(255,255,255,0.15); }
+.m15-brand-name { font-size: 14px; font-weight: bold; color: #4fc3f7; padding-top: 4px; }
+.m15-brand-version { font-size: 11px; color: #7f93ae; }
+.m15-loc-icon { color: #ff6b6b; icon-size: 22px; padding-top: 3px; }
+.m15-loc-name { font-size: 20px; font-weight: bold; color: #ffffff; }
+.m15-loc-sub { font-size: 11.5px; color: #8fa3bf; }
+
+.m15-hbtn {
+    border-radius: 9px;
+    padding: 6px 10px;
+    background-color: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #dbe6f5;
+    spacing: 6px;
+}
+.m15-hbtn:hover { background-color: rgba(255,255,255,0.14); }
+.m15-hbtn:active, .m15-hbtn:checked { background-color: rgba(79,195,247,0.30); border-color: rgba(79,195,247,0.6); }
+.m15-hbtn-icon { icon-size: 16px; }
+.m15-hbtn-label { font-size: 12px; font-weight: bold; }
+.m15-star-btn { border-radius: 8px; padding: 3px 5px; color: #8fa3bf; }
+.m15-star-btn:hover { background-color: rgba(255,213,79,0.18); color: #ffd54f; }
+.m15-star-icon { icon-size: 18px; }
+.m15-star-on { color: #ffd54f; }
+
+/* ----- Cards ----- */
+.m15-columns { spacing: 14px; }
+.m15-col { spacing: 12px; }
+.m15-card {
+    background-color: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 12px 14px;
+    spacing: 8px;
+}
+.m15-card-title {
+    font-size: 11px;
+    font-weight: bold;
+    color: #8fa3bf;
+}
+.m15-card-title-accent { color: #4fc3f7; }
+
+/* ----- Official warnings ----- */
+.m15-alert-banner { background-color: rgba(255,255,255,0.07); border: 1px solid; border-radius: 10px; padding: 7px 12px; }
+.m15-alert-banner:hover { background-color: rgba(255,255,255,0.13); }
+.m15-alert-chip { border-radius: 8px; }
+.m15-alert-title { font-size: 14px; font-weight: bold; color: #ffffff; }
+.m15-alert-when { font-size: 12px; color: #c3d0e2; }
+.m15-alert-more { font-size: 12px; color: #4fc3f7; }
+
+/* ----- Current conditions ----- */
+.m15-now { spacing: 14px; }
+.m15-now-temp { font-size: 50px; font-weight: 300; color: #ffffff; }
+.m15-now-desc { font-size: 15px; font-weight: bold; color: #ffffff; }
+.m15-now-feel { font-size: 12px; color: #9fb2cc; }
+.m15-details { spacing: 6px; }
+.m15-detail-row { spacing: 10px; }
+.m15-detail { spacing: 0; width: 96px; }
+.m15-detail-k { font-size: 10.5px; color: #7f93ae; }
+.m15-detail-v { font-size: 13px; font-weight: bold; color: #e8eef7; }
+
+/* ----- Rain in the next hour ----- */
+.m15-rain-summary { font-size: 14px; font-weight: bold; color: #ffffff; }
+.m15-rain-dry { color: #9be7a8; }
+.m15-rain-wet { color: #6fd0ff; }
+.m15-rain-none { color: #9fb2cc; }
+.m15-rain-note { font-size: 12px; color: #8fa3bf; }
+.m15-rain-source { font-size: 10px; color: #6c7f99; }
+
+/* ----- Hour by hour ----- */
+.m15-hour-col { width: 37px; spacing: 2px; }
+.m15-hour-time { font-size: 11px; color: #9fb2cc; text-align: center; }
+.m15-hour-now { color: #4fc3f7; font-weight: bold; }
+.m15-hour-icon { icon-size: 26px; }
+
+/* ----- 15 days ----- */
+.m15-days { spacing: 1px; }
+.m15-day-btn {
+    border-radius: 8px;
+    padding: 3px 8px;
+}
+.m15-day-btn:hover { background-color: rgba(255,255,255,0.08); }
+.m15-day-selected { background-color: rgba(79,195,247,0.18); }
+.m15-day-selected:hover { background-color: rgba(79,195,247,0.26); }
+.m15-day-row { spacing: 8px; }
+.m15-day-name { width: 92px; font-weight: bold; color: #e8eef7; }
+.m15-day-date { font-weight: normal; color: #7f93ae; font-size: 11px; }
+.m15-day-weekend { color: #ffcf7a; }
+.m15-day-icon { icon-size: 28px; }
+.m15-day-precip { width: 68px; font-size: 11.5px; color: #6fd0ff; }
+.m15-day-precip-none { color: #4d5e77; }
+.m15-day-min { width: 30px; text-align: right; color: #8fb4e0; font-size: 13px; }
+.m15-day-max { width: 30px; color: #ffffff; font-weight: bold; font-size: 13px; }
+.m15-day-wind { width: 62px; font-size: 11.5px; color: #9fb2cc; }
+.m15-day-wind-strong { color: #ffb74d; font-weight: bold; }
+.m15-legend { font-size: 10.5px; color: #6c7f99; }
+
+/* ----- Map / places ----- */
+.m15-map-frame {
+    background-color: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+}
+.m15-badge {
+    background-color: rgba(9,16,30,0.82);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 9px;
+    padding: 1px 4px 2px 2px;
+    spacing: 1px;
+}
+.m15-badge-active { border: 2px solid #ff6b6b; background-color: rgba(120,30,40,0.85); }
+.m15-badge:hover { background-color: rgba(79,195,247,0.55); border-color: #4fc3f7; }
+.m15-badge-icon { icon-size: 20px; }
+.m15-badge-temp { font-size: 12px; font-weight: bold; color: #ffffff; }
+.m15-badge-name { font-size: 9px; color: #b9c8dd; text-align: center; }
+.m15-map-hint { font-size: 11px; color: #8fa3bf; }
+
+.m15-view-btn {
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: rgba(9,16,30,0.82);
+    border: 1px solid rgba(255,255,255,0.22);
+}
+.m15-view-btn:hover { background-color: rgba(79,195,247,0.55); border-color: #4fc3f7; }
+
+.m15-place {
+    spacing: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.m15-place-icon { icon-size: 38px; }
+.m15-place-name { font-size: 14px; font-weight: bold; color: #ffffff; }
+.m15-place-temp { font-size: 24px; font-weight: bold; color: #ffffff; }
+.m15-place-hint { font-size: 11.5px; color: #ffd54f; }
+.m15-place-btn {
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: rgba(79,195,247,0.28);
+    border: 1px solid rgba(79,195,247,0.5);
+}
+.m15-place-btn:hover { background-color: rgba(79,195,247,0.5); }
+
+.m15-side { spacing: 10px; width: 330px; }
+.m15-entry {
+    border-radius: 9px;
+    padding: 7px 10px;
+    background-color: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #ffffff;
+    caret-color: #4fc3f7;
+    selected-color: #0e1626;
+    selection-background-color: #4fc3f7;
+    font-size: 13px;
+}
+.m15-entry:focus { border-color: #4fc3f7; }
+.m15-entry StLabel.hint-text { color: #6c7f99; }
+.m15-list { spacing: 2px; }
+.m15-item {
+    border-radius: 8px;
+    padding: 6px 10px;
+    spacing: 8px;
+}
+.m15-item:hover { background-color: rgba(255,255,255,0.09); }
+.m15-item-icon { icon-size: 16px; color: #8fa3bf; }
+.m15-item-star { icon-size: 16px; color: #ffd54f; }
+.m15-item-name { font-weight: bold; color: #ffffff; }
+.m15-item-sub { font-size: 11px; color: #7f93ae; }
+.m15-empty { font-size: 11.5px; color: #6c7f99; padding: 4px 10px; }
+
+/* ----- Miscellaneous ----- */
+.m15-strip-day { font-size: 11px; color: #c3d0e2; }
+.m15-strip-max { font-size: 13px; font-weight: bold; color: #ffffff; }
+.m15-strip-min { font-size: 11.5px; color: #8fa3bf; }
+.m15-strip-rain { font-size: 11px; color: #5db8f0; }
+.m15-footer { font-size: 10px; color: #5d708a; }
+.m15-message { font-size: 14px; color: #9fb2cc; padding: 40px; text-align: center; }
+.m15-error { color: #ff8a8a; }
+
+/* ----- Quick favourites selector ----- */
+.m15-hbtn-on { background-color: rgba(255,213,79,0.20); border-color: rgba(255,213,79,0.55); }
+.m15-favpanel {
+    background-color: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,213,79,0.25);
+    border-radius: 12px;
+    padding: 10px 12px;
+    spacing: 8px;
+}
+.m15-chip {
+    background-color: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 10px;
+    padding: 0 2px 0 0;
+}
+.m15-chip-active { border-color: #ff6b6b; background-color: rgba(255,107,107,0.14); }
+.m15-chip-main { border-radius: 10px; padding: 5px 8px; }
+.m15-chip-main:hover { background-color: rgba(79,195,247,0.22); }
+.m15-chip-icon { icon-size: 26px; }
+.m15-chip-name { font-weight: bold; color: #ffffff; font-size: 12.5px; }
+.m15-chip-sub { font-size: 10px; color: #7f93ae; }
+.m15-chip-temp { font-size: 15px; font-weight: bold; color: #ffffff; padding-left: 4px; }
+.m15-chip-del { border-radius: 6px; padding: 2px 6px; color: #7f93ae; font-size: 11px; }
+.m15-chip-del:hover { background-color: rgba(255,107,107,0.28); color: #ff8a8a; }
+
+/* ----- Confidence index ----- */
+.m15-conf-badge { font-size: 11.5px; font-weight: bold; }
+.m15-conf-detail { font-size: 11px; color: #9fb2cc; }
+
+/* ----- Discreet menu, about, documentation ----- */
+.m15-more-btn { border-radius: 9px; padding: 7px 5px; color: #6c7f99; }
+.m15-more-btn:hover { background-color: rgba(255,255,255,0.08); color: #dbe6f5; }
+.m15-more-on { background-color: rgba(255,255,255,0.10); color: #dbe6f5; }
+.m15-more-icon { icon-size: 16px; }
+.m15-moremenu {
+    background-color: #17243a;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 5px;
+    spacing: 1px;
+    min-width: 250px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+.m15-moremenu-item { border-radius: 7px; padding: 7px 10px; }
+.m15-moremenu-item:hover { background-color: rgba(79,195,247,0.20); }
+.m15-moremenu-icon { icon-size: 16px; color: #8fa3bf; }
+.m15-moremenu-label { color: #e8eef7; font-size: 12.5px; }
+
+.m15-doc-text { font-size: 12px; color: #c3d0e2; }
+.m15-about-title { font-size: 26px; font-weight: bold; color: #ffffff; }
+.m15-about-version { font-size: 12px; color: #8fa3bf; }
+.m15-news-btn { border-radius: 5px; color: #4fc3f7; }
+.m15-news-btn:hover { background-color: rgba(79,195,247,0.22); }
+.m15-link-label { font-size: 12px; font-weight: bold; color: #4fc3f7; }
+.m15-news-hero {
+    background-gradient-direction: horizontal;
+    background-gradient-start: rgba(79,195,247,0.20);
+    background-gradient-end: rgba(255,183,77,0.14);
+    border: 1px solid rgba(79,195,247,0.35);
+    border-radius: 14px;
+    padding: 18px 22px;
+    spacing: 16px;
+}
+.m15-news-title { font-size: 22px; font-weight: bold; color: #ffffff; }
+.m15-news-badge { font-size: 9.5px; font-weight: bold; color: #1b2536; background-color: #ffb74d; border-radius: 8px; padding: 2px 8px; }
+.m15-news-date { font-size: 11.5px; color: #8fa3bf; }
+.m15-news-version { font-size: 17px; font-weight: bold; color: #ffffff; }
+.m15-news-sub { font-size: 14px; font-weight: bold; color: #e8eef7; }
+.m15-news-text { font-size: 12.5px; color: #c3d0e2; }
+.m15-news-tag { font-size: 9px; font-weight: bold; border-radius: 6px; padding: 2px 0; width: 84px; text-align: center; }
+.m15-news-new { color: #7fe0a0; background-color: rgba(76,208,125,0.18); }
+.m15-news-improved { color: #7fd3fa; background-color: rgba(79,195,247,0.18); }
+.m15-news-fixed { color: #ffc27a; background-color: rgba(255,167,64,0.18); }
+.m15-news-sep { height: 1px; background-color: rgba(255,255,255,0.08); }
+.m15-about-author { font-size: 13px; font-weight: bold; color: #ffb74d; padding-top: 4px; }
+.m15-about-desc { font-size: 13px; }
+.m15-report-text { font-family: monospace; font-size: 11px; color: #c3d0e2; }
+.m15-link { color: #4fc3f7; font-size: 12px; padding: 2px 0; }
+.m15-link:hover { color: #9be0ff; text-decoration: underline; }
+
+/* ----- Loading indicators ----- */
+.m15-searching { spacing: 10px; padding: 8px 10px; }
+.m15-searching-label { font-size: 12px; color: #9fb2cc; font-style: italic; }
+.m15-map-spinner { background-color: rgba(9,16,30,0.75); border-radius: 21px; padding: 6px; border: 1px solid rgba(79,195,247,0.6); }
+
+/* ----- Favourites drop-down menu ----- */
+.m15-favmenu { min-width: 300px; spacing: 2px; }
+.m15-favmenu-row { border-radius: 8px; spacing: 2px; padding-right: 4px; }
+.m15-favmenu-active { background-color: rgba(255,107,107,0.14); }
+.m15-favmenu-item { border-radius: 8px; padding: 5px 8px; }
+.m15-favmenu-item:hover { background-color: rgba(79,195,247,0.20); }
+.m15-favmenu-sep { height: 1px; background-color: rgba(255,255,255,0.10); margin: 4px 6px; }
+
+/* ----- Day / night icons of the 15-day forecast ----- */
+.m15-night-icon { icon-size: 20px; width: 22px; }
+.m15-day-hdr { padding: 0 8px; }
+.m15-day-hdr-day, .m15-day-hdr-night { font-size: 9.5px; color: #7f93ae; text-align: center; }
+.m15-day-hdr-day { width: 26px; }
+.m15-day-hdr-night { width: 26px; }
+
+/* ----- Tooltips ----- */
+.m15-tip {
+    background-color: rgba(12,17,27,0.95);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 11px;
+    color: #e8eef7;
+}
+
+/* ----- Theme selector ----- */
+.m15-theme-btn { border-radius: 8px; padding: 2px 4px; color: #6c7f99; }
+.m15-theme-btn:hover { background-color: rgba(255,183,41,0.28); color: #dbe6f5; }
+.m15-theme-icon { icon-size: 19px; }
+.m15-thememenu { min-width: 170px; }
+.m15-theme-check { icon-size: 14px; color: #8fa3bf; }
+
+/* ---------- Colour themes (themes.js): "Night" is the one defined by the rules above ---------- */
+
+.m15-t-graphite .m15-root { background-gradient-start: #2f3237; background-gradient-end: #1a1c1f; }
+.m15-t-graphite .m15-moremenu { background-color: #2a2d32; }
+.m15-t-graphite .m15-loc-sub, .m15-t-graphite .m15-card-title, .m15-t-graphite .m15-now-feel, .m15-t-graphite .m15-detail-k, .m15-t-graphite .m15-rain-note, .m15-t-graphite .m15-rain-none, .m15-t-graphite .m15-rain-source, .m15-t-graphite .m15-hour-time, .m15-t-graphite .m15-day-date, .m15-t-graphite .m15-day-wind, .m15-t-graphite .m15-day-min, .m15-t-graphite .m15-legend, .m15-t-graphite .m15-map-hint, .m15-t-graphite .m15-item-sub, .m15-t-graphite .m15-item-icon, .m15-t-graphite .m15-empty, .m15-t-graphite .m15-strip-min, .m15-t-graphite .m15-footer, .m15-t-graphite .m15-message, .m15-t-graphite .m15-chip-sub, .m15-t-graphite .m15-chip-del, .m15-t-graphite .m15-conf-detail, .m15-t-graphite .m15-more-btn, .m15-t-graphite .m15-moremenu-icon, .m15-t-graphite .m15-brand-version, .m15-t-graphite .m15-star-btn, .m15-t-graphite .m15-day-hdr-day, .m15-t-graphite .m15-day-hdr-night, .m15-t-graphite .m15-about-version, .m15-t-graphite .m15-news-date, .m15-t-graphite .m15-searching-label, .m15-t-graphite .m15-day-precip-none, .m15-t-graphite .m15-theme-btn, .m15-t-graphite .m15-theme-check { color: #a4a9b1; }
+.m15-t-graphite .m15-brand-name, .m15-t-graphite .m15-card-title-accent, .m15-t-graphite .m15-alert-more, .m15-t-graphite .m15-hour-now, .m15-t-graphite .m15-news-btn, .m15-t-graphite .m15-link-label, .m15-t-graphite .m15-link { color: #8ab4f8; }
+.m15-t-graphite .m15-day-selected { background-color: rgba(138,180,248,0.18); }
+.m15-t-graphite .m15-day-selected:hover, .m15-t-graphite .m15-moremenu-item:hover, .m15-t-graphite .m15-favmenu-item:hover, .m15-t-graphite .m15-news-btn:hover { background-color: rgba(138,180,248,0.24); }
+.m15-t-graphite .m15-hbtn:active, .m15-t-graphite .m15-place-btn { background-color: rgba(138,180,248,0.28); border-color: rgba(138,180,248,0.5); }
+.m15-t-graphite .m15-place-btn:hover { background-color: rgba(138,180,248,0.45); }
+.m15-t-graphite .m15-entry { caret-color: #8ab4f8; selection-background-color: #8ab4f8; }
+.m15-t-graphite .m15-entry:focus { border-color: #8ab4f8; }
+.m15-t-graphite .m15-news-hero { background-gradient-start: rgba(138,180,248,0.2); border-color: rgba(138,180,248,0.35); }
+.m15-t-graphite .m15-more-btn:hover, .m15-t-graphite .m15-more-on, .m15-t-graphite .m15-theme-btn:hover { color: #eceff4; }
+
+.m15-t-black .m15-root { background-gradient-start: #0e0e10; background-gradient-end: #000000; }
+.m15-t-black .m15-moremenu { background-color: #18181b; }
+.m15-t-black .m15-loc-sub, .m15-t-black .m15-card-title, .m15-t-black .m15-now-feel, .m15-t-black .m15-detail-k, .m15-t-black .m15-rain-note, .m15-t-black .m15-rain-none, .m15-t-black .m15-rain-source, .m15-t-black .m15-hour-time, .m15-t-black .m15-day-date, .m15-t-black .m15-day-wind, .m15-t-black .m15-day-min, .m15-t-black .m15-legend, .m15-t-black .m15-map-hint, .m15-t-black .m15-item-sub, .m15-t-black .m15-item-icon, .m15-t-black .m15-empty, .m15-t-black .m15-strip-min, .m15-t-black .m15-footer, .m15-t-black .m15-message, .m15-t-black .m15-chip-sub, .m15-t-black .m15-chip-del, .m15-t-black .m15-conf-detail, .m15-t-black .m15-more-btn, .m15-t-black .m15-moremenu-icon, .m15-t-black .m15-brand-version, .m15-t-black .m15-star-btn, .m15-t-black .m15-day-hdr-day, .m15-t-black .m15-day-hdr-night, .m15-t-black .m15-about-version, .m15-t-black .m15-news-date, .m15-t-black .m15-searching-label, .m15-t-black .m15-day-precip-none, .m15-t-black .m15-theme-btn, .m15-t-black .m15-theme-check { color: #96969e; }
+.m15-t-black .m15-brand-name, .m15-t-black .m15-card-title-accent, .m15-t-black .m15-alert-more, .m15-t-black .m15-hour-now, .m15-t-black .m15-news-btn, .m15-t-black .m15-link-label, .m15-t-black .m15-link { color: #d6d6da; }
+.m15-t-black .m15-day-selected { background-color: rgba(214,214,218,0.18); }
+.m15-t-black .m15-day-selected:hover, .m15-t-black .m15-moremenu-item:hover, .m15-t-black .m15-favmenu-item:hover, .m15-t-black .m15-news-btn:hover { background-color: rgba(214,214,218,0.24); }
+.m15-t-black .m15-hbtn:active, .m15-t-black .m15-place-btn { background-color: rgba(214,214,218,0.28); border-color: rgba(214,214,218,0.5); }
+.m15-t-black .m15-place-btn:hover { background-color: rgba(214,214,218,0.45); }
+.m15-t-black .m15-entry { caret-color: #d6d6da; selection-background-color: #d6d6da; }
+.m15-t-black .m15-entry:focus { border-color: #d6d6da; }
+.m15-t-black .m15-news-hero { background-gradient-start: rgba(214,214,218,0.2); border-color: rgba(214,214,218,0.35); }
+.m15-t-black .m15-more-btn:hover, .m15-t-black .m15-more-on, .m15-t-black .m15-theme-btn:hover { color: #eceff4; }
+
+.m15-t-aurora .m15-root { background-gradient-start: #143c3c; background-gradient-end: #0a1b20; }
+.m15-t-aurora .m15-moremenu { background-color: #122f31; }
+.m15-t-aurora .m15-loc-sub, .m15-t-aurora .m15-card-title, .m15-t-aurora .m15-now-feel, .m15-t-aurora .m15-detail-k, .m15-t-aurora .m15-rain-note, .m15-t-aurora .m15-rain-none, .m15-t-aurora .m15-rain-source, .m15-t-aurora .m15-hour-time, .m15-t-aurora .m15-day-date, .m15-t-aurora .m15-day-wind, .m15-t-aurora .m15-day-min, .m15-t-aurora .m15-legend, .m15-t-aurora .m15-map-hint, .m15-t-aurora .m15-item-sub, .m15-t-aurora .m15-item-icon, .m15-t-aurora .m15-empty, .m15-t-aurora .m15-strip-min, .m15-t-aurora .m15-footer, .m15-t-aurora .m15-message, .m15-t-aurora .m15-chip-sub, .m15-t-aurora .m15-chip-del, .m15-t-aurora .m15-conf-detail, .m15-t-aurora .m15-more-btn, .m15-t-aurora .m15-moremenu-icon, .m15-t-aurora .m15-brand-version, .m15-t-aurora .m15-star-btn, .m15-t-aurora .m15-day-hdr-day, .m15-t-aurora .m15-day-hdr-night, .m15-t-aurora .m15-about-version, .m15-t-aurora .m15-news-date, .m15-t-aurora .m15-searching-label, .m15-t-aurora .m15-day-precip-none, .m15-t-aurora .m15-theme-btn, .m15-t-aurora .m15-theme-check { color: #8fb0ae; }
+.m15-t-aurora .m15-brand-name, .m15-t-aurora .m15-card-title-accent, .m15-t-aurora .m15-alert-more, .m15-t-aurora .m15-hour-now, .m15-t-aurora .m15-news-btn, .m15-t-aurora .m15-link-label, .m15-t-aurora .m15-link { color: #56d6b0; }
+.m15-t-aurora .m15-day-selected { background-color: rgba(86,214,176,0.18); }
+.m15-t-aurora .m15-day-selected:hover, .m15-t-aurora .m15-moremenu-item:hover, .m15-t-aurora .m15-favmenu-item:hover, .m15-t-aurora .m15-news-btn:hover { background-color: rgba(86,214,176,0.24); }
+.m15-t-aurora .m15-hbtn:active, .m15-t-aurora .m15-place-btn { background-color: rgba(86,214,176,0.28); border-color: rgba(86,214,176,0.5); }
+.m15-t-aurora .m15-place-btn:hover { background-color: rgba(86,214,176,0.45); }
+.m15-t-aurora .m15-entry { caret-color: #56d6b0; selection-background-color: #56d6b0; }
+.m15-t-aurora .m15-entry:focus { border-color: #56d6b0; }
+.m15-t-aurora .m15-news-hero { background-gradient-start: rgba(86,214,176,0.2); border-color: rgba(86,214,176,0.35); }
+.m15-t-aurora .m15-more-btn:hover, .m15-t-aurora .m15-more-on, .m15-t-aurora .m15-theme-btn:hover { color: #eceff4; }
+
+.m15-t-dusk .m15-root { background-gradient-start: #47303f; background-gradient-end: #1d141f; }
+.m15-t-dusk .m15-moremenu { background-color: #38263a; }
+.m15-t-dusk .m15-loc-sub, .m15-t-dusk .m15-card-title, .m15-t-dusk .m15-now-feel, .m15-t-dusk .m15-detail-k, .m15-t-dusk .m15-rain-note, .m15-t-dusk .m15-rain-none, .m15-t-dusk .m15-rain-source, .m15-t-dusk .m15-hour-time, .m15-t-dusk .m15-day-date, .m15-t-dusk .m15-day-wind, .m15-t-dusk .m15-day-min, .m15-t-dusk .m15-legend, .m15-t-dusk .m15-map-hint, .m15-t-dusk .m15-item-sub, .m15-t-dusk .m15-item-icon, .m15-t-dusk .m15-empty, .m15-t-dusk .m15-strip-min, .m15-t-dusk .m15-footer, .m15-t-dusk .m15-message, .m15-t-dusk .m15-chip-sub, .m15-t-dusk .m15-chip-del, .m15-t-dusk .m15-conf-detail, .m15-t-dusk .m15-more-btn, .m15-t-dusk .m15-moremenu-icon, .m15-t-dusk .m15-brand-version, .m15-t-dusk .m15-star-btn, .m15-t-dusk .m15-day-hdr-day, .m15-t-dusk .m15-day-hdr-night, .m15-t-dusk .m15-about-version, .m15-t-dusk .m15-news-date, .m15-t-dusk .m15-searching-label, .m15-t-dusk .m15-day-precip-none, .m15-t-dusk .m15-theme-btn, .m15-t-dusk .m15-theme-check { color: #b7a1ad; }
+.m15-t-dusk .m15-brand-name, .m15-t-dusk .m15-card-title-accent, .m15-t-dusk .m15-alert-more, .m15-t-dusk .m15-hour-now, .m15-t-dusk .m15-news-btn, .m15-t-dusk .m15-link-label, .m15-t-dusk .m15-link { color: #f2a27a; }
+.m15-t-dusk .m15-day-selected { background-color: rgba(242,162,122,0.18); }
+.m15-t-dusk .m15-day-selected:hover, .m15-t-dusk .m15-moremenu-item:hover, .m15-t-dusk .m15-favmenu-item:hover, .m15-t-dusk .m15-news-btn:hover { background-color: rgba(242,162,122,0.24); }
+.m15-t-dusk .m15-hbtn:active, .m15-t-dusk .m15-place-btn { background-color: rgba(242,162,122,0.28); border-color: rgba(242,162,122,0.5); }
+.m15-t-dusk .m15-place-btn:hover { background-color: rgba(242,162,122,0.45); }
+.m15-t-dusk .m15-entry { caret-color: #f2a27a; selection-background-color: #f2a27a; }
+.m15-t-dusk .m15-entry:focus { border-color: #f2a27a; }
+.m15-t-dusk .m15-news-hero { background-gradient-start: rgba(242,162,122,0.2); border-color: rgba(242,162,122,0.35); }
+.m15-t-dusk .m15-more-btn:hover, .m15-t-dusk .m15-more-on, .m15-t-dusk .m15-theme-btn:hover { color: #eceff4; }
+
+.m15-t-lavender .m15-root { background-gradient-start: #312d50; background-gradient-end: #15132a; }
+.m15-t-lavender .m15-moremenu { background-color: #272343; }
+.m15-t-lavender .m15-loc-sub, .m15-t-lavender .m15-card-title, .m15-t-lavender .m15-now-feel, .m15-t-lavender .m15-detail-k, .m15-t-lavender .m15-rain-note, .m15-t-lavender .m15-rain-none, .m15-t-lavender .m15-rain-source, .m15-t-lavender .m15-hour-time, .m15-t-lavender .m15-day-date, .m15-t-lavender .m15-day-wind, .m15-t-lavender .m15-day-min, .m15-t-lavender .m15-legend, .m15-t-lavender .m15-map-hint, .m15-t-lavender .m15-item-sub, .m15-t-lavender .m15-item-icon, .m15-t-lavender .m15-empty, .m15-t-lavender .m15-strip-min, .m15-t-lavender .m15-footer, .m15-t-lavender .m15-message, .m15-t-lavender .m15-chip-sub, .m15-t-lavender .m15-chip-del, .m15-t-lavender .m15-conf-detail, .m15-t-lavender .m15-more-btn, .m15-t-lavender .m15-moremenu-icon, .m15-t-lavender .m15-brand-version, .m15-t-lavender .m15-star-btn, .m15-t-lavender .m15-day-hdr-day, .m15-t-lavender .m15-day-hdr-night, .m15-t-lavender .m15-about-version, .m15-t-lavender .m15-news-date, .m15-t-lavender .m15-searching-label, .m15-t-lavender .m15-day-precip-none, .m15-t-lavender .m15-theme-btn, .m15-t-lavender .m15-theme-check { color: #a5a0c4; }
+.m15-t-lavender .m15-brand-name, .m15-t-lavender .m15-card-title-accent, .m15-t-lavender .m15-alert-more, .m15-t-lavender .m15-hour-now, .m15-t-lavender .m15-news-btn, .m15-t-lavender .m15-link-label, .m15-t-lavender .m15-link { color: #b3a1f2; }
+.m15-t-lavender .m15-day-selected { background-color: rgba(179,161,242,0.18); }
+.m15-t-lavender .m15-day-selected:hover, .m15-t-lavender .m15-moremenu-item:hover, .m15-t-lavender .m15-favmenu-item:hover, .m15-t-lavender .m15-news-btn:hover { background-color: rgba(179,161,242,0.24); }
+.m15-t-lavender .m15-hbtn:active, .m15-t-lavender .m15-place-btn { background-color: rgba(179,161,242,0.28); border-color: rgba(179,161,242,0.5); }
+.m15-t-lavender .m15-place-btn:hover { background-color: rgba(179,161,242,0.45); }
+.m15-t-lavender .m15-entry { caret-color: #b3a1f2; selection-background-color: #b3a1f2; }
+.m15-t-lavender .m15-entry:focus { border-color: #b3a1f2; }
+.m15-t-lavender .m15-news-hero { background-gradient-start: rgba(179,161,242,0.2); border-color: rgba(179,161,242,0.35); }
+.m15-t-lavender .m15-more-btn:hover, .m15-t-lavender .m15-more-on, .m15-t-lavender .m15-theme-btn:hover { color: #eceff4; }
+
+.m15-t-daylight .m15-root { background-gradient-start: #cfe1f2; background-gradient-end: #a6c4e0; }
+.m15-t-daylight .m15-moremenu { background-color: #eaf3fb; }
+.m15-t-daylight .m15-loc-sub, .m15-t-daylight .m15-card-title, .m15-t-daylight .m15-now-feel, .m15-t-daylight .m15-detail-k, .m15-t-daylight .m15-rain-note, .m15-t-daylight .m15-rain-none, .m15-t-daylight .m15-rain-source, .m15-t-daylight .m15-hour-time, .m15-t-daylight .m15-day-date, .m15-t-daylight .m15-day-wind, .m15-t-daylight .m15-day-min, .m15-t-daylight .m15-legend, .m15-t-daylight .m15-map-hint, .m15-t-daylight .m15-item-sub, .m15-t-daylight .m15-item-icon, .m15-t-daylight .m15-empty, .m15-t-daylight .m15-strip-min, .m15-t-daylight .m15-footer, .m15-t-daylight .m15-message, .m15-t-daylight .m15-chip-sub, .m15-t-daylight .m15-chip-del, .m15-t-daylight .m15-conf-detail, .m15-t-daylight .m15-more-btn, .m15-t-daylight .m15-moremenu-icon, .m15-t-daylight .m15-brand-version, .m15-t-daylight .m15-star-btn, .m15-t-daylight .m15-day-hdr-day, .m15-t-daylight .m15-day-hdr-night, .m15-t-daylight .m15-about-version, .m15-t-daylight .m15-news-date, .m15-t-daylight .m15-searching-label, .m15-t-daylight .m15-day-precip-none, .m15-t-daylight .m15-theme-btn, .m15-t-daylight .m15-theme-check { color: #34495f; }
+.m15-t-daylight .m15-brand-name, .m15-t-daylight .m15-card-title-accent, .m15-t-daylight .m15-alert-more, .m15-t-daylight .m15-hour-now, .m15-t-daylight .m15-news-btn, .m15-t-daylight .m15-link-label, .m15-t-daylight .m15-link { color: #075a96; }
+.m15-t-daylight .m15-day-selected { background-color: rgba(7,90,150,0.18); }
+.m15-t-daylight .m15-day-selected:hover, .m15-t-daylight .m15-moremenu-item:hover, .m15-t-daylight .m15-favmenu-item:hover, .m15-t-daylight .m15-news-btn:hover { background-color: rgba(7,90,150,0.24); }
+.m15-t-daylight .m15-hbtn:active, .m15-t-daylight .m15-place-btn { background-color: rgba(7,90,150,0.28); border-color: rgba(7,90,150,0.5); }
+.m15-t-daylight .m15-place-btn:hover { background-color: rgba(7,90,150,0.45); }
+.m15-t-daylight .m15-entry { caret-color: #075a96; selection-background-color: #075a96; }
+.m15-t-daylight .m15-entry:focus { border-color: #075a96; }
+.m15-t-daylight .m15-news-hero { background-gradient-start: rgba(7,90,150,0.2); border-color: rgba(7,90,150,0.35); }
+.m15-t-daylight .m15-root { color: #10213a; }
+.m15-t-daylight .m15-loc-name, .m15-t-daylight .m15-alert-title, .m15-t-daylight .m15-now-temp, .m15-t-daylight .m15-now-desc, .m15-t-daylight .m15-rain-summary, .m15-t-daylight .m15-day-max, .m15-t-daylight .m15-place-name, .m15-t-daylight .m15-place-temp, .m15-t-daylight .m15-entry, .m15-t-daylight .m15-item-name, .m15-t-daylight .m15-strip-max, .m15-t-daylight .m15-chip-name, .m15-t-daylight .m15-chip-temp, .m15-t-daylight .m15-about-title, .m15-t-daylight .m15-news-title, .m15-t-daylight .m15-news-version, .m15-t-daylight .m15-news-sub, .m15-t-daylight .m15-detail-v, .m15-t-daylight .m15-day-name, .m15-t-daylight .m15-moremenu-label { color: #10213a; }
+.m15-t-daylight .m15-doc-text, .m15-t-daylight .m15-report-text, .m15-t-daylight .m15-news-text, .m15-t-daylight .m15-alert-when, .m15-t-daylight .m15-strip-day, .m15-t-daylight .m15-hbtn { color: #22374f; }
+.m15-t-daylight .m15-day-precip, .m15-t-daylight .m15-strip-rain, .m15-t-daylight .m15-rain-wet, .m15-t-daylight .m15-news-improved { color: #07508c; }
+.m15-t-daylight .m15-rain-dry, .m15-t-daylight .m15-news-new { color: #125c2f; }
+.m15-t-daylight .m15-day-weekend, .m15-t-daylight .m15-day-wind-strong, .m15-t-daylight .m15-about-author, .m15-t-daylight .m15-news-fixed, .m15-t-daylight .m15-place-hint { color: #853c06; }
+.m15-t-daylight .m15-star-on, .m15-t-daylight .m15-star-btn:hover, .m15-t-daylight .m15-item-star { color: #b06e00; }
+.m15-t-daylight .m15-error { color: #a3221b; }
+.m15-t-daylight .m15-card, .m15-t-daylight .m15-place, .m15-t-daylight .m15-alert-banner { background-color: rgba(255,255,255,0.34); border-color: rgba(255,255,255,0.55); }
+.m15-t-daylight .m15-hbtn, .m15-t-daylight .m15-entry { background-color: rgba(255,255,255,0.5); border-color: rgba(16,33,58,0.16); }
+.m15-t-daylight .m15-hbtn:hover, .m15-t-daylight .m15-alert-banner:hover, .m15-t-daylight .m15-more-btn:hover, .m15-t-daylight .m15-more-on, .m15-t-daylight .m15-day-btn:hover, .m15-t-daylight .m15-item:hover, .m15-t-daylight .m15-theme-btn:hover { background-color: rgba(255,255,255,0.7); color: #10213a; }
+.m15-t-daylight .m15-hbtn-on { background-color: rgba(255,193,60,0.45); border-color: rgba(176,110,0,0.6); }
+.m15-t-daylight .m15-place-btn { background-color: #075a96; color: #ffffff; }
+.m15-t-daylight .m15-place-btn:hover { background-color: #10213a; color: #ffffff; }
+.m15-t-daylight .m15-brand, .m15-t-daylight .m15-moremenu { border-color: rgba(16,33,58,0.18); }
+.m15-t-daylight .m15-favmenu-sep, .m15-t-daylight .m15-news-sep { background-color: rgba(16,33,58,0.14); }
+.m15-t-daylight .m15-link:hover { color: #10213a; }
+.m15-t-daylight .m15-entry { selected-color: #ffffff; }
+.m15-t-daylight .m15-entry StLabel.hint-text { color: #34495f; }
+.m15-t-daylight .m15-card StIcon, .m15-t-daylight .m15-place StIcon, .m15-t-daylight .m15-moremenu StIcon { icon-shadow: 0 1px 2px rgba(16,33,58,0.55); }
+
+.m15-t-paper .m15-root { background-gradient-start: #efeae0; background-gradient-end: #dcd4c4; }
+.m15-t-paper .m15-moremenu { background-color: #faf7f0; }
+.m15-t-paper .m15-loc-sub, .m15-t-paper .m15-card-title, .m15-t-paper .m15-now-feel, .m15-t-paper .m15-detail-k, .m15-t-paper .m15-rain-note, .m15-t-paper .m15-rain-none, .m15-t-paper .m15-rain-source, .m15-t-paper .m15-hour-time, .m15-t-paper .m15-day-date, .m15-t-paper .m15-day-wind, .m15-t-paper .m15-day-min, .m15-t-paper .m15-legend, .m15-t-paper .m15-map-hint, .m15-t-paper .m15-item-sub, .m15-t-paper .m15-item-icon, .m15-t-paper .m15-empty, .m15-t-paper .m15-strip-min, .m15-t-paper .m15-footer, .m15-t-paper .m15-message, .m15-t-paper .m15-chip-sub, .m15-t-paper .m15-chip-del, .m15-t-paper .m15-conf-detail, .m15-t-paper .m15-more-btn, .m15-t-paper .m15-moremenu-icon, .m15-t-paper .m15-brand-version, .m15-t-paper .m15-star-btn, .m15-t-paper .m15-day-hdr-day, .m15-t-paper .m15-day-hdr-night, .m15-t-paper .m15-about-version, .m15-t-paper .m15-news-date, .m15-t-paper .m15-searching-label, .m15-t-paper .m15-day-precip-none, .m15-t-paper .m15-theme-btn, .m15-t-paper .m15-theme-check { color: #574d3e; }
+.m15-t-paper .m15-brand-name, .m15-t-paper .m15-card-title-accent, .m15-t-paper .m15-alert-more, .m15-t-paper .m15-hour-now, .m15-t-paper .m15-news-btn, .m15-t-paper .m15-link-label, .m15-t-paper .m15-link { color: #86460c; }
+.m15-t-paper .m15-day-selected { background-color: rgba(134,70,12,0.18); }
+.m15-t-paper .m15-day-selected:hover, .m15-t-paper .m15-moremenu-item:hover, .m15-t-paper .m15-favmenu-item:hover, .m15-t-paper .m15-news-btn:hover { background-color: rgba(134,70,12,0.24); }
+.m15-t-paper .m15-hbtn:active, .m15-t-paper .m15-place-btn { background-color: rgba(134,70,12,0.28); border-color: rgba(134,70,12,0.5); }
+.m15-t-paper .m15-place-btn:hover { background-color: rgba(134,70,12,0.45); }
+.m15-t-paper .m15-entry { caret-color: #86460c; selection-background-color: #86460c; }
+.m15-t-paper .m15-entry:focus { border-color: #86460c; }
+.m15-t-paper .m15-news-hero { background-gradient-start: rgba(134,70,12,0.2); border-color: rgba(134,70,12,0.35); }
+.m15-t-paper .m15-root { color: #2a2219; }
+.m15-t-paper .m15-loc-name, .m15-t-paper .m15-alert-title, .m15-t-paper .m15-now-temp, .m15-t-paper .m15-now-desc, .m15-t-paper .m15-rain-summary, .m15-t-paper .m15-day-max, .m15-t-paper .m15-place-name, .m15-t-paper .m15-place-temp, .m15-t-paper .m15-entry, .m15-t-paper .m15-item-name, .m15-t-paper .m15-strip-max, .m15-t-paper .m15-chip-name, .m15-t-paper .m15-chip-temp, .m15-t-paper .m15-about-title, .m15-t-paper .m15-news-title, .m15-t-paper .m15-news-version, .m15-t-paper .m15-news-sub, .m15-t-paper .m15-detail-v, .m15-t-paper .m15-day-name, .m15-t-paper .m15-moremenu-label { color: #2a2219; }
+.m15-t-paper .m15-doc-text, .m15-t-paper .m15-report-text, .m15-t-paper .m15-news-text, .m15-t-paper .m15-alert-when, .m15-t-paper .m15-strip-day, .m15-t-paper .m15-hbtn { color: #40362a; }
+.m15-t-paper .m15-day-precip, .m15-t-paper .m15-strip-rain, .m15-t-paper .m15-rain-wet, .m15-t-paper .m15-news-improved { color: #07508c; }
+.m15-t-paper .m15-rain-dry, .m15-t-paper .m15-news-new { color: #125c2f; }
+.m15-t-paper .m15-day-weekend, .m15-t-paper .m15-day-wind-strong, .m15-t-paper .m15-about-author, .m15-t-paper .m15-news-fixed, .m15-t-paper .m15-place-hint { color: #853c06; }
+.m15-t-paper .m15-star-on, .m15-t-paper .m15-star-btn:hover, .m15-t-paper .m15-item-star { color: #b06e00; }
+.m15-t-paper .m15-error { color: #a3221b; }
+.m15-t-paper .m15-card, .m15-t-paper .m15-place, .m15-t-paper .m15-alert-banner { background-color: rgba(255,255,255,0.34); border-color: rgba(255,255,255,0.55); }
+.m15-t-paper .m15-hbtn, .m15-t-paper .m15-entry { background-color: rgba(255,255,255,0.5); border-color: rgba(42,34,25,0.16); }
+.m15-t-paper .m15-hbtn:hover, .m15-t-paper .m15-alert-banner:hover, .m15-t-paper .m15-more-btn:hover, .m15-t-paper .m15-more-on, .m15-t-paper .m15-day-btn:hover, .m15-t-paper .m15-item:hover, .m15-t-paper .m15-theme-btn:hover { background-color: rgba(255,255,255,0.7); color: #2a2219; }
+.m15-t-paper .m15-hbtn-on { background-color: rgba(255,193,60,0.45); border-color: rgba(176,110,0,0.6); }
+.m15-t-paper .m15-place-btn { background-color: #86460c; color: #ffffff; }
+.m15-t-paper .m15-place-btn:hover { background-color: #2a2219; color: #ffffff; }
+.m15-t-paper .m15-brand, .m15-t-paper .m15-moremenu { border-color: rgba(42,34,25,0.18); }
+.m15-t-paper .m15-favmenu-sep, .m15-t-paper .m15-news-sep { background-color: rgba(42,34,25,0.14); }
+.m15-t-paper .m15-link:hover { color: #2a2219; }
+.m15-t-paper .m15-entry { selected-color: #ffffff; }
+.m15-t-paper .m15-entry StLabel.hint-text { color: #574d3e; }
+.m15-t-paper .m15-card StIcon, .m15-t-paper .m15-place StIcon, .m15-t-paper .m15-moremenu StIcon { icon-shadow: 0 1px 2px rgba(42,34,25,0.55); }

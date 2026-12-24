@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs>
+  <radialGradient id="sun" cx="0.4" cy="0.35" r="0.75">
+    <stop offset="0" stop-color="#FFF3A3"/><stop offset="0.55" stop-color="#FFC531"/><stop offset="1" stop-color="#FF9A1F"/>
+  </radialGradient>
+  <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFBE0"/><stop offset="1" stop-color="#D9CF8F"/>
+  </linearGradient>
+  <linearGradient id="cloudW" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFDCEA"/>
+  </linearGradient>
+  <linearGradient id="cloudG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9D3DD"/><stop offset="1" stop-color="#8794A3"/>
+  </linearGradient>
+  <linearGradient id="cloudD" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9AA5B2"/><stop offset="1" stop-color="#5B6675"/>
+  </linearGradient>
+  <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7FD8FF"/><stop offset="1" stop-color="#2A8DEB"/>
+  </linearGradient>
+  <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE873"/><stop offset="1" stop-color="#FFAA00"/>
+  </linearGradient>
+  <mask id="crescent">
+    <rect x="0" y="0" width="64" height="64" fill="#fff"/>
+    <circle cx="44" cy="20" r="14" fill="#000"/>
+  </mask>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.2"/>
+    <feOffset dx="0" dy="1.2" result="b"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.35"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<g transform="translate(2.00,-10.00) scale(0.95)" filter="url(#sh)"><path d="M18 50 H47 A10 10 0 0 0 48.5 30.1 A14 14 0 0 0 22.4 26.6 A11.5 11.5 0 0 0 18 50 Z" fill="url(#cloudG)"/></g><circle cx="22" cy="48" r="1.9" fill="#5EC4F7"/><circle cx="30" cy="52" r="1.9" fill="#5EC4F7"/><circle cx="38" cy="48" r="1.9" fill="#5EC4F7"/><circle cx="46" cy="52" r="1.9" fill="#5EC4F7"/></svg>
