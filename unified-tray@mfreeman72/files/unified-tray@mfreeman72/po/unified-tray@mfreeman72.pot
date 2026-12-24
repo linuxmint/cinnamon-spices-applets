@@ -1,0 +1,284 @@
+# UNIFIED TRAY
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# mfreeman72, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 11:22-0800\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:1544
+msgid "application"
+msgstr ""
+
+#: applet.js:1549
+msgid "Show application menu"
+msgstr ""
+
+#: applet.js:1579
+#, javascript-format
+msgid "Open %s"
+msgstr ""
+
+#: applet.js:3456
+msgid "No actions available"
+msgstr ""
+
+#: applet.js:3720
+msgid "Tray icon"
+msgstr ""
+
+#: applet.js:3728
+msgid "Keep in the panel"
+msgstr ""
+
+#: applet.js:3732 applet.js:4300
+msgid "Move to hidden icons"
+msgstr ""
+
+#: applet.js:3737 applet.js:4142 applet.js:4302
+msgid "Pin to the panel"
+msgstr ""
+
+#. settings-schema.json->visibility-page->title
+#: applet.js:3965
+msgid "Hidden icons"
+msgstr ""
+
+#: applet.js:4139
+msgid "Move to the panel"
+msgstr ""
+
+#: applet.js:4139
+msgid "Hides again after 1 hour without use"
+msgstr ""
+
+#: applet.js:4140
+#, javascript-format
+msgid "Hides again after %d hours without use"
+msgstr ""
+
+#: applet.js:4333
+#, javascript-format
+msgid "Keep %s in the panel"
+msgstr ""
+
+#: applet.js:4333
+#, javascript-format
+msgid "Hide %s now"
+msgstr ""
+
+#: applet.js:4335
+#, javascript-format
+msgid "Pin %s to the panel"
+msgstr ""
+
+#: applet.js:4361
+msgid "No icons"
+msgstr ""
+
+#. metadata.json->name
+msgid "Unified Tray"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Replaces both the XApp Status and System Tray applets. Shows all status "
+"icons, but renders their (dbusmenu) menus as native Cinnamon panel menus, "
+"with an 'Open <App>' entry at the top for apps whose icon opens a window."
+msgstr ""
+
+#. settings-schema.json->general-page->title
+msgid "General"
+msgstr ""
+
+#. settings-schema.json->clicks-section->title
+msgid "Click behaviour"
+msgstr ""
+
+#. settings-schema.json->open-section->title
+msgid "'Open' menu entry"
+msgstr ""
+
+#. settings-schema.json->maintenance-section->title
+msgid "Maintenance"
+msgstr ""
+
+#. settings-schema.json->hidden-section->title
+msgid "Always hidden"
+msgstr ""
+
+#. settings-schema.json->autohide-section->title
+msgid "Hide unused icons"
+msgstr ""
+
+#. settings-schema.json->left-click-action->description
+msgid "Left click on an icon"
+msgstr ""
+
+#. settings-schema.json->left-click-action->tooltip
+msgid ""
+"Show the menu: left and right click open a panel menu, with an 'Open "
+"<application>' entry added on top where it is useful. Activate directly: "
+"left click acts like a normal tray (it activates the icon) and menus contain"
+" only what the application itself provides. Middle click triggers the "
+"secondary action, Ctrl+right click opens the applet's own context menu."
+msgstr ""
+
+#. settings-schema.json->left-click-action->options
+msgid "Show the menu (with an 'Open' entry on top)"
+msgstr ""
+
+#. settings-schema.json->left-click-action->options
+msgid "Activate the item directly (like a normal tray)"
+msgstr ""
+
+#. settings-schema.json->right-click-native->description
+msgid ""
+"Right click opens the application's own menu when it can't be translated"
+msgstr ""
+
+#. settings-schema.json->right-click-native->tooltip
+msgid ""
+"For XApp icons and StatusNotifier items without a dbusmenu, the menu exists "
+"only inside the application. Left click still shows the 'Open …' menu."
+msgstr ""
+
+#. settings-schema.json->hidden-icons->description
+msgid "Hidden icons (comma separated)"
+msgstr ""
+
+#. settings-schema.json->hidden-icons->tooltip
+msgid ""
+"Icons whose application name, title, id or icon name contains any of these "
+"words are hidden."
+msgstr ""
+
+#. settings-schema.json->hide-open-for->description
+msgid "Never show 'Open' for these icons (comma separated)"
+msgstr ""
+
+#. settings-schema.json->hide-open-for->tooltip
+msgid ""
+"Icons whose application name, title, id or icon name contains any of these "
+"words get no 'Open' entry."
+msgstr ""
+
+#. settings-schema.json->autohide-enabled->description
+msgid "Move icons that are not used to a hidden icons menu"
+msgstr ""
+
+#. settings-schema.json->autohide-enabled->tooltip
+msgid ""
+"Icons you haven't clicked for a while move to a menu behind an arrow button "
+"next to the tray icons. Using an icon from that menu shows it in the panel "
+"for a while (see below); its 'Move to the panel' button brings it back (it "
+"hides again once unused for the time set below). Ctrl+right click an icon "
+"(or right click the arrow button) for 'Hide now' and 'Pin to the panel', "
+"which keeps an icon in the panel for good."
+msgstr ""
+
+#. settings-schema.json->autohide-hours->units
+msgid "hours"
+msgstr ""
+
+#. settings-schema.json->autohide-hours->description
+msgid "Hide icons that have not been used for"
+msgstr ""
+
+#. settings-schema.json->autohide-hours->tooltip
+msgid ""
+"Only time the computer is in use counts: time asleep, or without keyboard or"
+" mouse activity for more than 5 minutes, is not counted."
+msgstr ""
+
+#. settings-schema.json->autohide-visit-minutes->units
+msgid "minutes"
+msgstr ""
+
+#. settings-schema.json->autohide-visit-minutes->description
+msgid ""
+"After using a hidden icon, keep it in the panel for (0 = only while in use)"
+msgstr ""
+
+#. settings-schema.json->autohide-visit-minutes->tooltip
+msgid ""
+"Using an icon from the hidden icons menu shows it in the panel without "
+"bringing it back. With 0 it returns to the hidden icons as soon as its menu "
+"or popup closes; otherwise it stays in the panel for this many minutes (only"
+" minutes the computer is in use count). To bring an icon back, use the 'Move"
+" to the panel' button next to it in the hidden icons menu, or 'Keep in the "
+"panel' in its Tray icon submenu while it is shown."
+msgstr ""
+
+#. settings-schema.json->autohide-button-position->description
+msgid "Position of the hidden icons button"
+msgstr ""
+
+#. settings-schema.json->autohide-button-position->options
+msgid "After the icons (right / bottom)"
+msgstr ""
+
+#. settings-schema.json->autohide-button-position->options
+msgid "Before the icons (left / top)"
+msgstr ""
+
+#. settings-schema.json->autohide-menu-items->description
+msgid "Add a 'Tray icon' submenu (hide / pin to the panel) to icon menus"
+msgstr ""
+
+#. settings-schema.json->autohide-menu-items->tooltip
+msgid ""
+"Added at the bottom of the menus this applet shows for the icons. Icons "
+"whose menu is drawn by the application itself don't get it; Ctrl+right click"
+" such an icon for the same options."
+msgstr ""
+
+#. settings-schema.json->autohide-show-all->description
+msgid "Bring all hidden icons back to the panel"
+msgstr ""
+
+#. settings-schema.json->reset-learned->description
+msgid ""
+"Forget what was learned about icons, clear stored menus and reset the icon "
+"order"
+msgstr ""
+
+#. settings-schema.json->reorder-mode->description
+msgid "Reorder icons by dragging"
+msgstr ""
+
+#. settings-schema.json->reorder-mode->tooltip
+msgid ""
+"Drag an icon with the left button while holding Ctrl (or Shift) to move it. "
+"Choose whether this works only while the panel is in panel edit mode, or at "
+"any time."
+msgstr ""
+
+#. settings-schema.json->reorder-mode->options
+msgid "Only in panel edit mode (Ctrl or Shift + drag)"
+msgstr ""
+
+#. settings-schema.json->reorder-mode->options
+msgid "At any time (Ctrl + drag)"
+msgstr ""
+
+#. settings-schema.json->highlight-menu-icon->description
+msgid "Keep the icon highlighted while its menu is open"
+msgstr ""
+
+#. settings-schema.json->highlight-menu-icon->tooltip
+msgid ""
+"The icon stays lit (as if hovered) while its menu is open, so you can tell "
+"which icon the menu belongs to."
+msgstr ""
