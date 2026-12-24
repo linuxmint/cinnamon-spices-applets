@@ -580,7 +580,7 @@
   },
   "audioSpectrumEnabled": {
     "type": "switch",
-    "default": true,
+    "default": false,
     "description": "Enable Audio Spectrum"
   },
   "audioSpectrumBars": {

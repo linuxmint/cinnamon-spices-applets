@@ -53,7 +53,7 @@ This applet requires *playerctl*. If this package is not installed, the user can
 
 This applet also requires *imagemagick*. If this package is not installed, the user can install it using the 'Install imagemagick' option in the menu. If this option is absent from the menu, this means that *imagemagick* is already installed.
 
-This applet requires *cava* to display the audio analyzer. If this package is not installed, the user can install it using the 'Install cava' option in the menu. If this option is absent from the menu, this means that *cava* is already installed.
+This applet requires *cava* to display the audio analyzer. If this package is not installed, the user can install it using the 'Install cava' option in the menu. If this option is absent from the menu, either *cava* is already installed or the audio spectrum is disabled. After enabling the audio spectrum, reload the applet to see the option.
 
 
 ## Settings

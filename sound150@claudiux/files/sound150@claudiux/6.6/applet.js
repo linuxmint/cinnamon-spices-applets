@@ -2366,7 +2366,7 @@ class Sound150Applet extends Applet.TextIconApplet {
             tooltips.push(_("The 'imagemagick' package is required!"));
             tooltips.push(_("Please select 'Install imagemagick' in this menu"));
         }
-        if (!this._cava) {
+        if (this.audioSpectrumEnabled && !this._cava) {
             if (tooltips.length != 0) tooltips.push("");
             tooltips.push(_("The 'cava' package is required!"));
             tooltips.push(_("Please select 'Install cava' in this menu"));
@@ -2625,7 +2625,7 @@ class Sound150Applet extends Applet.TextIconApplet {
                     Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_imagemagick.sh'".format(PATH2SCRIPTS));
                 });
             }
-            if (!this._cava) {
+            if (this.audioSpectrumEnabled && !this._cava) {
                 var _install_cava_button = this.menu.addAction(_("Install cava"), () => {
                     Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_cava.sh'".format(PATH2SCRIPTS));
                 });
