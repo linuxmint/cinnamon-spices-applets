@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-08 16:47+0100\n"
+"POT-Creation-Date: 2026-12-24 11:20+0100\n"
 "PO-Revision-Date: 2026-10-16 12:07+0300\n"
 "Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
 "Language-Team: \n"
@@ -633,16 +633,16 @@ msgstr "%s uutta asemaa on lisätty Radio3.0 sovelman valikkoon"
 msgid "%s kbps"
 msgstr "%s kbps"
 
-#. lib/checkDependencies.js:487
+#. lib/checkDependencies.js:488
 #, javascript-format
 msgid "The applet %s is fully functional."
 msgstr "Sovelma %s on täysin toimiva."
 
-#. lib/checkDependencies.js:488
+#. lib/checkDependencies.js:489
 msgid "All dependencies are installed"
 msgstr "Kaikki riippuvuudet on asennettu"
 
-#. lib/checkDependencies.js:518
+#. lib/checkDependencies.js:519
 msgid ""
 "You appear to be missing some of the programs required for this applet to "
 "have all its features."
@@ -650,17 +650,17 @@ msgstr ""
 "Sinulta puuttuu joitakin ohjelmia, joita sovelma tarvitsee, jotta se saa "
 "kaikki ominaisuudet toimimaan."
 
-#. lib/checkDependencies.js:519
+#. lib/checkDependencies.js:520
 #, fuzzy
 msgid "Please install these packages:"
 msgstr "Asennus tarvitaan: %s"
 
-#. lib/checkDependencies.js:522 lib/checkDependencies.js:524
-#. lib/checkDependencies.js:532
+#. lib/checkDependencies.js:523 lib/checkDependencies.js:525
+#. lib/checkDependencies.js:533
 msgid "Some dependencies are not installed!"
 msgstr "Joitakin riippuvuuksia ei ole asennettu!"
 
-#. lib/checkDependencies.js:526 lib/checkDependencies.js:534
+#. lib/checkDependencies.js:527 lib/checkDependencies.js:535
 msgid "Install these packages now"
 msgstr ""
 

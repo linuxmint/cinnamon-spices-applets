@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-08 16:47+0100\n"
+"POT-Creation-Date: 2026-12-24 11:20+0100\n"
 "PO-Revision-Date: 2026-12-10 10:06-0300\n"
 "Last-Translator: claudiux\n"
 "Language-Team: \n"
@@ -642,16 +642,16 @@ msgstr "Se agregaron %s nuevas estaciones al menú del applet de Radio3.0"
 msgid "%s kbps"
 msgstr "%s kbps"
 
-#. lib/checkDependencies.js:487
+#. lib/checkDependencies.js:488
 #, javascript-format
 msgid "The applet %s is fully functional."
 msgstr "El applet %s es totalmente funcional."
 
-#. lib/checkDependencies.js:488
+#. lib/checkDependencies.js:489
 msgid "All dependencies are installed"
 msgstr "Todas las dependencias están instaladas"
 
-#. lib/checkDependencies.js:518
+#. lib/checkDependencies.js:519
 msgid ""
 "You appear to be missing some of the programs required for this applet to "
 "have all its features."
@@ -659,16 +659,16 @@ msgstr ""
 "Parece que te faltan algunos de los programas necesarios para que este "
 "applet tenga todas sus funciones."
 
-#. lib/checkDependencies.js:519
+#. lib/checkDependencies.js:520
 msgid "Please install these packages:"
 msgstr "Por favor, instala estos paquetes:"
 
-#. lib/checkDependencies.js:522 lib/checkDependencies.js:524
-#. lib/checkDependencies.js:532
+#. lib/checkDependencies.js:523 lib/checkDependencies.js:525
+#. lib/checkDependencies.js:533
 msgid "Some dependencies are not installed!"
 msgstr "¡Algunas dependencias no están instaladas!"
 
-#. lib/checkDependencies.js:526 lib/checkDependencies.js:534
+#. lib/checkDependencies.js:527 lib/checkDependencies.js:535
 msgid "Install these packages now"
 msgstr "Instala estos paquetes ahora"
 

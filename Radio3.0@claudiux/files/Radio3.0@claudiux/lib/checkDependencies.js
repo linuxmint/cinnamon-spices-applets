@@ -24,6 +24,7 @@ const Gettext = imports.gettext;
  */
 var APPNAME = "Radio3.0";
 var UUID = APPNAME + "@claudiux";
+var HOME = GLib.get_home_dir();
 var USER_DATA_DIR = GLib.get_user_data_dir();
 var APPLET_DIR = USER_DATA_DIR + "/cinnamon/applets/" + UUID;
 var SCRIPTS_DIR = APPLET_DIR + "/scripts";
@@ -133,7 +134,7 @@ var DEPENDENCIES = {
     ["notify-send", "/usr/bin/notify-send", "libnotify-bin"],
     ["ffmpeg", "/usr/bin/ffmpeg", "ffmpeg"],
     ["ffmpegthumbnailer", "/usr/bin/ffmpegthumbnailer", "ffmpegthumbnailer"],
-    ["yt-dlp", "/usr/bin/yt-dlp", "yt-dlp"],
+    ["", "/usr/bin/yt-dlp", "yt-dlp"],
     ["", "/usr/lib/python3/dist-packages/polib.py", "python3-polib"]
   ],
   "arch": [
@@ -144,7 +145,7 @@ var DEPENDENCIES = {
     ["notify-send", "/usr/bin/notify-send", "libnotify"],
     ["ffmpeg", "/usr/bin/ffmpeg", "ffmpeg"],
     ["ffmpegthumbnailer", "/usr/bin/ffmpegthumbnailer", "ffmpegthumbnailer"],
-    ["yt-dlp", "/usr/bin/yt-dlp", "yt-dlp"],
+    ["", "/usr/bin/yt-dlp", "yt-dlp"],
     ["", "/usr/share/licenses/python-brotli/LICENSE", "python-brotli"]
   ],
   "debian": [
@@ -158,7 +159,7 @@ var DEPENDENCIES = {
     ["notify-send", "/usr/bin/notify-send", "libnotify-bin"],
     ["ffmpeg", "/usr/bin/ffmpeg", "ffmpeg"],
     ["ffmpegthumbnailer", "/usr/bin/ffmpegthumbnailer", "ffmpegthumbnailer"],
-    ["yt-dlp", "/usr/bin/yt-dlp", "yt-dlp"],
+    ["", "/usr/bin/yt-dlp", "yt-dlp"],
     ["", "/usr/lib/python3/dist-packages/polib.py", "python3-polib"],
     ["", "/usr/share/doc/gir1.2-soup-3.0/copyright", "gir1.2-soup-3.0"]
   ],
@@ -173,7 +174,7 @@ var DEPENDENCIES = {
     ["notify-send", "/usr/bin/notify-send", "libnotify-bin"],
     ["ffmpeg", "/usr/bin/ffmpeg", "ffmpeg"],
     ["ffmpegthumbnailer", "/usr/bin/ffmpegthumbnailer", "ffmpegthumbnailer"],
-    ["yt-dlp", "/usr/bin/yt-dlp", "yt-dlp"],
+    ["", HOME + "/.local/bin/yt-dlp", "yt-dlp"],
     ["", "/usr/lib/python3/dist-packages/polib.py", "python3-polib"],
     ["", "/usr/share/doc/gir1.2-soup-3.0/copyright", "gir1.2-soup-3.0"]
   ],
@@ -185,7 +186,7 @@ var DEPENDENCIES = {
     ["notify-send", "/usr/bin/notify-send", "libnotify"],
     ["ffmpeg", "/usr/bin/ffmpeg", "ffmpeg"],
     ["", "/usr/share/licenses/python3-brotli/LICENSE", "python3-brotli"],
-    ["yt-dlp", "/usr/bin/yt-dlp", "yt-dlp"],
+    ["", "/usr/bin/yt-dlp", "yt-dlp"],
     ["", "/usr/lib64/gstreamer-1.0/libgstlibav.so", "gstreamer1-libav"],
     ["", "/usr/share/licenses/python3-polib/LICENSE", "python3-polib"]
   ],
@@ -197,7 +198,7 @@ var DEPENDENCIES = {
     ["notify-send", "/usr/bin/notify-send", "libnotify"],
     ["ffmpeg", "/usr/bin/ffmpeg", "ffmpeg"],
     ["", "/usr/share/licenses/brotli/LICENSE", "brotli"],
-    ["yt-dlp", "/usr/bin/yt-dlp", "yt-dlp"],
+    ["", "/usr/bin/yt-dlp", "yt-dlp"],
     ["", "/usr/lib64/gstreamer-1.0/libgstlibav.so", "gstreamer-plugins-libav"],
     ["", "/usr/share/licenses/python310-polib/LICENSE", "python3-polib"]
   ],

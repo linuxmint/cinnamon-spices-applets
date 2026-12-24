@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-08 16:47+0100\n"
+"POT-Creation-Date: 2026-12-24 11:20+0100\n"
 "PO-Revision-Date: 2024-09-14 03:06+0200\n"
 "Last-Translator: Odyssey <odysseyhyd@gmail.com>\n"
 "Language-Team: \n"
@@ -644,16 +644,16 @@ msgstr ""
 msgid "%s kbps"
 msgstr "%s kbps"
 
-#. lib/checkDependencies.js:487
+#. lib/checkDependencies.js:488
 #, javascript-format
 msgid "The applet %s is fully functional."
 msgstr "La miniaplicació %s funciona correctament."
 
-#. lib/checkDependencies.js:488
+#. lib/checkDependencies.js:489
 msgid "All dependencies are installed"
 msgstr "Totes les dependències estan instal·lades"
 
-#. lib/checkDependencies.js:518
+#. lib/checkDependencies.js:519
 msgid ""
 "You appear to be missing some of the programs required for this applet to "
 "have all its features."
@@ -661,16 +661,16 @@ msgstr ""
 "Sembla que us falta instal·lar alguns programes necessaris per al correcte "
 "funcionament aquesta miniaplicació."
 
-#. lib/checkDependencies.js:519
+#. lib/checkDependencies.js:520
 msgid "Please install these packages:"
 msgstr ""
 
-#. lib/checkDependencies.js:522 lib/checkDependencies.js:524
-#. lib/checkDependencies.js:532
+#. lib/checkDependencies.js:523 lib/checkDependencies.js:525
+#. lib/checkDependencies.js:533
 msgid "Some dependencies are not installed!"
 msgstr "Algunes dependències no estan instal·lades!"
 
-#. lib/checkDependencies.js:526 lib/checkDependencies.js:534
+#. lib/checkDependencies.js:527 lib/checkDependencies.js:535
 msgid "Install these packages now"
 msgstr ""
 

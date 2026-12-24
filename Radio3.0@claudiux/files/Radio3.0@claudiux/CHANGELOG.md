@@ -1,3 +1,9 @@
+### v3.15.0~20261224
+  * Improves yt-dlp detection.
+  * Adds Brazilian translation.
+  * Fixes [#9529](https://github.com/linuxmint/cinnamon-spices-applets/issues/9529).
+  * Fixes [#9539](https://github.com/linuxmint/cinnamon-spices-applets/issues/9539).
+
 ### v3.14.0~20261128
   * Improves checkDependencies.js script.
   * Uses Cinnamon.find_program_in_path() when exists.

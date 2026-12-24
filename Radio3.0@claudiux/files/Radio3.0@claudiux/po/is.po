@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Radio3.0@claudiux 2.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-08 16:47+0100\n"
+"POT-Creation-Date: 2026-12-24 11:20+0100\n"
 "PO-Revision-Date: 2026-01-20 17:53+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -648,16 +648,16 @@ msgstr ""
 msgid "%s kbps"
 msgstr "%s kb/sek"
 
-#. lib/checkDependencies.js:487
+#. lib/checkDependencies.js:488
 #, javascript-format
 msgid "The applet %s is fully functional."
 msgstr "Smáforritið %s virkar að fullu."
 
-#. lib/checkDependencies.js:488
+#. lib/checkDependencies.js:489
 msgid "All dependencies are installed"
 msgstr "Öll kerfisákvæði eru uppsett"
 
-#. lib/checkDependencies.js:518
+#. lib/checkDependencies.js:519
 msgid ""
 "You appear to be missing some of the programs required for this applet to "
 "have all its features."
@@ -665,17 +665,17 @@ msgstr ""
 "Það lítur út fyrir að þig vanti ýmis forrit sem nauðsynleg eru til að allir "
 "eiginleikar þessa smáforrits virki."
 
-#. lib/checkDependencies.js:519
+#. lib/checkDependencies.js:520
 #, fuzzy
 msgid "Please install these packages:"
 msgstr "Endilega settu upp: %s"
 
-#. lib/checkDependencies.js:522 lib/checkDependencies.js:524
-#. lib/checkDependencies.js:532
+#. lib/checkDependencies.js:523 lib/checkDependencies.js:525
+#. lib/checkDependencies.js:533
 msgid "Some dependencies are not installed!"
 msgstr "Sum kerfisákvæði eru ekki uppsett!"
 
-#. lib/checkDependencies.js:526 lib/checkDependencies.js:534
+#. lib/checkDependencies.js:527 lib/checkDependencies.js:535
 msgid "Install these packages now"
 msgstr ""
 
