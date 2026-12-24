@@ -1,0 +1,636 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "general_page",
+      "themes_page",
+      "wallpaper_page",
+      "apps_page"
+    ],
+    "general_page": {
+      "type": "page",
+      "title": "General",
+      "sections": [
+        "panel_section",
+        "automation_section",
+        "brightness_section"
+      ]
+    },
+    "themes_page": {
+      "type": "page",
+      "title": "Themes",
+      "sections": [
+        "theme_actions_section",
+        "light_theme_section",
+        "dark_theme_section"
+      ]
+    },
+    "wallpaper_page": {
+      "type": "page",
+      "title": "Wallpaper",
+      "sections": [
+        "wallpaper_general_section",
+        "wallpaper_single_section",
+        "wallpaper_slideshow_section"
+      ]
+    },
+    "apps_page": {
+      "type": "page",
+      "title": "Apps & Commands",
+      "sections": [
+        "app_presets_section",
+        "vscode_section",
+        "antigravity_section",
+        "zed_section",
+        "alacritty_section",
+        "kitty_section",
+        "ghostty_section",
+        "custom_commands_section"
+      ]
+    },
+    "panel_section": {
+      "type": "section",
+      "title": "Panel & Shortcut",
+      "keys": [
+        "icon-style",
+        "icon-animation-enabled",
+        "smooth-transition-enabled",
+        "transition-duration",
+        "left-click-action",
+        "toggle-keybinding"
+      ]
+    },
+    "automation_section": {
+      "type": "section",
+      "title": "Automatic Switching",
+      "keys": [
+        "automation-mode",
+        "schedule-light-time",
+        "schedule-dark-time"
+      ]
+    },
+    "brightness_section": {
+      "type": "section",
+      "title": "Screen Brightness",
+      "keys": [
+        "sync-brightness",
+        "brightness-light",
+        "brightness-dark"
+      ]
+    },
+    "theme_actions_section": {
+      "type": "section",
+      "title": "Quick Actions",
+      "keys": [
+        "capture-light-button",
+        "capture-dark-button",
+        "refresh-themes-button"
+      ]
+    },
+    "light_theme_section": {
+      "type": "section",
+      "title": "Light Mode Themes",
+      "keys": [
+        "gtk-theme-light",
+        "cinnamon-theme-light",
+        "icon-theme-light",
+        "cursor-theme-light"
+      ]
+    },
+    "dark_theme_section": {
+      "type": "section",
+      "title": "Dark Mode Themes",
+      "keys": [
+        "gtk-theme-dark",
+        "cinnamon-theme-dark",
+        "icon-theme-dark",
+        "cursor-theme-dark"
+      ]
+    },
+    "wallpaper_general_section": {
+      "type": "section",
+      "title": "Wallpaper Sync",
+      "keys": [
+        "wallpaper-sync-enabled",
+        "wallpaper-mode"
+      ]
+    },
+    "wallpaper_single_section": {
+      "type": "section",
+      "title": "Single Image",
+      "dependency": "wallpaper-sync-enabled",
+      "keys": [
+        "wallpaper-image-light",
+        "wallpaper-image-dark"
+      ]
+    },
+    "wallpaper_slideshow_section": {
+      "type": "section",
+      "title": "Native Slideshow Folders",
+      "dependency": "wallpaper-sync-enabled",
+      "keys": [
+        "wallpaper-folder-light",
+        "wallpaper-folder-dark",
+        "wallpaper-slideshow-interval",
+        "wallpaper-slideshow-random"
+      ]
+    },
+    "app_presets_section": {
+      "type": "section",
+      "title": "Third-Party App Themes",
+      "keys": [
+        "enable-app-presets",
+        "refresh-apps-button"
+      ]
+    },
+    "vscode_section": {
+      "type": "section",
+      "title": "VS Code",
+      "dependency": "app-detected-vscode",
+      "keys": [
+        "vscode-sync-enabled",
+        "vscode-theme-light",
+        "vscode-theme-dark"
+      ]
+    },
+    "antigravity_section": {
+      "type": "section",
+      "title": "Antigravity IDE",
+      "dependency": "app-detected-antigravity",
+      "keys": [
+        "antigravity-sync-enabled",
+        "antigravity-theme-light",
+        "antigravity-theme-dark"
+      ]
+    },
+    "zed_section": {
+      "type": "section",
+      "title": "Zed Editor",
+      "dependency": "app-detected-zed",
+      "keys": [
+        "zed-sync-enabled",
+        "zed-theme-light",
+        "zed-theme-dark"
+      ]
+    },
+    "alacritty_section": {
+      "type": "section",
+      "title": "Alacritty",
+      "dependency": "app-detected-alacritty",
+      "keys": [
+        "alacritty-sync-enabled",
+        "alacritty-theme-light",
+        "alacritty-theme-dark"
+      ]
+    },
+    "kitty_section": {
+      "type": "section",
+      "title": "Kitty",
+      "dependency": "app-detected-kitty",
+      "keys": [
+        "kitty-sync-enabled",
+        "kitty-theme-light",
+        "kitty-theme-dark"
+      ]
+    },
+    "ghostty_section": {
+      "type": "section",
+      "title": "Ghostty",
+      "dependency": "app-detected-ghostty",
+      "keys": [
+        "ghostty-sync-enabled",
+        "ghostty-theme-light",
+        "ghostty-theme-dark"
+      ]
+    },
+    "custom_commands_section": {
+      "type": "section",
+      "title": "Custom Commands",
+      "keys": [
+        "run-custom-commands",
+        "custom-command-light",
+        "custom-command-dark"
+      ]
+    }
+  },
+  "icon-style": {
+    "type": "combobox",
+    "default": "color",
+    "description": "Panel icon style",
+    "tooltip": "Choose between full-color custom Sun/Moon icons or monochrome symbolic icons that match the panel theme.",
+    "options": {
+      "Colored (Sun & Moon)": "color",
+      "Symbolic (Monochrome)": "symbolic"
+    }
+  },
+  "icon-animation-enabled": {
+    "type": "switch",
+    "default": true,
+    "description": "Animate icon when switching",
+    "tooltip": "Play a smooth rotation and scale transition when toggling between Light and Dark mode."
+  },
+  "smooth-transition-enabled": {
+    "type": "switch",
+    "default": true,
+    "description": "Smooth screen transition (Crossfade)",
+    "tooltip": "Captures the screen briefly and fades smoothly into the new theme so all windows switch uniformly at once."
+  },
+  "transition-duration": {
+    "type": "scale",
+    "default": 300,
+    "min": 150,
+    "max": 1200,
+    "step": 50,
+    "dependency": "smooth-transition-enabled",
+    "description": "Transition duration (ms)"
+  },
+  "left-click-action": {
+    "type": "combobox",
+    "default": "toggle",
+    "description": "Left-click action",
+    "tooltip": "Choose whether left-clicking the panel icon immediately toggles Light/Dark or opens the popup menu. Middle-click always performs the other action.",
+    "options": {
+      "Toggle Light/Dark immediately": "toggle",
+      "Open quick status menu": "menu"
+    }
+  },
+  "toggle-keybinding": {
+    "type": "keybinding",
+    "default": "<Super><Alt>d",
+    "description": "Toggle Light/Dark shortcut",
+    "tooltip": "Global keyboard shortcut to switch between Light and Dark mode."
+  },
+  "automation-mode": {
+    "type": "combobox",
+    "default": "manual",
+    "description": "Automation mode",
+    "tooltip": "Choose how themes switch automatically. Manual overrides are respected until the next real transition.",
+    "options": {
+      "Manual only": "manual",
+      "Follow Cinnamon Night Light": "night-light",
+      "Fixed schedule": "schedule"
+    }
+  },
+  "schedule-light-time": {
+    "type": "timechooser",
+    "default": {
+      "h": 7,
+      "m": 0,
+      "s": 0
+    },
+    "dependency": "automation-mode=schedule",
+    "description": "Switch to Light mode at",
+    "tooltip": "Local time when Light mode should activate."
+  },
+  "schedule-dark-time": {
+    "type": "timechooser",
+    "default": {
+      "h": 19,
+      "m": 0,
+      "s": 0
+    },
+    "dependency": "automation-mode=schedule",
+    "description": "Switch to Dark mode at",
+    "tooltip": "Local time when Dark mode should activate."
+  },
+  "sync-brightness": {
+    "type": "switch",
+    "default": false,
+    "description": "Sync screen brightness",
+    "tooltip": "Automatically adjust laptop/monitor backlight brightness when switching modes."
+  },
+  "brightness-light": {
+    "type": "scale",
+    "default": 85,
+    "min": 5,
+    "max": 100,
+    "step": 5,
+    "dependency": "sync-brightness",
+    "description": "Light mode brightness (%)"
+  },
+  "brightness-dark": {
+    "type": "scale",
+    "default": 45,
+    "min": 5,
+    "max": 100,
+    "step": 5,
+    "dependency": "sync-brightness",
+    "description": "Dark mode brightness (%)"
+  },
+  "capture-light-button": {
+    "type": "button",
+    "description": "Capture current system themes as Light",
+    "callback": "onCaptureLightThemes"
+  },
+  "capture-dark-button": {
+    "type": "button",
+    "description": "Capture current system themes as Dark",
+    "callback": "onCaptureDarkThemes"
+  },
+  "refresh-themes-button": {
+    "type": "button",
+    "description": "Refresh installed themes list",
+    "callback": "onRefreshThemesList"
+  },
+  "gtk-theme-light": {
+    "type": "combobox",
+    "default": "",
+    "description": "Applications (GTK) theme",
+    "options": {
+      "(Unchanged)": ""
+    }
+  },
+  "cinnamon-theme-light": {
+    "type": "combobox",
+    "default": "",
+    "description": "Desktop (Cinnamon) theme",
+    "options": {
+      "(Unchanged)": ""
+    }
+  },
+  "icon-theme-light": {
+    "type": "combobox",
+    "default": "",
+    "description": "Icons theme",
+    "options": {
+      "(Unchanged)": ""
+    }
+  },
+  "cursor-theme-light": {
+    "type": "combobox",
+    "default": "",
+    "description": "Mouse pointer (Cursor) theme",
+    "options": {
+      "(Unchanged)": ""
+    }
+  },
+  "gtk-theme-dark": {
+    "type": "combobox",
+    "default": "",
+    "description": "Applications (GTK) theme",
+    "options": {
+      "(Unchanged)": ""
+    }
+  },
+  "cinnamon-theme-dark": {
+    "type": "combobox",
+    "default": "",
+    "description": "Desktop (Cinnamon) theme",
+    "options": {
+      "(Unchanged)": ""
+    }
+  },
+  "icon-theme-dark": {
+    "type": "combobox",
+    "default": "",
+    "description": "Icons theme",
+    "options": {
+      "(Unchanged)": ""
+    }
+  },
+  "cursor-theme-dark": {
+    "type": "combobox",
+    "default": "",
+    "description": "Mouse pointer (Cursor) theme",
+    "options": {
+      "(Unchanged)": ""
+    }
+  },
+  "wallpaper-sync-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Enable Day/Night wallpaper sync"
+  },
+  "wallpaper-mode": {
+    "type": "combobox",
+    "default": "single",
+    "dependency": "wallpaper-sync-enabled",
+    "description": "Wallpaper mode",
+    "options": {
+      "Single image": "single",
+      "Slideshow folder (native Cinnamon)": "slideshow"
+    }
+  },
+  "wallpaper-image-light": {
+    "type": "filechooser",
+    "default": "",
+    "select-dir": false,
+    "dependency": "wallpaper-mode=single",
+    "description": "Light mode wallpaper image"
+  },
+  "wallpaper-image-dark": {
+    "type": "filechooser",
+    "default": "",
+    "select-dir": false,
+    "dependency": "wallpaper-mode=single",
+    "description": "Dark mode wallpaper image"
+  },
+  "wallpaper-folder-light": {
+    "type": "filechooser",
+    "default": "",
+    "select-dir": true,
+    "dependency": "wallpaper-mode=slideshow",
+    "description": "Light mode wallpaper folder"
+  },
+  "wallpaper-folder-dark": {
+    "type": "filechooser",
+    "default": "",
+    "select-dir": true,
+    "dependency": "wallpaper-mode=slideshow",
+    "description": "Dark mode wallpaper folder"
+  },
+  "wallpaper-slideshow-interval": {
+    "type": "spinbutton",
+    "default": 15,
+    "min": 1,
+    "max": 1440,
+    "step": 1,
+    "units": "minutes",
+    "dependency": "wallpaper-mode=slideshow",
+    "description": "Slideshow interval"
+  },
+  "wallpaper-slideshow-random": {
+    "type": "switch",
+    "default": true,
+    "dependency": "wallpaper-mode=slideshow",
+    "description": "Play slideshow in random order"
+  },
+  "enable-app-presets": {
+    "type": "switch",
+    "default": false,
+    "description": "Enable third-party app theme sync"
+  },
+  "refresh-apps-button": {
+    "type": "button",
+    "dependency": "enable-app-presets",
+    "description": "Refresh detected apps and installed themes",
+    "callback": "onRefreshAppsList"
+  },
+  "app-detected-vscode": {
+    "type": "generic",
+    "default": false
+  },
+  "app-detected-antigravity": {
+    "type": "generic",
+    "default": false
+  },
+  "app-detected-zed": {
+    "type": "generic",
+    "default": false
+  },
+  "app-detected-alacritty": {
+    "type": "generic",
+    "default": false
+  },
+  "app-detected-kitty": {
+    "type": "generic",
+    "default": false
+  },
+  "app-detected-ghostty": {
+    "type": "generic",
+    "default": false
+  },
+  "vscode-sync-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Sync VS Code"
+  },
+  "vscode-theme-light": {
+    "type": "combobox",
+    "default": "Default Light Modern",
+    "dependency": "vscode-sync-enabled",
+    "description": "VS Code Light theme",
+    "options": {
+      "Default Light Modern": "Default Light Modern"
+    }
+  },
+  "vscode-theme-dark": {
+    "type": "combobox",
+    "default": "Default Dark Modern",
+    "dependency": "vscode-sync-enabled",
+    "description": "VS Code Dark theme",
+    "options": {
+      "Default Dark Modern": "Default Dark Modern"
+    }
+  },
+  "antigravity-sync-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Sync Antigravity IDE"
+  },
+  "antigravity-theme-light": {
+    "type": "combobox",
+    "default": "Default Light Modern",
+    "dependency": "antigravity-sync-enabled",
+    "description": "Antigravity Light theme",
+    "options": {
+      "Default Light Modern": "Default Light Modern"
+    }
+  },
+  "antigravity-theme-dark": {
+    "type": "combobox",
+    "default": "Default Dark Modern",
+    "dependency": "antigravity-sync-enabled",
+    "description": "Antigravity Dark theme",
+    "options": {
+      "Default Dark Modern": "Default Dark Modern"
+    }
+  },
+  "zed-sync-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Sync Zed Editor"
+  },
+  "zed-theme-light": {
+    "type": "combobox",
+    "default": "One Light",
+    "dependency": "zed-sync-enabled",
+    "description": "Zed Light theme",
+    "options": {
+      "One Light": "One Light"
+    }
+  },
+  "zed-theme-dark": {
+    "type": "combobox",
+    "default": "One Dark",
+    "dependency": "zed-sync-enabled",
+    "description": "Zed Dark theme",
+    "options": {
+      "One Dark": "One Dark"
+    }
+  },
+  "alacritty-sync-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Sync Alacritty"
+  },
+  "alacritty-theme-light": {
+    "type": "entry",
+    "default": "",
+    "dependency": "alacritty-sync-enabled",
+    "description": "Alacritty Light theme file path"
+  },
+  "alacritty-theme-dark": {
+    "type": "entry",
+    "default": "",
+    "dependency": "alacritty-sync-enabled",
+    "description": "Alacritty Dark theme file path"
+  },
+  "kitty-sync-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Sync Kitty"
+  },
+  "kitty-theme-light": {
+    "type": "entry",
+    "default": "",
+    "dependency": "kitty-sync-enabled",
+    "description": "Kitty Light theme path"
+  },
+  "kitty-theme-dark": {
+    "type": "entry",
+    "default": "",
+    "dependency": "kitty-sync-enabled",
+    "description": "Kitty Dark theme path"
+  },
+  "ghostty-sync-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Sync Ghostty"
+  },
+  "ghostty-theme-light": {
+    "type": "combobox",
+    "default": "",
+    "dependency": "ghostty-sync-enabled",
+    "description": "Ghostty Light theme",
+    "options": {
+      "(Unchanged)": ""
+    }
+  },
+  "ghostty-theme-dark": {
+    "type": "combobox",
+    "default": "",
+    "dependency": "ghostty-sync-enabled",
+    "description": "Ghostty Dark theme",
+    "options": {
+      "(Unchanged)": ""
+    }
+  },
+  "run-custom-commands": {
+    "type": "switch",
+    "default": false,
+    "description": "Run custom shell commands on switch"
+  },
+  "custom-command-light": {
+    "type": "entry",
+    "default": "",
+    "dependency": "run-custom-commands",
+    "description": "Command for Light mode"
+  },
+  "custom-command-dark": {
+    "type": "entry",
+    "default": "",
+    "dependency": "run-custom-commands",
+    "description": "Command for Dark mode"
+  }
+}
