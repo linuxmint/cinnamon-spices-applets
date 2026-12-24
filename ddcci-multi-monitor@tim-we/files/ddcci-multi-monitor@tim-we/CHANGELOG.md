@@ -1,3 +1,8 @@
+### 1.3.2 - 20261219
+
+* Declared support for vertical panels, so adding the applet to a panel on the left or right edge no longer shows the "does not support panels of that type" dialog.
+* The applet label is hidden in vertical panels, where it does not fit.
+
 ### 1.3.1 - 20250928
 
 * Added (optional) retry logic to monitor detection process to handle intermittent detection issues.
