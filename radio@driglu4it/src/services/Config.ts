@@ -72,9 +72,7 @@ const createConfig = () => {
     appletSettings.bind<number>('last-volume', 'lastVolume')
 
     const handleUserStationsChanged = (newVal: Channel[]) => {
-        // temporariy solution to fix typo in settings-schema
-        // @ts-ignore
-        const trimmedStations = newVal.map(val => { return { ...val, url: val.url?.trim() || val.ur.trim() } })
+        const trimmedStations = newVal.map(val => { return { ...val, url: val.url?.trim() ?? '' } })
         if (isEqual(previousUserStations, trimmedStations)) return
         stationsHandler.forEach(changeHandler => changeHandler(trimmedStations))
         previousUserStations = trimmedStations
