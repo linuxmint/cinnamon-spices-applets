@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: franco-arabic@arabybot 1.0.0\n"
+"Language: fr\n"
+"PO-Revision-Date: 2026-12-25 04:00+0000\n"
+"Last-Translator: ArabyBot <support@arabybot.com>\n"
+"Language-Team: ArabyBot <support@arabybot.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. metadata.json->name
+#. settings-schema.json->main->title
+#: applet.js:35
+msgid "Franco to Arabic"
+msgstr "Franco vers arabe"
+
+#: applet.js:74
+msgid "ezayak ya basha"
+msgstr "ezayak ya basha"
+
+#: applet.js:140
+msgid "Press Enter to copy it."
+msgstr "Appuyez sur Entrée pour le copier."
+
+#: applet.js:140
+msgid "Write Arabic in Latin letters and digits."
+msgstr "Écrivez l'arabe en lettres latines et en chiffres."
+
+#. metadata.json->description
+msgid "Type Arabic in Latin letters (ezayak, 3amel eh) and copy it in Arabic script. Works offline."
+msgstr "Tapez l'arabe en lettres latines (ezayak, 3amel eh) et copiez-le en écriture arabe. Fonctionne hors ligne."
+
+#. settings-schema.json->behaviour->title
+msgid "Behaviour"
+msgstr "Comportement"
+
+#. settings-schema.json->shortcut->description
+msgid "Keyboard shortcut that opens the box"
+msgstr "Raccourci clavier qui ouvre la fenêtre"
+
+#. settings-schema.json->primary-too->description
+msgid "Also put the text where the middle mouse button pastes from"
+msgstr "Placer aussi le texte dans la sélection collée par le bouton central de la souris"
