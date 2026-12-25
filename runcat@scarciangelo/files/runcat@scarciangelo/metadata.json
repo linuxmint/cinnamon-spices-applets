@@ -1,0 +1,7 @@
+{
+    "uuid": "runcat@scarciangelo",
+    "name": "RunCat by Scarci Angelo",
+    "description": "An animated cat that runs faster as CPU usage increases",
+    "version": "2.1",
+    "max-instances": 1
+}

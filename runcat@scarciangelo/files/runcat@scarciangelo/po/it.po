@@ -1,0 +1,87 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "An animated cat that runs faster as CPU usage increases"
+msgstr "Un gatto animato che corre più veloce quando aumenta l'uso della CPU"
+
+msgid "Cat size relative to the panel"
+msgstr "Dimensione del gatto rispetto al pannello"
+
+msgid "scale"
+msgstr "scala"
+
+msgid "Raise the cat (px) to align it with the percentage"
+msgstr "Alza il gatto (px) per allinearlo alla percentuale"
+
+msgid "Cat color"
+msgstr "Colore del gatto"
+
+msgid "Automatic (follows panel theme)"
+msgstr "Automatico (segue il tema del pannello)"
+
+msgid "Custom color"
+msgstr "Colore personalizzato"
+
+msgid "Changes with CPU load"
+msgstr "Cambia in base al carico della CPU"
+
+msgid "Custom cat color"
+msgstr "Colore personalizzato del gatto"
+
+msgid "Animation"
+msgstr "Animazione"
+
+msgid "Animation speed"
+msgstr "Velocità dell'animazione"
+
+msgid "Cat sleeps when the CPU is idle"
+msgstr "Il gatto dorme quando la CPU è a riposo"
+
+msgid "Sleep at or below this CPU usage"
+msgstr "Dorme quando l'uso della CPU è pari o inferiore a"
+
+msgid "Percentage and load colors"
+msgstr "Percentuale e colori del carico"
+
+msgid "Show CPU percentage"
+msgstr "Mostra la percentuale della CPU"
+
+msgid "Color the percentage by load"
+msgstr "Colora la percentuale in base al carico"
+
+msgid "Medium load starts at"
+msgstr "Il carico medio inizia a"
+
+msgid "High load starts at"
+msgstr "Il carico alto inizia a"
+
+msgid "Color for low load"
+msgstr "Colore per carico basso"
+
+msgid "Color for medium load"
+msgstr "Colore per carico medio"
+
+msgid "Color for high load"
+msgstr "Colore per carico alto"
+
+msgid "Behaviour"
+msgstr "Comportamento"
+
+msgid "CPU refresh interval"
+msgstr "Intervallo di aggiornamento della CPU"
+
+msgid "Click opens System Monitor"
+msgstr "Il clic apre il Monitor di sistema"
+
+msgid "Custom command on click (empty = automatic)"
+msgstr "Comando personalizzato al clic (vuoto = automatico)"
+
+msgid "CPU Usage: "
+msgstr "Uso CPU: "
+
+msgid "no frames found in "
+msgstr "nessun fotogramma trovato in "
+
+msgid "No system monitor found. Set the command in the applet settings."
+msgstr "Nessun monitor di sistema trovato. Indica il comando nelle impostazioni dell'applet."
+

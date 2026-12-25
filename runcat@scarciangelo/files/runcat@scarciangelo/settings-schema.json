@@ -1,0 +1,139 @@
+{
+    "layout_header": {
+        "type": "header",
+        "description": "RunCat by Scarci Angelo"
+    },
+    "icon_scale": {
+        "type": "spinbutton",
+        "default": 0.8,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.1,
+        "units": "scale",
+        "description": "Cat size relative to the panel"
+    },
+    "icon_offset_y": {
+        "type": "spinbutton",
+        "default": 1,
+        "min": -20,
+        "max": 20,
+        "step": 1,
+        "units": "px",
+        "description": "Raise the cat (px) to align it with the percentage"
+    },
+    "cat_color_mode": {
+        "type": "combobox",
+        "default": "load",
+        "description": "Cat color",
+        "options": {
+            "Automatic (follows panel theme)": "theme",
+            "Custom color": "custom",
+            "Changes with CPU load": "load"
+        }
+    },
+    "cat_color_custom": {
+        "type": "colorchooser",
+        "default": "#FFFFFF",
+        "description": "Custom cat color",
+        "dependency": "cat_color_mode=custom"
+    },
+    "anim_header": {
+        "type": "header",
+        "description": "Animation"
+    },
+    "speed": {
+        "type": "spinbutton",
+        "default": 1.0,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.1,
+        "units": "x",
+        "description": "Animation speed"
+    },
+    "sleep_enabled": {
+        "type": "switch",
+        "default": true,
+        "description": "Cat sleeps when the CPU is idle"
+    },
+    "sleep_threshold": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "units": "%",
+        "description": "Sleep at or below this CPU usage",
+        "dependency": "sleep_enabled"
+    },
+    "label_header": {
+        "type": "header",
+        "description": "Percentage and load colors"
+    },
+    "show_percentage": {
+        "type": "switch",
+        "default": true,
+        "description": "Show CPU percentage"
+    },
+    "color_percentage": {
+        "type": "switch",
+        "default": true,
+        "description": "Color the percentage by load"
+    },
+    "threshold_medium": {
+        "type": "spinbutton",
+        "default": 40,
+        "min": 1,
+        "max": 99,
+        "step": 1,
+        "units": "%",
+        "description": "Medium load starts at"
+    },
+    "threshold_high": {
+        "type": "spinbutton",
+        "default": 75,
+        "min": 2,
+        "max": 100,
+        "step": 1,
+        "units": "%",
+        "description": "High load starts at"
+    },
+    "color_low": {
+        "type": "colorchooser",
+        "default": "#C0BFBC",
+        "description": "Color for low load"
+    },
+    "color_medium": {
+        "type": "colorchooser",
+        "default": "#FF9500",
+        "description": "Color for medium load"
+    },
+    "color_high": {
+        "type": "colorchooser",
+        "default": "#FF3B30",
+        "description": "Color for high load"
+    },
+    "behaviour_header": {
+        "type": "header",
+        "description": "Behaviour"
+    },
+    "update_interval": {
+        "type": "spinbutton",
+        "default": 1,
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "units": "s",
+        "description": "CPU refresh interval"
+    },
+    "open_monitor_on_click": {
+        "type": "switch",
+        "default": true,
+        "description": "Click opens System Monitor"
+    },
+    "monitor_command": {
+        "type": "entry",
+        "default": "",
+        "description": "Custom command on click (empty = automatic)",
+        "dependency": "open_monitor_on_click"
+    }
+}
