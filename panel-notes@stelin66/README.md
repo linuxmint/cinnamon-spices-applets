@@ -44,3 +44,7 @@ MIT. See LICENSE.
 ## Editor
 
 ![GTK4 editor with automatic saving](editor.webp)
+
+## Gnote import
+
+![Gnote import dialog](import.webp)
