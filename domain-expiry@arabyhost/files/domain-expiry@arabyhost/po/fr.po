@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: domain-expiry@arabyhost 1.0.0\n"
+"Language: fr\n"
+"PO-Revision-Date: 2026-12-25 04:00+0000\n"
+"Last-Translator: ArabyHost <support@arabyhost.com>\n"
+"Language-Team: ArabyHost <support@arabyhost.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: applet.js:133
+#, javascript-format
+msgid "%sd"
+msgstr "%s j"
+
+#. metadata.json->name
+#: applet.js:134
+msgid "Domain Expiry"
+msgstr "Expiration des domaines"
+
+#: applet.js:140
+msgid "No domains yet"
+msgstr "Aucun domaine pour l'instant"
+
+#: applet.js:144
+msgid "Asking the registries…"
+msgstr "Interrogation des registres…"
+
+#: applet.js:144
+msgid "Check again now"
+msgstr "Vérifier maintenant"
+
+#: applet.js:149
+msgid "Choose the domains…"
+msgstr "Choisir les domaines…"
+
+#: applet.js:173
+msgid "not a domain name"
+msgstr "pas un nom de domaine"
+
+#: applet.js:175
+msgid "no date"
+msgstr "sans date"
+
+#: applet.js:175
+msgid "not checked yet"
+msgstr "pas encore vérifié"
+
+#: applet.js:177
+msgid "expired"
+msgstr "expiré"
+
+#: applet.js:179
+msgid "expires today"
+msgstr "expire aujourd'hui"
+
+#: applet.js:180
+#, javascript-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d jour"
+msgstr[1] "%d jours"
+
+#: applet.js:186
+#, javascript-format
+msgid "Expires on %s"
+msgstr "Expire le %s"
+
+#: applet.js:188
+msgid "The date comes from your settings."
+msgstr "La date vient de vos paramètres."
+
+#: applet.js:190
+#, javascript-format
+msgid "Registered at %s"
+msgstr "Enregistré chez %s"
+
+#: applet.js:192
+msgid "The registry does not know this domain."
+msgstr "Le registre ne connaît pas ce domaine."
+
+#: applet.js:194
+msgid "Its registry does not publish the date. You can write it in the settings."
+msgstr "Son registre ne publie pas la date. Vous pouvez l'écrire dans les paramètres."
+
+#: applet.js:196
+msgid "The registry did not answer. The applet will ask again."
+msgstr "Le registre n'a pas répondu. L'applet réessaiera."
+
+#: applet.js:198
+#, javascript-format
+msgid "Checked on %s"
+msgstr "Vérifié le %s"
+
+#: applet.js:200
+msgid "Write it like example.com in the settings."
+msgstr "Écrivez-le sous la forme example.com dans les paramètres."
+
+#: applet.js:201
+msgid "The registry has not been asked yet."
+msgstr "Le registre n'a pas encore été interrogé."
+
+#: applet.js:317
+#, javascript-format
+msgid "%s has expired"
+msgstr "%s a expiré"
+
+#: applet.js:317
+#, javascript-format
+msgid "It expired on %s. Ask your registrar if it can still be renewed."
+msgstr "Il a expiré le %s. Demandez à votre registrar s'il peut encore être renouvelé."
+
+#: applet.js:319
+#, javascript-format
+msgid "%s expires soon"
+msgstr "%s expire bientôt"
+
+#: applet.js:319
+#, javascript-format
+msgid "It expires on %s. Renew it before that day."
+msgstr "Il expire le %s. Renouvelez-le avant cette date."
+
+#. metadata.json->description
+msgid "Shows how many days your domain names have left and warns you before one expires."
+msgstr "Affiche le nombre de jours restants pour vos noms de domaine et vous prévient avant l'expiration."
+
+#. settings-schema.json->main->title
+msgid "Domains"
+msgstr "Domaines"
+
+#. settings-schema.json->names->title
+#. settings-schema.json->domains->description
+msgid "Your domains"
+msgstr "Vos domaines"
+
+#. settings-schema.json->panel->title
+msgid "Panel"
+msgstr "Tableau de bord"
+
+#. settings-schema.json->warnings->title
+msgid "Warnings"
+msgstr "Alertes"
+
+#. settings-schema.json->domains->columns->title
+msgid "Domain"
+msgstr "Domaine"
+
+#. settings-schema.json->domains->columns->title
+msgid "Expiry date, if the registry hides it"
+msgstr "Date d'expiration, si le registre la cache"
+
+#. settings-schema.json->domains-note->description
+msgid "Write a date as YYYY-MM-DD. Leave it empty for .com, .net, .org and most other endings: the applet asks their registry."
+msgstr "Écrivez la date sous la forme YYYY-MM-DD. Laissez-la vide pour .com, .net, .org et la plupart des autres extensions : l'applet interroge leur registre."
+
+#. settings-schema.json->show-days->description
+msgid "Show the days left of the first domain to expire"
+msgstr "Afficher les jours restants du premier domaine à expirer"
+
+#. settings-schema.json->warn-days->units
+msgid "days"
+msgstr "jours"
+
+#. settings-schema.json->warn-days->description
+msgid "Warn me before a domain expires"
+msgstr "M'avertir avant l'expiration d'un domaine"
+
+#. settings-schema.json->notify->description
+msgid "Send a desktop notification too"
+msgstr "Envoyer aussi une notification sur le bureau"

@@ -1,0 +1,63 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["main"],
+        "main": {
+            "type": "page",
+            "title": "Domains",
+            "sections": ["names", "panel", "warnings"]
+        },
+        "names": {
+            "type": "section",
+            "title": "Your domains",
+            "keys": ["domains", "domains-note"]
+        },
+        "panel": {
+            "type": "section",
+            "title": "Panel",
+            "keys": ["show-days"]
+        },
+        "warnings": {
+            "type": "section",
+            "title": "Warnings",
+            "keys": ["warn-days", "notify"]
+        }
+    },
+    "domains": {
+        "type": "list",
+        "description": "Your domains",
+        "columns": [
+            {"id": "name", "title": "Domain", "type": "string", "default": ""},
+            {"id": "date", "title": "Expiry date, if the registry hides it", "type": "string", "default": ""}
+        ],
+        "default": [],
+        "height": 260
+    },
+    "domains-note": {
+        "type": "label",
+        "description": "Write a date as YYYY-MM-DD. Leave it empty for .com, .net, .org and most other endings: the applet asks their registry."
+    },
+    "show-days": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the days left of the first domain to expire"
+    },
+    "warn-days": {
+        "type": "spinbutton",
+        "default": 30,
+        "min": 1,
+        "max": 180,
+        "step": 1,
+        "units": "days",
+        "description": "Warn me before a domain expires"
+    },
+    "notify": {
+        "type": "switch",
+        "default": true,
+        "description": "Send a desktop notification too"
+    },
+    "known": {
+        "type": "generic",
+        "default": {}
+    }
+}
