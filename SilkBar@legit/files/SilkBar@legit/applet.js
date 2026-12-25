@@ -460,6 +460,32 @@ class SilkBarApplet extends Applet.Applet {
         );
     }
 
+_getActionWindow() {
+    try {
+        let win = global.display.focus_window;
+
+        if (!win) return null;
+
+        if (win.get_window_type() !== Meta.WindowType.NORMAL) {
+            let parent = (
+                typeof win.get_transient_for === "function"
+            ) ? win.get_transient_for() : null;
+
+            if (!parent ||
+                parent.get_window_type() !== Meta.WindowType.NORMAL) {
+                return null;
+            }
+
+            win = parent;
+        }
+
+        return win;
+    } catch (err) {
+        logError(err, "SilkBar: Could not resolve active window");
+        return null;
+    }
+}
+
     _addAction(menu, title, callback) {
         let item = new PopupMenu.PopupMenuItem(title);
 
