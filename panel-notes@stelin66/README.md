@@ -40,3 +40,7 @@ English and Swedish are included. Translations are welcome.
 ## License
 
 MIT. See LICENSE.
+
+## Editor
+
+![GTK4 editor with automatic saving](editor.webp)
