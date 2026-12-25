@@ -1,0 +1,11 @@
+.panel-notes-menu {
+    min-width: 230px;
+}
+.panel-notes-search {
+    min-width: 205px;
+    padding: 6px 9px;
+    border-radius: 6px;
+}
+.panel-notes-more {
+    padding: 5px 8px;
+}

@@ -1,0 +1,124 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: panel-notes@stelin66 0.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: stelin66\n"
+"Language-Team: Swedish\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose Gnote folder"
+msgstr ""
+
+msgid "Choose another folder…"
+msgstr ""
+
+msgid "Copy existing Gnote notes. Originals are unchanged. Formatting is imported as plain text."
+msgstr ""
+
+#, python-format
+msgid "Could not move note: %s"
+msgstr ""
+
+msgid "Could not read notes"
+msgstr ""
+
+#, python-format
+msgid "Could not save. Your text remains in the window: %s"
+msgstr ""
+
+msgid "File exceeds 32 MB"
+msgstr ""
+
+msgid "Folder does not exist"
+msgstr ""
+
+msgid "GTK4 and PyGObject are required. Install python3-gi and gir1.2-gtk-4.0 using your package manager."
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Import Gnote"
+msgstr ""
+
+msgid "Import Gnote notes…"
+msgstr ""
+
+#, python-format
+msgid "Imported: %d • Already imported: %d • Errors: %d"
+msgstr ""
+
+msgid "Invalid note ID"
+msgstr ""
+
+msgid "Invalid note file"
+msgstr ""
+
+msgid "Local notes with instant search and automatic saving in a GTK4 editor."
+msgstr ""
+
+msgid "Missing note-content"
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Move this note to trash?"
+msgstr ""
+
+msgid "Move to trash"
+msgstr ""
+
+msgid "New note"
+msgstr ""
+
+msgid "Next ›"
+msgstr ""
+
+msgid "No notes yet"
+msgstr ""
+
+msgid "No results"
+msgstr ""
+
+msgid "Not a Gnote note"
+msgstr ""
+
+msgid "Notes – error"
+msgstr ""
+
+msgid "Panel Notes"
+msgstr ""
+
+msgid "Saved automatically"
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search notes…"
+msgstr ""
+
+msgid "Some files could not be read – show errors"
+msgstr ""
+
+msgid "The note remains as a file in the application's trash folder."
+msgstr ""
+
+msgid "Use new, open ID or import"
+msgstr ""
+
+msgid "‹ Previous"
+msgstr ""

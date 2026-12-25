@@ -1,0 +1,7 @@
+{
+  "uuid": "panel-notes@stelin66",
+  "name": "Panel Notes",
+  "description": "Local notes with instant search and automatic saving in a GTK4 editor.",
+  "version": "0.2.0",
+  "max-instances": 1
+}
