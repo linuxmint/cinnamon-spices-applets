@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=Hicolor
+Comment=Icons bundled with ActionCenter applet
+Directories=scalable/status
+
+[scalable/status]
+Size=16
+MinSize=8
+MaxSize=512
+Context=Status
+Type=Scalable
