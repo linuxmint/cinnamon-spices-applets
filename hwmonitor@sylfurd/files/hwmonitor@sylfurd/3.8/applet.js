@@ -470,6 +470,8 @@ GraphicalHWMonitorApplet.prototype = {
             _gsmApp.activate();
         else if (GLib.find_program_in_path("gnome-system-monitor"))
             Util.spawnCommandLineAsync("gnome-system-monitor");
+        else if (GLib.find_program_in_path("superlight"))
+            Util.spawnCommandLineAsync("superlight");
     },
 
     _runSysMonActivate: function() {
