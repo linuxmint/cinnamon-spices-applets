@@ -1,0 +1,29 @@
+.miau-caja { padding: 16px 22px; spacing: 12px; min-width: 270px; }
+.miau-fase { font-size: 1.05em; text-align: center; }
+.miau-tiempo { font-size: 2.3em; font-weight: bold; text-align: center; }
+.miau-nota { font-size: 0.95em; text-align: center; }
+.miau-horas { spacing: 12px; }
+.miau-columna { spacing: 4px; padding: 10px 12px; border-radius: 18px; background-color: rgba(128, 128, 128, 0.14); }
+.miau-selector { spacing: 4px; }
+.miau-numero { font-size: 1.7em; font-weight: bold; min-width: 44px; text-align: center; }
+.miau-flecha { padding: 3px 14px; border-radius: 12px; }
+.miau-flecha:hover, .miau-flecha:focus { background-color: rgba(128, 128, 128, 0.35); }
+.miau-botones { spacing: 10px; }
+.miau-boton { padding: 8px 18px; border-radius: 18px; background-color: rgba(128, 128, 128, 0.25); }
+.miau-boton:hover, .miau-boton:focus { background-color: rgba(128, 128, 128, 0.45); }
+.miau-digitos { font-feature-settings: "tnum"; text-align: center; }
+.miau-boton-principal { color: #ffffff; }
+.miau-panel { margin-left: 5px; }
+.miau-elegir { spacing: 12px; }
+.miau-sesion { spacing: 12px; }
+.miau-enfocado { font-size: 0.95em; max-width: 250px; }
+.miau-tarea { padding: 8px 14px; border-radius: 18px; border: 1px solid rgba(128, 128, 128, 0.3); background-color: rgba(128, 128, 128, 0.14); }
+.miau-ciclos { spacing: 8px; }
+.miau-ciclo { width: 26px; height: 26px; border-radius: 13px; background-color: rgba(128, 128, 128, 0.35); font-size: 0.9em; }
+.miau-cifra { border-radius: 10px; }
+.miau-cifra:hover { background-color: rgba(128, 128, 128, 0.2); }
+.miau-campo { width: 44px; padding: 0; margin: 0; border: none; border-radius: 10px; background-color: rgba(128, 128, 128, 0.35); box-shadow: none; min-height: 0; selection-background-color: rgba(128, 128, 128, 0.7); }
+.miau-ficha { spacing: 3px; padding: 9px 10px; border-radius: 18px; background-color: rgba(128, 128, 128, 0.14); }
+.miau-ficha-titulo { spacing: 6px; }
+.miau-ficha-detalle { font-weight: bold; }
+.miau-punto { width: 8px; height: 8px; border-radius: 4px; }

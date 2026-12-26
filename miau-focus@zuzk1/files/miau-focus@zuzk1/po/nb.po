@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: miau-focus@zuzk1 0.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-24 12:00-0600\n"
+"PO-Revision-Date: 2026-12-24 12:00-0600\n"
+"Last-Translator: Zuzk1\n"
+"Language-Team: \n"
+"Language: nb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "End"
+msgstr "Slutt"
+
+msgid "Session finished"
+msgstr "Økten er ferdig"
+
+#, c-format
+msgid "Focus blocks completed: %d"
+msgstr "Fullførte fokusblokker: %d"
+
+#, c-format
+msgid "Until %s"
+msgstr "Til %s"
+
+msgid "Time to focus"
+msgstr "På tide å fokusere"
+
+msgid "Time for a break"
+msgstr "På tide med en pause"
+
+msgid "Study schedule"
+msgstr "Studietid"
+
+#, c-format
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Start session"
+msgstr "Start økten"
+
+msgid "Now"
+msgstr "Nå"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "Break"
+msgstr "Pause"
+
+#, c-format
+msgid "Starts at %s"
+msgstr "Starter kl. %s"
+
+msgid "Paused"
+msgstr "Satt på pause"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Slutter kl. %s"
+
+msgid "Resume"
+msgstr "Fortsett"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Reset"
+msgstr "Nullstill"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "Show the remaining time in the panel"
+msgstr "Vis gjenstående tid i panelet"
+
+msgid "Show the cat in the window"
+msgstr "Vis katten i vinduet"
+
+msgid "Animate the cat"
+msgstr "Animer katten"
+
+msgid "Accent color"
+msgstr "Aksentfarge"
+
+msgid "When a block ends"
+msgstr "Når en blokk er ferdig"
+
+msgid "Show a notification"
+msgstr "Vis et varsel"
+
+msgid "Play a sound"
+msgstr "Spill av en lyd"
+
+msgid "Sound"
+msgstr "Lyd"
+
+msgid "What are you going to study?"
+msgstr "Hva skal du studere?"
+
+#, c-format
+msgid "Focusing on: %s"
+msgstr "Fokuserer på: %s"
+
+msgid "A quiet study timer: choose when you start and when you finish, and it splits the time into focus and breaks"
+msgstr "En rolig studietidtaker: velg når du begynner og når du slutter, så deler den tiden i fokus og pauser"
+
+msgid "Blue"
+msgstr "Blå"
+
+msgid "Green"
+msgstr "Grønn"
+
+msgid "Cocoa"
+msgstr "Kakao"
+
+msgid "Orange"
+msgstr "Oransje"
+
+msgid "Red"
+msgstr "Rød"
+
+msgid "Eucalyptus"
+msgstr "Eukalyptus"
+
+msgid "Purple"
+msgstr "Lilla"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Navy blue"
+msgstr "Marineblå"
+
+msgid "Mustard"
+msgstr "Sennep"
+
+msgid "Vanilla"
+msgstr "Vanilje"
+
+msgid "Turquoise"
+msgstr "Turkis"
+
+msgid "Aquamarine"
+msgstr "Akvamarin"
+
+msgid "Graphite"
+msgstr "Grafitt"
+
+msgid "Sage"
+msgstr "Salvie"
+
+msgid "Coral"
+msgstr "Korall"
+
+msgid "Denim"
+msgstr "Denim"
+
+msgid "Lavender"
+msgstr "Lavendel"
+
+msgid "Petrol"
+msgstr "Petroleum"
+
+msgid "Eggplant"
+msgstr "Aubergine"
+
+msgid "Crimson"
+msgstr "Karmosin"
+
+msgid "Sand"
+msgstr "Sand"
+
+msgid "Violet"
+msgstr "Fiolett"
+
+msgid "Midnight"
+msgstr "Midnatt"
+
+msgid "Neon"
+msgstr "Neon"
+
+msgid "Ultramarine"
+msgstr "Ultramarin"
+
+msgid "Lime"
+msgstr "Lime"
