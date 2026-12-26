@@ -2012,6 +2012,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
     let connectivity = monitor.get_connectivity();
 
     if (this.mpvStatus === "PLAY") {
+      this.restart_after_reloading = true;
       if (network_available && (connectivity === NetworkConnectivity.FULL)) {
         let songTitle = this.songTitle;
         this.stop_mpv_radio(false);
@@ -2355,6 +2356,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
   set_color() {
     if (this.interval != 0 || (this.actor.get_stage() == null)) return;
     if (this.mpvStatus === "PLAY") {
+      this.restart_after_reloading = true;
       if (this.record_pid == null) {
         this.actor.style = `color: ${this.color_on};`;
       } else {
@@ -3641,6 +3643,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
       this.set_MPV_ALIAS();
       spawnCommandLine("%s %s".format(this.MPV_ALIAS, _id));
       this.mpvStatus = "PLAY";
+      this.restart_after_reloading = true;
 
       this._connect_signals();
 
@@ -3997,6 +4000,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
         this.start_mpv_radio(this.last_radio_listened_to);
       }
     }
+    this.restart_after_reloading = (this.mpvStatus === "PLAY");
   }
 
   _onButtonPressEvent(actor, event) {
@@ -4114,10 +4118,6 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
    * only if the reload of the applet is requested.
    **/
   on_applet_reloaded() {
-    if (this.mpvStatus === "PLAY") {
-      this.restart_after_reloading = true;
-    }
-
     if (this.menu.isOpen) this.menu.close();
     if (this._applet_context_menu.isOpen) this._applet_context_menu.close();
     this.songTitle = "";
@@ -4295,8 +4295,6 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
 
     // Alarm Clock:
     this.onAlarmClockChanged();
-
-    this.restart_after_reloading = false;
   }
 
   on_applet_removed_from_panel() {
@@ -5377,6 +5375,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
       }
     });
     this.context_menu_item_manageRecording.actor.visible = (this.mpvStatus === "PLAY");
+    this.restart_after_reloading = (this.mpvStatus === "PLAY");
 
     if (this.context_menu_yt_downloads && this.context_menu_yt_downloads.length > 0) {
       for (let dl of this.context_menu_yt_downloads) {
@@ -5428,6 +5427,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
     this.context_menu_item_dontCheckDep._switch.setToggleState(this.dont_check_dependencies);
     this.context_menu_item_showVolumeNearIcon._switch.setToggleState(this.show_volume_level_near_icon);
     this.context_menu_separator5.actor.visible = (this.mpvStatus === "PLAY");
+    this.restart_after_reloading = (this.mpvStatus === "PLAY");
   } // End of setContextMenuVisibilities
 
   _on_context_menu_item_wakeMeUp_toggled() {

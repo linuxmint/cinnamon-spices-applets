@@ -1,3 +1,6 @@
+### v3.15.1~20261226
+  * Better control the radio's startup when this applet starts.
+
 ### v3.15.0~20261224
   * Improves yt-dlp detection.
   * Adds Brazilian translation.
