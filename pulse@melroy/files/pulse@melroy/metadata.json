@@ -1,0 +1,8 @@
+{
+    "uuid": "pulse@melroy",
+    "name": "Pulse",
+    "description": "Monitor CPU, GPU, disk, network, RAM and local AI inference from your Cinnamon panel, with detailed graphs in a popup.",
+    "version": "1.0",
+    "max-instances": 1,
+    "cinnamon-version": ["6.4"]
+}
