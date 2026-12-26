@@ -3,6 +3,12 @@
         "type": "header",
         "description": "Window Buttons Settings"
     },
+    "use-theme-buttons": {
+        "type": "switch",
+        "default": false,
+        "description": "Use buttons from the current theme",
+        "tooltip": "Uses the close, minimize and maximize buttons from the current application theme, the same buttons shown on window title bars. While a window is maximized, the middle button shows that theme's restore button. If that theme has no button images, the Default buttons are used."
+    },
     "buttons-style": {
         "type": "entry",
         "description": "Window Buttons Style  (Example: minimize:maximize:close:icon)",
@@ -12,7 +18,8 @@
     "buttons-theme": {
         "type": "combobox",
         "default": "default",
-        "description": "Buttons Theme  (Needs Restart Cinnamon)",
+        "dependency": "!use-theme-buttons",
+        "description": "Buttons Theme",
         "options": {
             "Default": "default",
             "Mac-OS-X": "Mac-OS-X",
