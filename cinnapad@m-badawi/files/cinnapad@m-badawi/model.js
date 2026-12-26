@@ -5,9 +5,11 @@ const Gio = imports.gi.Gio;
 const CMenu = imports.gi.CMenu;
 const Cinnamon = imports.gi.Cinnamon;
 
-const {inDataDir, readJson, writeJson} = require('./store');
-const {DOCK_ID} = require('./dock');
-const {_} = require('./i18n');
+const {getCurrentExtension} = imports.ui.extension; // Cinnamon 6.8 and newer; before that, require()
+const load = name => getCurrentExtension ? getCurrentExtension().imports[name] : require('./' + name);
+const {inDataDir, readJson, writeJson} = load('store');
+const {DOCK_ID} = load('dock');
+const {_} = load('i18n');
 
 const LAYOUT_FILE = inDataDir('layout.json'); // folders, names and the custom order
 const STATS_FILE = inDataDir('stats.json');   // when apps were added and opened

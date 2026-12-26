@@ -6,13 +6,15 @@ const St = imports.gi.St;
 const Cinnamon = imports.gi.Cinnamon;
 const Main = imports.ui.main;
 
-const {_, ngettext} = require('./i18n');
-const {paths} = require('./store');
-const {PagedGrid, metrics} = require('./grid');
-const {BlurredWallpaper} = require('./background');
-const {ContextMenu, appEntries} = require('./menu');
-const {findPanels, holdOut, stackBelow, pictureOf} = require('./panels');
-const {WindowResults, activateWindow} = require('./windows');
+const {getCurrentExtension} = imports.ui.extension; // Cinnamon 6.8 and newer; before that, require()
+const load = name => getCurrentExtension ? getCurrentExtension().imports[name] : require('./' + name);
+const {_, ngettext} = load('i18n');
+const {paths} = load('store');
+const {PagedGrid, metrics} = load('grid');
+const {BlurredWallpaper} = load('background');
+const {ContextMenu, appEntries} = load('menu');
+const {findPanels, holdOut, stackBelow, pictureOf} = load('panels');
+const {WindowResults, activateWindow} = load('windows');
 
 const {EASE_OUT_QUAD, EASE_OUT_CUBIC, EASE_IN_QUAD} = Clutter.AnimationMode;
 const LAYOUT_PAGE = 4;         // the place of "Layout and backup" among the settings pages

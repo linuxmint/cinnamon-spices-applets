@@ -6,8 +6,10 @@ const St = imports.gi.St;
 const Main = imports.ui.main;
 const {EllipsizeMode} = imports.gi.Pango;
 
-const {_} = require('./i18n');
-const {fold} = require('./model');
+const {getCurrentExtension} = imports.ui.extension; // Cinnamon 6.8 and newer; before that, require()
+const load = name => getCurrentExtension ? getCurrentExtension().imports[name] : require('./' + name);
+const {_} = load('i18n');
+const {fold} = load('model');
 
 const HEADING = 30, CARD_W = 270, MAX_CARD_W = 340, CARD_H = 46, GAP = 8; // before scaling
 const MAX_ROWS = 3;

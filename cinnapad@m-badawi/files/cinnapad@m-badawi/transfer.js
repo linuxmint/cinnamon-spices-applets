@@ -1,8 +1,10 @@
 // Saving all settings to one file, and reading them back.
 const GLib = imports.gi.GLib;
 
-const {_} = require('./i18n');
-const {inDataDir, readJson, writeJson} = require('./store');
+const {getCurrentExtension} = imports.ui.extension; // Cinnamon 6.8 and newer; before that, require()
+const load = name => getCurrentExtension ? getCurrentExtension().imports[name] : require('./' + name);
+const {_} = load('i18n');
+const {inDataDir, readJson, writeJson} = load('store');
 
 const FORMAT = 'cinnapad-settings';
 const VERSION = 1;

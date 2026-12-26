@@ -6,8 +6,10 @@ const Main = imports.ui.main;
 const Cinnamon = imports.gi.Cinnamon;
 const ByteArray = imports.byteArray;
 
-const {_} = require('./i18n');
-const {inDataDir} = require('./store');
+const {getCurrentExtension} = imports.ui.extension; // Cinnamon 6.8 and newer; before that, require()
+const load = name => getCurrentExtension ? getCurrentExtension().imports[name] : require('./' + name);
+const {_} = load('i18n');
+const {inDataDir} = load('store');
 
 var DOCK_ID = 'cinnapad.desktop';
 const OBJECT_PATH = '/org/Cinnamon/CinnaPad';

@@ -8,10 +8,12 @@ const Util = imports.misc.util;
 const AppFavorites = imports.ui.appFavorites;
 const {changeModeGFile} = imports.misc.fileUtils;
 
-const {_} = require('./i18n');
-const {paths} = require('./store');
-const {ownSource, showInFolder} = require('./sources');
-const {hasDock, isPinned, setPinned} = require('./dock');
+const {getCurrentExtension} = imports.ui.extension; // Cinnamon 6.8 and newer; before that, require()
+const load = name => getCurrentExtension ? getCurrentExtension().imports[name] : require('./' + name);
+const {_} = load('i18n');
+const {paths} = load('store');
+const {ownSource, showInFolder} = load('sources');
+const {hasDock, isPinned, setPinned} = load('dock');
 
 const SEPARATOR = null;
 const SUBMENU_DELAY = 130; // ms; lets the pointer cross other entries on its way into a submenu

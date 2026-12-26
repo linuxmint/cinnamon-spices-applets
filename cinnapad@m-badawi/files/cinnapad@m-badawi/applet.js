@@ -9,16 +9,18 @@ const Extension = imports.ui.extension;
 const Util = imports.misc.util;
 const {SignalManager} = imports.misc.signalManager;
 
-const {_} = require('./i18n');
-const {Model} = require('./model');
-const {Overlay} = require('./overlay');
-const {Dock} = require('./dock');
-const {resolveIcon, setAppletIcon} = require('./appletIcon');
-const {HotCorner, Pinch} = require('./triggers');
-const {AppSources} = require('./sources');
-const {ScreenLock} = require('./lock');
-const {inDataDir, paths} = require('./store');
-const Transfer = require('./transfer');
+const {getCurrentExtension} = imports.ui.extension; // Cinnamon 6.8 and newer; before that, require()
+const load = name => getCurrentExtension ? getCurrentExtension().imports[name] : require('./' + name);
+const {_} = load('i18n');
+const {Model} = load('model');
+const {Overlay} = load('overlay');
+const {Dock} = load('dock');
+const {resolveIcon, setAppletIcon} = load('appletIcon');
+const {HotCorner, Pinch} = load('triggers');
+const {AppSources} = load('sources');
+const {ScreenLock} = load('lock');
+const {inDataDir, paths} = load('store');
+const Transfer = load('transfer');
 
 // changing any of these builds the grid again
 const GRID_SETTINGS = ['display-mode', 'show-panels', 'show-dock', 'dock-panel', 'screen', 'columns', 'rows', 'window-size', 'window-columns',
