@@ -64,6 +64,7 @@
       "keys": [
         "userMenuWidth",
         "playerControl",
+        "doNotUsePlayerctld",
         "extendedPlayerControl",
         "keepPlayerListOpen",
         "keepChoosePlayerOpen",
@@ -72,7 +73,6 @@
         "showMediaOptical",
         "viewFullAlbumArt",
         "shortenArtistTitle",
-        "doNotUsePlayerctld",
         "showBalanceBar",
         "keepAppListOpen",
         "appsNotToDisplayLabel",
@@ -777,7 +777,7 @@
   },
   "startupVolume": {
     "type": "scale",
-    "description": "Volume at start-up (%)",
+    "description": "Volume level when this applet starts up (%)",
     "default": -1,
     "min": -1,
     "max": 150,
