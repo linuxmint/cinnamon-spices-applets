@@ -1,0 +1,7 @@
+{
+    "uuid": "franco-arabic@arabybot",
+    "name": "Franco to Arabic",
+    "description": "Type Arabic in Latin letters (ezayak, 3amel eh) and copy it in Arabic script. Works offline.",
+    "version": "1.0.0",
+    "max-instances": 1
+}
