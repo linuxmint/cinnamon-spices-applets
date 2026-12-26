@@ -10,6 +10,7 @@ const ModalDialog = imports.ui.modalDialog;
 const Dialog = imports.ui.dialog;
 const CheckBox = imports.ui.checkBox;
 const Extension = imports.ui.extension;
+const PopupMenu = imports.ui.popupMenu;
 
 const LEGACY_SENSITIVITY = 23;
 const DEFAULT_SENSITIVITY = 650;
@@ -67,20 +68,20 @@ AudioSpectrum.prototype = {
         this._settings = new Settings.AppletSettings(this, this._metadata.uuid, instanceId);
 
         // Number of EQ bars
-        this._barCount = 120;
+        //~ this._barCount = 120;
 
         this._settings.bind("bar_count", "_barCount", this._onBarCountChanged.bind(this));
-        this._sensitivity = DEFAULT_SENSITIVITY;
+        //~ this._sensitivity = DEFAULT_SENSITIVITY;
         this._settings.bind("sensitivity", "_sensitivity", this._onSensitivityChanged.bind(this));
 
-        this._fps = 25;
+        //~ this._fps = 25;
         this._settings.bind("fps", "_fps", this._onFpsChanged.bind(this));
 
-        this._gravity = 500;
+        //~ this._gravity = 500;
         this._settings.bind("gravity", "_gravity", this._onGravityChanged.bind(this));
-        this._skin = "classic";
+        //~ this._skin = "classic";
         this._settings.bind("skin", "_skin", this._onSkinChanged.bind(this));
-        this._panelColorMode = "auto";
+        //~ this._panelColorMode = "auto";
         this._settings.bind(
             "panel_color_mode",
             "_panelColorMode",
@@ -95,32 +96,32 @@ AudioSpectrum.prototype = {
 
         // Width is calculated automatically from the visualization geometry.
         this._width = 1;
-        this._barWidth = 4;
+        //~ this._barWidth = 4;
         this._settings.bind("bar_width", "_barWidth", this._onBarWidthChanged.bind(this));
-        this._separator = 0.8;
+        //~ this._separator = 0.8;
         this._settings.bind("separator", "_separator", this._onSeparatorChanged.bind(this));
-        this._heightMode = "auto";
+        //~ this._heightMode = "auto";
         this._settings.bind(
             "height_mode",
             "_heightMode",
             this._onHeightChanged.bind(this)
         );
 
-        this._height = 24;
+        //~ this._height = 24;
         this._settings.bind(
             "height",
             "_height",
             this._onHeightChanged.bind(this)
         );
 
-        this._verticalAlignment = "center";
+        //~ this._verticalAlignment = "center";
         this._settings.bind(
             "vertical_alignment",
             "_verticalAlignment",
             this._onHeightChanged.bind(this)
         );
 
-        this._peakHold = 500;
+        //~ this._peakHold = 500;
         this._settings.bind(
             "peak_hold",
             "_peakHold",
@@ -567,6 +568,18 @@ AudioSpectrum.prototype = {
 
     _refreshDisplay: function() {
         Extension.reloadExtension(this._metadata.uuid, Extension.Type.APPLET);
+    },
+
+    _init_context_menu: function() {
+        if (this.refresh_display_item == null) {
+            this.refresh_display_item = new PopupMenu.PopupIconMenuItem(
+                this._("Refresh Display"),
+                "restart",
+                St.IconType.SYMBOLIC);
+            this.refresh_display_item.connect("activate", this._refreshDisplay.bind(this));
+            this._applet_context_menu.addMenuItem(this.refresh_display_item, 0);
+            this._applet_context_menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem(), 1);
+        }
     },
 
     _updateWidth: function() {
@@ -2113,6 +2126,7 @@ AudioSpectrum.prototype = {
     on_applet_added_to_panel: function() {
         this.enterEventId = this.actor.connect("enter-event", (actor, event) => this.on_enter_event(actor, event));
         this.leaveEventId = this.actor.connect("leave-event", (actor, event) => this.on_leave_event(actor, event));
+        this._init_context_menu();
     },
 
     on_applet_removed_from_panel: function() {
