@@ -1,0 +1,87 @@
+#
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "An animated cat that runs faster as CPU usage increases"
+msgstr ""
+
+msgid "Cat size relative to the panel"
+msgstr ""
+
+msgid "scale"
+msgstr ""
+
+msgid "Raise the cat (px) to align it with the percentage"
+msgstr ""
+
+msgid "Cat color"
+msgstr ""
+
+msgid "Automatic (follows panel theme)"
+msgstr ""
+
+msgid "Custom color"
+msgstr ""
+
+msgid "Changes with CPU load"
+msgstr ""
+
+msgid "Custom cat color"
+msgstr ""
+
+msgid "Animation"
+msgstr ""
+
+msgid "Animation speed"
+msgstr ""
+
+msgid "Cat sleeps when the CPU is idle"
+msgstr ""
+
+msgid "Sleep at or below this CPU usage"
+msgstr ""
+
+msgid "Percentage and load colors"
+msgstr ""
+
+msgid "Show CPU percentage"
+msgstr ""
+
+msgid "Color the percentage by load"
+msgstr ""
+
+msgid "Medium load starts at"
+msgstr ""
+
+msgid "High load starts at"
+msgstr ""
+
+msgid "Color for low load"
+msgstr ""
+
+msgid "Color for medium load"
+msgstr ""
+
+msgid "Color for high load"
+msgstr ""
+
+msgid "Behaviour"
+msgstr ""
+
+msgid "CPU refresh interval"
+msgstr ""
+
+msgid "Click opens System Monitor"
+msgstr ""
+
+msgid "Custom command on click (empty = automatic)"
+msgstr ""
+
+msgid "CPU Usage: "
+msgstr ""
+
+msgid "no frames found in "
+msgstr ""
+
+msgid "No system monitor found. Set the command in the applet settings."
+msgstr ""
