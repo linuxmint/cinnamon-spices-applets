@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Radio3.0 v1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-24 11:20+0100\n"
+"POT-Creation-Date: 2026-12-27 00:24+0100\n"
 "PO-Revision-Date: 2026-12-10 15:12+0300\n"
 "Last-Translator: Serkan ÖNDER <serkanonder@outlook.com>\n"
 "Language-Team: \n"
@@ -19,31 +19,31 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#. applet.js:324
+#. applet.js:307
 msgid "unassigned"
 msgstr "atanmamış"
 
-#. applet.js:325
+#. applet.js:308
 msgid "Display Album Art at full size"
 msgstr "Albüm Kapağını tam boyutta görüntüle"
 
-#. applet.js:427
+#. applet.js:410
 msgid "This is your own list of Categories and Radio Stations."
 msgstr "Bu, kendi Kategoriler ve Radyo İstasyonları listenizdir."
 
-#. applet.js:428
+#. applet.js:411
 msgid "You can add more using the [+] button."
 msgstr "[+] düğmesini kullanarak daha fazlasını ekleyebilirsiniz."
 
-#. applet.js:429
+#. applet.js:412
 msgid "For a category, fill in only its name; leave the other fields empty."
 msgstr "Bir kategori için yalnızca adını girin; diğer alanları boş bırakın."
 
-#. applet.js:430
+#. applet.js:413
 msgid "For a radio station, enter only its name and its streaming URL."
 msgstr "Bir radyo istasyonu için yalnızca adını ve akış URL'sini girin."
 
-#. applet.js:431
+#. applet.js:414
 msgid ""
 "You can order the rows by dragging and dropping or by using the buttons and "
 "tools below the list."
@@ -51,7 +51,7 @@ msgstr ""
 "Satırları sürükleyip bırakarak veya listenin altındaki butonları ve araçları "
 "kullanarak sıralayabilirsiniz."
 
-#. applet.js:432
+#. applet.js:415
 msgid ""
 "The buttons on the right below the list allow you to navigate page by page "
 "or category by category."
@@ -59,7 +59,7 @@ msgstr ""
 "Listenin sağ altında bulunan düğmeler, sayfa sayfa veya kategori kategori "
 "gezinmenizi sağlar."
 
-#. applet.js:433
+#. applet.js:416
 msgid ""
 "To search for one of your stations, click on the list and start writing its "
 "name."
@@ -67,7 +67,7 @@ msgstr ""
 "İstasyonlarınızdan birini aramak için listeye tıklayın ve adını yazmaya "
 "başlayın."
 
-#. applet.js:434
+#. applet.js:417
 msgid ""
 "To easily add stations to your list, use the following 2 tabs: Search and "
 "Import."
@@ -75,13 +75,13 @@ msgstr ""
 "İstasyonları listenize kolayca eklemek için şu 2 sekmeyi kullanın: Ara ve "
 "İçe Aktar."
 
-#. applet.js:435
+#. applet.js:418
 msgid "Check its 'Menu' box to display a station or category in the menu."
 msgstr ""
 "Menüde bir istasyonu veya kategoriyi görüntülemek için 'Menü' kutusunu "
 "işaretleyin."
 
-#. applet.js:436
+#. applet.js:419
 msgid ""
 "Check its '♪/➟' box to listen to the station or move it to another category "
 "using the tools below the list."
@@ -89,12 +89,12 @@ msgstr ""
 "İstasyonu dinlemek veya listenin altındaki araçları kullanarak başka bir "
 "kategoriye taşımak için '♪/➟' kutusunu işaretleyin."
 
-#. applet.js:438
+#. applet.js:421
 msgid "You can have your list of stations checked by internet databases."
 msgstr ""
 "İstasyon listenizi internet veri tabanlarından kontrol ettirebilirsiniz."
 
-#. applet.js:439
+#. applet.js:422
 msgid ""
 "Any station recognized by one of these databases will receive a Universal "
 "Unique Identifier (UUID) provided by this database."
@@ -103,7 +103,7 @@ msgstr ""
 "veritabanı tarafından sağlanan bir Evrensel Benzersiz Tanımlayıcı (UUID) "
 "alacaktır."
 
-#. applet.js:440
+#. applet.js:423
 msgid ""
 "So, if a streaming URL was changed, a next check would update it and you can "
 "continue to listen to the affected station."
@@ -111,7 +111,7 @@ msgstr ""
 "Dolayısıyla, bir akış URL'si değiştirilmişse, bir sonraki kontrol URL'yi "
 "günceller ve etkilenen istasyonu dinlemeye devam edebilirsiniz."
 
-#. applet.js:442
+#. applet.js:425
 msgid ""
 "Here you can search for other stations in a free radio database accessible "
 "via the Internet."
@@ -119,7 +119,7 @@ msgstr ""
 "Burada, İnternet üzerinden erişilebilen ücretsiz bir radyo veri tabanındaki "
 "diğer istasyonları arayabilirsiniz."
 
-#. applet.js:443
+#. applet.js:426
 msgid ""
 "Fill in at least a few fields of the form below then click on the "
 "'Search ...' button."
@@ -127,7 +127,7 @@ msgstr ""
 "Aşağıdaki formun en az birkaç alanını doldurun ve ardından 'Ara ...' "
 "düğmesine tıklayın."
 
-#. applet.js:444
+#. applet.js:427
 msgid ""
 "Each time this button is clicked, a new results page is displayed in the "
 "second part of this page, where you can test certain stations and include "
@@ -137,7 +137,7 @@ msgstr ""
 "istasyonları test edebileceğiniz ve menüye ekleyebileceğiniz yeni bir sonuç "
 "sayfası görüntülenir."
 
-#. applet.js:445
+#. applet.js:428
 msgid ""
 "A station already in your menu will only appear in search results if its "
 "streaming URL has changed."
@@ -145,7 +145,7 @@ msgstr ""
 "Zaten menünüzde bulunan bir istasyon, yalnızca akış URL'si değiştiyse arama "
 "sonuçlarında görünecektir."
 
-#. applet.js:446
+#. applet.js:429
 msgid ""
 "When no new page appears, it means that all results matching your search "
 "criteria have been displayed."
@@ -153,7 +153,7 @@ msgstr ""
 "Yeni bir sayfanın görünmemesi, arama kriterlerinize uyan tüm sonuçların "
 "görüntülendiği anlamına gelir."
 
-#. applet.js:448
+#. applet.js:431
 msgid ""
 "You can import a file containing the name and streaming URL of at least one "
 "radio station."
@@ -161,7 +161,7 @@ msgstr ""
 "En az bir radyo istasyonunun adını ve akış URL'sini içeren bir dosyayı içe "
 "aktarabilirsiniz."
 
-#. applet.js:449
+#. applet.js:432
 msgid ""
 "These radio stations are displayed in the list below. You can test them by "
 "checking their ♪ box."
@@ -169,58 +169,58 @@ msgstr ""
 "Bu radyo istasyonları aşağıdaki listede gösterilmektedir. ♪ kutularını "
 "işaretleyerek onları test edebilirsiniz."
 
-#. applet.js:450
+#. applet.js:433
 msgid "Then manage this list with the buttons at the bottom of this tab."
 msgstr "Ardından bu sekmenin altında bulunan butonlar ile bu listeyi yönetin."
 
-#. applet.js:452
+#. applet.js:435
 msgid ""
 "In the Shoutcast directory, click the download button to the left of the "
 "station name."
 msgstr ""
 "Shoutcast dizininde, istasyon adının solundaki indirme düğmesine tıklayın."
 
-#. applet.js:453
+#. applet.js:436
 msgid ""
 "Select the open format (.XSPF) and save the file giving it the same name as "
 "the station."
 msgstr ""
 "Açık biçimi (.XSPF) seçin ve dosyayı istasyonla aynı adı vererek kaydedin."
 
-#. applet.js:454
+#. applet.js:437
 msgid "This file can then be imported here."
 msgstr "Bu dosya daha sonra buraya aktarılabilir."
 
-#. applet.js:456
+#. applet.js:439
 #, javascript-format
 msgid "%s bytes = %s GB = %s GiB"
 msgstr "%s bayt = %s GB = %s GiB"
 
-#. applet.js:458
+#. applet.js:441
 msgid "Sun."
 msgstr "Paz."
 
-#. applet.js:458
+#. applet.js:441
 msgid "Mon."
 msgstr "Pzt."
 
-#. applet.js:458
+#. applet.js:441
 msgid "Tue."
 msgstr "Sal."
 
-#. applet.js:458
+#. applet.js:441
 msgid "Wed."
 msgstr "Çar."
 
-#. applet.js:458
+#. applet.js:441
 msgid "Thu."
 msgstr "Per."
 
-#. applet.js:458
+#. applet.js:441
 msgid "Fri."
 msgstr "Cum."
 
-#. applet.js:458
+#. applet.js:441
 msgid "Sat."
 msgstr "Cmt."
 
@@ -232,236 +232,236 @@ msgstr "Cmt."
 #. settings-schema.json->search-order->options
 #. settings-schema.json->alarm-clock-working-days-radio->options
 #. settings-schema.json->alarm-clock-workoff-days-radio->options
-#. applet.js:624 applet.js:641 applet.js:5659 applet.js:5675
+#. applet.js:607 applet.js:624 applet.js:5668 applet.js:5684
 msgid "(Undefined)"
 msgstr "(Tanımsız)"
 
 #. settings-schema.json->category-to-move->options
-#. applet.js:625 applet.js:5676
+#. applet.js:608 applet.js:5685
 msgid "(Blacklist)"
 msgstr "(Kara liste)"
 
-#. applet.js:2319
+#. applet.js:2305
 msgid "Start"
 msgstr "Başlat"
 
-#. applet.js:2327 applet.js:3106
+#. applet.js:2313 applet.js:3093
 msgid "Stop"
 msgstr "Durdur"
 
-#. applet.js:2605
+#. applet.js:2592
 msgid "Volume: %s%"
 msgstr "Ses seviyesi: %s%"
 
-#. applet.js:2610
+#. applet.js:2597
 msgid "Middle-Click: Stop Recording"
 msgstr "Orta Tıklama: Kaydı Durdur"
 
-#. applet.js:2612
+#. applet.js:2599
 msgid "Middle-click: ON/OFF"
 msgstr "Orta tıklama: AÇIK/KAPALI"
 
-#. applet.js:2614
+#. applet.js:2601
 msgid "Click: Select another station"
 msgstr "Tıklayın: Başka bir istasyon seçin"
 
-#. applet.js:2615
+#. applet.js:2602
 msgid "Scroll wheel: volume change"
 msgstr "Kaydırma tekerleği: ses değişikliği"
 
-#. applet.js:2618
+#. applet.js:2605
 msgid "Click to select a station"
 msgstr "Bir istasyon seçmek için tıklayın"
 
-#. applet.js:2624
+#. applet.js:2611
 msgid "Wake Up"
 msgstr "Uyandır"
 
-#. applet.js:2708 applet.js:3124 applet.js:5160
+#. applet.js:2695 applet.js:3111 applet.js:5156
 msgid "Configure..."
 msgstr "Yapılandır..."
 
-#. applet.js:2712 applet.js:3116
+#. applet.js:2699 applet.js:3103
 msgid "Search for new stations..."
 msgstr "Yeni istasyonlar arayın..."
 
-#. applet.js:2718
+#. applet.js:2705
 msgid "Load a sample station list"
 msgstr "Örnek bir istasyon listesi yükleyin"
 
-#. applet.js:2765 applet.js:3128 applet.js:5230
+#. applet.js:2752 applet.js:3115 applet.js:5226
 msgid "Sound Settings"
 msgstr "Ses Ayarları"
 
-#. applet.js:2862
+#. applet.js:2849
 msgid "Watch on YT"
 msgstr "YT'de izle"
 
-#. applet.js:2869
+#. applet.js:2856
 msgid "Try to download it from YT (unsafe)"
 msgstr "YT'den indirmeyi deneyin (güvenli değil)"
 
-#. applet.js:2889
+#. applet.js:2876
 msgid "Recently Played Stations:"
 msgstr "Son Oynatılan İstasyonlar:"
 
-#. applet.js:2940
+#. applet.js:2927
 msgid "Visit the home page of this station"
 msgstr "Bu istasyonun ana sayfasını ziyaret edin"
 
-#. applet.js:2989
+#. applet.js:2976
 msgid "Categories"
 msgstr "Kategoriler"
 
-#. applet.js:2992
+#. applet.js:2979
 msgid "Radio Stations"
 msgstr "Radyo İstasyonları"
 
-#. applet.js:3003
+#. applet.js:2990
 msgid "All Categories"
 msgstr "Tüm Kategoriler"
 
-#. applet.js:3048
+#. applet.js:3035
 msgid "My Radio Stations"
 msgstr "Radyo İstasyonlarım"
 
-#. applet.js:3248
+#. applet.js:3235
 msgid "Downloading..."
 msgstr "İndiriliyor..."
 
-#. applet.js:3250
+#. applet.js:3237
 msgid "Stop downloading"
 msgstr "İndirmeyi durdur"
 
-#. applet.js:3356
+#. applet.js:3343
 msgid "Download complete"
 msgstr "İndirme tamamlandı"
 
 #. settings-schema.json->button-open-rec-folder->description
 #. settings-schema.json->recordings-open-folder->description
-#. applet.js:3358 applet.js:3367 applet.js:4880 applet.js:4889 applet.js:4898
-#. applet.js:5193
+#. applet.js:3345 applet.js:3354 applet.js:4875 applet.js:4884 applet.js:4893
+#. applet.js:5189
 msgid "Open the recordings folder"
 msgstr "Kayıtlar klasörünü aç"
 
-#. applet.js:3365 applet.js:4877 applet.js:4887 applet.js:4896
+#. applet.js:3352 applet.js:4872 applet.js:4882 applet.js:4891
 msgid "An error seems to have occurred during recording!"
 msgstr "Kayıt sırasında bir hata oluşmuş gibi görünüyor!"
 
-#. applet.js:3366 applet.js:4879 applet.js:4888 applet.js:4897
+#. applet.js:3353 applet.js:4874 applet.js:4883 applet.js:4892
 msgid "Please check this record."
 msgstr "Lütfen bu kaydı kontrol edin."
 
-#. applet.js:3473 applet.js:3507
+#. applet.js:3460 applet.js:3494
 msgid "Record from now"
 msgstr "Şu andan itibaren kaydet"
 
-#. applet.js:3491 applet.js:5561
+#. applet.js:3478 applet.js:5570
 msgid "Stop Current Recording"
 msgstr "Geçerli Kaydı Durdur"
 
-#. applet.js:3648
+#. applet.js:3636
 #, javascript-format
 msgid "Playing %s%s"
 msgstr "%s%s oynatılıyor"
 
-#. applet.js:3704
+#. applet.js:3692
 msgid "Radio OFF"
 msgstr "Radyo KAPALI"
 
-#. applet.js:3841
+#. applet.js:3829
 msgid "Unable to record anything!"
 msgstr "Hiçbir şey kaydedilemiyor!"
 
-#. applet.js:3841 applet.js:5210 applet.js:5369
+#. applet.js:3829 applet.js:5206 applet.js:5375
 msgid "Insufficient space"
 msgstr "Yetersiz alan"
 
-#. applet.js:3841
+#. applet.js:3829
 msgid "The limit you set has been reached."
 msgstr "Belirlediğiniz sınıra ulaşıldı."
 
-#. applet.js:4159
+#. applet.js:4144
 msgid "Temporary Mute"
 msgstr "Geçici Sessize Alma"
 
-#. applet.js:4160
+#. applet.js:4145
 msgid "Turn the sound back on"
 msgstr "Sesi tekrar aç"
 
-#. applet.js:4265
+#. applet.js:4250
 msgid "Please Log Out then Log In"
 msgstr "Lütfen Oturumu Kapatın ve Yeniden Oturum Açın"
 
-#. applet.js:4265
+#. applet.js:4250
 msgid "to finalize yt-dlp update"
 msgstr "yt-dlp güncellemesini sonlandırmak için"
 
-#. applet.js:4400
+#. applet.js:4383
 msgid "Nothing to save."
 msgstr "Kaydedilecek bir şey yok."
 
-#. applet.js:4413
+#. applet.js:4396
 msgid "List of saved radio stations"
 msgstr "Kayıtlı radyo istasyonlarının listesi"
 
-#. applet.js:4431
+#. applet.js:4414
 msgid "This will replace all current radio stations."
 msgstr "Bu, mevcut tüm radyo istasyonlarının yerini alacaktır."
 
-#. applet.js:4432
+#. applet.js:4415
 msgid "Are you sure you want to continue?"
 msgstr "Devam etmek istediğine emin misin?"
 
-#. applet.js:4496
+#. applet.js:4479
 msgid "Update in progress"
 msgstr "Güncelleme devam ediyor"
 
-#. applet.js:4496
+#. applet.js:4479
 msgid "It may take a while ... Please wait."
 msgstr "Biraz zaman alabilir... Lütfen bekleyin."
 
-#. applet.js:4591
+#. applet.js:4574
 msgid "Update completed successfully"
 msgstr "Güncelleme başarıyla tamamlandı"
 
-#. applet.js:4762 applet.js:4818
+#. applet.js:4757 applet.js:4813
 msgid "ERROR: Invalid YT video URL!"
 msgstr "HATA: Geçersiz YT video URL'si!"
 
-#. applet.js:4787
+#. applet.js:4782
 msgid "Unable to extract a single soundtrack"
 msgstr "Tek bir film müziği çıkarılamıyor"
 
-#. applet.js:4787
+#. applet.js:4782
 msgid "Maybe it's a playlist?"
 msgstr "Belki bir çalma listesidir?"
 
-#. applet.js:4820
+#. applet.js:4815
 msgid "Close"
 msgstr "Kapat"
 
-#. applet.js:4978 applet.js:5450 applet.js:5468
+#. applet.js:4973 applet.js:5459 applet.js:5477
 msgid "Cancel"
 msgstr "İptal"
 
-#. applet.js:4979
+#. applet.js:4974
 msgid "Radio3.0 applet"
 msgstr "Radio3.0 uygulaması"
 
-#. applet.js:4982
+#. applet.js:4977
 msgid "Enable the OSD150 extension"
 msgstr "OSD150 uzantısını etkinleştirin"
 
-#. applet.js:4983
+#. applet.js:4978
 msgid "To obtain an horizontal OSD, you need to enable the OSD150 extension."
 msgstr "Yatay OSD elde etmek için OSD150 uzantısını etkinleştirmeniz gerekir."
 
-#. applet.js:5000
+#. applet.js:4995
 msgid "Download the OSD150 extension"
 msgstr "OSD150 uzantısını indirin"
 
-#. applet.js:5001
+#. applet.js:4996
 msgid ""
 "To obtain an horizontal OSD, you need to download the OSD150 extension.\n"
 "Click on the Download button then search for OSD150 and select the ⬇ button."
@@ -469,113 +469,123 @@ msgstr ""
 "Yatay bir OSD elde etmek için OSD150 uzantısını indirmeniz gerekir.\n"
 "İndir düğmesine tıklayın, ardından OSD150'yi arayın ve ⬇ düğmesini seçin."
 
-#. applet.js:5132
+#. settings-schema.json->sectionWakeMeUp->title
+#. applet.js:5114
+msgid "Options"
+msgstr "Seçenekler"
+
+#. applet.js:5128
 #, javascript-format
 msgid "Remove '%s'"
 msgstr "'%s'ı kaldır"
 
-#. applet.js:5140
+#. applet.js:5136
 msgid "About..."
 msgstr "Hakkında..."
 
-#. applet.js:5147
+#. applet.js:5143
 msgid "Manual..."
 msgstr "Klavuz..."
 
-#. applet.js:5154
+#. applet.js:5150
 msgid "Reload this applet"
 msgstr "Bu uygulamayı yeniden yükle"
 
-#. applet.js:5171
+#. applet.js:5167
 msgid "Schedule a background record..."
 msgstr "Bir arka plan kaydı planlayın..."
 
-#. applet.js:5178
+#. applet.js:5174
 msgid "Configure the Alarm Clock..."
 msgstr "Çalar Saati Yapılandır..."
 
-#. applet.js:5185
+#. applet.js:5181
 msgid "Extract soundtrack from YouTube video..."
 msgstr "Film müziğini YouTube videosundan çıkarın..."
 
-#. applet.js:5207 applet.js:5366
+#. applet.js:5203 applet.js:5372
 msgid "(auto)"
 msgstr "(otomatik)"
 
-#. applet.js:5207 applet.js:5366
+#. applet.js:5203 applet.js:5372
 msgid "(manual)"
 msgstr "(elle)"
 
-#. applet.js:5210 applet.js:5369 applet.js:5608
+#. applet.js:5206 applet.js:5375 applet.js:5617
 msgid "Stop Recording"
 msgstr "Kaydı Durdur"
 
-#. applet.js:5210 applet.js:5369
+#. applet.js:5206 applet.js:5375
 msgid "Start Recording"
 msgstr "Kayda Başla"
 
-#. applet.js:5226
+#. applet.js:5222
 msgid "Cancel downloads from YT"
 msgstr "YOUTUBE'dan indirmeleri iptal et"
 
-#. applet.js:5235
+#. applet.js:5231
 msgid "Pulse Effects"
 msgstr "Nabız Efektleri"
 
-#. applet.js:5240
+#. applet.js:5236
 msgid "Easy Effects"
 msgstr "Kolay Efektler"
 
-#. applet.js:5245
+#. applet.js:5241
 msgid "Radio ON at startup"
 msgstr "Başlangıçta radyo AÇIK"
 
-#. applet.js:5254
+#. settings-schema.json->switch-restore-previous-state->description
+#. applet.js:5250
+msgid "Restore previous state (ON/OFF) at start-up"
+msgstr ""
+
+#. applet.js:5259
 msgid "Display Station Logo"
 msgstr "İstasyon Logosunu Göster"
 
-#. applet.js:5264
+#. applet.js:5269
 msgid "Album Art desklet settings"
 msgstr "Albüm Kapağı masaüstü ayarları"
 
 #. settings-schema.json->alarm-clock-wake-me-up->description
-#. applet.js:5269
+#. applet.js:5274
 msgid "Wake me up!"
 msgstr "Beni uyandır!"
 
-#. applet.js:5278
+#. applet.js:5283
 msgid "Show Album Art on desktop"
 msgstr "Masaüstünde Albüm Kapağını Göster"
 
 #. settings-schema.json->dont-check-dependencies->description
-#. applet.js:5287
+#. applet.js:5292
 msgid "Do not check about dependencies"
 msgstr "Bağımlılıkları kontrol etme"
 
 #. settings-schema.json->show-volume-level-near-icon->description
-#. applet.js:5297
+#. applet.js:5302
 msgid "Display volume level near icon"
 msgstr "Simgenin yanında ses seviyesini göster"
 
-#. applet.js:5447
+#. applet.js:5456
 msgid "You need the 'Album Art 3.0' desklet"
 msgstr "'Album Art 3.0' masaüstüne ihtiyacınız var"
 
-#. applet.js:5448
+#. applet.js:5457
 msgid ""
 "You can install it by clicking on the first button and then searching for "
 "Album."
 msgstr "İlk butona tıklayıp Albüm'ü arayarak kurulumunu yapabilirsiniz."
 
-#. applet.js:5449 applet.js:5467
+#. applet.js:5458 applet.js:5476
 msgid "Desklets"
 msgstr "Masaüstü Uygulamacıkları"
 
-#. applet.js:5465
+#. applet.js:5474
 msgid "You need to activate the 'Album Art 3.0' desklet"
 msgstr "'Album Art 3.0' masaüstünü etkinleştirmeniz gerekiyor"
 
-#. applet.js:5466
+#. applet.js:5475
 msgid ""
 "You can activate it by clicking on the first button, then searching for "
 "Album and adding it with button [+]."
@@ -583,54 +593,54 @@ msgstr ""
 "İlk butona tıklayıp Albüm'ü arayıp [+] butonuyla ekleyerek aktif hale "
 "getirebilirsiniz."
 
-#. applet.js:5609
+#. applet.js:5618
 msgid "Close without stopping recording"
 msgstr "Kaydı durdurmadan kapatın"
 
-#. applet.js:5827
+#. applet.js:5836
 #, javascript-format
 msgid "Starting recording from %s:%s to %s:%s"
 msgstr "%s:%s'den %s:%s'ye kayıt başlatılıyor"
 
-#. applet.js:5839
+#. applet.js:5848
 msgid "Recording completed"
 msgstr "Kayıt tamamlandı"
 
-#. applet.js:5964
+#. applet.js:5973
 msgid "This will import a new file containing radio stations."
 msgstr "Bu, radyo istasyonlarını içeren yeni bir dosyayı içe aktaracaktır."
 
-#. applet.js:5965
+#. applet.js:5974
 msgid "Do you want to continue?"
 msgstr "Devam etmek istiyor musun?"
 
-#. applet.js:6042
+#. applet.js:6051
 msgid "No new radio in your list."
 msgstr "Listenizde yeni radyo yok."
 
-#. applet.js:6044
+#. applet.js:6053
 msgid "One more radio in your list."
 msgstr "Listenize bir radyo daha eklendi."
 
-#. applet.js:6046
+#. applet.js:6055
 #, javascript-format
 msgid "%s more radios in your list."
 msgstr "Listenizde %s tane daha radyo var."
 
-#. applet.js:6306
+#. applet.js:6315
 msgid "There are no new stations to add to the Radio3.0 applet menu"
 msgstr "Radio3.0 uygulama menüsüne eklenecek yeni istasyon yok"
 
-#. applet.js:6308
+#. applet.js:6317
 msgid "A new station has been added to the Radio3.0 applet menu"
 msgstr "Radio3.0 uygulama menüsüne yeni bir istasyon eklendi"
 
-#. applet.js:6310
+#. applet.js:6319
 #, javascript-format
 msgid "%s new stations have been added to the Radio3.0 applet menu"
 msgstr "Radio3.0 uygulama menüsüne %s yeni istasyon eklendi"
 
-#. applet.js:6533
+#. applet.js:6542
 #, javascript-format
 msgid "%s kbps"
 msgstr "%s kbps"
@@ -1003,10 +1013,6 @@ msgstr "Bir arka plan kaydı planlanamıyor"
 msgid "Scheduled recordings"
 msgstr "Planlanmış kayıtlar"
 
-#. settings-schema.json->sectionWakeMeUp->title
-msgid "Options"
-msgstr "Seçenekler"
-
 #. settings-schema.json->sectionWorkingDays->title
 msgid "Working Days"
 msgstr "Çalışma Günleri"
@@ -1311,6 +1317,12 @@ msgstr ""
 "\n"
 "VPN kullanıcıları: Bunu işaretleyerek, radyo yayını, bu uygulamanın "
 "başlamasından önce aktif olması durumunda VPN bağlantınızı kullanabilir."
+
+#. settings-schema.json->switch-restore-previous-state->tooltip
+msgid ""
+"When you log in, or when you restart this applet, you'll have the same state "
+"as before (radio station ON or OFF)."
+msgstr ""
 
 #. settings-schema.json->volume-at-startup->description
 msgid "Volume level starting a new radio (%)"

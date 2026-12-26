@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-24 11:20+0100\n"
+"POT-Creation-Date: 2026-12-27 00:24+0100\n"
 "PO-Revision-Date: 2023-01-12 15:17+0100\n"
 "Last-Translator: gogo <trebelnik2@gmail.com>\n"
 "Language-Team: \n"
@@ -20,31 +20,31 @@ msgstr ""
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Generator: Poedit 3.0.1\n"
 
-#. applet.js:324
+#. applet.js:307
 msgid "unassigned"
 msgstr ""
 
-#. applet.js:325
+#. applet.js:308
 msgid "Display Album Art at full size"
 msgstr ""
 
-#. applet.js:427
+#. applet.js:410
 msgid "This is your own list of Categories and Radio Stations."
 msgstr "Ovo je vaš popis Kategorija i Radio stanica."
 
-#. applet.js:428
+#. applet.js:411
 msgid "You can add more using the [+] button."
 msgstr "Možete dodati više pomoću [+] tipke."
 
-#. applet.js:429
+#. applet.js:412
 msgid "For a category, fill in only its name; leave the other fields empty."
 msgstr "Za kategoriju, popunite samo naziv, ostala polja ostavite prazna."
 
-#. applet.js:430
+#. applet.js:413
 msgid "For a radio station, enter only its name and its streaming URL."
 msgstr "Za radio stanicu, popunite samo njen naziv i URL strujanja."
 
-#. applet.js:431
+#. applet.js:414
 msgid ""
 "You can order the rows by dragging and dropping or by using the buttons and "
 "tools below the list."
@@ -52,7 +52,7 @@ msgstr ""
 "Možete mijenjati radoslijed redaka povlačenjem i ispuštanjem ili korištenjem "
 "tipki i alata ispod na popisu."
 
-#. applet.js:432
+#. applet.js:415
 msgid ""
 "The buttons on the right below the list allow you to navigate page by page "
 "or category by category."
@@ -60,7 +60,7 @@ msgstr ""
 "Tipke desno ispod popisa omogućuju vam navigaciju stranicu po stranicu ili "
 "kategoriju po kategoriju."
 
-#. applet.js:433
+#. applet.js:416
 msgid ""
 "To search for one of your stations, click on the list and start writing its "
 "name."
@@ -68,7 +68,7 @@ msgstr ""
 "Za pretragu jedne od vaših stanica, kliknite na popis i započnite upisivati "
 "njen naziv."
 
-#. applet.js:434
+#. applet.js:417
 msgid ""
 "To easily add stations to your list, use the following 2 tabs: Search and "
 "Import."
@@ -76,12 +76,12 @@ msgstr ""
 "Za jednostavno dodavanje stanica na vaš popis, koristite sljedeće 2 kartice: "
 "Pretraga i Uvoz."
 
-#. applet.js:435
+#. applet.js:418
 msgid "Check its 'Menu' box to display a station or category in the menu."
 msgstr ""
 "Odaberite njen 'Izbornik' okvir za prikaz stanice ili kategorije u izborniku."
 
-#. applet.js:436
+#. applet.js:419
 msgid ""
 "Check its '♪/➟' box to listen to the station or move it to another category "
 "using the tools below the list."
@@ -89,13 +89,13 @@ msgstr ""
 "Odaberite njen '♪/➟' okvir kako bi slušali stanicu ili premjestili u drugu "
 "kategoriju pomoću alata ispod na popisu."
 
-#. applet.js:438
+#. applet.js:421
 msgid "You can have your list of stations checked by internet databases."
 msgstr ""
 "Možete imati vlastiti popis stanica, provjeren od strane internetske baze "
 "podataka."
 
-#. applet.js:439
+#. applet.js:422
 msgid ""
 "Any station recognized by one of these databases will receive a Universal "
 "Unique Identifier (UUID) provided by this database."
@@ -104,7 +104,7 @@ msgstr ""
 "Univerzalni Jedinstveni Identifikator (UUID) omogućen od strane tih baza "
 "podataka."
 
-#. applet.js:440
+#. applet.js:423
 msgid ""
 "So, if a streaming URL was changed, a next check would update it and you can "
 "continue to listen to the affected station."
@@ -112,7 +112,7 @@ msgstr ""
 "Stoga, ako je URL strujanja promijenjen, sljedeća provjera će ga nadopuniti "
 "i možete nastaviti slušati dotičnu stanicu."
 
-#. applet.js:442
+#. applet.js:425
 msgid ""
 "Here you can search for other stations in a free radio database accessible "
 "via the Internet."
@@ -120,14 +120,14 @@ msgstr ""
 "Ovdje možete pretraživati druge stanice u besplatnoj radio bazi podataka "
 "dostupnoj putem interneta."
 
-#. applet.js:443
+#. applet.js:426
 msgid ""
 "Fill in at least a few fields of the form below then click on the "
 "'Search ...' button."
 msgstr ""
 "Popunite nekoliko polja obrasca ispod, zatim kliknite na 'Pretraži...' tipku."
 
-#. applet.js:444
+#. applet.js:427
 msgid ""
 "Each time this button is clicked, a new results page is displayed in the "
 "second part of this page, where you can test certain stations and include "
@@ -137,7 +137,7 @@ msgstr ""
 "drugom dijelu ove stranice, gdje možete testirati pojedine stanice i dodati "
 "ih u izbornik."
 
-#. applet.js:445
+#. applet.js:428
 msgid ""
 "A station already in your menu will only appear in search results if its "
 "streaming URL has changed."
@@ -145,7 +145,7 @@ msgstr ""
 "Stanica koja se već nalazi u vašem izborniku pojavit će se samo u "
 "rezultatima pretrage ako je njen URL strujanja promijenjen."
 
-#. applet.js:446
+#. applet.js:429
 msgid ""
 "When no new page appears, it means that all results matching your search "
 "criteria have been displayed."
@@ -153,7 +153,7 @@ msgstr ""
 "Kada se nova stranica ne pojavi, to znači da se svi rezultati podudaraju s "
 "vašim prikazanim kriterijima pretrage."
 
-#. applet.js:448
+#. applet.js:431
 msgid ""
 "You can import a file containing the name and streaming URL of at least one "
 "radio station."
@@ -161,7 +161,7 @@ msgstr ""
 "Možete uvesti datoteku koja sadrži naziv i URL strujanja najmanje jedne "
 "radio stanice."
 
-#. applet.js:449
+#. applet.js:432
 msgid ""
 "These radio stations are displayed in the list below. You can test them by "
 "checking their ♪ box."
@@ -169,11 +169,11 @@ msgstr ""
 "Te će se radio stanice prikazati na popisu ispod. Možete ih testirati "
 "odabirom njihova ♪ okvira."
 
-#. applet.js:450
+#. applet.js:433
 msgid "Then manage this list with the buttons at the bottom of this tab."
 msgstr "Tada možete upravljati ovim popisom tipkama na dnu ove kartice."
 
-#. applet.js:452
+#. applet.js:435
 msgid ""
 "In the Shoutcast directory, click the download button to the left of the "
 "station name."
@@ -181,7 +181,7 @@ msgstr ""
 "U Shoutcast direktoriju, kliknite tipku preuzimanja lijevo od naziva "
 "stranice."
 
-#. applet.js:453
+#. applet.js:436
 msgid ""
 "Select the open format (.XSPF) and save the file giving it the same name as "
 "the station."
@@ -189,40 +189,40 @@ msgstr ""
 "Odaberite otvoreni format (.XSPF) i spremite datoteku pod istim nazivom kao "
 "i stanica."
 
-#. applet.js:454
+#. applet.js:437
 msgid "This file can then be imported here."
 msgstr "Ta datoteka tada može biti uvezena ovdje."
 
-#. applet.js:456
+#. applet.js:439
 #, javascript-format
 msgid "%s bytes = %s GB = %s GiB"
 msgstr "%s bajta = %s GB = %s GiB"
 
-#. applet.js:458
+#. applet.js:441
 msgid "Sun."
 msgstr ""
 
-#. applet.js:458
+#. applet.js:441
 msgid "Mon."
 msgstr ""
 
-#. applet.js:458
+#. applet.js:441
 msgid "Tue."
 msgstr ""
 
-#. applet.js:458
+#. applet.js:441
 msgid "Wed."
 msgstr ""
 
-#. applet.js:458
+#. applet.js:441
 msgid "Thu."
 msgstr ""
 
-#. applet.js:458
+#. applet.js:441
 msgid "Fri."
 msgstr ""
 
-#. applet.js:458
+#. applet.js:441
 msgid "Sat."
 msgstr ""
 
@@ -234,406 +234,417 @@ msgstr ""
 #. settings-schema.json->search-order->options
 #. settings-schema.json->alarm-clock-working-days-radio->options
 #. settings-schema.json->alarm-clock-workoff-days-radio->options
-#. applet.js:624 applet.js:641 applet.js:5659 applet.js:5675
+#. applet.js:607 applet.js:624 applet.js:5668 applet.js:5684
 msgid "(Undefined)"
 msgstr "(Neodređeno)"
 
 #. settings-schema.json->category-to-move->options
-#. applet.js:625 applet.js:5676
+#. applet.js:608 applet.js:5685
 msgid "(Blacklist)"
 msgstr ""
 
-#. applet.js:2319
+#. applet.js:2305
 msgid "Start"
 msgstr "Pokreni"
 
-#. applet.js:2327 applet.js:3106
+#. applet.js:2313 applet.js:3093
 msgid "Stop"
 msgstr "Zaustavi"
 
-#. applet.js:2605
+#. applet.js:2592
 msgid "Volume: %s%"
 msgstr "Glasnoća zvuka: %s%"
 
-#. applet.js:2610
+#. applet.js:2597
 msgid "Middle-Click: Stop Recording"
 msgstr "Srednji-klik: Zaustavi snimanje"
 
-#. applet.js:2612
+#. applet.js:2599
 msgid "Middle-click: ON/OFF"
 msgstr "Srednji-klik: ISKLJ/UKLJ"
 
-#. applet.js:2614
+#. applet.js:2601
 msgid "Click: Select another station"
 msgstr "Klik: Odaberi drugu stanicu"
 
-#. applet.js:2615
+#. applet.js:2602
 msgid "Scroll wheel: volume change"
 msgstr "Pomicanje kotačića miša: promjena glasnoće zvuka"
 
-#. applet.js:2618
+#. applet.js:2605
 msgid "Click to select a station"
 msgstr "Klikni za odabir druge stanice"
 
-#. applet.js:2624
+#. applet.js:2611
 msgid "Wake Up"
 msgstr ""
 
-#. applet.js:2708 applet.js:3124 applet.js:5160
+#. applet.js:2695 applet.js:3111 applet.js:5156
 msgid "Configure..."
 msgstr "Prilagodi..."
 
-#. applet.js:2712 applet.js:3116
+#. applet.js:2699 applet.js:3103
 msgid "Search for new stations..."
 msgstr "Pretraži novu stanicu..."
 
-#. applet.js:2718
+#. applet.js:2705
 #, fuzzy
 msgid "Load a sample station list"
 msgstr "Nadopuna ovog popisa stanica"
 
-#. applet.js:2765 applet.js:3128 applet.js:5230
+#. applet.js:2752 applet.js:3115 applet.js:5226
 msgid "Sound Settings"
 msgstr "Postavke zvuka"
 
-#. applet.js:2862
+#. applet.js:2849
 msgid "Watch on YT"
 msgstr "Gledaj na YT"
 
-#. applet.js:2869
+#. applet.js:2856
 msgid "Try to download it from YT (unsafe)"
 msgstr "Probaj preuzeti s YT (nesigurno)"
 
-#. applet.js:2889
+#. applet.js:2876
 msgid "Recently Played Stations:"
 msgstr "Nedavno slušane stanice:"
 
-#. applet.js:2940
+#. applet.js:2927
 msgid "Visit the home page of this station"
 msgstr "Posjeti naslovnicu ove stanice"
 
-#. applet.js:2989
+#. applet.js:2976
 msgid "Categories"
 msgstr ""
 
-#. applet.js:2992
+#. applet.js:2979
 #, fuzzy
 msgid "Radio Stations"
 msgstr "Moje radio stanice"
 
-#. applet.js:3003
+#. applet.js:2990
 msgid "All Categories"
 msgstr ""
 
-#. applet.js:3048
+#. applet.js:3035
 msgid "My Radio Stations"
 msgstr "Moje radio stanice"
 
-#. applet.js:3248
+#. applet.js:3235
 msgid "Downloading..."
 msgstr "Preuzimanje..."
 
-#. applet.js:3250
+#. applet.js:3237
 msgid "Stop downloading"
 msgstr "Zaustavi preuzimanje"
 
-#. applet.js:3356
+#. applet.js:3343
 msgid "Download complete"
 msgstr "Preuzimanje je završeno"
 
 #. settings-schema.json->button-open-rec-folder->description
 #. settings-schema.json->recordings-open-folder->description
-#. applet.js:3358 applet.js:3367 applet.js:4880 applet.js:4889 applet.js:4898
-#. applet.js:5193
+#. applet.js:3345 applet.js:3354 applet.js:4875 applet.js:4884 applet.js:4893
+#. applet.js:5189
 msgid "Open the recordings folder"
 msgstr "Otvori mape snimanja"
 
-#. applet.js:3365 applet.js:4877 applet.js:4887 applet.js:4896
+#. applet.js:3352 applet.js:4872 applet.js:4882 applet.js:4891
 msgid "An error seems to have occurred during recording!"
 msgstr "Dogodila se greška tijekom snimanja!"
 
-#. applet.js:3366 applet.js:4879 applet.js:4888 applet.js:4897
+#. applet.js:3353 applet.js:4874 applet.js:4883 applet.js:4892
 msgid "Please check this record."
 msgstr "Provjerite ovu snimku."
 
-#. applet.js:3473 applet.js:3507
+#. applet.js:3460 applet.js:3494
 msgid "Record from now"
 msgstr "Snimaj od sada"
 
-#. applet.js:3491 applet.js:5561
+#. applet.js:3478 applet.js:5570
 msgid "Stop Current Recording"
 msgstr "Zaustavi trenutno snimanje"
 
-#. applet.js:3648
+#. applet.js:3636
 #, javascript-format
 msgid "Playing %s%s"
 msgstr "Reprodukcija %s%s"
 
-#. applet.js:3704
+#. applet.js:3692
 msgid "Radio OFF"
 msgstr "Radio ISKLJUČEN"
 
-#. applet.js:3841
+#. applet.js:3829
 msgid "Unable to record anything!"
 msgstr "Nemoguće je bilo što snimiti!"
 
-#. applet.js:3841 applet.js:5210 applet.js:5369
+#. applet.js:3829 applet.js:5206 applet.js:5375
 msgid "Insufficient space"
 msgstr "Nedovoljno prostora"
 
-#. applet.js:3841
+#. applet.js:3829
 msgid "The limit you set has been reached."
 msgstr "Ograničenje koje ste postavili je dosegnuto."
 
-#. applet.js:4159
+#. applet.js:4144
 msgid "Temporary Mute"
 msgstr ""
 
-#. applet.js:4160
+#. applet.js:4145
 msgid "Turn the sound back on"
 msgstr ""
 
-#. applet.js:4265
+#. applet.js:4250
 msgid "Please Log Out then Log In"
 msgstr ""
 
-#. applet.js:4265
+#. applet.js:4250
 msgid "to finalize yt-dlp update"
 msgstr ""
 
-#. applet.js:4400
+#. applet.js:4383
 msgid "Nothing to save."
 msgstr "Nema ništa za spremanje."
 
-#. applet.js:4413
+#. applet.js:4396
 msgid "List of saved radio stations"
 msgstr "Popis spremljenih radio stanica"
 
-#. applet.js:4431
+#. applet.js:4414
 msgid "This will replace all current radio stations."
 msgstr "Ovo će zamijeniti sve trenutne radio stanice."
 
-#. applet.js:4432
+#. applet.js:4415
 msgid "Are you sure you want to continue?"
 msgstr "Želite li sigurno nastaviti?"
 
-#. applet.js:4496
+#. applet.js:4479
 msgid "Update in progress"
 msgstr "Nadopuna u tijeku"
 
-#. applet.js:4496
+#. applet.js:4479
 msgid "It may take a while ... Please wait."
 msgstr "Može potrajati... Pričekajte."
 
-#. applet.js:4591
+#. applet.js:4574
 msgid "Update completed successfully"
 msgstr "Nadopuna je završena uspješno"
 
-#. applet.js:4762 applet.js:4818
+#. applet.js:4757 applet.js:4813
 msgid "ERROR: Invalid YT video URL!"
 msgstr "GREŠKA: Nevaljali URL YT video snimke!"
 
-#. applet.js:4787
+#. applet.js:4782
 msgid "Unable to extract a single soundtrack"
 msgstr "Nemoguće izdvajanje jednog zvučnog zapisa"
 
-#. applet.js:4787
+#. applet.js:4782
 msgid "Maybe it's a playlist?"
 msgstr "Možda je popis izvođenja?"
 
-#. applet.js:4820
+#. applet.js:4815
 msgid "Close"
 msgstr "Zatvori"
 
-#. applet.js:4978 applet.js:5450 applet.js:5468
+#. applet.js:4973 applet.js:5459 applet.js:5477
 msgid "Cancel"
 msgstr ""
 
-#. applet.js:4979
+#. applet.js:4974
 #, fuzzy
 msgid "Radio3.0 applet"
 msgstr "Radio3.0"
 
-#. applet.js:4982
+#. applet.js:4977
 msgid "Enable the OSD150 extension"
 msgstr ""
 
-#. applet.js:4983
+#. applet.js:4978
 msgid "To obtain an horizontal OSD, you need to enable the OSD150 extension."
 msgstr ""
 
-#. applet.js:5000
+#. applet.js:4995
 msgid "Download the OSD150 extension"
 msgstr ""
 
-#. applet.js:5001
+#. applet.js:4996
 msgid ""
 "To obtain an horizontal OSD, you need to download the OSD150 extension.\n"
 "Click on the Download button then search for OSD150 and select the ⬇ button."
 msgstr ""
 
-#. applet.js:5132
+#. settings-schema.json->sectionWakeMeUp->title
+#. applet.js:5114
+#, fuzzy
+msgid "Options"
+msgstr "Više mogućnosti"
+
+#. applet.js:5128
 #, javascript-format
 msgid "Remove '%s'"
 msgstr "Ukloni '%s'"
 
-#. applet.js:5140
+#. applet.js:5136
 msgid "About..."
 msgstr "O programu..."
 
-#. applet.js:5147
+#. applet.js:5143
 msgid "Manual..."
 msgstr "Ručno..."
 
-#. applet.js:5154
+#. applet.js:5150
 msgid "Reload this applet"
 msgstr "Ponovno učitaj ovaj aplet"
 
-#. applet.js:5171
+#. applet.js:5167
 msgid "Schedule a background record..."
 msgstr "Zakaži pozadinsko snimanje..."
 
-#. applet.js:5178
+#. applet.js:5174
 #, fuzzy
 msgid "Configure the Alarm Clock..."
 msgstr "Prilagodi..."
 
-#. applet.js:5185
+#. applet.js:5181
 msgid "Extract soundtrack from YouTube video..."
 msgstr "Izdvoji zvučni zapis iz YouTube videa..."
 
-#. applet.js:5207 applet.js:5366
+#. applet.js:5203 applet.js:5372
 msgid "(auto)"
 msgstr "(automatski)"
 
-#. applet.js:5207 applet.js:5366
+#. applet.js:5203 applet.js:5372
 msgid "(manual)"
 msgstr "(ručno)"
 
-#. applet.js:5210 applet.js:5369 applet.js:5608
+#. applet.js:5206 applet.js:5375 applet.js:5617
 msgid "Stop Recording"
 msgstr "Zaustavi snimanje"
 
-#. applet.js:5210 applet.js:5369
+#. applet.js:5206 applet.js:5375
 msgid "Start Recording"
 msgstr "Pokreni snimanje"
 
-#. applet.js:5226
+#. applet.js:5222
 msgid "Cancel downloads from YT"
 msgstr "Prekini preuzimanje s YT"
 
-#. applet.js:5235
+#. applet.js:5231
 msgid "Pulse Effects"
 msgstr "Pulse Effects"
 
-#. applet.js:5240
+#. applet.js:5236
 #, fuzzy
 msgid "Easy Effects"
 msgstr "Pulse Effects"
 
-#. applet.js:5245
+#. applet.js:5241
 msgid "Radio ON at startup"
 msgstr "Uključi radio pri pokretanju"
 
-#. applet.js:5254
+#. settings-schema.json->switch-restore-previous-state->description
+#. applet.js:5250
+msgid "Restore previous state (ON/OFF) at start-up"
+msgstr ""
+
+#. applet.js:5259
 msgid "Display Station Logo"
 msgstr ""
 
-#. applet.js:5264
+#. applet.js:5269
 msgid "Album Art desklet settings"
 msgstr ""
 
 #. settings-schema.json->alarm-clock-wake-me-up->description
-#. applet.js:5269
+#. applet.js:5274
 msgid "Wake me up!"
 msgstr ""
 
-#. applet.js:5278
+#. applet.js:5283
 msgid "Show Album Art on desktop"
 msgstr ""
 
 #. settings-schema.json->dont-check-dependencies->description
-#. applet.js:5287
+#. applet.js:5292
 msgid "Do not check about dependencies"
 msgstr "Ne provjeravaj zavisnosti"
 
 #. settings-schema.json->show-volume-level-near-icon->description
-#. applet.js:5297
+#. applet.js:5302
 msgid "Display volume level near icon"
 msgstr ""
 
-#. applet.js:5447
+#. applet.js:5456
 msgid "You need the 'Album Art 3.0' desklet"
 msgstr ""
 
-#. applet.js:5448
+#. applet.js:5457
 msgid ""
 "You can install it by clicking on the first button and then searching for "
 "Album."
 msgstr ""
 
-#. applet.js:5449 applet.js:5467
+#. applet.js:5458 applet.js:5476
 msgid "Desklets"
 msgstr ""
 
-#. applet.js:5465
+#. applet.js:5474
 msgid "You need to activate the 'Album Art 3.0' desklet"
 msgstr ""
 
-#. applet.js:5466
+#. applet.js:5475
 msgid ""
 "You can activate it by clicking on the first button, then searching for "
 "Album and adding it with button [+]."
 msgstr ""
 
-#. applet.js:5609
+#. applet.js:5618
 msgid "Close without stopping recording"
 msgstr "Zatvori bez zaustavljanja snimanja"
 
-#. applet.js:5827
+#. applet.js:5836
 #, javascript-format
 msgid "Starting recording from %s:%s to %s:%s"
 msgstr "Pokretanje snimanja od %s:%s do %s:%s"
 
-#. applet.js:5839
+#. applet.js:5848
 msgid "Recording completed"
 msgstr "Snimanje završilo"
 
-#. applet.js:5964
+#. applet.js:5973
 msgid "This will import a new file containing radio stations."
 msgstr "Ovo će uvesti novu datoteku koja sadrži radio stanice."
 
-#. applet.js:5965
+#. applet.js:5974
 msgid "Do you want to continue?"
 msgstr "Želite li nastaviti?"
 
-#. applet.js:6042
+#. applet.js:6051
 msgid "No new radio in your list."
 msgstr "Nema novih radio stanicu u vašem popisu."
 
-#. applet.js:6044
+#. applet.js:6053
 msgid "One more radio in your list."
 msgstr "Još jedna radio stanica u vašem popisu."
 
-#. applet.js:6046
+#. applet.js:6055
 #, javascript-format
 msgid "%s more radios in your list."
 msgstr "Još %s radio stanica u vašem popisu."
 
-#. applet.js:6306
+#. applet.js:6315
 msgid "There are no new stations to add to the Radio3.0 applet menu"
 msgstr "Nema novih stanica za dodavanje u izbornik Radio3.0 apleta"
 
-#. applet.js:6308
+#. applet.js:6317
 msgid "A new station has been added to the Radio3.0 applet menu"
 msgstr "Dodana je nova stanica u izbornik Radio3.0 apleta"
 
-#. applet.js:6310
+#. applet.js:6319
 #, javascript-format
 msgid "%s new stations have been added to the Radio3.0 applet menu"
 msgstr "%s novih stanica je dodano u izbornik Radio3.0 apleta"
 
-#. applet.js:6533
+#. applet.js:6542
 #, javascript-format
 msgid "%s kbps"
 msgstr "%s kbps"
@@ -1008,11 +1019,6 @@ msgstr "Nemoguće zakazivanje pozadinskog snimanja"
 msgid "Scheduled recordings"
 msgstr "Raspored snimanja"
 
-#. settings-schema.json->sectionWakeMeUp->title
-#, fuzzy
-msgid "Options"
-msgstr "Više mogućnosti"
-
 #. settings-schema.json->sectionWorkingDays->title
 msgid "Working Days"
 msgstr ""
@@ -1312,6 +1318,12 @@ msgstr ""
 "\n"
 "VPN korisnici: Ovim odabirom, radio emitiranje može koristiti vašu VPN "
 "poveznicu u događaju koji je aktivan prije pokretanja ovog apleta."
+
+#. settings-schema.json->switch-restore-previous-state->tooltip
+msgid ""
+"When you log in, or when you restart this applet, you'll have the same state "
+"as before (radio station ON or OFF)."
+msgstr ""
 
 #. settings-schema.json->volume-at-startup->description
 msgid "Volume level starting a new radio (%)"
