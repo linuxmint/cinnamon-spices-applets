@@ -1,14 +1,25 @@
 const St = imports.gi.St;
+const Extension = imports.ui.extension;
+
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
+
 const {SignalManager} = imports.misc.signalManager;
 const {PopupMenuSection} = imports.ui.popupMenu;
-const {ContextMenu} = require('./contextmenu');
-const {AppsView} = require('./appsview');
-const {CategoriesView} = require('./categoriesview');
-const {Sidebar} = require('./sidebar');
+const {ContextMenu} = _require('./contextmenu');
+const {AppsView} = _require('./appsview');
+const {CategoriesView} = _require('./categoriesview');
+const {Sidebar} = _require('./sidebar');
 const ApplicationsViewMode = Object.freeze({LIST: 0, GRID: 1});
 const SidebarPlacement = Object.freeze({TOP: 0, BOTTOM: 1, LEFT: 2, RIGHT: 3});
 
-class Display {
+var Display = class Display {
     constructor (applet) {
         this.applet = applet;
         this.displaySignals = new SignalManager(null);
@@ -347,4 +358,4 @@ class SearchView {
     }
 }
 
-module.exports = {Display};
+if (!Extension.getCurrentExtension) module.exports = {Display};

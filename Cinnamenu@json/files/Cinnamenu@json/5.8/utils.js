@@ -7,6 +7,7 @@ const Main = imports.ui.main;
 const Util = imports.misc.util;
 const Cinnamon = imports.gi.Cinnamon;
 const {addTween} = imports.ui.tweener;
+const Extension = imports.ui.extension;
 Gettext.bindtextdomain('Cinnamenu@json', GLib.get_user_data_dir() + '/locale');
 
 function _(str) {
@@ -17,9 +18,9 @@ function _(str) {
     return Gettext.dgettext('Cinnamenu@json', str);
 }
 
-const wordWrap = text => text.match( /.{1,80}(\s|$|-|=|\+|_|&|\\)|\S+?(\s|$|-|=|\+|_|&|\\)/g ).join('\n');
+var wordWrap = text => text.match( /.{1,80}(\s|$|-|=|\+|_|&|\\)|\S+?(\s|$|-|=|\+|_|&|\\)/g ).join('\n');
 
-const graphemeBaseChars = s =>
+var graphemeBaseChars = s =>
 //decompose and remove discritics (blocks: Combining Diacritical Marks,
 //Combining Diacritical Marks Extended and Combining Diacritical Marks Supplement)
             s.normalize('NFKD').replace(/[\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF]/g, "");
@@ -31,7 +32,7 @@ function escapeRegExp(str) {
 
 //===========================================================
 
-const getThumbnail_gicon = (uri, mimeType, callback) => {
+var getThumbnail_gicon = (uri, mimeType, callback) => {
     //Note: this function doesn't check if thumbnail is up to date.
     const file = Gio.File.new_for_uri(uri);
 
@@ -70,7 +71,7 @@ const getThumbnail_gicon = (uri, mimeType, callback) => {
 //============================================================
 
 let onlyOneTooltip = null;
-const showTooltip = (actor, xpos, ypos, center_on_xpos, text) => {
+var showTooltip = (actor, xpos, ypos, center_on_xpos, text) => {
     if (onlyOneTooltip) {
         global.logWarning("Cinnamenu: Previous tooltip still exists...removing...");
         onlyOneTooltip.destroy();
@@ -79,7 +80,7 @@ const showTooltip = (actor, xpos, ypos, center_on_xpos, text) => {
     onlyOneTooltip = new NewTooltip (actor, xpos, ypos, center_on_xpos, text);
 };
 
-const hideTooltipIfVisible = () => {
+var hideTooltipIfVisible = () => {
     if (onlyOneTooltip) {
         onlyOneTooltip.destroy();
         onlyOneTooltip = null;
@@ -140,7 +141,7 @@ class NewTooltip {
 }
 
 //===================================================
-const searchStrPart = (q, str, noFuzzySearch, noSubStringSearch) => {
+var searchStrPart = (q, str, noFuzzySearch, noSubStringSearch) => {
     if (!str || !q) {
         return 0; //match score = 0
     }
@@ -190,7 +191,7 @@ const searchStrPart = (q, str, noFuzzySearch, noSubStringSearch) => {
     return score;
 };
 
-const searchStr = (q, str, noFuzzySearch = false, noSubStringSearch = false) => {
+var searchStr = (q, str, noFuzzySearch = false, noSubStringSearch = false) => {
     const separatorIndex = q.indexOf(" ");
     if (separatorIndex < 1) {
         return searchStrPart(q, str, noFuzzySearch, noSubStringSearch);
@@ -205,7 +206,7 @@ const searchStr = (q, str, noFuzzySearch = false, noSubStringSearch = false) => 
 };
 
 var chromiumProfileDirs = null;
-const getChromiumProfileDirs = function() {
+var getChromiumProfileDirs = function() {
     if (chromiumProfileDirs) {
         return chromiumProfileDirs;
     }
@@ -228,7 +229,7 @@ const getChromiumProfileDirs = function() {
         if (!foundApps || foundApps.length === 0) {
             return; //browser not installed
         }
-        const appInfo = foundApps.get_app_info();
+        var appInfo = foundApps.get_app_info();
 
         const addFolderIfExists = function(subfolder) {
             const bookmarksFile = Gio.File.new_for_path(GLib.build_filenamev(
@@ -328,8 +329,7 @@ function launchPamacForApp(app) {
     }
 }
 
-
-module.exports = {
+if (!Extension.getCurrentExtension) module.exports = {
     _,
     wordWrap,
     graphemeBaseChars,

@@ -1,7 +1,17 @@
-
+const Extension = imports.ui.extension;
 const GLib = imports.gi.GLib;
 const Util = imports.misc.util;
-const {getChromiumProfileDirs} = require('./utils');
+
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
+
+const {getChromiumProfileDirs} = _require('./utils');
 
 function searchBrowserProfile(applet, currentSearchId, path, appInfo, pattern) {
     return new Promise(function(resolve, reject) {
@@ -67,4 +77,4 @@ function searchBrowserHistory(applet, currentSearchId, pattern, callback) {
 }
 
 
-module.exports = {searchBrowserHistory};
+if (!Extension.getCurrentExtension) module.exports = {searchBrowserHistory};
