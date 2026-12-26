@@ -1,0 +1,32 @@
+# CPU FREQUENCY APPLET
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# mtwebster, 2016
+#
+msgid ""
+msgstr ""
+
+#. applet.js:244
+msgid "All CPUs"
+msgstr ""
+
+#. applet.js:244
+#, javascript-format
+msgid "CPU %s"
+msgstr ""
+
+#. settings-schema.json->lower-border->description
+msgid "Lower border:"
+msgstr ""
+
+#. settings-schema.json->lower-border->tooltip
+msgid "Percentage of CPU to define low usage"
+msgstr ""
+
+#. settings-schema.json->upper-border->description
+msgid "Upper border:"
+msgstr ""
+
+#. settings-schema.json->upper-border->tooltip
+msgid "Percentage of CPU to define high usage"
+msgstr ""

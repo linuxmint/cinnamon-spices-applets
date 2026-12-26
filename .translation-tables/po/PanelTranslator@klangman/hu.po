@@ -1,0 +1,383 @@
+# PANEL TRANSLATOR
+# This file is put in the public domain.
+# klangman, 2024
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PanelTranslator@klangman 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2025-02-02 12:36-0500\n"
+"PO-Revision-Date: 2025-08-06 16:19+0200\n"
+"Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
+"Language-Team: \n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.0.1\n"
+
+#. applet.js:201
+msgid "DeepL returned an unexpected response"
+msgstr ""
+
+#. applet.js:213
+msgid "Unable to connect to DeepL"
+msgstr ""
+
+#. applet.js:215
+msgid ""
+"DeepL rejected the API key, please check it in the Panel Translator settings"
+msgstr ""
+
+#. applet.js:217
+msgid "The DeepL character allowance for this API key has been used up"
+msgstr ""
+
+#. applet.js:219
+msgid "Too many requests to DeepL, please wait a moment and try again"
+msgstr ""
+
+#. applet.js:221
+msgid "DeepL does not support translating to this language"
+msgstr ""
+
+#. applet.js:223
+msgid "DeepL does not support translating from this language"
+msgstr ""
+
+#. applet.js:225
+msgid "DeepL error"
+msgstr ""
+
+#. applet.js:239 applet.js:492 applet.js:494
+msgid "Translator"
+msgstr "Fordító"
+
+#. applet.js:407
+msgid "Unable to query available languages from translate-shell"
+msgstr ""
+"Nem lehet lekérdezni a rendelkezésre álló nyelveket a translate-shell "
+"programból"
+
+#. applet.js:418
+msgid "Required \"trans\" command not found, please install translate-shell"
+msgstr ""
+"A szükséges „trans” parancs nem található, kérjük telepítse a translate-"
+"shell csomagot"
+
+#. applet.js:422
+msgid "Error, the \"trans\" command returned an exit code of "
+msgstr "Hiba, a „trans” parancs a következő kilépési kódot adta vissza: "
+
+#. applet.js:489
+msgid "Auto-detect"
+msgstr ""
+
+#. applet.js:527
+msgid "Swap Languages"
+msgstr "Nyelvek cseréje"
+
+#. applet.js:555
+msgid "{auto}"
+msgstr ""
+
+#. applet.js:572
+msgid "edited"
+msgstr ""
+
+#. applet.js:573
+msgid "Revert to the original translation"
+msgstr ""
+
+#. applet.js:586
+msgid "{Text to translate}"
+msgstr "{Szöveg a fordításhoz}"
+
+#. applet.js:598
+msgid "{Translated text}"
+msgstr "{Lefordított szöveg}"
+
+#. applet.js:614
+msgid "Configure"
+msgstr "Beállítás"
+
+#. applet.js:615
+msgid "Help"
+msgstr "Segítség"
+
+#. applet.js:619
+msgid "Play"
+msgstr "Lejátszás"
+
+#. applet.js:623
+msgid "Paste"
+msgstr "Beillesztés"
+
+#. applet.js:627
+msgid "Clear"
+msgstr "Törlés"
+
+#. applet.js:631
+msgid "Translate"
+msgstr "Fordítás"
+
+#. applet.js:636
+msgid "Copy"
+msgstr "Másolás"
+
+#. applet.js:642
+msgid "Play Translation"
+msgstr "Fordítás lejátszása"
+
+#. applet.js:659
+msgid "Font size: scroll to change, click to reset"
+msgstr ""
+
+#. applet.js:1207
+msgid ""
+"DeepL needs an API key, please enter it in the Panel Translator settings"
+msgstr ""
+
+#. metadata.json->name
+msgid "Panel Translator"
+msgstr "Panel Fordító"
+
+#. metadata.json->description
+msgid ""
+"Translate text to other languages from the Cinnamon panel using Google, Bing "
+"and other translators"
+msgstr ""
+"Fordítson szöveget más nyelvekre a Cinnamon panelről a Google, Bing és más "
+"fordítók segítségével"
+
+#. settings-schema.json->general-page->title
+msgid "General"
+msgstr "Általános"
+
+#. settings-schema.json->hotkey-page->title
+msgid "Hotkeys"
+msgstr "Gyorsbillentyűk"
+
+#. settings-schema.json->engine-settings->title
+msgid "Translation Engine"
+msgstr "Fordítómotor"
+
+#. settings-schema.json->appearance-settings->title
+msgid "Popup Appearance"
+msgstr ""
+
+#. settings-schema.json->action-settings->title
+msgid "Panel Button Actions"
+msgstr "Panel gombok műveletek"
+
+#. settings-schema.json->hotkey-settings->title
+msgid "Translation action hotkeys"
+msgstr "Fordítási művelet gyorsbillentyűk"
+
+#. settings-schema.json->translate-engine->options
+msgid "Apertium"
+msgstr "Apertium"
+
+#. settings-schema.json->translate-engine->options
+msgid "Aspell"
+msgstr "Aspell"
+
+#. settings-schema.json->translate-engine->options
+msgid "Auto"
+msgstr "Auto"
+
+#. settings-schema.json->translate-engine->options
+msgid "Bing"
+msgstr "Bing"
+
+#. settings-schema.json->translate-engine->options
+msgid "DeepL"
+msgstr ""
+
+#. settings-schema.json->translate-engine->options
+msgid "Google"
+msgstr "Google"
+
+#. settings-schema.json->translate-engine->options
+msgid "Hunspell"
+msgstr "Hunspell"
+
+#. settings-schema.json->translate-engine->options
+msgid "Spell"
+msgstr "Spell"
+
+#. settings-schema.json->translate-engine->options
+msgid "Yandex"
+msgstr "Yandex"
+
+#. settings-schema.json->translate-engine->description
+msgid "Engine (Auto/Google recommended!)"
+msgstr "Motor (Auto/Google ajánlott!)"
+
+#. settings-schema.json->translate-engine->tooltip
+#, fuzzy
+msgid ""
+"Most engines don't support play back and some don't even translate, others "
+"just report HTTP errors. So it's best to use \"Auto\" and let translate-"
+"shell decide what translator to use. DeepL needs your own API key, and play "
+"back still uses translate-shell."
+msgstr ""
+"A legtöbb motor nem támogatja a lejátszást és néhány nem is fordít, mások "
+"csak HTTP-hibákat jelentenek. Ezért a legjobb, ha az „Auto” opciót "
+"használja, és hagyja, hogy a translate-shell döntse el, melyik fordítót "
+"használja."
+
+#. settings-schema.json->deepl-api-key->description
+msgid "DeepL API key"
+msgstr ""
+
+#. settings-schema.json->deepl-api-key->tooltip
+msgid ""
+"DeepL offers a free API plan, get a key at https://www.deepl.com/pro-api "
+"(free plan keys end in \":fx\"). The key is stored as plain text in this "
+"applet's settings file."
+msgstr ""
+
+#. settings-schema.json->text-layout->options
+msgid "Horizontal (side by side)"
+msgstr ""
+
+#. settings-schema.json->text-layout->options
+msgid "Vertical (stacked)"
+msgstr ""
+
+#. settings-schema.json->text-layout->description
+msgid "Text box layout"
+msgstr ""
+
+#. settings-schema.json->text-layout->tooltip
+msgid ""
+"Show the text to translate and the translated text side by side, or one "
+"above the other"
+msgstr ""
+
+#. settings-schema.json->text-font-size->units
+msgid "pt"
+msgstr ""
+
+#. settings-schema.json->text-font-size->description
+msgid "Text box font size"
+msgstr ""
+
+#. settings-schema.json->text-font-size->tooltip
+msgid ""
+"The font size used in both text boxes. You can also scroll over the font "
+"size button or use Ctrl+scroll over a text box to change it."
+msgstr ""
+
+#. settings-schema.json->left-auto-paste->options
+msgid "Disabled"
+msgstr "Kikapcsolva"
+
+#. settings-schema.json->left-auto-paste->options
+msgid "Selection"
+msgstr "Kijelölés"
+
+#. settings-schema.json->left-auto-paste->options
+msgid "Clipboard"
+msgstr "Vágólap"
+
+#. settings-schema.json->left-auto-paste->description
+msgid "Automatically translate on left click"
+msgstr "Automatikus fordítás bal kattintással"
+
+#. settings-schema.json->left-auto-paste->tooltip
+msgid ""
+"Automatically translate the selection/clipboard contents when opening the "
+"Panel Translator popup window using a left click on the Panel Translator "
+"button"
+msgstr ""
+"A Panel Fordító felugró ablak megnyitásakor a Panel Fordító gombra való bal "
+"kattintással automatikusan lefordítja a kijelölés/vágólap tartalmát"
+
+#. settings-schema.json->left-auto-play->description
+msgid "Automatically play the translation on left click"
+msgstr "Automatikusan lejátssza a fordítást bal egérkattintással"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+msgid "Do nothing"
+msgstr "Ne tegyen semmit"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-selection->description
+msgid "Show popup dialog and translate Selection"
+msgstr "Felugró párbeszédpanel megjelenítése és a kiválasztás lefordítása"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-clipboard->description
+msgid "Show popup dialog and translate Clipboard"
+msgstr "Felugró párbeszédpanel megjelenítése és a vágólap lefordítása"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-play-selection->description
+msgid "Show popup dialog, translate Selection and play"
+msgstr ""
+"Felugró párbeszédpanel megjelenítése, kijelölés fordítása és lejátszása"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-play-clipboard->description
+msgid "Show popup dialog, translate Clipboard and play"
+msgstr "Felugró párbeszédpanel megjelenítése, vágólap fordítása és lejátszása"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-play-selection->description
+msgid "Play translation of Selection"
+msgstr "A kijelölés fordításának lejátszása"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-play-clipboard->description
+msgid "Play translation of Clipboard"
+msgstr "A vágólap fordításának lejátszása"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-copy-selection->description
+msgid "Translate Selection and copy the translation"
+msgstr "Kijelölés fordítása és a fordítás másolása"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-copy-clipboard->description
+msgid "Translate Clipboard and copy the translation"
+msgstr "Vágólap fordítása és a fordítás másolása"
+
+#. settings-schema.json->middle-button-action->description
+msgid "Middle button action"
+msgstr "Középső gomb művelete"
+
+#. settings-schema.json->middle-button-action->tooltip
+msgid ""
+"Select the action to take when using the middle mouse button to click on the "
+"translator panel button"
+msgstr ""
+"Válassza ki a műveletet, amelyet akkor kell végrehajtani, ha a középső "
+"egérgombbal a fordítópanel gombjára kattint"
+
+#. settings-schema.json->ctrl-middle-button-action->description
+msgid "Ctrl + Middle button action"
+msgstr "Ctrl + Középső gomb művelet"
+
+#. settings-schema.json->ctrl-middle-button-action->tooltip
+msgid ""
+"Select the action to take when holding the Ctrl key and using the middle "
+"mouse button to click on the translator panel button"
+msgstr ""
+"Válassza ki a műveletet, amelyet a Ctrl billentyű lenyomva tartása és a "
+"középső egérgombbal a fordítópanel gombjára való kattintás közben kell "
+"végrehajtani"
