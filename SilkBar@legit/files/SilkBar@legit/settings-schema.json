@@ -1,0 +1,89 @@
+{
+    "head-visibility": {
+        "type": "header",
+        "description": "Menu Bar Sections"
+    },
+    "show-sys-icon": {
+        "type": "switch",
+        "default": true,
+        "description": "Show System Icon (far-left)"
+    },
+    "sys-icon-name": {
+        "type": "iconfilechooser",
+        "default": "linuxmint-logo-badge-symbolic",
+        "dependency": "show-sys-icon",
+        "description": "System menu icon"
+    },
+    "show-app-name": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Bold Active Application Name"
+    },
+    "show-dynamic-menus": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Dynamic Menus (File, Edit, View, Window)"
+    },
+    "head-spacing": {
+        "type": "header",
+        "description": "Horizontal Spacing"
+    },
+    "space-icon-bold": {
+        "type": "scale",
+        "default": 8,
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "dependency": "show-sys-icon",
+        "description": "Spacing: Icon to Bold App Name (px)"
+    },
+    "space-bold-row": {
+        "type": "scale",
+        "default": 10,
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "dependency": "show-app-name",
+        "description": "Spacing: Bold App Name to Dynamic Menus (px)"
+    },
+    "space-action-items": {
+        "type": "scale",
+        "default": 12,
+        "min": 2,
+        "max": 32,
+        "step": 1,
+        "dependency": "show-dynamic-menus",
+        "description": "Spacing: Between Action Menu Items (px)"
+    },
+    "head-sizing": {
+        "type": "header",
+        "description": "Icon & Font Sizes"
+    },
+    "sys-icon-size": {
+        "type": "scale",
+        "default": 16,
+        "min": 10,
+        "max": 28,
+        "step": 1,
+        "dependency": "show-sys-icon",
+        "description": "System icon size (px)"
+    },
+    "bold-font-size": {
+        "type": "scale",
+        "default": 10,
+        "min": 7,
+        "max": 18,
+        "step": 1,
+        "dependency": "show-app-name",
+        "description": "Bold application name font size (pt)"
+    },
+    "action-font-size": {
+        "type": "scale",
+        "default": 10,
+        "min": 7,
+        "max": 18,
+        "step": 1,
+        "dependency": "show-dynamic-menus",
+        "description": "Action menu items font size (pt)"
+    }
+}
