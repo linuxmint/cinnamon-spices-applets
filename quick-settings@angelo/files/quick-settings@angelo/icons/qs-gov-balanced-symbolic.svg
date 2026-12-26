@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g fill="#bebebe">
+    <path d="M2.11 12.20A6.8 6.8 0 1 1 13.89 12.20L12.50 11.40A5.2 5.2 0 1 0 3.50 11.40Z"/>
+    <circle cx="2.80" cy="11.80" r="0.8"/>
+    <circle cx="13.20" cy="11.80" r="0.8"/>
+    <rect x="7.2" y="3.9000000000000004" width="1.6" height="5.7" rx="0.8" transform="rotate(0 8 8.8)"/>
+    <circle cx="8" cy="8.8" r="1.6"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+{
+    "uuid": "quick-settings@angelo",
+    "name": "Quick settings",
+    "description": "A modern GNOME-style quick settings panel with animated opening effects: volume, brightness, Wi-Fi, Ethernet, Bluetooth, battery, CPU governor, night light, dark style, screenshots, screen recording and a customizable avatar.",
+    "version": "2.1",
+    "max-instances": 1,
+    "author": "Scarci Angelo"
+}

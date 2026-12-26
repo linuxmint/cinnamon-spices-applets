@@ -1,0 +1,196 @@
+
+.qs-pill-sub { font-size: 8pt; color: #d0d0d0; }
+
+.qs-sub { background-color: rgba(255,255,255,0.06); border-radius: 16px; padding: 6px; margin-bottom: 8px; spacing: 2px; }
+.qs-sub-title { font-size: 8pt; font-weight: bold; color: #b0b0b0; padding: 4px 10px; }
+.qs-sub-item { padding: 6px 10px; border-radius: 10px; color: #ffffff; }
+.qs-sub-item:hover { background-color: rgba(255,255,255,0.15); }
+
+.qs-stats { min-width: 390px; spacing: 10px; padding-top: 6px; }
+.qs-stat-row { spacing: 14px; }
+.qs-stat { spacing: 4px; }
+.qs-stat-label { font-size: 8pt; color: #b0b0b0; }
+.qs-stat-value { font-size: 9pt; font-weight: bold; color: #ffffff; }
+.qs-bar { width: 100px; height: 4px; border-radius: 2px; background-color: rgba(255,255,255,0.15); }
+.qs-bar-fill { height: 4px; border-radius: 2px; }
+
+.qs-avatar { background-color: #3a3a3a; color: #ffffff; }
+.qs-avatar:hover { background-color: #505050; }
+.qs-light .qs-avatar { background-color: rgba(0,0,0,0.09); color: #2e3436; }
+.qs-light .qs-avatar:hover { background-color: rgba(0,0,0,0.18); }
+
+.qs-light .qs-sub { background-color: rgba(0,0,0,0.06); }
+.qs-light .qs-sub-title { color: #5c5c5c; }
+.qs-light .qs-sub-item { color: #2e3436; }
+.qs-light .qs-sub-item:hover { background-color: rgba(0,0,0,0.10); }
+
+.qs-light .qs-stat-label { color: #5c5c5c; }
+.qs-light .qs-stat-value { color: #2e3436; }
+.qs-light .qs-bar { background-color: rgba(0,0,0,0.12); }
+
+/* ===============================================================
+   Stile Material (classe "qsm" sul menu). Lo stile classico sopra resta invariato.
+   =============================================================== */
+.qsm-top, .qsm-sliders, .qsm-grid, .qsm-bottom, .qsm .qs-stats { min-width: 0; }
+.qsm-top { padding: 0 0 22px 0; spacing: 8px; }
+.qsm-user { font-weight: bold; font-size: 10pt; color: #ffffff; }
+.qsm-meta { spacing: 4px; padding-top: 2px; }
+.qsm-meta-label { font-size: 7.5pt; color: #b8c2c4; }
+.qsm-meta-icon { color: #b8c2c4; }
+.qsm-round { background-color: rgba(255,255,255,0.09); border-radius: 17px; width: 34px; height: 34px; margin-left: 5px; color: #ffffff; }
+.qsm-round:hover { background-color: rgba(255,255,255,0.18); }
+.qsm-round-s { background-color: rgba(255,255,255,0.09); border-radius: 17px; width: 34px; height: 34px; margin-left: 6px; color: #ffffff; }
+.qsm-round-s:hover { background-color: rgba(255,255,255,0.18); }
+
+.qsm-sliders { spacing: 8px; padding: 0 0 5px 0; }
+.qsm-sl-group { spacing: 0; }
+.qsm-sl-btn { width: 35px; height: 35px; border-radius: 18px; background-color: rgba(255,255,255,0.09); color: #ffffff; margin-right: 5px; }
+
+.qsm-row { spacing: 6px; padding-bottom: 6px; }
+.qsm-tile { background-color: rgba(255,255,255,0.08); border-radius: 22px; height: 64px; color: #ffffff; }
+.qsm-main { padding: 0 4px; border-radius: 19px; color: #ffffff; }
+.qsm-main:hover { background-color: rgba(255,255,255,0.07); }
+.qsm-pill .qsm-main { padding: 0; }
+.qsm-badge { width: 42px; height: 42px; border-radius: 15px; background-color: rgba(255,255,255,0.14); margin-right: 4px; }
+.qsm-icon { color: #ffffff; }
+.qsm-name { font-weight: bold; font-size: 9pt; color: #ffffff; }
+.qsm-sub { font-size: 7.5pt; color: #c3cccd; }
+.qsm-chev { width: 32px; height: 32px; border-radius: 16px; padding: 0; color: #ffffff; margin-right: 4px; }
+.qsm-chev:hover { background-color: rgba(255,255,255,0.14); }
+
+.qsm-bottom { padding-top: 0; }
+.qsm-win { height: 44px; }
+.qsm-win-icons { spacing: 4px; padding-right: 8px; }
+.qsm-win-ico { border-radius: 8px; }
+
+/* tema chiaro */
+.qs-light .qsm-user { color: #2e3436; }
+.qs-light .qsm-meta-label, .qs-light .qsm-meta-icon { color: #5c6668; }
+.qs-light .qsm-round, .qs-light .qsm-round-s, .qs-light .qsm-sl-btn { background-color: rgba(0,0,0,0.07); color: #2e3436; }
+.qs-light .qsm-round:hover, .qs-light .qsm-round-s:hover { background-color: rgba(0,0,0,0.15); }
+.qs-light .qsm-tile { background-color: rgba(0,0,0,0.055); color: #2e3436; }
+.qs-light .qsm-main, .qs-light .qsm-icon, .qs-light .qsm-name, .qs-light .qsm-chev { color: #2e3436; }
+.qs-light .qsm-main:hover { background-color: rgba(0,0,0,0.05); }
+.qs-light .qsm-badge { background-color: rgba(0,0,0,0.09); }
+.qs-light .qsm-sub { color: #5c6668; }
+.qs-light .qsm-chev:hover { background-color: rgba(0,0,0,0.10); }
+
+/* ===============================================================
+   Look moderno v2: forme più morbide, gerarchia tipografica, hover più curati.
+   (Solo stile: le misure dei riquadri restano invariate per non rompere il layout.)
+   =============================================================== */
+.qsm-user { font-size: 11pt; font-weight: bold; letter-spacing: 0.2px; }
+.qsm-meta-label { font-size: 8pt; }
+.qsm-top { spacing: 12px; }
+
+.qsm-round, .qsm-round-s { background-color: rgba(255,255,255,0.10); border-radius: 18px; margin-left: 6px; }
+.qsm-round:hover, .qsm-round-s:hover { background-color: rgba(255,255,255,0.22); }
+.qsm-round:active, .qsm-round-s:active { background-color: rgba(255,255,255,0.30); }
+
+.qsm-row { spacing: 8px; padding-bottom: 8px; }
+.qsm-tile { background-color: rgba(255,255,255,0.075); border-radius: 30px; }
+.qsm-main { border-radius: 30px; padding: 0 6px; }
+.qsm-main:hover { background-color: rgba(255,255,255,0.09); }
+.qsm-main:active { background-color: rgba(255,255,255,0.15); }
+.qsm-pill .qsm-main { padding: 0; }
+.qsm-badge { border-radius: 21px; background-color: rgba(255,255,255,0.13); margin-right: 6px; }
+.qsm-name { font-size: 9.5pt; font-weight: bold; }
+.qsm-sub { font-size: 8pt; color: #bcc7c9; }
+.qsm-chev { border-radius: 16px; }
+.qsm-chev:hover { background-color: rgba(255,255,255,0.16); }
+
+.qsm-sl-btn { border-radius: 18px; background-color: rgba(255,255,255,0.10); }
+.qsm-sl-btn:hover { background-color: rgba(255,255,255,0.20); }
+.qsm-sliders { spacing: 10px; }
+
+.qs-sub { border-radius: 22px; padding: 8px; background-color: rgba(255,255,255,0.07); }
+.qs-sub-title { font-size: 8.5pt; padding: 6px 12px; letter-spacing: 0.4px; }
+.qs-sub-item { padding: 8px 12px; border-radius: 15px; }
+.qs-sub-item:hover { background-color: rgba(255,255,255,0.14); }
+
+.qs-bar { height: 6px; border-radius: 3px; }
+.qs-bar-fill { height: 6px; border-radius: 3px; }
+.qs-stat-label { font-size: 8pt; }
+.qs-stat-value { font-size: 9pt; }
+
+/* tema chiaro */
+.qs-light .qsm-round, .qs-light .qsm-round-s, .qs-light .qsm-sl-btn { background-color: rgba(0,0,0,0.075); }
+.qs-light .qsm-round:hover, .qs-light .qsm-round-s:hover, .qs-light .qsm-sl-btn:hover { background-color: rgba(0,0,0,0.16); }
+.qs-light .qsm-round:active, .qs-light .qsm-round-s:active { background-color: rgba(0,0,0,0.24); }
+.qs-light .qsm-tile { background-color: rgba(0,0,0,0.06); }
+.qs-light .qsm-main:hover { background-color: rgba(0,0,0,0.065); }
+.qs-light .qsm-main:active { background-color: rgba(0,0,0,0.12); }
+.qs-light .qsm-badge { background-color: rgba(0,0,0,0.10); }
+.qs-light .qsm-sub { color: #566063; }
+.qs-light .qsm-chev:hover { background-color: rgba(0,0,0,0.11); }
+.qs-light .qs-sub { background-color: rgba(0,0,0,0.055); }
+.qs-light .qs-sub-item:hover { background-color: rgba(0,0,0,0.09); }
+
+/* ===============================================================
+   Look moderno v3 (1.79): solo stile, nessuna misura cambia.
+   Contorni sottili, transizioni morbide e freccia della riga finestre
+   allineata a quelle dei riquadri.
+   =============================================================== */
+.qsm-tile { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.055); }
+.qsm-badge { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
+.qsm-round, .qsm-round-s, .qsm-sl-btn { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07); }
+.qsm-tile, .qsm-main, .qsm-round, .qsm-round-s, .qsm-sl-btn, .qsm-chev { transition-duration: 140ms; }
+.qsm-round:hover, .qsm-round-s:hover, .qsm-sl-btn:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); }
+.qsm-tile:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10); }
+.qsm-name { letter-spacing: 0.1px; }
+.qsm-sub { letter-spacing: 0.1px; }
+
+/* allineamento: la freccia "N finestre" cade sulla stessa verticale delle altre */
+.qsm .qsm-win .qsm-main { padding: 0 12px 0 6px; }
+
+/* tema chiaro */
+.qs-light .qsm-tile { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.07); }
+.qs-light .qsm-badge { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.07); }
+.qs-light .qsm-round, .qs-light .qsm-round-s, .qs-light .qsm-sl-btn { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.09); }
+.qs-light .qsm-round:hover, .qs-light .qsm-round-s:hover, .qs-light .qsm-sl-btn:hover { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18); }
+.qs-light .qsm-tile:hover { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+
+/* ===============================================================
+   Look tonale (1.80, stile "Material You"): tessere a pillola, superfici
+   tonali morbide senza contorni, slider spesso. Le misure che il codice usa
+   per i calcoli (altezza riquadro 64, badge 42, spazi 8) restano invariate.
+   =============================================================== */
+.qsm-tile { background-color: #1b2427; border-radius: 32px; box-shadow: none; }
+.qsm-main { border-radius: 32px; }
+.qsm-main:hover { background-color: rgba(255,255,255,0.06); }
+.qsm-main:active { background-color: rgba(255,255,255,0.12); }
+.qsm-badge { background-color: #243034; border-radius: 21px; box-shadow: none; }
+.qsm-round, .qsm-round-s, .qsm-sl-btn { background-color: #243034; border-radius: 18px; box-shadow: none; }
+.qsm-round:hover, .qsm-round-s:hover, .qsm-sl-btn:hover { background-color: #2f3d42; box-shadow: none; }
+.qsm-round:active, .qsm-round-s:active { background-color: #3a4a50; }
+.qsm-tile:hover { box-shadow: none; }
+.qsm-user { font-size: 11.5pt; letter-spacing: 0; }
+.qsm-meta-label { color: #a3b2b6; }
+.qsm-name { font-size: 9.5pt; color: #e3eef1; }
+.qsm-sub { color: #a3b2b6; }
+
+.qs-sub { background-color: #1b2427; border-radius: 28px; padding: 8px; }
+.qs-sub-title { color: #a3b2b6; letter-spacing: 0.3px; }
+.qs-sub-item { border-radius: 20px; }
+.qs-sub-item:hover { background-color: #2a363a; }
+.qs-avatar { background-color: #243034; }
+.qs-avatar:hover { background-color: #2f3d42; }
+
+/* tema chiaro */
+.qs-light .qsm-tile { background-color: #e2ecee; box-shadow: none; }
+.qs-light .qsm-main:hover { background-color: rgba(0,0,0,0.05); }
+.qs-light .qsm-main:active { background-color: rgba(0,0,0,0.10); }
+.qs-light .qsm-badge { background-color: #d0dde0; box-shadow: none; }
+.qs-light .qsm-round, .qs-light .qsm-round-s, .qs-light .qsm-sl-btn { background-color: #d8e4e7; box-shadow: none; }
+.qs-light .qsm-round:hover, .qs-light .qsm-round-s:hover, .qs-light .qsm-sl-btn:hover { background-color: #c9d8dc; box-shadow: none; }
+.qs-light .qsm-round:active, .qs-light .qsm-round-s:active { background-color: #b9cbd0; }
+.qs-light .qsm-tile:hover { box-shadow: none; }
+.qs-light .qsm-meta-label, .qs-light .qsm-meta-icon, .qs-light .qsm-sub, .qs-light .qs-sub-title { color: #586a6e; }
+.qs-light .qsm-name { color: #172326; }
+.qs-light .qs-sub { background-color: #e2ecee; }
+.qs-light .qs-sub-item:hover { background-color: #d0dde0; }
+.qs-light .qs-avatar { background-color: #d8e4e7; }
+.qs-light .qs-avatar:hover { background-color: #c9d8dc; }
+
+/* 1.83: pulsanti tondi dell'intestazione un po' più piccoli e vicini (ora sono 6) */
+.qsm-round { width: 30px; height: 30px; border-radius: 15px; margin-left: 3px; }

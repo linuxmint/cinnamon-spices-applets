@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g fill="#bebebe" transform="translate(8 8) scale(1.2) translate(-8 -7.8)">
+    <circle cx="8" cy="11.2" r="1.35"/>
+    <path d="M4.79 7.63A4.8 4.8 0 0 1 11.21 7.63L10.01 8.97A3.0 3.0 0 0 0 5.99 8.97Z"/>
+    <circle cx="5.39" cy="8.30" r="0.9"/>
+    <circle cx="10.61" cy="8.30" r="0.9"/>
+    <path d="M2.58 5.18A8.1 8.1 0 0 1 13.42 5.18L12.22 6.52A6.3 6.3 0 0 0 3.78 6.52Z" opacity="0.35"/>
+    <circle cx="3.18" cy="5.85" r="0.9" opacity="0.35"/>
+    <circle cx="12.82" cy="5.85" r="0.9" opacity="0.35"/>
+  </g>
+</svg>
