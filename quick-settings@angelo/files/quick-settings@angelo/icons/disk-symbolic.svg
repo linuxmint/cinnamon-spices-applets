@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g fill="#bebebe">
+    <rect x="1.5" y="2" width="13" height="3.2" rx="1.2"/>
+    <rect x="1.5" y="6.4" width="13" height="3.2" rx="1.2"/>
+    <rect x="1.5" y="10.8" width="13" height="3.2" rx="1.2"/>
+  </g>
+</svg>

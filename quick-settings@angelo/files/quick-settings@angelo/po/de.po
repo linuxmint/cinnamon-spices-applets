@@ -1,0 +1,731 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: quick-settings@angelo 1.96\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-26 10:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Impostazioni rapide"
+msgstr "Schnelleinstellungen"
+
+#, python-format
+msgid ""
+"Pannello di impostazioni rapide in stile GNOME con avatar personalizzabile:"
+" batteria, volume (con selettore di uscita/ingresso audio, regolabile anche"
+" con la rotella sull'icona, con avviso arancione da 120% e rosso a 150%), "
+"luminosità, Wi-Fi, Ethernet, Bluetooth, governor CPU (risparmio energetico "
+"/ bilanciato / prestazioni), luce notturna, stile scuro, retroilluminazione"
+" tastiera, modalità aereo, cambio sessione X11/Wayland (opzionale) e "
+"pulsanti personalizzati. Icona del pannello dinamica (audio, batteria, "
+"indicatori di stato) e stile Material a riquadri con microfono, uscita "
+"audio, caffeina e riquadro batteria."
+msgstr ""
+"Schnelleinstellungs-Panel im GNOME-Stil mit anpassbarem Avatar: Akku, "
+"Lautstärke (mit Auswahl des Audio-Ausgangs/-Eingangs, auch mit dem Mausrad "
+"über dem Symbol einstellbar, mit orangefarbener Warnung ab 120 % und roter "
+"bei 150 %), Helligkeit, WLAN, Ethernet, Bluetooth, CPU-Governor "
+"(Energiesparen / ausgewogen / Leistung), Nachtlicht, dunkler Stil, "
+"Tastaturbeleuchtung, Flugmodus, X11/Wayland-Sitzungswechsel (optional) und "
+"benutzerdefinierte Schaltflächen. Dynamisches Panel-Symbol (Audio, Akku, "
+"Statusanzeigen) und Material-Stil mit Kacheln samt Mikrofon, Audio-Ausgang,"
+" Koffein und Akku-Kachel."
+
+msgid "Generale"
+msgstr "Allgemein"
+
+msgid "Pulsanti personalizzati"
+msgstr "Benutzerdefinierte Schaltflächen"
+
+msgid "Colori"
+msgstr "Farben"
+
+msgid "Informazioni"
+msgstr "Info"
+
+msgid "Icona"
+msgstr "Symbol"
+
+msgid "Pulsanti da mostrare"
+msgstr "Anzuzeigende Schaltflächen"
+
+msgid "Aggiungi i tuoi pulsanti"
+msgstr "Eigene Schaltflächen hinzufügen"
+
+msgid "Colori generali"
+msgstr "Allgemeine Farben"
+
+msgid "Colore per pulsante (solo se l'opzione del colore unico è disattivata)"
+msgstr "Farbe pro Schaltfläche (nur wenn die Einfarb-Option ausgeschaltet ist)"
+
+msgid "Dove salvare foto e video"
+msgstr "Speicherort für Fotos und Videos"
+
+msgid "Registrazione video"
+msgstr "Videoaufnahme"
+
+msgid "Aspetto del pannello"
+msgstr "Aussehen des Panels"
+
+msgid "Lingua"
+msgstr "Sprache"
+
+msgid ""
+"Lingua del pannello. Questa finestra delle impostazioni segue invece la "
+"lingua del sistema."
+msgstr ""
+"Sprache des Panels. Dieses Einstellungsfenster folgt stattdessen der "
+"Systemsprache."
+
+msgid "Automatico (lingua del sistema)"
+msgstr "Automatisch (Systemsprache)"
+
+msgid ""
+"Icona del pannello (vuoto = icona integrata; oppure scegli un'icona del "
+"tema o un file immagine)"
+msgstr ""
+"Panel-Symbol (leer = integriertes Symbol; oder ein Themensymbol bzw. eine "
+"Bilddatei wählen)"
+
+msgid "Colore dell'icona integrata"
+msgstr "Farbe des integrierten Symbols"
+
+msgid ""
+"Automatico usa un'icona che si vede sia su pannelli chiari sia scuri. Puoi "
+"anche forzare un'icona scura o chiara."
+msgstr ""
+"Automatisch verwendet ein Symbol, das auf hellen und dunklen Panels "
+"sichtbar ist. Du kannst auch ein dunkles oder helles Symbol erzwingen."
+
+msgid "Automatico (visibile su chiaro e scuro)"
+msgstr "Automatisch (auf hell und dunkel sichtbar)"
+
+msgid "Icona scura (per pannelli chiari)"
+msgstr "Dunkles Symbol (für helle Panels)"
+
+msgid "Icona chiara (per pannelli scuri)"
+msgstr "Helles Symbol (für dunkle Panels)"
+
+msgid "Dimensione icona del pannello (px)"
+msgstr "Größe des Panel-Symbols (px)"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "Tastiera (retroilluminazione, solo se supportata)"
+msgstr "Tastatur (Beleuchtung, nur wenn unterstützt)"
+
+msgid "Tema chiaro"
+msgstr "Helles Design"
+
+msgid "Tema scuro"
+msgstr "Dunkles Design"
+
+msgid ""
+"Ogni riga è un pulsante. Il comando di stato accende il pulsante quando "
+"riesce (codice di uscita 0)."
+msgstr ""
+"Jede Zeile ist eine Schaltfläche. Der Statusbefehl schaltet die "
+"Schaltfläche ein, wenn er erfolgreich ist (Exit-Code 0)."
+
+msgid "Nome"
+msgstr "Name"
+
+msgid "Comando di stato"
+msgstr "Statusbefehl"
+
+msgid "Comando ON"
+msgstr "EIN-Befehl"
+
+msgid "Comando OFF"
+msgstr "AUS-Befehl"
+
+msgid "Colore (es. #e01b24)"
+msgstr "Farbe (z. B. #e01b24)"
+
+msgid "Colore generale (tutti i pulsanti quando l'interruttore sopra è attivo)"
+msgstr "Allgemeine Farbe (alle Schaltflächen, wenn der Schalter oben aktiv ist)"
+
+msgid "Colore dello stato spento"
+msgstr "Farbe des ausgeschalteten Zustands"
+
+msgid "Quando è accesa, resta attiva tutto il giorno (ignora alba e tramonto)"
+msgstr ""
+"Wenn eingeschaltet, bleibt sie den ganzen Tag aktiv (ignoriert Sonnenauf- "
+"und -untergang)"
+
+msgid "Temperatura colore (K): più bassa = più calda"
+msgstr "Farbtemperatur (K): niedriger = wärmer"
+
+msgid "Ethernet (solo se il computer ha una scheda di rete cablata)"
+msgstr "Ethernet (nur wenn der Computer eine kabelgebundene Netzwerkkarte hat)"
+
+msgid "Non disturbare (nascosto per impostazione predefinita)"
+msgstr "Nicht stören (standardmäßig ausgeblendet)"
+
+msgid ""
+"Info di sistema (CPU, RAM, GPU, temperatura, disco, swap) (nascoste per "
+"impostazione predefinita)"
+msgstr ""
+"Systeminfos (CPU, RAM, GPU, Temperatur, Datenträger, Swap) (standardmäßig "
+"ausgeblendet)"
+
+msgid "Mostra avatar (clicca per cambiare o aggiungere immagini)"
+msgstr "Avatar anzeigen (klicken, um Bilder zu ändern oder hinzuzufügen)"
+
+msgid "Dimensione avatar (px)"
+msgstr "Avatargröße (px)"
+
+msgid "Cartella delle foto (vuoto = la tua cartella Immagini)"
+msgstr "Fotoordner (leer = dein Ordner „Bilder“)"
+
+msgid "Cartella dei video (vuoto = la tua cartella Video)"
+msgstr "Videoordner (leer = dein Ordner „Videos“)"
+
+msgid "Usa lo stesso colore generale per tutti i pulsanti"
+msgstr "Für alle Schaltflächen dieselbe allgemeine Farbe verwenden"
+
+msgid "Governor CPU (risparmio energetico / bilanciato / prestazioni)"
+msgstr "CPU-Governor (Energie sparen / ausgewogen / Leistung)"
+
+msgid "Colore della linea del volume"
+msgstr "Farbe der Lautstärkelinie"
+
+msgid "Colore della linea della luminosità"
+msgstr "Farbe der Helligkeitslinie"
+
+msgid "Audio durante la registrazione dello schermo"
+msgstr "Audio während der Bildschirmaufnahme"
+
+msgid "Nessun audio"
+msgstr "Kein Audio"
+
+msgid "Audio di sistema (ciò che senti)"
+msgstr "Systemaudio (was du hörst)"
+
+msgid "Audio di sistema + microfono"
+msgstr "Systemaudio + Mikrofon"
+
+msgid ""
+"Impostazioni rapide by Scarci Angelo - pannello di impostazioni rapide in "
+"stile GNOME per Cinnamon"
+msgstr ""
+"Schnelleinstellungen by Scarci Angelo – Schnelleinstellungs-Panel im GNOME-"
+"Stil für Cinnamon"
+
+msgid "Versione: 1.96"
+msgstr "Version: 1.96"
+
+msgid "Autore: Scarci Angelo"
+msgstr "Autor: Scarci Angelo"
+
+msgid "Riproduci un suono quando cambia il volume"
+msgstr "Beim Ändern der Lautstärke einen Ton abspielen"
+
+msgid "Cambio sessione X11 / Wayland (nascosto per impostazione predefinita)"
+msgstr "Wechsel der X11-/Wayland-Sitzung (standardmäßig ausgeblendet)"
+
+msgid "Aggiunge due pulsanti per scegliere la sessione usata al prossimo accesso."
+msgstr ""
+"Fügt zwei Schaltflächen hinzu, um die bei der nächsten Anmeldung verwendete"
+" Sitzung zu wählen."
+
+msgid "X11 / Wayland"
+msgstr "X11 / Wayland"
+
+msgid "Stile del pannello"
+msgstr "Panel-Stil"
+
+msgid ""
+"Material = nuovo aspetto a riquadri. Classico = il vecchio aspetto, "
+"invariato."
+msgstr ""
+"Material = neues Kachel-Aussehen. Klassisch = das bisherige Aussehen, "
+"unverändert."
+
+msgid "Material"
+msgstr "Material"
+
+msgid "Classico"
+msgstr "Klassisch"
+
+msgid "Sfondo del pannello (solo stile Material)"
+msgstr "Panel-Hintergrund (nur Material-Stil)"
+
+msgid "Segui il tema di Cinnamon"
+msgstr "Cinnamon-Design folgen"
+
+msgid "Chiaro"
+msgstr "Hell"
+
+msgid "Scuro"
+msgstr "Dunkel"
+
+msgid "Mostra utente@computer, sessione e tempo di attività (solo stile Material)"
+msgstr "user@Computer, Sitzung und Laufzeit anzeigen (nur Material-Stil)"
+
+msgid "Microfono: clic = muto, rotella = volume (solo stile Material)"
+msgstr "Mikrofon: Klick = stumm, Mausrad = Lautstärke (nur Material-Stil)"
+
+msgid ""
+"Uscita audio: clic = scegli dispositivo, rotella = volume (solo stile "
+"Material)"
+msgstr "Audioausgabe: Klick = Gerät wählen, Mausrad = Lautstärke (nur Material-Stil)"
+
+msgid "Spazio su disco di / (solo stile Material)"
+msgstr "Speicherplatz von / (nur Material-Stil)"
+
+msgid "Riquadro batteria (solo stile Material, solo se c'è una batteria)"
+msgstr "Akku-Kachel (nur Material-Stil, nur wenn ein Akku vorhanden ist)"
+
+msgid "Caffeina: impedisce spegnimento schermo e sospensione (solo stile Material)"
+msgstr "Koffein: verhindert Bildschirmabschaltung und Standby (nur Material-Stil)"
+
+msgid "Riga finestre aperte (solo stile Material)"
+msgstr "Zeile mit offenen Fenstern (nur Material-Stil)"
+
+msgid "Pulsante matita per aprire queste impostazioni (solo stile Material)"
+msgstr "Stift-Schaltfläche zum Öffnen dieser Einstellungen (nur Material-Stil)"
+
+msgid "Caffeina"
+msgstr "Koffein"
+
+msgid "Volume"
+msgstr "Lautstärke"
+
+msgid "Registrazione schermo"
+msgstr "Bildschirmaufnahme"
+
+msgid "ffmpeg non trovato. Installalo con: sudo apt install ffmpeg"
+msgstr "ffmpeg nicht gefunden. Installiere es mit: sudo apt install ffmpeg"
+
+msgid "Impossibile creare la cartella:"
+msgstr "Ordner konnte nicht erstellt werden:"
+
+msgid "Registrazione schermo avviata"
+msgstr "Bildschirmaufnahme gestartet"
+
+msgid "Apri Impostazioni rapide e premi il pulsante di stop per terminare."
+msgstr ""
+"Öffne die Schnelleinstellungen und drücke die Stopp-Taste, um die Aufnahme "
+"zu beenden."
+
+msgid "Registrazione schermo salvata"
+msgstr "Bildschirmaufnahme gespeichert"
+
+msgid "Cavo scollegato"
+msgstr "Kabel nicht angeschlossen"
+
+msgid "Disconnesso"
+msgstr "Getrennt"
+
+msgid "Luce notturna"
+msgstr "Nachtlicht"
+
+msgid ""
+"Nessuno strumento supportato trovato. Installa redshift con: sudo apt "
+"install redshift"
+msgstr ""
+"Kein unterstütztes Werkzeug gefunden. Installiere redshift mit: sudo apt "
+"install redshift"
+
+msgid "Stile scuro"
+msgstr "Dunkler Stil"
+
+msgid "Non disturbare"
+msgstr "Nicht stören"
+
+msgid "Sessione attuale"
+msgstr "Aktuelle Sitzung"
+
+msgid "Al prossimo accesso"
+msgstr "Bei der nächsten Anmeldung"
+
+msgid "Tastiera"
+msgstr "Tastatur"
+
+msgid "Modalità aereo"
+msgstr "Flugmodus"
+
+msgid "Governor CPU"
+msgstr "CPU-Governor"
+
+msgid "Sessione"
+msgstr "Sitzung"
+
+msgid ""
+"La sessione Cinnamon Wayland non è installata (cinnamon-wayland.desktop non"
+" trovato)."
+msgstr ""
+"Die Cinnamon-Wayland-Sitzung ist nicht installiert (cinnamon-"
+"wayland.desktop nicht gefunden)."
+
+#, python-format
+msgid ""
+"Passare a %s?\n"
+"La modifica verrà applicata al prossimo accesso. Salva il lavoro prima di "
+"uscire."
+msgstr ""
+"Zu %s wechseln?\n"
+"Die Änderung wird bei der nächsten Anmeldung wirksam. Speichere deine "
+"Arbeit, bevor du dich abmeldest."
+
+msgid "Annulla"
+msgstr "Abbrechen"
+
+msgid "Solo al prossimo accesso"
+msgstr "Nur bei der nächsten Anmeldung"
+
+#, python-format
+msgid "Al prossimo accesso verrà usato %s"
+msgstr "Bei der nächsten Anmeldung wird %s verwendet"
+
+msgid "Esci ora"
+msgstr "Jetzt abmelden"
+
+msgid "Risparmio energetico"
+msgstr "Energie sparen"
+
+msgid "Bilanciato"
+msgstr "Ausgewogen"
+
+msgid "Prestazioni"
+msgstr "Leistung"
+
+msgid "Non disponibile"
+msgstr "Nicht verfügbar"
+
+msgid "Non supportato qui. Installalo con: sudo apt install power-profiles-daemon"
+msgstr ""
+"Hier nicht unterstützt. Installiere es mit: sudo apt install power-"
+"profiles-daemon"
+
+msgid "Installa power-profiles-daemon per usarlo"
+msgstr "Installiere power-profiles-daemon, um es zu verwenden"
+
+msgid "Wi-Fi"
+msgstr "WLAN"
+
+msgid "Il Wi-Fi è disattivato"
+msgstr "WLAN ist ausgeschaltet"
+
+msgid "Nessuna rete trovata"
+msgstr "Keine Netzwerke gefunden"
+
+msgid "Ricerca in corso…"
+msgstr "Suche läuft…"
+
+#, python-format
+msgid "Password per %s"
+msgstr "Passwort für %s"
+
+#, python-format
+msgid "Impossibile connettersi a %s"
+msgstr "Verbindung zu %s nicht möglich"
+
+msgid "Impostazioni di rete…"
+msgstr "Netzwerkeinstellungen…"
+
+msgid "Caricamento…"
+msgstr "Wird geladen…"
+
+msgid "Nessun dispositivo associato"
+msgstr "Keine gekoppelten Geräte"
+
+msgid "Connesso"
+msgstr "Verbunden"
+
+msgid "Impostazioni Bluetooth…"
+msgstr "Bluetooth-Einstellungen…"
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Nessuna immagine personalizzata"
+msgstr "Keine eigenen Bilder"
+
+msgid "＋  Aggiungi immagini…"
+msgstr "＋  Bilder hinzufügen…"
+
+msgid "Rimuovi immagine selezionata"
+msgstr "Ausgewähltes Bild entfernen"
+
+msgid "Usa foto di sistema"
+msgstr "Systemfoto verwenden"
+
+msgid "Scegli le immagini per l'avatar"
+msgstr "Bilder für den Avatar auswählen"
+
+msgid "Immagini"
+msgstr "Bilder"
+
+msgid "Impossibile caricare le immagini selezionate"
+msgstr "Die ausgewählten Bilder konnten nicht geladen werden"
+
+msgid "Uscita"
+msgstr "Ausgabe"
+
+msgid "Ingresso"
+msgstr "Eingang"
+
+msgid "Nessun dispositivo trovato"
+msgstr "Keine Geräte gefunden"
+
+msgid "Impostazioni audio…"
+msgstr "Audioeinstellungen…"
+
+msgid "Disco"
+msgstr "Datenträger"
+
+#, python-format
+msgid "attivo da %d g %d h"
+msgstr "seit %d T %d Std. aktiv"
+
+#, python-format
+msgid "attivo da %d h %d min"
+msgstr "seit %d Std. %d Min. aktiv"
+
+#, python-format
+msgid "attivo da %d min"
+msgstr "seit %d Min. aktiv"
+
+msgid "1 finestra"
+msgstr "1 Fenster"
+
+#, python-format
+msgid "%d finestre"
+msgstr "%d Fenster"
+
+msgid "Nessuna finestra aperta"
+msgstr "Keine offenen Fenster"
+
+msgid "Senza titolo"
+msgstr "Ohne Titel"
+
+msgid "Disattivato"
+msgstr "Aus"
+
+msgid "Non connesso"
+msgstr "Nicht verbunden"
+
+msgid "1 dispositivo connesso"
+msgstr "1 Gerät verbunden"
+
+#, python-format
+msgid "%d dispositivi connessi"
+msgstr "%d Geräte verbunden"
+
+msgid "Nessun dispositivo"
+msgstr "Keine Geräte"
+
+msgid "Microfono"
+msgstr "Mikrofon"
+
+msgid "Uscita audio"
+msgstr "Audioausgabe"
+
+msgid "Muto"
+msgstr "Stumm"
+
+msgid "Caffeina (tieni lo schermo acceso)"
+msgstr "Koffein (Bildschirm eingeschaltet lassen)"
+
+msgid "Batteria"
+msgstr "Akku"
+
+msgid "In carica"
+msgstr "Wird geladen"
+
+msgid "In scarica"
+msgstr "Wird entladen"
+
+msgid "Collegata alla corrente"
+msgstr "Am Netzteil angeschlossen"
+
+msgid "Mostra la percentuale del volume accanto all'icona nel pannello"
+msgstr "Lautstärke in Prozent neben dem Panel-Symbol anzeigen"
+
+msgid ""
+"Scrive il valore del volume (es. 45%) vicino all'icona del pannello e lo "
+"aggiorna anche quando cambi il volume con i tasti o da altre app."
+msgstr ""
+"Zeigt den Lautstärkewert (z. B. 45 %) neben dem Panel-Symbol an und "
+"aktualisiert ihn auch, wenn Sie die Lautstärke über Tasten oder andere "
+"Anwendungen ändern."
+
+msgid "Mostra l'icona della rete nel pannello"
+msgstr "Netzwerk-Symbol im Panel anzeigen"
+
+msgid "Mostra l'icona dell'audio nel pannello"
+msgstr "Audio-Symbol im Panel anzeigen"
+
+msgid "L'icona cambia in base al volume: muto, basso, medio, alto."
+msgstr "Das Symbol ändert sich mit der Lautstärke: stumm, leise, mittel, laut."
+
+msgid "Mostra l'icona di alimentazione/batteria nel pannello"
+msgstr "Energie-/Akku-Symbol im Panel anzeigen"
+
+msgid "Mostra la batteria al posto del simbolo di alimentazione (se presente)"
+msgstr "Akku statt des Energie-Symbols anzeigen (falls vorhanden)"
+
+msgid ""
+"L'icona si svuota col livello di carica, diventa verde in carica e rossa "
+"sotto il 15%. Sui PC senza batteria resta il simbolo di alimentazione."
+msgstr ""
+"Das Symbol leert sich mit dem Ladestand, wird beim Laden grün und unter 15 "
+"% rot. Bei PCs ohne Akku bleibt das Energie-Symbol."
+
+msgid "Mostra piccoli indicatori di stato nel pannello"
+msgstr "Kleine Statusanzeigen im Panel anzeigen"
+
+msgid ""
+"Compaiono accanto alle icone solo quando sono attivi: modalità aereo, "
+"Bluetooth collegato, luce notturna, Non disturbare, caffeina."
+msgstr ""
+"Sie erscheinen neben den Symbolen nur, wenn sie aktiv sind: Flugmodus, "
+"Bluetooth verbunden, Nachtlicht, Nicht stören, Koffein."
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Icona del pannello"
+msgstr "Leistensymbol"
+
+msgid "Pulsanti"
+msgstr "Schaltflächen"
+
+msgid "Foto e video"
+msgstr "Fotos und Videos"
+
+msgid "Aspetto del menu"
+msgstr "Aussehen des Menüs"
+
+msgid "Temi chiaro e scuro"
+msgstr "Helles und dunkles Design"
+
+msgid "Aspetto dell'icona"
+msgstr "Aussehen des Symbols"
+
+msgid "Cosa mostrare nel pannello"
+msgstr "Anzeige in der Leiste"
+
+msgid "Connessioni"
+msgstr "Verbindungen"
+
+msgid "Schermo e tastiera"
+msgstr "Bildschirm und Tastatur"
+
+msgid "Sistema"
+msgstr "System"
+
+msgid "Dimensione delle icone nel menu (%)"
+msgstr "Symbolgröße im Menü (%)"
+
+msgid ""
+"Ingrandisce o riduce tutte le icone dentro il pannello (pulsanti, cursori, "
+"frecce)."
+msgstr ""
+"Vergrößert oder verkleinert alle Symbole im Panel (Schaltflächen, Regler, "
+"Pfeile)."
+
+msgid "Larghezza della finestra del pannello (px)"
+msgstr "Breite des Panel-Fensters (px)"
+
+msgid "Larghezza della finestra che si apre dal pulsante dell'applet."
+msgstr "Breite des Fensters, das sich über das Applet öffnet."
+
+msgid "Distanza tra le icone del pannello (px)"
+msgstr "Abstand zwischen den Leistensymbolen (px)"
+
+msgid "Spazio tra le icone Wi-Fi, audio e alimentazione nell'icona integrata."
+msgstr ""
+"Abstand zwischen den WLAN-, Audio- und Energiesymbolen im integrierten "
+"Symbol."
+
+msgid "Riquadro batteria (solo se c'è una batteria)"
+msgstr "Akku-Kachel (nur wenn ein Akku vorhanden ist)"
+
+msgid "Caffeina: impedisce spegnimento schermo e sospensione"
+msgstr "Koffein: verhindert Bildschirmabschaltung und Ruhezustand"
+
+msgid "Pulsante matita per aprire queste impostazioni"
+msgstr "Stift-Schaltfläche zum Öffnen dieser Einstellungen"
+
+msgid "Effetto all'apertura del menu"
+msgstr "Effekt beim Öffnen des Menüs"
+
+msgid "Animazione quando apri il menu dell'applet."
+msgstr "Animation beim Öffnen des Applet-Menüs."
+
+msgid "0 - Nessuno"
+msgstr "0 - Keiner"
+
+msgid "1 - Blind (vertical)"
+msgstr "1 - Jalousie (vertikal)"
+
+msgid "2 - Slide from left"
+msgstr "2 - Von links einschieben"
+
+msgid "3 - Zoom"
+msgstr "3 - Zoom"
+
+msgid "4 - Jelly (gelatina)"
+msgstr "4 - Wackelpudding"
+
+msgid "5 - Heartbeat"
+msgstr "5 - Herzschlag"
+
+msgid "6 - Rubber band"
+msgstr "6 - Gummiband"
+
+msgid "Velocità delle animazioni (%)"
+msgstr "Animationsgeschwindigkeit (%)"
+
+msgid ""
+"100 = normale. Più alto = animazioni più veloci, più basso = più lente. "
+"Vale per l'effetto di apertura del menu, per le transizioni dei pulsanti e "
+"per l'icona Wi-Fi che lampeggia."
+msgstr ""
+"100 = normal. Höher = schneller, niedriger = langsamer. Gilt für das Öffnen"
+" des Menüs, die Schaltflächenübergänge und das blinkende WLAN-Symbol."
+
+msgid "Italiano"
+msgstr "Italiano"
+
+msgid "English"
+msgstr "English"
+
+msgid "Français"
+msgstr "Français"
+
+msgid "Español"
+msgstr "Español"
+
+msgid "Deutsch"
+msgstr "Deutsch"
+
+msgid "Quick settings"
+msgstr "Schnelleinstellungen"
+
+msgid ""
+"A modern GNOME-style quick settings panel with animated opening effects: "
+"volume, brightness, Wi-Fi, Ethernet, Bluetooth, battery, CPU governor, "
+"night light, dark style, screenshots, screen recording and a customizable "
+"avatar."
+msgstr ""
+"Modernes Schnelleinstellungsfeld im GNOME-Stil mit animierten "
+"Öffnungseffekten: Lautstärke, Helligkeit, WLAN, Ethernet, Bluetooth, Akku, "
+"CPU-Governor, Nachtlicht, dunkler Stil, Bildschirmfotos, Bildschirmaufnahme"
+" und anpassbarer Avatar."
+

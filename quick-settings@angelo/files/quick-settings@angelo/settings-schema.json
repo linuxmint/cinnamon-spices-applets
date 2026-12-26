@@ -1,0 +1,597 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "p_menu",
+            "p_panel",
+            "p_buttons",
+            "p_media",
+            "colors",
+            "about"
+        ],
+        "p_menu": {
+            "type": "page",
+            "title": "Menu",
+            "sections": [
+                "style",
+                "avatar",
+                "theme"
+            ]
+        },
+        "p_panel": {
+            "type": "page",
+            "title": "Icona del pannello",
+            "sections": [
+                "look",
+                "show"
+            ]
+        },
+        "p_buttons": {
+            "type": "page",
+            "title": "Pulsanti",
+            "sections": [
+                "conn",
+                "screen",
+                "night",
+                "system"
+            ]
+        },
+        "p_media": {
+            "type": "page",
+            "title": "Foto e video",
+            "sections": [
+                "storage",
+                "recording"
+            ]
+        },
+        "style": {
+            "type": "section",
+            "title": "Aspetto del menu",
+            "keys": [
+                "language",
+                "panel-width",
+                "panel-icon-scale",
+                "open-effect",
+                "anim-speed"
+            ]
+        },
+        "avatar": {
+            "type": "section",
+            "title": "Avatar",
+            "keys": [
+                "show-avatar",
+                "avatar-size"
+            ]
+        },
+        "theme": {
+            "type": "section",
+            "title": "Temi chiaro e scuro",
+            "keys": [
+                "light-theme",
+                "dark-theme"
+            ]
+        },
+        "look": {
+            "type": "section",
+            "title": "Aspetto dell'icona",
+            "keys": [
+                "icon-style",
+                "icon-size",
+                "icon-spacing"
+            ]
+        },
+        "show": {
+            "type": "section",
+            "title": "Cosa mostrare nel pannello",
+            "keys": [
+                "panel-show-net",
+                "panel-show-audio",
+                "show-volume-label",
+                "panel-show-power",
+                "panel-battery",
+                "show-status-badges"
+            ]
+        },
+        "conn": {
+            "type": "section",
+            "title": "Connessioni",
+            "keys": [
+                "show-wifi",
+                "show-ethernet",
+                "show-bluetooth",
+                "show-airplane"
+            ]
+        },
+        "screen": {
+            "type": "section",
+            "title": "Schermo e tastiera",
+            "keys": [
+                "show-night",
+                "show-dark",
+                "show-kbd"
+            ]
+        },
+        "night": {
+            "type": "section",
+            "title": "Luce notturna",
+            "keys": [
+                "night-always",
+                "night-temp"
+            ]
+        },
+        "system": {
+            "type": "section",
+            "title": "Sistema",
+            "keys": [
+                "show-power",
+                "show-battery",
+                "show-caffeine",
+                "show-dnd",
+                "show-session",
+                "show-edit"
+            ]
+        },
+        "storage": {
+            "type": "section",
+            "title": "Dove salvare foto e video",
+            "keys": [
+                "photo-folder",
+                "video-folder"
+            ]
+        },
+        "recording": {
+            "type": "section",
+            "title": "Registrazione video",
+            "keys": [
+                "rec-audio"
+            ]
+        },
+        "colors": {
+            "type": "page",
+            "title": "Colori",
+            "sections": [
+                "colbase",
+                "coltog"
+            ]
+        },
+        "colbase": {
+            "type": "section",
+            "title": "Colori generali",
+            "keys": [
+                "use-general-color",
+                "color-on",
+                "color-off",
+                "color-volume",
+                "color-brightness"
+            ]
+        },
+        "coltog": {
+            "type": "section",
+            "title": "Colore per pulsante (solo se l'opzione del colore unico è disattivata)",
+            "keys": [
+                "color-wifi",
+                "color-ethernet",
+                "color-bluetooth",
+                "color-night",
+                "color-dark",
+                "color-kbd",
+                "color-airplane",
+                "color-dnd",
+                "color-session",
+                "color-power",
+                "color-mic",
+                "color-output",
+                "color-caffeine"
+            ]
+        },
+        "about": {
+            "type": "page",
+            "title": "Informazioni",
+            "sections": [
+                "aboutinfo"
+            ]
+        },
+        "aboutinfo": {
+            "type": "section",
+            "title": "Informazioni",
+            "keys": [
+                "about-name",
+                "about-version",
+                "about-author"
+            ]
+        }
+    },
+    "icon-style": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Colore dell'icona integrata",
+        "tooltip": "Automatico usa un'icona che si vede sia su pannelli chiari sia scuri. Puoi anche forzare un'icona scura o chiara.",
+        "options": {
+            "Automatico (visibile su chiaro e scuro)": "auto",
+            "Icona scura (per pannelli chiari)": "dark",
+            "Icona chiara (per pannelli scuri)": "light"
+        }
+    },
+    "show-wifi": {
+        "type": "switch",
+        "default": true,
+        "description": "Wi-Fi"
+    },
+    "show-bluetooth": {
+        "type": "switch",
+        "default": true,
+        "description": "Bluetooth"
+    },
+    "show-night": {
+        "type": "switch",
+        "default": true,
+        "description": "Luce notturna"
+    },
+    "show-dark": {
+        "type": "switch",
+        "default": true,
+        "description": "Stile scuro"
+    },
+    "show-kbd": {
+        "type": "switch",
+        "default": true,
+        "description": "Tastiera (retroilluminazione, solo se supportata)"
+    },
+    "show-airplane": {
+        "type": "switch",
+        "default": true,
+        "description": "Modalità aereo"
+    },
+    "light-theme": {
+        "type": "entry",
+        "default": "Mint-Y",
+        "description": "Tema chiaro"
+    },
+    "dark-theme": {
+        "type": "entry",
+        "default": "Mint-Y-Dark",
+        "description": "Tema scuro"
+    },
+    "panel-icon-scale": {
+        "type": "scale",
+        "default": 135,
+        "min": 100,
+        "max": 200,
+        "step": 5,
+        "show-value": true,
+        "description": "Dimensione delle icone nel menu (%)",
+        "tooltip": "Ingrandisce o riduce tutte le icone dentro il pannello (pulsanti, cursori, frecce)."
+    },
+    "panel-width": {
+        "type": "scale",
+        "default": 420,
+        "min": 360,
+        "max": 700,
+        "step": 10,
+        "show-value": true,
+        "description": "Larghezza della finestra del pannello (px)",
+        "tooltip": "Larghezza della finestra che si apre dal pulsante dell'applet."
+    },
+    "icon-size": {
+        "type": "scale",
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "show-value": true,
+        "description": "Dimensione icona del pannello (px)"
+    },
+    "icon-spacing": {
+        "type": "scale",
+        "default": 6,
+        "min": 0,
+        "max": 16,
+        "step": 1,
+        "show-value": true,
+        "description": "Distanza tra le icone del pannello (px)",
+        "tooltip": "Spazio tra le icone Wi-Fi, audio e alimentazione nell'icona integrata."
+    },
+    "color-on": {
+        "type": "colorchooser",
+        "default": "rgb(79,149,166)",
+        "description": "Colore generale (tutti i pulsanti quando l'interruttore sopra è attivo)"
+    },
+    "color-wifi": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "Wi-Fi",
+        "dependency": "!use-general-color"
+    },
+    "color-bluetooth": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "Bluetooth",
+        "dependency": "!use-general-color"
+    },
+    "color-night": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "Luce notturna",
+        "dependency": "!use-general-color"
+    },
+    "color-dark": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "Stile scuro",
+        "dependency": "!use-general-color"
+    },
+    "color-kbd": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "Tastiera",
+        "dependency": "!use-general-color"
+    },
+    "color-airplane": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "Modalità aereo",
+        "dependency": "!use-general-color"
+    },
+    "color-off": {
+        "type": "colorchooser",
+        "default": "rgb(58,58,58)",
+        "description": "Colore dello stato spento"
+    },
+    "night-always": {
+        "type": "switch",
+        "default": true,
+        "description": "Quando è accesa, resta attiva tutto il giorno (ignora alba e tramonto)"
+    },
+    "night-temp": {
+        "type": "scale",
+        "default": 4000,
+        "min": 1700,
+        "max": 6500,
+        "step": 100,
+        "show-value": true,
+        "description": "Temperatura colore (K): più bassa = più calda"
+    },
+    "show-ethernet": {
+        "type": "switch",
+        "default": true,
+        "description": "Ethernet (solo se il computer ha una scheda di rete cablata)"
+    },
+    "color-ethernet": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "Ethernet",
+        "dependency": "!use-general-color"
+    },
+    "icon-migrated2": {
+        "type": "generic",
+        "default": false
+    },
+    "icon-migrated3": {
+        "type": "generic",
+        "default": false
+    },
+    "icon-migrated4": {
+        "type": "generic",
+        "default": false
+    },
+    "show-dnd": {
+        "type": "switch",
+        "default": false,
+        "description": "Non disturbare (nascosto per impostazione predefinita)"
+    },
+    "color-dnd": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "Non disturbare",
+        "dependency": "!use-general-color"
+    },
+    "show-avatar": {
+        "type": "switch",
+        "default": true,
+        "description": "Mostra avatar (clicca per cambiare o aggiungere immagini)"
+    },
+    "avatar-size": {
+        "type": "scale",
+        "default": 48,
+        "min": 32,
+        "max": 72,
+        "step": 2,
+        "show-value": true,
+        "description": "Dimensione avatar (px)"
+    },
+    "avatar-current": {
+        "type": "generic",
+        "default": ""
+    },
+    "avatar-list": {
+        "type": "generic",
+        "default": []
+    },
+    "photo-folder": {
+        "type": "filechooser",
+        "select-dir": true,
+        "default": "",
+        "description": "Cartella delle foto (vuoto = la tua cartella Immagini)"
+    },
+    "video-folder": {
+        "type": "filechooser",
+        "select-dir": true,
+        "default": "",
+        "description": "Cartella dei video (vuoto = la tua cartella Video)"
+    },
+    "use-general-color": {
+        "type": "switch",
+        "default": true,
+        "description": "Usa lo stesso colore generale per tutti i pulsanti"
+    },
+    "show-power": {
+        "type": "switch",
+        "default": true,
+        "description": "Governor CPU (risparmio energetico / bilanciato / prestazioni)"
+    },
+    "color-power": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "Governor CPU",
+        "dependency": "!use-general-color"
+    },
+    "color-volume": {
+        "type": "colorchooser",
+        "default": "rgb(79,149,166)",
+        "description": "Colore della linea del volume"
+    },
+    "color-brightness": {
+        "type": "colorchooser",
+        "default": "rgb(79,149,166)",
+        "description": "Colore della linea della luminosità"
+    },
+    "rec-audio": {
+        "type": "combobox",
+        "default": "system",
+        "description": "Audio durante la registrazione dello schermo",
+        "options": {
+            "Nessun audio": "none",
+            "Audio di sistema (ciò che senti)": "system",
+            "Microfono": "mic",
+            "Audio di sistema + microfono": "both"
+        }
+    },
+    "about-name": {
+        "type": "label",
+        "description": "Impostazioni rapide by Scarci Angelo - pannello di impostazioni rapide in stile GNOME per Cinnamon"
+    },
+    "about-version": {
+        "type": "label",
+        "description": "Versione: 1.96"
+    },
+    "about-author": {
+        "type": "label",
+        "description": "Autore: Scarci Angelo"
+    },
+    "show-session": {
+        "type": "switch",
+        "default": false,
+        "description": "Cambio sessione X11 / Wayland (nascosto per impostazione predefinita)",
+        "tooltip": "Aggiunge due pulsanti per scegliere la sessione usata al prossimo accesso."
+    },
+    "color-session": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "X11 / Wayland",
+        "dependency": "!use-general-color"
+    },
+    "show-battery": {
+        "type": "switch",
+        "default": true,
+        "description": "Riquadro batteria (solo se c'è una batteria)"
+    },
+    "show-caffeine": {
+        "type": "switch",
+        "default": true,
+        "description": "Caffeina: impedisce spegnimento schermo e sospensione"
+    },
+    "show-edit": {
+        "type": "switch",
+        "default": true,
+        "description": "Pulsante matita per aprire queste impostazioni"
+    },
+    "color-mic": {
+        "type": "colorchooser",
+        "default": "rgb(79,149,166)",
+        "description": "Microfono",
+        "dependency": "!use-general-color"
+    },
+    "color-output": {
+        "type": "colorchooser",
+        "default": "rgb(79,149,166)",
+        "description": "Uscita audio",
+        "dependency": "!use-general-color"
+    },
+    "color-caffeine": {
+        "type": "colorchooser",
+        "default": "rgb(79,149,166)",
+        "description": "Caffeina",
+        "dependency": "!use-general-color"
+    },
+    "mat-migrated1": {
+        "type": "generic",
+        "default": false
+    },
+    "language": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Lingua",
+        "tooltip": "Lingua del pannello. Questa finestra delle impostazioni segue invece la lingua del sistema.",
+        "options": {
+            "Automatico (lingua del sistema)": "auto",
+            "Italiano": "it",
+            "English": "en",
+            "Français": "fr",
+            "Español": "es",
+            "Deutsch": "de"
+        }
+    },
+    "width-migrated1": {
+        "type": "generic",
+        "default": false
+    },
+    "open-effect": {
+        "type": "combobox",
+        "default": "3",
+        "description": "Effetto all'apertura del menu",
+        "tooltip": "Animazione quando apri il menu dell'applet.",
+        "options": {
+            "0 - Nessuno": "0",
+            "1 - Blind (vertical)": "1",
+            "2 - Slide from left": "2",
+            "3 - Zoom": "3",
+            "4 - Jelly (gelatina)": "4",
+            "5 - Heartbeat": "5",
+            "6 - Rubber band": "6"
+        }
+    },
+    "anim-speed": {
+        "type": "scale",
+        "default": 100,
+        "min": 25,
+        "max": 300,
+        "step": 5,
+        "show-value": true,
+        "description": "Velocità delle animazioni (%)",
+        "tooltip": "100 = normale. Più alto = animazioni più veloci, più basso = più lente. Vale per l'effetto di apertura del menu, per le transizioni dei pulsanti e per l'icona Wi-Fi che lampeggia."
+    },
+    "show-volume-label": {
+        "type": "switch",
+        "default": false,
+        "description": "Mostra la percentuale del volume accanto all'icona nel pannello",
+        "tooltip": "Scrive il valore del volume (es. 45%) vicino all'icona del pannello e lo aggiorna anche quando cambi il volume con i tasti o da altre app."
+    },
+    "panel-show-net": {
+        "type": "switch",
+        "default": true,
+        "description": "Mostra l'icona della rete nel pannello"
+    },
+    "panel-show-audio": {
+        "type": "switch",
+        "default": true,
+        "description": "Mostra l'icona dell'audio nel pannello",
+        "tooltip": "L'icona cambia in base al volume: muto, basso, medio, alto."
+    },
+    "panel-show-power": {
+        "type": "switch",
+        "default": true,
+        "description": "Mostra l'icona di alimentazione/batteria nel pannello"
+    },
+    "panel-battery": {
+        "type": "switch",
+        "default": true,
+        "description": "Mostra la batteria al posto del simbolo di alimentazione (se presente)",
+        "tooltip": "L'icona si svuota col livello di carica, diventa verde in carica e rossa sotto il 15%. Sui PC senza batteria resta il simbolo di alimentazione."
+    },
+    "show-status-badges": {
+        "type": "switch",
+        "default": true,
+        "description": "Mostra piccoli indicatori di stato nel pannello",
+        "tooltip": "Compaiono accanto alle icone solo quando sono attivi: modalità aereo, Bluetooth collegato, luce notturna, Non disturbare, caffeina."
+    }
+}
