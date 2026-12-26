@@ -7,3 +7,7 @@
     background-gradient-direction: vertical;
     border:0px;
 }
+
+.monospace {
+    font-family: Monospace;
+}

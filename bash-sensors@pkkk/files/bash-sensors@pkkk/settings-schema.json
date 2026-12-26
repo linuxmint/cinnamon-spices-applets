@@ -44,13 +44,18 @@
 		"default": "echo 'configuration required'",
 		"description": "Command 2",
 		"tooltip": "second line of output (optional)",
-        "dependency": "enableScript2"
+    "dependency": "enableScript2"
+	},
+	"monospace": {
+	  "type": "checkbox",
+	  "default": false,
+	  "description": "Use monospace font"
 	},
 	"head2": {
 		"type": "header",
 		"description": "Icon"
 	},
-        "dynamicIcon": {
+  "dynamicIcon": {
 		"type": "checkbox",
 		"default": false,
 		"description": "Dynamic icon (use output of icon command as icon)"
