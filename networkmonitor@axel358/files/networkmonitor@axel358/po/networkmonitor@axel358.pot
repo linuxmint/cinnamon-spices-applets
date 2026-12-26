@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-05 13:20-0400\n"
+"POT-Creation-Date: 2026-12-12 17:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: applet.js:32
+#: applet.js:38
 msgid "Open System Monitor"
 msgstr ""
 
@@ -93,4 +93,46 @@ msgstr ""
 msgid ""
 "Use a compact display style if network traffic is less than the specified "
 "amount"
+msgstr ""
+
+#. settings-schema.json->fixed-width->description
+msgid "Use a fixed width"
+msgstr ""
+
+#. settings-schema.json->fixed-width->tooltip
+msgid ""
+"Keep the applet at a constant width so it doesn't shift other panel items "
+"when the speed changes"
+msgstr ""
+
+#. settings-schema.json->width->units
+msgid "pixels"
+msgstr ""
+
+#. settings-schema.json->width->description
+msgid "Width"
+msgstr ""
+
+#. settings-schema.json->width->tooltip
+msgid "Width of the applet when fixed width is enabled"
+msgstr ""
+
+#. settings-schema.json->text-align->description
+msgid "Text alignment"
+msgstr ""
+
+#. settings-schema.json->text-align->options
+msgid "Left"
+msgstr ""
+
+#. settings-schema.json->text-align->options
+msgid "Center"
+msgstr ""
+
+#. settings-schema.json->text-align->options
+msgid "Right"
+msgstr ""
+
+#. settings-schema.json->text-align->tooltip
+msgid "How the text is aligned inside the fixed width"
 msgstr ""
