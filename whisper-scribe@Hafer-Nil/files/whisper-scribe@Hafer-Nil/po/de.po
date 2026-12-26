@@ -1,0 +1,633 @@
+# German translation for Whisper Scribe (whisper-scribe@Hafer-Nil).
+msgid ""
+msgstr ""
+"Project-Id-Version: whisper-scribe@Hafer-Nil 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-09 13:55+0100\n"
+"PO-Revision-Date: 2026-12-06 16:10+0100\n"
+"Last-Translator: Hafer-Nil\n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. applet.js:217
+msgid "Click to dictate, right-click for the menu"
+msgstr "Klicken zum Diktieren, Rechtsklick für das Menü"
+
+#. applet.js:225
+msgid "Listening… click to stop"
+msgstr "Hört zu … klicken zum Beenden"
+
+#. applet.js:228
+msgid "Transcribing…"
+msgstr "Wird transkribiert …"
+
+#. applet.js:232
+#, javascript-format
+msgid "Downloading %s: %d%%"
+msgstr "%s wird heruntergeladen: %d %%"
+
+#. applet.js:233 settings_widgets.py:258
+msgid "Installing whisper.cpp…"
+msgstr "whisper.cpp wird installiert …"
+
+#. applet.js:236
+msgid "The setup is not complete. Click to open the settings."
+msgstr ""
+"Die Einrichtung ist nicht abgeschlossen. Klicken Sie, um die Einstellungen "
+"zu öffnen."
+
+#. metadata.json->name
+#. applet.js:310
+msgid "Whisper Scribe"
+msgstr "Whisper Scribe"
+
+#. applet.js:334
+msgid "No audio was recorded. Check the microphone and the input level."
+msgstr ""
+"Es wurde kein Ton aufgenommen. Prüfen Sie das Mikrofon und den Eingangspegel."
+
+#. applet.js:336
+msgid "No recording program was found. Install pipewire-bin."
+msgstr ""
+"Es wurde kein Aufnahmeprogramm gefunden. Installieren Sie pipewire-bin."
+
+#. applet.js:338
+msgid ""
+"Downloads need curl or wget. Install one of them, for example with \"sudo "
+"apt install curl\"."
+msgstr ""
+"Downloads brauchen curl oder wget. Installieren Sie eines davon, zum "
+"Beispiel mit „sudo apt install curl“."
+
+#. applet.js:340
+msgid "This model is no longer offered for download. Try another model."
+msgstr ""
+"Dieses Modell wird nicht mehr zum Download angeboten. Versuchen Sie es mit "
+"einem anderen Modell."
+
+#. applet.js:342
+msgid ""
+"The selected model is not downloaded. The \"Status\" section of the settings "
+"offers the download."
+msgstr ""
+"Das ausgewählte Modell ist nicht heruntergeladen. Der Abschnitt „Status“ in "
+"den Einstellungen bietet den Download an."
+
+#. applet.js:344
+msgid ""
+"whisper.cpp is not installed. The \"Status\" section of the settings offers "
+"the installation."
+msgstr ""
+"whisper.cpp ist nicht installiert. Der Abschnitt „Status“ in den "
+"Einstellungen bietet die Installation an."
+
+#. applet.js:357
+msgid "Stop and insert"
+msgstr "Beenden und einfügen"
+
+#. applet.js:358
+msgid "Stop, insert and press Enter"
+msgstr "Beenden, einfügen und Enter drücken"
+
+#. settings-schema.json->kb-cancel->description
+#. applet.js:359
+msgid "Cancel dictation"
+msgstr "Diktat abbrechen"
+
+#. applet.js:362
+msgid "Cancel transcription"
+msgstr "Transkription abbrechen"
+
+#. applet.js:370
+msgid "Cancel download"
+msgstr "Download abbrechen"
+
+#. applet.js:375
+msgid "Retry last recording"
+msgstr "Letzte Aufnahme erneut versuchen"
+
+#. applet.js:398
+#, javascript-format
+msgid "Dictation language: %s"
+msgstr "Diktiersprache: %s"
+
+#. applet.js:410
+msgid "More languages…"
+msgstr "Weitere Sprachen …"
+
+#. settings-schema.json->threads->options
+#. applet.js:459
+msgid "Automatic"
+msgstr "Automatisch"
+
+#. applet.js:468
+msgid "Language set to Automatic"
+msgstr "Sprache auf Automatisch gestellt"
+
+#. applet.js:469
+#, javascript-format
+msgid "The model %s does not know the language %s."
+msgstr "Das Modell %s kennt die Sprache %s nicht."
+
+#. applet.js:570 applet.js:735
+msgid "Dictation failed"
+msgstr "Diktat fehlgeschlagen"
+
+#. applet.js:631
+msgid "Could not open the microphone"
+msgstr "Das Mikrofon konnte nicht geöffnet werden"
+
+#. applet.js:671
+msgid "The microphone delivered no sound"
+msgstr "Das Mikrofon hat keinen Ton geliefert"
+
+#. applet.js:672
+msgid "It may be muted. Check it in the microphone settings."
+msgstr ""
+"Es ist vielleicht stummgeschaltet. Prüfen Sie es in den "
+"Mikrofoneinstellungen."
+
+#. applet.js:721
+msgid "Transcription failed"
+msgstr "Transkription fehlgeschlagen"
+
+#. applet.js:736 applet.js:808
+msgid "Copied to the clipboard"
+msgstr "In die Zwischenablage kopiert"
+
+#. applet.js:740
+msgid "Dictation inserted"
+msgstr "Diktat eingefügt"
+
+#. applet.js:839
+msgid "Typing is not available"
+msgstr "Tippen ist nicht verfügbar"
+
+#. applet.js:840
+msgid "Install wtype. The text was pasted instead."
+msgstr "Installieren Sie wtype. Der Text wurde stattdessen eingefügt."
+
+#. applet.js:840
+msgid "Install xdotool. The text was pasted instead."
+msgstr "Installieren Sie xdotool. Der Text wurde stattdessen eingefügt."
+
+#. applet.js:911
+msgid "Please wait until the running download has finished"
+msgstr "Bitte warten Sie, bis der laufende Download abgeschlossen ist"
+
+#. applet.js:922
+msgid "whisper.cpp was installed"
+msgstr "whisper.cpp wurde installiert"
+
+#. applet.js:924
+msgid "Installation failed"
+msgstr "Installation fehlgeschlagen"
+
+#. applet.js:939
+#, javascript-format
+msgid "Model %s is ready"
+msgstr "Modell %s ist bereit"
+
+#. applet.js:942
+msgid "Download cancelled"
+msgstr "Download abgebrochen"
+
+#. applet.js:944
+msgid "Download failed"
+msgstr "Download fehlgeschlagen"
+
+#. applet.js:958
+msgid "Please wait until the dictation has finished"
+msgstr "Bitte warten Sie, bis das Diktat abgeschlossen ist"
+
+#. settings_widgets.py:67
+msgid ""
+"The volume of these sounds needs GSound, which is not installed (package "
+"gir1.2-gsound-1.0). Until then they play at the system volume; change that "
+"with the button below."
+msgstr ""
+"Die Lautstärke dieser Töne braucht GSound, das nicht installiert ist (Paket "
+"gir1.2-gsound-1.0). Bis dahin spielen sie in der Systemlautstärke; ändern "
+"Sie diese mit der Schaltfläche darunter."
+
+#. settings_widgets.py:252
+msgid "whisper.cpp is installed (CLI and server)"
+msgstr "whisper.cpp ist installiert (CLI und Server)"
+
+#. settings_widgets.py:254
+msgid "whisper.cpp is installed (server only)"
+msgstr "whisper.cpp ist installiert (nur Server)"
+
+#. settings_widgets.py:256
+msgid "whisper.cpp is installed (CLI only)"
+msgstr "whisper.cpp ist installiert (nur CLI)"
+
+#. settings_widgets.py:260
+msgid "Checking whether whisper.cpp can be installed…"
+msgstr "Es wird geprüft, ob whisper.cpp installiert werden kann …"
+
+#. settings_widgets.py:262
+msgid "whisper.cpp is not installed"
+msgstr "whisper.cpp ist nicht installiert"
+
+#. settings_widgets.py:262
+msgid "Install"
+msgstr "Installieren"
+
+#. settings_widgets.py:264
+msgid ""
+"whisper.cpp is not available for this system yet. It is offered by Ubuntu "
+"26.04 and by Linux Mint releases based on it."
+msgstr ""
+"whisper.cpp ist für dieses System noch nicht verfügbar. Es wird von Ubuntu "
+"26.04 und von darauf basierenden Linux-Mint-Versionen angeboten."
+
+#. settings_widgets.py:307
+#, python-format
+msgid "Downloading model %s… %d %%"
+msgstr "Modell %s wird heruntergeladen … %d %%"
+
+#. settings_widgets.py:308
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. settings_widgets.py:313
+#, python-format
+msgid "Model %s is downloaded (%d MB)"
+msgstr "Modell %s ist heruntergeladen (%d MB)"
+
+#. settings_widgets.py:314
+msgid "Delete"
+msgstr "Löschen"
+
+#. settings_widgets.py:317
+#, python-format
+msgid "Model %s is not downloaded (%s)"
+msgstr "Modell %s ist nicht heruntergeladen (%s)"
+
+#. settings_widgets.py:318
+msgid "Download"
+msgstr "Herunterladen"
+
+#. settings_widgets.py:331
+#, python-format
+msgid "Recording with %s"
+msgstr "Aufnahme mit %s"
+
+#. settings_widgets.py:333
+msgid "No recording program found. Install pipewire-bin."
+msgstr "Kein Aufnahmeprogramm gefunden. Installieren Sie pipewire-bin."
+
+#. settings_widgets.py:342
+#, python-format
+msgid "Typing with %s"
+msgstr "Tippen mit %s"
+
+#. settings_widgets.py:344
+#, python-format
+msgid "Typing the text needs %s. Install it."
+msgstr "Zum Tippen des Textes wird %s benötigt. Installieren Sie es."
+
+#. metadata.json->description
+msgid ""
+"Dictate into any window with Whisper, locally and offline with whisper.cpp."
+msgstr ""
+"Mit Whisper in jedes Fenster diktieren, lokal und offline mit whisper.cpp."
+
+#. settings-schema.json->page-dictation->title
+msgid "Dictation"
+msgstr "Diktat"
+
+#. settings-schema.json->page-input->title
+msgid "Microphone and text"
+msgstr "Mikrofon und Text"
+
+#. settings-schema.json->page-keys->title
+#. settings-schema.json->sec-keys->title
+msgid "Keyboard shortcuts"
+msgstr "Tastenkürzel"
+
+#. settings-schema.json->sec-engine->title
+msgid "Model settings"
+msgstr "Modelleinstellungen"
+
+#. settings-schema.json->sec-setup->title
+msgid "Status"
+msgstr "Status"
+
+#. settings-schema.json->sec-vocabulary->title
+msgid "Names and terms"
+msgstr "Namen und Begriffe"
+
+#. settings-schema.json->sec-mic->title
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#. settings-schema.json->sec-insert->title
+msgid "Inserting the text"
+msgstr "Text einfügen"
+
+#. settings-schema.json->sec-panel->title
+msgid "Panel and sound"
+msgstr "Leiste und Ton"
+
+#. settings-schema.json->model->description
+msgid "Model"
+msgstr "Modell"
+
+#. settings-schema.json->model->options
+msgid "Tiny · 32 MB"
+msgstr "Tiny · 32 MB"
+
+#. settings-schema.json->model->options
+msgid "Base · 60 MB"
+msgstr "Base · 60 MB"
+
+#. settings-schema.json->model->options
+msgid "Small · 190 MB"
+msgstr "Small · 190 MB"
+
+#. settings-schema.json->model->options
+msgid "Medium · 539 MB"
+msgstr "Medium · 539 MB"
+
+#. settings-schema.json->model->options
+msgid "Large Turbo · 574 MB"
+msgstr "Large Turbo · 574 MB"
+
+#. settings-schema.json->model->tooltip
+msgid ""
+"Smaller models answer faster, larger ones recognize speech more reliably but "
+"need more processor time and memory."
+msgstr ""
+"Kleinere Modelle antworten schneller, größere erkennen Sprache "
+"zuverlässiger, brauchen aber mehr Rechenzeit und Arbeitsspeicher."
+
+#. settings-schema.json->accuracy->description
+msgid "Accuracy"
+msgstr "Genauigkeit"
+
+#. settings-schema.json->accuracy->options
+msgid "Fast"
+msgstr "Schnell"
+
+#. settings-schema.json->accuracy->options
+msgid "Balanced"
+msgstr "Ausgewogen"
+
+#. settings-schema.json->accuracy->options
+msgid "Precise"
+msgstr "Genau"
+
+#. settings-schema.json->accuracy->tooltip
+msgid ""
+"Higher accuracy makes the model weigh several candidate texts before it "
+"decides, which can improve punctuation and word choice but makes "
+"transcribing slower."
+msgstr ""
+"Bei höherer Genauigkeit wägt das Modell mehrere Textvarianten ab, bevor es "
+"sich entscheidet. Das kann Zeichensetzung und Wortwahl verbessern, macht das "
+"Transkribieren aber langsamer."
+
+#. settings-schema.json->use-gpu->description
+msgid "Use the GPU"
+msgstr "GPU verwenden"
+
+#. settings-schema.json->use-gpu->tooltip
+msgid ""
+"Transcribes on the graphics card instead of the processor, which is much "
+"faster. Shown only because the installed whisper.cpp can use one."
+msgstr ""
+"Transkribiert auf der Grafikkarte statt auf dem Prozessor, was deutlich "
+"schneller ist. Wird nur angezeigt, weil das installierte whisper.cpp eine "
+"Grafikkarte nutzen kann."
+
+#. settings-schema.json->threads->description
+msgid "Processor threads"
+msgstr "Prozessor-Threads"
+
+#. settings-schema.json->threads->options
+msgid "1"
+msgstr "1"
+
+#. settings-schema.json->threads->options
+msgid "2"
+msgstr "2"
+
+#. settings-schema.json->threads->options
+msgid "4"
+msgstr "4"
+
+#. settings-schema.json->threads->options
+msgid "6"
+msgstr "6"
+
+#. settings-schema.json->threads->options
+msgid "8"
+msgstr "8"
+
+#. settings-schema.json->threads->options
+msgid "12"
+msgstr "12"
+
+#. settings-schema.json->threads->options
+msgid "16"
+msgstr "16"
+
+#. settings-schema.json->threads->tooltip
+msgid ""
+"Automatic uses about 80 % of the processor cores. Choose fewer threads if "
+"dictating slows down other programs too much."
+msgstr ""
+"Automatisch nutzt etwa 80 % der Prozessorkerne. Wählen Sie weniger Threads, "
+"wenn das Diktieren andere Programme zu stark ausbremst."
+
+#. settings-schema.json->keep-model->description
+msgid "Keep the model loaded"
+msgstr "Modell geladen lassen"
+
+#. settings-schema.json->keep-model->options
+msgid "Never"
+msgstr "Nie"
+
+#. settings-schema.json->keep-model->options
+msgid "For 5 minutes"
+msgstr "5 Minuten lang"
+
+#. settings-schema.json->keep-model->options
+msgid "For 15 minutes"
+msgstr "15 Minuten lang"
+
+#. settings-schema.json->keep-model->options
+msgid "For 30 minutes"
+msgstr "30 Minuten lang"
+
+#. settings-schema.json->keep-model->options
+msgid "For 1 hour"
+msgstr "1 Stunde lang"
+
+#. settings-schema.json->keep-model->options
+msgid "For 4 hours"
+msgstr "4 Stunden lang"
+
+#. settings-schema.json->keep-model->options
+msgid "Always"
+msgstr "Immer"
+
+#. settings-schema.json->keep-model->tooltip
+msgid ""
+"Keeps the model in memory so that dictating starts at once. Choose a short "
+"time or Never if memory is tight, or Always if you dictate often."
+msgstr ""
+"Hält das Modell im Speicher, damit das Diktat sofort startet. Wählen Sie "
+"eine kurze Zeit oder Nie, wenn der Speicher knapp ist, und Immer, wenn Sie "
+"oft diktieren."
+
+#. settings-schema.json->language->description
+msgid "Dictation language"
+msgstr "Diktiersprache"
+
+#. settings-schema.json->language->tooltip
+msgid ""
+"Automatic detects the spoken language. Choosing it makes recognition faster "
+"and more reliable."
+msgstr ""
+"„Automatisch“ erkennt die gesprochene Sprache. Eine feste Wahl macht die "
+"Erkennung schneller und zuverlässiger."
+
+#. settings-schema.json->terms->description
+msgid "Comma-separated list of words to spell correctly"
+msgstr ""
+"Durch Kommas getrennte Liste von Wörtern, die richtig geschrieben werden "
+"sollen"
+
+#. settings-schema.json->terms->tooltip
+msgid ""
+"Whisper often misspells names and technical terms. Enter them here as they "
+"should be written, for example: Linux Mint, Cinnamon, Kubernetes. Whisper "
+"then spells them this way more often, but it cannot be forced."
+msgstr ""
+"Whisper schreibt Namen und Fachbegriffe oft falsch. Tragen Sie sie hier so "
+"ein, wie sie geschrieben werden sollen, zum Beispiel: Linux Mint, Cinnamon, "
+"Kubernetes. Whisper schreibt sie dann öfter so, erzwingen lässt es sich aber "
+"nicht."
+
+#. settings-schema.json->sound-settings->description
+msgid "Microphone settings…"
+msgstr "Mikrofoneinstellungen …"
+
+#. settings-schema.json->sound-settings->tooltip
+msgid ""
+"Dictation uses the system's microphone. This opens the Input page of the "
+"Cinnamon sound settings, where you choose the microphone and set its volume. "
+"Speak as you would when dictating: the input level should move well into its "
+"right half."
+msgstr ""
+"Das Diktat nutzt das Mikrofon des Systems. Dies öffnet die Seite „Eingabe“ "
+"der Cinnamon-Toneinstellungen, wo Sie das Mikrofon wählen und seine "
+"Lautstärke einstellen. Sprechen Sie wie beim Diktieren: Der Eingangspegel "
+"sollte deutlich in die rechte Hälfte ausschlagen."
+
+#. settings-schema.json->max-seconds->units
+msgid "seconds"
+msgstr "Sekunden"
+
+#. settings-schema.json->max-seconds->description
+msgid "Maximum recording length"
+msgstr "Maximale Aufnahmedauer"
+
+#. settings-schema.json->insert-mode->description
+msgid "Insert the text by"
+msgstr "Text einfügen durch"
+
+#. settings-schema.json->insert-mode->options
+msgid "Pasting (recommended)"
+msgstr "Einfügen (empfohlen)"
+
+#. settings-schema.json->insert-mode->options
+msgid "Typing it (xdotool or wtype)"
+msgstr "Tippen (xdotool oder wtype)"
+
+#. settings-schema.json->insert-mode->options
+msgid "Only copying it to the clipboard"
+msgstr "Nur in die Zwischenablage kopieren"
+
+#. settings-schema.json->insert-mode->tooltip
+msgid ""
+"The text goes to the window that has the focus when the transcription is "
+"ready. Pasting works in most terminals as well."
+msgstr ""
+"Der Text geht an das Fenster, das den Fokus hat, wenn die Transkription "
+"fertig ist. Das Einfügen funktioniert auch in den meisten Terminals."
+
+#. settings-schema.json->space-before->description
+msgid "Add a space before the text"
+msgstr "Leerzeichen vor dem Text einfügen"
+
+#. settings-schema.json->restore-clipboard->description
+msgid "Restore the clipboard after pasting"
+msgstr "Zwischenablage nach dem Einfügen wiederherstellen"
+
+#. settings-schema.json->notify-text->description
+msgid "Show the dictated text in a notification"
+msgstr "Diktierten Text in einer Benachrichtigung anzeigen"
+
+#. settings-schema.json->show-timer->description
+msgid "Show the recording time in the panel"
+msgstr "Aufnahmedauer in der Leiste anzeigen"
+
+#. settings-schema.json->play-sounds->description
+msgid "Play a short sound when recording starts and stops"
+msgstr "Kurzen Ton bei Beginn und Ende der Aufnahme abspielen"
+
+#. settings-schema.json->play-sounds->tooltip
+msgid ""
+"Start speaking after the first sound: it plays just before the microphone "
+"opens, so it is not recorded."
+msgstr ""
+"Sprechen Sie nach dem ersten Ton: Er erklingt kurz, bevor sich das Mikrofon "
+"öffnet, und wird daher nicht aufgenommen."
+
+#. settings-schema.json->sound-volume->description
+msgid "Volume of these sounds"
+msgstr "Lautstärke dieser Töne"
+
+#. settings-schema.json->sound-volume->tooltip
+msgid ""
+"Sets how loud the start and stop sounds are, relative to the system volume "
+"of system sounds."
+msgstr ""
+"Legt fest, wie laut die Töne zu Beginn und Ende sind, bezogen auf die "
+"Systemlautstärke der Systemtöne."
+
+#. settings-schema.json->sound-volume-settings->description
+msgid "System sound volume…"
+msgstr "Systemlautstärke der Töne …"
+
+#. settings-schema.json->sound-volume-settings->tooltip
+msgid ""
+"Opens the Sounds page of the Cinnamon sound settings. Its Sounds Volume sets "
+"the volume of all system sounds, which the start and stop sounds are part of."
+msgstr ""
+"Öffnet die Seite „Klänge“ der Cinnamon-Soundeinstellungen. Deren Lautstärke "
+"bestimmt die Lautstärke aller Systemtöne, zu denen auch die Töne zu Beginn "
+"und Ende gehören."
+
+#. settings-schema.json->kb-dictate->description
+msgid "Start or stop dictation"
+msgstr "Diktat starten oder beenden"
+
+#. settings-schema.json->kb-dictate->tooltip
+#. settings-schema.json->kb-dictate-enter->tooltip
+#. settings-schema.json->kb-cancel->tooltip
+msgid "The second field takes an optional alternative shortcut."
+msgstr "Das zweite Feld nimmt ein optionales alternatives Tastenkürzel auf."
+
+#. settings-schema.json->kb-dictate-enter->description
+msgid "Stop dictation, insert and press Enter"
+msgstr "Diktat beenden, einfügen und Enter drücken"
