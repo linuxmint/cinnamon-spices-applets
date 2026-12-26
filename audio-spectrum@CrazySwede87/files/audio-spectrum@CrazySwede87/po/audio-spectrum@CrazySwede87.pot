@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: audio-spectrum@CrazySwede87 1.4\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-22 02:36+0100\n"
+"POT-Creation-Date: 2026-12-26 03:53+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,27 +17,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. applet.js:281
+#. applet.js:282
 #, javascript-format
 msgid ""
 "CAVA %s detected. For improved frequency analysis, update to CAVA 1.0 or "
 "later when available through your system's package manager."
 msgstr ""
 
-#. applet.js:282
+#. applet.js:283
 msgid "Compatibility mode is active."
 msgstr ""
 
-#. applet.js:284
+#. applet.js:285
 msgid "Audio Spectrum — CAVA compatibility"
 msgstr ""
 
-#. applet.js:287
+#. applet.js:288
 msgid "Don't show this message again"
 msgstr ""
 
-#. applet.js:290
+#. applet.js:293
 msgid "OK"
+msgstr ""
+
+#. settings-schema.json->reload_button->description
+#. applet.js:576
+msgid "Refresh Display"
 msgstr ""
 
 #. metadata.json->name
@@ -271,8 +276,4 @@ msgstr ""
 
 #. settings-schema.json->restore_defaults->tooltip
 msgid "Reset every Audio Spectrum option to its original value"
-msgstr ""
-
-#. settings-schema.json->reload_button->description
-msgid "Refresh Display"
 msgstr ""
