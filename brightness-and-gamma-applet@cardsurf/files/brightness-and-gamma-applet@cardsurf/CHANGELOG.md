@@ -1,3 +1,10 @@
+### v3.8.0~v20261223
+* Repairs Gamma mode.
+* Changes of method to know which screen and monitor are concerned.
+* Modifies context menu to show actual screen and monitor.
+* Fixes [#9505](https://github.com/linuxmint/cinnamon-spices-applets/issues/9505)
+* Fixes [#9508](https://github.com/linuxmint/cinnamon-spices-applets/issues/9508)
+
 ### v3.7.1~v20261221
 * A few optimizations.
 
