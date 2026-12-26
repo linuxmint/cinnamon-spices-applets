@@ -1,5 +1,8 @@
 ## Changelog
 
+### 3.5.2~20261217
+  * Dependency check: accept zenity or yad when xenity is not available (e.g. Debian 12, which does not package xenity).
+
 ### 3.5.0~20191218
   * Some bug fixes and code cleanup. See [issue 8914](https://github.com/linuxmint/cinnamon/issues/8914) - Many thanks to @Odyseus and @collinss !
 
