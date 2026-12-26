@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-23 23:14+0200\n"
-"PO-Revision-Date: 2026-12-23 21:57-0300\n"
+"PO-Revision-Date: 2026-12-26 11:21-0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -70,13 +70,12 @@ msgid "CPU frequency scaling unavailable"
 msgstr "Escalado de frecuencia de CPU no disponible"
 
 #. applet.js:742
-#, fuzzy
 msgid ""
 "Your system does not appear to support CPU frequency scaling. Unfortunately "
 "this applet is of no use to you."
 msgstr ""
-"Su sistema no parece soportar el escalado de frecuencia de la CPU.  "
-"Lamentablemente, este applet no le será de utilidad."
+"Parece que tu sistema no admite la regulación de la frecuencia de la CPU. "
+"Lamentablemente, este applet no te servirá de nada."
 
 #. metadata.json->name
 msgid "CPU Frequency Applet"
