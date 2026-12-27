@@ -1,0 +1,67 @@
+{
+    "header-monitoring": {
+        "type": "header",
+        "description": "Monitoring & Display"
+    },
+    "poll-interval-seconds": {
+        "type": "spinbutton",
+        "default": 300,
+        "min": 60,
+        "max": 3600,
+        "step": 30,
+        "units": "seconds",
+        "description": "Poll interval",
+        "tooltip": "Interval in seconds between async checks against https://api.paymos.io (60 to 3600 seconds)."
+    },
+    "show-balances": {
+        "type": "switch",
+        "default": false,
+        "description": "Show read-only payout balances",
+        "tooltip": "Disabled by default: without credentials the applet runs in unsigned GET /v1/time health-only mode. Enable only when a Payout API key (rk_live_* or rk_test_*) and matching signing secret (sk_live_* or sk_test_*) are configured."
+    },
+    "display-currency": {
+        "type": "combobox",
+        "default": "USDT",
+        "description": "Primary panel balance asset",
+        "options": {
+            "USDT (Tether USD - stablecoin)": "USDT",
+            "USDC (USD Coin - stablecoin)": "USDC",
+            "USD1 (World Liberty USD1 - stablecoin)": "USD1",
+            "DAI (Dai - stablecoin)": "DAI",
+            "XAUT (Tether Gold - gold-backed)": "XAUT"
+        },
+        "tooltip": "Settlement asset shown on the Cinnamon panel when read-only balances are enabled. Four stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT are supported."
+    },
+    "header-credentials": {
+        "type": "header",
+        "description": "Optional Payout API Credentials (Read-Only /v1/balances)"
+    },
+    "credential-security-note": {
+        "type": "label",
+        "description": "Leave both fields blank to use unsigned GET /v1/time health-only mode. Note: Cinnamon saves applet settings in a local JSON file under your user configuration directory; ensure 0600 file permissions if storing credentials there. When GNOME Keyring / Secret Service (libsecret) is available, click 'Store Secret in Keyring' below to move api-secret out of the Cinnamon settings JSON file into the system keyring. Secrets are never written to logs or copied to the clipboard."
+    },
+    "api-key": {
+        "type": "entry",
+        "default": "",
+        "description": "Payout API key (rk_live_* or rk_test_*)",
+        "tooltip": "Optional. Must be a Payout API key (rk_live_* or rk_test_*). Payment keys (pk_*) cannot read GET /v1/balances and are rejected locally."
+    },
+    "api-secret": {
+        "type": "entry",
+        "default": "",
+        "description": "API signing secret (sk_live_* or sk_test_*)",
+        "tooltip": "Optional. Must match the environment of your Payout API key (sk_live_* with rk_live_*, sk_test_* with rk_test_*). Click 'Store Secret in Keyring' below to avoid storing this secret in the Cinnamon settings JSON file."
+    },
+    "store-secret-keyring": {
+        "type": "button",
+        "description": "Store Secret in Keyring (libsecret)",
+        "callback": "on_store_secret_in_keyring",
+        "tooltip": "Moves the entered api-secret into the desktop Secret Service (GNOME Keyring via libsecret) and clears api-secret from the Cinnamon settings JSON file."
+    },
+    "clear-credentials": {
+        "type": "button",
+        "description": "Clear Saved Credentials",
+        "callback": "on_clear_credentials",
+        "tooltip": "Clears api-key and api-secret from memory, Cinnamon settings, and desktop keyring, returning to unsigned GET /v1/time health-only mode."
+    }
+}
