@@ -34,25 +34,6 @@
     icon-size: 17px;
 }
 
-.ai-search-button {
-    min-width: 42px;
-    min-height: 42px;
-    padding: 8px 12px;
-    border-radius: 14px;
-    border: 1px solid rgba(128, 128, 128, 0.30);
-    background-color: rgba(128, 128, 128, 0.16);
-    transition-duration: 140ms;
-}
-
-.ai-search-button:hover {
-    background-color: rgba(128, 128, 128, 0.28);
-    border-color: rgba(128, 128, 128, 0.55);
-}
-
-.ai-search-button:active {
-    background-color: rgba(128, 128, 128, 0.38);
-}
-
 .ai-search-scroll {
     background-color: transparent;
 }

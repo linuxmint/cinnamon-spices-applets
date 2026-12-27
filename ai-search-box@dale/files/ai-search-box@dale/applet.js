@@ -332,20 +332,6 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this.searchEntry.set_secondary_icon(this._searchInactiveIcon);
         this._searchBox.add_actor(this.searchEntry);
 
-        this._searchButton = new St.Button({
-            style_class: "ai-search-button",
-            can_focus: false,
-            reactive: true,
-            track_hover: true,
-            child: new St.Icon({
-                icon_name: "edit-find-symbolic",
-                icon_type: St.IconType.SYMBOLIC,
-                icon_size: 18,
-            }),
-        });
-        this._searchButton.connect("clicked", () => this._activatePrimary());
-        this._searchBox.add_actor(this._searchButton);
-
         this.searchEntryText = this.searchEntry.get_clutter_text();
         this.searchEntryText.connect("text-changed", () => this._onSearchTextChanged());
         this.searchEntryText.connect("key-press-event", (actor, event) => this._onKeyPress(actor, event));
