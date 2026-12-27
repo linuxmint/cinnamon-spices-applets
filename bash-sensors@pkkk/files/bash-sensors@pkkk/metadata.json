@@ -1,7 +1,7 @@
 {
 "uuid": "bash-sensors@pkkk",
 "name": "Bash Sensors",
-"version": "1.2",
+"version": "1.3",
 "description": "Write your Bash commands to specify applet output (temperature sensors and not only!)",
 "max-instances": -1
 }

@@ -88,6 +88,54 @@
 	},
 	"head4": {
 		"type": "header",
+		"description": "Colors"
+	},
+	"customColors": {
+		"type": "checkbox",
+		"default": false,
+		"description": "Custom colors"
+	},
+	"dynamicTextColor": {
+		"type": "checkbox",
+		"default": false,
+		"description": "Dynamic text color (use output of command as text color)",
+		"dependency": "customColors"
+	},
+	"textColorScript": {
+		"type": "entry",
+		"default": "",
+		"description": "Text color command or static color string",
+		"tooltip": "static (e.g. #ffffff) or dynamic (e.g. echo white)",
+		"dependency": "customColors"
+	},
+	"dynamicIconColor": {
+		"type": "checkbox",
+		"default": false,
+		"description": "Dynamic icon color (use output of command as icon color)",
+		"dependency": "customColors"
+	},
+	"iconColorScript": {
+		"type": "entry",
+		"default": "",
+		"description": "Icon color command or static color string",
+		"tooltip": "static (e.g. #ffffff) or dynamic (e.g. echo white)",
+		"dependency": "customColors"
+	},
+	"dynamicBackgroundColor": {
+		"type": "checkbox",
+		"default": false,
+		"description": "Dynamic background color (use output of command as background color)",
+		"dependency": "customColors"
+	},
+	"backgroundColorScript": {
+		"type": "entry",
+		"default": "",
+		"description": "Background color command or static color string",
+		"tooltip": "static (e.g. #ffffff) or dynamic (e.g. echo white)",
+		"dependency": "customColors"
+	},
+	"head5": {
+		"type": "header",
                 "description": "Command on applet click"
 	},
 	"menuScript": {
@@ -101,7 +149,7 @@
 		"default": true,
 		"description": "Display output of menu command"
 	},
-	"head5": {
+	"head6": {
 		"type": "header",
 		"description": "Command on start-up"
 	},
