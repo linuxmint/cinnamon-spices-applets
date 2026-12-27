@@ -1,0 +1,436 @@
+# Russian translation of Mint Monitor.
+msgid ""
+msgstr ""
+"Project-Id-Version: Mint Monitor 1.10.0\n"
+"Report-Msgid-Bugs-To: https://github.com/avv7bc/mint_monitor/issues\n"
+"POT-Creation-Date: 2026-12-28 00:25+0300\n"
+"PO-Revision-Date: 2026-12-28 00:00+0000\n"
+"Last-Translator: Mint Monitor contributors\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#. settings-schema.json->cpu->description
+#: applet.js:25
+msgid "Processor"
+msgstr "Процессор"
+
+#. settings-schema.json->ram->description
+#: applet.js:26
+msgid "Memory"
+msgstr "Память"
+
+#: applet.js:30
+msgid "Download"
+msgstr "Скачивание"
+
+#: applet.js:31
+msgid "Upload"
+msgstr "Отправка"
+
+#: applet.js:37
+msgid "Read"
+msgstr "Чтение"
+
+#: applet.js:38
+msgid "Write"
+msgstr "Запись"
+
+#. settings-schema.json->temp->description
+#: applet.js:41
+msgid "CPU temperature"
+msgstr "Температура процессора"
+
+#: applet.js:72 applet.js:76
+msgid "Top applications by CPU usage"
+msgstr "Топ приложений · CPU"
+
+#: applet.js:73
+msgid "Top applications by RAM usage (RSS)"
+msgstr "Топ приложений · RAM (RSS)"
+
+#: applet.js:74
+msgid "Top applications by TCP traffic"
+msgstr "Топ приложений · TCP"
+
+#: applet.js:75
+msgid "Top applications by disk I/O"
+msgstr "Топ приложений · дисковый I/O"
+
+#: applet.js:116
+msgid "G"
+msgstr "Г"
+
+#: applet.js:118
+msgid "M"
+msgstr "М"
+
+#: applet.js:120
+msgid "K"
+msgstr "К"
+
+#: applet.js:126
+msgid " GB/s"
+msgstr " ГБ/с"
+
+#: applet.js:128
+msgid " MB/s"
+msgstr " МБ/с"
+
+#: applet.js:130
+msgid " kB/s"
+msgstr " КБ/с"
+
+#: applet.js:131
+msgid " B/s"
+msgstr " Б/с"
+
+#: applet.js:135
+msgid " GB"
+msgstr " ГБ"
+
+#: applet.js:317
+msgid "No graphical system monitor found."
+msgstr "Графический системный монитор не найден."
+
+#: applet.js:329
+msgid "Open System Monitor"
+msgstr "Открыть системный монитор"
+
+#: applet.js:333
+msgid "Restart Mint Monitor"
+msgstr "Перезапустить Mint Monitor"
+
+#: applet.js:767
+msgid "Unpin preview"
+msgstr "Открепить окно"
+
+#: applet.js:767
+msgid "Pin preview"
+msgstr "Закрепить окно"
+
+#: applet.js:866
+msgid "Logical processor and total CPU usage, from 0 to 100 percent"
+msgstr ""
+"Загрузка логических процессоров и общая загрузка, от 0 до 100 процентов"
+
+#: applet.js:1004
+msgid "Close preview"
+msgstr "Закрыть окно"
+
+#: applet.js:1045
+msgid " MB"
+msgstr " МБ"
+
+#: applet.js:1063
+msgid "Measuring activity…"
+msgstr "Измеряем активность…"
+
+#: applet.js:1083 applet.js:1094 applet.js:1098 applet.js:1103
+msgid "Application data is unavailable"
+msgstr "Данные приложений недоступны"
+
+#: applet.js:1098
+msgid "No measured activity"
+msgstr "Нет измеренной активности"
+
+#: applet.js:1211
+msgid "(dashed)"
+msgstr "(пунктир)"
+
+#: applet.js:1229
+#, javascript-format
+msgid "RAM  %s of %s"
+msgstr "RAM  %s из %s"
+
+#: applet.js:1230
+#, javascript-format
+msgid "SWAP  %s of %s"
+msgstr "SWAP  %s из %s"
+
+#: applet.js:1231
+msgid "SWAP  disabled"
+msgstr "SWAP  отключён"
+
+#: applet.js:1234
+msgid "CPU temperature sensor is unavailable"
+msgstr "Датчик процессора недоступен"
+
+#: applet.js:1241
+msgid "Waiting for data"
+msgstr "Ожидание данных"
+
+#. metadata.json->name
+msgid "Mint Monitor"
+msgstr "Mint Monitor"
+
+#. metadata.json->description
+msgid ""
+"Panel graphs for CPU, memory, network, disk activity and CPU temperature"
+msgstr "Графики загрузки процессора, памяти, сети и диска на панели Cinnamon"
+
+#. settings-schema.json->display->description
+msgid "Panel graphs"
+msgstr "Графики на панели"
+
+#. settings-schema.json->net->description
+msgid "NET (both directions)"
+msgstr "NET (оба графика)"
+
+#. settings-schema.json->net-rx->description
+msgid "NET ↓ Download"
+msgstr "NET ↓ Download"
+
+#. settings-schema.json->net-tx->description
+msgid "NET ↑ Upload"
+msgstr "NET ↑ Upload"
+
+#. settings-schema.json->disk->description
+msgid "HDD (both directions)"
+msgstr "HDD (оба графика)"
+
+#. settings-schema.json->disk-read->description
+msgid "HDD R — read"
+msgstr "HDD R — чтение"
+
+#. settings-schema.json->disk-write->description
+msgid "HDD W — write"
+msgstr "HDD W — запись"
+
+#. settings-schema.json->metric-width->units
+#. settings-schema.json->chart-height->units
+#. settings-schema.json->font-panel-caption->units
+#. settings-schema.json->font-panel-value->units
+#. settings-schema.json->font-preview-title->units
+#. settings-schema.json->font-preview-apps->units
+#. settings-schema.json->font-preview-summary->units
+#. settings-schema.json->font-preview-scale->units
+msgid "px"
+msgstr "пкс"
+
+#. settings-schema.json->metric-width->description
+msgid "Width of each graph"
+msgstr "Ширина одного графика"
+
+#. settings-schema.json->chart-height->description
+msgid "Graph height"
+msgstr "Высота графиков"
+
+#. settings-schema.json->chart-height->tooltip
+msgid "The panel height limits the graph height."
+msgstr "Фактическая высота ограничена высотой панели."
+
+#. settings-schema.json->fill->description
+msgid "Fill below the line"
+msgstr "Мягкая заливка под линией"
+
+#. settings-schema.json->cpu-color->description
+msgid "CPU color"
+msgstr "Цвет процессора"
+
+#. settings-schema.json->ram-color->description
+msgid "Memory color"
+msgstr "Цвет памяти"
+
+#. settings-schema.json->net-color->description
+msgid "NET ↓ download color"
+msgstr "Цвет NET ↓ Download"
+
+#. settings-schema.json->net-tx-color->description
+msgid "NET ↑ upload color"
+msgstr "Цвет NET ↑ Upload"
+
+#. settings-schema.json->disk-color->description
+msgid "HDD R — read color"
+msgstr "Цвет HDD R — чтение"
+
+#. settings-schema.json->disk-write-color->description
+msgid "HDD W — write color"
+msgstr "Цвет HDD W — запись"
+
+#. settings-schema.json->temp-color->description
+msgid "Temperature color"
+msgstr "Цвет температуры"
+
+#. settings-schema.json->fonts->description
+msgid "Font sizes"
+msgstr "Размер шрифтов"
+
+#. settings-schema.json->font-panel-caption->description
+msgid "Panel labels"
+msgstr "Подписи на панели"
+
+#. settings-schema.json->font-panel-value->description
+msgid "Panel values"
+msgstr "Значения на панели"
+
+#. settings-schema.json->font-preview-title->description
+msgid "Preview title and value"
+msgstr "Заголовок и значение графика"
+
+#. settings-schema.json->font-preview-apps->description
+msgid "Application ranking"
+msgstr "Рейтинг приложений"
+
+#. settings-schema.json->font-preview-summary->description
+msgid "Details below the graph"
+msgstr "Пояснения под графиком"
+
+#. settings-schema.json->font-preview-scale->description
+msgid "Axis and ranking hints"
+msgstr "Шкала и подсказки рейтинга"
+
+#. settings-schema.json->activity->description
+msgid "Color by activity"
+msgstr "Цвет по уровню"
+
+#. settings-schema.json->activity-colors->description
+msgid "Green → yellow → red"
+msgstr "Зелёный → жёлтый → красный"
+
+#. settings-schema.json->activity-colors->tooltip
+msgid ""
+"NET and HDD show activity in the header and direction markers. The W label "
+"uses the panel text color. Line colors are set separately."
+msgstr ""
+"У NET и HDD уровень отображается в заголовке и метках направлений. Метка W "
+"на панели использует цвет темы. Цвета линий задаются отдельно."
+
+#. settings-schema.json->cpu-red->units
+#. settings-schema.json->ram-red->units
+#. settings-schema.json->cpu-alert->units
+#. settings-schema.json->ram-alert->units
+msgid "%"
+msgstr "%"
+
+#. settings-schema.json->cpu-red->description
+msgid "CPU turns red at"
+msgstr "Красный цвет CPU от"
+
+#. settings-schema.json->ram-red->description
+msgid "RAM turns red at"
+msgstr "Красный цвет RAM от"
+
+#. settings-schema.json->temp-red->units
+#. settings-schema.json->temp-alert->units
+msgid "°C"
+msgstr "°C"
+
+#. settings-schema.json->temp-red->description
+msgid "TMP turns red at"
+msgstr "Красный цвет TMP от"
+
+#. settings-schema.json->net-red->units
+#. settings-schema.json->disk-red->units
+#. settings-schema.json->net-alert->units
+#. settings-schema.json->disk-alert->units
+msgid "MB/s"
+msgstr "МБ/с"
+
+#. settings-schema.json->net-red->description
+msgid "NET turns red at"
+msgstr "Красный цвет NET от"
+
+#. settings-schema.json->disk-red->description
+msgid "HDD turns red at"
+msgstr "Красный цвет HDD от"
+
+#. settings-schema.json->automatic-preview->description
+msgid "Automatic preview"
+msgstr "Автооткрытие предпросмотра"
+
+#. settings-schema.json->auto-preview->description
+msgid "Show top applications during high activity"
+msgstr "Открывать топ приложений при высокой нагрузке"
+
+#. settings-schema.json->auto-preview->tooltip
+msgid ""
+"The preview opens without taking focus after 3 seconds above the threshold. "
+"It closes after 5 seconds at or below it."
+msgstr ""
+"Окно открывается после 3 секунд выше порога без перехвата ввода. Закрывается"
+" после 5 секунд на пороге или ниже."
+
+#. settings-schema.json->cpu-alert->description
+msgid "CPU preview threshold"
+msgstr "Порог CPU для автооткрытия"
+
+#. settings-schema.json->cpu-alert->tooltip
+msgid "Set to 0 to disable the automatic CPU preview."
+msgstr "0 отключает автооткрытие для CPU."
+
+#. settings-schema.json->ram-alert->description
+msgid "RAM preview threshold"
+msgstr "Порог RAM для автооткрытия"
+
+#. settings-schema.json->ram-alert->tooltip
+msgid "Set to 0 to disable the automatic RAM preview."
+msgstr "0 отключает автооткрытие для RAM."
+
+#. settings-schema.json->net-alert->description
+msgid "NET preview threshold"
+msgstr "Порог NET для автооткрытия"
+
+#. settings-schema.json->net-alert->tooltip
+msgid "Set to 0 to disable the automatic NET preview."
+msgstr "0 отключает автооткрытие для NET."
+
+#. settings-schema.json->disk-alert->description
+msgid "HDD preview threshold"
+msgstr "Порог HDD для автооткрытия"
+
+#. settings-schema.json->disk-alert->tooltip
+msgid "Set to 0 to disable the automatic HDD preview."
+msgstr "0 отключает автооткрытие для HDD."
+
+#. settings-schema.json->temp-alert->description
+msgid "TMP preview threshold"
+msgstr "Порог TMP для автооткрытия"
+
+#. settings-schema.json->temp-alert->tooltip
+msgid "Set to 0 to disable the automatic TMP preview."
+msgstr "0 отключает автооткрытие для TMP."
+
+#. settings-schema.json->sampling->description
+msgid "History and sources"
+msgstr "История и источники"
+
+#. settings-schema.json->interval->units
+#. settings-schema.json->history->units
+msgid "s"
+msgstr "с"
+
+#. settings-schema.json->interval->description
+msgid "Polling interval"
+msgstr "Интервал обновления"
+
+#. settings-schema.json->history->description
+msgid "History length"
+msgstr "Глубина истории"
+
+#. settings-schema.json->interfaces->description
+msgid "Network interfaces, separated by commas"
+msgstr "Сетевые интерфейсы через запятую"
+
+#. settings-schema.json->interfaces->tooltip
+msgid ""
+"Leave blank to include all physical interfaces. Enter a virtual interface by"
+" name to include it."
+msgstr ""
+"Пусто — все физические интерфейсы. Виртуальный интерфейс можно указать по "
+"имени."
+
+#. settings-schema.json->disks->description
+msgid "Disk names, separated by commas"
+msgstr "Имена дисков через запятую"
+
+#. settings-schema.json->disks->tooltip
+msgid ""
+"Leave blank to include all physical disks. Enter device names without /dev/ "
+"to select specific disks."
+msgstr ""
+"Пусто — все физические диски. Для ручного выбора указывайте имена устройств "
+"без /dev/."
