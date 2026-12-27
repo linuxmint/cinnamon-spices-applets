@@ -1,0 +1,7 @@
+{
+    "uuid": "conservation-mode@koorya",
+    "name": "Battery Conservation Mode",
+    "description": "One-click switch for Lenovo battery conservation mode (charge limit) with on/off indicator. Can be set up to work without a password.",
+    "version": "1.0.0",
+    "max-instances": 1
+}

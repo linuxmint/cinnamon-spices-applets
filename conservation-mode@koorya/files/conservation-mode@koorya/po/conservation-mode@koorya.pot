@@ -1,0 +1,182 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the conservation-mode@koorya package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: conservation-mode@koorya\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 09:28+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:214
+msgid "Set up switching without a password"
+msgstr ""
+
+#: applet.js:218
+msgid "Remove the rule (ask for a password again)"
+msgstr ""
+
+#: applet.js:274
+msgid ""
+"Conservation mode is not available\n"
+"Click for details"
+msgstr ""
+
+#: applet.js:285
+#, javascript-format
+msgid ""
+"Conservation mode: on\n"
+"Charge %d%% is above the %d%% limit, unplug the charger"
+msgstr ""
+
+#: applet.js:286
+#, javascript-format
+msgid ""
+"Conservation mode: on\n"
+"Charge %d%%, discharging to the %d%% limit"
+msgstr ""
+
+#: applet.js:290
+#, javascript-format
+msgid "Conservation mode: on, charge limit %d%%"
+msgstr ""
+
+#: applet.js:293
+msgid "Conservation mode: off, charging to 100%"
+msgstr ""
+
+#: applet.js:297
+msgid "Right-click to switch without a password"
+msgstr ""
+
+#: applet.js:328
+msgid "Could not switch battery conservation mode"
+msgstr ""
+
+#: applet.js:335
+msgid "Switch without a password?"
+msgstr ""
+
+#: applet.js:336
+msgid ""
+"Your user is not allowed to change battery conservation mode yet, so every "
+"switch would ask for the administrator password.\n"
+"\n"
+"You can install a small system rule (udev) once. After that the applet "
+"switches the mode with one click, without a password. The rule can be "
+"removed later from the applet settings or its right-click menu."
+msgstr ""
+
+#: applet.js:338
+msgid "Cancel"
+msgstr ""
+
+#: applet.js:339
+msgid "Just this time"
+msgstr ""
+
+#: applet.js:340
+msgid "Set up"
+msgstr ""
+
+#: applet.js:366
+msgid "Battery conservation mode"
+msgstr ""
+
+#: applet.js:367
+#, javascript-format
+msgid "The administrator action failed (exit code %d)."
+msgstr ""
+
+#: applet.js:384
+msgid "unknown model"
+msgstr ""
+
+#: applet.js:386
+#, javascript-format
+msgid "This computer (%s) does not provide Lenovo battery conservation mode."
+msgstr ""
+
+#: applet.js:388
+msgid ""
+"The applet works only on Lenovo laptops that use the ideapad_laptop kernel "
+"driver: IdeaPad, Yoga, Legion, ThinkBook, V-series and similar."
+msgstr ""
+
+#: applet.js:390
+msgid ""
+"The ideapad_laptop kernel driver is not loaded. Try loading it with:\n"
+"sudo modprobe ideapad_laptop"
+msgstr ""
+
+#: applet.js:392
+msgid ""
+"The ideapad_laptop driver is loaded, but this model does not offer the "
+"conservation_mode setting."
+msgstr ""
+
+#: applet.js:395
+msgid ""
+"This laptop limits charging through charge_control_end_threshold instead (as "
+"ThinkPads do). This applet does not control that setting."
+msgstr ""
+
+#: applet.js:397
+msgid "Battery conservation mode is not available"
+msgstr ""
+
+#: applet.js:398
+msgid "OK"
+msgstr ""
+
+#. metadata.json->name
+msgid "Battery Conservation Mode"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"One-click switch for Lenovo battery conservation mode (charge limit) with on/"
+"off indicator. Can be set up to work without a password."
+msgstr ""
+
+#. settings-schema.json->page-main->title
+msgid "Settings"
+msgstr ""
+
+#. settings-schema.json->section-password->title
+msgid "Switching without a password"
+msgstr ""
+
+#. settings-schema.json->section-limit->title
+msgid "Charge limit"
+msgstr ""
+
+#. settings-schema.json->limit-info->description
+msgid ""
+"When conservation mode is on but the battery is charged above this limit, "
+"the icon turns orange: unplug the charger and let the battery discharge.\n"
+"The limit depends on the model (about 60% or 80%): set the level at which "
+"your battery stops charging."
+msgstr ""
+
+#. settings-schema.json->charge-limit->description
+msgid "Charge limit of conservation mode"
+msgstr ""
+
+#. settings-schema.json->password-info->description
+msgid ""
+"By default only the administrator may change conservation mode, so every "
+"switch asks for a password.\n"
+"A small system rule (udev) installed once lets your user switch it with a "
+"single click, without a password.\n"
+"Both buttons ask for the administrator password once."
+msgstr ""

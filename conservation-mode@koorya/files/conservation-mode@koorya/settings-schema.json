@@ -1,0 +1,60 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "page-main"
+        ],
+        "page-main": {
+            "type": "page",
+            "title": "Settings",
+            "sections": [
+                "section-limit",
+                "section-password"
+            ]
+        },
+        "section-password": {
+            "type": "section",
+            "title": "Switching without a password",
+            "keys": [
+                "password-info",
+                "install-rule",
+                "remove-rule"
+            ]
+        },
+        "section-limit": {
+            "type": "section",
+            "title": "Charge limit",
+            "keys": [
+                "limit-info",
+                "charge-limit"
+            ]
+        }
+    },
+    "limit-info": {
+        "type": "label",
+        "description": "When conservation mode is on but the battery is charged above this limit, the icon turns orange: unplug the charger and let the battery discharge.\nThe limit depends on the model (about 60% or 80%): set the level at which your battery stops charging."
+    },
+    "charge-limit": {
+        "type": "spinbutton",
+        "default": 80,
+        "min": 40,
+        "max": 100,
+        "step": 1,
+        "units": "%",
+        "description": "Charge limit of conservation mode"
+    },
+    "password-info": {
+        "type": "label",
+        "description": "By default only the administrator may change conservation mode, so every switch asks for a password.\nA small system rule (udev) installed once lets your user switch it with a single click, without a password.\nBoth buttons ask for the administrator password once."
+    },
+    "install-rule": {
+        "type": "button",
+        "description": "Set up switching without a password",
+        "callback": "on_settings_install_rule"
+    },
+    "remove-rule": {
+        "type": "button",
+        "description": "Remove the rule (ask for a password again)",
+        "callback": "on_settings_remove_rule"
+    }
+}
