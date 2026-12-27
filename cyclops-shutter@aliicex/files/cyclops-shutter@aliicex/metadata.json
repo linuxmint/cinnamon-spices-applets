@@ -1,0 +1,6 @@
+{
+    "uuid": "cyclops-shutter@aliicex",
+    "name": "Cyclops Shutter",
+    "description": "Webcam Privacy Toggle - Enable or disable your webcam driver (uvcvideo) from the panel. Defaults to OFF on startup.",
+    "max-instances": 1
+}

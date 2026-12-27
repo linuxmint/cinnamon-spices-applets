@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#bebebe" d="M1.2 7.2C2.6 9.5 5.1 11 8 11s5.4-1.5 6.8-3.8l1.2.8C14.3 10.9 11.4 12.8 8 12.8S1.7 10.9 0 8l1.2-.8z"/>
+  <rect fill="#bebebe" x="7.3" y="12.2" width="1.4" height="2.3" rx="0.5"/>
+  <rect fill="#bebebe" x="3.5" y="11.2" width="1.4" height="2.1" rx="0.5" transform="rotate(22 4.2 11.2)"/>
+  <rect fill="#bebebe" x="11.1" y="11.2" width="1.4" height="2.1" rx="0.5" transform="rotate(-22 11.8 11.2)"/>
+  <path fill="#bebebe" d="M2.1 1.4L14.6 13.9l-1 1L1.1 2.4z"/>
+</svg>
