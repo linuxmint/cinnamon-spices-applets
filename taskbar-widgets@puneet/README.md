@@ -79,7 +79,7 @@ The figure updates while a Claude Code session is open. When the reading is olde
 
 ## Claude buddy
 
-An optional pixel critter in Claude's clay colour. It hammers away while a Claude Code session is working, holds up a "!" when one is waiting for your answer or a permission, blinks when idle and sleeps when no session is running. From 1 December to 6 January it wears a Santa hat and has a little Christmas tree beside it. To use it, set **Draw as** to "Claude buddy (animated)" on the Claude weekly limit widget: the critter takes the place of the ring, with the % beside it.
+An optional pixel critter in Claude's clay colour. It hammers away while a Claude Code session is working, holds up a "!" when one is waiting for your answer or a permission, blinks when idle and sleeps when no session is running. To use it, set **Draw as** to "Claude buddy (animated)" on the Claude weekly limit widget: the critter takes the place of the ring, with the % beside it.
 
 It learns what Claude Code is doing from a small hook script, `claude-activity.py`. The Connect button sets it up. By hand: add it to `~/.claude/settings.json` under `"hooks"` for each of these events: `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Notification`, `Stop`, `SessionStart` and `SessionEnd` (use `"matcher": "*"` for the two tool events):
 
