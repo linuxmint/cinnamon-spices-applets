@@ -95,6 +95,7 @@ Authors can modify their spice under the following conditions:
 - They need to respect the file structure and workflow defined here
 - They cannot introduce malicious code or code which would have a negative impact on the environment
 - They cannot direct users to install code or functionality from outside the Spices ecosystem (see "Spices must be self-contained" below)
+- They cannot interact with Cinnamon's lock screen (see "The lock screen is off limits" below)
 - They cannot ship pre-compiled blobs (besides icons and images), nor any code which is not open source, nor source code for binary compiled languages (other than something like GLSL).
 - Settings should be maintained with Cinnamon's xlet settings interface. No GSettings schemas, no directly editing Cinnamon's JSON files.
 
@@ -124,6 +125,19 @@ Some spices rely on software that is already packaged for the user's distributio
 ## Supporting the author
 
 None of this prevents authors from being supported for their work. You are welcome to include a donation or support link. That link must not interrupt the user — no nag screens, pop-ups, repeated prompts, or features held back behind it inside the spice itself.
+
+# The lock screen is off limits
+
+Cinnamon's lock screen handles authentication, input grabbing and session locking. Spices must not interact with it in any way. This includes, but is not limited to:
+
+- Importing Cinnamon's lock screen or authentication modules (`imports.ui.screensaver.*`, `imports.misc.authClient`).
+- Looking up, adding to, hiding or otherwise modifying the lock screen's actors, or drawing over or under them.
+- Calling the lock screen's own methods, or connecting to its signals.
+- Changing how the screen is locked, unlocked or woken.
+
+Asking Cinnamon to lock the screen, or finding out whether it is locked, is fine. Use `Main.screensaverController` for this: `lockScreen()`, the `locked` and `active` properties, and the `locked-changed` signal. On versions of Cinnamon before 6.8, use `imports.misc.screenSaver.ScreenSaverProxy()` instead.
+
+The lock screen's internals are not an API: their names and structure change without notice, and a spice that depends on them will break. Our automated checks look for some of these things, but they are not a complete list, and a submission that gets past them is still not acceptable.
 
 # Pull requests from authors and workflow
 

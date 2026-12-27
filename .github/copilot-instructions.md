@@ -52,6 +52,13 @@ as high severity.
   Flag unexpected network calls, especially to non-API endpoints.
 - Check for data exfiltration patterns: user data being sent to external services
   that are not part of the xlet's core functionality.
+- Check for any interaction with the lock screen: looking up its actors (by name,
+  style class, type or position on the stage), adding actors to, above or below
+  it, hiding or modifying its actors, calling its methods or connecting to its
+  signals, or importing `imports.ui.screensaver.*` or `imports.misc.authClient`.
+  The only acceptable uses are `Main.screensaverController` (`lockScreen()`,
+  `locked`, `active` and the `locked-changed` signal) and, for versions of
+  Cinnamon before 6.8, `imports.misc.screenSaver.ScreenSaverProxy()`.
 
 ### Forbidden Files (all xlet types)
 
