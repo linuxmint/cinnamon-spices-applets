@@ -1,0 +1,1354 @@
+# Simplified Chinese translation of Clinnamon. Written with Claude, not yet proofread by a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: clinnamon@fran\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 12:07+0100\n"
+"PO-Revision-Date: 2026-12-27 12:00+0100\n"
+"Last-Translator: Clinnamon author\n"
+"Language-Team: Simplified Chinese\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:292
+msgid "Claude is waiting for your answer"
+msgstr "Claude 正在等待您的回答"
+
+#: applet.js:292
+msgid "Claude could not answer"
+msgstr "Claude 未能回答"
+
+#: applet.js:292
+msgid "Claude has finished"
+msgstr "Claude 已完成"
+
+#: applet.js:298
+msgid "Go there"
+msgstr "前往"
+
+#: applet.js:361 applet.js:419
+msgid "waiting for your answer"
+msgstr "等待您的回答"
+
+#: applet.js:361 applet.js:419
+msgid "failed"
+msgstr "失败"
+
+#: applet.js:361 applet.js:419
+msgid "finished"
+msgstr "已完成"
+
+#: applet.js:361 applet.js:419
+msgid "working"
+msgstr "工作中"
+
+#: applet.js:373
+msgid "Claude Code session in a terminal"
+msgstr "终端中的 Claude Code 会话"
+
+#: applet.js:373
+#, javascript-format
+msgid ""
+"Bring its window to the front. If the window has tabs, it is the one named "
+"“%s”."
+msgstr "将其窗口置于最前。如果窗口有多个标签页，则是名为“%s”的那个。"
+
+#: applet.js:394
+msgid ""
+"Its window was not found: it may run in tmux, over SSH or in a closed "
+"terminal."
+msgstr "未找到其窗口：它可能运行在 tmux、SSH 或已关闭的终端中。"
+
+#: applet.js:432
+#, javascript-format
+msgid "and %s more"
+msgstr "还有 %s 个"
+
+#: applet.js:508 applet.js:522 window.js:169
+msgid "Clinnamon"
+msgstr "Clinnamon"
+
+#: applet.js:508
+msgid "loading…"
+msgstr "正在加载…"
+
+#: applet.js:517
+#, javascript-format
+msgid "resets in %s"
+msgstr "%s后重置"
+
+#: applet.js:520 usage.js:277
+msgid "Extra usage"
+msgstr "额外用量"
+
+#: applet.js:527 usage.js:288
+msgid "No usage limits reported for this account."
+msgstr "此账户没有报告用量限额。"
+
+#: applet.js:590
+#, javascript-format
+msgid ""
+"Claude Code credentials not found (%s). Install Claude Code and sign in with "
+"“claude”, then /login."
+msgstr ""
+"未找到 Claude Code 凭据 (%s)。请安装 Claude Code，运行“claude”，然后用 /"
+"login 登录。"
+
+#: applet.js:596
+#, javascript-format
+msgid "Unreadable credentials file (%s)."
+msgstr "无法读取凭据文件 (%s)。"
+
+#: applet.js:598
+msgid ""
+"No Claude subscription sign-in found. Claude Code may be using an API key: "
+"run “claude”, then /login and choose your Claude account."
+msgstr ""
+"未找到 Claude 订阅的登录信息。Claude Code 可能正在使用 API 密钥：请运"
+"行“claude”，然后输入 /login 并选择您的 Claude 账户。"
+
+#: applet.js:615
+msgid ""
+"Your Claude Code sign-in has expired. Run “claude” once to renew it — the "
+"applet will pick it up automatically."
+msgstr ""
+"您的 Claude Code 登录已过期。请运行一次“claude”以续期，小程序会自动识别。"
+
+#: applet.js:638
+msgid "Claude rejected the sign-in token. Run “claude” once to renew it."
+msgstr "Claude 拒绝了登录令牌。请运行一次“claude”以续期。"
+
+#: applet.js:640
+msgid "This account has no access to plan usage data (HTTP 403)."
+msgstr "此账户无权访问套餐用量数据 (HTTP 403)。"
+
+#: applet.js:644
+msgid "Rate limited by the server — will retry on the next cycle."
+msgstr "服务器限制了请求频率，将在下个周期重试。"
+
+#: applet.js:646
+#, javascript-format
+msgid "Server error (HTTP %s)."
+msgstr "服务器错误 (HTTP %s)。"
+
+#: applet.js:658
+msgid "Network error — check your connection."
+msgstr "网络错误，请检查您的连接。"
+
+#: applet.js:798
+msgid ""
+"Sign in to Claude Code with your Claude account: follow the prompts in your "
+"browser."
+msgstr "使用您的 Claude 账户登录 Claude Code：请按照浏览器中的提示操作。"
+
+#: applet.js:840 applet.js:879
+msgid "Current session"
+msgstr "当前会话"
+
+#: applet.js:840 applet.js:879
+msgid "Rolling 5-hour window"
+msgstr "5 小时滚动窗口"
+
+#: applet.js:841 applet.js:880
+msgid "Weekly"
+msgstr "每周"
+
+#: applet.js:841 applet.js:880
+msgid "All models"
+msgstr "所有模型"
+
+#: applet.js:842 applet.js:881 applet.js:882 applet.js:883
+#, javascript-format
+msgid "Weekly — %s"
+msgstr "每周 — %s"
+
+#: applet.js:842
+msgid "model"
+msgstr "模型"
+
+#: applet.js:842 applet.js:881 applet.js:882
+#, javascript-format
+msgid "Separate limit for %s"
+msgstr "%s 的单独限额"
+
+#: applet.js:883
+msgid "connected apps"
+msgstr "已连接的应用"
+
+#: applet.js:903
+msgid "enabled"
+msgstr "已启用"
+
+#: applet.js:930
+#, javascript-format
+msgid "%s: %s used"
+msgstr "%s：已使用 %s"
+
+#: applet.js:931
+#, javascript-format
+msgid "resets %s (in %s)"
+msgstr "%s 重置（%s后）"
+
+#: applet.js:932
+msgid "Claude: limit almost reached"
+msgstr "Claude：即将达到限额"
+
+#: applet.js:932
+msgid "Claude: high usage"
+msgstr "Claude：用量较高"
+
+#: applet.js:951
+msgid "About Clinnamon"
+msgstr "关于 Clinnamon"
+
+#: applet.js:970 window.js:64
+msgid ""
+"Update the usage percentages now (otherwise automatic every few minutes)"
+msgstr "立即更新用量百分比（否则每隔几分钟自动更新）"
+
+#: applet.js:972
+msgid "Open the usage page on claude.ai"
+msgstr "打开 claude.ai 上的用量页面"
+
+#: applet.js:975
+msgid "Detach into a floating window (the conversation moves into it)"
+msgstr "分离为浮动窗口（对话会移入其中）"
+
+#: applet.js:976
+msgid "Applet settings"
+msgstr "小程序设置"
+
+#: applet.js:985
+msgid "Usage"
+msgstr "用量"
+
+#: applet.js:985 chat.js:947 chat.js:983
+msgid "Chat"
+msgstr "聊天"
+
+#: applet.js:987
+msgid "Your plan's limits: session, week, breakdown"
+msgstr "您的套餐限额：会话、每周、明细"
+
+#: applet.js:987
+msgid "Chat with Claude Code on your plan"
+msgstr "使用您的套餐与 Claude Code 聊天"
+
+#: applet.js:1083 chat.js:848
+msgid "Choose the working folder"
+msgstr "选择工作文件夹"
+
+#: applet.js:1083
+msgid "Attach files"
+msgstr "添加附件"
+
+#: applet.js:1100
+msgid "Short answer"
+msgstr "简短回答"
+
+#: applet.js:1101
+msgid ""
+"Answer yes or no when the question allows it, otherwise in one sentence. No "
+"introduction and no explanation unless I ask for one."
+msgstr ""
+"如果问题可以用“是”或“否”回答，就这样回答，否则用一句话回答。除非我要求，否则"
+"不要开场白，也不要解释。"
+
+#: applet.js:1103
+msgid "Translator"
+msgstr "翻译"
+
+#: applet.js:1104
+msgid ""
+"Translate everything I send into English, or into French if it is already in "
+"English. Give only the translation."
+msgstr ""
+"把我发送的所有内容翻译成中文；如果已经是中文，则翻译成英文。只给出译文。"
+
+#: applet.js:1105
+msgid "Expert"
+msgstr "专家"
+
+#: applet.js:1106
+msgid ""
+"Answer as an expert: be precise and complete, and give the reliability of "
+"your answer as a percentage. Consider the alternatives and point out the "
+"blind spots: what my question, or your answer, may be missing."
+msgstr ""
+"以专家的身份回答：准确、完整，并用百分比说明回答的可靠程度。考虑其他方案，并"
+"指出盲点：我的问题或你的回答中可能遗漏的内容。"
+
+#: applet.js:1271 applet.js:1339
+msgid "Close"
+msgstr "关闭"
+
+#: applet.js:1299 usage.js:171
+msgid "Welcome to Clinnamon"
+msgstr "欢迎使用 Clinnamon"
+
+#: applet.js:1300
+msgid "Your Claude plan, right in the Cinnamon panel."
+msgstr "您的 Claude 套餐，就在 Cinnamon 面板中。"
+
+#: applet.js:1301
+#, javascript-format
+msgid "Version %s"
+msgstr "版本 %s"
+
+#: applet.js:1301
+#, javascript-format
+msgid "Created by %s"
+msgstr "作者：%s"
+
+#: applet.js:1307
+msgid "Usage at a glance"
+msgstr "用量一目了然"
+
+#: applet.js:1308
+msgid ""
+"Click the ring in the panel: limits, reset times and what uses your plan."
+msgstr "点击面板上的圆环：查看限额、重置时间以及套餐的消耗情况。"
+
+#: applet.js:1309 chat.js:1905
+msgid "Chat with Claude Code"
+msgstr "与 Claude Code 聊天"
+
+#: applet.js:1310
+msgid ""
+"Questions, images, files, past conversations. Replies count against your "
+"plan."
+msgstr "提问、图片、文件、历史对话。回复会计入您的套餐用量。"
+
+#: applet.js:1311
+msgid "Floating windows"
+msgstr "浮动窗口"
+
+#: applet.js:1312
+msgid ""
+"Detach the usage or chats, as many as you like, each with its own theme."
+msgstr "可分离用量或聊天窗口，数量不限，每个窗口都有自己的主题。"
+
+#: applet.js:1313
+msgid "No password, no key"
+msgstr "无需密码，无需密钥"
+
+#: applet.js:1314
+msgid "Uses the Claude Code sign-in of this computer. Only talks to Anthropic."
+msgstr "使用此电脑上的 Claude Code 登录，只与 Anthropic 通信。"
+
+#: applet.js:1326
+msgid ""
+"You need Claude Code, signed in with a Pro, Max, Team or Enterprise plan. "
+"The next screen helps you set it up."
+msgstr ""
+"您需要安装 Claude Code，并使用 Pro、Max、Team 或 Enterprise 套餐登录。下一个"
+"界面将帮助您完成设置。"
+
+#: applet.js:1327
+msgid "Claude Code is set up: you are ready to go."
+msgstr "Claude Code 已设置完毕，可以开始使用了。"
+
+#: applet.js:1329
+msgid "Source code and help"
+msgstr "源代码与帮助"
+
+#: applet.js:1329
+msgid "Opens the project's page on GitHub"
+msgstr "打开 GitHub 上的项目页面"
+
+#: applet.js:1330
+msgid "Report a problem"
+msgstr "报告问题"
+
+#: applet.js:1330
+msgid "Opens the list of reports on GitHub. The applet itself sends nothing."
+msgstr "打开 GitHub 上的问题列表。小程序本身不发送任何内容。"
+
+#: applet.js:1333
+msgid ""
+"Made with Claude: developed with its help, designed and tested by the author."
+msgstr "与 Claude 共同制作：在其协助下开发，由作者设计和测试。"
+
+#: applet.js:1334
+msgid "Free software under the MIT licence."
+msgstr "采用 MIT 许可证的自由软件。"
+
+#: applet.js:1335
+msgid ""
+"An independent project, not affiliated with or endorsed by Anthropic. "
+"“Claude” and “Claude Code” are Anthropic's trademarks."
+msgstr ""
+"独立项目，与 Anthropic 无关联，也未获其认可。“Claude”和“Claude Code”是 "
+"Anthropic 的商标。"
+
+#: applet.js:1339
+msgid "Get started"
+msgstr "开始使用"
+
+#: applet.js:1341
+msgid "Settings"
+msgstr "设置"
+
+#: applet.js:1341
+msgid "Panel display, alerts, theme, and what Claude Code may do in the chat"
+msgstr "面板显示、提醒、主题，以及聊天中允许 Claude Code 执行的操作"
+
+#: applet.js:1455
+#, javascript-format
+msgid "%s plan"
+msgstr "%s 套餐"
+
+#: chat.js:41 chat.js:506 chat.js:507
+msgid "Claude Code's default model for your plan"
+msgstr "Claude Code 在您的套餐中的默认模型"
+
+#: chat.js:42
+msgid "Fable: the most capable model"
+msgstr "Fable：能力最强的模型"
+
+#: chat.js:43
+msgid "Opus: very capable, for demanding tasks"
+msgstr "Opus：能力很强，适合高难度任务"
+
+#: chat.js:44
+msgid "Sonnet: fast and capable, good everyday choice"
+msgstr "Sonnet：快速且能力强，日常使用的好选择"
+
+#: chat.js:45
+msgid "Haiku: the fastest, uses the least of your limits"
+msgstr "Haiku：速度最快，消耗限额最少"
+
+#: chat.js:237
+msgid "Attach files (or paste an image with Ctrl+V)"
+msgstr "添加附件（或按 Ctrl+V 粘贴图片）"
+
+#: chat.js:238
+msgid "Conversation history: reopen or delete"
+msgstr "对话历史：重新打开或删除"
+
+#: chat.js:240
+msgid "Start a new conversation"
+msgstr "开始新对话"
+
+#: chat.js:258
+msgid "Choose the model for the next messages"
+msgstr "选择后续消息使用的模型"
+
+#: chat.js:332 chat.js:1323 chat.js:1428 window.js:364
+msgid "Ask Claude Code…"
+msgstr "向 Claude Code 提问…"
+
+#: chat.js:427 chat.js:516
+msgid "Default"
+msgstr "默认"
+
+#: chat.js:436
+#, javascript-format
+msgid "Other versions of %s"
+msgstr "%s 的其他版本"
+
+#: chat.js:459
+msgid "latest"
+msgstr "最新"
+
+#: chat.js:460
+#, javascript-format
+msgid "Always the newest %s (now %s)"
+msgstr "始终使用最新的 %s（当前为 %s）"
+
+#: chat.js:485
+msgid "no tools"
+msgstr "无工具"
+
+#: chat.js:485
+msgid "read-only"
+msgstr "只读"
+
+#: chat.js:485
+msgid "can edit files"
+msgstr "可编辑文件"
+
+#: chat.js:485
+msgid "full access"
+msgstr "完全访问"
+
+#: chat.js:487
+msgid "Home folder"
+msgstr "主文件夹"
+
+#: chat.js:492
+msgid ""
+"No tools: Claude only answers from the conversation. It cannot read your "
+"files or search the web."
+msgstr "无工具：Claude 仅根据对话内容回答，无法读取您的文件或搜索网页。"
+
+#: chat.js:493
+msgid ""
+"Read-only: Claude can read files and search the web, but cannot modify "
+"anything or run commands."
+msgstr "只读：Claude 可以读取文件和搜索网页，但不能修改任何内容或运行命令。"
+
+#: chat.js:494
+msgid ""
+"Can edit files: Claude can read, create and modify files, and search the "
+"web, without asking you first. It cannot run commands."
+msgstr ""
+"可编辑文件：Claude 可以读取、创建和修改文件以及搜索网页，无需事先询问您。它不"
+"能运行命令。"
+
+#: chat.js:495
+msgid ""
+"Full access: Claude can do everything, including running commands, without "
+"asking you first. Use with care."
+msgstr ""
+"完全访问：Claude 可以执行任何操作，包括运行命令，无需事先询问您。请谨慎使用。"
+
+#: chat.js:497
+#, javascript-format
+msgid "Working folder: %s (Claude Code works and looks for files there)."
+msgstr "工作文件夹：%s（Claude Code 在此工作并查找文件）。"
+
+#: chat.js:498
+msgid "Change the working folder (to resume its conversations)"
+msgstr "更改工作文件夹（以继续其中的对话）"
+
+#: chat.js:499
+msgid "Click to change it in the settings (it applies to all chats)."
+msgstr "点击可在设置中更改（适用于所有聊天）。"
+
+#: chat.js:502
+#, javascript-format
+msgid "Default: %s"
+msgstr "默认：%s"
+
+#: chat.js:502
+msgid "Default model"
+msgstr "默认模型"
+
+#: chat.js:504
+#, javascript-format
+msgid "Default model: %s"
+msgstr "默认模型：%s"
+
+#: chat.js:505
+msgid "Chosen in the applet settings, Chat page."
+msgstr "在小程序设置的“聊天”页面中选择。"
+
+#: chat.js:506
+msgid "Chosen in Claude Code's settings (the /model command)."
+msgstr "在 Claude Code 的设置中选择（/model 命令）。"
+
+#: chat.js:507
+msgid "Its name appears here after the first reply."
+msgstr "首次回复后，其名称会显示在这里。"
+
+#: chat.js:556 chat.js:652
+msgid "None"
+msgstr "无"
+
+#: chat.js:557
+#, javascript-format
+msgid "Prompt: %s"
+msgstr "提示词：%s"
+
+#: chat.js:561
+msgid "System prompt: instructions Claude follows for the whole conversation"
+msgstr "系统提示词：Claude 在整个对话中遵循的指令"
+
+#: chat.js:626
+msgid "Choose a system prompt"
+msgstr "选择系统提示词"
+
+#: chat.js:626 chat.js:678
+msgid "Instructions Claude follows in this conversation"
+msgstr "Claude 在此对话中遵循的指令"
+
+#: chat.js:626 chat.js:849 chat.js:1008
+msgid "Back to the chat"
+msgstr "返回聊天"
+
+#: chat.js:626 chat.js:849
+msgid "Close the list and return to the conversation"
+msgstr "关闭列表并返回对话"
+
+#: chat.js:628
+msgid "New prompt…"
+msgstr "新建提示词…"
+
+#: chat.js:630
+msgid "Write instructions and give them a name"
+msgstr "编写指令并为其命名"
+
+#: chat.js:645
+msgid "Click to use it from the next message"
+msgstr "点击后从下一条消息开始使用"
+
+#: chat.js:652
+msgid "Claude Code as it is"
+msgstr "Claude Code 原样"
+
+#: chat.js:655
+msgid "default"
+msgstr "默认"
+
+#: chat.js:665
+msgid "Used for new conversations: click to stop"
+msgstr "已用于新对话：点击可停用"
+
+#: chat.js:665
+msgid "Use it for every new conversation"
+msgstr "用于每个新对话"
+
+#: chat.js:667
+msgid "Edit this prompt"
+msgstr "编辑此提示词"
+
+#: chat.js:668
+msgid "Delete this prompt (click twice)"
+msgstr "删除此提示词（点击两次）"
+
+#: chat.js:670
+msgid ""
+"A few prompts are provided to start with. Edit them, delete them, or add as "
+"many of your own as you like."
+msgstr ""
+"已预置几个提示词供您开始使用。您可以编辑、删除它们，也可以随意添加自己的提示"
+"词。"
+
+#: chat.js:678
+msgid "Edit the system prompt"
+msgstr "编辑系统提示词"
+
+#: chat.js:678
+msgid "New system prompt"
+msgstr "新建系统提示词"
+
+#: chat.js:678
+msgid "Cancel"
+msgstr "取消"
+
+#: chat.js:678
+msgid "Return to the list without saving"
+msgstr "返回列表而不保存"
+
+#: chat.js:680
+msgid "Name, for example: Short answer"
+msgstr "名称，例如：简短回答"
+
+#: chat.js:687
+msgid "Instructions for Claude…"
+msgstr "给 Claude 的指令…"
+
+#: chat.js:706
+msgid "Save and use"
+msgstr "保存并使用"
+
+#: chat.js:708
+msgid "Save this prompt and use it in this conversation"
+msgstr "保存此提示词并在此对话中使用"
+
+#: chat.js:837
+#, javascript-format
+msgid ""
+"Working folder: %s. No conversation there yet: your next message starts one."
+msgstr "工作文件夹：%s。此处还没有对话：您的下一条消息将开始新对话。"
+
+#: chat.js:848
+msgid "Claude works there; each folder has its own conversations"
+msgstr "Claude 在此工作；每个文件夹都有自己的对话"
+
+#: chat.js:851
+msgid "Other folder…"
+msgstr "其他文件夹…"
+
+#: chat.js:853
+msgid "Choose any folder"
+msgstr "选择任意文件夹"
+
+#: chat.js:872
+msgid "Default folder (applet settings)"
+msgstr "默认文件夹（小程序设置）"
+
+#: chat.js:880
+msgid "1 conversation"
+msgstr "1 个对话"
+
+#: chat.js:880
+#, javascript-format
+msgid "%s conversations"
+msgstr "%s 个对话"
+
+#: chat.js:882
+msgid "Click to work in this folder and see its conversations"
+msgstr "点击以在此文件夹中工作并查看其对话"
+
+#: chat.js:894
+msgid ""
+"The “claude” command was not found. Install Claude Code to use the chat."
+msgstr "未找到“claude”命令。请安装 Claude Code 以使用聊天。"
+
+#: chat.js:926
+#, javascript-format
+msgid "Could not prepare the system prompt: %s"
+msgstr "无法准备系统提示词：%s"
+
+#: chat.js:943
+#, javascript-format
+msgid "Could not start Claude Code: %s"
+msgstr "无法启动 Claude Code：%s"
+
+#: chat.js:957
+msgid "Claude is thinking…"
+msgstr "Claude 正在思考…"
+
+#: chat.js:992
+msgid "Stopped."
+msgstr "已停止。"
+
+#: chat.js:993
+msgid "Claude Code exited without answering."
+msgstr "Claude Code 未作回答便已退出。"
+
+#: chat.js:1007
+msgid "Resume a conversation"
+msgstr "继续对话"
+
+#: chat.js:1007
+#, javascript-format
+msgid "Recent conversations in %s"
+msgstr "%s 中的最近对话"
+
+#: chat.js:1008
+msgid "Close the history and return to the conversation"
+msgstr "关闭历史并返回对话"
+
+#: chat.js:1017
+#, javascript-format
+msgid "No conversation yet in %s."
+msgstr "%s 中还没有对话。"
+
+#: chat.js:1029
+msgid "1 message"
+msgstr "1 条消息"
+
+#: chat.js:1029
+#, javascript-format
+msgid "%s messages"
+msgstr "%s 条消息"
+
+#: chat.js:1030
+#, javascript-format
+msgid "%s tokens"
+msgstr "%s 个 token"
+
+#: chat.js:1032
+msgid "current"
+msgstr "当前"
+
+#: chat.js:1039
+#, javascript-format
+msgid ""
+"Size: %s tokens. Claude rereads all of it with each new message, so a long "
+"conversation uses your limits faster."
+msgstr ""
+"大小：%s 个 token。每次发送新消息时，Claude 都会重新读取全部内容，因此对话越"
+"长，限额消耗越快。"
+
+#: chat.js:1040
+msgid "Click to reopen this conversation and continue it"
+msgstr "点击以重新打开并继续此对话"
+
+#: chat.js:1071
+msgid "Delete?"
+msgstr "删除？"
+
+#: chat.js:1084
+msgid "Delete this conversation (click twice; it goes to the trash)"
+msgstr "删除此对话（点击两次；将移至回收站）"
+
+#: chat.js:1088
+#, javascript-format
+msgid "Could not delete this conversation: %s"
+msgstr "无法删除此对话：%s"
+
+#: chat.js:1148
+msgid "Loading the conversation…"
+msgstr "正在加载对话…"
+
+#: chat.js:1164
+msgid "Conversation resumed: your next message continues it."
+msgstr "对话已恢复：您的下一条消息将继续此对话。"
+
+#: chat.js:1170
+#, javascript-format
+msgid "Could not read this conversation: %s"
+msgstr "无法读取此对话：%s"
+
+#: chat.js:1177
+#, javascript-format
+msgid "%s attachment(s)"
+msgstr "%s 个附件"
+
+#: chat.js:1197
+#, javascript-format
+msgid "%s earlier messages: scroll up or click to show %s more"
+msgstr "还有 %s 条更早的消息：向上滚动或点击可再显示 %s 条"
+
+#: chat.js:1257
+msgid "Could not read the image from the clipboard."
+msgstr "无法读取剪贴板中的图片。"
+
+#: chat.js:1300
+msgid "Click to open the image"
+msgstr "点击以打开图片"
+
+#: chat.js:1309 chat.js:1343
+msgid "Remove this attachment"
+msgstr "移除此附件"
+
+#: chat.js:1328 window.js:364
+msgid "Add a message, or send the attachments…"
+msgstr "添加消息，或直接发送附件…"
+
+#: chat.js:1340
+msgid "Sent as a path: Claude Code reads it with its tools."
+msgstr "以路径形式发送：Claude Code 会用其工具读取。"
+
+#: chat.js:1362
+#, javascript-format
+msgid "Could not attach %s: %s"
+msgstr "无法附加 %s：%s"
+
+#: chat.js:1384
+msgid "not a local file"
+msgstr "不是本地文件"
+
+#: chat.js:1476
+msgid "Working…"
+msgstr "正在处理…"
+
+#: chat.js:1488
+msgid "Claude Code reported an error."
+msgstr "Claude Code 报告了一个错误。"
+
+#: chat.js:1633 chat.js:1715 chat.js:1720 chat.js:1863 chat.js:1870
+msgid "Copy"
+msgstr "复制"
+
+#: chat.js:1635
+msgid "Copy the selection"
+msgstr "复制所选内容"
+
+#: chat.js:1641 chat.js:1719 chat.js:1869
+msgid "Copied"
+msgstr "已复制"
+
+#: chat.js:1714
+msgid "code"
+msgstr "代码"
+
+#: chat.js:1716
+msgid "Copy this code"
+msgstr "复制此代码"
+
+#: chat.js:1865
+msgid ""
+"Copy this reply to the clipboard (Markdown), or only the text you selected"
+msgstr "将此回复（Markdown）或仅将所选文本复制到剪贴板"
+
+#: chat.js:1907
+msgid ""
+"Replies use your Claude plan, like Claude Code in a terminal. Tools, model "
+"and working folder can be changed in the settings."
+msgstr ""
+"与终端中的 Claude Code 一样，回复会使用您的 Claude 套餐。工具、模型和工作文件"
+"夹可在设置中更改。"
+
+#: chat.js:1915
+msgid "Stop the reply"
+msgstr "停止回复"
+
+#: chat.js:1915
+msgid "Send (Enter)"
+msgstr "发送 (Enter)"
+
+#: usage.js:75
+msgid "Are you going too fast?"
+msgstr "用得太快了吗？"
+
+#: usage.js:87
+msgid "Time elapsed"
+msgstr "已过时间"
+
+#: usage.js:87
+msgid "Used"
+msgstr "已使用"
+
+#: usage.js:94
+msgid ""
+"If you make Claude work too much, the bar passes the mark: you may be "
+"blocked before the reset."
+msgstr "如果让 Claude 工作过多，进度条会超过标记：您可能在重置前就无法使用。"
+
+#: usage.js:110
+#, javascript-format
+msgid "All is well: at this pace, you will have about %s left at the reset."
+msgstr "一切正常：按此速度，重置时还会剩余约 %s。"
+
+#: usage.js:111
+#, javascript-format
+msgid "Too fast: at this pace, you will be blocked in about %s."
+msgstr "太快了：按此速度，约 %s后将无法使用。"
+
+#: usage.js:173
+msgid ""
+"This applet shows how much of your Claude plan you have used, and lets you "
+"chat with Claude Code. It uses Claude Code's sign-in, so Claude Code must be "
+"installed first."
+msgstr ""
+"此小程序显示您的 Claude 套餐已使用多少，并可让您与 Claude Code 聊天。它使用 "
+"Claude Code 的登录，因此必须先安装 Claude Code。"
+
+#: usage.js:174
+msgid ""
+"Claude Code is installed. Sign in with your Claude account: a terminal "
+"opens, then follow the prompts in your browser."
+msgstr ""
+"Claude Code 已安装。请使用您的 Claude 账户登录：终端打开后，按照浏览器中的提"
+"示操作。"
+
+#: usage.js:179
+msgid ""
+"Requires a Pro, Max, Team or Enterprise plan; the free plan does not include "
+"Claude Code."
+msgstr "需要 Pro、Max、Team 或 Enterprise 套餐；免费套餐不包含 Claude Code。"
+
+#: usage.js:185
+msgid "Sign in"
+msgstr "登录"
+
+#: usage.js:186
+msgid "Opens a terminal running “claude auth login”"
+msgstr "打开终端并运行“claude auth login”"
+
+#: usage.js:191
+msgid "The applet detects it automatically: no need to restart anything."
+msgstr "小程序会自动检测，无需重新启动。"
+
+#: usage.js:225
+msgid "Could not fetch usage"
+msgstr "无法获取用量"
+
+#: usage.js:229
+msgid "Showing the last known values."
+msgstr "正在显示最近一次获取的值。"
+
+#: usage.js:234
+msgid "Loading…"
+msgstr "正在加载…"
+
+#: usage.js:241
+#, javascript-format
+msgid "Limit reached: %s"
+msgstr "已达到限额：%s"
+
+#: usage.js:256
+msgid "Per-model limits"
+msgstr "各模型限额"
+
+#: usage.js:262
+msgid "This week's breakdown"
+msgstr "本周明细"
+
+#: usage.js:269
+#, javascript-format
+msgid "%s of the weekly limit"
+msgstr "每周限额的 %s"
+
+#: usage.js:294
+#, javascript-format
+msgid "Updated %s · every %s min"
+msgstr "更新于 %s · 每 %s 分钟"
+
+#: usage.js:295
+msgid "white mark = steady pace"
+msgstr "白色标记 = 匀速用量"
+
+#: usage.js:327
+#, javascript-format
+msgid "Resets %s · in %s"
+msgstr "%s 重置 · %s后"
+
+#: usage.js:330
+msgid "ahead of pace"
+msgstr "超出进度"
+
+#: usage.js:331
+msgid "on track"
+msgstr "进度正常"
+
+#: util.js:116
+msgid "now"
+msgstr "片刻"
+
+#: util.js:118
+#, javascript-format
+msgid "%s min"
+msgstr "%s 分钟"
+
+#: util.js:120
+#, javascript-format
+msgid "%s h %s"
+msgstr "%s 小时 %s 分"
+
+#: util.js:121
+#, javascript-format
+msgid "%s d %s h"
+msgstr "%s 天 %s 小时"
+
+#: util.js:141
+#, javascript-format
+msgid "today at %s"
+msgstr "今天 %s"
+
+#: util.js:142
+#, javascript-format
+msgid "tomorrow at %s"
+msgstr "明天 %s"
+
+#: util.js:146
+#, javascript-format
+msgid "%s at %s"
+msgstr "%s %s"
+
+#: util.js:174
+msgid "Press Enter to close this window."
+msgstr "按 Enter 键关闭此窗口。"
+
+#: util.js:336
+msgid "Window size: drag or scroll to enlarge"
+msgstr "窗口大小：拖动或滚动以放大"
+
+#: util.js:346
+msgid "Change the theme"
+msgstr "更改主题"
+
+#: util.js:353
+msgid "Theme"
+msgstr "主题"
+
+#: util.js:355
+msgid "More settings…"
+msgstr "更多设置…"
+
+#: util.js:356
+msgid "Open the applet settings"
+msgstr "打开小程序设置"
+
+#: util.js:375
+#, javascript-format
+msgid "Apply the %s theme"
+msgstr "应用“%s”主题"
+
+#: util.js:405
+msgid "Midnight"
+msgstr "午夜"
+
+#: util.js:405
+msgid "Ocean"
+msgstr "海洋"
+
+#: util.js:405
+msgid "Forest"
+msgstr "森林"
+
+#: util.js:405
+msgid "Violet"
+msgstr "紫罗兰"
+
+#: util.js:405
+msgid "Rose"
+msgstr "玫瑰"
+
+#: util.js:405
+msgid "Ember"
+msgstr "余烬"
+
+#: util.js:405
+msgid "Sunset"
+msgstr "日落"
+
+#: util.js:406
+msgid "Nord"
+msgstr "Nord"
+
+#: util.js:406
+msgid "Graphite"
+msgstr "石墨"
+
+#: util.js:406
+msgid "High contrast"
+msgstr "高对比度"
+
+#: util.js:406
+msgid "Light"
+msgstr "浅色"
+
+#: util.js:406
+msgid "Paper"
+msgstr "纸张"
+
+#: window.js:65
+msgid "Close this window"
+msgstr "关闭此窗口"
+
+#: window.js:169
+msgid "Claude Code chat"
+msgstr "Claude Code 聊天"
+
+#: window.js:343
+msgid "Drop to attach"
+msgstr "拖放以添加附件"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Your Claude plan usage at a glance (5-hour session, weekly and per-model "
+"limits) and a Claude Code chat, right in the panel. For Claude Code: uses "
+"its local sign-in."
+msgstr ""
+"Claude 套餐用量一目了然（5 小时会话、每周及各模型限额），还可与 Claude Code "
+"聊天，全部就在面板中。适用于 Claude Code：使用其本地登录。"
+
+#. settings-schema.json / metadata.json
+msgid "General"
+msgstr "常规"
+
+#. settings-schema.json / metadata.json
+msgid "Panel"
+msgstr "面板"
+
+#. settings-schema.json / metadata.json
+msgid "Alerts"
+msgstr "提醒"
+
+#. settings-schema.json / metadata.json
+msgid "Refresh and sign-in"
+msgstr "刷新与登录"
+
+#. settings-schema.json / metadata.json
+msgid "Activity"
+msgstr "活动"
+
+#. settings-schema.json / metadata.json
+msgid "When Claude Code works, waits, fails or finishes"
+msgstr "当 Claude Code 工作、等待、失败或完成时"
+
+#. settings-schema.json / metadata.json
+msgid "Colours"
+msgstr "颜色"
+
+#. settings-schema.json / metadata.json
+msgid "About"
+msgstr "关于"
+
+#. settings-schema.json / metadata.json
+msgid "Language"
+msgstr "语言"
+
+#. settings-schema.json / metadata.json
+msgid "Automatic (system language)"
+msgstr "自动（系统语言）"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Language of the panel, the popup and the windows. This settings window "
+"always follows the system language."
+msgstr "面板、弹出窗口和浮动窗口的语言。此设置窗口始终使用系统语言。"
+
+#. settings-schema.json / metadata.json
+msgid "Text shown in the panel"
+msgstr "面板中显示的文本"
+
+#. settings-schema.json / metadata.json
+msgid "Session (5 h) and weekly"
+msgstr "会话（5 小时）和每周"
+
+#. settings-schema.json / metadata.json
+msgid "Session (5 h) only"
+msgstr "仅会话（5 小时）"
+
+#. settings-schema.json / metadata.json
+msgid "Weekly only"
+msgstr "仅每周"
+
+#. settings-schema.json / metadata.json
+msgid "Highest limit"
+msgstr "用量最高的限额"
+
+#. settings-schema.json / metadata.json
+msgid "None (ring only)"
+msgstr "无（仅圆环）"
+
+#. settings-schema.json / metadata.json
+msgid "Show the ring (outer: session, inner: weekly)"
+msgstr "显示圆环（外圈：会话，内圈：每周）"
+
+#. settings-schema.json / metadata.json
+msgid "Show the time left before the reset"
+msgstr "显示距离重置的剩余时间"
+
+#. settings-schema.json / metadata.json
+msgid "Tell me with"
+msgstr "提醒方式"
+
+#. settings-schema.json / metadata.json
+msgid "Colours in the panel"
+msgstr "面板中的颜色"
+
+#. settings-schema.json / metadata.json
+msgid "System notifications"
+msgstr "系统通知"
+
+#. settings-schema.json / metadata.json
+msgid "Both"
+msgstr "两者"
+
+#. settings-schema.json / metadata.json
+msgid "Nothing"
+msgstr "无"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Covers the chats of the applet and every Claude Code session on this "
+"computer. A notification comes when Claude waits for your answer, fails or "
+"finishes, unless you are already looking at that conversation."
+msgstr ""
+"涵盖小程序的聊天以及此电脑上的所有 Claude Code 会话。当 Claude 等待您的回答、"
+"失败或完成时会发出通知，除非您正在查看该对话。"
+
+#. settings-schema.json / metadata.json
+msgid "Claude is working"
+msgstr "Claude 正在工作"
+
+#. settings-schema.json / metadata.json
+msgid "A chat of the applet has failed"
+msgstr "小程序的聊天失败"
+
+#. settings-schema.json / metadata.json
+msgid "Back to the original colours"
+msgstr "恢复原始颜色"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Click the applet to clear a finished or failed signal. Nothing is sent and "
+"nothing counts against your limits."
+msgstr ""
+"点击小程序可清除“已完成”或“失败”信号。不会发送任何内容，也不会消耗您的限额。"
+
+#. settings-schema.json / metadata.json
+msgid "Animate the background while Claude Code is working or waiting"
+msgstr "Claude Code 工作或等待时显示背景动画"
+
+#. settings-schema.json / metadata.json
+msgid "Notify when a threshold is crossed"
+msgstr "超过阈值时通知"
+
+#. settings-schema.json / metadata.json
+msgid "Warning threshold"
+msgstr "警告阈值"
+
+#. settings-schema.json / metadata.json
+msgid "Critical threshold"
+msgstr "严重阈值"
+
+#. settings-schema.json / metadata.json
+msgid "Refresh interval"
+msgstr "刷新间隔"
+
+#. settings-schema.json / metadata.json
+msgid "Ask Claude Code to renew an expired sign-in"
+msgstr "让 Claude Code 为过期的登录续期"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"When the token has expired, briefly starts Claude Code in the background (a "
+"local command: no message is sent, nothing counts against your limits) so it "
+"renews its sign-in. At most every 5 minutes. The applet never touches your "
+"refresh token itself."
+msgstr ""
+"令牌过期时，在后台短暂启动 Claude Code（本地命令：不发送任何消息，也不消耗您"
+"的限额），由它为登录续期。最多每 5 分钟一次。小程序本身绝不会触碰您的刷新令"
+"牌。"
+
+#. settings-schema.json / metadata.json
+msgid "Credentials file (leave empty for automatic)"
+msgstr "凭据文件（留空则自动）"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Empty: $CLAUDE_CONFIG_DIR/.credentials.json, otherwise ~/.claude/."
+"credentials.json. The token is read locally and only sent to api.anthropic."
+"com."
+msgstr ""
+"留空：$CLAUDE_CONFIG_DIR/.credentials.json，否则为 ~/.claude/.credentials."
+"json。令牌仅在本地读取，并且只发送到 api.anthropic.com。"
+
+#. settings-schema.json / metadata.json
+msgid "What Claude Code may do"
+msgstr "允许 Claude Code 执行的操作"
+
+#. settings-schema.json / metadata.json
+msgid "Nothing (conversation only)"
+msgstr "无（仅对话）"
+
+#. settings-schema.json / metadata.json
+msgid "Read files and search the web (recommended)"
+msgstr "读取文件和搜索网页（推荐）"
+
+#. settings-schema.json / metadata.json
+msgid "Also edit and create files"
+msgstr "还可编辑和创建文件"
+
+#. settings-schema.json / metadata.json
+msgid "Everything, including running commands (at your own risk)"
+msgstr "所有操作，包括运行命令（风险自负）"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"There is no confirmation dialog in the panel: the chosen permissions apply "
+"without asking."
+msgstr "面板中没有确认对话框：所选权限将直接生效，不再询问。"
+
+#. settings-schema.json / metadata.json
+msgid "Default model for new chats (empty = Claude Code default)"
+msgstr "新聊天的默认模型（留空 = Claude Code 默认）"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"For example: fable, opus, sonnet, haiku, or a full model name. Each chat can "
+"also pick its model from the selector."
+msgstr ""
+"例如：fable、opus、sonnet、haiku 或完整的模型名称。每个聊天也可以通过选择器选"
+"择自己的模型。"
+
+#. settings-schema.json / metadata.json
+msgid "Working folder (empty = home folder)"
+msgstr "工作文件夹（留空 = 主文件夹）"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Requires Claude Code (the “claude” command). Replies count against your "
+"Claude plan."
+msgstr "需要 Claude Code（“claude”命令）。回复会计入您的 Claude 套餐用量。"
+
+#. settings-schema.json / metadata.json
+msgid ""
+"Also available from the small round button at the bottom right of the popup "
+"and of each window."
+msgstr "也可通过弹出窗口和每个窗口右下角的小圆形按钮更改。"
+
+#. settings-schema.json / metadata.json
+msgid "Version, author and licence"
+msgstr "版本、作者和许可证"

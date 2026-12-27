@@ -1,0 +1,10 @@
+{
+    "uuid": "clinnamon@fran",
+    "name": "Clinnamon",
+    "description": "Your Claude plan usage at a glance (5-hour session, weekly and per-model limits) and a Claude Code chat, right in the panel. For Claude Code: uses its local sign-in.",
+    "version": "1.9.4",
+    "max-instances": 1,
+    "multiversion": false,
+    "website": "https://cinnamon-spices.linuxmint.com",
+    "contributors": "Francois Billard"
+}

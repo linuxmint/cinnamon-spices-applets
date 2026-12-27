@@ -1,0 +1,357 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "page-general",
+            "page-activity",
+            "page-chat",
+            "page-about"
+        ],
+        "page-general": {
+            "type": "page",
+            "title": "General",
+            "sections": [
+                "sec-panel",
+                "sec-alerts",
+                "sec-refresh"
+            ]
+        },
+        "sec-panel": {
+            "type": "section",
+            "title": "Panel",
+            "keys": [
+                "language",
+                "panel-mode",
+                "show-ring",
+                "show-reset",
+                "theme"
+            ]
+        },
+        "sec-alerts": {
+            "type": "section",
+            "title": "Alerts",
+            "keys": [
+                "notify",
+                "warn-level",
+                "crit-level"
+            ]
+        },
+        "sec-refresh": {
+            "type": "section",
+            "title": "Refresh and sign-in",
+            "keys": [
+                "refresh-minutes",
+                "auto-renew",
+                "credentials-path"
+            ]
+        },
+        "page-activity": {
+            "type": "page",
+            "title": "Activity",
+            "sections": [
+                "sec-signal",
+                "sec-colours"
+            ]
+        },
+        "sec-signal": {
+            "type": "section",
+            "title": "When Claude Code works, waits, fails or finishes",
+            "keys": [
+                "signal-mode",
+                "show-sweep",
+                "signal-help"
+            ]
+        },
+        "sec-colours": {
+            "type": "section",
+            "title": "Colours",
+            "keys": [
+                "colour-busy",
+                "colour-waiting",
+                "colour-error",
+                "colour-done",
+                "reset-colours"
+            ]
+        },
+        "page-chat": {
+            "type": "page",
+            "title": "Chat",
+            "sections": [
+                "sec-chat"
+            ]
+        },
+        "sec-chat": {
+            "type": "section",
+            "title": "Claude Code chat",
+            "keys": [
+                "chat-tools",
+                "chat-model",
+                "chat-directory",
+                "chat-help"
+            ]
+        },
+        "page-about": {
+            "type": "page",
+            "title": "About",
+            "sections": [
+                "sec-about"
+            ]
+        },
+        "sec-about": {
+            "type": "section",
+            "title": "Clinnamon",
+            "keys": [
+                "about-text",
+                "show-about",
+                "open-project",
+                "open-report",
+                "about-legal"
+            ]
+        }
+    },
+    "language": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Language",
+        "options": {
+            "Automatic (system language)": "auto",
+            "Deutsch": "de",
+            "English": "en",
+            "Español": "es",
+            "Français": "fr",
+            "Italiano": "it",
+            "Nederlands": "nl",
+            "Polski": "pl",
+            "Português (Brasil)": "pt",
+            "Русский": "ru",
+            "Türkçe": "tr",
+            "日本語": "ja",
+            "简体中文": "zh_CN",
+            "العربية": "ar"
+        },
+        "tooltip": "Language of the panel, the popup and the windows. This settings window always follows the system language."
+    },
+    "panel-mode": {
+        "type": "combobox",
+        "default": "both",
+        "description": "Text shown in the panel",
+        "options": {
+            "Session (5 h) and weekly": "both",
+            "Session (5 h) only": "session",
+            "Weekly only": "weekly",
+            "Highest limit": "max",
+            "None (ring only)": "none"
+        }
+    },
+    "show-ring": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the ring (outer: session, inner: weekly)"
+    },
+    "show-reset": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the time left before the reset"
+    },
+    "signal-mode": {
+        "type": "combobox",
+        "default": "colours",
+        "description": "Tell me with",
+        "options": {
+            "Colours in the panel": "colours",
+            "System notifications": "notify",
+            "Both": "both",
+            "Nothing": "none"
+        },
+        "tooltip": "Covers the chats of the applet and every Claude Code session on this computer. A notification comes when Claude waits for your answer, fails or finishes, unless you are already looking at that conversation."
+    },
+    "colour-busy": {
+        "type": "colorchooser",
+        "default": "#1f5fbf",
+        "dependency": "signal-mode!=none",
+        "description": "Claude is working"
+    },
+    "colour-waiting": {
+        "type": "colorchooser",
+        "default": "#b85c00",
+        "dependency": "signal-mode!=none",
+        "description": "Claude is waiting for your answer"
+    },
+    "colour-error": {
+        "type": "colorchooser",
+        "default": "#b3261e",
+        "dependency": "signal-mode!=none",
+        "description": "A chat of the applet has failed"
+    },
+    "colour-done": {
+        "type": "colorchooser",
+        "default": "#1e7d46",
+        "dependency": "signal-mode!=none",
+        "description": "Claude has finished"
+    },
+    "reset-colours": {
+        "type": "button",
+        "description": "Back to the original colours",
+        "callback": "resetColours",
+        "dependency": "signal-mode!=none"
+    },
+    "signal-help": {
+        "type": "label",
+        "description": "Click the applet to clear a finished or failed signal. Nothing is sent and nothing counts against your limits."
+    },
+    "show-sweep": {
+        "type": "switch",
+        "default": true,
+        "dependency": "signal-mode!=none",
+        "description": "Animate the background while Claude Code is working or waiting"
+    },
+    "notify": {
+        "type": "switch",
+        "default": true,
+        "description": "Notify when a threshold is crossed"
+    },
+    "warn-level": {
+        "type": "spinbutton",
+        "default": 75,
+        "min": 10,
+        "max": 99,
+        "step": 5,
+        "units": "%",
+        "description": "Warning threshold"
+    },
+    "crit-level": {
+        "type": "spinbutton",
+        "default": 90,
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "units": "%",
+        "description": "Critical threshold"
+    },
+    "refresh-minutes": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "units": "min",
+        "description": "Refresh interval"
+    },
+    "auto-renew": {
+        "type": "switch",
+        "default": true,
+        "description": "Ask Claude Code to renew an expired sign-in",
+        "tooltip": "When the token has expired, briefly starts Claude Code in the background (a local command: no message is sent, nothing counts against your limits) so it renews its sign-in. At most every 5 minutes. The applet never touches your refresh token itself."
+    },
+    "credentials-path": {
+        "type": "entry",
+        "default": "",
+        "description": "Credentials file (leave empty for automatic)",
+        "tooltip": "Empty: $CLAUDE_CONFIG_DIR/.credentials.json, otherwise ~/.claude/.credentials.json. The token is read locally and only sent to api.anthropic.com."
+    },
+    "chat-tools": {
+        "type": "combobox",
+        "default": "read",
+        "description": "What Claude Code may do",
+        "options": {
+            "Nothing (conversation only)": "none",
+            "Read files and search the web (recommended)": "read",
+            "Also edit and create files": "edit",
+            "Everything, including running commands (at your own risk)": "all"
+        },
+        "tooltip": "There is no confirmation dialog in the panel: the chosen permissions apply without asking."
+    },
+    "chat-model": {
+        "type": "entry",
+        "default": "",
+        "description": "Default model for new chats (empty = Claude Code default)",
+        "tooltip": "For example: fable, opus, sonnet, haiku, or a full model name. Each chat can also pick its model from the selector."
+    },
+    "chat-directory": {
+        "type": "filechooser",
+        "select-dir": true,
+        "default": "",
+        "description": "Working folder (empty = home folder)"
+    },
+    "chat-help": {
+        "type": "label",
+        "description": "Requires Claude Code (the “claude” command). Replies count against your Claude plan."
+    },
+    "tab": {
+        "type": "generic",
+        "default": "usage"
+    },
+    "theme": {
+        "type": "combobox",
+        "default": "midnight",
+        "description": "Theme",
+        "options": {
+            "Midnight": "midnight",
+            "Ocean": "ocean",
+            "Forest": "forest",
+            "Violet": "violet",
+            "Rose": "rose",
+            "Ember": "ember",
+            "Sunset": "sunset",
+            "Nord": "nord",
+            "Graphite": "graphite",
+            "High contrast": "contrast",
+            "Light": "light",
+            "Paper": "paper"
+        },
+        "tooltip": "Also available from the small round button at the bottom right of the popup and of each window."
+    },
+    "popup-size": {
+        "type": "generic",
+        "default": 0
+    },
+    "intro-seen": {
+        "type": "generic",
+        "default": false
+    },
+    "windows": {
+        "type": "generic",
+        "default": []
+    },
+    "prompts": {
+        "type": "generic",
+        "default": []
+    },
+    "default-prompt": {
+        "type": "generic",
+        "default": ""
+    },
+    "seen-models": {
+        "type": "generic",
+        "default": {}
+    },
+    "prompts-seeded": {
+        "type": "generic",
+        "default": false
+    },
+    "about-text": {
+        "type": "label",
+        "description": "Made with Claude: developed with its help, designed and tested by the author."
+    },
+    "show-about": {
+        "type": "button",
+        "description": "Version, author and licence",
+        "callback": "showAbout"
+    },
+    "open-project": {
+        "type": "button",
+        "description": "Source code and help",
+        "callback": "openProject",
+        "tooltip": "Opens the project's page on GitHub"
+    },
+    "open-report": {
+        "type": "button",
+        "description": "Report a problem",
+        "callback": "openReport",
+        "tooltip": "Opens the list of reports on GitHub. The applet itself sends nothing."
+    },
+    "about-legal": {
+        "type": "label",
+        "description": "An independent project, not affiliated with or endorsed by Anthropic. “Claude” and “Claude Code” are Anthropic's trademarks."
+    }
+}
