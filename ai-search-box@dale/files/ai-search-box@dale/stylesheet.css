@@ -1,0 +1,195 @@
+/* AI Search Box — neutral, theme-aware popup styles.
+ * The search entry colors are applied inline from settings so the old
+ * search-box@mtwebster look is preserved by default. */
+
+.ai-search-area {
+    padding: 2px 10px 8px 10px;
+    spacing: 6px;
+}
+
+.ai-search-box {
+    spacing: 6px;
+}
+
+.ai-search-entry {
+    font-size: 11pt;
+    padding: 7px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(128, 128, 128, 0.45);
+    min-height: 20px;
+}
+
+.ai-search-entry:focus {
+    border-color: rgba(128, 128, 128, 0.9);
+}
+
+.ai-search-entry StLabel.hint-text {
+    color: rgba(128, 128, 128, 0.95);
+}
+
+.ai-search-entry-icon {
+    icon-size: 16px;
+}
+
+.ai-search-button {
+    padding: 7px 9px;
+    border-radius: 6px;
+    background-color: rgba(128, 128, 128, 0.24);
+}
+
+.ai-search-button:hover {
+    background-color: rgba(128, 128, 128, 0.42);
+}
+
+.ai-search-scroll {
+    background-color: transparent;
+}
+
+.ai-search-results {
+    padding: 0;
+}
+
+.ai-search-rows {
+    spacing: 1px;
+}
+
+/* Rows ------------------------------------------------------------------- */
+
+.ai-search-row {
+    padding: 6px 9px;
+    border-radius: 6px;
+    background-color: transparent;
+}
+
+.ai-search-row:hover {
+    background-color: rgba(128, 128, 128, 0.16);
+}
+
+.ai-search-row-selected,
+.ai-search-row-selected:hover {
+    background-color: rgba(128, 128, 128, 0.34);
+}
+
+.ai-search-row-disabled {
+    background-color: transparent;
+}
+
+.ai-search-row-inner {
+    spacing: 10px;
+}
+
+.ai-search-row-icon {
+    icon-size: 24px;
+}
+
+.ai-search-row-text {
+    spacing: 1px;
+}
+
+.ai-search-row-title {
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.ai-search-row-subtitle {
+    font-size: 0.86em;
+}
+
+.ai-search-row-badge {
+    font-size: 0.76em;
+    padding: 2px 7px;
+    border-radius: 9px;
+    background-color: rgba(128, 128, 128, 0.24);
+}
+
+/* Idle help -------------------------------------------------------------- */
+
+.ai-search-help-title {
+    font-size: 1.05em;
+    font-weight: bold;
+    padding: 7px 10px 3px 10px;
+}
+
+.ai-search-help-line {
+    font-size: 0.92em;
+    padding: 2px 10px;
+}
+
+/* Answer pane ------------------------------------------------------------ */
+
+.ai-answer-container {
+    spacing: 8px;
+    padding: 8px 11px 10px 11px;
+}
+
+.ai-answer-status-box {
+    spacing: 6px;
+}
+
+.ai-search-status {
+    font-size: 0.92em;
+}
+
+.ai-search-answer {
+    font-size: 1.05em;
+}
+
+.ai-answer-actions {
+    spacing: 7px;
+    padding-top: 3px;
+}
+
+.ai-search-action-button {
+    padding: 4px 9px;
+    border-radius: 5px;
+    background-color: rgba(128, 128, 128, 0.22);
+}
+
+.ai-search-action-button:hover {
+    background-color: rgba(128, 128, 128, 0.4);
+}
+
+.ai-search-action-inner {
+    spacing: 4px;
+}
+
+.ai-search-action-label {
+    font-size: 0.86em;
+}
+
+.ai-sources-header {
+    font-size: 0.9em;
+    font-weight: bold;
+    padding-top: 5px;
+}
+
+.ai-sources-box {
+    spacing: 2px;
+}
+
+.ai-source-row {
+    padding: 5px 7px;
+    border-radius: 5px;
+    background-color: transparent;
+}
+
+.ai-source-row:hover {
+    background-color: rgba(128, 128, 128, 0.2);
+}
+
+.ai-source-inner {
+    spacing: 8px;
+}
+
+.ai-source-index {
+    font-weight: bold;
+}
+
+.ai-source-title {
+    font-size: 0.92em;
+    font-weight: bold;
+}
+
+.ai-source-url {
+    font-size: 0.8em;
+}

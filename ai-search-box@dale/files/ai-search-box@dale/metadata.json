@@ -1,0 +1,8 @@
+{
+    "uuid": "ai-search-box@dale",
+    "name": "AI Search Box",
+    "description": "Search apps and files, ask local Ollama models, and search the web with AI summaries",
+    "version": "1.0.0",
+    "max-instances": -1,
+    "author": "dalemrn"
+}

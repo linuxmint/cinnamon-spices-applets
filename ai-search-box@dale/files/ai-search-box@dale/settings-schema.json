@@ -1,0 +1,270 @@
+{
+    "layoutAI": {
+        "type": "layout",
+        "pages": [
+            "page-ai",
+            "page-search",
+            "page-web",
+            "page-appearance"
+        ],
+        "page-ai": {
+            "type": "page",
+            "title": "Ollama",
+            "sections": [
+                "section-ollama",
+                "section-prompt"
+            ]
+        },
+        "page-search": {
+            "type": "page",
+            "title": "Local Search",
+            "sections": [
+                "section-search",
+                "section-files",
+                "section-keys"
+            ]
+        },
+        "page-web": {
+            "type": "page",
+            "title": "Web",
+            "sections": [
+                "section-web"
+            ]
+        },
+        "page-appearance": {
+            "type": "page",
+            "title": "Appearance",
+            "sections": [
+                "section-colors",
+                "section-size",
+                "section-keybinding"
+            ]
+        },
+        "section-ollama": {
+            "type": "section",
+            "title": "Ollama connection",
+            "keys": [
+                "ollama-url",
+                "model",
+                "temperature",
+                "context-size",
+                "enable-tools"
+            ]
+        },
+        "section-prompt": {
+            "type": "section",
+            "title": "System prompt",
+            "keys": [
+                "system-prompt"
+            ]
+        },
+        "section-search": {
+            "type": "section",
+            "title": "Apps and files",
+            "keys": [
+                "search-roots",
+                "excluded-dirs",
+                "search-content",
+                "max-results",
+                "reset-after-action"
+            ]
+        },
+        "section-files": {
+            "type": "section",
+            "title": "Help",
+            "keys": [
+                "search-help"
+            ]
+        },
+        "section-keys": {
+            "type": "section",
+            "title": "Prefixes",
+            "keys": [
+                "prefixes-help"
+            ]
+        },
+        "section-web": {
+            "type": "section",
+            "title": "Web search and summaries",
+            "keys": [
+                "browser-search-url",
+                "max-web-results",
+                "web-summary-pages"
+            ]
+        },
+        "section-colors": {
+            "type": "section",
+            "title": "Search box colors",
+            "keys": [
+                "background-color",
+                "text-color"
+            ]
+        },
+        "section-size": {
+            "type": "section",
+            "title": "Popup and icon",
+            "keys": [
+                "popup-width",
+                "popup-max-height",
+                "use-themed-icon"
+            ]
+        },
+        "section-keybinding": {
+            "type": "section",
+            "title": "Keyboard shortcut",
+            "keys": [
+                "keybinding"
+            ]
+        }
+    },
+    "ollama-url": {
+        "type": "entry",
+        "default": "http://127.0.0.1:11434",
+        "description": "Ollama URL",
+        "tooltip": "Address of the local Ollama server"
+    },
+    "model": {
+        "type": "entry",
+        "default": "llama3.2:latest",
+        "description": "Model",
+        "tooltip": "Ollama model used for questions and web summaries. You can also switch models from the applet's right-click menu."
+    },
+    "temperature": {
+        "type": "spinbutton",
+        "default": 0.4,
+        "min": 0.0,
+        "max": 2.0,
+        "step": 0.05,
+        "digits": 2,
+        "description": "Temperature",
+        "tooltip": "Lower values give more focused answers; higher values are more creative"
+    },
+    "context-size": {
+        "type": "spinbutton",
+        "default": 8192,
+        "min": 2048,
+        "max": 32768,
+        "step": 1024,
+        "description": "Context size (tokens)",
+        "tooltip": "Context window passed to Ollama. Larger values use more memory."
+    },
+    "enable-tools": {
+        "type": "switch",
+        "default": true,
+        "description": "Let the model search files and apps",
+        "tooltip": "Read-only tools: search file names, search file contents, read text files, and list apps. The model can never open, edit, or delete anything."
+    },
+    "system-prompt": {
+        "type": "textview",
+        "default": "You are a helpful, concise desktop assistant built into the user's Cinnamon panel. Answer in the user's language. When the question concerns the user's computer, files, folders, installed apps, or local documents, use the provided read-only tools to find facts instead of guessing. Only call the tools listed above; never invent a tool name (such as eval) and never output JSON function calls as your answer. If no tool is needed (for example, for arithmetic or general knowledge), answer directly without calling a tool. Tools never modify or open anything. Do not claim you searched unless you actually used a tool. Be brief unless detail is needed.",
+        "description": "System prompt",
+        "tooltip": "Instructions sent to Ollama with every question",
+        "height": 140
+    },
+    "search-roots": {
+        "type": "entry",
+        "default": "",
+        "description": "Folders to search",
+        "tooltip": "Comma-separated folders. Leave empty to search your home folder only. Example: /home/you/Documents, /mnt/backup"
+    },
+    "excluded-dirs": {
+        "type": "entry",
+        "default": ".cache,.git,node_modules,.local/share/Trash,.local/share/flatpak,.var,venv,.venv,__pycache__,.Trash-1000,$RECYCLE.BIN,.dtrash,System Volume Information",
+        "description": "Excluded folders",
+        "tooltip": "Comma-separated folder names or relative paths skipped during file and content searches"
+    },
+    "search-content": {
+        "type": "switch",
+        "default": true,
+        "description": "Search inside text files",
+        "tooltip": "Also search file contents with grep after the file-name results. Slower than name search and limited to a few seconds."
+    },
+    "max-results": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 3,
+        "max": 30,
+        "step": 1,
+        "description": "Maximum local results",
+        "tooltip": "Maximum number of app and file results shown"
+    },
+    "reset-after-action": {
+        "type": "switch",
+        "default": true,
+        "description": "Clear the query after opening a result",
+        "tooltip": "Reset the search box after launching an app, opening a file, or opening a web result"
+    },
+    "search-help": {
+        "type": "label",
+        "description": "Type plain text to search apps and files.\nIf nothing local matches, Enter asks Ollama.\nShift+Enter opens a Google search in your browser.\nFiles are found with plocate; content search is limited to a few seconds."
+    },
+    "prefixes-help": {
+        "type": "label",
+        "description": "> apps only        / files only\n! DuckDuckGo results in the popup\n? ask Ollama        @ web results + AI summary\n\nUp/Down select · Enter open · Shift+Enter Google · Esc cancel or close"
+    },
+    "browser-search-url": {
+        "type": "entry",
+        "default": "https://www.google.com/search?q=",
+        "description": "Browser search URL",
+        "tooltip": "Opened in your browser with Shift+Enter or the browser action row. The query is appended URL-encoded."
+    },
+    "max-web-results": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 3,
+        "max": 15,
+        "step": 1,
+        "description": "Web results to request",
+        "tooltip": "Number of DuckDuckGo results shown for ! queries"
+    },
+    "web-summary-pages": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "description": "Pages to read for summaries",
+        "tooltip": "Top DuckDuckGo results fetched and summarized for @ queries"
+    },
+    "background-color": {
+        "type": "colorchooser",
+        "default": "rgb(222,221,218)",
+        "description": "Search box background",
+        "tooltip": "Background color of the search entry"
+    },
+    "text-color": {
+        "type": "colorchooser",
+        "default": "rgb(36,31,49)",
+        "description": "Search box text",
+        "tooltip": "Text color of the search entry"
+    },
+    "popup-width": {
+        "type": "spinbutton",
+        "default": 560,
+        "min": 360,
+        "max": 900,
+        "step": 10,
+        "description": "Popup width (px)",
+        "tooltip": "Width of the search popup"
+    },
+    "popup-max-height": {
+        "type": "spinbutton",
+        "default": 400,
+        "min": 240,
+        "max": 700,
+        "step": 10,
+        "description": "Maximum results height (px)",
+        "tooltip": "Maximum height of the results and answer area"
+    },
+    "use-themed-icon": {
+        "type": "switch",
+        "default": false,
+        "description": "Use theme-colored icon",
+        "tooltip": "Off: white sparkle-search icon for dark panels. On: Cinnamon's symbolic search icon, which follows the panel theme."
+    },
+    "keybinding": {
+        "type": "keybinding",
+        "default": "<Primary><Alt>space",
+        "description": "Keyboard shortcut to open AI Search"
+    }
+}

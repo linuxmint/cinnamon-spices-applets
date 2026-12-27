@@ -1,0 +1,1512 @@
+#!/usr/bin/env python3
+"""
+Helper process for the AI Search Box Cinnamon applet.
+
+Reads one JSON request from stdin and writes newline-delimited JSON events to
+stdout.  It is intentionally stateless: the applet spawns it per request and
+kills it to cancel long-running work (streaming answers, web searches).
+"""
+
+import ast
+import base64
+import collections
+import configparser
+import json
+import math
+import operator
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.parse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+DEFAULT_OLLAMA = "http://127.0.0.1:11434"
+DEFAULT_EXCLUDES = [
+    ".cache", ".git", "node_modules", ".local/share/Trash", ".local/share/flatpak",
+    ".var", "venv", ".venv", "__pycache__", ".Trash-1000", "$RECYCLE.BIN",
+    ".dtrash", "System Volume Information",
+]
+DEFAULT_SYSTEM_PROMPT = (
+    "You are a helpful, concise desktop assistant built into the user's Cinnamon panel. "
+    "Answer in the user's language. When the question concerns the user's computer, files, "
+    "folders, installed apps, or local documents, use the provided read-only tools to find "
+    "facts instead of guessing. Only call the tools listed above; never invent a tool name "
+    "(such as eval) and never output JSON function calls as your answer. If no tool is "
+    "needed (for example, for arithmetic or general knowledge), answer directly without "
+    "calling a tool. Tools never modify or open anything. Do not claim you searched unless "
+    "you actually used a tool. Be brief unless detail is needed."
+)
+WEB_SUMMARY_SYSTEM = (
+    "You are a helpful assistant. Answer the user's question using ONLY the web search "
+    "results and page excerpts provided below; do not use outside knowledge. Cite the "
+    "sources inline with bracketed numbers matching the numbered sources, for example "
+    "[1] or [2], after every factual sentence. Never invent facts or URLs. If the "
+    "excerpts do not contain enough information to answer, reply exactly: 'The sources "
+    "do not answer this question.' Be concise."
+)
+UA = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/126.0.0.0 Safari/537.36"
+)
+
+
+class HelperError(Exception):
+    def __init__(self, message, fallback=None):
+        super().__init__(message)
+        self.fallback = fallback
+
+
+def emit(obj):
+    try:
+        sys.stdout.write(json.dumps(obj, ensure_ascii=True) + "\n")
+        sys.stdout.flush()
+    except (BrokenPipeError, OSError):
+        # The applet cancelled the request and closed the pipe.
+        raise SystemExit(0)
+
+
+def clean_text(text):
+    return re.sub(r"\s+", " ", text or "").strip()
+
+
+def home_dir():
+    return os.path.expanduser("~")
+
+
+# ---------------------------------------------------------------------------
+# Paths and configuration
+# ---------------------------------------------------------------------------
+
+def parse_list(value):
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [x.strip() for x in re.split(r"[,\n]", value) if x.strip()]
+    return [str(x).strip() for x in value if str(x).strip()]
+
+
+def parse_roots(payload):
+    raw = parse_list(payload.get("roots"))
+    if not raw:
+        raw = [home_dir()]
+    roots = []
+    for item in raw:
+        item = os.path.expandvars(os.path.expanduser(item))
+        if not os.path.isabs(item):
+            item = os.path.join(home_dir(), item)
+        item = os.path.abspath(item)
+        if item not in roots and os.path.isdir(item):
+            roots.append(item)
+    if not roots:
+        roots = [home_dir()]
+    return roots
+
+
+def parse_excludes(payload):
+    raw = parse_list(payload.get("excludes"))
+    if not raw:
+        raw = list(DEFAULT_EXCLUDES)
+    return raw
+
+
+def is_under_roots(path, roots):
+    for root in roots:
+        if path == root:
+            return True
+        prefix = root if root.endswith(os.sep) else root + os.sep
+        if path.startswith(prefix):
+            return True
+    return False
+
+
+def is_excluded(path, roots, excludes):
+    parts = [p for p in path.split(os.sep) if p]
+    for ex in excludes:
+        ex = ex.strip().strip("/")
+        if not ex:
+            continue
+        if "/" in ex:
+            for root in roots:
+                full = os.path.join(root, ex)
+                if path == full or path.startswith(full + os.sep):
+                    return True
+            # Also match the tail anywhere below a root
+            tail = os.sep + ex + os.sep
+            if tail in path + os.sep:
+                return True
+        else:
+            if ex in parts:
+                return True
+    return False
+
+
+def shorten_home(path):
+    home = home_dir()
+    if path == home:
+        return "~"
+    if path.startswith(home + os.sep):
+        return "~" + path[len(home):]
+    return path
+
+
+# ---------------------------------------------------------------------------
+# Calculator
+# ---------------------------------------------------------------------------
+
+_CALC_FUNCS = {
+    "sqrt": math.sqrt, "sin": math.sin, "cos": math.cos, "tan": math.tan,
+    "asin": math.asin, "acos": math.acos, "atan": math.atan,
+    "log": math.log10, "ln": math.log, "abs": abs, "round": round,
+    "floor": math.floor, "ceil": math.ceil, "min": min, "max": max,
+}
+_CALC_CONSTS = {"pi": math.pi, "e": math.e}
+
+_CALC_BINOPS = {
+    ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+    ast.Div: operator.truediv, ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod, ast.Pow: operator.pow,
+}
+_CALC_UNARY = {ast.UAdd: operator.pos, ast.USub: operator.neg}
+
+
+def _eval_node(node):
+    if isinstance(node, ast.Expression):
+        return _eval_node(node.body)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return node.value
+    if isinstance(node, ast.BinOp) and type(node.op) in _CALC_BINOPS:
+        left = _eval_node(node.left)
+        right = _eval_node(node.right)
+        if isinstance(node.op, ast.Pow) and abs(right) > 1000:
+            raise ValueError("exponent too large")
+        result = _CALC_BINOPS[type(node.op)](left, right)
+        if isinstance(result, complex) or abs(result) > 1e100:
+            raise ValueError("result too large")
+        return result
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _CALC_UNARY:
+        return _CALC_UNARY[type(node.op)](_eval_node(node.operand))
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        name = node.func.id
+        if name not in _CALC_FUNCS or node.keywords:
+            raise ValueError("unknown function")
+        args = [_eval_node(a) for a in node.args]
+        if len(args) > 4:
+            raise ValueError("too many arguments")
+        return _CALC_FUNCS[name](*args)
+    if isinstance(node, ast.Name) and node.id in _CALC_CONSTS:
+        return _CALC_CONSTS[node.id]
+    raise ValueError("not a math expression")
+
+
+def safe_calc(expr):
+    original = (expr or "").strip()
+    if not original or len(original) > 140:
+        return None
+    s = original.rstrip("=").strip()
+    s = s.replace("×", "*").replace("÷", "/").replace("−", "-").replace("^", "**")
+    if not re.fullmatch(r"[0-9a-zA-Z_+\-*/().,%\s]+", s):
+        return None
+    if not re.search(r"\d", s):
+        return None
+    has_op = bool(re.search(r"[+\-*/%]", s.replace("**", "*"))) or bool(
+        re.search(r"\b(sqrt|sin|cos|tan|asin|acos|atan|log|ln|abs|round|floor|ceil|min|max|pi|e)\b", s)
+    )
+    if not has_op:
+        return None
+    # Allow a trailing percent sign as "x/100" only when it is at the end.
+    s = re.sub(r"(\d+(?:\.\d+)?)\s*%$", r"(\1/100)", s)
+    try:
+        tree = ast.parse(s, mode="eval")
+        value = _eval_node(tree)
+    except Exception:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            return None
+        if abs(value - round(value)) < 1e-9 and abs(value) < 1e15:
+            value = int(round(value))
+    if isinstance(value, int):
+        return str(value)
+    return format(value, ".10g")
+
+
+# ---------------------------------------------------------------------------
+# Installed applications
+# ---------------------------------------------------------------------------
+
+def application_dirs():
+    dirs = []
+    data_home = os.environ.get("XDG_DATA_HOME") or os.path.join(home_dir(), ".local", "share")
+    dirs.append(os.path.join(data_home, "applications"))
+    data_dirs = os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+    for d in data_dirs.split(":"):
+        if d.strip():
+            dirs.append(os.path.join(d.strip(), "applications"))
+    dirs += [
+        os.path.join(home_dir(), ".local/share/flatpak/exports/share/applications"),
+        "/var/lib/flatpak/exports/share/applications",
+        "/var/lib/snapd/desktop/applications",
+    ]
+    seen = set()
+    result = []
+    for d in dirs:
+        d = os.path.abspath(os.path.expanduser(d))
+        if d not in seen and os.path.isdir(d):
+            seen.add(d)
+            result.append(d)
+    return result
+
+
+def parse_desktop_file(path, desktop_id):
+    cp = configparser.ConfigParser(interpolation=None, strict=False)
+    cp.optionxform = str
+    try:
+        with open(path, "r", encoding="utf-8", errors="ignore") as fh:
+            cp.read_file(fh)
+    except Exception:
+        return None
+    if not cp.has_section("Desktop Entry"):
+        return None
+    d = dict(cp.items("Desktop Entry"))
+    if (d.get("Type") or "").strip() != "Application":
+        return None
+    if (d.get("Hidden") or "").strip().lower() == "true":
+        return None
+    if (d.get("NoDisplay") or "").strip().lower() == "true":
+        return None
+    name = clean_text(d.get("Name"))
+    if not name:
+        return None
+    try_exec = (d.get("TryExec") or "").strip()
+    if try_exec:
+        try_path = os.path.expanduser(try_exec)
+        if not (os.path.isabs(try_path) and os.access(try_path, os.X_OK)) and not shutil.which(try_exec):
+            return None
+    return {
+        "id": desktop_id,
+        "name": name,
+        "generic": clean_text(d.get("GenericName")),
+        "comment": clean_text(d.get("Comment")),
+        "keywords": clean_text(d.get("Keywords", "").replace(";", " ")),
+        "icon": (d.get("Icon") or "").strip(),
+        "path": path,
+        "terminal": (d.get("Terminal") or "").strip().lower() == "true",
+        "categories": clean_text(d.get("Categories", "").replace(";", " ")),
+    }
+
+
+def list_apps():
+    apps = {}
+    for directory in application_dirs():
+        for dirpath, dirnames, filenames in os.walk(directory):
+            dirnames.sort()
+            for filename in sorted(filenames):
+                if not filename.endswith(".desktop"):
+                    continue
+                full = os.path.join(dirpath, filename)
+                rel = os.path.relpath(full, directory)
+                desktop_id = rel[:-len(".desktop")].replace(os.sep, "-") + ".desktop"
+                if desktop_id in apps:
+                    continue
+                app = parse_desktop_file(full, desktop_id)
+                if app:
+                    apps[desktop_id] = app
+    return sorted(apps.values(), key=lambda a: a["name"].lower())
+
+
+def filter_apps(apps, query):
+    tokens = [t for t in (query or "").lower().split() if t]
+    if not tokens:
+        return []
+    scored = []
+    for app in apps:
+        hay = " ".join([
+            app.get("name", ""), app.get("generic", ""), app.get("comment", ""),
+            app.get("keywords", ""), app.get("id", ""), app.get("categories", ""),
+        ]).lower()
+        name = app.get("name", "").lower()
+        if not all(t in hay for t in tokens):
+            continue
+        score = 0
+        if name == " ".join(tokens):
+            score += 1000
+        elif all(t in name for t in tokens):
+            score += 600
+        if name.startswith(tokens[0]):
+            score += 300
+        if name.startswith(tokens[0]) and len(tokens) > 1:
+            score += 100
+        score -= len(name) * 0.1
+        scored.append((score, app))
+    scored.sort(key=lambda item: (-item[0], item[1]["name"].lower()))
+    return [a for _, a in scored]
+
+
+# ---------------------------------------------------------------------------
+# File search
+# ---------------------------------------------------------------------------
+
+def query_tokens(query):
+    return [t for t in re.split(r"\s+", (query or "").lower().strip()) if t]
+
+
+_INDEXED_ROOT_CACHE = {}
+
+
+def root_in_locate_db(root, timeout=1.0):
+    """Best-effort check whether the system locate database contains a root."""
+    cached = _INDEXED_ROOT_CACHE.get(root)
+    if cached is not None:
+        return cached
+    locate = shutil.which("locate")
+    if not locate:
+        _INDEXED_ROOT_CACHE[root] = False
+        return False
+    prefix = root.rstrip(os.sep) + os.sep
+    indexed = False
+    try:
+        res = subprocess.run(
+            [locate, "-i", "-w", "-l", "1", "--", prefix],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=timeout,
+        )
+        indexed = res.returncode == 0 and bool(res.stdout.strip())
+    except (subprocess.TimeoutExpired, OSError):
+        indexed = False
+    _INDEXED_ROOT_CACHE[root] = indexed
+    return indexed
+
+
+def unindexed_roots(roots):
+    return [root for root in roots if not root_in_locate_db(root)]
+
+
+def locate_key(query):
+    tokens = query_tokens(query)
+    if not tokens:
+        return ""
+    # plocate matches patterns; the longest token gives the smallest candidate set.
+    key = max(tokens, key=lambda t: (len(t), -tokens.index(t)))
+    return key.replace("[", "?").replace("*", "?").replace("?", "?")
+
+
+def plocate_candidates(query, timeout=3.0):
+    """Return candidate paths from the system locate database only."""
+    key = locate_key(query)
+    if not key:
+        return []
+    locate = shutil.which("locate")
+    if not locate:
+        return []
+    cmd = [locate, "-i", "-0", "-b", "-l", "8000", "--", key]
+    try:
+        res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                             timeout=timeout)
+        if res.returncode == 0 and res.stdout:
+            return [p for p in res.stdout.decode("utf-8", "replace").split("\0") if p]
+    except (subprocess.TimeoutExpired, OSError):
+        pass
+    return []
+
+
+def find_name_candidates(root, key, excludes, timeout=2.5, limit=4000):
+    """Bounded breadth-first filename search for roots not in locate's DB.
+
+    Breadth-first traversal checks top-level folders before descending into a
+    huge media tree, so a very large external drive still yields useful matches
+    within the short local-search budget.
+    """
+    if not key or not os.path.isdir(root):
+        return []
+    key_low = key.lower()
+    exclude_names = set()
+    for ex in excludes or []:
+        ex = ex.strip().strip("/")
+        if ex and "/" not in ex:
+            exclude_names.add(ex)
+    results = []
+    queue = collections.deque([root])
+    deadline = time.monotonic() + max(0.2, timeout)
+    while queue and len(results) < limit and time.monotonic() < deadline:
+        directory = queue.popleft()
+        try:
+            with os.scandir(directory) as entries:
+                for entry in entries:
+                    if len(results) >= limit or time.monotonic() >= deadline:
+                        break
+                    try:
+                        name_low = entry.name.lower()
+                        if key_low in name_low:
+                            results.append(entry.path)
+                        if entry.name in exclude_names:
+                            continue
+                        if entry.is_dir(follow_symlinks=False):
+                            queue.append(entry.path)
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+    return results
+
+
+def extra_file_candidates(query, roots, excludes, timeout=2.5):
+    key = locate_key(query)
+    if not key:
+        return []
+    paths = []
+    for root in roots:
+        paths.extend(find_name_candidates(root, key, excludes, timeout=timeout))
+    return paths
+
+
+def rank_file_results(candidates, query, roots, excludes, max_results=10):
+    tokens = query_tokens(query)
+    if not tokens:
+        return []
+    q = " ".join(tokens)
+    scored = []
+    seen = set()
+    for path in candidates:
+        if path in seen:
+            continue
+        seen.add(path)
+        if not is_under_roots(path, roots):
+            continue
+        if is_excluded(path, roots, excludes):
+            continue
+        low = path.lower()
+        base = os.path.basename(path).lower()
+        if not all(t in low for t in tokens):
+            continue
+        score = 0
+        if base == q:
+            score += 2000
+        elif base.startswith(q):
+            score += 1200
+        elif q in base:
+            score += 900
+        if q in low and q not in base:
+            score += 250
+        for t in tokens:
+            if t in base:
+                score += 120
+            if t in low:
+                score += 40
+        if base.startswith("."):
+            score -= 80
+        score -= min(low.count(os.sep), 20) * 4
+        score -= min(len(base), 80) * 0.3
+        scored.append((score, path))
+    scored.sort(key=lambda item: (-item[0], len(item[1]), item[1]))
+    results = []
+    checked = 0
+    for _, path in scored:
+        if len(results) >= max_results:
+            break
+        checked += 1
+        if checked > max_results * 12:
+            break
+        if not os.path.lexists(path):
+            continue
+        try:
+            is_dir = os.path.isdir(path)
+        except OSError:
+            is_dir = False
+        results.append({
+            "path": path,
+            "name": os.path.basename(path) or path,
+            "dir": os.path.dirname(path),
+            "is_dir": bool(is_dir),
+        })
+    return results
+
+
+def search_files_names(query, roots, excludes, max_results=10, extra_candidates=None):
+    tokens = query_tokens(query)
+    if not tokens:
+        return []
+    candidates = plocate_candidates(query)
+    if extra_candidates:
+        candidates.extend(extra_candidates)
+    return rank_file_results(candidates, query, roots, excludes, max_results)
+
+
+def search_file_contents(query, roots, excludes, max_results=5, timeout=2.5):
+    """Search text file contents with bounded, literal grep."""
+    tokens = query_tokens(query)
+    if not tokens:
+        return []
+    # A single phrase for single words; longest token for multi-word queries.
+    pattern = " ".join(tokens) if len(tokens) == 1 else max(tokens, key=len)
+    if len(pattern) < 2:
+        return []
+    grep = shutil.which("grep")
+    if not grep:
+        return []
+    exclude_names = set()
+    for ex in excludes:
+        ex = ex.strip().strip("/")
+        if not ex:
+            continue
+        exclude_names.add(ex.split("/")[-1])
+    grep_args = [grep, "-rInI", "-m", "1", "-F", "--exclude-dir=.*"]
+    for name in sorted(exclude_names):
+        grep_args += ["--exclude-dir=" + name]
+    grep_args += ["--", pattern] + list(roots)
+    timeout_bin = shutil.which("timeout")
+    if timeout_bin:
+        cmd = [timeout_bin, "-k", "1", str(timeout)] + grep_args
+    else:
+        cmd = grep_args
+    results = []
+    seen_paths = set()
+    proc = None
+    try:
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                text=True, encoding="utf-8", errors="replace")
+        for line in proc.stdout:
+            if len(results) >= max_results:
+                break
+            line = line.rstrip("\n")
+            parts = line.split(":", 2)
+            if len(parts) < 3:
+                continue
+            path, lineno, text = parts[0], parts[1], parts[2]
+            if not os.path.isabs(path):
+                continue
+            if not is_under_roots(path, roots):
+                continue
+            if is_excluded(path, roots, excludes):
+                continue
+            if path in seen_paths:
+                continue
+            seen_paths.add(path)
+            try:
+                line_no = int(lineno)
+            except ValueError:
+                line_no = 0
+            results.append({
+                "path": path,
+                "name": os.path.basename(path),
+                "dir": os.path.dirname(path),
+                "line": clean_text(text)[:240],
+                "line_no": line_no,
+            })
+    except OSError:
+        pass
+    finally:
+        if proc is not None:
+            try:
+                if proc.poll() is None:
+                    proc.terminate()
+            except OSError:
+                pass
+    return results
+
+
+def handle_local(payload):
+    query = (payload.get("query") or "").strip()
+    mode = payload.get("mode") or "all"
+    max_results = int(payload.get("max_results") or 10)
+    max_results = max(1, min(max_results, 50))
+    roots = parse_roots(payload)
+    excludes = parse_excludes(payload)
+    if not query:
+        emit({"type": "done"})
+        return
+    if payload.get("calc", True) and mode == "all":
+        result = safe_calc(query)
+        if result is not None:
+            emit({"type": "calc", "query": query, "result": result})
+    if mode in ("all", "files"):
+        # Indexed roots answer instantly from plocate. External drives that are
+        # not in the locate database are probed with a bounded find in parallel
+        # with the content grep, and a second files event updates the list.
+        files = search_files_names(query, roots, excludes, max_results)
+        emit({"type": "files", "results": files})
+        missing_roots = unindexed_roots(roots)
+        want_content = bool(payload.get("content", True)) and len(query.strip()) >= 2
+        if missing_roots or want_content:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                find_future = None
+                content_future = None
+                if missing_roots:
+                    find_future = pool.submit(
+                        extra_file_candidates, query, missing_roots, excludes, 2.5
+                    )
+                if want_content:
+                    content_future = pool.submit(
+                        search_file_contents, query, roots, excludes, 5, 2.5
+                    )
+                if find_future is not None:
+                    extra = find_future.result()
+                    if extra:
+                        merged = search_files_names(
+                            query, roots, excludes, max_results, extra_candidates=extra
+                        )
+                        if [f["path"] for f in merged] != [f["path"] for f in files]:
+                            emit({"type": "files", "results": merged})
+                if content_future is not None:
+                    content = content_future.result()
+                    emit({"type": "content", "results": content})
+    emit({"type": "done"})
+
+
+# ---------------------------------------------------------------------------
+# Ollama
+# ---------------------------------------------------------------------------
+
+TOOLS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "search_files",
+            "description": (
+                "Search the user's local files by file name or path. Returns matching "
+                "paths with whether each is a folder. Use this when asked where a file "
+                "or folder is located."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "File name or words to find in the path"}
+                },
+                "required": ["query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_file_contents",
+            "description": (
+                "Search inside text files in the user's search folders for a word or phrase "
+                "and return matching lines with file paths. Use this to find which documents "
+                "mention something."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "Word or phrase to search for"}
+                },
+                "required": ["query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "list_apps",
+            "description": (
+                "List installed desktop applications whose name, description, or keywords "
+                "match a query. Use this for questions about installed apps."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "App name or words describing the app"}
+                },
+                "required": ["query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "read_text_file",
+            "description": (
+                "Read the beginning of a text file from inside the user's search folders. "
+                "Only use a path returned by search_files or search_file_contents."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {"type": "string", "description": "Absolute path to a text file"},
+                    "max_chars": {"type": "integer", "description": "Maximum characters to read (default 4000)"},
+                },
+                "required": ["path"],
+            },
+        },
+    },
+]
+
+
+TOOL_NAMES = {tool["function"]["name"] for tool in TOOLS}
+
+
+def tool_call_name(call):
+    fn = (call or {}).get("function") or {}
+    name = fn.get("name") or (call or {}).get("name") or ""
+    return name.split(".")[-1] if "." in name else name
+
+
+def extract_pseudo_tool_call(content):
+    """Small local models sometimes print the template's JSON call as plain text."""
+    text = (content or "").strip()
+    if not text:
+        return None
+    fenced = re.fullmatch(r"```(?:json)?\s*(\{.*\})\s*```", text, re.S | re.I)
+    if fenced:
+        text = fenced.group(1)
+    if not (text.startswith("{") and text.endswith("}")):
+        return None
+    try:
+        obj = json.loads(text)
+    except Exception:
+        return None
+    if not isinstance(obj, dict):
+        return None
+    name = obj.get("name")
+    if not isinstance(name, str) or not name.strip():
+        return None
+    args = obj.get("parameters")
+    if args is None:
+        args = obj.get("arguments")
+    if isinstance(args, str):
+        try:
+            args = json.loads(args)
+        except Exception:
+            args = {}
+    if not isinstance(args, dict):
+        args = {}
+    return name.strip().split(".")[-1], args
+
+
+def ollama_base(payload):
+    base = (payload.get("ollama_url") or DEFAULT_OLLAMA).strip()
+    if not base:
+        base = DEFAULT_OLLAMA
+    if not re.match(r"^https?://", base):
+        base = "http://" + base
+    return base.rstrip("/")
+
+
+def requests_module():
+    try:
+        import requests
+    except Exception as exc:  # pragma: no cover
+        raise HelperError("The Python module 'requests' is required for AI and web features: %s" % exc)
+    return requests
+
+
+def friendly_ollama_error(exc, base, model):
+    requests = requests_module()
+    if isinstance(exc, requests.exceptions.ConnectionError):
+        return "Could not connect to Ollama at %s. Is Ollama running?" % base
+    if isinstance(exc, requests.exceptions.Timeout):
+        return "Ollama at %s timed out. The model may still be loading." % base
+    return "Ollama request failed: %s" % exc
+
+
+def ollama_stream_chat(payload, messages, tools=None, on_delta=None):
+    """Stream a chat completion. Returns (content, tool_calls)."""
+    requests = requests_module()
+    base = ollama_base(payload)
+    model = (payload.get("model") or "").strip()
+    if not model:
+        raise HelperError("No Ollama model is selected. Choose one in the applet settings or right-click menu.")
+    body = {
+        "model": model,
+        "messages": messages,
+        "stream": True,
+        "options": {
+            "temperature": float(payload.get("temperature", 0.4)),
+            "num_ctx": int(payload.get("context_size", 8192)),
+        },
+    }
+    if tools:
+        body["tools"] = tools
+    try:
+        resp = requests.post(base + "/api/chat", json=body, stream=True, timeout=(5, 240))
+    except Exception as exc:
+        raise HelperError(friendly_ollama_error(exc, base, model))
+    if resp.status_code != 200:
+        detail = ""
+        try:
+            detail = resp.text[:500]
+        except Exception:
+            pass
+        try:
+            err = json.loads(detail).get("error", detail)
+        except Exception:
+            err = detail
+        resp.close()
+        low = (err or "").lower()
+        if "not found" in low or resp.status_code == 404:
+            raise HelperError("Model '%s' is not available. Run: ollama pull %s" % (model, model))
+        if ("tool" in low and "support" in low) or "does not support tools" in low:
+            raise HelperError("__TOOLS_UNSUPPORTED__: " + (err or ""))
+        raise HelperError("Ollama error (%s): %s" % (resp.status_code, clean_text(err) or "unknown error"))
+    content_parts = []
+    tool_calls = []
+    try:
+        for raw_line in resp.iter_lines(decode_unicode=True):
+            if raw_line is None:
+                continue
+            line = raw_line.strip()
+            if not line:
+                continue
+            try:
+                chunk = json.loads(line)
+            except Exception:
+                continue
+            if isinstance(chunk, dict) and chunk.get("error"):
+                raise HelperError("Ollama error: %s" % chunk["error"])
+            msg = chunk.get("message") or {}
+            delta = msg.get("content") or ""
+            if delta:
+                content_parts.append(delta)
+                if on_delta:
+                    on_delta(delta)
+            if msg.get("tool_calls"):
+                tool_calls.extend(msg["tool_calls"])
+            if chunk.get("done"):
+                break
+    except HelperError:
+        raise
+    except Exception as exc:
+        raise HelperError("Ollama stream interrupted: %s" % exc)
+    finally:
+        try:
+            resp.close()
+        except Exception:
+            pass
+    return "".join(content_parts), tool_calls
+
+
+def handle_models(payload):
+    requests = requests_module()
+    base = ollama_base(payload)
+    try:
+        resp = requests.get(base + "/api/tags", timeout=4)
+    except Exception as exc:
+        raise HelperError(friendly_ollama_error(exc, base, ""))
+    if resp.status_code != 200:
+        raise HelperError("Ollama returned HTTP %s while listing models." % resp.status_code)
+    try:
+        data = resp.json()
+    except Exception:
+        raise HelperError("Ollama returned an unreadable model list.")
+    models = []
+    for item in data.get("models", []) or []:
+        name = item.get("name") or item.get("model")
+        if name:
+            models.append(name)
+    models.sort(key=lambda n: n.lower())
+    emit({"type": "models", "models": models})
+    emit({"type": "done"})
+
+
+def tool_execute(name, args, payload, apps_cache):
+    args = args or {}
+    if isinstance(args, str):
+        try:
+            args = json.loads(args)
+        except Exception:
+            args = {}
+    roots = parse_roots(payload)
+    excludes = parse_excludes(payload)
+    max_results = int(payload.get("max_results") or 8)
+    if name == "search_files":
+        query = str(args.get("query") or "").strip()
+        if not query:
+            return "No query was provided."
+        results = search_files_names(query, roots, excludes, max_results=min(max_results, 10))
+        if not results:
+            return "No matching files or folders were found."
+        lines = []
+        for r in results:
+            lines.append("%s%s" % (shorten_home(r["path"]), "/" if r["is_dir"] else ""))
+        return "Matching files and folders:\n" + "\n".join(lines)
+    if name == "search_file_contents":
+        query = str(args.get("query") or "").strip()
+        if not query:
+            return "No query was provided."
+        results = search_file_contents(query, roots, excludes, max_results=6, timeout=2.5)
+        if not results:
+            return "No file contents matched."
+        lines = []
+        for r in results:
+            lines.append("%s (line %s): %s" % (shorten_home(r["path"]), r["line_no"], r["line"]))
+        return "Matching file contents:\n" + "\n".join(lines)
+    if name == "list_apps":
+        query = str(args.get("query") or "").strip()
+        apps = apps_cache if apps_cache is not None else list_apps()
+        matches = filter_apps(apps, query) if query else apps
+        if not matches:
+            return "No matching installed applications were found."
+        lines = []
+        for a in matches[:15]:
+            extra = (" - " + a["comment"]) if a.get("comment") else ""
+            lines.append("%s%s" % (a["name"], extra))
+        return "Installed applications:\n" + "\n".join(lines)
+    if name == "read_text_file":
+        raw_path = str(args.get("path") or "").strip()
+        if not raw_path:
+            return "No path was provided."
+        path = os.path.realpath(os.path.abspath(os.path.expanduser(raw_path)))
+        real_roots = [os.path.realpath(r) for r in roots]
+        if not is_under_roots(path, real_roots):
+            return "Refused: that path is outside the configured search folders."
+        if is_excluded(path, real_roots, excludes):
+            return "Refused: that folder is excluded."
+        if not os.path.isfile(path):
+            return "That file does not exist."
+        try:
+            if os.path.getsize(path) > 1024 * 1024:
+                return "That file is too large to read (over 1 MB)."
+            with open(path, "rb") as fh:
+                raw = fh.read()
+        except OSError as exc:
+            return "Could not read the file: %s" % exc
+        if b"\x00" in raw[:4096]:
+            return "That file is not a text file."
+        try:
+            max_chars = int(args.get("max_chars") or 4000)
+        except Exception:
+            max_chars = 4000
+        max_chars = max(200, min(max_chars, 6000))
+        text = raw.decode("utf-8", "replace").strip()
+        if len(text) > max_chars:
+            text = text[:max_chars] + "\n[... truncated ...]"
+        return "Contents of %s:\n%s" % (shorten_home(path), text)
+    return "Unknown tool: %s" % name
+
+
+def handle_ask(payload):
+    query = (payload.get("query") or "").strip()
+    if not query:
+        raise HelperError("Type a question after ? first.")
+    model = (payload.get("model") or "").strip() or "the selected model"
+    messages = []
+    system_prompt = payload.get("system_prompt")
+    if not isinstance(system_prompt, str) or not system_prompt.strip():
+        system_prompt = DEFAULT_SYSTEM_PROMPT
+    messages.append({"role": "system", "content": system_prompt})
+    history = payload.get("history") or []
+    if isinstance(history, list):
+        for item in history[-12:]:
+            if not isinstance(item, dict):
+                continue
+            role = item.get("role")
+            content = item.get("content")
+            if role in ("user", "assistant") and isinstance(content, str) and content.strip():
+                messages.append({"role": role, "content": content})
+    messages.append({"role": "user", "content": query})
+
+    tools = TOOLS if payload.get("enable_tools", True) else None
+    apps_cache = None
+    tool_rounds = 0
+    cleared = False
+    streamed_any = False
+    fallback_rounds = 0
+    pending_text = ""
+    pending_visible = False
+    tool_labels = {
+        "search_files": "Searching your files…",
+        "search_file_contents": "Searching inside files…",
+        "list_apps": "Checking installed apps…",
+        "read_text_file": "Reading a file…",
+    }
+
+    def on_delta(text):
+        nonlocal streamed_any, pending_text, pending_visible
+        if pending_visible:
+            streamed_any = True
+            emit({"type": "delta", "text": text})
+            return
+        # Hold back a possible JSON pseudo tool call so it never flashes in the UI.
+        pending_text += text
+        stripped = pending_text.lstrip()
+        if not stripped:
+            return
+        if stripped.startswith("{") or stripped.startswith("```"):
+            return
+        pending_visible = True
+        streamed_any = True
+        emit({"type": "delta", "text": pending_text})
+        pending_text = ""
+
+    def clear_stream():
+        nonlocal streamed_any, cleared
+        if streamed_any:
+            emit({"type": "clear"})
+            streamed_any = False
+            cleared = True
+
+    def disable_tools_for(reason):
+        nonlocal tools, fallback_rounds
+        tools = None
+        fallback_rounds += 1
+        messages.append({
+            "role": "user",
+            "content": (
+                "%s Do not call any tools or output JSON function calls. "
+                "Answer my original question directly using your own knowledge. If it truly "
+                "requires the user's local files or apps, say you cannot check them right now."
+                % reason
+            ),
+        })
+
+    while True:
+        pending_text = ""
+        pending_visible = False
+        try:
+            content, tool_calls = ollama_stream_chat(payload, messages, tools=tools, on_delta=on_delta)
+        except HelperError as exc:
+            msg = str(exc)
+            if msg.startswith("__TOOLS_UNSUPPORTED__"):
+                clear_stream()
+                tools = None
+                continue
+            raise
+
+        if not tool_calls:
+            pseudo = extract_pseudo_tool_call(content)
+            if pseudo:
+                name, args = pseudo
+                if name in TOOL_NAMES:
+                    tool_calls = [{
+                        "id": "call_pseudo_%d" % tool_rounds,
+                        "function": {"name": name, "arguments": args, "index": 0},
+                    }]
+                    content = ""
+                else:
+                    clear_stream()
+                    if tools is not None and fallback_rounds < 2:
+                        disable_tools_for("The tool '%s' is not available." % name)
+                        continue
+                    emit({
+                        "type": "done",
+                        "text": "I couldn't answer that with the current model. Try rephrasing the question.",
+                    })
+                    return
+            else:
+                final = content.strip()
+                emit({"type": "done", "text": final})
+                return
+
+        # The model asked to use tools (natively or as printed JSON). Discard any
+        # streamed preamble and run only the read-only tools we actually provide.
+        unknown = [tool_call_name(c) for c in tool_calls if tool_call_name(c) not in TOOL_NAMES]
+        if unknown:
+            clear_stream()
+            if tools is not None and fallback_rounds < 2:
+                disable_tools_for("The tool(s) %s are not available." % ", ".join(sorted(set(unknown))))
+                continue
+            valid = [c for c in tool_calls if tool_call_name(c) in TOOL_NAMES]
+            if not valid:
+                emit({
+                    "type": "done",
+                    "text": "I couldn't answer that with the current model. Try rephrasing the question.",
+                })
+                return
+            tool_calls = valid
+
+        if streamed_any or tool_rounds == 0:
+            emit({"type": "clear"})
+            streamed_any = False
+            cleared = True
+        assistant = {"role": "assistant", "content": content or ""}
+        assistant["tool_calls"] = tool_calls
+        messages.append(assistant)
+        for call in tool_calls:
+            fn = call.get("function") or {}
+            name = tool_call_name(call)
+            args = fn.get("arguments")
+            emit({"type": "status", "text": tool_labels.get(name, "Using %s…" % (name or "a tool"))})
+            if name == "list_apps" and apps_cache is None:
+                try:
+                    apps_cache = list_apps()
+                except Exception:
+                    apps_cache = []
+            result = tool_execute(name, args, payload, apps_cache)
+            tool_msg = {"role": "tool", "content": result, "tool_name": name}
+            if call.get("id"):
+                tool_msg["tool_call_id"] = call["id"]
+            messages.append(tool_msg)
+        tool_rounds += 1
+        if tool_rounds >= 4:
+            tools = None
+            messages.append({
+                "role": "user",
+                "content": "Using the information above, give the final answer to my original question now. Do not call more tools.",
+            })
+        emit({"type": "status", "text": "Thinking with %s…" % model})
+
+
+# ---------------------------------------------------------------------------
+# Web search and page summaries
+# ---------------------------------------------------------------------------
+
+def normalize_ddg_url(href):
+    href = (href or "").strip()
+    if not href:
+        return ""
+    if href.startswith("//"):
+        href = "https:" + href
+    try:
+        parsed = urllib.parse.urlparse(href)
+    except Exception:
+        return ""
+    if parsed.netloc.endswith("duckduckgo.com") and parsed.path.startswith("/l/"):
+        qs = urllib.parse.parse_qs(parsed.query)
+        if "uddg" in qs and qs["uddg"]:
+            return qs["uddg"][0]
+    return href
+
+
+def ddg_search(query, limit=8):
+    requests = requests_module()
+    from bs4 import BeautifulSoup
+    headers = {"User-Agent": UA}
+    response = None
+    last_error = None
+    for attempt in range(2):
+        try:
+            if attempt == 0:
+                response = requests.post(
+                    "https://html.duckduckgo.com/html/",
+                    data={"q": query},
+                    headers=headers,
+                    timeout=10,
+                )
+            else:
+                response = requests.get(
+                    "https://html.duckduckgo.com/html/",
+                    params={"q": query},
+                    headers=headers,
+                    timeout=10,
+                )
+        except Exception as exc:
+            last_error = exc
+            response = None
+        if response is not None and response.status_code == 200:
+            break
+        if attempt == 0:
+            time.sleep(1.0)
+    if response is None:
+        raise HelperError("DuckDuckGo search failed: %s" % last_error, fallback="web")
+    if response.status_code != 200:
+        raise HelperError(
+            "DuckDuckGo returned HTTP %s (it may be rate-limiting requests; try again shortly)."
+            % response.status_code,
+            fallback="web",
+        )
+    soup = BeautifulSoup(response.text, "html.parser")
+    results = []
+    seen = set()
+    for node in soup.select(".result"):
+        classes = node.get("class") or []
+        if "result--ad" in classes:
+            continue
+        link = node.select_one("a.result__a")
+        if not link:
+            continue
+        url = normalize_ddg_url(link.get("href"))
+        if not url.startswith(("http://", "https://")):
+            continue
+        if "duckduckgo.com" in urllib.parse.urlparse(url).netloc:
+            continue
+        if url in seen:
+            continue
+        seen.add(url)
+        title = clean_text(link.get_text(" ", strip=True)) or url
+        snippet_el = node.select_one(".result__snippet")
+        snippet = clean_text(snippet_el.get_text(" ", strip=True)) if snippet_el else ""
+        results.append({"title": title, "url": url, "snippet": snippet})
+        if len(results) >= limit:
+            break
+    if not results:
+        raise HelperError(
+            "DuckDuckGo returned no results (it may be rate-limiting requests).",
+            fallback="web",
+        )
+    return results
+
+
+def bing_search(query, limit=8):
+    """Secondary keyless web search used only when DuckDuckGo is rate-limiting."""
+    requests = requests_module()
+    from bs4 import BeautifulSoup
+    try:
+        resp = requests.get(
+            "https://www.bing.com/search",
+            params={"q": query, "setlang": "en"},
+            headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"},
+            timeout=10,
+        )
+    except Exception as exc:
+        raise HelperError("Bing search failed: %s" % exc, fallback="web")
+    if resp.status_code != 200:
+        raise HelperError("Bing returned HTTP %s." % resp.status_code, fallback="web")
+    soup = BeautifulSoup(resp.text, "html.parser")
+    results = []
+    seen = set()
+    for node in soup.select("li.b_algo"):
+        link = node.select_one("h2 a")
+        if not link:
+            continue
+        href = (link.get("href") or "").strip()
+        url = ""
+        try:
+            parsed = urllib.parse.urlparse(href)
+            qs = urllib.parse.parse_qs(parsed.query)
+            if "bing.com" in parsed.netloc and "u" in qs:
+                encoded = qs["u"][0]
+                if encoded.startswith("a1"):
+                    encoded = encoded[2:]
+                    encoded += "=" * (-len(encoded) % 4)
+                    url = base64.urlsafe_b64decode(encoded).decode("utf-8", "replace")
+                elif encoded.startswith("http"):
+                    url = encoded
+            else:
+                url = href
+        except Exception:
+            url = ""
+        if not url.startswith(("http://", "https://")):
+            continue
+        if "bing.com" in urllib.parse.urlparse(url).netloc:
+            continue
+        if url in seen:
+            continue
+        seen.add(url)
+        title = clean_text(link.get_text(" ", strip=True)) or url
+        snippet_el = node.select_one(".b_caption p") or node.select_one("p")
+        snippet = clean_text(snippet_el.get_text(" ", strip=True)) if snippet_el else ""
+        results.append({"title": title, "url": url, "snippet": snippet})
+        if len(results) >= limit:
+            break
+    if not results:
+        raise HelperError("Bing returned no parseable results.", fallback="web")
+    return results
+
+
+def web_search(query, limit=8):
+    """DuckDuckGo first (as configured), Bing as a keyless fallback."""
+    try:
+        results = ddg_search(query, limit=limit)
+        for item in results:
+            item["engine"] = "DuckDuckGo"
+        return results
+    except HelperError as ddg_error:
+        emit({"type": "status", "text": "DuckDuckGo is busy; trying Bing…"})
+        try:
+            results = bing_search(query, limit=limit)
+            for item in results:
+                item["engine"] = "Bing"
+            return results
+        except HelperError as bing_error:
+            raise HelperError(
+                "Web search failed. %s %s" % (ddg_error, bing_error), fallback="web"
+            )
+
+
+def handle_web(payload):
+    query = (payload.get("query") or "").strip()
+    if not query:
+        raise HelperError("Type something to search the web for.", fallback="web")
+    limit = int(payload.get("max_web_results") or 8)
+    limit = max(1, min(limit, 15))
+    emit({"type": "status", "text": "Searching DuckDuckGo…"})
+    results = web_search(query, limit=limit)
+    emit({"type": "web_results", "results": results})
+    emit({"type": "done", "results": results})
+
+
+def fetch_page_text(url, max_chars=2200):
+    requests = requests_module()
+    from bs4 import BeautifulSoup
+    try:
+        resp = requests.get(
+            url,
+            headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"},
+            timeout=(4, 8),
+            stream=True,
+            allow_redirects=True,
+        )
+    except Exception:
+        return None
+    try:
+        if resp.status_code != 200:
+            return None
+        ctype = (resp.headers.get("Content-Type") or "").lower()
+        if ctype and ("html" not in ctype and "text/plain" not in ctype and "xml" not in ctype):
+            return None
+        chunks = []
+        total = 0
+        for chunk in resp.iter_content(chunk_size=16384):
+            if not chunk:
+                continue
+            chunks.append(chunk)
+            total += len(chunk)
+            if total >= 1200 * 1024:
+                break
+        raw = b"".join(chunks)
+        if not raw:
+            return None
+        charset = None
+        if "charset=" in ctype:
+            charset = ctype.split("charset=", 1)[1].split(";", 1)[0].strip().strip('"\'')
+        if not charset:
+            m = re.search(br"charset=[\"']?([A-Za-z0-9_\-]+)", raw[:4096], re.I)
+            if m:
+                charset = m.group(1).decode("ascii", "ignore")
+        try:
+            text = raw.decode(charset or "utf-8", "replace")
+        except (LookupError, UnicodeError):
+            text = raw.decode("utf-8", "replace")
+        final_url = resp.url or url
+    except Exception:
+        return None
+    finally:
+        try:
+            resp.close()
+        except Exception:
+            pass
+    try:
+        soup = BeautifulSoup(text, "html.parser")
+    except Exception:
+        return None
+    for tag in soup(["script", "style", "noscript", "svg", "template", "iframe", "canvas",
+                     "form", "button", "select", "textarea", "nav", "header", "footer", "aside"]):
+        tag.decompose()
+    title = clean_text(soup.title.get_text(" ", strip=True)) if soup.title else ""
+    container = soup.find("article") or soup.find("main") or soup.body or soup
+    pieces = []
+    for tag in container.find_all(["p", "h1", "h2", "h3", "li", "blockquote", "pre"]):
+        piece = clean_text(tag.get_text(" ", strip=True))
+        if piece and (len(piece) >= 25 or tag.name in ("h1", "h2", "h3")):
+            pieces.append(piece)
+    text = "\n".join(pieces)
+    if len(text) < 200:
+        text = clean_text(container.get_text(" ", strip=True))
+    text = re.sub(r"\n{2,}", "\n", text).strip()
+    if len(text) > max_chars:
+        text = text[:max_chars].rsplit(" ", 1)[0] + " […]"
+    if not text:
+        return None
+    return {"url": final_url, "title": title, "text": text}
+
+
+def handle_web_ai(payload):
+    query = (payload.get("query") or "").strip()
+    if not query:
+        raise HelperError("Type a question to search and summarize.", fallback="web")
+    page_count = int(payload.get("web_summary_pages") or 3)
+    page_count = max(1, min(page_count, 5))
+    emit({"type": "status", "text": "Searching DuckDuckGo…"})
+    results = web_search(query, limit=max(6, page_count + 3))
+    candidates = results[:page_count + 2]
+    emit({"type": "status", "text": "Reading top pages…"})
+    fetched = []
+    if candidates:
+        with ThreadPoolExecutor(max_workers=min(4, len(candidates))) as pool:
+            futures = {pool.submit(fetch_page_text, item["url"]): idx for idx, item in enumerate(candidates)}
+            by_index = {}
+            for fut in as_completed(futures):
+                idx = futures[fut]
+                try:
+                    page = fut.result()
+                except Exception:
+                    page = None
+                if page:
+                    by_index[idx] = page
+            for idx in sorted(by_index):
+                fetched.append((candidates[idx], by_index[idx]))
+                if len(fetched) >= page_count:
+                    break
+    sources = []
+    context_parts = []
+    if fetched:
+        for idx, (result, page) in enumerate(fetched, start=1):
+            title = page.get("title") or result["title"]
+            url = result["url"]
+            snippet = result.get("snippet", "")
+            sources.append({"index": idx, "title": title, "url": url, "snippet": snippet})
+            excerpt = page.get("text", "")
+            context_parts.append(
+                "[%d] %s\nURL: %s\nSearch snippet: %s\nPage excerpt:\n%s\n" % (idx, title, url, snippet, excerpt)
+            )
+    else:
+        for idx, result in enumerate(results[:page_count], start=1):
+            sources.append({"index": idx, "title": result["title"], "url": result["url"],
+                            "snippet": result.get("snippet", "")})
+            context_parts.append(
+                "[%d] %s\nURL: %s\nSearch snippet: %s\n" % (idx, result["title"], result["url"], result.get("snippet", ""))
+            )
+    emit({"type": "sources", "sources": sources})
+    emit({"type": "status", "text": "Summarizing with %s…" % ((payload.get("model") or "").strip() or "Ollama")})
+    context = "\n".join(context_parts)
+    if len(context) > 14000:
+        context = context[:14000] + "\n[... more excerpts truncated ...]"
+    messages = [
+        {"role": "system", "content": WEB_SUMMARY_SYSTEM},
+        {"role": "user", "content": "Question: %s\n\nSources:\n%s" % (query, context)},
+    ]
+
+    def on_delta(text):
+        emit({"type": "delta", "text": text})
+
+    content, _ = ollama_stream_chat(payload, messages, tools=None, on_delta=on_delta)
+    final = content.strip()
+    emit({"type": "done", "text": final, "sources": sources})
+
+
+# ---------------------------------------------------------------------------
+# Dispatch
+# ---------------------------------------------------------------------------
+
+def dispatch(payload):
+    action = payload.get("action")
+    if action == "apps":
+        emit({"type": "apps", "apps": list_apps()})
+        emit({"type": "done"})
+    elif action == "local":
+        handle_local(payload)
+    elif action == "calc":
+        query = payload.get("query") or ""
+        result = safe_calc(query)
+        emit({"type": "calc", "query": query, "result": result})
+        emit({"type": "done"})
+    elif action == "ask":
+        handle_ask(payload)
+    elif action == "web":
+        handle_web(payload)
+    elif action == "web_ai":
+        handle_web_ai(payload)
+    elif action == "models":
+        handle_models(payload)
+    else:
+        raise HelperError("Unknown action: %s" % action)
+
+
+def main():
+    try:
+        raw = sys.stdin.read()
+        payload = json.loads(raw) if raw.strip() else {}
+    except Exception as exc:
+        emit({"type": "error", "message": "Invalid request: %s" % exc})
+        emit({"type": "done"})
+        return
+    try:
+        dispatch(payload)
+    except HelperError as exc:
+        event = {"type": "error", "message": str(exc)}
+        if getattr(exc, "fallback", None):
+            event["fallback"] = exc.fallback
+        emit(event)
+        emit({"type": "done"})
+    except SystemExit:
+        raise
+    except Exception as exc:
+        emit({"type": "error", "message": "Unexpected error: %s" % exc})
+        emit({"type": "done"})
+
+
+if __name__ == "__main__":
+    main()

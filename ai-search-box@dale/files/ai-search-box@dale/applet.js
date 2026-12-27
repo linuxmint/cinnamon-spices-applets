@@ -1,0 +1,2138 @@
+// AI Search Box — Cinnamon applet
+// Panel icon only, popup search for apps/files, Ollama chat, and web/AI summaries.
+
+const Applet = imports.ui.applet;
+const PopupMenu = imports.ui.popupMenu;
+const Settings = imports.ui.settings;
+const Main = imports.ui.main;
+const Util = imports.misc.util;
+
+const Clutter = imports.gi.Clutter;
+const Gio = imports.gi.Gio;
+const GLib = imports.gi.GLib;
+const Pango = imports.gi.Pango;
+const St = imports.gi.St;
+
+const UUID = "ai-search-box@dale";
+const EllipsizeMode = Pango.EllipsizeMode;
+
+function _truncate(text, max) {
+    text = (text === undefined || text === null) ? "" : String(text);
+    text = text.replace(/\s+/g, " ").trim();
+    if (text.length <= max) return text;
+    return text.slice(0, max - 1).trimEnd() + "…";
+}
+
+function _shortenHome(path) {
+    const home = GLib.get_home_dir();
+    if (!path) return "";
+    if (path === home) return "~";
+    if (path.indexOf(home + "/") === 0) return "~" + path.slice(home.length);
+    return path;
+}
+
+function _displayUrl(url) {
+    let s = String(url || "");
+    s = s.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+    if (s.length > 58) s = s.slice(0, 57) + "…";
+    return s;
+}
+
+function _splitSettingList(value) {
+    if (!value) return [];
+    if (Array.isArray(value)) return value.map(x => String(x).trim()).filter(Boolean);
+    return String(value).split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+}
+
+function _normalizeQuery(query) {
+    return String(query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+}
+
+function _formatAnswerText(text) {
+    // Light markdown cleanup for display; the raw answer is still copied unchanged.
+    return String(text || "")
+        .replace(/^```[a-zA-Z0-9_-]*\s*$/gm, "")
+        .replace(/^#{1,6}\s+/gm, "")
+        .replace(/\*\*(.*?)\*\*/g, "$1")
+        .replace(/__(.*?)__/g, "$1")
+        .replace(/`([^`\n]*)`/g, "$1");
+}
+
+function _looksLikeUrl(text) {
+    const q = String(text || "").trim();
+    if (!q || /\s/.test(q)) return false;
+    if (/^https?:\/\/[^\s]+$/i.test(q)) return true;
+    if (/^www\.[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s]*)?$/i.test(q)) return true;
+    if (/^[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)*\.(com|org|net|edu|gov|io|dev|ai|co|uk|de|ca|us|info|app|me|xyz|tv|gg|so|sh|fr|nl|au|nz|jp|in)(:\d+)?(\/[^\s]*)?$/i.test(q)) {
+        return true;
+    }
+    return false;
+}
+
+function _normalizeUrl(text) {
+    let q = String(text || "").trim();
+    if (!/^https?:\/\//i.test(q)) q = "https://" + q;
+    return q;
+}
+
+class AISearchBoxApplet extends Applet.TextIconApplet {
+    constructor(metadata, orientation, panel_height, instance_id) {
+        super(orientation, panel_height, instance_id);
+        this.metadata = metadata;
+        this._orientation = orientation;
+        this._instanceId = instance_id;
+        this._destroyed = false;
+        this._ready = false;
+
+        // State
+        this._apps = [];
+        this._appsLoading = false;
+        this._appsLoadedAt = 0;
+        this._appsLastAttempt = 0;
+        this._models = [];
+        this._modelsLoading = false;
+        this._modelsLoadedAt = 0;
+        this._modelsError = "";
+        this._conversation = [];
+        this._rows = [];
+        this._selectedIndex = -1;
+        this._view = "idle"; // idle | rows | answer
+        this._parsed = { mode: "all", q: "" };
+        this._local = { calc: null, files: null, content: null, done: false };
+        this._localPending = false;
+        this._localAborted = false;
+        this._localSeq = 0;
+        this._localHandle = null;
+        this._localDebounceId = 0;
+        this._webDebounceId = 0;
+        this._webPending = false;
+        this._enterWhenReady = false;
+        this._activeHandle = null;
+        this._requestSeq = 0;
+        this._busy = false;
+        this._answerMode = null; // ask | web | web_ai
+        this._answerStreaming = false;
+        this._answerText = "";
+        this._answerError = "";
+        this._answerStopped = false;
+        this._sources = [];
+        this._activeQuery = "";
+        this._resetting = false;
+        this._hotkeyId = null;
+        this._pythonPath = GLib.find_program_in_path("python3") || "/usr/bin/python3";
+        this._currentScrollHeight = 0;
+        this._copyFlashId = 0;
+        this._helpLineCount = 5;
+
+        try {
+            this.setAllowedLayout(Applet.AllowedLayout.BOTH);
+        } catch (e) {
+            global.logWarning("AI Search: " + e);
+        }
+
+        this._bindSettings();
+        this._buildUi();
+        this._ready = true;
+        this._applyEntryStyle();
+        this._applyIcon();
+        this._applyLayout();
+        this._applyHotkey();
+        this._updateTooltip();
+
+        this._showIdle();
+        this._refreshApps(true);
+        this._refreshModels(true);
+    }
+
+    // ------------------------------------------------------------------
+    // Settings
+    // ------------------------------------------------------------------
+
+    _bindSettings() {
+        this.settings = new Settings.AppletSettings(this, UUID, this._instanceId);
+        const bind = (key, prop, cb) => {
+            this.settings.bind(key, prop, () => {
+                if (this._ready && cb) cb();
+            });
+        };
+        bind("ollama-url", "ollama_url", null);
+        bind("model", "model", () => {
+            this._updateTooltip();
+            this._populateModelMenu();
+        });
+        bind("temperature", "temperature", null);
+        bind("context-size", "context_size", null);
+        bind("enable-tools", "enable_tools", null);
+        bind("system-prompt", "system_prompt", null);
+        bind("search-roots", "search_roots", null);
+        bind("excluded-dirs", "excluded_dirs", null);
+        bind("search-content", "search_content", null);
+        bind("max-results", "max_results", null);
+        bind("reset-after-action", "reset_after_action", null);
+        bind("browser-search-url", "browser_search_url", null);
+        bind("max-web-results", "max_web_results", null);
+        bind("web-summary-pages", "web_summary_pages", null);
+        bind("background-color", "bg_color", () => this._applyEntryStyle());
+        bind("text-color", "txt_color", () => this._applyEntryStyle());
+        bind("popup-width", "popup_width", () => this._applyLayout());
+        bind("popup-max-height", "popup_max_height", () => this._applyLayout());
+        bind("use-themed-icon", "use_themed_icon", () => this._applyIcon());
+        bind("keybinding", "keybinding", () => this._applyHotkey());
+    }
+
+    _applyEntryStyle() {
+        if (!this.searchEntry) return;
+        const txt = this.txt_color || "rgb(36,31,49)";
+        this.searchEntry.style =
+            "background-color: " + (this.bg_color || "rgb(222,221,218)") + ";" +
+            " color: " + txt + ";" +
+            " caret-color: " + txt + ";" +
+            " selection-background-color: rgba(128,128,128,0.45);" +
+            " selected-color: " + txt + ";";
+        for (let icon of [this._searchInactiveIcon, this._searchActiveIcon]) {
+            if (icon) {
+                try { icon.style = "color: " + txt + ";"; } catch (e) {}
+            }
+        }
+    }
+
+    _applyIcon() {
+        if (!this.metadata || !this.metadata.path) return;
+        try {
+            this.set_applet_label("");
+            if (typeof this.hide_applet_label === "function") this.hide_applet_label(true);
+            const whiteIcon = this.metadata.path + "/panel-icon.png";
+            if (this.use_themed_icon || !GLib.file_test(whiteIcon, GLib.FileTest.EXISTS)) {
+                this.set_applet_icon_symbolic_name("edit-find-symbolic");
+            } else {
+                this.set_applet_icon_path(whiteIcon);
+            }
+        } catch (e) {
+            global.logWarning("AI Search: could not set applet icon: " + e);
+        }
+    }
+
+    _applyLayout() {
+        if (!this._searchArea) return;
+        const w = Math.max(340, Number(this.popup_width) || 560);
+        try {
+            this._searchArea.set_width(w);
+        } catch (e) {}
+        if (this._view === "rows" || this._view === "idle") this._updateHeight();
+        else if (this._view === "answer") {
+            this._setResultsHeight(this._maxResultsHeight());
+            this._fitAnswerHeight();
+        }
+    }
+
+    _maxResultsHeight() {
+        return Math.max(180, Number(this.popup_max_height) || 400);
+    }
+
+    _applyHotkey() {
+        if (this._hotkeyId) {
+            try { Main.keybindingManager.removeHotKey(this._hotkeyId); } catch (e) {}
+            this._hotkeyId = null;
+        }
+        this._hotkeyId = "ai-search-box-hotkey-" + this._instanceId;
+        if (this.keybinding) {
+            try {
+                Main.keybindingManager.addHotKey(this._hotkeyId, this.keybinding, () => {
+                    if (this._destroyed) return;
+                    if (this.menu.isOpen) {
+                        this._focusEntry();
+                    } else {
+                        this.menu.open();
+                    }
+                });
+            } catch (e) {
+                global.logError("AI Search: invalid keybinding '" + this.keybinding + "': " + e);
+            }
+        }
+        this._updateTooltip();
+    }
+
+    _updateTooltip() {
+        if (!this._ready && !this.set_applet_tooltip) return;
+        try {
+            const model = this.model || "Ollama";
+            this.set_applet_tooltip("AI Search (" + model + ") — click to open");
+        } catch (e) {}
+    }
+
+    // ------------------------------------------------------------------
+    // UI construction
+    // ------------------------------------------------------------------
+
+    _buildUi() {
+        this.menuManager = new PopupMenu.PopupMenuManager(this);
+        this.menu = new Applet.AppletPopupMenu(this, this._orientation);
+        this.menuManager.addMenu(this.menu);
+
+        this._searchArea = new St.BoxLayout({ vertical: true, style_class: "ai-search-area", x_expand: true });
+        this.menu.addActor(this._searchArea);
+
+        this._searchBox = new St.BoxLayout({ vertical: false, style_class: "ai-search-box", x_expand: true });
+        this._searchArea.add_actor(this._searchBox);
+
+        this.searchEntry = new St.Entry({
+            name: "ai-search-entry",
+            style_class: "ai-search-entry",
+            hint_text: "Search apps, files, or ask anything…",
+            track_hover: true,
+            can_focus: true,
+            x_expand: true,
+        });
+        this._searchInactiveIcon = new St.Icon({
+            style_class: "ai-search-entry-icon",
+            icon_name: "edit-find-symbolic",
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: 16,
+        });
+        this._searchActiveIcon = new St.Icon({
+            style_class: "ai-search-entry-icon",
+            icon_name: "edit-clear-symbolic",
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: 16,
+        });
+        this.searchEntry.set_secondary_icon(this._searchInactiveIcon);
+        this._searchBox.add_actor(this.searchEntry);
+
+        this._searchButton = new St.Button({
+            style_class: "ai-search-button",
+            can_focus: false,
+            reactive: true,
+            track_hover: true,
+            child: new St.Icon({
+                icon_name: "edit-find-symbolic",
+                icon_type: St.IconType.SYMBOLIC,
+                icon_size: 18,
+            }),
+        });
+        this._searchButton.connect("clicked", () => this._activatePrimary());
+        this._searchBox.add_actor(this._searchButton);
+
+        this.searchEntryText = this.searchEntry.get_clutter_text();
+        this.searchEntryText.connect("text-changed", () => this._onSearchTextChanged());
+        this.searchEntryText.connect("key-press-event", (actor, event) => this._onKeyPress(actor, event));
+        this.searchEntry.connect("secondary-icon-clicked", () => this._resetSearch(true));
+
+        this._resultsScroll = new St.ScrollView({
+            style_class: "ai-search-scroll",
+            x_expand: true,
+        });
+        this._resultsScroll.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
+        this._resultsScroll.set_clip_to_allocation(true);
+        try { this._resultsScroll.set_mouse_scrolling(true); } catch (e) {}
+        this._searchArea.add_actor(this._resultsScroll);
+
+        this._resultsBox = new St.BoxLayout({ vertical: true, style_class: "ai-search-results", x_expand: true });
+        this._resultsScroll.add_actor(this._resultsBox);
+
+        this._rowsContainer = new St.BoxLayout({ vertical: true, style_class: "ai-search-rows", x_expand: true });
+        this._resultsBox.add_actor(this._rowsContainer);
+
+        this._answerContainer = new St.BoxLayout({ vertical: true, style_class: "ai-answer-container", x_expand: true });
+        this._answerContainer.hide();
+        this._resultsBox.add_actor(this._answerContainer);
+
+        // Status row
+        this._answerStatusBox = new St.BoxLayout({ vertical: false, style_class: "ai-answer-status-box" });
+        this._answerStatusIcon = new St.Icon({
+            icon_name: "process-working-symbolic",
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: 16,
+        });
+        this._answerStatusLabel = new St.Label({ text: "", style_class: "ai-search-status" });
+        this._answerStatusBox.add_actor(this._answerStatusIcon);
+        this._answerStatusBox.add_actor(this._answerStatusLabel);
+        this._answerStatusBox.hide();
+        this._answerContainer.add_actor(this._answerStatusBox);
+
+        // Answer text
+        this._answerLabel = new St.Label({ text: "", style_class: "ai-search-answer", x_expand: true });
+        const act = this._answerLabel.get_clutter_text();
+        act.set_line_wrap(true);
+        act.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR);
+        this._answerContainer.add_actor(this._answerLabel);
+
+        // Action buttons
+        this._answerActionsBox = new St.BoxLayout({ vertical: false, style_class: "ai-answer-actions" });
+        this._copyButton = new St.Button({
+            style_class: "ai-search-action-button",
+            can_focus: false,
+            reactive: true,
+            track_hover: true,
+            child: this._buttonContent("edit-copy-symbolic", "Copy"),
+        });
+        this._copyButton.connect("clicked", () => this._copyCurrentAnswer());
+        this._answerActionsBox.add_actor(this._copyButton);
+
+        this._stopButton = new St.Button({
+            style_class: "ai-search-action-button",
+            can_focus: false,
+            reactive: true,
+            track_hover: true,
+            child: this._buttonContent("process-stop-symbolic", "Stop"),
+        });
+        this._stopButton.connect("clicked", () => this._stopStreaming());
+        this._answerActionsBox.add_actor(this._stopButton);
+
+        this._newChatButton = new St.Button({
+            style_class: "ai-search-action-button",
+            can_focus: false,
+            reactive: true,
+            track_hover: true,
+            child: this._buttonContent("edit-clear-all-symbolic", "New chat"),
+        });
+        this._newChatButton.connect("clicked", () => this._newChat(true));
+        this._answerActionsBox.add_actor(this._newChatButton);
+        this._answerContainer.add_actor(this._answerActionsBox);
+
+        // Sources
+        this._sourcesHeader = new St.Label({ text: "Sources", style_class: "ai-sources-header" });
+        this._sourcesHeader.hide();
+        this._answerContainer.add_actor(this._sourcesHeader);
+        this._sourcesBox = new St.BoxLayout({ vertical: true, style_class: "ai-sources-box", x_expand: true });
+        this._sourcesBox.hide();
+        this._answerContainer.add_actor(this._sourcesBox);
+
+        // Context menu additions
+        this._newChatItem = new PopupMenu.PopupMenuItem("New chat");
+        this._newChatItem.connect("activate", () => this._newChat(false));
+        this._applet_context_menu.addMenuItem(this._newChatItem);
+
+        this._modelMenuItem = new PopupMenu.PopupSubMenuMenuItem("Model");
+        this._applet_context_menu.addMenuItem(this._modelMenuItem);
+        this._populateModelMenu();
+        try {
+            this._applet_context_menu.connect("open-state-changed", (menu, open) => {
+                if (open) this._refreshModels(false);
+            });
+        } catch (e) {}
+
+        this.menu.connect("open-state-changed", (menu, open) => this._onMenuOpenChanged(open));
+    }
+
+    _buttonContent(iconName, text) {
+        const box = new St.BoxLayout({ vertical: false, style_class: "ai-search-action-inner" });
+        box.add_actor(new St.Icon({
+            icon_name: iconName,
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: 14,
+        }));
+        box.add_actor(new St.Label({ text: text, style_class: "ai-search-action-label" }));
+        return box;
+    }
+
+    _clearContainer(container) {
+        try {
+            const children = container.get_children();
+            for (let i = 0; i < children.length; i++) children[i].destroy();
+        } catch (e) {
+            try { container.destroy_all_children(); } catch (e2) {}
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Menu / focus / keyboard
+    // ------------------------------------------------------------------
+
+    _focusEntry() {
+        try {
+            global.stage.set_key_focus(this.searchEntry);
+        } catch (e) {}
+    }
+
+    _onMenuOpenChanged(open) {
+        if (open) {
+            if (this._apps.length === 0 || Date.now() - this._appsLastAttempt > 120000) {
+                this._refreshApps(true);
+            }
+            if (this._localAborted && this._view === "rows" && this._parsed.q &&
+                (this._parsed.mode === "all" || this._parsed.mode === "files")) {
+                this._localAborted = false;
+                this._startFreshLocal(this._parsed, this._parsed.mode === "all");
+            } else if (this._webPending && this._parsed.mode === "web" &&
+                       this._view === "rows" && this._parsed.q &&
+                       !this._busy && !this._answerStreaming) {
+                this._showWebPending(this._parsed.q);
+            }
+            this._focusEntry();
+            return;
+        }
+        // Closing the popup cancels in-flight work; completed rows/answers stay.
+        const hadPendingLocal = this._localPending;
+        const wasBusy = this._busy || this._answerStreaming;
+        this._cancelDebounce();
+        if (hadPendingLocal) {
+            this._localAborted = true;
+        }
+        this._cancelLocalSearch();
+        if (hadPendingLocal) {
+            this._local.files = this._local.files === null ? [] : this._local.files;
+            this._local.content = this._local.content === null ? [] : this._local.content;
+            this._local.done = true;
+        }
+        this._enterWhenReady = false;
+        if (wasBusy) {
+            this._cancelActiveRequest();
+            this._answerStreaming = false;
+            this._answerStopped = true;
+            this._busy = false;
+            if (this._view === "answer") {
+                this._setStatus("Stopped. Press Enter to try again.", "dialog-information-symbolic");
+                if (this._sources.length > 0) this._renderSources(this._sources);
+                this._updateAnswerButtons();
+                this._fitAnswerHeight();
+            }
+        }
+    }
+
+    on_applet_clicked(event) {
+        this.menu.toggle();
+        if (this.menu.isOpen) this._focusEntry();
+    }
+
+    on_orientation_changed(orientation) {
+        this._orientation = orientation;
+    }
+
+    on_applet_removed_from_panel() {
+        this._destroyed = true;
+        this._cancelDebounce();
+        this._cancelLocalSearch();
+        this._cancelActiveRequest();
+        if (this._copyFlashId) {
+            try { GLib.source_remove(this._copyFlashId); } catch (e) {}
+            this._copyFlashId = 0;
+        }
+        if (this._hotkeyId) {
+            try { Main.keybindingManager.removeHotKey(this._hotkeyId); } catch (e) {}
+            this._hotkeyId = null;
+        }
+        try { this.settings.finalize(); } catch (e) {}
+    }
+
+    _onKeyPress(actor, event) {
+        const symbol = event.get_key_symbol();
+        const state = event.get_state();
+        const shift = (state & Clutter.ModifierType.SHIFT_MASK) !== 0;
+
+        if (symbol === Clutter.KEY_Escape) {
+            if (this._busy || this._answerStreaming) {
+                this._stopStreaming();
+                return Clutter.EVENT_STOP;
+            }
+            return Clutter.EVENT_PROPAGATE;
+        }
+        if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter) {
+            if (shift) {
+                const q = (this._parsed && this._parsed.q) ? this._parsed.q : this.searchEntry.get_text().trim();
+                if (q) this._openBrowserSearch(q);
+                return Clutter.EVENT_STOP;
+            }
+            this._activatePrimary();
+            return Clutter.EVENT_STOP;
+        }
+        if (symbol === Clutter.KEY_Up || symbol === Clutter.KEY_KP_Up) {
+            if (this._view === "rows") {
+                this._moveSelection(-1);
+                return Clutter.EVENT_STOP;
+            }
+            return Clutter.EVENT_PROPAGATE;
+        }
+        if (symbol === Clutter.KEY_Down || symbol === Clutter.KEY_KP_Down) {
+            if (this._view === "rows") {
+                this._moveSelection(1);
+                return Clutter.EVENT_STOP;
+            }
+            return Clutter.EVENT_PROPAGATE;
+        }
+        return Clutter.EVENT_PROPAGATE;
+    }
+
+    _activatePrimary() {
+        if (this._view === "rows") {
+            if (this._selectedIndex >= 0 && this._rows[this._selectedIndex]) {
+                const row = this._rows[this._selectedIndex];
+                if (row.activate) {
+                    row.activate();
+                } else if (row.selectable === false && this._localPending) {
+                    this._enterWhenReady = true;
+                }
+            } else if (this._localPending) {
+                this._enterWhenReady = true;
+            }
+            return;
+        }
+        if (this._view === "answer" && !this._busy) {
+            if (this._answerStopped || this._answerError) {
+                this._retryAnswer();
+            }
+        }
+    }
+
+    _clearQuery() {
+        this._resetting = true;
+        try { this.searchEntry.set_text(""); } catch (e) {}
+        this._resetting = false;
+        this._updateSecondaryIcon("");
+    }
+
+    _resetSearch(focus) {
+        this._cancelDebounce();
+        this._cancelLocalSearch();
+        this._cancelActiveRequest();
+        this._answerStreaming = false;
+        this._busy = false;
+        this._localAborted = false;
+        this._webPending = false;
+        this._enterWhenReady = false;
+        this._answerStopped = false;
+        this._answerError = "";
+        this._answerText = "";
+        this._sources = [];
+        this._parsed = { mode: "all", q: "" };
+        this._activeQuery = "";
+        this._clearQuery();
+        this._showIdle();
+        if (focus) this._focusEntry();
+    }
+
+    _closeAndReset() {
+        const localWasPending = this._localPending;
+        this._cancelDebounce();
+        this._cancelLocalSearch();
+        this._enterWhenReady = false;
+        if (this.reset_after_action) {
+            this._resetSearch(false);
+        } else {
+            this._cancelActiveRequest();
+            this._answerStreaming = false;
+            this._busy = false;
+            // Let the next open retry the local search if we interrupted it.
+            if (localWasPending) this._localAborted = true;
+        }
+        this.menu.close();
+    }
+
+    _afterExternalAction() {
+        this._closeAndReset();
+    }
+
+    _onSearchTextChanged() {
+        if (this._resetting) return;
+        const text = this.searchEntry.get_text();
+        this._updateSecondaryIcon(text);
+
+        // Typing starts a new interaction: stop any request in progress.
+        this._cancelDebounce();
+        this._cancelLocalSearch();
+        if (this._busy || this._answerStreaming) {
+            this._cancelActiveRequest();
+            this._answerStreaming = false;
+        }
+        this._enterWhenReady = false;
+        this._answerStopped = false;
+        this._answerError = "";
+        this._webPending = false;
+        this._localAborted = false;
+
+        if (!text.trim()) {
+            this._parsed = { mode: "all", q: "" };
+            this._showIdle();
+            return;
+        }
+
+        const parsed = this._parseQuery(text);
+        this._parsed = parsed;
+
+        if (!parsed.q) {
+            if (parsed.mode === "ask") this._showHint("Type a question after ?");
+            else if (parsed.mode === "web") this._showHint("Type a search after !");
+            else if (parsed.mode === "web_ai") this._showHint("Type a question after @");
+            else if (parsed.mode === "apps") this._showHint("Type an app name after >");
+            else if (parsed.mode === "files") this._showHint("Type a file name after /");
+            else this._showIdle();
+            return;
+        }
+
+        if (parsed.mode === "ask") {
+            this._showActionRows([this._makeAskRow(parsed.q)]);
+            return;
+        }
+        if (parsed.mode === "web_ai") {
+            this._showActionRows([this._makeWebAiRow(parsed.q)]);
+            return;
+        }
+        if (parsed.mode === "web") {
+            this._showWebPending(parsed.q);
+            return;
+        }
+        if (parsed.mode === "apps") {
+            this._renderAppsOnly(parsed.q);
+            return;
+        }
+        if (parsed.mode === "files") {
+            this._startFreshLocal(parsed, false);
+            return;
+        }
+        this._startFreshLocal(parsed, true);
+    }
+
+    _parseQuery(text) {
+        const t = String(text || "").trim();
+        if (t.charAt(0) === ">") return { mode: "apps", q: t.slice(1).trim() };
+        if (t.charAt(0) === "/") return { mode: "files", q: t.slice(1).trim() };
+        if (t.charAt(0) === "!") return { mode: "web", q: t.slice(1).trim() };
+        if (t.charAt(0) === "?") return { mode: "ask", q: t.slice(1).trim() };
+        if (t.charAt(0) === "@") return { mode: "web_ai", q: t.slice(1).trim() };
+        return { mode: "all", q: t };
+    }
+
+    _updateSecondaryIcon(text) {
+        if (!this.searchEntry) return;
+        this.searchEntry.set_secondary_icon(text.length > 0 ? this._searchActiveIcon : this._searchInactiveIcon);
+        this._applyEntryStyle();
+    }
+
+    // ------------------------------------------------------------------
+    // Idle / hints / rows
+    // ------------------------------------------------------------------
+
+    _showIdle() {
+        this._view = "idle";
+        this._webPending = false;
+        this._rows = [];
+        this._selectedIndex = -1;
+        this._answerContainer.hide();
+        this._rowsContainer.show();
+        this._clearContainer(this._rowsContainer);
+
+        const lines = [
+            { text: "Search apps and files — or ask your local AI", cls: "ai-search-help-title", opacity: 255 },
+            { text: "?  Ask Ollama        @  Web results + AI summary", cls: "ai-search-help-line", opacity: 210 },
+            { text: "!  DuckDuckGo results        >  apps        /  files", cls: "ai-search-help-line", opacity: 210 },
+            { text: "Enter open · Shift+Enter Google · Esc close", cls: "ai-search-help-line", opacity: 165 },
+            { text: "Model: " + (this.model || "—") + " · history: " + Math.floor(this._conversation.length / 2) + " messages", cls: "ai-search-help-line", opacity: 150 },
+        ];
+        this._helpLineCount = lines.length;
+        for (let line of lines) {
+            const label = new St.Label({ text: line.text, style_class: line.cls, x_expand: true });
+            label.set_opacity(line.opacity);
+            this._rowsContainer.add_actor(label);
+        }
+        this._updateHeight();
+        this._scrollToTop();
+    }
+
+    _showHint(text) {
+        this._view = "rows";
+        this._answerContainer.hide();
+        this._rowsContainer.show();
+        this._setRows([
+            {
+                id: "hint:" + text,
+                selectable: false,
+                icon: "dialog-information-symbolic",
+                title: text,
+                subtitle: "",
+                badge: "",
+            },
+        ]);
+        this._setResultsHeight(64);
+        this._scrollToTop();
+    }
+
+    _showActionRows(rows) {
+        this._answerContainer.hide();
+        this._rowsContainer.show();
+        const list = rows.slice();
+        if (this._parsed.mode === "all") {
+            list.push(this._makeAskRow(this._parsed.q));
+            list.push(this._makeBrowserRow(this._parsed.q));
+        }
+        this._setRows(list);
+        this._setResultsHeight(Math.max(64, Math.min(this._maxResultsHeight(), list.length * 54 + 10)));
+        this._scrollToTop();
+    }
+
+    _makeAskRow(query) {
+        const toolsText = this.enable_tools ? " · can search files & apps" : "";
+        return {
+            id: "action:ask:" + query,
+            icon: "system-run-symbolic",
+            title: "Ask Ollama: “" + _truncate(query, 70) + "”",
+            subtitle: "Model: " + (this.model || "—") + toolsText,
+            badge: "AI",
+            activate: () => this._startAsk(query),
+        };
+    }
+
+    _makeWebAiRow(query) {
+        return {
+            id: "action:webai:" + query,
+            icon: "web-browser-symbolic",
+            title: "Search the web + AI summary: “" + _truncate(query, 70) + "”",
+            subtitle: "Web results · top " + (Number(this.web_summary_pages) || 3) + " pages · " + (this.model || "—"),
+            badge: "Web+AI",
+            activate: () => this._startWebAI(query),
+        };
+    }
+
+    _makeWebRow(query) {
+        return {
+            id: "action:web:" + query,
+            icon: "web-browser-symbolic",
+            title: "Search DuckDuckGo for “" + _truncate(query, 70) + "”",
+            subtitle: "Press Enter, or wait a moment…",
+            badge: "Web",
+            activate: () => this._startWeb(query),
+        };
+    }
+
+    _makeBrowserRow(query) {
+        return {
+            id: "action:browser:" + query,
+            icon: "web-browser-symbolic",
+            title: "Search Google in browser for “" + _truncate(query, 70) + "”",
+            subtitle: this.browser_search_url || "https://www.google.com/search?q=",
+            badge: "Web",
+            activate: () => this._openBrowserSearch(query),
+        };
+    }
+
+    _showWebPending(query) {
+        this._webPending = true;
+        if (this._webDebounceId) {
+            try { GLib.source_remove(this._webDebounceId); } catch (e) {}
+            this._webDebounceId = 0;
+        }
+        this._showActionRows([this._makeWebRow(query)]);
+        this._webDebounceId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 420, () => {
+            this._webDebounceId = 0;
+            if (this._destroyed) return GLib.SOURCE_REMOVE;
+            if (this._webPending && this._parsed.mode === "web" && this._parsed.q === query &&
+                this._view === "rows") {
+                this._startWeb(query);
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _setRows(rows) {
+        this._view = "rows";
+        const prev = this._rows[this._selectedIndex];
+        const prevId = prev ? prev.id : null;
+        this._rows = rows;
+
+        this._clearContainer(this._rowsContainer);
+        for (let i = 0; i < rows.length; i++) {
+            const actor = this._buildRowActor(rows[i], i);
+            rows[i].actor = actor;
+            this._rowsContainer.add_actor(actor);
+        }
+
+        let newSel = -1;
+        // Keep the cursor on a chosen result, but let fallback action rows
+        // (Ask/Browser) give way to real results that arrive later.
+        if (prevId && prevId.indexOf("action:") !== 0) {
+            for (let i = 0; i < rows.length; i++) {
+                if (rows[i].id === prevId && rows[i].selectable !== false) {
+                    newSel = i;
+                    break;
+                }
+            }
+        }
+        if (newSel < 0) {
+            for (let i = 0; i < rows.length; i++) {
+                if (rows[i].selectable !== false) {
+                    newSel = i;
+                    break;
+                }
+            }
+        }
+        this._selectedIndex = newSel;
+        this._highlightSelection();
+        this._updateHeight();
+        this._ensureRowVisible();
+
+        if (this._enterWhenReady) {
+            this._enterWhenReady = false;
+            if (newSel >= 0 && rows[newSel] && rows[newSel].activate) {
+                const targetId = rows[newSel].id;
+                GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                    if (this._view !== "rows") return GLib.SOURCE_REMOVE;
+                    const row = this._rows[this._selectedIndex];
+                    if (row && row.id === targetId && row.activate) row.activate();
+                    return GLib.SOURCE_REMOVE;
+                });
+            }
+        }
+    }
+
+    _buildRowActor(row, index) {
+        const selectable = row.selectable !== false;
+        // x_fill makes short rows use the full width instead of shrinking and centering.
+        const inner = new St.BoxLayout({ vertical: false, style_class: "ai-search-row-inner", x_expand: true });
+        inner.x_fill = true;
+
+        let icon;
+        if (typeof row.icon === "string" && row.icon.charAt(0) === "/" &&
+            GLib.file_test(row.icon, GLib.FileTest.EXISTS)) {
+            icon = new St.Icon({
+                gicon: Gio.FileIcon.new(Gio.File.new_for_path(row.icon)),
+                icon_size: 24,
+                style_class: "ai-search-row-icon",
+            });
+        } else {
+            icon = new St.Icon({
+                icon_name: row.icon || "text-x-generic-symbolic",
+                icon_type: row.fullcolor ? St.IconType.FULLCOLOR : St.IconType.SYMBOLIC,
+                icon_size: 24,
+                style_class: "ai-search-row-icon",
+            });
+        }
+        inner.add(icon, { y_fill: false, y_align: St.Align.MIDDLE });
+
+        const textBox = new St.BoxLayout({ vertical: true, style_class: "ai-search-row-text", x_expand: true });
+        const title = new St.Label({
+            text: _truncate(row.title || "", 100),
+            style_class: row.titleClass || "ai-search-row-title",
+            x_expand: true,
+        });
+        title.get_clutter_text().ellipsize = EllipsizeMode.END;
+        textBox.add_actor(title);
+
+        if (row.subtitle) {
+            const sub = new St.Label({
+                text: _truncate(row.subtitle, 130),
+                style_class: "ai-search-row-subtitle",
+                x_expand: true,
+            });
+            sub.get_clutter_text().ellipsize = EllipsizeMode.END;
+            sub.set_opacity(170);
+            textBox.add_actor(sub);
+        }
+        inner.add_actor(textBox);
+
+        if (row.badge) {
+            const badge = new St.Label({ text: row.badge, style_class: "ai-search-row-badge" });
+            inner.add(badge, { y_fill: false, y_align: St.Align.MIDDLE });
+        }
+
+        if (selectable) {
+            const button = new St.Button({
+                style_class: "ai-search-row",
+                can_focus: false,
+                reactive: true,
+                track_hover: true,
+                x_expand: true,
+                child: inner,
+            });
+            // St.Bin centres children unless it fills its allocated width.
+            button.x_fill = true;
+            button.x_align = St.Align.START;
+            button.connect("clicked", () => {
+                if (index >= 0 && index < this._rows.length) this._activateRow(index);
+            });
+            return button;
+        }
+        const holder = new St.BoxLayout({ vertical: false, style_class: "ai-search-row ai-search-row-disabled", x_expand: true });
+        holder.add(inner, { x_expand: true, x_fill: true });
+        holder.set_opacity(170);
+        return holder;
+    }
+
+    _highlightSelection() {
+        for (let i = 0; i < this._rows.length; i++) {
+            const row = this._rows[i];
+            if (!row.actor || !row.actor.add_style_class_name) continue;
+            if (i === this._selectedIndex && row.selectable !== false) {
+                row.actor.add_style_class_name("ai-search-row-selected");
+            } else {
+                row.actor.remove_style_class_name("ai-search-row-selected");
+            }
+        }
+    }
+
+    _moveSelection(delta) {
+        const n = this._rows.length;
+        if (!n) return;
+        let cur = this._selectedIndex;
+        for (let step = 1; step <= n; step++) {
+            let idx = ((cur < 0 ? (delta > 0 ? -1 : n) : cur) + delta * step) % n;
+            if (idx < 0) idx += n;
+            if (this._rows[idx] && this._rows[idx].selectable !== false) {
+                this._selectedIndex = idx;
+                this._highlightSelection();
+                this._ensureRowVisible();
+                return;
+            }
+        }
+    }
+
+    _ensureRowVisible() {
+        const row = this._rows[this._selectedIndex];
+        if (!row || !row.actor) return;
+        const actor = row.actor;
+        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            if (this._destroyed || this._view !== "rows") return GLib.SOURCE_REMOVE;
+            // Rows are rebuilt on every update; ignore an idle callback whose actor
+            // was replaced/destroyed by a newer render.
+            if (this._rows[this._selectedIndex] !== row || row.actor !== actor) {
+                return GLib.SOURCE_REMOVE;
+            }
+            try {
+                const adj = this._resultsScroll.vscroll.adjustment;
+                const box = actor.get_allocation_box();
+                const top = box.y1;
+                const bottom = box.y2;
+                if (top < adj.value) {
+                    adj.set_value(Math.max(0, top));
+                } else if (bottom > adj.value + adj.page_size) {
+                    adj.set_value(Math.max(0, bottom - adj.page_size));
+                }
+            } catch (e) {}
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _activateRow(index) {
+        const row = this._rows[index];
+        if (!row) return;
+        if (row.selectable === false) {
+            if (this._view === "rows" && this._localPending) this._enterWhenReady = true;
+            return;
+        }
+        if (row.activate) row.activate();
+    }
+
+    // ------------------------------------------------------------------
+    // Local search
+    // ------------------------------------------------------------------
+
+    _settingsRoots() {
+        return _splitSettingList(this.search_roots);
+    }
+
+    _settingsExcludes() {
+        return _splitSettingList(this.excluded_dirs);
+    }
+
+    _cancelDebounce() {
+        if (this._localDebounceId) {
+            try { GLib.source_remove(this._localDebounceId); } catch (e) {}
+            this._localDebounceId = 0;
+        }
+        if (this._webDebounceId) {
+            try { GLib.source_remove(this._webDebounceId); } catch (e) {}
+            this._webDebounceId = 0;
+        }
+    }
+
+    _cancelLocalSearch() {
+        this._localSeq++;
+        this._localPending = false;
+        if (this._localHandle) {
+            try { this._localHandle.cancel(); } catch (e) {}
+            this._localHandle = null;
+        }
+    }
+
+    _filterApps(query, limit) {
+        const tokens = _normalizeQuery(query);
+        if (!tokens.length || !this._apps.length) return [];
+        const phrase = tokens.join(" ");
+        const scored = [];
+        for (let app of this._apps) {
+            const name = String(app.name || "").toLowerCase();
+            const hay = [app.name, app.generic, app.comment, app.keywords, app.categories, app.id].join(" ").toLowerCase();
+            let ok = true;
+            for (let t of tokens) {
+                if (hay.indexOf(t) === -1) { ok = false; break; }
+            }
+            if (!ok) continue;
+            let score = 0;
+            if (name === phrase) score += 1000;
+            else {
+                let allInName = true;
+                for (let t of tokens) if (name.indexOf(t) === -1) { allInName = false; break; }
+                if (allInName) score += 600;
+            }
+            if (name.indexOf(tokens[0]) === 0) score += 300;
+            if (tokens.length > 1 && name.indexOf(tokens[0]) === 0) score += 100;
+            score -= name.length * 0.1;
+            scored.push({ score: score, app: app });
+        }
+        scored.sort((a, b) => (b.score - a.score) || a.app.name.localeCompare(b.app.name));
+        return scored.slice(0, limit).map(x => x.app);
+    }
+
+    _renderAppsOnly(query) {
+        const apps = this._filterApps(query, Number(this.max_results) || 10);
+        const rows = apps.map(app => this._makeAppRow(app));
+        if (!rows.length) {
+            rows.push({
+                id: "noapps:" + query,
+                selectable: false,
+                icon: "application-x-executable-symbolic",
+                title: "No matching apps",
+                subtitle: this._appsLoadedAt === 0 ? "Still loading the app list…" : "Try a different name or prefix",
+                badge: "",
+            });
+        }
+        this._answerContainer.hide();
+        this._rowsContainer.show();
+        this._setRows(rows);
+        this._setResultsHeight(Math.max(64, Math.min(this._maxResultsHeight(), rows.length * 54 + 10)));
+        this._scrollToTop();
+    }
+
+    _makeAppRow(app) {
+        return {
+            id: "app:" + app.id,
+            icon: app.icon || "application-x-executable",
+            fullcolor: true,
+            title: app.name,
+            subtitle: app.comment || app.generic || app.id,
+            badge: "App",
+            activate: () => {
+                this._launchApp(app);
+                this._afterExternalAction();
+            },
+        };
+    }
+
+    _makeFileRow(f) {
+        return {
+            id: (f.is_dir ? "dir:" : "file:") + f.path,
+            icon: f.is_dir ? "folder-symbolic" : "text-x-generic-symbolic",
+            title: f.name || f.path,
+            subtitle: _shortenHome(f.dir),
+            badge: f.is_dir ? "Folder" : "File",
+            activate: () => {
+                this._openPath(f.path);
+                this._afterExternalAction();
+            },
+        };
+    }
+
+    _makeContentRow(c) {
+        return {
+            id: "content:" + c.path,
+            icon: "edit-find-symbolic",
+            title: c.name,
+            subtitle: _shortenHome(c.dir) + ":" + c.line_no + " · " + (c.line || ""),
+            badge: "In file",
+            activate: () => {
+                this._openPath(c.path);
+                this._afterExternalAction();
+            },
+        };
+    }
+
+    _startFreshLocal(parsed, includeApps) {
+        this._cancelDebounce();
+        this._cancelLocalSearch();
+        const seq = this._localSeq;
+        this._local = { calc: null, files: null, content: null, done: false };
+        this._localPending = true;
+        this._localAborted = false;
+        this._localIncludeApps = includeApps;
+        this._localQuery = parsed.q;
+        this._localMode = parsed.mode;
+        this._enterWhenReady = false;
+
+        this._view = "rows";
+        this._answerContainer.hide();
+        this._rowsContainer.show();
+
+        // Immediate partial render (calculator + apps from cache; files arrive
+        // from the helper after a short debounce).
+        this._renderLocalRows();
+
+        const delay = 90;
+        this._localDebounceId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
+            this._localDebounceId = 0;
+            if (this._destroyed || seq !== this._localSeq) return GLib.SOURCE_REMOVE;
+            this._launchLocalSearch(seq, parsed);
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _launchLocalSearch(seq, parsed) {
+        const payload = {
+            action: "local",
+            query: parsed.q,
+            mode: parsed.mode,
+            roots: this._settingsRoots(),
+            excludes: this._settingsExcludes(),
+            content: !!this.search_content,
+            max_results: Number(this.max_results) || 10,
+            calc: parsed.mode === "all",
+        };
+        const handle = this._spawnHelper(payload, (msg) => {
+            if (seq !== this._localSeq || this._destroyed) return;
+            if (msg.type === "calc") {
+                this._local.calc = (msg.result === null || msg.result === undefined) ? null : String(msg.result);
+                this._renderLocalRows();
+            } else if (msg.type === "files") {
+                this._local.files = Array.isArray(msg.results) ? msg.results : [];
+                if (!this.search_content) this._local.content = this._local.content || [];
+                this._renderLocalRows();
+            } else if (msg.type === "content") {
+                this._local.content = Array.isArray(msg.results) ? msg.results : [];
+                this._renderLocalRows();
+            } else if (msg.type === "done") {
+                this._local.done = true;
+                if (this._local.files === null) this._local.files = [];
+                if (this._local.content === null) this._local.content = [];
+                this._local.contentDone = true;
+                this._localPending = false;
+                this._renderLocalRows();
+            } else if (msg.type === "error") {
+                this._local.done = true;
+                this._localPending = false;
+                if (this._local.files === null) this._local.files = [];
+                if (this._local.content === null) this._local.content = [];
+                this._local.error = msg.message || "Local search failed";
+                this._renderLocalRows();
+            }
+        }, (code) => {
+            if (seq !== this._localSeq || this._destroyed) return;
+            if (this._localPending) {
+                this._local.done = true;
+                this._localPending = false;
+                if (this._local.files === null) this._local.files = [];
+                if (this._local.content === null) this._local.content = [];
+                this._local.error = "File search stopped unexpectedly";
+                this._renderLocalRows();
+            }
+        });
+        if (seq === this._localSeq && this._localPending) this._localHandle = handle;
+    }
+
+    _renderLocalRows() {
+        if (this._destroyed || this._view !== "rows" || this._localAborted) return;
+        const parsed = { mode: this._localMode || "all", q: this._localQuery || "" };
+        const maxResults = Number(this.max_results) || 10;
+        const rows = [];
+        const filesPending = this._local.files === null && this._local.done !== true;
+        const contentPending = !!this.search_content &&
+            this._local.files !== null &&
+            this._local.content === null &&
+            !this._local.done;
+
+        // Calculator
+        if (parsed.mode === "all" && this._local.calc) {
+            const result = this._local.calc;
+            rows.push({
+                id: "calc:" + result,
+                icon: "accessories-calculator-symbolic",
+                title: "= " + result,
+                subtitle: "Press Enter to copy · " + this._localQuery,
+                badge: "Calc",
+                activate: () => {
+                    this._copyToClipboard(result);
+                    this._afterExternalAction();
+                },
+            });
+        }
+
+        // Direct URL (plain mode only)
+        if (parsed.mode === "all" && _looksLikeUrl(this._localQuery)) {
+            const url = _normalizeUrl(this._localQuery);
+            rows.push({
+                id: "url:" + url,
+                icon: "web-browser-symbolic",
+                title: _truncate(url, 90),
+                subtitle: "Open in default browser",
+                badge: "URL",
+                activate: () => {
+                    this._openUrl(url);
+                    this._afterExternalAction();
+                },
+            });
+        }
+
+        // Apps
+        if (parsed.mode === "all" || parsed.mode === "apps") {
+            const apps = this._filterApps(this._localQuery, maxResults);
+            for (let app of apps) rows.push(this._makeAppRow(app));
+        }
+
+        // Files
+        if (this._local.files !== null) {
+            for (let f of this._local.files) rows.push(this._makeFileRow(f));
+        } else if (filesPending) {
+            rows.push({
+                id: "loading:files",
+                selectable: false,
+                icon: "process-working-symbolic",
+                title: "Searching files…",
+                subtitle: "",
+                badge: "",
+            });
+        }
+
+        // Content matches
+        if (this._local.content !== null) {
+            for (let c of this._local.content) rows.push(this._makeContentRow(c));
+        }
+        if (contentPending) {
+            rows.push({
+                id: "loading:content",
+                selectable: false,
+                icon: "process-working-symbolic",
+                title: "Searching inside files…",
+                subtitle: "Name results are ready; content results will appear here",
+                badge: "",
+            });
+        }
+
+        // If the helper returned no local records at all, say so.
+        if (parsed.mode === "files" && this._local.files !== null && this._local.files.length === 0 &&
+            (this._local.content === null || this._local.content.length === 0) && this._local.done) {
+            rows.push({
+                id: "nofiles:" + this._localQuery,
+                selectable: false,
+                icon: "text-x-generic-symbolic",
+                title: "No matching files",
+                subtitle: this.search_content ? "Name and content searches found nothing" : "Try a different name",
+                badge: "",
+            });
+        }
+        if (this._local.error) {
+            rows.push({
+                id: "localerror",
+                selectable: false,
+                icon: "dialog-error-symbolic",
+                title: "Local search problem",
+                subtitle: this._local.error,
+                badge: "",
+            });
+        }
+
+        // Action rows in plain mode appear as soon as a selectable local row
+        // exists (or the file-name search has returned).
+        if (parsed.mode === "all") {
+            const showActions = this._local.files !== null ||
+                rows.some(r => r.selectable !== false && r.id.indexOf("loading:") !== 0);
+            if (showActions) {
+                rows.push(this._makeAskRow(this._localQuery));
+                rows.push(this._makeBrowserRow(this._localQuery));
+            }
+        }
+
+        this._answerContainer.hide();
+        this._rowsContainer.show();
+        this._setRows(rows);
+    }
+
+    // ------------------------------------------------------------------
+    // Helper process plumbing
+    // ------------------------------------------------------------------
+
+    _spawnHelper(payload, onEvent, onExit) {
+        const helper = this.metadata.path + "/helper.py";
+        let proc;
+        try {
+            proc = Gio.Subprocess.new(
+                [this._pythonPath, "-u", helper],
+                Gio.SubprocessFlags.STDIN_PIPE | Gio.SubprocessFlags.STDOUT_PIPE
+            );
+        } catch (e) {
+            global.logError("AI Search: could not start helper: " + e);
+            if (onExit) onExit(-1);
+            return { cancel: function () {} };
+        }
+
+        let ended = false;
+        const finish = (code) => {
+            if (ended) return;
+            ended = true;
+            if (onExit) {
+                try { onExit(code); } catch (e) { global.logError("AI Search: helper exit handler: " + e); }
+            }
+        };
+
+        try {
+            const stdinStream = new Gio.DataOutputStream({ base_stream: proc.get_stdin_pipe() });
+            stdinStream.put_string(JSON.stringify(payload), null);
+            stdinStream.close(null);
+        } catch (e) {
+            global.logWarning("AI Search: could not send request to helper: " + e);
+        }
+
+        const stdout = new Gio.DataInputStream({ base_stream: proc.get_stdout_pipe() });
+        const readNext = () => {
+            if (ended) return;
+            stdout.read_line_async(GLib.PRIORITY_DEFAULT, null, (stream, res) => {
+                if (ended) return;
+                let line = null;
+                try {
+                    const result = stream.read_line_finish_utf8(res);
+                    line = result[0];
+                } catch (e) {
+                    finish(-1);
+                    return;
+                }
+                if (line === null) {
+                    finish(0);
+                    return;
+                }
+                let msg = null;
+                try { msg = JSON.parse(line); } catch (e) { msg = null; }
+                if (msg) {
+                    try { onEvent(msg); } catch (e) { global.logError("AI Search: event handler: " + e); }
+                }
+                if (!ended) readNext();
+            });
+        };
+        readNext();
+
+        try {
+            proc.wait_async(null, (p, res) => {
+                try { p.wait_finish(res); } catch (e) {}
+            });
+        } catch (e) {}
+
+        return {
+            cancel: () => {
+                if (ended) return;
+                ended = true;
+                try { proc.force_exit(); } catch (e) {}
+            },
+        };
+    }
+
+    _cancelActiveRequest() {
+        this._requestSeq++;
+        this._busy = false;
+        if (this._activeHandle) {
+            try { this._activeHandle.cancel(); } catch (e) {}
+            this._activeHandle = null;
+        }
+    }
+
+    _runStreamingRequest(payload, onEvent) {
+        this._cancelLocalSearch();
+        this._cancelDebounce();
+        this._cancelActiveRequest();
+        const seq = ++this._requestSeq;
+        this._busy = true;
+        let finished = false;
+        const handle = this._spawnHelper(payload, (msg) => {
+            if (seq !== this._requestSeq || this._destroyed) return;
+            if (msg.type === "done") {
+                if (finished) return;
+                finished = true;
+                this._busy = false;
+                this._activeHandle = null;
+                onEvent(msg);
+                return;
+            }
+            onEvent(msg);
+        }, (code) => {
+            if (seq !== this._requestSeq || this._destroyed || finished) return;
+            finished = true;
+            this._busy = false;
+            this._activeHandle = null;
+            onEvent({ type: "helper_exit", code: code });
+        });
+        if (seq === this._requestSeq && this._busy) this._activeHandle = handle;
+        return seq;
+    }
+
+    // ------------------------------------------------------------------
+    // Answer view
+    // ------------------------------------------------------------------
+
+    _enterAnswerView(mode, initialStatus) {
+        this._view = "answer";
+        this._rows = [];
+        this._selectedIndex = -1;
+        this._clearContainer(this._rowsContainer);
+        this._rowsContainer.hide();
+        this._answerContainer.show();
+
+        this._answerMode = mode;
+        this._answerText = "";
+        this._answerError = "";
+        this._answerStopped = false;
+        this._sources = [];
+        this._answerStreaming = true;
+
+        this._answerLabel.set_text("");
+        this._setStatus(initialStatus || "", "process-working-symbolic");
+        this._renderSources([]);
+        this._updateAnswerButtons();
+        this._setResultsHeight(96);
+        this._scrollToTop();
+    }
+
+    _setStatus(text, iconName) {
+        if (!text) {
+            this._answerStatusBox.hide();
+            return;
+        }
+        if (iconName) {
+            try { this._answerStatusIcon.icon_name = iconName; } catch (e) {}
+            this._answerStatusIcon.show();
+        } else {
+            this._answerStatusIcon.hide();
+        }
+        this._answerStatusLabel.set_text(text);
+        this._answerStatusBox.show();
+    }
+
+    _updateAnswerButtons() {
+        if (this._view !== "answer") return;
+        const streaming = this._answerStreaming;
+        this._stopButton.visible = streaming;
+        this._copyButton.visible = !streaming && this._answerText.trim().length > 0;
+        this._answerActionsBox.show();
+    }
+
+    _appendAnswerDelta(text) {
+        if (!text) return;
+        const first = this._answerText.length === 0;
+        this._answerText += text;
+        this._answerLabel.set_text(_formatAnswerText(this._answerText));
+        this._syncAnswerLabelHeight();
+        if (first) {
+            this._setResultsHeight(this._maxResultsHeight());
+            this._setStatus("Answering…", "process-working-symbolic");
+        }
+        this._scrollAnswerToBottom();
+    }
+
+    _clearAnswerText() {
+        this._answerText = "";
+        this._answerLabel.set_text("");
+        this._updateAnswerButtons();
+    }
+
+    _scrollAnswerToBottom() {
+        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            if (this._destroyed || this._view !== "answer") return GLib.SOURCE_REMOVE;
+            try {
+                const adj = this._resultsScroll.vscroll.adjustment;
+                adj.set_value(Math.max(0, adj.upper - adj.page_size));
+            } catch (e) {}
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _answerLabelWidth() {
+        // The wrapped label sits inside: popup - 20px search area padding -
+        // 21px scrollbar gutter - 22px answer padding. Using the configured
+        // popup width (not the live allocation) keeps measuring stable while
+        // text is streaming before the next layout pass.
+        return Math.max(120, Math.round((Number(this.popup_width) || 560) - 63));
+    }
+
+    _syncAnswerLabelHeight() {
+        // A wrapped St.Label reports a tiny minimum height, so a constrained
+        // BoxLayout would squash long answers instead of scrolling. Pin the
+        // label to its wrapped natural height so the scroll view can overflow.
+        if (!this._answerLabel) return;
+        try {
+            const width = this._answerLabelWidth();
+            this._answerLabel.set_width(width);
+            this._answerLabel.set_height(-1);
+            if (!String(this._answerLabel.text || "").trim()) return;
+            const pref = this._answerLabel.get_preferred_height(width);
+            const nat = (pref && pref.length >= 2 && isFinite(pref[1])) ? Math.round(pref[1]) : 0;
+            if (nat > 0) this._answerLabel.set_height(nat);
+        } catch (e) {}
+    }
+
+    _fitAnswerHeight() {
+        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            if (this._destroyed || this._view !== "answer") return GLib.SOURCE_REMOVE;
+            let target = 120;
+            try {
+                this._syncAnswerLabelHeight();
+                const width = Math.max(200, this._resultsScroll.width || this._searchArea.width || 520);
+                const pref = this._answerContainer.get_preferred_height(width);
+                if (pref && pref.length >= 2 && isFinite(pref[1]) && pref[1] > 0) {
+                    target = Math.round(pref[1] + 6);
+                } else if (this._answerContainer.height > 0) {
+                    target = Math.round(this._answerContainer.height + 6);
+                }
+            } catch (e) {}
+            this._currentScrollHeight = -1;
+            this._setResultsHeight(Math.min(this._maxResultsHeight(), Math.max(96, target)));
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _finishAnswer(finalText, sources, addToConversation, query) {
+        if (typeof finalText === "string" && finalText.length > 0 && finalText.trim().length > 0) {
+            this._answerText = finalText;
+            this._answerLabel.set_text(_formatAnswerText(finalText));
+            this._syncAnswerLabelHeight();
+        }
+        if (Array.isArray(sources)) this._sources = sources;
+        this._answerStreaming = false;
+        this._busy = false;
+        this._answerStopped = false;
+        this._answerError = "";
+        this._setStatus("");
+        this._renderSources(this._sources);
+        this._updateAnswerButtons();
+        if (this._answerText.trim().length > 0) {
+            this._setResultsHeight(this._maxResultsHeight());
+            this._fitAnswerHeight();
+        } else {
+            this._setStatus("The model returned an empty answer.", "dialog-information-symbolic");
+            this._answerStopped = true;
+            this._setResultsHeight(this._sources.length ? this._maxResultsHeight() : 120);
+            this._fitAnswerHeight();
+        }
+
+        if (addToConversation && this._answerText.trim().length > 0) {
+            this._conversation.push({ role: "user", content: query });
+            this._conversation.push({ role: "assistant", content: this._answerText });
+            if (this._conversation.length > 12) this._conversation = this._conversation.slice(-12);
+        }
+    }
+
+    _failAnswer(message, mode) {
+        this._answerStreaming = false;
+        this._busy = false;
+        this._answerStopped = true;
+        this._answerError = message || "Something went wrong.";
+        this._setStatus(this._answerError, "dialog-error-symbolic");
+        if (this._sources.length > 0) this._renderSources(this._sources);
+        this._updateAnswerButtons();
+        this._setResultsHeight(this._sources.length ? this._maxResultsHeight() : 120);
+        this._fitAnswerHeight();
+    }
+
+    _stopStreaming() {
+        if (!this._busy && !this._answerStreaming) return;
+        const mode = this._answerMode;
+        this._cancelActiveRequest();
+        this._answerStreaming = false;
+        this._answerStopped = true;
+        this._busy = false;
+        if (mode === "web") {
+            this._showWebError("Web search cancelled.");
+            return;
+        }
+        this._setStatus("Stopped. Press Enter to try again.", "dialog-information-symbolic");
+        if (this._sources.length > 0) this._renderSources(this._sources);
+        this._updateAnswerButtons();
+        this._fitAnswerHeight();
+    }
+
+    _retryAnswer() {
+        const q = this._activeQuery || this._parsed.q;
+        if (!q) return;
+        const mode = this._answerMode || (this._parsed.mode === "web" ? "web" :
+            (this._parsed.mode === "web_ai" ? "web_ai" : "ask"));
+        if (mode === "web") this._startWeb(q);
+        else if (mode === "web_ai") this._startWebAI(q);
+        else this._startAsk(q);
+    }
+
+    _copyCurrentAnswer() {
+        if (!this._answerText) return;
+        this._copyToClipboard(this._answerText);
+        this._flashCopied();
+    }
+
+    _flashCopied() {
+        if (this._copyFlashId) {
+            try { GLib.source_remove(this._copyFlashId); } catch (e) {}
+            this._copyFlashId = 0;
+        }
+        if (this._view === "answer" && !this._answerStreaming) {
+            this._setStatus("Copied to clipboard", "emblem-ok-symbolic");
+            this._copyFlashId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1800, () => {
+                this._copyFlashId = 0;
+                if (!this._destroyed && this._view === "answer" && !this._answerStreaming) {
+                    this._setStatus("");
+                }
+                return GLib.SOURCE_REMOVE;
+            });
+        }
+    }
+
+    _copyToClipboard(text) {
+        try {
+            const clipboard = St.Clipboard.get_default();
+            clipboard.set_text(St.ClipboardType.CLIPBOARD, text);
+        } catch (e) {
+            global.logError("AI Search: clipboard error: " + e);
+        }
+    }
+
+    _renderSources(sources) {
+        this._clearContainer(this._sourcesBox);
+        if (!Array.isArray(sources) || sources.length === 0) {
+            this._sourcesHeader.hide();
+            this._sourcesBox.hide();
+            return;
+        }
+        this._sourcesHeader.show();
+        this._sourcesBox.show();
+        for (let src of sources) {
+            const inner = new St.BoxLayout({ vertical: false, style_class: "ai-source-inner", x_expand: true });
+            inner.x_fill = true;
+            const num = new St.Label({ text: "[" + (src.index || "") + "]", style_class: "ai-source-index" });
+            inner.add_actor(num);
+            const textBox = new St.BoxLayout({ vertical: true, x_expand: true });
+            const title = new St.Label({ text: _truncate(src.title || src.url || "", 92), style_class: "ai-source-title", x_expand: true });
+            title.get_clutter_text().ellipsize = EllipsizeMode.END;
+            textBox.add_actor(title);
+            const urlLabel = new St.Label({ text: _displayUrl(src.url || ""), style_class: "ai-source-url", x_expand: true });
+            urlLabel.get_clutter_text().ellipsize = EllipsizeMode.END;
+            urlLabel.set_opacity(155);
+            textBox.add_actor(urlLabel);
+            inner.add_actor(textBox);
+            const btn = new St.Button({
+                style_class: "ai-source-row",
+                can_focus: false,
+                reactive: true,
+                track_hover: true,
+                x_expand: true,
+                child: inner,
+            });
+            btn.x_fill = true;
+            btn.x_align = St.Align.START;
+            const url = src.url || "";
+            btn.connect("clicked", () => {
+                if (url) this._openUrl(url);
+            });
+            this._sourcesBox.add_actor(btn);
+        }
+    }
+
+    _newChat(clearEntry) {
+        this._cancelDebounce();
+        this._cancelLocalSearch();
+        this._cancelActiveRequest();
+        this._answerStreaming = false;
+        this._busy = false;
+        this._conversation = [];
+        this._answerText = "";
+        this._sources = [];
+        this._answerMode = null;
+        this._answerStopped = false;
+        this._answerError = "";
+        this._resetSearch(!!clearEntry);
+    }
+
+    // ------------------------------------------------------------------
+    // Ask Ollama
+    // ------------------------------------------------------------------
+
+    _startAsk(query) {
+        query = String(query || "").trim();
+        if (!query) return;
+        this._webPending = false;
+        this._activeQuery = query;
+        this._enterAnswerView("ask", "Thinking with " + (this.model || "Ollama") + "…");
+        const payload = {
+            action: "ask",
+            query: query,
+            history: this._conversation.slice(-12),
+            model: this.model,
+            temperature: this.temperature,
+            context_size: this.context_size,
+            system_prompt: this.system_prompt,
+            enable_tools: !!this.enable_tools,
+            ollama_url: this.ollama_url,
+            roots: this._settingsRoots(),
+            excludes: this._settingsExcludes(),
+            max_results: Number(this.max_results) || 10,
+            content: !!this.search_content,
+        };
+        this._runStreamingRequest(payload, (msg) => {
+            if (msg.type === "status") {
+                this._setStatus(msg.text || "", "process-working-symbolic");
+            } else if (msg.type === "clear") {
+                this._clearAnswerText();
+            } else if (msg.type === "delta") {
+                this._appendAnswerDelta(msg.text || "");
+            } else if (msg.type === "done") {
+                if (this._answerError) {
+                    this._updateAnswerButtons();
+                    return;
+                }
+                this._finishAnswer(msg.text || this._answerText, null, true, query);
+            } else if (msg.type === "error") {
+                this._failAnswer(msg.message || "Ollama request failed.", "ask");
+            } else if (msg.type === "helper_exit") {
+                if (!this._answerError) {
+                    this._failAnswer("The helper process stopped unexpectedly. Check Cinnamon's logs for details.", "ask");
+                }
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // Web search and web + AI
+    // ------------------------------------------------------------------
+
+    _startWeb(query) {
+        query = String(query || "").trim();
+        if (!query) return;
+        this._webPending = false;
+        this._activeQuery = query;
+        this._enterAnswerView("web", "Searching DuckDuckGo…");
+        const payload = {
+            action: "web",
+            query: query,
+            max_web_results: Number(this.max_web_results) || 8,
+        };
+        this._runStreamingRequest(payload, (msg) => {
+            if (msg.type === "status") {
+                this._setStatus(msg.text || "", "process-working-symbolic");
+            } else if (msg.type === "web_results") {
+                this._answerStreaming = false;
+                this._busy = false;
+                this._showWebResults(Array.isArray(msg.results) ? msg.results : []);
+            } else if (msg.type === "done") {
+                if (this._view === "answer") {
+                    const results = Array.isArray(msg.results) ? msg.results : [];
+                    this._answerStreaming = false;
+                    this._busy = false;
+                    this._showWebResults(results);
+                }
+            } else if (msg.type === "error") {
+                this._showWebError(msg.message || "Web search failed.");
+            } else if (msg.type === "helper_exit") {
+                if (this._view === "answer") {
+                    this._showWebError("Web search helper stopped unexpectedly.");
+                }
+            }
+        });
+    }
+
+    _showWebResults(results) {
+        this._answerStreaming = false;
+        this._busy = false;
+        const rows = [];
+        for (let r of results) {
+            const snippet = r.snippet || "";
+            rows.push({
+                id: "web:" + r.url,
+                icon: "web-browser-symbolic",
+                title: r.title || r.url,
+                subtitle: _displayUrl(r.url) + (snippet ? " — " + snippet : ""),
+                badge: r.engine === "Bing" ? "Bing" : "Web",
+                activate: () => {
+                    this._openUrl(r.url);
+                    this._afterExternalAction();
+                },
+            });
+        }
+        if (!rows.length) {
+            rows.push({
+                id: "weberror:empty",
+                selectable: false,
+                icon: "dialog-information-symbolic",
+                title: "No web results found",
+                subtitle: "Try different words",
+                badge: "",
+            });
+        }
+        rows.push({
+            id: "web:browser:" + this._activeQuery,
+            icon: "web-browser-symbolic",
+            title: "Search Google in browser for “" + _truncate(this._activeQuery, 65) + "”",
+            subtitle: this.browser_search_url || "https://www.google.com/search?q=",
+            badge: "Web",
+            activate: () => this._openBrowserSearch(this._activeQuery),
+        });
+        rows.push(this._makeWebAiRow(this._activeQuery));
+
+        this._view = "rows";
+        this._rows = [];
+        this._selectedIndex = -1;
+        this._clearContainer(this._rowsContainer);
+        this._answerContainer.hide();
+        this._rowsContainer.show();
+        this._clearContainer(this._sourcesBox);
+        this._sources = [];
+        this._setRows(rows);
+        this._setResultsHeight(Math.min(this._maxResultsHeight(), Math.max(64, rows.length * 54 + 10)));
+        this._scrollToTop();
+    }
+
+    _showWebError(message) {
+        this._answerStreaming = false;
+        this._busy = false;
+        this._sources = [];
+        this._renderSources([]);
+        const rows = [];
+        rows.push({
+            id: "weberror",
+            selectable: false,
+            icon: "dialog-error-symbolic",
+            title: "Web search failed",
+            subtitle: message || "DuckDuckGo may be rate-limiting requests.",
+            badge: "",
+        });
+        const q = this._activeQuery || this._parsed.q || "";
+        if (q) {
+            rows.push({
+                id: "web:browser:" + q,
+                icon: "web-browser-symbolic",
+                title: "Search Google in browser for “" + _truncate(q, 65) + "”",
+                subtitle: this.browser_search_url || "https://www.google.com/search?q=",
+                badge: "Web",
+                activate: () => this._openBrowserSearch(q),
+            });
+            rows.push(this._makeWebAiRow(q));
+        }
+        this._view = "rows";
+        this._rows = [];
+        this._selectedIndex = -1;
+        this._clearContainer(this._rowsContainer);
+        this._answerContainer.hide();
+        this._rowsContainer.show();
+        this._setRows(rows);
+        this._setResultsHeight(Math.min(this._maxResultsHeight(), Math.max(64, rows.length * 54 + 10)));
+        this._scrollToTop();
+    }
+
+    _startWebAI(query) {
+        query = String(query || "").trim();
+        if (!query) return;
+        this._webPending = false;
+        this._activeQuery = query;
+        this._enterAnswerView("web_ai", "Searching DuckDuckGo…");
+        const payload = {
+            action: "web_ai",
+            query: query,
+            web_summary_pages: Number(this.web_summary_pages) || 3,
+            model: this.model,
+            temperature: this.temperature,
+            context_size: this.context_size,
+            ollama_url: this.ollama_url,
+        };
+        this._runStreamingRequest(payload, (msg) => {
+            if (msg.type === "status") {
+                this._setStatus(msg.text || "", "process-working-symbolic");
+            } else if (msg.type === "sources") {
+                this._sources = Array.isArray(msg.sources) ? msg.sources : [];
+            } else if (msg.type === "clear") {
+                this._clearAnswerText();
+            } else if (msg.type === "delta") {
+                this._appendAnswerDelta(msg.text || "");
+            } else if (msg.type === "done") {
+                if (this._answerError) {
+                    this._updateAnswerButtons();
+                    return;
+                }
+                const sources = Array.isArray(msg.sources) ? msg.sources : this._sources;
+                this._finishAnswer(msg.text || this._answerText, sources, false, query);
+            } else if (msg.type === "error") {
+                this._failAnswer(msg.message || "Web + AI summary failed.", "web_ai");
+            } else if (msg.type === "helper_exit") {
+                if (!this._answerError) {
+                    this._failAnswer("The helper process stopped unexpectedly. Check Cinnamon's logs for details.", "web_ai");
+                }
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // Height / scrolling
+    // ------------------------------------------------------------------
+
+    _setResultsHeight(height) {
+        if (!this._resultsScroll) return;
+        const h = Math.max(24, Math.round(height));
+        if (h === this._currentScrollHeight) return;
+        this._currentScrollHeight = h;
+        try { this._resultsScroll.set_height(h); } catch (e) {}
+    }
+
+    _updateHeight() {
+        if (this._view === "answer") {
+            this._setResultsHeight(this._answerText.trim().length || this._answerStreaming ? this._maxResultsHeight() : 96);
+            return;
+        }
+        if (this._view === "idle") {
+            const h = this._helpLineCount * 25 + 18;
+            this._setResultsHeight(Math.min(this._maxResultsHeight(), h));
+            return;
+        }
+        // rows
+        let count = 0;
+        for (let row of this._rows) {
+            if (row.selectable === false && (row.id === "loading:files" || row.id === "loading:content")) count += 0.75;
+            else count += 1;
+        }
+        if (this._rows.length === 0) {
+            this._setResultsHeight(64);
+            return;
+        }
+        this._setResultsHeight(Math.min(this._maxResultsHeight(), Math.max(64, count * 52 + 12)));
+    }
+
+    _scrollToTop() {
+        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            if (this._destroyed) return GLib.SOURCE_REMOVE;
+            try { this._resultsScroll.vscroll.adjustment.set_value(0); } catch (e) {}
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // Actions (apps, files, URLs, browser search)
+    // ------------------------------------------------------------------
+
+    _launchApp(app) {
+        try {
+            const info = Gio.DesktopAppInfo.new_from_filename(app.path);
+            if (info) {
+                info.launch([], null);
+                return;
+            }
+        } catch (e) {
+            global.logWarning("AI Search: launch via DesktopAppInfo failed: " + e);
+        }
+        try {
+            Util.spawn(["gtk-launch", app.id]);
+        } catch (e) {
+            global.logError("AI Search: could not launch app: " + e);
+        }
+    }
+
+    _openPath(path) {
+        try {
+            const uri = Gio.File.new_for_path(path).get_uri();
+            Gio.AppInfo.launch_default_for_uri(uri, null);
+        } catch (e) {
+            try { Util.spawn(["xdg-open", path]); } catch (e2) { global.logError("AI Search: open failed: " + e2); }
+        }
+    }
+
+    _openUrl(url) {
+        url = String(url || "").trim();
+        if (!/^https?:\/\//i.test(url)) return;
+        try {
+            Gio.AppInfo.launch_default_for_uri(url, null);
+        } catch (e) {
+            try { Util.spawn(["xdg-open", url]); } catch (e2) { global.logError("AI Search: open URL failed: " + e2); }
+        }
+    }
+
+    _openBrowserSearch(query) {
+        const base = String(this.browser_search_url || "https://www.google.com/search?q=");
+        const url = base + encodeURIComponent(String(query || "").trim());
+        this._openUrl(url);
+        this._afterExternalAction();
+    }
+
+    // ------------------------------------------------------------------
+    // Background lists (apps / Ollama models)
+    // ------------------------------------------------------------------
+
+    _refreshApps(force) {
+        if (this._appsLoading) return;
+        if (!force && this._apps.length && Date.now() - this._appsLoadedAt < 120000) return;
+        if (this._appsLastAttempt && Date.now() - this._appsLastAttempt < 4000) return;
+        this._appsLoading = true;
+        this._appsLastAttempt = Date.now();
+        let got = false;
+        this._spawnHelper({ action: "apps" }, (msg) => {
+            if (this._destroyed) return;
+            if (msg.type === "apps" && Array.isArray(msg.apps)) {
+                this._apps = msg.apps;
+                this._appsLoadedAt = Date.now();
+                got = true;
+                if (this._view === "rows" && !this._busy && this._parsed.q) {
+                    if (this._parsed.mode === "apps") {
+                        this._renderAppsOnly(this._parsed.q);
+                    } else if (this._parsed.mode === "all" && this._localQuery === this._parsed.q &&
+                               !this._localAborted) {
+                        this._renderLocalRows();
+                    }
+                }
+            } else if (msg.type === "done") {
+                this._appsLoading = false;
+            }
+        }, (code) => {
+            this._appsLoading = false;
+            if (!got) global.logWarning("AI Search: app list helper exited (" + code + ")");
+        });
+    }
+
+    _refreshModels(force) {
+        if (this._modelsLoading) return;
+        if (!force && Date.now() - this._modelsLoadedAt < 30000) return;
+        this._modelsLoading = true;
+        let got = false;
+        this._spawnHelper({ action: "models", ollama_url: this.ollama_url }, (msg) => {
+            if (this._destroyed) return;
+            if (msg.type === "models" && Array.isArray(msg.models)) {
+                this._models = msg.models;
+                this._modelsLoadedAt = Date.now();
+                this._modelsError = "";
+                got = true;
+                this._populateModelMenu();
+            } else if (msg.type === "error") {
+                this._models = [];
+                this._modelsError = msg.message || "Ollama unavailable";
+                this._modelsLoadedAt = Date.now();
+                got = true;
+                this._populateModelMenu();
+            } else if (msg.type === "done") {
+                this._modelsLoading = false;
+                if (!got) this._populateModelMenu();
+            }
+        }, (code) => {
+            this._modelsLoading = false;
+            if (!got) {
+                this._modelsError = "Could not list Ollama models";
+                this._populateModelMenu();
+            }
+        });
+    }
+
+    _populateModelMenu() {
+        if (!this._modelMenuItem) return;
+        try {
+            const menu = this._modelMenuItem.menu;
+            menu.removeAll();
+            if (!this._models || this._models.length === 0) {
+                let label = this._modelsLoading ? "Loading…" : (this._modelsError ? "Ollama unavailable" : "No models found");
+                menu.addMenuItem(new PopupMenu.PopupMenuItem(label, { reactive: false }));
+                let retry = new PopupMenu.PopupMenuItem("Refresh models");
+                retry.connect("activate", () => this._refreshModels(true));
+                menu.addMenuItem(retry);
+                return;
+            }
+            for (let name of this._models) {
+                const item = new PopupMenu.PopupMenuItem(name, { reactive: true });
+                item.setShowDot(name === this.model);
+                item.connect("activate", () => {
+                    this.settings.setValue("model", name);
+                    this._updateTooltip();
+                    this._populateModelMenu();
+                });
+                menu.addMenuItem(item);
+            }
+            menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+            const refresh = new PopupMenu.PopupMenuItem("Refresh models");
+            refresh.connect("activate", () => this._refreshModels(true));
+            menu.addMenuItem(refresh);
+        } catch (e) {
+            global.logWarning("AI Search: could not populate model menu: " + e);
+        }
+    }
+}
+
+function main(metadata, orientation, panel_height, instance_id) {
+    return new AISearchBoxApplet(metadata, orientation, panel_height, instance_id);
+}
