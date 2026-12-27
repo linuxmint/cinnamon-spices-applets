@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: solar-forecast@biddns\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. TRANSLATORS: decimal separator of your language (e.g. "." or ",")
+#: applet.js:36
+msgid "."
+msgstr ""
+
+#: applet.js:48
+msgid "Sun"
+msgstr ""
+
+#: applet.js:48
+msgid "Mon"
+msgstr ""
+
+#: applet.js:48
+msgid "Tue"
+msgstr ""
+
+#: applet.js:48
+msgid "Wed"
+msgstr ""
+
+#: applet.js:48
+msgid "Thu"
+msgstr ""
+
+#: applet.js:48
+msgid "Fri"
+msgstr ""
+
+#: applet.js:48
+msgid "Sat"
+msgstr ""
+
+#: applet.js:58 metadata.json->name
+msgid "Solar forecast"
+msgstr ""
+
+#: applet.js:159
+msgid "Fetch failed: %s"
+msgstr ""
+
+#: applet.js:227
+msgid "☀ Tomorrow will be a high-yield solar day"
+msgstr ""
+
+#: applet.js:229
+msgid "%1$s: about %2$s kWh expected with %3$s h of sunshine. A good day for the washing machine, dishwasher & co."
+msgstr ""
+
+#. TRANSLATORS: weekday, month, day (e.g. "Wed 12/09"); %1$s = weekday, %2$s = month, %3$s = day
+#: applet.js:238
+msgid "%1$s %2$s/%3$s"
+msgstr ""
+
+#. TRANSLATORS: month, day (e.g. "12/09"); %1$s = month, %2$s = day
+#: applet.js:242
+msgid "%1$s/%2$s"
+msgstr ""
+
+#: applet.js:278
+msgid "n/a"
+msgstr ""
+
+#: applet.js:279
+msgid "No data"
+msgstr ""
+
+#: applet.js:280
+msgid "Loading data …"
+msgstr ""
+
+#: applet.js:285
+msgid "Today: %1$s kWh · 7 days: %2$s kWh"
+msgstr ""
+
+#: applet.js:288
+msgid "%1$s kWp · tilt %2$s° · azimuth %3$s°"
+msgstr ""
+
+#: applet.js:291
+msgid "automatic"
+msgstr ""
+
+#: applet.js:291
+msgid "manual"
+msgstr ""
+
+#: applet.js:294
+msgid "Location: %s"
+msgstr ""
+
+#: applet.js:312
+msgid "7-day total: %s kWh"
+msgstr ""
+
+#: applet.js:317
+msgid "Refresh now"
+msgstr ""
+
+#: applet.js:322
+msgid "Test notification"
+msgstr ""
+
+#: applet.js:327
+msgid "Settings …"
+msgstr ""
+
+#: settings-schema.json->head1
+msgid "PV system"
+msgstr ""
+
+#: settings-schema.json->kwp
+msgid "Installed capacity"
+msgstr ""
+
+#: settings-schema.json->tilt
+msgid "Tilt (0 = flat, 90 = vertical)"
+msgstr ""
+
+#: settings-schema.json->azimuth
+msgid "Orientation (azimuth: 180 = south, 90 = east, 270 = west, 0 = north)"
+msgstr ""
+
+#: settings-schema.json->head2
+msgid "Location"
+msgstr ""
+
+#: settings-schema.json->autoLocation
+msgid "Detect location automatically (via IP address)"
+msgstr ""
+
+#: settings-schema.json->lat
+msgid "Latitude (manual / fallback)"
+msgstr ""
+
+#: settings-schema.json->lon
+msgid "Longitude (manual / fallback)"
+msgstr ""
+
+#: settings-schema.json->head3
+msgid "Notification"
+msgstr ""
+
+#: settings-schema.json->notifyEnabled
+msgid "Notify the evening before a high-yield day"
+msgstr ""
+
+#: settings-schema.json->notifyHour
+msgid "Notification time (hour of the day, 0–23)"
+msgstr ""
+
+#: settings-schema.json->notifyKwh
+msgid "Threshold: daily yield from which a day counts as high-yield"
+msgstr ""
+
+#: settings-schema.json->head4
+msgid "Model"
+msgstr ""
+
+#: settings-schema.json->eff
+msgid "System efficiency (inverter, cables, soiling, shading)"
+msgstr ""
+
+#: settings-schema.json->gamma
+msgid "Module temperature loss"
+msgstr ""
+
+#: settings-schema.json->refresh
+msgid "Update interval"
+msgstr ""
+
+#: metadata.json->description
+msgid "Photovoltaic yield forecast for the next 7 days based on Open-Meteo data: bar chart, evening notification and automatic location."
+msgstr ""
