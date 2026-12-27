@@ -1558,11 +1558,12 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     }
 
     _answerLabelWidth() {
-        // The wrapped label sits inside: popup - 20px search area padding -
-        // 21px scrollbar gutter - 22px answer padding. Using the configured
-        // popup width (not the live allocation) keeps measuring stable while
-        // text is streaming before the next layout pass.
-        return Math.max(120, Math.round((Number(this.popup_width) || 560) - 63));
+        // Keep the answer content (and its scrollbar gutter) no wider than the
+        // search entry's inner width. Otherwise a long answer forces the
+        // results scroll view to grow, which in turn widens the search entry.
+        // The 79px allowance covers the popup padding, scrollbar gutter and
+        // answer card padding/border.
+        return Math.max(120, Math.round((Number(this.popup_width) || 560) - 79));
     }
 
     _syncAnswerLabelHeight() {
