@@ -54,8 +54,8 @@ and **Model** (lists models from Ollama; the choice is saved).
 - Ollama URL defaults to `http://127.0.0.1:11434`; the default model is
   `llama3.2:latest`.
 - `?` streams `/api/chat` and uses read-only tools when enabled:
-  `search_files`, `search_file_contents`, `list_apps`, `read_text_file`.
-  Models never open, launch, modify, or delete anything.
+  `search_files`, `search_file_contents`, `list_apps`, `read_text_file`,
+  `get_current_time`. Models never open, launch, modify, or delete anything.
 - `@` searches the web, reads excerpts from the top pages (default 3), and asks
   the model to answer using only those excerpts, citing `[1]`, `[2]`, …
   Numbered source rows are clickable.
