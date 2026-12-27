@@ -172,6 +172,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         bind("browser-search-url", "browser_search_url", null);
         bind("max-web-results", "max_web_results", null);
         bind("web-summary-pages", "web_summary_pages", null);
+        bind("follow-theme", "follow_theme", () => this._applyEntryStyle());
         bind("background-color", "bg_color", () => this._applyEntryStyle());
         bind("text-color", "txt_color", () => this._applyEntryStyle());
         bind("popup-width", "popup_width", () => this._applyLayout());
@@ -182,6 +183,17 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
 
     _applyEntryStyle() {
         if (!this.searchEntry) return;
+        if (this.follow_theme !== false) {
+            // Let the Cinnamon theme supply the foreground; use a neutral
+            // translucent surface that works on both dark and light themes.
+            this.searchEntry.style = "background-color: rgba(128,128,128,0.16);";
+            for (let icon of [this._searchInactiveIcon, this._searchActiveIcon]) {
+                if (icon) {
+                    try { icon.style = ""; } catch (e) {}
+                }
+            }
+            return;
+        }
         const txt = this.txt_color || "rgb(36,31,49)";
         this.searchEntry.style =
             "background-color: " + (this.bg_color || "rgb(222,221,218)") + ";" +

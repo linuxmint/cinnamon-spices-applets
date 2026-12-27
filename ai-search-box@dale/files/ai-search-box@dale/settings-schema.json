@@ -96,6 +96,7 @@
             "type": "section",
             "title": "Search box colors",
             "keys": [
+                "follow-theme",
                 "background-color",
                 "text-color"
             ]
@@ -225,6 +226,12 @@
         "step": 1,
         "description": "Pages to read for summaries",
         "tooltip": "Top DuckDuckGo results fetched and summarized for @ queries"
+    },
+    "follow-theme": {
+        "type": "switch",
+        "default": true,
+        "description": "Match system theme",
+        "tooltip": "Use the Cinnamon theme's foreground color and a neutral surface for the search entry. Turn off to use the custom colors below."
     },
     "background-color": {
         "type": "colorchooser",
