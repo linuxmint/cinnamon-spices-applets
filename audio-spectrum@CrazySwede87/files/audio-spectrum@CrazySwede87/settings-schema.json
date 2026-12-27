@@ -3,18 +3,49 @@
         "type": "section",
         "title": "Audio Spectrum — Display",
         "keys": [
+            "skin_picker",
             "bar_count",
+            "channel_mode",
+            "stereo_separator",
             "sensitivity",
+            "wheel_sensitivity",
+            "frequency_balance",
             "bar_width",
             "height_mode",
             "height",
             "vertical_alignment",
             "separator",
-            "skin",
             "panel_color_mode",
-            "cleanup_label"
+            "show_tooltip"
         ],
         "description": "Audio Spectrum display settings"
+    },
+    "skin_picker": {
+        "type": "custom",
+        "description": "Spectrum design",
+        "options": {
+            "Classic LED": "classic",
+            "80s Car Stereo": "stereo80",
+            "Dot Matrix": "dotmatrix",
+            "Classic Spectrum": "spectrum",
+            "Fire": "fire",
+            "Neon Line": "neon",
+            "VU Meter": "vu",
+            "1980s Digital": "digital80",
+            "Oscilloscope": "oscilloscope",
+            "Classic Neon": "classicneon",
+            "Vacuum Fluorescent": "vacuumfluorescent",
+            "Amber Analyzer": "amberanalyzer",
+            "LED Tower": "ledtower",
+            "Futuristic Dashboard": "futuristicdashboard",
+            "Oscilloscope Blocks": "oscilloscopeblocks",
+            "Cassette Deck": "cassettedeck",
+            "Pixel Plasma": "pixelplasma",
+            "Wide Boys": "electriccoral",
+            "Pulse": "pulse"
+        },
+        "file": "SkinChooser.py",
+        "widget": "SkinChooser"
     },
     "bar_count": {
         "type": "spinbutton",
@@ -25,6 +56,23 @@
         "units": "EQ bars",
         "description": "Visible spectrum bar count"
     },
+    "channel_mode": {
+        "type": "combobox",
+        "default": "combined",
+        "description": "Spectrum channel mode",
+        "options": {
+            "Combined": "combined",
+            "Stereo – Treble center": "treble",
+            "Stereo – Bass center": "bass"
+        },
+        "tooltip": "Stereo requires at least 60 bars. Below 60, Combined is used until you raise the bar count again."
+    },
+    "stereo_separator": {
+        "type": "switch",
+        "default": true,
+        "description": "Stereo center separator",
+        "tooltip": "Show a divider between the left and right channels in stereo mode."
+    },
     "sensitivity": {
         "type": "spinbutton",
         "default": 650,
@@ -33,6 +81,23 @@
         "step": 1,
         "units": "%",
         "description": "Audio Spectrum input sensitivity"
+    },
+    "wheel_sensitivity": {
+        "type": "switch",
+        "default": false,
+        "description": "Adjust sensitivity with Ctrl + mouse wheel",
+        "tooltip": "Hold Ctrl and scroll up or down over the spectrum to change its sensitivity. A short readout shows the new value."
+    },
+    "frequency_balance": {
+        "type": "combobox",
+        "default": "original",
+        "description": "Spectrum frequency balance",
+        "options": {
+            "Original": "original",
+            "Balanced EQ": "balanced",
+            "Treble enhanced": "treble"
+        },
+        "tooltip": "Original keeps the existing response. Balanced EQ lifts mids and treble. Treble enhanced gives high frequencies a stronger boost. Only the display changes."
     },
     "bar_width": {
         "type": "spinbutton",
@@ -82,30 +147,6 @@
         "units": "PX",
         "description": "Gap between spectrum bars"
     },
-    "skin": {
-        "type": "combobox",
-        "default": "classic",
-        "description": "Spectrum design",
-        "options": {
-            "Classic LED": "classic",
-            "80s Car Stereo": "stereo80",
-            "Dot Matrix": "dotmatrix",
-            "Classic Spectrum": "spectrum",
-            "Fire": "fire",
-            "Neon Line": "neon",
-            "VU Meter": "vu",
-            "1980s Digital": "digital80",
-            "Oscilloscope": "oscilloscope",
-            "Classic Neon": "classicneon",
-            "Vacuum Fluorescent": "vacuumfluorescent",
-            "Amber Analyzer": "amberanalyzer",
-            "LED Tower": "ledtower",
-            "Futuristic Dashboard": "futuristicdashboard",
-            "Oscilloscope Blocks": "oscilloscopeblocks",
-            "Cassette Deck": "cassettedeck",
-            "Pixel Plasma": "pixelplasma"
-        }
-    },
     "panel_color_mode": {
         "type": "combobox",
         "default": "auto",
@@ -117,9 +158,11 @@
             "Dark panel": "dark"
         }
     },
-    "cleanup_label": {
-        "type": "label",
-        "description": "Hover your mouse over this applet to remove its highlight."
+    "show_tooltip": {
+        "type": "switch",
+        "default": true,
+        "description": "Show spectrum details on hover",
+        "tooltip": "Show versions, skin, visible bars, sensitivity and FPS. Installation help stays available when CAVA is missing."
     },
     "animation": {
         "type": "section",
@@ -174,11 +217,6 @@
         "callback": "_restoreDefaultSettings",
         "tooltip": "Reset every Audio Spectrum option to its original value"
     },
-    "reload_button": {
-        "type": "button",
-        "description": "Refresh Display",
-        "callback": "_refreshDisplay"
-    },
     "cava_profile": {
         "type": "generic",
         "default": ""
@@ -191,8 +229,16 @@
         "type": "generic",
         "default": 650
     },
+    "dismissed_cava_install": {
+        "type": "generic",
+        "default": false
+    },
     "hide_cava_notice": {
         "type": "generic",
         "default": false
+    },
+    "skin": {
+        "type": "generic",
+        "default": "classic"
     }
 }
