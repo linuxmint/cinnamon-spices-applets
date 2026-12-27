@@ -11,6 +11,7 @@ import ast
 import base64
 import collections
 import configparser
+import datetime
 import json
 import math
 import operator
@@ -32,8 +33,8 @@ DEFAULT_EXCLUDES = [
 DEFAULT_SYSTEM_PROMPT = (
     "You are a helpful, concise desktop assistant built into the user's Cinnamon panel. "
     "Answer in the user's language. When the question concerns the user's computer, files, "
-    "folders, installed apps, or local documents, use the provided read-only tools to find "
-    "facts instead of guessing. Only call the tools listed above; never invent a tool name "
+    "folders, installed apps, local documents, or the current date or time, use the provided "
+    "read-only tools to find facts instead of guessing. Only call the tools listed above; never invent a tool name "
     "(such as eval) and never output JSON function calls as your answer. If no tool is "
     "needed (for example, for arithmetic or general knowledge), answer directly without "
     "calling a tool. Tools never modify or open anything. Do not claim you searched unless "
@@ -732,6 +733,20 @@ TOOLS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_current_time",
+            "description": (
+                "Get the user's current local date, time, day of week, and timezone. "
+                "Use this whenever the user asks what time or date it is."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {},
+            },
+        },
+    },
 ]
 
 
@@ -974,6 +989,16 @@ def tool_execute(name, args, payload, apps_cache):
         if len(text) > max_chars:
             text = text[:max_chars] + "\n[... truncated ...]"
         return "Contents of %s:\n%s" % (shorten_home(path), text)
+    if name == "get_current_time":
+        now = datetime.datetime.now().astimezone()
+        offset = now.strftime("%z")
+        if len(offset) == 5:
+            offset = offset[:3] + ":" + offset[3:]
+        tz = now.tzname() or "local time"
+        return (
+            "Current local date and time: %s, %s. Timezone: %s (UTC%s)."
+            % (now.strftime("%A, %B %d, %Y"), now.strftime("%I:%M:%S %p").lstrip("0"), tz, offset)
+        )
     return "Unknown tool: %s" % name
 
 
@@ -1011,6 +1036,7 @@ def handle_ask(payload):
         "search_file_contents": "Searching inside files…",
         "list_apps": "Checking installed apps…",
         "read_text_file": "Reading a file…",
+        "get_current_time": "Checking the clock…",
     }
 
     def on_delta(text):
