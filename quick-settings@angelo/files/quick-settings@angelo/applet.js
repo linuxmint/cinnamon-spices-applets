@@ -1,6 +1,8 @@
 const Applet = imports.ui.applet;
-// Volume massimo dello slider (1.5 = 150%)
-const MAX_VOLUME = 1.5;
+// Volume massimo con l'amplificazione attiva (1.5 = 150%); se e' disattivata nelle impostazioni audio il limite e' 100%
+const AMPLIFIED_VOLUME = 1.5;
+const SOUND_SCHEMA = 'org.cinnamon.desktop.sound';
+const AMPLIFY_KEY = 'allow-amplified-volume';
 
 const PopupMenu = imports.ui.popupMenu;
 const ModalDialog = imports.ui.modalDialog;
@@ -743,6 +745,8 @@ class QuickSettings extends Applet.IconApplet {
         this.timers = {};
         this._busy = false;
 
+        this._soundInit();
+
         this.settings = new Settings.AppletSettings(this, metadata.uuid, instance_id);
         this.iconName = '';   // sempre l'icona integrata (non più nelle impostazioni)
         this.settings.bind('icon-style', 'iconStyle', () => this._setIcon());
@@ -1302,7 +1306,7 @@ class QuickSettings extends Applet.IconApplet {
         } catch (e) { logOnce(e); }
     }
 
-    // Rotella sopra l'icona: +/-5% di volume (con stop al 100%) (fino a MAX_VOLUME) senza aprire il menu
+    // Rotella sopra l'icona: +/-5% di volume (con stop al 100%) (fino al limite di sistema) senza aprire il menu
     _onScroll(event) {
         let d = 0;
         let dir = event.get_scroll_direction();
@@ -1330,7 +1334,7 @@ class QuickSettings extends Applet.IconApplet {
         let delta = this._scrollDelta;
         this._scrollDelta = 0;
         const apply = (cur) => {
-            let max = Math.round(MAX_VOLUME * 100);
+            let max = Math.round(this._maxVol * 100);
             // Scatti sempre allineati ai multipli di 5 (anche se il volume attuale e' es. 98% o 102%)
             let steps = Math.round(Math.abs(delta) / 5) || 1;
             let v = cur;
@@ -1353,7 +1357,7 @@ class QuickSettings extends Applet.IconApplet {
             this._volTipShow(v);
             try {
                 if (this.volSlider) {
-                    this.volSlider.setValue(Math.min(1, v / 100 / MAX_VOLUME));
+                    this.volSlider.setValue(Math.min(1, v / 100 / this._maxVol));
                 }
             } catch (e) { logOnce(e); }
         };
@@ -1616,7 +1620,36 @@ class QuickSettings extends Applet.IconApplet {
     on_panel_icon_size_changed(size) { this._applySize(); }
     on_applet_clicked() { this._volTipHide(); this.menu.toggle(); }
 
+    // Segue l'impostazione di sistema "Amplificazione" (Impostazioni di Cinnamon > Audio)
+    _soundInit() {
+        this._maxVol = AMPLIFIED_VOLUME;
+        // Prima controllo che la chiave esista: leggerne una mancante farebbe chiudere Cinnamon
+        let schema = Gio.SettingsSchemaSource.get_default().lookup(SOUND_SCHEMA, true);
+        if (!schema || !schema.has_key(AMPLIFY_KEY)) return;
+        this._sound = new Gio.Settings({ schema_id: SOUND_SCHEMA });
+        this._soundSig = this._sound.connect('changed::' + AMPLIFY_KEY, () => this._soundApply(true));
+        this._soundApply(false);
+    }
+
+    _soundApply(changed) {
+        this._maxVol = this._sound.get_boolean(AMPLIFY_KEY) ? AMPLIFIED_VOLUME : 1;
+        this._volKnown = undefined;
+        // Amplificazione disattivata con il volume sopra il 100%: lo riporto al 100%
+        if (this._maxVol === 1) {
+            exec('pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | head -1', (out) => {
+                let cur = volPct(out);
+                if (cur !== null && cur > 100 && this._maxVol === 1) bg(volSetCmd('sink', 100));
+            });
+        }
+        // Aggiorno slider e icona del pannello con il nuovo limite
+        if (changed) {
+            this._slideLock = 0;
+            this._later(300, () => this._refresh());
+        }
+    }
+
     on_applet_removed_from_panel() {
+        if (this._soundSig) this._sound.disconnect(this._soundSig);
         this._volTipHide();
         try { if (this._themeCtx && this._themeSig) this._themeCtx.disconnect(this._themeSig); } catch (e) {}
         if (this.timer) Mainloop.source_remove(this.timer);
@@ -2273,7 +2306,7 @@ class QuickSettings extends Applet.IconApplet {
         let slider = new PopupMenu.PopupSliderMenuItem(0.5);
         slider.connect('value-changed', (s, v) => {
             this._slideLock = Date.now() + 2000;
-            cb(v * scale);
+            cb(v * (isVol ? this._maxVol : scale));   // il limite del volume puo' cambiare a menu gia' costruito
         });
         slider.actor.x_expand = true;
         slider.actor.y_align = Clutter.ActorAlign.CENTER;
@@ -2641,7 +2674,7 @@ class QuickSettings extends Applet.IconApplet {
             this._pst = Object.assign({}, this._pst, { vol: 'Volume: ' + p + '%', mute: 'Mute: no' });
             this._panelStatusApply();
             this.pills.forEach((x) => x.refresh());
-        }), MAX_VOLUME, this.colorVolume || accent, true);
+        }), this._maxVol, this.colorVolume || accent, true);
         this._styleVolSlider();
         srow.add_child(this.briSlider._group);
         srow.add_child(this.volSlider._group);
@@ -2775,7 +2808,7 @@ class QuickSettings extends Applet.IconApplet {
                 this._refreshBattery();
                 this._updateRecBtn();
                 let v = volPct(st.vol);
-                if (v !== null && !this.volSlider._dragging && Date.now() > (this._slideLock || 0)) this.volSlider.setValue(Math.min(1, v / 100 / MAX_VOLUME));
+                if (v !== null && !this.volSlider._dragging && Date.now() > (this._slideLock || 0)) this.volSlider.setValue(Math.min(1, v / 100 / this._maxVol));
                 this._panelMerge(st);
                 if (v !== null) {
                     let lv = v / 100;
