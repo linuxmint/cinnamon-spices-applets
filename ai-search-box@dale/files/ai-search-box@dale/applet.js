@@ -208,6 +208,28 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         }
     }
 
+    _applyMenuAppearance() {
+        if (!this.menu || !this.menu.actor) return;
+        try {
+            const node = this.menu.actor.get_theme_node();
+            const bg = node.get_background_color();
+            const r = (bg && bg.alpha > 0) ? bg.red : 34;
+            const g = (bg && bg.alpha > 0) ? bg.green : 34;
+            const b = (bg && bg.alpha > 0) ? bg.blue : 38;
+            let style = String(this.menu.actor.style || "");
+            style = style
+                .replace(/background-color\s*:[^;]*;?/g, "")
+                .replace(/border-radius\s*:[^;]*;?/g, "")
+                .replace(/border\s*:[^;]*;?/g, "")
+                .replace(/margin-bottom\s*:[^;]*;?/g, "");
+            this.menu.actor.style = style +
+                " background-color: rgba(" + r + "," + g + "," + b + ",0.84);" +
+                " border-radius: 18px;" +
+                " border: 1px solid rgba(128,128,128,0.28);" +
+                " margin-bottom: 8px;";
+        } catch (e) {}
+    }
+
     _applyIcon() {
         if (!this.metadata || !this.metadata.path) return;
         try {
@@ -458,6 +480,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
 
     _onMenuOpenChanged(open) {
         if (open) {
+            this._applyMenuAppearance();
             if (this._apps.length === 0 || Date.now() - this._appsLastAttempt > 120000) {
                 this._refreshApps(true);
             }
