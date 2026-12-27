@@ -1,0 +1,67 @@
+.sysmonitor-box {
+    padding: 0 2px;
+}
+
+.sysmonitor-item {
+    padding: 0 4px;
+}
+
+.sysmonitor-label {
+    padding-left: 6px;
+    font-weight: bold;
+    font-size: 0.85em;
+}
+
+.sysmonitor-warning .sysmonitor-label {
+    color: #FBC02D;
+}
+
+.sysmonitor-critical .sysmonitor-label {
+    color: #F44336;
+}
+
+.sysmonitor-popup {
+    padding: 6px 4px 2px 4px;
+    spacing: 2px;
+    min-width: 280px;
+}
+
+.sysmonitor-popup-title {
+    font-weight: bold;
+    font-size: 1.05em;
+    padding: 2px 10px 6px 10px;
+}
+
+.sysmonitor-popup-row {
+    padding: 6px 10px;
+    spacing: 10px;
+}
+
+.sysmonitor-popup-icon {
+    padding-right: 10px;
+}
+
+.sysmonitor-popup-caption {
+    color: #999999;
+    font-size: 0.85em;
+}
+
+.sysmonitor-popup-detail {
+    font-size: 0.95em;
+}
+
+.sysmonitor-popup-percent {
+    min-width: 48px;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.sysmonitor-popup-separator {
+    height: 1px;
+    margin: 4px 10px;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.sysmonitor-action-label {
+    font-size: 0.95em;
+}
