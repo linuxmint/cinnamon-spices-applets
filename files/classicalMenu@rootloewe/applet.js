@@ -14,6 +14,13 @@ const DocInfo = imports.misc.docInfo;
 
 const UUID = "classicalMenu@rootloewe";
 
+imports.searchPath.push(
+    GLib.get_home_dir() + '/.local/share/cinnamon/applets/classicalMenu@rootloewe'
+);
+const Resize = imports.resize;
+const PopupResizeHandler = Resize.PopupResizeHandler;
+const ZONE_SIZE = Resize.ZONE_SIZE;
+
 Gettext.bindtextdomain("cinnamon", "/usr/share/locale");
 
 function _(str) {
@@ -21,7 +28,11 @@ function _(str) {
 }
 
 const DEFAULT_ORDER = ["applications", "favorites", "places", "system"];
-const CATEGORY_WIDTH = 215;
+const MIN_APP_WIDTH = 160;
+const MIN_APP_HEIGHT = 160;
+const MENU_CHROME_WIDTH = 235;
+const MENU_CHROME_HEIGHT = 12;
+const CATEGORY_WIDTH = 150;
 const ROW_HEIGHT = 28;
 const APP_WIDTH = 280;
 const APP_HEIGHT = 400;
@@ -286,6 +297,9 @@ ClassicMenuApplet.prototype = {
             "systemIconSize",
             this._rebuild.bind(this)
         );
+        this.settings.bind("menu-app-width", "menuAppWidth", null);
+        this.settings.bind("menu-app-height", "menuAppHeight", null);
+
 
         this.actor.set_style("background-color: transparent;");
         this._rebuild();
@@ -406,11 +420,24 @@ ClassicMenuApplet.prototype = {
         menu.actor.add_style_class_name("classicmenu-menu");
         Main.uiGroup.add_actor(menu.actor);
         menu.actor.hide();
-
+    
         this.menus[key] = menu;
         this._menuManager.addMenu(menu);
-
+    
         if (key === "applications") {
+            menu._resizeHandler = new PopupResizeHandler(
+                menu.actor,
+                () => this.orientation,
+                (width, height, final) =>
+                    this._onMenuResized(menu, width, height, final),
+                () => (this.menuAppWidth || APP_WIDTH) +
+                    CATEGORY_WIDTH + MENU_CHROME_WIDTH,
+                () => (this.menuAppHeight || APP_HEIGHT) +
+                    this._getChromeHeight(),
+                () => MIN_APP_WIDTH + CATEGORY_WIDTH + MENU_CHROME_WIDTH,
+                () => MIN_APP_HEIGHT + this._getChromeHeight()
+            );
+    
             this._buildApplications(menu);
         } else if (key === "favorites") {
             this._buildFavorites(menu);
@@ -420,7 +447,7 @@ ClassicMenuApplet.prototype = {
             this._buildSystem(menu);
         }
     },
-
+    
     _buildApplications: function (menu) {
         this._categories = [];
         this._categoryRows = [];
@@ -430,13 +457,31 @@ ClassicMenuApplet.prototype = {
             vertical: true,
             style: "spacing: 6px; padding: 6px;"
         });
+    
         const columns = new St.BoxLayout({
             vertical: false,
             style: "spacing: 8px;"
         });
     
-        this._categoryBox = new St.BoxLayout({ vertical: true });
-        this._categoryBox.set_width(CATEGORY_WIDTH);
+        const appWidth = this.menuAppWidth || APP_WIDTH;
+        const appHeight = this.menuAppHeight || APP_HEIGHT;
+    
+        this._categoryBox = new St.BoxLayout({
+            vertical: true,
+            x_expand: false
+        });
+    
+        this._categoryScroll = new St.ScrollView({
+            x_fill: true,
+            y_fill: true,
+            style_class: "vfade"
+        });
+        this._categoryScroll.set_policy(
+            St.PolicyType.NEVER,
+            St.PolicyType.NEVER
+        );
+        this._categoryScroll.set_size(CATEGORY_WIDTH, appHeight);
+        this._categoryScroll.add_actor(this._categoryBox);
     
         this._applicationScroll = new St.ScrollView({
             x_fill: true,
@@ -447,10 +492,10 @@ ClassicMenuApplet.prototype = {
             St.PolicyType.NEVER,
             St.PolicyType.AUTOMATIC
         );
-        this._applicationScroll.set_size(APP_WIDTH, APP_HEIGHT);
+        this._applicationScroll.set_size(appWidth, appHeight);
     
         this._applicationBox = new St.BoxLayout({ vertical: true });
-        this._applicationBox.set_width(APP_WIDTH - 12);
+        this._applicationBox.set_width(appWidth - 12);
         this._applicationScroll.add_actor(this._applicationBox);
     
         const showSearch = this.showSearchBar === true;
@@ -466,7 +511,7 @@ ClassicMenuApplet.prototype = {
             layout.add_actor(this._searchEntry);
         }
     
-        columns.add_actor(this._categoryBox);
+        columns.add_actor(this._categoryScroll);
         columns.add_actor(this._applicationScroll);
         layout.add_actor(columns);
     
@@ -478,6 +523,8 @@ ClassicMenuApplet.prototype = {
     
         menu.connect("open-state-changed", (popupMenu, isOpen) => {
             if (isOpen) {
+                this._applyMenuSize(menu);
+    
                 if (this._searchEntry) {
                     this._searchEntry.set_text("");
                 }
@@ -489,8 +536,10 @@ ClassicMenuApplet.prototype = {
         });
     
         this._loadCategories();
-        global.log(UUID + " search: show=" + this.showSearchBar + " placement=" + this.searchBarPlacement);
-
+        global.log(
+            UUID + " search: show=" + this.showSearchBar +
+            " placement=" + this.searchBarPlacement
+        );
     },
 
     _loadCategories: function () {
@@ -738,7 +787,7 @@ ClassicMenuApplet.prototype = {
                     return false;
                 }
                 Gio.AppInfo.launch_default_for_uri(info.uri, null);
-                this._menu.close();
+                this.menus.applications.close();
                 return true;
             });
 
@@ -1217,6 +1266,56 @@ ClassicMenuApplet.prototype = {
         const restored = this._categories.find(c => c.name === previousName);
         this._activateCategory(restored || this._categories[0]);
     },
+
+    _onMenuResized: function (menu, width, height, final) {
+        if (!isFinite(width) || !isFinite(height)) {
+            global.log("menuResized: ungültige Werte " + width + "x" + height);
+            return;
+        }
+    
+        const appWidth = Math.max(MIN_APP_WIDTH,
+            Math.round(width - CATEGORY_WIDTH - MENU_CHROME_WIDTH));
+        const appHeight = Math.max(MIN_APP_HEIGHT,
+            Math.round(height - this._getChromeHeight()));
+    
+        this.menuAppWidth = appWidth;
+        this.menuAppHeight = appHeight;
+    
+        this._applyMenuSize(menu);
+    
+        global.log("menuResized: app=" + appWidth + "x" + appHeight +
+                   " final=" + final);
+    
+        if (final) {
+            this.settings.setValue("menu-app-width", appWidth);
+            this.settings.setValue("menu-app-height", appHeight);
+        }
+    },
+    
+    _getChromeHeight: function () {
+        let extra = 0;
+        if (this._searchEntry) {
+            extra += this._searchEntry.get_preferred_height(-1)[1];
+            extra += 6;
+        }
+        return MENU_CHROME_HEIGHT + extra + 12;
+    },
+
+    _applyMenuSize: function (menu) {
+        const appWidth = this.menuAppWidth || APP_WIDTH;
+        const appHeight = this.menuAppHeight || APP_HEIGHT;
+        const chromeH = this._getChromeHeight();
+    
+        menu.actor.set_size(
+            appWidth + CATEGORY_WIDTH + MENU_CHROME_WIDTH,
+            appHeight + chromeH
+        );
+    
+        this._categoryScroll.set_size(CATEGORY_WIDTH, appHeight);
+        this._applicationScroll.set_size(appWidth, appHeight);
+        this._applicationBox.set_width(appWidth - 12);
+    },  
+
 };
 
 function main(metadata, orientation, panelHeight, instanceId) {

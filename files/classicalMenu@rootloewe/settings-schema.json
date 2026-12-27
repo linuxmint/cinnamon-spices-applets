@@ -14,7 +14,8 @@
             "sections": [
                 "appearance-section",
                 "search-bar-section",
-                "panel-section"
+                "panel-section",
+                "menu-size-section"
             ]
         },
         "applications": {
@@ -74,6 +75,14 @@
                 "bar-icon",
                 "bar-icon-size",
                 "bar-label"
+            ]
+        },
+        "menu-size-section": {
+            "type": "section",
+            "title": "Menu Size",
+            "keys": [
+                "menu-app-width",
+                "menu-app-height"
             ]
         },
         "applications-section": {
@@ -138,6 +147,24 @@
                 "system-icon-size"
             ]
         }
+    },
+    "menu-app-width": {
+        "type": "spinbutton",
+        "default": 280,
+        "min": 160,
+        "max": 800,
+        "step": 10,
+        "units": "px",
+        "description": "Application list width"
+    },
+    "menu-app-height": {
+        "type": "spinbutton",
+        "default": 400,
+        "min": 160,
+        "max": 1000,
+        "step": 10,
+        "units": "px",
+        "description": "Application list height"
     },
     "show-applications": {
         "type": "switch",
@@ -265,17 +292,17 @@
         "default": true,
         "description": "Videos"
     },
+    "show-custom-place": {
+        "type": "switch",
+        "default": false,
+        "description": "Custom place"
+    },
     "custom-place-paths": {
         "type": "textview",
         "default": "",
         "description": "File Path",
         "tooltip": "One absolute path per line, e.g. /home/user/projects",
         "dependency": "show-custom-place"
-    },
-    "show-custom-place": {
-        "type": "switch",
-        "default": false,
-        "description": "Places"
     },
     "custom-place-path-1": {
         "type": "entry",
