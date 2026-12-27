@@ -2798,7 +2798,7 @@ class CinnamonMenuApplet extends Applet.TextIconApplet {
         }
     }
 
-    // Colour of the search bar highlight (by Scarci Angelo).
+    // Colour of the search bar highlight (by Angelo).
     // The inline style wins over the theme; an empty one gives the theme back.
     _updateSearchColor(focused) {
         if (!this.searchEntry)

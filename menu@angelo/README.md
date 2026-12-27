@@ -1,4 +1,4 @@
-# Angelomenu
+# Angelomenu by Angelo
 
 Angelomenu is my modernized version of the original Cinnamon menu applet. It adds animations when the menu opens, with 6 different opening effects.
 

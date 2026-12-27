@@ -37,17 +37,17 @@ msgstr "Tutte le applicazioni"
 msgid "Alongside the search bar"
 msgstr "Accanto alla barra di ricerca"
 
-msgid "Angelomenu by Scarci Angelo"
-msgstr "Angelomenu by Scarci Angelo"
+msgid "Angelomenu by Angelo"
+msgstr "Angelomenu by Angelo"
 
-msgid "Angelomenu by Scarci Angelo - Opening effect"
-msgstr "Angelomenu by Scarci Angelo - Effetto di apertura"
+msgid "Angelomenu by Angelo - Opening effect"
+msgstr "Angelomenu by Angelo - Effetto di apertura"
 
-msgid "Angelomenu by Scarci Angelo - Search bar"
-msgstr "Angelomenu by Scarci Angelo - Barra di ricerca"
+msgid "Angelomenu by Angelo - Search bar"
+msgstr "Angelomenu by Angelo - Barra di ricerca"
 
-msgid "Angelomenu v14.5 by Scarci Angelo (custom Cinnamon menu with 6 opening effects)"
-msgstr "Angelomenu v14.5 by Scarci Angelo (menu Cinnamon personalizzato con 6 effetti di apertura)"
+msgid "Angelomenu v14.5 by Angelo (custom Cinnamon menu with 6 opening effects)"
+msgstr "Angelomenu v14.5 by Angelo (menu Cinnamon personalizzato con 6 effetti di apertura)"
 
 msgid "Appearance"
 msgstr "Aspetto"
