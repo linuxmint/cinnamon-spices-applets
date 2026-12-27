@@ -1,0 +1,152 @@
+{
+    "layout1": {
+        "type": "layout",
+        "pages": ["page-general", "page-display", "page-about"],
+        "page-general": {
+            "type": "page",
+            "title": "Settings",
+            "sections": ["section-history", "section-display", "section-shortcuts"]
+        },
+        "page-display": {
+            "type": "page",
+            "title": "Display",
+            "sections": ["section-counts", "section-transform"]
+        },
+        "page-about": {
+            "type": "page",
+            "title": "About",
+            "sections": ["section-about"]
+        },
+        "section-history": {
+            "type": "section",
+            "title": "History",
+            "keys": ["history-size", "exclude-secrets", "capture-text", "capture-images", "capture-files", "capture-other", "memory-only", "clear-history"]
+        },
+        "section-display": {
+            "type": "section",
+            "title": "Thumbnails",
+            "keys": ["thumbnail-height"]
+        },
+        "section-shortcuts": {
+            "type": "section",
+            "title": "Shortcuts",
+            "keys": ["key-toggle"]
+        },
+        "section-counts": {
+            "type": "section",
+            "title": "Counts on the panel icon",
+            "keys": ["show-counts", "count-text-color", "count-image-color"]
+        },
+        "section-transform": {
+            "type": "section",
+            "title": "Transformation",
+            "keys": ["decode-unicode-escapes"]
+        },
+        "section-about": {
+            "type": "section",
+            "title": "About",
+            "keys": ["about-icon", "about-description"]
+        }
+    },
+    "history-size": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "units": "items",
+        "description": "History size",
+        "tooltip": "Maximum number of entries kept in the clipboard history."
+    },
+    "exclude-secrets": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Exclude secrets from history",
+        "tooltip": "Ignore clipboard content that password managers mark as secret, for example copied passwords."
+    },
+    "capture-text": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Capture text"
+    },
+    "capture-images": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Capture images"
+    },
+    "capture-files": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Capture copied files and links"
+    },
+    "capture-other": {
+        "type": "checkbox",
+        "default": false,
+        "description": "Capture other formats (HTML, SVG, JSON, CSV)"
+    },
+    "memory-only": {
+        "type": "checkbox",
+        "default": false,
+        "description": "Keep history only in memory",
+        "tooltip": "Do not write the clipboard history to disk. Entries are kept in RAM only and are lost when Cinnamon closes. Switching this option clears the clipboard history, including pinned entries."
+    },
+    "clear-history": {
+        "type": "custom",
+        "file": "ClearHistory.py",
+        "widget": "ClearHistory",
+        "default": 0,
+        "description": "Clear history",
+        "tooltip": "Remove all clipboard history entries, including pinned entries, stored originals and thumbnails."
+    },
+    "thumbnail-height": {
+        "type": "spinbutton",
+        "default": 64,
+        "min": 24,
+        "max": 160,
+        "step": 8,
+        "units": "pixels",
+        "description": "Thumbnail height",
+        "tooltip": "Height of image thumbnails in the clipboard history, in pixels. Width follows the 16:9 aspect ratio and the image is fitted inside."
+    },
+    "key-toggle": {
+        "type": "keybinding",
+        "default": "<Super><Alt>v",
+        "description": "Open clipboard history",
+        "tooltip": "Key combination that opens or closes the clipboard history menu."
+    },
+    "show-counts": {
+        "type": "checkbox",
+        "default": true,
+        "description": "Show item counts on the icon",
+        "tooltip": "Show the number of text-like and image entries over the panel icon."
+    },
+    "count-text-color": {
+        "type": "colorchooser",
+        "default": "#ffffff",
+        "description": "Text count color",
+        "tooltip": "Color of the number of text entries shown at the top left of the panel icon."
+    },
+    "count-image-color": {
+        "type": "colorchooser",
+        "default": "#ffffff",
+        "description": "Image count color",
+        "tooltip": "Color of the number of image entries shown at the top right of the panel icon."
+    },
+    "decode-unicode-escapes": {
+        "type": "checkbox",
+        "default": false,
+        "description": "Convert \\uXXXX Unicode escapes",
+        "tooltip": "When enabled, literal \\uXXXX sequences are shown in the history menu and restored to the clipboard as the characters they denote. Stored entries are not changed; when disabled, the original text is shown and restored."
+    },
+    "about-icon": {
+        "type": "custom",
+        "file": "AboutIcon.py",
+        "widget": "AboutIcon",
+        "description": "Gemmifera icon",
+        "default": ""
+    },
+    "about-description": {
+        "type": "label",
+        "description": "Gemmifera is a clipboard history applet for the Cinnamon desktop. It keeps copied text, images, files and links in a history (persistent on disk by default, or in memory only when that option is enabled), shows image thumbnails and hover previews, restores a chosen entry to the clipboard and optionally displays the number of text and image entries on the panel icon."
+    }
+}
