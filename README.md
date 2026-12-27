@@ -62,6 +62,8 @@ To check if a spice with UUID satifies those requirements run the `validate-spic
 
 All submissions may be subject to AI code review as well as human review. If you are 'coding' using an AI tool, it is highly recommended you use [our review agent's instructions](.github/copilot-instructions.md) as a context guide and perform your own code review based on it prior to submission. You, the human, should read it as well.
 
+`AGENTS.md` and `CLAUDE.md` at the top of this repository point coding agents at those instructions and at the list of [what Cinnamon already provides](.github/instructions/cinnamon-api.instructions.md).
+
 ## Development
 
 To facilitate easier testing of Applets locally, run the `test-spice` script in this repo:
@@ -139,6 +141,13 @@ Asking Cinnamon to lock the screen, or finding out whether it is locked, is fine
 
 The lock screen's internals are not an API: their names and structure change without notice, and a spice that depends on them will break. Our automated checks look for some of these things, but they are not a complete list, and a submission that gets past them is still not acceptable.
 
+# Use what Cinnamon provides
+
+A spice runs inside the Cinnamon process, so code it brings along adds to Cinnamon's startup time and memory. Before writing your own settings handling, translation loading, keyboard shortcuts, signal tracking, D-Bus proxies or similar, check whether Cinnamon already has it. Submissions that re-implement what Cinnamon provides will be asked to use the existing code.
+
+- [What Cinnamon already provides](.github/instructions/cinnamon-api.instructions.md) lists the common cases and the Cinnamon version each one needs.
+- Cinnamon's JavaScript is installed in `/usr/share/cinnamon/js`, and the stock applets in `/usr/share/cinnamon/applets` show how it is used.
+- The libraries Cinnamon runs with are available to a spice too: Muffin (`imports.gi.Meta`), cinnamon-desktop (`imports.gi.CinnamonDesktop`, `imports.gi.Cvc`) and XApp (`imports.gi.XApp`).
 
 # JavaScript modules
 
