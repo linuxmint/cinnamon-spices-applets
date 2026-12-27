@@ -1,0 +1,154 @@
+# AI Search Box
+
+A Cinnamon panel applet that searches local applications and files, asks local
+Ollama models, and searches the web with optional AI page summaries.
+
+## Features
+
+- Search installed applications, file names, and text-file contents as you type.
+- Optional prefixes for focused searches.
+- Calculator and direct URL handling.
+- Local Ollama chat with read-only tools for searching files and reading text.
+- DuckDuckGo web results with automatic Bing fallback.
+- `@` web search with page excerpts, an Ollama summary, and clickable sources.
+- Configurable search folders, excluding folders, colors, popup size, and shortcut.
+
+## Usage
+
+Open the popup from the panel icon or the global shortcut `Ctrl+Alt+Space`
+(configurable in settings), then type.
+
+| Input | What it does |
+| --- | --- |
+| `>term` | Installed applications only |
+| `/term` | Files/folders and matching file contents only |
+| `!query` | DuckDuckGo HTML results (automatically after a short pause) |
+| `?question` | Ask Ollama; follow-up questions keep a short conversation history |
+| `@question` | Web search, read the top pages, then ask Ollama to answer with numbered sources |
+| `2+2`, `sqrt(16)`, `50%` | Calculator (first row; Enter copies the result) |
+| `example.com` | Open a URL in the default browser |
+
+Plain text searches apps, file names, and file contents as you type. If there
+are no local matches, the first selectable row is **Ask Ollama**, followed by
+**Search Google in browser**. Direct URLs and calculator results float to the
+top when they apply.
+
+### Keyboard
+
+- `Enter` — run the selected row, open a file/app/URL, copy a calc result, or
+  start/retry an answer.
+- `Shift+Enter` — search the current query with Google in the default browser.
+- `Up` / `Down` — move through selectable rows.
+- `Esc` — stop a streaming answer; otherwise closes the popup.
+- `Ctrl+Alt+Space` — open/focus the popup (configurable).
+
+Closing the popup cancels any in-flight stream or search. Completed rows and
+answers stay visible when reopened; a stopped answer can be retried with
+`Enter`.
+
+The applet's right-click menu has **New chat** (clears conversation history)
+and **Model** (lists models from Ollama; the choice is saved).
+
+## Ollama and web details
+
+- Ollama URL defaults to `http://127.0.0.1:11434`; the default model is
+  `llama3.2:latest`.
+- `?` streams `/api/chat` and uses read-only tools when enabled:
+  `search_files`, `search_file_contents`, `list_apps`, `read_text_file`.
+  Models never open, launch, modify, or delete anything.
+- `@` searches the web, reads excerpts from the top pages (default 3), and asks
+  the model to answer using only those excerpts, citing `[1]`, `[2]`, …
+  Numbered source rows are clickable.
+- `!` and `@` use DuckDuckGo's HTML results. If DuckDuckGo is busy or rate
+  limits the request, the helper falls back to Bing HTML results and marks
+  those rows `Bing`.
+- Web search results do not require an API key, but they depend on the public
+  HTML pages; rate limits or site changes can reduce results or cause an error
+  message with a browser-search fallback.
+- Network requests are sent only to the configured Ollama server and to
+  DuckDuckGo/Bing when web search is used. User queries and `@` page URLs are
+  sent to those web services as part of the search.
+
+## Requirements
+
+Tested on Cinnamon 6.8.7 (Linux Mint). The applet itself runs under Cinnamon's
+GJS runtime; the search and AI backend is a Python 3 helper:
+
+- Python 3
+- `python3-requests` (Ollama and web requests)
+- `python3-bs4` (page text extraction for `@`)
+- Ollama running locally (optional, needed only for `?` and `@` summaries)
+- `plocate`/`locate` (optional, for fast file-name search; a bounded scan is
+  used for unindexed folders)
+- `grep` and `find` (file-content and fallback searches)
+
+On Linux Mint, the Python packages and plocate can be installed with:
+
+```bash
+sudo apt install python3-requests python3-bs4 plocate
+```
+
+## Installation
+
+Install **AI Search Box** from **System Settings → Applets → Download**, then
+add it to a panel and enable it. If Cinnamon does not refresh immediately,
+reload it with `Ctrl+Alt+Esc`, then type `r` and press `Enter`.
+
+## Settings
+
+Right-click the panel icon → **Configure**. Main options:
+
+- **Ollama**: URL, model, temperature, context size, read-only tools toggle,
+  system prompt.
+- **Local search**: folders to search, excluded directory names/paths, content
+  search toggle, max results, reset after action.
+- **Web**: browser search URL (default `https://www.google.com/search?q=`), max
+  web results, pages to read for `@`.
+- **Appearance**: background and text colors, popup width, max results height,
+  panel icon style.
+- **Keyboard**: global shortcut (default `<Primary><Alt>space`).
+
+### Searching additional drives
+
+Leave **Folders to search** empty to search your home folder only. To search
+more locations, enter comma-separated paths, for example:
+
+```text
+/home/you,/mnt/backup,/run/media/you/DRIVE_LABEL
+```
+
+The applet searches all configured roots for files and content, and the
+read-only AI file tools use the same roots. External drives must be mounted;
+unmounted paths are ignored automatically.
+
+File-name search uses `plocate` when a root is in its database. Roots that are
+not indexed are also scanned with a bounded breadth-first search (about 2.5 s,
+running in parallel with the content search) so large external drives still
+produce matches without hanging the popup. To make an external drive fully and
+instantly indexed by `plocate`, mount it and run:
+
+```bash
+sudo updatedb
+```
+
+Content search uses `grep` and is intentionally limited to a few seconds across
+all roots. It skips the configured excluded folders, including `.Trash-1000`,
+`$RECYCLE.BIN`, `.dtrash`, and `System Volume Information` by default.
+
+## Limitations
+
+- `?`/`@` quality depends on the selected Ollama model; small models can be
+  slow to load on first request or may not follow instructions perfectly.
+- `@` answers are restricted to fetched page excerpts and are not a live
+  browser; paywalled/dynamic pages may yield few or no excerpts.
+- Web scraping is best-effort and can hit DuckDuckGo/Bing rate limits.
+- File-name search relies on `plocate`'s database when available; unindexed
+  roots use the bounded fallback scan.
+- Content search is intentionally bounded and may miss matches in large files
+  or unusual file types.
+- Local tools only read from the configured search roots and respect excluded
+  directories; they never modify files or launch applications.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
