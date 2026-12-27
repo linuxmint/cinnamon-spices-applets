@@ -1,0 +1,6 @@
+{
+    "uuid": "xrandr-brightness-slider@philivy",
+    "name": "XRandR Brightness Slider",
+    "description": "A simple and lightweight brightness slider using xrandr",
+    "max-instances": 1
+}
