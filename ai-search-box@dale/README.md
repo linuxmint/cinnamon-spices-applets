@@ -107,7 +107,8 @@ Right-click the panel icon → **Configure**. Main options:
 - **Appearance**: **Match system theme** (default on) uses the Cinnamon theme
   foreground and neutral modern surfaces; turn it off to set custom search-box
   background and text colors. Also includes popup width, max results height,
-  and panel icon style.
+  and panel icon style. The popup is a floating, rounded, semi-transparent box
+  positioned just above the panel.
 - **Keyboard**: global shortcut (default `<Primary><Alt>space`).
 
 ### Searching additional drives
