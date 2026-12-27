@@ -1,0 +1,278 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "1 - Blind (vertical)"
+msgstr ""
+
+msgid "2 - Slide from left"
+msgstr ""
+
+msgid "3 - Zoom"
+msgstr ""
+
+msgid "4 - Jelly"
+msgstr ""
+
+msgid "5 - Heartbeat"
+msgstr ""
+
+msgid "6 - Rubber band"
+msgstr ""
+
+msgid "Account details"
+msgstr ""
+
+msgid "Add to desktop"
+msgstr ""
+
+msgid "Add to favorites"
+msgstr ""
+
+msgid "Add to panel"
+msgstr ""
+
+msgid "All Applications"
+msgstr ""
+
+msgid "Alongside the search bar"
+msgstr ""
+
+msgid "Angelomenu by Scarci Angelo"
+msgstr ""
+
+msgid "Angelomenu by Scarci Angelo - Opening effect"
+msgstr ""
+
+msgid "Angelomenu by Scarci Angelo - Search bar"
+msgstr ""
+
+msgid "Angelomenu v14.5 by Scarci Angelo (custom Cinnamon menu with 6 opening effects)"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Applications icon size"
+msgstr ""
+
+msgid "At the bottom"
+msgstr ""
+
+msgid "At the top"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "Behavior"
+msgstr ""
+
+msgid "Categories icon size"
+msgstr ""
+
+msgid "Change categories on hover"
+msgstr ""
+
+msgid "Clear all recent documents"
+msgstr ""
+
+msgid "Clear list"
+msgstr ""
+
+msgid "Content"
+msgstr ""
+
+msgid "Custom Cinnamon menu"
+msgstr ""
+
+msgid "Custom search bar color"
+msgstr ""
+
+msgid "Delay before the menu opens when hovered"
+msgstr ""
+
+msgid "Desktop"
+msgstr ""
+
+msgid "Documents"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Edit menu"
+msgstr ""
+
+msgid "Effect duration"
+msgstr ""
+
+msgid "Effect played when the menu opens"
+msgstr ""
+
+msgid "Enable autoscrolling in application list"
+msgstr ""
+
+msgid "Enable opening the menu when the mouse enters the applet"
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "Icon"
+msgstr ""
+
+msgid "Icon size"
+msgstr ""
+
+msgid "Icons"
+msgstr ""
+
+msgid "In the sidebar"
+msgstr ""
+
+msgid "Keyboard shortcut to open and close the menu"
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+msgid "Leave the session"
+msgstr ""
+
+msgid "Lock Screen"
+msgstr ""
+
+msgid "Lock the screen"
+msgstr ""
+
+msgid "Log Out"
+msgstr ""
+
+msgid "Maximum sidebar width (px)"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Menu hover delay"
+msgstr ""
+
+msgid "Menu opening effect"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "No favorite documents"
+msgstr ""
+
+msgid "No recent documents"
+msgstr ""
+
+msgid "Open the menu editor"
+msgstr ""
+
+msgid "Open the menu when I move my mouse over it"
+msgstr ""
+
+msgid "Opening effect"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Other bookmarks"
+msgstr ""
+
+msgid "Panel"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "Places"
+msgstr ""
+
+msgid "Position of the search bar"
+msgstr ""
+
+msgid "Position of the system buttons"
+msgstr ""
+
+msgid "Press this button to customize your menu entries."
+msgstr ""
+
+msgid "Properties"
+msgstr ""
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Recents"
+msgstr ""
+
+msgid "Remove from favorites"
+msgstr ""
+
+msgid "Restore the menu to its original size"
+msgstr ""
+
+msgid "Run with dedicated GPU"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search bar"
+msgstr ""
+
+msgid "Search bar color"
+msgstr ""
+
+msgid "Shorter is smoother on slower machines"
+msgstr ""
+
+msgid "Show application descriptions"
+msgstr ""
+
+msgid "Shut Down"
+msgstr ""
+
+msgid "Shut down the computer"
+msgstr ""
+
+msgid "Sidebar"
+msgstr ""
+
+msgid "Sidebar icon size"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "This file is no longer available"
+msgstr ""
+
+msgid "Turn the menu opening animation on or off"
+msgstr ""
+
+msgid "Uninstall"
+msgstr ""
+
+msgid "Use a custom icon and label"
+msgstr ""
+
+msgid "Use opening animation"
+msgstr ""
+
+msgid "Use symbolic icons for categories"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "milliseconds"
+msgstr ""

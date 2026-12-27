@@ -1,0 +1,278 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "1 - Blind (vertical)"
+msgstr "1 - Store (vertical)"
+
+msgid "2 - Slide from left"
+msgstr "2 - Glissement depuis la gauche"
+
+msgid "3 - Zoom"
+msgstr "3 - Zoom"
+
+msgid "4 - Jelly"
+msgstr "4 - Gelée"
+
+msgid "5 - Heartbeat"
+msgstr "5 - Battement de cœur"
+
+msgid "6 - Rubber band"
+msgstr "6 - Élastique"
+
+msgid "Account details"
+msgstr "Détails du compte"
+
+msgid "Add to desktop"
+msgstr "Ajouter au bureau"
+
+msgid "Add to favorites"
+msgstr "Ajouter aux favoris"
+
+msgid "Add to panel"
+msgstr "Ajouter au tableau de bord"
+
+msgid "All Applications"
+msgstr "Toutes les applications"
+
+msgid "Alongside the search bar"
+msgstr "À côté de la barre de recherche"
+
+msgid "Angelomenu by Scarci Angelo"
+msgstr "Angelomenu by Scarci Angelo"
+
+msgid "Angelomenu by Scarci Angelo - Opening effect"
+msgstr "Angelomenu by Scarci Angelo - Effet d’ouverture"
+
+msgid "Angelomenu by Scarci Angelo - Search bar"
+msgstr "Angelomenu by Scarci Angelo - Barre de recherche"
+
+msgid "Angelomenu v14.5 by Scarci Angelo (custom Cinnamon menu with 6 opening effects)"
+msgstr "Angelomenu v14.5 by Scarci Angelo (menu Cinnamon personnalisé avec 6 effets d’ouverture)"
+
+msgid "Appearance"
+msgstr "Apparence"
+
+msgid "Applications icon size"
+msgstr "Taille des icônes des applications"
+
+msgid "At the bottom"
+msgstr "En bas"
+
+msgid "At the top"
+msgstr "En haut"
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Behavior"
+msgstr "Comportement"
+
+msgid "Categories icon size"
+msgstr "Taille des icônes des catégories"
+
+msgid "Change categories on hover"
+msgstr "Changer de catégorie au survol"
+
+msgid "Clear all recent documents"
+msgstr "Effacer tous les documents récents"
+
+msgid "Clear list"
+msgstr "Vider la liste"
+
+msgid "Content"
+msgstr "Contenu"
+
+msgid "Custom Cinnamon menu"
+msgstr "Menu Cinnamon personnalisé"
+
+msgid "Custom search bar color"
+msgstr "Couleur personnalisée de la barre de recherche"
+
+msgid "Delay before the menu opens when hovered"
+msgstr "Délai avant l’ouverture du menu au survol"
+
+msgid "Desktop"
+msgstr "Bureau"
+
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Downloads"
+msgstr "Téléchargements"
+
+msgid "Edit menu"
+msgstr "Modifier le menu"
+
+msgid "Effect duration"
+msgstr "Durée de l’effet"
+
+msgid "Effect played when the menu opens"
+msgstr "Effet joué à l’ouverture du menu"
+
+msgid "Enable autoscrolling in application list"
+msgstr "Activer le défilement automatique de la liste des applications"
+
+msgid "Enable opening the menu when the mouse enters the applet"
+msgstr "Ouvre le menu quand la souris entre dans l’applet"
+
+msgid "Favorites"
+msgstr "Favoris"
+
+msgid "Home"
+msgstr "Dossier personnel"
+
+msgid "Icon"
+msgstr "Icône"
+
+msgid "Icon size"
+msgstr "Taille de l’icône"
+
+msgid "Icons"
+msgstr "Icônes"
+
+msgid "In the sidebar"
+msgstr "Dans la barre latérale"
+
+msgid "Keyboard shortcut to open and close the menu"
+msgstr "Raccourci clavier pour ouvrir et fermer le menu"
+
+msgid "Layout"
+msgstr "Disposition"
+
+msgid "Leave the session"
+msgstr "Quitter la session"
+
+msgid "Lock Screen"
+msgstr "Verrouiller l’écran"
+
+msgid "Lock the screen"
+msgstr "Verrouiller l’écran"
+
+msgid "Log Out"
+msgstr "Se déconnecter"
+
+msgid "Maximum sidebar width (px)"
+msgstr "Largeur maximale de la barre latérale (px)"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Menu hover delay"
+msgstr "Délai au survol"
+
+msgid "Menu opening effect"
+msgstr "Effet d’ouverture du menu"
+
+msgid "Music"
+msgstr "Musique"
+
+msgid "No favorite documents"
+msgstr "Aucun document favori"
+
+msgid "No recent documents"
+msgstr "Aucun document récent"
+
+msgid "Open the menu editor"
+msgstr "Ouvrir l’éditeur de menu"
+
+msgid "Open the menu when I move my mouse over it"
+msgstr "Ouvrir le menu au survol de la souris"
+
+msgid "Opening effect"
+msgstr "Effet d’ouverture"
+
+msgid "Options"
+msgstr "Options"
+
+msgid "Other bookmarks"
+msgstr "Autres signets"
+
+msgid "Panel"
+msgstr "Tableau de bord"
+
+msgid "Pictures"
+msgstr "Images"
+
+msgid "Places"
+msgstr "Emplacements"
+
+msgid "Position of the search bar"
+msgstr "Position de la barre de recherche"
+
+msgid "Position of the system buttons"
+msgstr "Position des boutons système"
+
+msgid "Press this button to customize your menu entries."
+msgstr "Appuyez sur ce bouton pour personnaliser les entrées du menu."
+
+msgid "Properties"
+msgstr "Propriétés"
+
+msgid "Recent Files"
+msgstr "Fichiers récents"
+
+msgid "Recents"
+msgstr "Récents"
+
+msgid "Remove from favorites"
+msgstr "Retirer des favoris"
+
+msgid "Restore the menu to its original size"
+msgstr "Rétablir la taille d’origine du menu"
+
+msgid "Run with dedicated GPU"
+msgstr "Exécuter avec le GPU dédié"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Search bar"
+msgstr "Barre de recherche"
+
+msgid "Search bar color"
+msgstr "Couleur de la barre de recherche"
+
+msgid "Shorter is smoother on slower machines"
+msgstr "Plus court, c’est plus fluide sur les machines lentes"
+
+msgid "Show application descriptions"
+msgstr "Afficher les descriptions des applications"
+
+msgid "Shut Down"
+msgstr "Éteindre"
+
+msgid "Shut down the computer"
+msgstr "Éteindre l’ordinateur"
+
+msgid "Sidebar"
+msgstr "Barre latérale"
+
+msgid "Sidebar icon size"
+msgstr "Taille des icônes de la barre latérale"
+
+msgid "Text"
+msgstr "Texte"
+
+msgid "This file is no longer available"
+msgstr "Ce fichier n’est plus disponible"
+
+msgid "Turn the menu opening animation on or off"
+msgstr "Activer ou désactiver l’animation d’ouverture du menu"
+
+msgid "Uninstall"
+msgstr "Désinstaller"
+
+msgid "Use a custom icon and label"
+msgstr "Utiliser une icône et un libellé personnalisés"
+
+msgid "Use opening animation"
+msgstr "Utiliser l’animation d’ouverture"
+
+msgid "Use symbolic icons for categories"
+msgstr "Utiliser des icônes symboliques pour les catégories"
+
+msgid "Videos"
+msgstr "Vidéos"
+
+msgid "milliseconds"
+msgstr "millisecondes"
