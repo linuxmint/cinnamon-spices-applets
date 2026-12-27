@@ -1,0 +1,196 @@
+# UMLAUT
+# This file is put in the public domain.
+# sniemetz, 2016
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: umlaut@sniemetz 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-14 17:24+0100\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. applet.js:35
+msgid "🟢 Running"
+msgstr ""
+
+#. applet.js:36
+msgid "⚪ Stopped"
+msgstr ""
+
+#. applet.js:37
+msgid "🔴 Failed to start"
+msgstr ""
+
+#. applet.js:38
+msgid "🔴 Error - check log"
+msgstr ""
+
+#. applet.js:39
+msgid "⚙ Setup required"
+msgstr ""
+
+#. applet.js:40
+msgid "⚠ Conflicts with system install"
+msgstr ""
+
+#. applet.js:115
+msgid "Status: Checking..."
+msgstr ""
+
+#. applet.js:121
+msgid "Set up Ümlaut..."
+msgstr ""
+
+#. applet.js:122
+msgid "Start"
+msgstr ""
+
+#. applet.js:123
+msgid "Stop"
+msgstr ""
+
+#. applet.js:124
+msgid "Restart"
+msgstr ""
+
+#. applet.js:125
+msgid "Configure..."
+msgstr ""
+
+#. applet.js:126
+msgid "Remove setup..."
+msgstr ""
+
+#. applet.js:180
+#, javascript-format
+msgid "Ümlaut: %s"
+msgstr ""
+
+#. applet.js:184
+msgid "Uninstall the system version first."
+msgstr ""
+
+#. applet.js:185
+#, javascript-format
+msgid "Missing: %s"
+msgstr ""
+
+#. applet.js:237
+msgid "required packages"
+msgstr ""
+
+#. applet.js:238
+msgid "device access rule"
+msgstr ""
+
+#. applet.js:239
+msgid "daemon service"
+msgstr ""
+
+#. applet.js:288
+msgid "Daemon failed to start"
+msgstr ""
+
+#. applet.js:323 applet.js:344 applet.js:367 applet.js:424
+msgid "Ümlaut"
+msgstr ""
+
+#. applet.js:323
+#, javascript-format
+msgid "Command failed: %s"
+msgstr ""
+
+#. applet.js:323
+msgid "unknown error"
+msgstr ""
+
+#. applet.js:344
+#, javascript-format
+msgid "Failed to open config manager: %s"
+msgstr ""
+
+#. applet.js:361
+msgid "⚙ Setting up..."
+msgstr ""
+
+#. applet.js:379 applet.js:394
+#, javascript-format
+msgid "Setup failed: %s"
+msgstr ""
+
+#. applet.js:379 applet.js:435
+msgid "user step failed"
+msgstr ""
+
+#. applet.js:381
+msgid "Setup complete. Ümlaut is starting."
+msgstr ""
+
+#. applet.js:390
+msgid "Setup cancelled: authorization was not given."
+msgstr ""
+
+#. applet.js:391
+msgid "Setup failed: could not authenticate."
+msgstr ""
+
+#. applet.js:393
+msgid ""
+"Setup needs apt. Install manually: python3-evdev xdotool python3-gi gir1.2-"
+"gtk-3.0"
+msgstr ""
+
+#. applet.js:394 applet.js:439
+msgid "privileged step failed"
+msgstr ""
+
+#. applet.js:404
+msgid ""
+"Remove the Ümlaut setup?\n"
+"\n"
+"This stops the daemon, removes its service and the device access rule "
+"(administrator password needed). Your settings in ~/.config/umlaut and "
+"installed packages are kept."
+msgstr ""
+
+#. applet.js:417
+msgid "⚙ Removing setup..."
+msgstr ""
+
+#. applet.js:435 applet.js:439
+#, javascript-format
+msgid "Removal failed: %s"
+msgstr ""
+
+#. applet.js:437
+msgid ""
+"Service removed, but the device access rule is still installed "
+"(authorization not given). Run \"Remove setup\" again to finish."
+msgstr ""
+
+#. applet.js:438
+msgid ""
+"Service removed, but could not authenticate to remove the device access rule."
+msgstr ""
+
+#. applet.js:440
+msgid "Setup removed."
+msgstr ""
+
+#. metadata.json->name
+msgid "Umlaut"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Control panel for Umlaut, a system-wide compose-key daemon: type umlauts, "
+"accents and text snippets in any app"
+msgstr ""

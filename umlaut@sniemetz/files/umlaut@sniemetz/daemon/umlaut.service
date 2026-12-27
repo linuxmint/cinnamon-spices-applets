@@ -1,0 +1,21 @@
+[Unit]
+Description=Umlaut Daemon - System-wide keyboard remapping service
+After=default.target
+StartLimitBurst=5
+StartLimitIntervalSec=30
+
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sleep 2
+ExecStart=/usr/local/bin/umlaut-scripts/umlaut_daemon.py
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=5
+KillMode=process
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
