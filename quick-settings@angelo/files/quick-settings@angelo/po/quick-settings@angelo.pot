@@ -196,14 +196,14 @@ msgid "Audio di sistema + microfono"
 msgstr ""
 
 msgid ""
-"Impostazioni rapide by Scarci Angelo - pannello di impostazioni rapide in"
+"Impostazioni rapide by Angelo - pannello di impostazioni rapide in"
 " stile GNOME per Cinnamon"
 msgstr ""
 
 msgid "Versione: 1.96"
 msgstr ""
 
-msgid "Autore: Scarci Angelo"
+msgid "Autore: Angelo"
 msgstr ""
 
 msgid "Riproduci un suono quando cambia il volume"
@@ -665,7 +665,7 @@ msgstr ""
 msgid "Deutsch"
 msgstr ""
 
-msgid "Quick settings"
+msgid "Quick settings by Angelo"
 msgstr ""
 
 msgid ""

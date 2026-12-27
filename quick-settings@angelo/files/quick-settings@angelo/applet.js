@@ -522,20 +522,6 @@ function _(s) {
 // Come _(), ma sostituisce in ordine i segnaposto %d / %s con gli argomenti
 function _f(s, ...a) { let i = 0; return _(s).replace(/%[ds]/g, () => String(a[i++])); }
 
-// Copia le traduzioni della finestra Impostazioni nella cartella dell'utente, senza comandi manuali
-function installTranslations(metadata) {
-    for (let l of LANGS) {
-        try {
-            let name = metadata.uuid + '.mo';
-            let src = Gio.File.new_for_path(GLib.build_filenamev([metadata.path, 'locale', l, 'LC_MESSAGES', name]));
-            if (!src.query_exists(null)) continue;
-            let dir = GLib.build_filenamev([GLib.get_user_data_dir(), 'locale', l, 'LC_MESSAGES']);
-            GLib.mkdir_with_parents(dir, 0o755);
-            src.copy(Gio.File.new_for_path(GLib.build_filenamev([dir, name])), Gio.FileCopyFlags.OVERWRITE, null, null);
-        } catch (e) { logOnce(e); }
-    }
-}
-
 const KB = 'gdbus call --system --dest org.freedesktop.UPower --object-path /org/freedesktop/UPower/KbdBacklight --method org.freedesktop.UPower.KbdBacklight.';
 const BRI = 'gdbus call --session --dest org.cinnamon.SettingsDaemon.Power --object-path /org/cinnamon/SettingsDaemon/Power --method org.cinnamon.SettingsDaemon.Power.Screen.';
 const COLOR = 'org.cinnamon.settings-daemon.plugins.color';
@@ -731,7 +717,6 @@ const BADGES = [
 class QuickSettings extends Applet.IconApplet {
     constructor(metadata, orientation, panel_height, instance_id) {
         super(orientation, panel_height, instance_id);
-        installTranslations(metadata);
         this.appletDir = metadata.path;
         this._metaUuid = metadata.uuid;
         this._light = false;

@@ -1,13 +1,12 @@
-A modern, GNOME-style quick settings panel for Cinnamon with animated opening effects.
+# Quick settings by Angelo
 
-Features:
-- Volume and brightness sliders, audio output/input selector
+A modern, GNOME-style quick settings panel for Cinnamon, with animated opening effects.
+
+## Features
+- 6 opening animations with adjustable speed
+- Volume, brightness, night light and dark style
 - Wi-Fi, Ethernet, Bluetooth and airplane mode
-- Night light, dark style, keyboard backlight and caffeine
 - Battery information and CPU governor
-- Automatic screenshot saving: left click for an area, middle click for the window, right click for the full screen
-- Screen recording and optional X11/Wayland session switch
-- Six opening animations with adjustable speed
-- Custom avatar, colors and sizes
-
-Available in English, Italian, French, German and Spanish.
+- Screenshots and screen recording
+- Customizable avatar and colors
+- Languages: Italian, English, French, German, Spanish

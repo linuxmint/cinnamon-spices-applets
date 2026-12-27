@@ -458,7 +458,7 @@
     },
     "about-name": {
         "type": "label",
-        "description": "Impostazioni rapide by Scarci Angelo - pannello di impostazioni rapide in stile GNOME per Cinnamon"
+        "description": "Impostazioni rapide by Angelo - pannello di impostazioni rapide in stile GNOME per Cinnamon"
     },
     "about-version": {
         "type": "label",
@@ -466,7 +466,7 @@
     },
     "about-author": {
         "type": "label",
-        "description": "Autore: Scarci Angelo"
+        "description": "Autore: Angelo"
     },
     "show-session": {
         "type": "switch",
