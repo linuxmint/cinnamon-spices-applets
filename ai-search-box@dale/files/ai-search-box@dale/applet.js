@@ -251,6 +251,12 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const w = Math.max(340, Number(this.popup_width) || 560);
         try {
             this._searchArea.set_width(w);
+            // Keep the entry inside the popup even if the typed text is very
+            // long. Without an explicit width, St.Entry can grow its natural
+            // width and spill past the rounded popup surface.
+            const innerWidth = Math.max(200, w - 28);
+            if (this._searchBox) this._searchBox.set_width(innerWidth);
+            if (this.searchEntry) this.searchEntry.set_width(innerWidth);
         } catch (e) {}
         if (this._view === "rows" || this._view === "idle") this._updateHeight();
         else if (this._view === "answer") {
@@ -333,6 +339,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._searchBox.add_actor(this.searchEntry);
 
         this.searchEntryText = this.searchEntry.get_clutter_text();
+        try {
+            this.searchEntryText.set_single_line_mode(true);
+            this.searchEntryText.set_line_wrap(false);
+        } catch (e) {}
         this.searchEntryText.connect("text-changed", () => this._onSearchTextChanged());
         this.searchEntryText.connect("key-press-event", (actor, event) => this._onKeyPress(actor, event));
         this.searchEntry.connect("secondary-icon-clicked", () => this._resetSearch(true));
