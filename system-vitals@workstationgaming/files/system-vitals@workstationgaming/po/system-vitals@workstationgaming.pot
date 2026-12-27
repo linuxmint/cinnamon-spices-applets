@@ -1,0 +1,426 @@
+# SYSTEM VITALS
+# This file is put in the public domain.
+# wsg-user-tnt, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: system-vitals@workstationgaming 1.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-13 19:11-0600\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. metadata.json->name
+#. applet.js:144 applet.js:524
+msgid "System Vitals"
+msgstr ""
+
+#. applet.js:510
+msgid "CPU"
+msgstr ""
+
+#. applet.js:516
+msgid "GPU"
+msgstr ""
+
+#. applet.js:517
+msgid "VRAM"
+msgstr ""
+
+#. applet.js:519
+msgid "RAM"
+msgstr ""
+
+#. applet.js:520
+msgid "Swap"
+msgstr ""
+
+#. applet.js:521
+msgid "SSD"
+msgstr ""
+
+#. applet.js:521
+msgid "Drive"
+msgstr ""
+
+#. applet.js:522
+#, javascript-format
+msgid "Disk   %d%% full,  %s GB free"
+msgstr ""
+
+#. settings-schema.json->netSection->title
+#. applet.js:523
+msgid "Network"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"CPU, GPU, VRAM, RAM and drive temperatures at a glance. Readings turn "
+"yellow, then red, as they near their limits."
+msgstr ""
+
+#. settings-schema.json->readingsPage->title
+msgid "Readings"
+msgstr ""
+
+#. settings-schema.json->cpuSection->title
+#. settings-schema.json->warnCpu->title
+msgid "Processor"
+msgstr ""
+
+#. settings-schema.json->gpuSection->title
+#. settings-schema.json->warnGpu->title
+#. settings-schema.json->gpu-source->description
+msgid "Graphics card"
+msgstr ""
+
+#. settings-schema.json->memSection->title
+#. settings-schema.json->warnMem->title
+msgid "Memory"
+msgstr ""
+
+#. settings-schema.json->driveSection->title
+#. settings-schema.json->warnDrive->title
+msgid "Drives"
+msgstr ""
+
+#. settings-schema.json->warningsPage->title
+msgid "Warnings"
+msgstr ""
+
+#. settings-schema.json->warnHelp->title
+msgid "When should a reading change color?"
+msgstr ""
+
+#. settings-schema.json->lookPage->title
+msgid "Look"
+msgstr ""
+
+#. settings-schema.json->labelSection->title
+msgid "Labels"
+msgstr ""
+
+#. settings-schema.json->fontSection->title
+#. settings-schema.json->custom-font->description
+msgid "Font"
+msgstr ""
+
+#. settings-schema.json->colorSection->title
+msgid "Colors"
+msgstr ""
+
+#. settings-schema.json->spacingSection->title
+msgid "Spacing"
+msgstr ""
+
+#. settings-schema.json->behaviorPage->title
+msgid "Behavior"
+msgstr ""
+
+#. settings-schema.json->updateSection->title
+msgid "Updates"
+msgstr ""
+
+#. settings-schema.json->clickSection->title
+msgid "Clicking the applet"
+msgstr ""
+
+#. settings-schema.json->show-cpu->description
+msgid "CPU usage"
+msgstr ""
+
+#. settings-schema.json->show-cputemp->description
+msgid "CPU temperature"
+msgstr ""
+
+#. settings-schema.json->show-gpu->description
+msgid "GPU usage"
+msgstr ""
+
+#. settings-schema.json->show-gputemp->description
+msgid "GPU temperature"
+msgstr ""
+
+#. settings-schema.json->show-vram->description
+msgid "Graphics memory (VRAM) used"
+msgstr ""
+
+#. settings-schema.json->gpu-source->tooltip
+msgid ""
+"NVIDIA cards are read with nvidia-smi (part of the NVIDIA driver). AMD cards "
+"are read directly from the kernel."
+msgstr ""
+
+#. settings-schema.json->gpu-source->options
+msgid "Detect automatically"
+msgstr ""
+
+#. settings-schema.json->gpu-source->options
+msgid "NVIDIA"
+msgstr ""
+
+#. settings-schema.json->gpu-source->options
+msgid "AMD"
+msgstr ""
+
+#. settings-schema.json->gpu-source->options
+msgid "Don't read the graphics card"
+msgstr ""
+
+#. settings-schema.json->show-ram->description
+msgid "RAM used"
+msgstr ""
+
+#. settings-schema.json->show-swap->description
+msgid "Swap used"
+msgstr ""
+
+#. settings-schema.json->show-drivetemp->description
+msgid "Drive temperature"
+msgstr ""
+
+#. settings-schema.json->show-drivetemp->tooltip
+msgid ""
+"Reads the first NVMe SSD. SATA drives show up too if the 'drivetemp' kernel "
+"module is loaded."
+msgstr ""
+
+#. settings-schema.json->disk-mode->description
+msgid "How full the drive is"
+msgstr ""
+
+#. settings-schema.json->disk-mode->options
+msgid "Only when it reaches the warning level"
+msgstr ""
+
+#. settings-schema.json->disk-mode->options
+msgid "Always"
+msgstr ""
+
+#. settings-schema.json->disk-mode->options
+msgid "Never"
+msgstr ""
+
+#. settings-schema.json->disk-path->description
+msgid "Folder whose drive to check"
+msgstr ""
+
+#. settings-schema.json->show-net->description
+msgid "Download / upload speed"
+msgstr ""
+
+#. settings-schema.json->warn-help->description
+msgid ""
+"Each reading turns the warning color at the first number and the critical "
+"color at the second. Temperatures are always set in °C."
+msgstr ""
+
+#. settings-schema.json->cputemp-warn->units
+#. settings-schema.json->cputemp-crit->units
+#. settings-schema.json->gputemp-warn->units
+#. settings-schema.json->gputemp-crit->units
+#. settings-schema.json->drivetemp-warn->units
+#. settings-schema.json->drivetemp-crit->units
+msgid "°C"
+msgstr ""
+
+#. settings-schema.json->cputemp-warn->description
+msgid "CPU temperature: warning"
+msgstr ""
+
+#. settings-schema.json->cputemp-crit->description
+msgid "CPU temperature: critical"
+msgstr ""
+
+#. settings-schema.json->cpu-warn->units
+#. settings-schema.json->cpu-crit->units
+#. settings-schema.json->gpu-warn->units
+#. settings-schema.json->gpu-crit->units
+#. settings-schema.json->vram-warn->units
+#. settings-schema.json->vram-crit->units
+#. settings-schema.json->ram-warn->units
+#. settings-schema.json->ram-crit->units
+#. settings-schema.json->swap-warn->units
+#. settings-schema.json->swap-crit->units
+#. settings-schema.json->disk-warn->units
+#. settings-schema.json->disk-crit->units
+msgid "%"
+msgstr ""
+
+#. settings-schema.json->cpu-warn->description
+msgid "CPU usage: warning"
+msgstr ""
+
+#. settings-schema.json->cpu-crit->description
+msgid "CPU usage: critical"
+msgstr ""
+
+#. settings-schema.json->gputemp-warn->description
+msgid "GPU temperature: warning"
+msgstr ""
+
+#. settings-schema.json->gputemp-crit->description
+msgid "GPU temperature: critical"
+msgstr ""
+
+#. settings-schema.json->gpu-warn->description
+msgid "GPU usage: warning"
+msgstr ""
+
+#. settings-schema.json->gpu-crit->description
+msgid "GPU usage: critical"
+msgstr ""
+
+#. settings-schema.json->vram-warn->description
+msgid "VRAM: warning"
+msgstr ""
+
+#. settings-schema.json->vram-crit->description
+msgid "VRAM: critical"
+msgstr ""
+
+#. settings-schema.json->ram-warn->description
+msgid "RAM: warning"
+msgstr ""
+
+#. settings-schema.json->ram-crit->description
+msgid "RAM: critical"
+msgstr ""
+
+#. settings-schema.json->swap-warn->description
+msgid "Swap: warning"
+msgstr ""
+
+#. settings-schema.json->swap-crit->description
+msgid "Swap: critical"
+msgstr ""
+
+#. settings-schema.json->drivetemp-warn->description
+msgid "Drive temperature: warning"
+msgstr ""
+
+#. settings-schema.json->drivetemp-crit->description
+msgid "Drive temperature: critical"
+msgstr ""
+
+#. settings-schema.json->disk-warn->description
+msgid "Drive full: warning"
+msgstr ""
+
+#. settings-schema.json->disk-crit->description
+msgid "Drive full: critical"
+msgstr ""
+
+#. settings-schema.json->label-style->description
+msgid "Label style"
+msgstr ""
+
+#. settings-schema.json->label-style->options
+msgid "Full  (CPU 12%  GPU 40%)"
+msgstr ""
+
+#. settings-schema.json->label-style->options
+msgid "Short  (C 12%  G 40%)"
+msgstr ""
+
+#. settings-schema.json->label-style->options
+msgid "Numbers only  (12%  40%)"
+msgstr ""
+
+#. settings-schema.json->temp-unit->description
+msgid "Temperature unit"
+msgstr ""
+
+#. settings-schema.json->temp-unit->options
+msgid "Celsius"
+msgstr ""
+
+#. settings-schema.json->temp-unit->options
+msgid "Fahrenheit"
+msgstr ""
+
+#. settings-schema.json->use-custom-font->description
+msgid "Use my own font"
+msgstr ""
+
+#. settings-schema.json->use-custom-font->tooltip
+msgid "Off = match the panel's theme font."
+msgstr ""
+
+#. settings-schema.json->color-mode->description
+msgid "How warnings look"
+msgstr ""
+
+#. settings-schema.json->color-mode->options
+msgid "Colored text"
+msgstr ""
+
+#. settings-schema.json->color-mode->options
+msgid "Colored badge behind the text"
+msgstr ""
+
+#. settings-schema.json->use-custom-normal-color->description
+msgid "Use my own color for normal readings"
+msgstr ""
+
+#. settings-schema.json->use-custom-normal-color->tooltip
+msgid "Off = match the panel's theme."
+msgstr ""
+
+#. settings-schema.json->normal-color->description
+msgid "Normal color"
+msgstr ""
+
+#. settings-schema.json->warn-color->description
+msgid "Warning color"
+msgstr ""
+
+#. settings-schema.json->crit-color->description
+msgid "Critical color"
+msgstr ""
+
+#. settings-schema.json->crit-bold->description
+msgid "Make critical readings bold"
+msgstr ""
+
+#. settings-schema.json->crit-blink->description
+msgid "Make critical readings blink"
+msgstr ""
+
+#. settings-schema.json->group-spacing->units
+#. settings-schema.json->item-spacing->units
+msgid "px"
+msgstr ""
+
+#. settings-schema.json->group-spacing->description
+msgid "Space between groups (CPU, GPU, RAM...)"
+msgstr ""
+
+#. settings-schema.json->item-spacing->description
+msgid "Space inside a group"
+msgstr ""
+
+#. settings-schema.json->refresh-interval->units
+msgid "seconds"
+msgstr ""
+
+#. settings-schema.json->refresh-interval->description
+msgid "Update every"
+msgstr ""
+
+#. settings-schema.json->click-command->description
+msgid "Command to run on click"
+msgstr ""
+
+#. settings-schema.json->click-command->tooltip
+msgid ""
+"Leave empty to do nothing. Examples: gnome-system-monitor, mate-system-"
+"monitor, xfce4-taskmanager"
+msgstr ""

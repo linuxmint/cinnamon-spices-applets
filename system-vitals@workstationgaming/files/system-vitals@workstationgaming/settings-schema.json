@@ -1,0 +1,150 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["readingsPage", "warningsPage", "lookPage", "behaviorPage"],
+
+        "readingsPage": {
+            "type": "page",
+            "title": "Readings",
+            "sections": ["cpuSection", "gpuSection", "memSection", "driveSection", "netSection"]
+        },
+        "cpuSection": { "type": "section", "title": "Processor", "keys": ["show-cpu", "show-cputemp"] },
+        "gpuSection": { "type": "section", "title": "Graphics card", "keys": ["show-gpu", "show-gputemp", "show-vram", "gpu-source"] },
+        "memSection": { "type": "section", "title": "Memory", "keys": ["show-ram", "show-swap"] },
+        "driveSection": { "type": "section", "title": "Drives", "keys": ["show-drivetemp", "disk-mode", "disk-path"] },
+        "netSection": { "type": "section", "title": "Network", "keys": ["show-net"] },
+
+        "warningsPage": {
+            "type": "page",
+            "title": "Warnings",
+            "sections": ["warnHelp", "warnCpu", "warnGpu", "warnMem", "warnDrive"]
+        },
+        "warnHelp": { "type": "section", "title": "When should a reading change color?", "keys": ["warn-help"] },
+        "warnCpu": { "type": "section", "title": "Processor", "keys": ["cputemp-warn", "cputemp-crit", "cpu-warn", "cpu-crit"] },
+        "warnGpu": { "type": "section", "title": "Graphics card", "keys": ["gputemp-warn", "gputemp-crit", "gpu-warn", "gpu-crit", "vram-warn", "vram-crit"] },
+        "warnMem": { "type": "section", "title": "Memory", "keys": ["ram-warn", "ram-crit", "swap-warn", "swap-crit"] },
+        "warnDrive": { "type": "section", "title": "Drives", "keys": ["drivetemp-warn", "drivetemp-crit", "disk-warn", "disk-crit"] },
+
+        "lookPage": {
+            "type": "page",
+            "title": "Look",
+            "sections": ["labelSection", "fontSection", "colorSection", "spacingSection"]
+        },
+        "labelSection": { "type": "section", "title": "Labels", "keys": ["label-style", "temp-unit"] },
+        "fontSection": { "type": "section", "title": "Font", "keys": ["use-custom-font", "custom-font"] },
+        "colorSection": { "type": "section", "title": "Colors", "keys": ["color-mode", "use-custom-normal-color", "normal-color", "warn-color", "crit-color", "crit-bold", "crit-blink"] },
+        "spacingSection": { "type": "section", "title": "Spacing", "keys": ["group-spacing", "item-spacing"] },
+
+        "behaviorPage": {
+            "type": "page",
+            "title": "Behavior",
+            "sections": ["updateSection", "clickSection"]
+        },
+        "updateSection": { "type": "section", "title": "Updates", "keys": ["refresh-interval"] },
+        "clickSection": { "type": "section", "title": "Clicking the applet", "keys": ["click-command"] }
+    },
+
+    "show-cpu": { "type": "switch", "default": true, "description": "CPU usage" },
+    "show-cputemp": { "type": "switch", "default": true, "description": "CPU temperature" },
+
+    "show-gpu": { "type": "switch", "default": true, "description": "GPU usage" },
+    "show-gputemp": { "type": "switch", "default": true, "description": "GPU temperature" },
+    "show-vram": { "type": "switch", "default": true, "description": "Graphics memory (VRAM) used" },
+    "gpu-source": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Graphics card",
+        "tooltip": "NVIDIA cards are read with nvidia-smi (part of the NVIDIA driver). AMD cards are read directly from the kernel.",
+        "options": { "Detect automatically": "auto", "NVIDIA": "nvidia", "AMD": "amd", "Don't read the graphics card": "none" }
+    },
+
+    "show-ram": { "type": "switch", "default": true, "description": "RAM used" },
+    "show-swap": { "type": "switch", "default": false, "description": "Swap used" },
+
+    "show-drivetemp": {
+        "type": "switch",
+        "default": true,
+        "description": "Drive temperature",
+        "tooltip": "Reads the first NVMe SSD. SATA drives show up too if the 'drivetemp' kernel module is loaded."
+    },
+    "disk-mode": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "How full the drive is",
+        "options": { "Only when it reaches the warning level": "auto", "Always": "always", "Never": "never" }
+    },
+    "disk-path": {
+        "type": "entry",
+        "default": "/",
+        "description": "Folder whose drive to check",
+        "dependency": "disk-mode!=never"
+    },
+
+    "show-net": { "type": "switch", "default": false, "description": "Download / upload speed" },
+
+    "warn-help": {
+        "type": "label",
+        "description": "Each reading turns the warning color at the first number and the critical color at the second. Temperatures are always set in °C."
+    },
+    "cputemp-warn": { "type": "spinbutton", "default": 75, "min": 30, "max": 110, "step": 1, "units": "°C", "description": "CPU temperature: warning", "dependency": "show-cputemp" },
+    "cputemp-crit": { "type": "spinbutton", "default": 85, "min": 30, "max": 110, "step": 1, "units": "°C", "description": "CPU temperature: critical", "dependency": "show-cputemp" },
+    "cpu-warn": { "type": "spinbutton", "default": 85, "min": 1, "max": 100, "step": 1, "units": "%", "description": "CPU usage: warning", "dependency": "show-cpu" },
+    "cpu-crit": { "type": "spinbutton", "default": 95, "min": 1, "max": 101, "step": 1, "units": "%", "description": "CPU usage: critical", "dependency": "show-cpu" },
+
+    "gputemp-warn": { "type": "spinbutton", "default": 78, "min": 30, "max": 110, "step": 1, "units": "°C", "description": "GPU temperature: warning", "dependency": "show-gputemp" },
+    "gputemp-crit": { "type": "spinbutton", "default": 85, "min": 30, "max": 110, "step": 1, "units": "°C", "description": "GPU temperature: critical", "dependency": "show-gputemp" },
+    "gpu-warn": { "type": "spinbutton", "default": 85, "min": 1, "max": 100, "step": 1, "units": "%", "description": "GPU usage: warning", "dependency": "show-gpu" },
+    "gpu-crit": { "type": "spinbutton", "default": 95, "min": 1, "max": 101, "step": 1, "units": "%", "description": "GPU usage: critical", "dependency": "show-gpu" },
+    "vram-warn": { "type": "spinbutton", "default": 80, "min": 1, "max": 100, "step": 1, "units": "%", "description": "VRAM: warning", "dependency": "show-vram" },
+    "vram-crit": { "type": "spinbutton", "default": 95, "min": 1, "max": 101, "step": 1, "units": "%", "description": "VRAM: critical", "dependency": "show-vram" },
+
+    "ram-warn": { "type": "spinbutton", "default": 80, "min": 1, "max": 100, "step": 1, "units": "%", "description": "RAM: warning", "dependency": "show-ram" },
+    "ram-crit": { "type": "spinbutton", "default": 90, "min": 1, "max": 101, "step": 1, "units": "%", "description": "RAM: critical", "dependency": "show-ram" },
+    "swap-warn": { "type": "spinbutton", "default": 25, "min": 1, "max": 100, "step": 1, "units": "%", "description": "Swap: warning", "dependency": "show-swap" },
+    "swap-crit": { "type": "spinbutton", "default": 60, "min": 1, "max": 101, "step": 1, "units": "%", "description": "Swap: critical", "dependency": "show-swap" },
+
+    "drivetemp-warn": { "type": "spinbutton", "default": 65, "min": 30, "max": 110, "step": 1, "units": "°C", "description": "Drive temperature: warning", "dependency": "show-drivetemp" },
+    "drivetemp-crit": { "type": "spinbutton", "default": 75, "min": 30, "max": 110, "step": 1, "units": "°C", "description": "Drive temperature: critical", "dependency": "show-drivetemp" },
+    "disk-warn": { "type": "spinbutton", "default": 85, "min": 1, "max": 100, "step": 1, "units": "%", "description": "Drive full: warning", "dependency": "disk-mode!=never" },
+    "disk-crit": { "type": "spinbutton", "default": 95, "min": 1, "max": 101, "step": 1, "units": "%", "description": "Drive full: critical", "dependency": "disk-mode!=never" },
+
+    "label-style": {
+        "type": "combobox",
+        "default": "full",
+        "description": "Label style",
+        "options": { "Full  (CPU 12%  GPU 40%)": "full", "Short  (C 12%  G 40%)": "short", "Numbers only  (12%  40%)": "none" }
+    },
+    "temp-unit": {
+        "type": "combobox",
+        "default": "c",
+        "description": "Temperature unit",
+        "options": { "Celsius": "c", "Fahrenheit": "f" }
+    },
+
+    "use-custom-font": { "type": "switch", "default": false, "description": "Use my own font", "tooltip": "Off = match the panel's theme font." },
+    "custom-font": { "type": "fontchooser", "default": "Sans Bold 10", "description": "Font", "dependency": "use-custom-font" },
+
+    "color-mode": {
+        "type": "combobox",
+        "default": "text",
+        "description": "How warnings look",
+        "options": { "Colored text": "text", "Colored badge behind the text": "badge" }
+    },
+    "use-custom-normal-color": { "type": "switch", "default": false, "description": "Use my own color for normal readings", "tooltip": "Off = match the panel's theme." },
+    "normal-color": { "type": "colorchooser", "default": "rgb(242,240,230)", "description": "Normal color", "dependency": "use-custom-normal-color" },
+    "warn-color": { "type": "colorchooser", "default": "rgb(255,213,74)", "description": "Warning color" },
+    "crit-color": { "type": "colorchooser", "default": "rgb(255,92,92)", "description": "Critical color" },
+    "crit-bold": { "type": "switch", "default": true, "description": "Make critical readings bold" },
+    "crit-blink": { "type": "switch", "default": false, "description": "Make critical readings blink" },
+
+    "group-spacing": { "type": "spinbutton", "default": 14, "min": 0, "max": 60, "step": 1, "units": "px", "description": "Space between groups (CPU, GPU, RAM...)" },
+    "item-spacing": { "type": "spinbutton", "default": 5, "min": 0, "max": 30, "step": 1, "units": "px", "description": "Space inside a group" },
+
+    "refresh-interval": { "type": "spinbutton", "default": 3, "min": 1, "max": 30, "step": 1, "units": "seconds", "description": "Update every" },
+    "click-command": {
+        "type": "entry",
+        "default": "gnome-system-monitor",
+        "description": "Command to run on click",
+        "tooltip": "Leave empty to do nothing. Examples: gnome-system-monitor, mate-system-monitor, xfce4-taskmanager"
+    }
+}
