@@ -1,0 +1,7 @@
+{
+    "uuid": "panel-pet@ExecuteR1337",
+    "name": "Panel Pet",
+    "description": "A picture or animation that appears in your panel with customizable reactions.",
+    "version": "0.3.1",
+    "max-instances": -1
+}
