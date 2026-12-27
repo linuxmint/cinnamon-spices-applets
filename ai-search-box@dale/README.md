@@ -104,8 +104,10 @@ Right-click the panel icon → **Configure**. Main options:
   search toggle, max results, reset after action.
 - **Web**: browser search URL (default `https://www.google.com/search?q=`), max
   web results, pages to read for `@`.
-- **Appearance**: background and text colors, popup width, max results height,
-  panel icon style.
+- **Appearance**: **Match system theme** (default on) uses the Cinnamon theme
+  foreground and neutral modern surfaces; turn it off to set custom search-box
+  background and text colors. Also includes popup width, max results height,
+  and panel icon style.
 - **Keyboard**: global shortcut (default `<Primary><Alt>space`).
 
 ### Searching additional drives
