@@ -1,0 +1,7 @@
+{
+  "uuid": "healthtick-cinnamon@KanTakahiro",
+  "name": "HealthTick",
+  "description": "Sedentary reminder: work/break timer, break overlay, global quick-confirm hotkey, input detection during breaks",
+  "max-instances": 1,
+  "version": "0.1.0"
+}
