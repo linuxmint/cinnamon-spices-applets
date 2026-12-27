@@ -139,6 +139,49 @@ Asking Cinnamon to lock the screen, or finding out whether it is locked, is fine
 
 The lock screen's internals are not an API: their names and structure change without notice, and a spice that depends on them will break. Our automated checks look for some of these things, but they are not a complete list, and a submission that gets past them is still not acceptable.
 
+
+# JavaScript modules
+
+Cinnamon 6.8 loads spices with the native CJS importer. The Node.js-style conventions that earlier versions provided are deprecated. They still work, but they log a warning, and pull requests that add them are flagged and may be refused.
+
+| Deprecated | Use instead |
+|---|---|
+| `require('./utils')` | `Me.imports.utils` (see below) |
+| `require('gi.St')`, `require('ui.main')` | `imports.gi.St`, `imports.ui.main` |
+| `module.exports = ...`, `exports.name = ...` | top-level `var` or `function` declarations |
+| `__meta` | the metadata passed to `main()` or `init()`, or `Me.meta` |
+
+These no longer exist at all in Cinnamon 6.8:
+
+| Removed | Use instead |
+|---|---|
+| `__dirname`, `__filename` | `Me.meta.path` for the spice's folder |
+| `FileUtils.requireModule()`, `getModuleByIndex()`, `unloadModule()` | `Me.imports` |
+
+To load one of your own modules:
+
+```js
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension();
+
+const Utils = Me.imports.utils;          // utils.js in the spice's folder
+const Helper = Me.imports.lib.helper;    // lib/helper.js
+```
+
+Declare anything another file uses with a top-level `var` or `function`. A `let`, `const` or `class` reached from another file still resolves for now, but it logs a warning each time and is not something to rely on:
+
+```js
+var MAX_ITEMS = 10;
+
+var Helper = class Helper {
+};
+
+function formatName(name) {
+}
+```
+
+`Extension.getCurrentExtension()` does not exist before Cinnamon 6.8. If your spice also supports earlier versions, either put the new code in a `6.8` version folder, or fall back to `require()` only where `getCurrentExtension` is missing.
+
 # Pull requests from authors and workflow
 
 To modify a spice, developers create a Pull Request.
