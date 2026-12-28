@@ -134,6 +134,13 @@ and **Model** (lists models from Ollama; the choice is saved).
   Windows equivalents. Relevant help is also added automatically for Mint
   questions so small models answer in one pass from accurate steps without a
   redundant lookup round-trip.
+- App recommendation questions (for example “What program should I use to
+  write a paper?”) include installed desktop apps that match the task, plus
+  recent/frequent launch history from this applet. The model is told to prefer
+  an installed app the user uses most when it fits, mention reasonable
+  alternatives, and compare Microsoft Office compatibility tradeoffs (for
+  example LibreOffice Writer vs ONLYOFFICE). This avoids recommending apps
+  solely because Mint help calls them the default.
 - `suggest_open` never launches anything itself. It resolves an installed app
   (with aliases such as Task Manager → System Monitor, File Explorer → Files,
   Control Panel → System Settings, Command Prompt → Terminal) or an existing
@@ -212,7 +219,8 @@ Right-click the panel icon → **Configure**. Main options:
 
 - **Ollama**: URL, model, temperature, context size (default 4096, faster and
   uses less memory on 4 GB GPUs), read-only tools toggle, weather location,
-  system prompt.
+  system prompt. App recommendations use installed apps and recent/frequent
+  launches recorded by this applet.
 - **Local search**: **Folders to search** list with add/edit/remove buttons,
   **Clear custom search folders**, **Search scope** selector (home/custom only,
   add Mint system folders, or entire system names/folders), excluded directory
