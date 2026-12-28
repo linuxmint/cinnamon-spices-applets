@@ -1,0 +1,26 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["main"],
+        "main": {
+            "type": "page",
+            "title": "Franco to Arabic",
+            "sections": ["behaviour"]
+        },
+        "behaviour": {
+            "type": "section",
+            "title": "Behaviour",
+            "keys": ["shortcut", "primary-too"]
+        }
+    },
+    "shortcut": {
+        "type": "keybinding",
+        "default": "",
+        "description": "Keyboard shortcut that opens the box"
+    },
+    "primary-too": {
+        "type": "switch",
+        "default": false,
+        "description": "Also put the text where the middle mouse button pastes from"
+    }
+}
