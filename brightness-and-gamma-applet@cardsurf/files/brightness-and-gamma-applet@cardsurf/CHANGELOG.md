@@ -1,3 +1,7 @@
+### v4.0.0~v20261228
+* New tab in settings: Themes.
+* User can select Day / Night theme.
+
 ### v3.8.0~v20261223
 * Repairs Gamma mode.
 * Changes of method to know which screen and monitor are concerned.
