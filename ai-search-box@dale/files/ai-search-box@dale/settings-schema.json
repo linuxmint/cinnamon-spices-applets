@@ -73,7 +73,8 @@
                 "search-content",
                 "max-results",
                 "reset-after-action",
-                "clear-state"
+                "clear-state",
+                "clear-document-cache"
             ]
         },
         "section-files": {
@@ -273,8 +274,14 @@
     "clear-state": {
         "type": "button",
         "description": "Clear saved history and usage",
-        "tooltip": "Clears the saved conversation, app usage, and active timers stored in ~/.local/state/ai-search-box@dale/state.json.",
+        "tooltip": "Clears the saved conversation, app usage, active timers, and recent queries stored in ~/.local/state/ai-search-box@dale/state.json.",
         "callback": "on_clear_saved_state"
+    },
+    "clear-document-cache": {
+        "type": "button",
+        "description": "Clear document search cache",
+        "tooltip": "Deletes extracted document text cached in ~/.cache/ai-search-box@dale/documents. It will be rebuilt as needed.",
+        "callback": "on_clear_document_cache"
     },
     "offline-mode": {
         "type": "switch",

@@ -367,6 +367,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._recentQueryIndex = -1;
         this._stateDir = "";
         this._historyPath = "";
+        this._stateSaveId = 0;
 
         try {
             this.setAllowedLayout(Applet.AllowedLayout.BOTH);
@@ -512,6 +513,94 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._clearSavedState();
     }
 
+    on_clear_document_cache() {
+        let handled = false;
+        this._spawnHelper({ action: "clear_document_cache" }, (msg) => {
+            if (this._destroyed || handled) return;
+            if (msg.type === "error") {
+                handled = true;
+                try { Main.notify("AI Search", msg.message || "Could not clear document cache."); } catch (e) {}
+            } else if (msg.type === "done") {
+                handled = true;
+                try { Main.notify("AI Search", msg.text || "Document cache cleared."); } catch (e) {}
+            }
+        }, (code) => {
+            if (!this._destroyed && !handled && code !== 0) {
+                try { Main.notify("AI Search", "Document cache clear stopped."); } catch (e) {}
+            }
+        });
+    }
+
+    _exportConversation() {
+        const conv = Array.isArray(this._conversation) ? this._conversation : [];
+        if (!conv.length) {
+            try { Main.notify("AI Search", "No conversation to export."); } catch (e) {}
+            return;
+        }
+        const now = new Date();
+        const pad = n => String(n).padStart(2, "0");
+        const stamp = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + "-" +
+            pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
+        const dir = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOCUMENTS) || GLib.get_home_dir();
+        const path = dir + "/ai-search-conversation-" + stamp + ".md";
+        const lines = ["# AI Search conversation", ""];
+        for (let item of conv) {
+            if (!item || !item.content) continue;
+            lines.push((item.role === "user" ? "## You" : "## Assistant"), "", item.content, "");
+        }
+        const content = lines.join("\n") + "\n";
+        try {
+            const file = Gio.File.new_for_path(path);
+            file.replace_contents_bytes_async(
+                GLib.Bytes.new(ByteArray.fromString(content)),
+                null, false, Gio.FileCreateFlags.NONE, null,
+                (f, res) => {
+                    try {
+                        f.replace_contents_finish(res);
+                        try { Main.notify("AI Search", "Exported conversation: " + path); } catch (e) {}
+                    } catch (e) {
+                        try { Main.notify("AI Search", "Could not export conversation: " + e.message); } catch (e2) {}
+                    }
+                });
+        } catch (e) {
+            global.logError("AI Search: export conversation error: " + e);
+        }
+    }
+
+    _populateRecentQueriesMenu() {
+        if (!this._recentQueriesMenuItem) return;
+        try {
+            const menu = this._recentQueriesMenuItem.menu;
+            menu.removeAll();
+            const queries = Array.isArray(this._recentQueries) ? this._recentQueries : [];
+            if (!queries.length) {
+                menu.addMenuItem(new PopupMenu.PopupMenuItem(_("No recent queries"), { reactive: false }));
+                return;
+            }
+            for (let i = 0; i < Math.min(queries.length, 10); i++) {
+                const query = queries[i];
+                const item = new PopupMenu.PopupMenuItem(_truncate(query, 50));
+                item.connect("activate", () => {
+                    this._setSearchText(query);
+                    if (!this.menu.isOpen) this.menu.open();
+                    this._focusEntry();
+                });
+                menu.addMenuItem(item);
+            }
+            menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+            const clear = new PopupMenu.PopupMenuItem(_("Clear recent queries"));
+            clear.connect("activate", () => {
+                this._recentQueries = [];
+                this._recentQueryIndex = -1;
+                this._saveState();
+                this._populateRecentQueriesMenu();
+            });
+            menu.addMenuItem(clear);
+        } catch (e) {
+            global.logWarning("AI Search: could not populate recent queries: " + e);
+        }
+    }
+
     _initStatePaths() {
         let base = "";
         try {
@@ -562,6 +651,15 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     }
 
     _saveState() {
+        if (!this._historyPath || this._stateSaveId) return;
+        this._stateSaveId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 300, () => {
+            this._stateSaveId = 0;
+            this._writeStateNow();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _writeStateNow() {
         if (!this._historyPath) return;
         let json = "";
         try {
@@ -957,27 +1055,40 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerContainer.add_actor(this._sourcesBox);
 
         // Context menu additions
-        this._newChatItem = new PopupMenu.PopupMenuItem("New chat");
+        this._newChatItem = new PopupMenu.PopupMenuItem(_("New chat"));
         this._signalManager.connect(this._newChatItem, "activate", () => this._newChat(false));
         this._applet_context_menu.addMenuItem(this._newChatItem);
 
-        this._cancelTimersItem = new PopupMenu.PopupMenuItem("Cancel all timers");
+        this._cancelTimersItem = new PopupMenu.PopupMenuItem(_("Cancel all timers"));
         this._signalManager.connect(this._cancelTimersItem, "activate", () => {
             this._cancelTimers();
             try { Main.notify("AI Search", "All timers and reminders cancelled"); } catch (e) {}
         });
         this._applet_context_menu.addMenuItem(this._cancelTimersItem);
 
-        this._clearStateItem = new PopupMenu.PopupMenuItem("Clear saved history and usage");
+        this._clearStateItem = new PopupMenu.PopupMenuItem(_("Clear saved history and usage"));
         this._signalManager.connect(this._clearStateItem, "activate", () => this._clearSavedState());
         this._applet_context_menu.addMenuItem(this._clearStateItem);
+
+        this._recentQueriesMenuItem = new PopupMenu.PopupSubMenuMenuItem(_("Recent queries"));
+        this._signalManager.connect(this._recentQueriesMenuItem, "open-state-changed", (menu, open) => {
+            if (open) this._populateRecentQueriesMenu();
+        });
+        this._applet_context_menu.addMenuItem(this._recentQueriesMenuItem);
+
+        this._exportConversationItem = new PopupMenu.PopupMenuItem(_("Export conversation"));
+        this._signalManager.connect(this._exportConversationItem, "activate", () => this._exportConversation());
+        this._applet_context_menu.addMenuItem(this._exportConversationItem);
 
         this._modelMenuItem = new PopupMenu.PopupSubMenuMenuItem("Model");
         this._applet_context_menu.addMenuItem(this._modelMenuItem);
         this._populateModelMenu();
         try {
             this._signalManager.connect(this._applet_context_menu, "open-state-changed", (menu, open) => {
-                if (open) this._refreshModels(false);
+                if (open) {
+                    this._refreshModels(false);
+                    this._populateRecentQueriesMenu();
+                }
             });
         } catch (e) {}
 
@@ -1075,6 +1186,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._cancelDebounce();
         this._cancelLocalSearch();
         this._cancelActiveRequest();
+        if (this._stateSaveId) {
+            try { GLib.source_remove(this._stateSaveId); } catch (e) {}
+            this._stateSaveId = 0;
+            this._writeStateNow();
+        }
         if (this._copyFlashId) {
             try { GLib.source_remove(this._copyFlashId); } catch (e) {}
             this._copyFlashId = 0;

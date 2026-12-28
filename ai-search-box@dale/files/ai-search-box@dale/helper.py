@@ -1217,6 +1217,40 @@ def _extract_epub_text(path):
         return ""
 
 
+def _ocr_pdf_text(path, max_pages=2):
+    tesseract = shutil.which("tesseract")
+    pdftoppm = shutil.which("pdftoppm")
+    if not tesseract or not pdftoppm:
+        return ""
+    tmp_dir = ""
+    try:
+        tmp_dir = tempfile.mkdtemp(prefix="ai-search-ocr-")
+        prefix = os.path.join(tmp_dir, "page")
+        subprocess.run(
+            [pdftoppm, "-f", "1", "-l", str(max_pages), "-r", "150", "-png", path, prefix],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3.0,
+        )
+        texts = []
+        for name in sorted(os.listdir(tmp_dir)):
+            if not name.lower().endswith(".png"):
+                continue
+            res = subprocess.run(
+                [tesseract, os.path.join(tmp_dir, name), "stdout"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                timeout=4.0,
+            )
+            if res.returncode == 0 and res.stdout:
+                text = res.stdout.decode("utf-8", "replace").strip()
+                if text:
+                    texts.append(text)
+        return "\f".join(texts)
+    except Exception:
+        return ""
+    finally:
+        if tmp_dir:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
 def _extract_legacy_office_text(path, ext):
     tool = None
     if ext == "doc":
@@ -1275,9 +1309,12 @@ def _extract_document_text_uncached(path, ext):
                 timeout=1.5,
             )
             if res.returncode == 0 and res.stdout:
-                return res.stdout.decode("utf-8", "replace")
+                text = res.stdout.decode("utf-8", "replace")
+                if text.strip():
+                    return text
         except Exception:
-            return ""
+            pass
+        return _ocr_pdf_text(path)
     return ""
 
 
@@ -3592,6 +3629,19 @@ def handle_models(payload):
     emit({"type": "done"})
 
 
+def handle_clear_document_cache(payload):
+    base = os.environ.get("XDG_CACHE_HOME") or os.path.join(home_dir(), ".cache")
+    cache_dir = os.path.join(base, "ai-search-box@dale", "documents")
+    try:
+        shutil.rmtree(cache_dir)
+    except FileNotFoundError:
+        emit({"type": "done", "text": "Document cache was already empty."})
+        return
+    except OSError as exc:
+        raise HelperError("Could not clear document cache: %s" % exc)
+    emit({"type": "done", "text": "Document cache cleared."})
+
+
 def handle_model_warmup(payload):
     requests = requests_module()
     base = ollama_base(payload)
@@ -4547,6 +4597,8 @@ def dispatch(payload):
         handle_model_warmup(payload)
     elif action == "model_pull":
         handle_model_pull(payload)
+    elif action == "clear_document_cache":
+        handle_clear_document_cache(payload)
     else:
         raise HelperError("Unknown action: %s" % action)
 
