@@ -33,8 +33,9 @@ DEFAULT_EXCLUDES = [
 DEFAULT_SYSTEM_PROMPT = (
     "You are a helpful, concise desktop assistant built into the user's Cinnamon panel. "
     "Answer in the user's language. When the question concerns the user's computer, files, "
-    "folders, installed apps, local documents, the current date or time, or current weather, "
-    "use the provided read-only tools to find facts instead of guessing. Only call the tools listed above; never invent a tool name "
+    "folders, installed apps, local documents, the current date or time, current weather, "
+    "calendar dates or holidays, or the moon phase, use the provided read-only tools to find "
+    "facts instead of guessing. Only call the tools listed above; never invent a tool name "
     "(such as eval) and never output JSON function calls as your answer. If no tool is "
     "needed (for example, for arithmetic or general knowledge), answer directly without "
     "calling a tool. Tools never modify or open anything. Do not claim you searched unless "
@@ -801,6 +802,187 @@ def weather_report(requests, location, configured_location=""):
     return "\n".join(lines)
 
 
+def normalize_holiday_name(name):
+    text = re.sub(r"[^a-z0-9]+", " ", str(name or "").lower()).strip()
+    return text
+
+
+def nth_weekday(year, month, weekday, n):
+    first = datetime.date(year, month, 1)
+    offset = (weekday - first.weekday()) % 7
+    return datetime.date(year, month, 1 + offset + 7 * (n - 1))
+
+
+def last_weekday(year, month, weekday):
+    if month == 12:
+        last = datetime.date(year + 1, 1, 1) - datetime.timedelta(days=1)
+    else:
+        last = datetime.date(year, month + 1, 1) - datetime.timedelta(days=1)
+    offset = (last.weekday() - weekday) % 7
+    return last - datetime.timedelta(days=offset)
+
+
+def easter_sunday(year):
+    a = year % 19
+    b = year // 100
+    c = year % 100
+    d = b // 4
+    e = b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i = c // 4
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = ((h + l - 7 * m + 114) % 31) + 1
+    return datetime.date(year, month, day)
+
+
+FIXED_HOLIDAYS = {
+    "new year": (1, 1), "new years day": (1, 1), "new year s day": (1, 1),
+    "new years eve": (12, 31), "new year s eve": (12, 31),
+    "valentines day": (2, 14), "valentine s day": (2, 14),
+    "st patricks day": (3, 17), "saint patricks day": (3, 17),
+    "groundhog day": (2, 2), "earth day": (4, 22), "flag day": (6, 14),
+    "juneteenth": (6, 19), "independence day": (7, 4), "fourth of july": (7, 4),
+    "july 4": (7, 4), "july 4th": (7, 4), "halloween": (10, 31),
+    "veterans day": (11, 11), "christmas eve": (12, 24),
+    "christmas": (12, 25), "christmas day": (12, 25),
+}
+
+
+def holiday_date(name, year):
+    key = normalize_holiday_name(name)
+    if key in FIXED_HOLIDAYS:
+        month, day = FIXED_HOLIDAYS[key]
+        return datetime.date(year, month, day), "fixed date"
+    if key in ("mlk day", "martin luther king jr day", "martin luther king day"):
+        return nth_weekday(year, 1, 0, 3), "third Monday in January"
+    if key in ("presidents day", "president s day", "washington s birthday", "washington birthday"):
+        return nth_weekday(year, 2, 0, 3), "third Monday in February"
+    if key in ("mothers day", "mother s day"):
+        return nth_weekday(year, 5, 6, 2), "second Sunday in May"
+    if key in ("memorial day",):
+        return last_weekday(year, 5, 0), "last Monday in May"
+    if key in ("fathers day", "father s day"):
+        return nth_weekday(year, 6, 6, 3), "third Sunday in June"
+    if key in ("labor day",):
+        return nth_weekday(year, 9, 0, 1), "first Monday in September"
+    if key in ("columbus day", "indigenous peoples day"):
+        return nth_weekday(year, 10, 0, 2), "second Monday in October"
+    if key in ("thanksgiving", "thanksgiving day"):
+        return nth_weekday(year, 11, 3, 4), "fourth Thursday in November"
+    if key in ("easter", "easter sunday"):
+        return easter_sunday(year), "Easter Sunday"
+    if key in ("good friday",):
+        return easter_sunday(year) - datetime.timedelta(days=2), "Friday before Easter"
+    return None, None
+
+
+HOLIDAY_SEARCH_TERMS = [
+    "New Year's Day", "MLK Day", "Presidents' Day", "Valentine's Day",
+    "St. Patrick's Day", "Earth Day", "Mother's Day", "Memorial Day",
+    "Flag Day", "Father's Day", "Juneteenth", "Independence Day",
+    "Labor Day", "Columbus Day / Indigenous Peoples' Day", "Halloween",
+    "Veterans Day", "Thanksgiving", "Christmas Eve", "Christmas",
+    "New Year's Eve", "Easter", "Good Friday", "Groundhog Day",
+]
+
+
+def holidays_in_year(year):
+    found = []
+    for term in HOLIDAY_SEARCH_TERMS:
+        d, rule = holiday_date(term, year)
+        if d:
+            found.append((d, term))
+    found.sort()
+    return found
+
+
+def parse_calendar_date(value):
+    if value is None or str(value).strip() == "":
+        return datetime.date.today(), True
+    text = str(value).strip()
+    try:
+        return datetime.date.fromisoformat(text), False
+    except ValueError:
+        pass
+    for fmt in ("%m/%d/%Y", "%B %d, %Y", "%b %d, %Y", "%B %d %Y", "%b %d %Y"):
+        try:
+            return datetime.datetime.strptime(text, fmt).date(), False
+        except ValueError:
+            continue
+    raise HelperError("Could not understand the date '%s'. Use YYYY-MM-DD." % text)
+
+
+def calendar_report(value):
+    day, is_today = parse_calendar_date(value)
+    today = datetime.date.today()
+    lines = ["Date: %s" % day.strftime("%A, %B %d, %Y")]
+    if is_today:
+        lines.append("This is today's date.")
+    else:
+        days = (day - today).days
+        if days > 0:
+            lines.append("That is %d day%s from today (%s)." % (days, "" if days == 1 else "s", today.isoformat()))
+        elif days < 0:
+            lines.append("That was %d day%s ago (today is %s)." % (-days, "" if days == -1 else "s", today.isoformat()))
+        else:
+            lines.append("That is today (%s)." % today.isoformat())
+    lines.append("Day of year: %d; ISO week: %d." % (day.timetuple().tm_yday, day.isocalendar()[1]))
+    matches = [name for d, name in holidays_in_year(day.year) if d == day]
+    if matches:
+        lines.append("Recognized holiday: " + ", ".join(matches) + ".")
+    return "\n".join(lines)
+
+
+SYNODIC_MONTH_DAYS = 29.530588853
+KNOWN_NEW_MOON_UTC = datetime.datetime(2000, 1, 6, 18, 14, tzinfo=datetime.timezone.utc)
+
+
+def moon_phase_report(value):
+    day, is_today = parse_calendar_date(value)
+    local_tz = datetime.datetime.now().astimezone().tzinfo
+    if is_today:
+        local_dt = datetime.datetime.now().astimezone()
+    else:
+        local_dt = datetime.datetime(day.year, day.month, day.day, 21, 0, tzinfo=local_tz)
+    utc_dt = local_dt.astimezone(datetime.timezone.utc)
+    days = (utc_dt - KNOWN_NEW_MOON_UTC).total_seconds() / 86400.0
+    age = days % SYNODIC_MONTH_DAYS
+    phase = age / SYNODIC_MONTH_DAYS
+    illumination = (1.0 - math.cos(2.0 * math.pi * phase)) / 2.0 * 100.0
+    if phase < 0.033 or phase >= 0.967:
+        name = "New Moon"
+    elif phase < 0.216:
+        name = "Waxing Crescent"
+    elif phase < 0.283:
+        name = "First Quarter"
+    elif phase < 0.466:
+        name = "Waxing Gibbous"
+    elif phase < 0.534:
+        name = "Full Moon"
+    elif phase < 0.716:
+        name = "Waning Gibbous"
+    elif phase < 0.783:
+        name = "Last Quarter"
+    else:
+        name = "Waning Crescent"
+    next_full = (SYNODIC_MONTH_DAYS / 2.0 - age) % SYNODIC_MONTH_DAYS
+    next_new = (SYNODIC_MONTH_DAYS - age) % SYNODIC_MONTH_DAYS
+    if next_new < 0.01:
+        next_new = SYNODIC_MONTH_DAYS
+    full_date = (local_dt + datetime.timedelta(days=next_full)).strftime("%B %d, %Y")
+    new_date = (local_dt + datetime.timedelta(days=next_new)).strftime("%B %d, %Y")
+    return (
+        "Moon phase for %s: %s, approximately %.0f%% illuminated (lunar age %.1f days). "
+        "Next full moon: around %s. Next new moon: around %s. Phase times are approximate."
+        % (local_dt.strftime("%A, %B %d, %Y"), name, illumination, age, full_date, new_date)
+    )
+
+
 TOOLS = [
     {
         "type": "function",
@@ -902,6 +1084,63 @@ TOOLS = [
                     "location": {
                         "type": "string",
                         "description": "Optional city or place name. Omit to use the configured location or detect it automatically.",
+                    }
+                },
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_calendar_info",
+            "description": (
+                "Get calendar facts for a date: day of the week, day of year, ISO week, "
+                "days from today, and any recognized holiday. Use this for calendar date questions."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "date": {
+                        "type": "string",
+                        "description": "Date in YYYY-MM-DD format. Omit for today.",
+                    }
+                },
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_holiday",
+            "description": (
+                "Find the date of a common US or cultural holiday in a given year, such as "
+                "Thanksgiving, Easter, Christmas, Halloween, Mother's Day, or Labor Day."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "holiday": {"type": "string", "description": "Holiday name, such as Thanksgiving"},
+                    "year": {"type": "integer", "description": "Four-digit year (defaults to the current year)"},
+                },
+                "required": ["holiday"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_moon_phase",
+            "description": (
+                "Get the moon phase, illumination percentage, lunar age, and next full/new "
+                "moon dates. Use this whenever the user asks about the moon phase tonight or "
+                "on a date."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "date": {
+                        "type": "string",
+                        "description": "Optional date in YYYY-MM-DD format. Omit for tonight/today.",
                     }
                 },
             },
@@ -1170,9 +1409,26 @@ def tool_execute(name, args, payload, apps_cache):
         except Exception as exc:
             if isinstance(exc, HelperError):
                 raise
-            if exc.__class__.__name__ in ("ConnectionError", "Timeout", "RequestException"):
-                raise HelperError("Weather lookup failed: %s" % exc)
             raise HelperError("Weather lookup failed: %s" % exc)
+    if name == "get_calendar_info":
+        return calendar_report(args.get("date"))
+    if name == "get_holiday":
+        holiday = str(args.get("holiday") or "").strip()
+        if not holiday:
+            return "No holiday name was provided."
+        try:
+            year = int(args.get("year") or datetime.date.today().year)
+        except Exception:
+            year = datetime.date.today().year
+        day, rule = holiday_date(holiday, year)
+        if not day:
+            return (
+                "I don't recognize the holiday '%s'. Supported holidays include: %s."
+                % (holiday, ", ".join(HOLIDAY_SEARCH_TERMS))
+            )
+        return "%s %d is on %s (%s)." % (holiday, year, day.strftime("%A, %B %d, %Y"), rule)
+    if name == "get_moon_phase":
+        return moon_phase_report(args.get("date"))
     return "Unknown tool: %s" % name
 
 
@@ -1185,11 +1441,12 @@ def handle_ask(payload):
     system_prompt = payload.get("system_prompt")
     if not isinstance(system_prompt, str) or not system_prompt.strip():
         system_prompt = DEFAULT_SYSTEM_PROMPT
-    if payload.get("enable_tools", True) and "get_weather" not in system_prompt:
+    if payload.get("enable_tools", True) and "get_moon_phase" not in system_prompt:
         system_prompt = (
             system_prompt.rstrip()
-            + " Read-only tools are available for current date/time (get_current_time) and "
-            + "current weather or forecasts (get_weather); use them when relevant."
+            + " Read-only tools are available for current date/time (get_current_time), "
+            + "weather and forecasts (get_weather), calendar dates and holidays "
+            + "(get_calendar_info, get_holiday), and moon phases (get_moon_phase); use them when relevant."
         )
     messages.append({"role": "system", "content": system_prompt})
     history = payload.get("history") or []
@@ -1218,6 +1475,9 @@ def handle_ask(payload):
         "read_text_file": "Reading a file…",
         "get_current_time": "Checking the clock…",
         "get_weather": "Checking the weather…",
+        "get_calendar_info": "Checking the calendar…",
+        "get_holiday": "Checking the calendar…",
+        "get_moon_phase": "Checking the moon phase…",
     }
 
     def on_delta(text):
