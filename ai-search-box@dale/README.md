@@ -11,6 +11,8 @@ Ollama models, and searches the web with optional AI page summaries.
 - Local Ollama chat with read-only tools for searching files, reading text,
   checking the current time, looking up weather, calendar dates and holidays,
   and moon phases.
+- Built-in Linux Mint and Cinnamon help, including Windows-to-Mint equivalents,
+  with clickable **Open** buttons for matching installed apps, files, and folders.
 - DuckDuckGo web results with automatic Bing fallback.
 - `@` web search with page excerpts, an Ollama summary, and clickable sources.
 - Configurable search folders, excluding folders, colors, popup size, and shortcut.
@@ -58,7 +60,23 @@ and **Model** (lists models from Ollama; the choice is saved).
 - `?` streams `/api/chat` and uses read-only tools when enabled:
   `search_files`, `search_file_contents`, `list_apps`, `read_text_file`,
   `get_current_time`, `get_weather`, `get_calendar_info`, `get_holiday`,
-  `get_moon_phase`. Models never open, launch, modify, or delete anything.
+  `get_moon_phase`, `search_mint_help`, `suggest_open`. Models never open,
+  launch, modify, or delete anything by themselves.
+- `search_mint_help` uses an offline bundled guide covering common Linux Mint
+  and Cinnamon tasks: finding apps, Files (Nemo), System Monitor (Task Manager),
+  updates, Software Manager, drivers, terminal basics, keyboard shortcuts,
+  display/sound/network/Bluetooth, printers, users, backups/Timeshift, firewall,
+  Windows apps and Office files, browsers, gaming, screenshots, logs,
+  troubleshooting, slow/full disks, USB installs, Windows drives, upgrades, and
+  Windows equivalents. Relevant help is also added automatically for Mint
+  questions so small models answer from accurate steps.
+- `suggest_open` never launches anything itself. It resolves an installed app
+  (with aliases such as Task Manager → System Monitor, File Explorer → Files,
+  Control Panel → System Settings, Command Prompt → Terminal) or an existing
+  file/folder inside the configured search folders and offers a clickable
+  **Open** button under the answer. Nothing opens until you click it; the
+  applet also offers an Open button when an answer clearly names an installed
+  app and the model forgot to call the tool.
 - `get_weather` uses Open-Meteo for current conditions and a three-day outlook.
   Set **Weather location** in settings to a city, or leave it empty to detect
   an approximate location from your IP address.
@@ -77,7 +95,8 @@ and **Model** (lists models from Ollama; the choice is saved).
 - Network requests are sent only to the configured Ollama server, to
   DuckDuckGo/Bing when web search is used, and to Open-Meteo and the IP location
   service when weather is requested. User queries and `@` page URLs are sent to
-  those web services as part of the search.
+  those web services as part of the search. Built-in Mint help, calendar, moon
+  phase, and open-button resolution run locally with no extra network calls.
 
 ## Requirements
 
@@ -159,8 +178,10 @@ all roots. It skips the configured excluded folders, including `.Trash-1000`,
   roots use the bounded fallback scan.
 - Content search is intentionally bounded and may miss matches in large files
   or unusual file types.
-- Local tools only read from the configured search roots and respect excluded
-  directories; they never modify files or launch applications.
+- Local file tools only read from the configured search roots and respect
+  excluded directories. The model never modifies files or launches anything;
+  apps and files open only when you click an **Open** button. File/folder Open
+  buttons are limited to existing paths inside the configured search folders.
 
 ## License
 
