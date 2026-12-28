@@ -1,0 +1,189 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: shortcut-menu@sododuc\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Shortcut folder"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Menu type"
+msgstr ""
+
+msgid "Cascading: folders open to the side and apps show their icon and name.\nNative: looks like a Cinnamon menu; clicking a folder replaces the content."
+msgstr ""
+
+msgid "Cascading (Classic)"
+msgstr ""
+
+msgid "Native"
+msgstr ""
+
+msgid "Use the native menu on Wayland"
+msgstr ""
+
+msgid "When on, Wayland uses the native menu instead of the cascading one. Turn off to cascade."
+msgstr ""
+
+msgid "Panel icon (hover for details)"
+msgstr ""
+
+msgid "Enter an icon name, not a path. Symbolic (monochrome) icons work best."
+msgstr ""
+
+msgid "Tooltip"
+msgstr ""
+
+msgid "Panel label"
+msgstr ""
+
+msgid "Display"
+msgstr ""
+
+msgid "Add \"Open Folder\" and \"Open in Terminal\" items"
+msgstr ""
+
+msgid "Show hidden files"
+msgstr ""
+
+msgid "Right-click editing"
+msgstr ""
+
+msgid "Right-click an item to rename, create a folder, move, copy or delete."
+msgstr ""
+
+msgid "Limit item name length"
+msgstr ""
+
+msgid "Maximum characters"
+msgstr ""
+
+msgid "Roughly limits the length of item names.\nUse it when the menu is too wide."
+msgstr ""
+
+msgid "Sorting"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Date modified"
+msgstr ""
+
+msgid "Reverse order (first item at the bottom)"
+msgstr ""
+
+msgid "With a bottom panel, the first items and folders end up next to the button."
+msgstr ""
+
+msgid "Show favorites first"
+msgstr ""
+
+msgid "Show pinned items first"
+msgstr ""
+
+msgid "Panel position"
+msgstr ""
+
+msgid "Next to the Mint menu"
+msgstr ""
+
+msgid "◀ Move left"
+msgstr ""
+
+msgid "Move right ▶"
+msgstr ""
+
+msgid "Keyboard shortcut"
+msgstr ""
+
+msgid "Open the menu"
+msgstr ""
+
+msgid "Set a key to open the menu."
+msgstr ""
+
+msgid "Shortcut Menu"
+msgstr ""
+
+msgid "Shows a folder of shortcuts as a menu with app icons and names (personal fork of Directory Menu by torchipeppo)"
+msgstr ""
+
+msgid "Shortcuts"
+msgstr ""
+
+msgid "Open Folder"
+msgstr ""
+
+msgid "Open in Terminal"
+msgstr ""
+
+msgid "Empty"
+msgstr ""
+
+msgid "Empty or Access Denied"
+msgstr ""
+
+msgid "Rename…"
+msgstr ""
+
+msgid "New folder…"
+msgstr ""
+
+msgid "New folder inside this folder…"
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Delete (Trash)"
+msgstr ""
+
+msgid "Top"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "New folder"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Invalid name. It cannot be empty or contain '/'."
+msgstr ""
+
+msgid "No such folder: {path}"
+msgstr ""
+
+msgid "A folder cannot be moved or copied into itself."
+msgstr ""
+
+msgid "The name is empty."
+msgstr ""
+
+msgid "Move the folder '{name}' and its {count} items to the Trash?"
+msgstr ""
+
+msgid "{name} — added to shortcuts"
+msgstr ""
+
+msgid "{name} — already there"
+msgstr ""
+
+msgid "{name} — could not be added: {error}"
+msgstr ""
