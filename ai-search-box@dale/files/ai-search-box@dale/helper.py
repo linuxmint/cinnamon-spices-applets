@@ -788,6 +788,42 @@ _SKIP_FSTYPES = {
     "nsfs", "overlay", "proc", "pstore", "ramfs", "rpc_pipefs", "securityfs",
     "squashfs", "sysfs", "tracefs", "tmpfs",
 }
+_GTK_BOOKMARK_CACHE = {"mtime": None, "paths": []}
+
+
+def gtk_bookmark_paths():
+    path = os.path.join(
+        os.environ.get("XDG_CONFIG_HOME") or os.path.join(home_dir(), ".config"),
+        "gtk-3.0", "bookmarks",
+    )
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        return []
+    if _GTK_BOOKMARK_CACHE.get("mtime") == mtime:
+        return _GTK_BOOKMARK_CACHE["paths"]
+    paths = []
+    try:
+        with open(path, "r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                raw = line.strip().split(" ", 1)[0]
+                if not raw:
+                    continue
+                if raw.startswith("file://"):
+                    try:
+                        local = urllib.parse.unquote(urllib.parse.urlparse(raw).path)
+                    except Exception:
+                        continue
+                else:
+                    local = os.path.expanduser(raw)
+                local = os.path.abspath(local)
+                if os.path.isdir(local) and local not in paths:
+                    paths.append(local)
+    except OSError:
+        paths = []
+    _GTK_BOOKMARK_CACHE["mtime"] = mtime
+    _GTK_BOOKMARK_CACHE["paths"] = paths
+    return paths
 
 
 def recent_file_scores():
@@ -866,13 +902,17 @@ def _parse_modified_filter(value):
 
 
 def parse_file_filters(query):
-    """Extract ext:, in:, modified:, and type: filters from a search query."""
+    """Extract ext:, in:, modified:, type:, size:, older:, recent, and bookmark filters."""
     tokens = (query or "").strip().split()
     remaining = []
     exts = []
     in_terms = []
     modified_after = None
+    older_than = None
     type_filter = ""
+    size_min = None
+    size_max = None
+    bookmark = False
     for token in tokens:
         low = token.lower()
         if low.startswith("ext:"):
@@ -891,6 +931,43 @@ def parse_file_filters(query):
             cutoff = _parse_modified_filter(low[9:])
             if cutoff is not None:
                 modified_after = cutoff
+            continue
+        if low.startswith("older:"):
+            cutoff = _parse_modified_filter(low[6:])
+            if cutoff is not None:
+                older_than = cutoff
+            continue
+        if low == "recent":
+            if modified_after is None:
+                modified_after = time.time() - 7 * 86400
+            continue
+        if low == "bookmark":
+            bookmark = True
+            continue
+        if low.startswith("size:"):
+            m = re.fullmatch(
+                r"(>=|<=|>|<)?\s*(\d+(?:\.\d+)?)\s*(b|k|kb|m|mb|g|gb|t|tb)?",
+                low[5:].strip(),
+            )
+            if m:
+                op = m.group(1) or ">="
+                amount = float(m.group(2))
+                unit = m.group(3) or "b"
+                mult = {
+                    "b": 1, "k": 1024, "kb": 1024,
+                    "m": 1024 ** 2, "mb": 1024 ** 2,
+                    "g": 1024 ** 3, "gb": 1024 ** 3,
+                    "t": 1024 ** 4, "tb": 1024 ** 4,
+                }.get(unit, 1)
+                limit = amount * mult
+                if op in (">", ">="):
+                    size_min = limit
+                    if op == ">":
+                        size_min = limit + 1
+                else:
+                    size_max = limit
+                    if op == "<":
+                        size_max = max(0, limit - 1)
             continue
         if low.startswith("type:"):
             val = low[5:].strip().lower()
@@ -912,14 +989,18 @@ def parse_file_filters(query):
         "exts": exts,
         "in": in_terms,
         "modified_after": modified_after,
+        "older_than": older_than,
         "type": type_filter,
+        "size_min": size_min,
+        "size_max": size_max,
+        "bookmark": bookmark,
     }
-    if not any(filters.values()):
+    if not any(v is not None and v != [] and v != "" and v is not False for v in filters.values()):
         filters = {}
     return " ".join(remaining), filters
 
 
-def matches_file_filters(path, is_dir, mtime, filters):
+def matches_file_filters(path, is_dir, mtime, filters, size=None):
     if not filters:
         return True
     type_filter = filters.get("type") or ""
@@ -953,6 +1034,28 @@ def matches_file_filters(path, is_dir, mtime, filters):
     if modified_after is not None:
         if mtime is None or mtime < modified_after:
             return False
+    older_than = filters.get("older_than")
+    if older_than is not None:
+        if mtime is None or mtime > older_than:
+            return False
+    size_min = filters.get("size_min")
+    size_max = filters.get("size_max")
+    if size_min is not None or size_max is not None:
+        if is_dir:
+            return False
+        if size is None:
+            try:
+                size = os.path.getsize(path)
+            except OSError:
+                return False
+        if size_min is not None and size < size_min:
+            return False
+        if size_max is not None and size > size_max:
+            return False
+    if filters.get("bookmark"):
+        marks = gtk_bookmark_paths()
+        if not marks or not is_under_roots(path, marks):
+            return False
     return True
 
 
@@ -965,9 +1068,11 @@ def filter_content_results(results, filters):
         try:
             st = os.stat(path)
             mtime = st.st_mtime
+            size = st.st_size
         except OSError:
             mtime = None
-        if matches_file_filters(path, False, mtime, filters):
+            size = None
+        if matches_file_filters(path, False, mtime, filters, size=size):
             out.append(item)
     return out
 
@@ -1284,9 +1389,10 @@ def search_document_contents(query, roots, excludes, max_results=5, timeout=2.5,
                 try:
                     st = os.stat(path)
                     mtime = st.st_mtime
+                    size = st.st_size
                 except OSError:
                     continue
-                if not matches_file_filters(path, False, mtime, filters):
+                if not matches_file_filters(path, False, mtime, filters, size=size):
                     continue
                 scanned += 1
                 if scanned > 120:
@@ -1345,7 +1451,7 @@ def rank_file_results(
             continue
         size = None if is_dir else st.st_size
         mtime = st.st_mtime
-        if not matches_file_filters(path, is_dir, mtime, filters):
+        if not matches_file_filters(path, is_dir, mtime, filters, size=size):
             continue
         score = 0
         if base == q:
@@ -2608,6 +2714,86 @@ def _system_network_report():
     return lines
 
 
+def _system_gpu_report():
+    lspci = shutil.which("lspci")
+    if lspci:
+        try:
+            res = subprocess.run(
+                [lspci, "-nnk"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                text=True, encoding="utf-8", errors="replace", timeout=1.5,
+            )
+            blocks = []
+            current = []
+            for raw_line in (res.stdout or "").splitlines():
+                if raw_line and not raw_line[0].isspace():
+                    if current:
+                        blocks.append(current)
+                    current = [raw_line.strip()]
+                elif current and raw_line.strip():
+                    current.append(raw_line.strip())
+            if current:
+                blocks.append(current)
+            lines = []
+            for block_lines in blocks:
+                if not block_lines:
+                    continue
+                first = block_lines[0]
+                if not re.match(r"^\S+\s+(?:VGA compatible controller|3D controller|Display controller)(?:\s+\[[^\]]+\])?:", first):
+                    continue
+                title = re.sub(r"^\S+\s+[^:]+:\s*", "", first)
+                driver = ""
+                modules = ""
+                for line in block_lines[1:]:
+                    if line.startswith("Kernel driver in use:"):
+                        driver = line.split(":", 1)[1].strip()
+                    elif line.startswith("Kernel modules:"):
+                        modules = line.split(":", 1)[1].strip()
+                info = "GPU: " + title
+                if driver:
+                    info += "; driver: " + driver
+                elif modules:
+                    info += "; modules: " + modules
+                lines.append(info + ".")
+            if lines:
+                return lines[:4]
+        except Exception:
+            pass
+    return []
+
+
+def _system_smart_report():
+    smartctl = shutil.which("smartctl")
+    if not smartctl:
+        return []
+    lines = []
+    try:
+        import glob
+        devices = [
+            os.path.basename(p) for p in sorted(glob.glob("/sys/class/block/sd*"))
+            if re.fullmatch(r"sd[a-z]+", os.path.basename(p))
+        ]
+    except Exception:
+        devices = []
+    for dev in devices[:2]:
+        try:
+            res = subprocess.run(
+                [smartctl, "-H", "-n", "standby", "/dev/" + dev],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                text=True, encoding="utf-8", errors="replace", timeout=1.5,
+            )
+            status = ""
+            for line in res.stdout.splitlines():
+                if "SMART overall-health" in line or "SMART Health Status" in line:
+                    status = line.strip()
+                    break
+            if status:
+                lines.append("SMART /dev/%s: %s" % (dev, status))
+        except Exception:
+            continue
+    return lines
+
+
 def _system_updates_report():
     for path in (
         "/var/lib/update-notifier/updates-available",
@@ -2717,11 +2903,13 @@ def wallpaper_open_options(query, answer=""):
 def system_info_report(topic, payload=None):
     t = clean_text(topic or "").lower()
     if not t or t in ("all", "system", "overview", "info"):
-        topics = ["system", "disk", "memory", "cpu", "battery", "network", "updates"]
+        topics = ["system", "disk", "memory", "cpu", "gpu", "battery", "network", "updates"]
     elif "disk" in t or "space" in t or "storage" in t or "drive" in t:
         topics = ["disk"]
     elif "ram" in t or "memory" in t or "swap" in t:
         topics = ["memory"]
+    elif "gpu" in t or "graphics" in t or "video card" in t:
+        topics = ["gpu"]
     elif "cpu" in t or "processor" in t or "load" in t or "temp" in t or "thermal" in t or "process" in t:
         topics = ["cpu"]
     elif "battery" in t or "charge" in t or "power" in t:
@@ -2737,16 +2925,19 @@ def system_info_report(topic, payload=None):
         t = "all"
     # Recompute with the original empty/all fallback semantics.
     if t == "all":
-        topics = ["system", "disk", "memory", "cpu", "battery", "network", "updates"]
+        topics = ["system", "disk", "memory", "cpu", "gpu", "battery", "network", "updates"]
     lines = []
     if "system" in topics:
         lines.extend(_system_os_report())
     if "disk" in topics:
         lines.extend(_system_disk_report(payload))
+        lines.extend(_system_smart_report())
     if "memory" in topics:
         lines.extend(_system_memory_report())
     if "cpu" in topics:
         lines.extend(_system_cpu_report())
+    if "gpu" in topics:
+        lines.extend(_system_gpu_report())
     if "battery" in topics:
         lines.extend(_system_battery_report())
     if "network" in topics:
@@ -2857,7 +3048,7 @@ TOOLS = [
                 "properties": {
                     "topic": {
                         "type": "string",
-                        "description": "One of: disk, memory, cpu, battery, network, updates, system, or all",
+                        "description": "One of: disk, memory, cpu, gpu, battery, network, updates, system, or all",
                     }
                 },
             },
@@ -3057,7 +3248,8 @@ def query_tool_intents(query):
         r"ram|memory|swap|cpu|processor|load average|battery|charge level|"
         r"temperature|overheating|thermal|ip address|ipv4|network status|"
         r"network addresses|wifi status|wi-fi status|default gateway|"
-        r"kernel|uptime|system info(?:rmation)?|hardware|pending updates|"
+        r"kernel|uptime|system info(?:rmation)?|hardware|gpu|graphics card|"
+        r"video card|graphics driver|driver version|pending updates|"
         r"upgradable|updates available|(?:using|eating) (?:cpu|ram|memory))\b",
         q,
     ):

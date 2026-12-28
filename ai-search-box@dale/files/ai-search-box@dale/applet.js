@@ -363,6 +363,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._timers = [];
         this._timerSeq = 0;
         this._appUsage = {};
+        this._recentQueries = [];
+        this._recentQueryIndex = -1;
         this._stateDir = "";
         this._historyPath = "";
 
@@ -535,6 +537,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                     if (data && data.appUsage && typeof data.appUsage === "object") {
                         this._appUsage = data.appUsage;
                     }
+                    if (data && Array.isArray(data.recentQueries)) {
+                        this._recentQueries = data.recentQueries
+                            .filter(q => typeof q === "string" && q.trim())
+                            .slice(0, 20);
+                    }
                     if (data && Array.isArray(data.conversation) && this._conversation.length === 0) {
                         const loaded = [];
                         for (let item of data.conversation) {
@@ -561,6 +568,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             json = JSON.stringify({
                 conversation: (this._conversation || []).slice(-12),
                 appUsage: this._appUsage || {},
+                recentQueries: (this._recentQueries || []).slice(0, 20),
                 timers: (this._timers || []).map(t => ({
                     id: t.id,
                     label: t.label,
@@ -597,10 +605,38 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _clearSavedState() {
         this._conversation = [];
         this._appUsage = {};
+        this._recentQueries = [];
+        this._recentQueryIndex = -1;
         this._cancelTimers();
         this._saveState();
         try { Main.notify("AI Search", "Saved history, app usage, and timers cleared"); } catch (e) {}
         if (this._view === "idle") this._showIdle();
+    }
+
+    _recordRecentQuery(query) {
+        const text = String(query || "").trim();
+        if (!text || text.length > 400) return;
+        if (!Array.isArray(this._recentQueries)) this._recentQueries = [];
+        this._recentQueries = this._recentQueries.filter(q => q !== text);
+        this._recentQueries.unshift(text);
+        if (this._recentQueries.length > 20) this._recentQueries = this._recentQueries.slice(0, 20);
+        this._recentQueryIndex = -1;
+        this._saveState();
+    }
+
+    _recallRecentQuery(delta) {
+        if (!Array.isArray(this._recentQueries) || !this._recentQueries.length) return;
+        if (typeof this._recentQueryIndex !== "number") this._recentQueryIndex = -1;
+        let idx = this._recentQueryIndex + delta;
+        if (delta < 0 && this._recentQueryIndex === -1) idx = 0;
+        if (idx < 0) idx = 0;
+        if (idx >= this._recentQueries.length) {
+            this._recentQueryIndex = -1;
+            this._setSearchText("");
+            return;
+        }
+        this._recentQueryIndex = idx;
+        this._setSearchText(this._recentQueries[idx]);
     }
 
     _recordAppUsage(app) {
@@ -887,12 +923,30 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._copyButton = actionButton("edit-copy-symbolic", _("Copy"), _("Copy answer"), () => this._copyCurrentAnswer());
         this._saveNoteButton = actionButton("document-save-symbolic", _("Save note"), _("Save answer as a note"), () => this._saveCurrentAnswerNote());
         this._copyCodeButton = actionButton("text-x-generic-symbolic", _("Copy code"), _("Copy code blocks"), () => this._copyCurrentCode());
-        this._webFollowupButton = actionButton("web-browser-symbolic", _("Search web"), _("Search the web for this query"), () => this._searchWebFollowUp());
         this._copySourcesButton = actionButton("edit-copy-symbolic", _("Copy sources"), _("Copy sources"), () => this._copyCurrentSources());
         this._openSourcesButton = actionButton("web-browser-symbolic", _("Open all"), _("Open all sources"), () => this._openAllSources());
         this._stopButton = actionButton("process-stop-symbolic", _("Stop"), _("Stop answering"), () => this._stopStreaming());
         this._newChatButton = actionButton("edit-clear-all-symbolic", _("New chat"), _("Start a new chat"), () => this._newChat(true));
         this._answerContainer.add_actor(this._answerActionsBox);
+
+        this._followupActionsBox = new St.BoxLayout({ vertical: false, style_class: "ai-answer-actions" });
+        const followupButton = (icon, label, accessible, callback) => {
+            const btn = new St.Button({
+                style_class: "ai-search-action-button",
+                can_focus: false,
+                reactive: true,
+                track_hover: true,
+                accessible_name: accessible || label,
+                child: this._buttonContent(icon, label),
+            });
+            this._signalManager.connect(btn, "clicked", callback);
+            this._followupActionsBox.add_actor(btn);
+            return btn;
+        };
+        this._explainMoreButton = followupButton("dialog-information-symbolic", _("Explain more"), _("Explain the answer in more detail"), () => this._askFollowUp("Please explain your previous answer in more detail, with concrete examples."));
+        this._shorterButton = followupButton("view-more-symbolic", _("Shorter"), _("Give a shorter answer"), () => this._askFollowUp("Please give a shorter, more concise version of your previous answer."));
+        this._webFollowupButton = followupButton("web-browser-symbolic", _("Search web"), _("Search the web for this query"), () => this._searchWebFollowUp());
+        this._answerContainer.add_actor(this._followupActionsBox);
 
         // Sources
         this._sourcesHeader = new St.Label({ text: "Sources", style_class: "ai-sources-header" });
@@ -1041,6 +1095,16 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const state = event.get_state();
         const shift = (state & Clutter.ModifierType.SHIFT_MASK) !== 0;
         const ctrl = (state & Clutter.ModifierType.CONTROL_MASK) !== 0;
+        const alt = (state & Clutter.ModifierType.MOD1_MASK) !== 0;
+
+        if (alt && (symbol === Clutter.KEY_Up || symbol === Clutter.KEY_Down)) {
+            this._recallRecentQuery(symbol === Clutter.KEY_Up ? -1 : 1);
+            return Clutter.EVENT_STOP;
+        }
+        if (symbol === Clutter.KEY_Up && this._view !== "rows" && !ctrl) {
+            this._recallRecentQuery(-1);
+            return Clutter.EVENT_STOP;
+        }
 
         if (ctrl && !shift) {
             if (symbol === Clutter.KEY_1) { this._switchMode("? "); return Clutter.EVENT_STOP; }
@@ -2060,6 +2124,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         if (f.dir && f.dir !== f.path) {
             actions.push({
                 icon: "folder-symbolic",
+                label: "Copy folder",
+                activate: () => this._copyToClipboard(f.dir),
+            });
+            actions.push({
+                icon: "folder-symbolic",
                 label: f.is_dir ? "Parent" : "Folder",
                 activate: () => {
                     this._openPath(f.dir);
@@ -2501,13 +2570,20 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const hasSources = !streaming && Array.isArray(this._sources) && this._sources.length > 0;
         const hasCode = hasText && _extractCodeBlocks(this._answerText).length > 0;
         this._stopButton.visible = streaming;
+        const askFollowup = hasText && this._answerMode === "ask" && !this._answerIsClipboard;
         this._copyButton.visible = hasText;
         this._saveNoteButton.visible = hasText;
         this._copyCodeButton.visible = hasCode;
-        this._webFollowupButton.visible = hasText && this._answerMode === "ask" && !!this._activeQuery && !this.offline_mode && !this._answerIsClipboard;
+        this._explainMoreButton.visible = askFollowup;
+        this._shorterButton.visible = askFollowup;
+        this._webFollowupButton.visible = askFollowup && !!this._activeQuery && !this.offline_mode;
         this._copySourcesButton.visible = hasSources;
         this._openSourcesButton.visible = hasSources;
         this._answerActionsBox.show();
+        if (this._followupActionsBox) {
+            if (askFollowup) this._followupActionsBox.show();
+            else this._followupActionsBox.hide();
+        }
     }
 
     _appendAnswerDelta(text) {
@@ -2726,6 +2802,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 opened++;
             }
         }
+    }
+
+    _askFollowUp(prompt) {
+        if (!this._activeQuery) return;
+        this._startAsk(String(prompt || "").trim());
     }
 
     _searchWebFollowUp() {
@@ -2971,6 +3052,16 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             urlLabel.get_clutter_text().ellipsize = EllipsizeMode.END;
             urlLabel.set_opacity(155);
             textBox.add_actor(urlLabel);
+            if (src.snippet) {
+                const snippetLabel = new St.Label({
+                    text: _truncate(src.snippet, 160),
+                    style_class: "ai-source-snippet",
+                    x_expand: true,
+                });
+                snippetLabel.get_clutter_text().ellipsize = EllipsizeMode.END;
+                snippetLabel.set_opacity(150);
+                textBox.add_actor(snippetLabel);
+            }
             inner.add_actor(textBox);
             const btn = new St.Button({
                 style_class: "ai-source-row",
@@ -3017,6 +3108,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._webPending = false;
         this._activeQuery = query;
         this._answerIsClipboard = false;
+        this._recordRecentQuery(query);
         this._enterAnswerView("ask", "Thinking with " + (this.model || "Ollama") + "…");
         const payload = {
             action: "ask",
@@ -3078,6 +3170,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         }
         this._webPending = false;
         this._activeQuery = query;
+        this._recordRecentQuery(query);
         this._enterAnswerView("web", "Searching DuckDuckGo…");
         const payload = {
             action: "web",
@@ -3225,6 +3318,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         }
         this._webPending = false;
         this._activeQuery = query;
+        this._recordRecentQuery(query);
         const directUrl = /^https?:\/\//i.test(query) || /^www\.\S+$/i.test(query);
         this._enterAnswerView("web_ai", directUrl ? "Reading page…" : "Searching DuckDuckGo…");
         const payload = {

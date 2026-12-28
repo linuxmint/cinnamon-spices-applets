@@ -264,7 +264,7 @@
     },
     "search-help": {
         "type": "label",
-        "description": "Type plain text to search apps and files.\nQuestion-like text selects Ask Ollama first; local matches stay below it.\nFilters: ext:pdf  in:Documents  modified:7d  type:folder\nDocument text search: invoice ext:pdf or budget type:document\nTimers: set a timer for 10 minutes / remind me at 3pm to ... / show timers\nFiles are found with plocate; file contents stay limited to your configured folders.\nShift+Enter opens a Google search in your browser."
+        "description": "Type plain text to search apps and files.\nQuestion-like text selects Ask Ollama first; local matches stay below it.\nFilters: ext:pdf  in:Documents  modified:7d  older:30d  size:>10MB  recent  bookmark  type:folder\nDocument text search: invoice ext:pdf or budget type:document\nTimers: set a timer for 10 minutes / remind me at 3pm to ... / show timers\nRecent queries: Up in an empty box or Alt+Up/Alt+Down\nFiles are found with plocate; file contents stay limited to your configured folders.\nShift+Enter opens a Google search in your browser."
     },
     "prefixes-help": {
         "type": "label",
