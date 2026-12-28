@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-27 00:24+0100\n"
-"PO-Revision-Date: 2026-12-10 10:06-0300\n"
+"PO-Revision-Date: 2026-12-28 16:31-0300\n"
 "Last-Translator: claudiux\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -544,7 +544,7 @@ msgstr "Radio encendida al inicio"
 #. settings-schema.json->switch-restore-previous-state->description
 #. applet.js:5250
 msgid "Restore previous state (ON/OFF) at start-up"
-msgstr ""
+msgstr "Restablecer el estado anterior (ENCENDIDO/APAGADO) al arrancar"
 
 #. applet.js:5259
 msgid "Display Station Logo"
@@ -1336,6 +1336,8 @@ msgid ""
 "When you log in, or when you restart this applet, you'll have the same state "
 "as before (radio station ON or OFF)."
 msgstr ""
+"Cuando inicies sesión o reinicies este applet, el estado será el mismo que "
+"antes (la emisora de radio estará activada o desactivada)."
 
 #. settings-schema.json->volume-at-startup->description
 msgid "Volume level starting a new radio (%)"
