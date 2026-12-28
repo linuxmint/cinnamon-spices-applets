@@ -72,7 +72,8 @@
                 "excluded-dirs-reset",
                 "search-content",
                 "max-results",
-                "reset-after-action"
+                "reset-after-action",
+                "clear-state"
             ]
         },
         "section-files": {
@@ -93,6 +94,8 @@
             "type": "section",
             "title": "Web search and summaries",
             "keys": [
+                "offline-mode",
+                "searxng-url",
                 "browser-search-url",
                 "max-web-results",
                 "web-summary-pages"
@@ -261,11 +264,29 @@
     },
     "search-help": {
         "type": "label",
-        "description": "Type plain text to search apps and files.\nQuestion-like text selects Ask Ollama first; local matches stay below it.\nFilters: ext:pdf  in:Documents  modified:7d  type:folder\nDocument text search: invoice ext:pdf or budget type:document\nTimers: set a timer for 10 minutes / remind me in 20 minutes to ...\nFiles are found with plocate; file contents stay limited to your configured folders.\nShift+Enter opens a Google search in your browser."
+        "description": "Type plain text to search apps and files.\nQuestion-like text selects Ask Ollama first; local matches stay below it.\nFilters: ext:pdf  in:Documents  modified:7d  type:folder\nDocument text search: invoice ext:pdf or budget type:document\nTimers: set a timer for 10 minutes / remind me at 3pm to ... / show timers\nFiles are found with plocate; file contents stay limited to your configured folders.\nShift+Enter opens a Google search in your browser."
     },
     "prefixes-help": {
         "type": "label",
-        "description": "> apps only        / files only        // folders only\n! DuckDuckGo results in the popup\n? ask Ollama        @ web results + AI summary\n: clipboard actions (summarize, explain, fix, translate)\n\nUp/Down select · Enter open · Shift+Enter Google · Esc cancel or close"
+        "description": "> apps only        / files only        // folders only\n! web results        ? ask Ollama        @ web + AI summary\n: clipboard actions (summarize, explain, fix, translate)\nMode shortcuts: Ctrl+1 Ask · Ctrl+2 Files · Ctrl+3 Web · Ctrl+4 Clipboard · Ctrl+5 Web+AI\n\nUp/Down select · Enter open · Shift+Enter Google · Esc cancel or close"
+    },
+    "clear-state": {
+        "type": "button",
+        "description": "Clear saved history and usage",
+        "tooltip": "Clears the saved conversation, app usage, and active timers stored in ~/.local/state/ai-search-box@dale/state.json.",
+        "callback": "on_clear_saved_state"
+    },
+    "offline-mode": {
+        "type": "switch",
+        "default": false,
+        "description": "Offline mode (disable built-in web search)",
+        "tooltip": "Disables ! and @ web search/summaries and external weather lookups. Questions still use the configured local Ollama server, and local file/system tools keep working."
+    },
+    "searxng-url": {
+        "type": "entry",
+        "default": "",
+        "description": "SearXNG URL (optional)",
+        "tooltip": "Optional SearXNG base URL for ! and @ search, for example https://searx.example.com. Its JSON search API must be enabled. Leave empty to use DuckDuckGo/Bing."
     },
     "browser-search-url": {
         "type": "entry",

@@ -7,6 +7,7 @@ const Settings = imports.ui.settings;
 const SignalManager = imports.misc.signalManager;
 const Main = imports.ui.main;
 const ByteArray = imports.byteArray;
+const Gettext = imports.gettext;
 
 const Cinnamon = imports.gi.Cinnamon;
 const Clutter = imports.gi.Clutter;
@@ -16,6 +17,12 @@ const Pango = imports.gi.Pango;
 const St = imports.gi.St;
 
 const UUID = "ai-search-box@dale";
+Gettext.bindtextdomain(UUID, GLib.get_home_dir() + "/.local/share/locale");
+
+function _(text) {
+    return Gettext.dgettext(UUID, text);
+}
+
 const EllipsizeMode = Pango.EllipsizeMode;
 const DEFAULT_EXCLUDED_DIRS = ".cache,.git,node_modules,.local/share/Trash,.local/share/flatpak,.var,venv,.venv,__pycache__,.Trash-1000,$RECYCLE.BIN,.dtrash,System Volume Information";
 const DEFAULT_SYSTEM_PROMPT = "You are a concise desktop assistant in the user's Cinnamon panel. Answer in the user's language. Use the provided read-only tools only when needed for local apps, files, current time, weather, calendar, holidays, moon phase, or local system status. For Linux Mint, Cinnamon, or Windows-switcher help, use included built-in help or search_mint_help when available. When an answer involves an app, file, or folder, use suggest_open when available to offer a clickable Open button; suggest_open never opens anything itself. Never invent tools, output tool calls as plain text, or claim you opened or searched something unless a tool did. If no tool is needed, answer directly. Be brief unless detail is needed.";
@@ -151,26 +158,80 @@ function _parseDurationText(text) {
     return { ms: Math.round(ms), label: parts.join(" ") };
 }
 
+function _formatClockLabel(date) {
+    let hour = date.getHours();
+    const minute = String(date.getMinutes()).padStart(2, "0");
+    const suffix = hour >= 12 ? "PM" : "AM";
+    hour = hour % 12 || 12;
+    return hour + ":" + minute + " " + suffix;
+}
+
+function _parseClockTime(text) {
+    const raw = String(text || "").trim().toLowerCase();
+    const m = raw.match(/^(?:(today|tomorrow)\s+)?(?:at\s+|until\s+|by\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/);
+    if (!m) return null;
+    let hour = parseInt(m[2], 10);
+    const minute = parseInt(m[3] || "0", 10);
+    const meridiem = m[4] || "";
+    if (!isFinite(hour) || !isFinite(minute) || minute < 0 || minute > 59) return null;
+    if (meridiem) {
+        if (hour < 1 || hour > 12) return null;
+        if (meridiem === "pm" && hour !== 12) hour += 12;
+        if (meridiem === "am" && hour === 12) hour = 0;
+    } else if (hour < 0 || hour > 23) {
+        return null;
+    }
+    const now = new Date();
+    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, minute, 0, 0);
+    if (m[1] === "tomorrow") {
+        target.setDate(target.getDate() + 1);
+    } else if (m[1] !== "today" && target.getTime() <= now.getTime()) {
+        target.setDate(target.getDate() + 1);
+    }
+    if (target.getTime() <= now.getTime()) return null;
+    return { ms: target.getTime() - now.getTime(), label: _formatClockLabel(target), date: target };
+}
+
+function _formatRemaining(ms) {
+    let seconds = Math.max(0, Math.round(ms / 1000));
+    const days = Math.floor(seconds / 86400); seconds %= 86400;
+    const hours = Math.floor(seconds / 3600); seconds %= 3600;
+    const minutes = Math.floor(seconds / 60); seconds %= 60;
+    const parts = [];
+    if (days) parts.push(days + "d");
+    if (hours) parts.push(hours + "h");
+    if (minutes) parts.push(minutes + "m");
+    if (!days && !hours) parts.push(seconds + "s");
+    return parts.join(" ");
+}
+
 function _parseTimerQuery(text) {
     const q = String(text || "").trim();
     if (!q) return null;
     if (/^(?:cancel|stop|clear)\s+(?:all\s+)?(?:timers?|reminders?)$/i.test(q)) {
         return { kind: "cancel" };
     }
-    let m = q.match(/^(?:set\s+)?(?:a\s+)?timer\s+(?:(?:for|in|after)\s+)?(.+)$/i);
+    if (/^(?:show|list)\s+(?:active\s+)?(?:timers?|reminders?)$/i.test(q) || /^(?:timers?|reminders?)$/i.test(q)) {
+        return { kind: "list" };
+    }
+    let m = q.match(/^(?:set\s+)?(?:a\s+)?timer\s+(?:(?:for|in|after|until|at|by)\s+)?(.+)$/i);
     if (m) {
         const dur = _parseDurationText(m[1]);
         if (dur) return { kind: "timer", ms: dur.ms, label: dur.label, message: "" };
+        const clock = _parseClockTime(m[1]);
+        if (clock) return { kind: "timer", ms: clock.ms, label: clock.label, message: "", absolute: true };
     }
-    m = q.match(/^(?:set\s+)?(?:a\s+)?reminder\s+(?:(?:for|in|after)\s+)?(.+)$/i) ||
-        q.match(/^remind\s+me\s+(?:(?:in|after|for)\s+)?(.+)$/i);
+    m = q.match(/^(?:set\s+)?(?:a\s+)?reminder\s+(?:(?:for|in|after|until|at|by)\s+)?(.+)$/i) ||
+        q.match(/^remind\s+me\s+(?:(?:in|after|for|until|at|by)\s+)?(.+)$/i);
     if (m) {
         const rest = m[1].trim();
         const split = rest.match(/^(.+?)\s+(?:to|about|that)\s+(.+)$/i);
-        const durText = split ? split[1] : rest;
+        const timeText = split ? split[1] : rest;
         const message = split ? split[2].trim() : "";
-        const dur = _parseDurationText(durText);
+        const dur = _parseDurationText(timeText);
         if (dur) return { kind: "reminder", ms: dur.ms, label: dur.label, message: message };
+        const clock = _parseClockTime(timeText);
+        if (clock) return { kind: "reminder", ms: clock.ms, label: clock.label, message: message, absolute: true };
     }
     return null;
 }
@@ -363,6 +424,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         bind("browser-search-url", "browser_search_url", null);
         bind("max-web-results", "max_web_results", null);
         bind("web-summary-pages", "web_summary_pages", null);
+        bind("searxng-url", "searxng_url", null);
+        bind("offline-mode", "offline_mode", null);
         bind("follow-theme", "follow_theme", () => this._applyEntryStyle());
         bind("background-color", "bg_color", () => this._applyEntryStyle());
         bind("text-color", "txt_color", () => this._applyEntryStyle());
@@ -443,6 +506,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         try { this.settings.setValue("system-prompt", DEFAULT_SYSTEM_PROMPT); } catch (e) {}
     }
 
+    on_clear_saved_state() {
+        this._clearSavedState();
+    }
+
     _initStatePaths() {
         let base = "";
         try {
@@ -479,6 +546,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                         this._conversation = loaded;
                         if (this._view === "idle" && !this.searchEntry.get_text().trim()) this._showIdle();
                     }
+                    if (data && Array.isArray(data.timers)) {
+                        this._restoreTimers(data.timers);
+                    }
                 } catch (e) {}
             });
         } catch (e) {}
@@ -491,6 +561,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             json = JSON.stringify({
                 conversation: (this._conversation || []).slice(-12),
                 appUsage: this._appUsage || {},
+                timers: (this._timers || []).map(t => ({
+                    id: t.id,
+                    label: t.label,
+                    title: t.title,
+                    body: t.body,
+                    endsAt: t.endsAt,
+                })),
             });
         } catch (e) {
             return;
@@ -515,6 +592,15 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         } catch (e) {
             write();
         }
+    }
+
+    _clearSavedState() {
+        this._conversation = [];
+        this._appUsage = {};
+        this._cancelTimers();
+        this._saveState();
+        try { Main.notify("AI Search", "Saved history, app usage, and timers cleared"); } catch (e) {}
+        if (this._view === "idle") this._showIdle();
     }
 
     _recordAppUsage(app) {
@@ -709,7 +795,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this.searchEntry = new St.Entry({
             name: "ai-search-entry",
             style_class: "ai-search-entry",
-            hint_text: "Search apps, files, or ask anything…",
+            hint_text: _("Search apps, files, or ask anything…"),
+            accessible_name: _("Search apps, files, or ask anything"),
             track_hover: true,
             can_focus: true,
             x_expand: true,
@@ -784,75 +871,27 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
 
         // Action buttons
         this._answerActionsBox = new St.BoxLayout({ vertical: false, style_class: "ai-answer-actions" });
-        this._copyButton = new St.Button({
-            style_class: "ai-search-action-button",
-            can_focus: false,
-            reactive: true,
-            track_hover: true,
-            child: this._buttonContent("edit-copy-symbolic", "Copy"),
-        });
-        this._signalManager.connect(this._copyButton, "clicked", () => this._copyCurrentAnswer());
-        this._answerActionsBox.add_actor(this._copyButton);
-
-        this._saveNoteButton = new St.Button({
-            style_class: "ai-search-action-button",
-            can_focus: false,
-            reactive: true,
-            track_hover: true,
-            child: this._buttonContent("document-save-symbolic", "Save note"),
-        });
-        this._signalManager.connect(this._saveNoteButton, "clicked", () => this._saveCurrentAnswerNote());
-        this._answerActionsBox.add_actor(this._saveNoteButton);
-
-        this._copyCodeButton = new St.Button({
-            style_class: "ai-search-action-button",
-            can_focus: false,
-            reactive: true,
-            track_hover: true,
-            child: this._buttonContent("text-x-generic-symbolic", "Copy code"),
-        });
-        this._signalManager.connect(this._copyCodeButton, "clicked", () => this._copyCurrentCode());
-        this._answerActionsBox.add_actor(this._copyCodeButton);
-
-        this._copySourcesButton = new St.Button({
-            style_class: "ai-search-action-button",
-            can_focus: false,
-            reactive: true,
-            track_hover: true,
-            child: this._buttonContent("edit-copy-symbolic", "Copy sources"),
-        });
-        this._signalManager.connect(this._copySourcesButton, "clicked", () => this._copyCurrentSources());
-        this._answerActionsBox.add_actor(this._copySourcesButton);
-
-        this._openSourcesButton = new St.Button({
-            style_class: "ai-search-action-button",
-            can_focus: false,
-            reactive: true,
-            track_hover: true,
-            child: this._buttonContent("web-browser-symbolic", "Open all"),
-        });
-        this._signalManager.connect(this._openSourcesButton, "clicked", () => this._openAllSources());
-        this._answerActionsBox.add_actor(this._openSourcesButton);
-
-        this._stopButton = new St.Button({
-            style_class: "ai-search-action-button",
-            can_focus: false,
-            reactive: true,
-            track_hover: true,
-            child: this._buttonContent("process-stop-symbolic", "Stop"),
-        });
-        this._signalManager.connect(this._stopButton, "clicked", () => this._stopStreaming());
-        this._answerActionsBox.add_actor(this._stopButton);
-
-        this._newChatButton = new St.Button({
-            style_class: "ai-search-action-button",
-            can_focus: false,
-            reactive: true,
-            track_hover: true,
-            child: this._buttonContent("edit-clear-all-symbolic", "New chat"),
-        });
-        this._signalManager.connect(this._newChatButton, "clicked", () => this._newChat(true));
-        this._answerActionsBox.add_actor(this._newChatButton);
+        const actionButton = (icon, label, accessible, callback) => {
+            const btn = new St.Button({
+                style_class: "ai-search-action-button",
+                can_focus: false,
+                reactive: true,
+                track_hover: true,
+                accessible_name: accessible || label,
+                child: this._buttonContent(icon, label),
+            });
+            this._signalManager.connect(btn, "clicked", callback);
+            this._answerActionsBox.add_actor(btn);
+            return btn;
+        };
+        this._copyButton = actionButton("edit-copy-symbolic", _("Copy"), _("Copy answer"), () => this._copyCurrentAnswer());
+        this._saveNoteButton = actionButton("document-save-symbolic", _("Save note"), _("Save answer as a note"), () => this._saveCurrentAnswerNote());
+        this._copyCodeButton = actionButton("text-x-generic-symbolic", _("Copy code"), _("Copy code blocks"), () => this._copyCurrentCode());
+        this._webFollowupButton = actionButton("web-browser-symbolic", _("Search web"), _("Search the web for this query"), () => this._searchWebFollowUp());
+        this._copySourcesButton = actionButton("edit-copy-symbolic", _("Copy sources"), _("Copy sources"), () => this._copyCurrentSources());
+        this._openSourcesButton = actionButton("web-browser-symbolic", _("Open all"), _("Open all sources"), () => this._openAllSources());
+        this._stopButton = actionButton("process-stop-symbolic", _("Stop"), _("Stop answering"), () => this._stopStreaming());
+        this._newChatButton = actionButton("edit-clear-all-symbolic", _("New chat"), _("Start a new chat"), () => this._newChat(true));
         this._answerContainer.add_actor(this._answerActionsBox);
 
         // Sources
@@ -867,6 +906,17 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._newChatItem = new PopupMenu.PopupMenuItem("New chat");
         this._signalManager.connect(this._newChatItem, "activate", () => this._newChat(false));
         this._applet_context_menu.addMenuItem(this._newChatItem);
+
+        this._cancelTimersItem = new PopupMenu.PopupMenuItem("Cancel all timers");
+        this._signalManager.connect(this._cancelTimersItem, "activate", () => {
+            this._cancelTimers();
+            try { Main.notify("AI Search", "All timers and reminders cancelled"); } catch (e) {}
+        });
+        this._applet_context_menu.addMenuItem(this._cancelTimersItem);
+
+        this._clearStateItem = new PopupMenu.PopupMenuItem("Clear saved history and usage");
+        this._signalManager.connect(this._clearStateItem, "activate", () => this._clearSavedState());
+        this._applet_context_menu.addMenuItem(this._clearStateItem);
 
         this._modelMenuItem = new PopupMenu.PopupSubMenuMenuItem("Model");
         this._applet_context_menu.addMenuItem(this._modelMenuItem);
@@ -990,6 +1040,15 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const symbol = event.get_key_symbol();
         const state = event.get_state();
         const shift = (state & Clutter.ModifierType.SHIFT_MASK) !== 0;
+        const ctrl = (state & Clutter.ModifierType.CONTROL_MASK) !== 0;
+
+        if (ctrl && !shift) {
+            if (symbol === Clutter.KEY_1) { this._switchMode("? "); return Clutter.EVENT_STOP; }
+            if (symbol === Clutter.KEY_2) { this._switchMode("/"); return Clutter.EVENT_STOP; }
+            if (symbol === Clutter.KEY_3) { this._switchMode("!"); return Clutter.EVENT_STOP; }
+            if (symbol === Clutter.KEY_4) { this._switchMode(":"); return Clutter.EVENT_STOP; }
+            if (symbol === Clutter.KEY_5) { this._switchMode("@"); return Clutter.EVENT_STOP; }
+        }
 
         if (symbol === Clutter.KEY_Escape) {
             if (this._busy || this._answerStreaming) {
@@ -1141,12 +1200,16 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             this._showActionRows([this._makeAskRow(parsed.q)]);
             return;
         }
-        if (parsed.mode === "web_ai") {
-            this._showActionRows([this._makeWebAiRow(parsed.q)]);
-            return;
-        }
-        if (parsed.mode === "web") {
-            this._showWebPending(parsed.q);
+        if (parsed.mode === "web_ai" || parsed.mode === "web") {
+            if (this.offline_mode) {
+                this._showHint("Offline mode is on — web search is disabled in settings");
+                return;
+            }
+            if (parsed.mode === "web_ai") {
+                this._showActionRows([this._makeWebAiRow(parsed.q)]);
+            } else {
+                this._showWebPending(parsed.q);
+            }
             return;
         }
         if (parsed.mode === "apps") {
@@ -1244,6 +1307,12 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._focusEntry();
     }
 
+    _switchMode(prefix) {
+        let text = String(this.searchEntry.get_text() || "").trim();
+        text = text.replace(/^(?:\?|!|@|:|\/\/|\/|>)\s*/, "").trim();
+        this._setSearchText(prefix + text);
+    }
+
     _withClipboardText(callback) {
         try {
             const clipboard = St.Clipboard.get_default();
@@ -1288,6 +1357,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             }
             this._activeQuery = title;
             this._startAsk(prompt);
+            this._answerIsClipboard = true;
+            this._updateAnswerButtons();
         });
     }
 
@@ -1358,6 +1429,17 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._scrollToTop();
     }
 
+    _scheduleTimer(timer, ms) {
+        const duration = Math.max(1000, Math.min(Math.round(ms), 2147483647));
+        timer.sourceId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, duration, () => {
+            timer.sourceId = 0;
+            this._timers = (this._timers || []).filter(t => t.id !== timer.id);
+            this._saveState();
+            try { Main.notify(timer.title, timer.body); } catch (e) {}
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
     _startTimer(info) {
         if (!info || !info.ms) return;
         const ms = Math.max(1000, Math.min(Math.round(info.ms), 2147483647));
@@ -1365,23 +1447,37 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const body = info.kind === "reminder"
             ? (info.message || ("Reminder: " + info.label + " elapsed."))
             : ("Timer finished: " + info.label);
+        if (!Array.isArray(this._timers)) this._timers = [];
         const timer = {
             id: ++this._timerSeq,
             sourceId: 0,
             label: info.label,
             title: title,
             body: body,
+            endsAt: Date.now() + ms,
         };
-        timer.sourceId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
-            timer.sourceId = 0;
-            this._timers = (this._timers || []).filter(t => t.id !== timer.id);
-            try { Main.notify(timer.title, timer.body); } catch (e) {}
-            return GLib.SOURCE_REMOVE;
-        });
-        if (!Array.isArray(this._timers)) this._timers = [];
         this._timers.push(timer);
+        this._scheduleTimer(timer, ms);
+        this._saveState();
         const kindLabel = info.kind === "reminder" ? "Reminder" : "Timer";
         this._showHint(kindLabel + " set: " + info.label + " · " + this._timers.length + " active");
+    }
+
+    _cancelTimer(id) {
+        const timers = this._timers || [];
+        const kept = [];
+        for (let timer of timers) {
+            if (timer.id === id) {
+                if (timer.sourceId) {
+                    try { GLib.source_remove(timer.sourceId); } catch (e) {}
+                    timer.sourceId = 0;
+                }
+            } else {
+                kept.push(timer);
+            }
+        }
+        this._timers = kept;
+        this._saveState();
     }
 
     _cancelTimers() {
@@ -1393,11 +1489,93 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             }
         }
         this._timers = [];
+        this._saveState();
+    }
+
+    _restoreTimers(list) {
+        if (!Array.isArray(list)) return;
+        const missed = [];
+        if (!Array.isArray(this._timers)) this._timers = [];
+        for (let item of list) {
+            if (!item || !item.endsAt) continue;
+            const id = Number(item.id) || 0;
+            this._timerSeq = Math.max(this._timerSeq || 0, id);
+            const timer = {
+                id: id || ++this._timerSeq,
+                sourceId: 0,
+                label: String(item.label || "Timer"),
+                title: String(item.title || "Timer"),
+                body: String(item.body || ""),
+                endsAt: Number(item.endsAt) || 0,
+            };
+            if (this._timers.some(t => t.id === timer.id)) timer.id = ++this._timerSeq;
+            const remaining = timer.endsAt - Date.now();
+            if (remaining <= 0) missed.push(timer);
+            else {
+                this._timers.push(timer);
+                this._scheduleTimer(timer, remaining);
+            }
+        }
+        if (missed.length > 0) {
+            GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                if (this._destroyed) return GLib.SOURCE_REMOVE;
+                for (let timer of missed) {
+                    try {
+                        Main.notify(timer.title, "Missed while Cinnamon was reloaded: " + timer.body);
+                    } catch (e) {}
+                }
+                return GLib.SOURCE_REMOVE;
+            });
+            this._saveState();
+        }
     }
 
     _showTimerAction(info) {
         const rows = [];
-        if (info.kind === "cancel") {
+        if (info.kind === "list") {
+            const timers = (this._timers || []).slice().sort((a, b) => (a.endsAt || 0) - (b.endsAt || 0));
+            if (!timers.length) {
+                rows.push({
+                    id: "timer:list:empty",
+                    selectable: false,
+                    icon: "alarm-symbolic",
+                    title: "No active timers or reminders",
+                    subtitle: "Try: set a timer for 10 minutes",
+                    badge: "",
+                });
+            }
+            for (let timer of timers) {
+                const remaining = _formatRemaining((timer.endsAt || Date.now()) - Date.now());
+                const cancel = () => {
+                    this._cancelTimer(timer.id);
+                    if (this._timers.length) this._showTimerAction({ kind: "list" });
+                    else this._showHint("No active timers");
+                    try { Main.notify("AI Search", "Timer cancelled: " + timer.label); } catch (e) {}
+                };
+                rows.push({
+                    id: "timer:list:" + timer.id,
+                    icon: "alarm-symbolic",
+                    title: (timer.title === "Reminder" ? "Reminder: " : "Timer: ") + timer.label,
+                    subtitle: (timer.body ? timer.body + " · " : "") + "ends in " + remaining,
+                    badge: timer.title,
+                    actions: [{ icon: "process-stop-symbolic", label: "Cancel", activate: cancel }],
+                    activate: cancel,
+                });
+            }
+            if (timers.length > 1) {
+                rows.push({
+                    id: "timer:cancel",
+                    icon: "process-stop-symbolic",
+                    title: "Cancel all timers and reminders",
+                    subtitle: timers.length + " active",
+                    badge: "Timer",
+                    activate: () => {
+                        this._cancelTimers();
+                        this._showHint("All timers and reminders cancelled");
+                    },
+                });
+            }
+        } else if (info.kind === "cancel") {
             rows.push({
                 id: "timer:cancel",
                 icon: "process-stop-symbolic",
@@ -1614,6 +1792,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 can_focus: false,
                 reactive: true,
                 track_hover: true,
+                accessible_name: row.title || _("Result"),
                 x_expand: true,
                 child: inner,
             });
@@ -1651,6 +1830,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                         can_focus: false,
                         reactive: true,
                         track_hover: true,
+                        accessible_name: action.label || _("Row action"),
                         child: actionInner,
                     });
                     const fn = action.activate;
@@ -1932,7 +2112,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._cancelDebounce();
         this._cancelLocalSearch();
         const seq = this._localSeq;
-        this._local = { calc: null, files: null, content: null, done: false };
+        this._local = { calc: null, files: null, content: null, done: false, status: "", notice: "" };
         this._localPending = true;
         this._localAborted = false;
         this._localIncludeApps = includeApps;
@@ -1973,7 +2153,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         };
         const handle = this._spawnHelper(payload, (msg) => {
             if (seq !== this._localSeq || this._destroyed) return;
-            if (msg.type === "calc") {
+            if (msg.type === "status") {
+                this._local.status = msg.text || "";
+                this._renderLocalRows();
+            } else if (msg.type === "notice") {
+                this._local.notice = msg.text || "";
+                this._renderLocalRows();
+            } else if (msg.type === "calc") {
                 this._local.calc = (msg.result === null || msg.result === undefined) ? null : String(msg.result);
                 this._renderLocalRows();
             } else if (msg.type === "files") {
@@ -1985,6 +2171,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 this._renderLocalRows();
             } else if (msg.type === "done") {
                 this._local.done = true;
+                this._local.status = "";
                 if (this._local.files === null) this._local.files = [];
                 if (this._local.content === null) this._local.content = [];
                 this._local.contentDone = true;
@@ -2081,12 +2268,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             for (let c of this._local.content) rows.push(this._makeContentRow(c));
         }
         if (contentPending) {
+            const searchingDocs = this._local.status && /document/i.test(this._local.status);
             rows.push({
                 id: "loading:content",
                 selectable: false,
                 icon: "process-working-symbolic",
-                title: "Searching inside files…",
-                subtitle: "Name results are ready; content results will appear here",
+                title: searchingDocs ? "Searching inside documents…" : "Searching inside files…",
+                subtitle: this._local.status || "Name results are ready; content results will appear here",
                 badge: "",
             });
         }
@@ -2110,6 +2298,16 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 icon: "dialog-error-symbolic",
                 title: "Local search problem",
                 subtitle: this._local.error,
+                badge: "",
+            });
+        }
+        if (this._local.notice && (!this._local.content || this._local.content.length === 0)) {
+            rows.push({
+                id: "localnotice",
+                selectable: false,
+                icon: "dialog-information-symbolic",
+                title: "Document search",
+                subtitle: this._local.notice,
                 badge: "",
             });
         }
@@ -2306,6 +2504,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._copyButton.visible = hasText;
         this._saveNoteButton.visible = hasText;
         this._copyCodeButton.visible = hasCode;
+        this._webFollowupButton.visible = hasText && this._answerMode === "ask" && !!this._activeQuery && !this.offline_mode && !this._answerIsClipboard;
         this._copySourcesButton.visible = hasSources;
         this._openSourcesButton.visible = hasSources;
         this._answerActionsBox.show();
@@ -2529,6 +2728,36 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         }
     }
 
+    _searchWebFollowUp() {
+        const query = String(this._activeQuery || "").trim();
+        if (!query) return;
+        this._startWebAI(query);
+    }
+
+    _copyWebResults(results) {
+        const items = Array.isArray(results) ? results : [];
+        if (!items.length) return;
+        const lines = [];
+        for (let i = 0; i < items.length; i++) {
+            const r = items[i] || {};
+            lines.push((i + 1) + ". " + (r.title || r.url || "") + (r.url ? "\n" + r.url : ""));
+        }
+        this._copyToClipboard(lines.join("\n\n"));
+    }
+
+    _openWebResults(results) {
+        const items = Array.isArray(results) ? results : [];
+        let opened = 0;
+        for (let r of items) {
+            if (opened >= 5) break;
+            if (r && r.url) {
+                this._openUrl(r.url);
+                opened++;
+            }
+        }
+        if (opened > 0) this._afterExternalAction();
+    }
+
     _saveCurrentAnswerNote() {
         const text = String(this._answerText || "").trim();
         if (!text) return;
@@ -2625,6 +2854,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 can_focus: false,
                 reactive: true,
                 track_hover: true,
+                accessible_name: opt.label || _("Open"),
                 x_expand: true,
                 child: inner,
             });
@@ -2747,6 +2977,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 can_focus: false,
                 reactive: true,
                 track_hover: true,
+                accessible_name: _("Open source") + ": " + (src.title || src.url || ""),
                 x_expand: true,
                 child: inner,
             });
@@ -2785,6 +3016,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         if (!query) return;
         this._webPending = false;
         this._activeQuery = query;
+        this._answerIsClipboard = false;
         this._enterAnswerView("ask", "Thinking with " + (this.model || "Ollama") + "…");
         const payload = {
             action: "ask",
@@ -2795,6 +3027,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             context_size: this.context_size,
             system_prompt: this.system_prompt,
             enable_tools: !!this.enable_tools,
+            offline: !!this.offline_mode,
             weather_location: this.weather_location || "",
             ollama_url: this.ollama_url,
             roots: this._settingsRoots(),
@@ -2839,6 +3072,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _startWeb(query) {
         query = String(query || "").trim();
         if (!query) return;
+        if (this.offline_mode) {
+            this._showHint("Offline mode is on — web search is disabled in settings");
+            return;
+        }
         this._webPending = false;
         this._activeQuery = query;
         this._enterAnswerView("web", "Searching DuckDuckGo…");
@@ -2846,6 +3083,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             action: "web",
             query: query,
             max_web_results: Number(this.max_web_results) || 8,
+            searxng_url: this.searxng_url || "",
+            offline: !!this.offline_mode,
         };
         this._runStreamingRequest(payload, (msg) => {
             if (msg.type === "status") {
@@ -2875,14 +3114,17 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerStreaming = false;
         this._busy = false;
         const rows = [];
+        const webItems = [];
         for (let r of results) {
+            if (!r || !r.url) continue;
             const snippet = r.snippet || "";
+            webItems.push(r);
             rows.push({
                 id: "web:" + r.url,
                 icon: "web-browser-symbolic",
                 title: r.title || r.url,
                 subtitle: _displayUrl(r.url) + (snippet ? " — " + snippet : ""),
-                badge: r.engine === "Bing" ? "Bing" : "Web",
+                badge: r.engine === "Bing" ? "Bing" : (r.engine === "SearXNG" ? "SearXNG" : "Web"),
                 activate: () => {
                     this._openUrl(r.url);
                     this._afterExternalAction();
@@ -2897,6 +3139,21 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 title: "No web results found",
                 subtitle: "Try different words",
                 badge: "",
+            });
+        }
+        if (webItems.length > 0) {
+            rows.push({
+                id: "web:all:" + this._activeQuery,
+                icon: "web-browser-symbolic",
+                title: "All web results",
+                subtitle: "Press Enter to open top results, or copy all links",
+                badge: "Web",
+                actions: [{
+                    icon: "edit-copy-symbolic",
+                    label: "Copy links",
+                    activate: () => this._copyWebResults(webItems),
+                }],
+                activate: () => this._openWebResults(webItems),
             });
         }
         rows.push({
@@ -2962,6 +3219,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _startWebAI(query) {
         query = String(query || "").trim();
         if (!query) return;
+        if (this.offline_mode) {
+            this._showHint("Offline mode is on — web search is disabled in settings");
+            return;
+        }
         this._webPending = false;
         this._activeQuery = query;
         const directUrl = /^https?:\/\//i.test(query) || /^www\.\S+$/i.test(query);
@@ -2974,6 +3235,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             temperature: this.temperature,
             context_size: this.context_size,
             ollama_url: this.ollama_url,
+            searxng_url: this.searxng_url || "",
+            offline: !!this.offline_mode,
         };
         this._runStreamingRequest(payload, (msg) => {
             if (msg.type === "status") {

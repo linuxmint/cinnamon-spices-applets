@@ -12,6 +12,7 @@ import base64
 import collections
 import configparser
 import datetime
+import hashlib
 import json
 import math
 import operator
@@ -20,11 +21,13 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
 DEFAULT_OLLAMA = "http://127.0.0.1:11434"
@@ -774,8 +777,8 @@ def extra_file_candidates(query, roots, excludes, timeout=2.5):
 
 
 _IMAGE_EXTS = {"png", "jpg", "jpeg", "webp", "bmp", "gif", "svg", "tif", "tiff", "avif", "heic"}
-_DOC_EXTS = {"pdf", "doc", "docx", "odt", "rtf", "txt", "md", "xls", "xlsx", "ods", "csv", "ppt", "pptx", "odp"}
-_EXTRACT_DOC_EXTS = {"pdf", "docx", "odt", "rtf", "pptx", "xlsx"}
+_DOC_EXTS = {"pdf", "doc", "docx", "odt", "rtf", "txt", "md", "xls", "xlsx", "ods", "csv", "ppt", "pptx", "odp", "epub"}
+_EXTRACT_DOC_EXTS = {"pdf", "docx", "odt", "rtf", "pptx", "xlsx", "epub", "doc", "xls", "ppt"}
 _AUDIO_EXTS = {"mp3", "flac", "wav", "ogg", "opus", "m4a", "aac", "wma"}
 _VIDEO_EXTS = {"mp4", "mkv", "webm", "avi", "mov", "m4v", "wmv", "flv"}
 _RECENT_FILES_CACHE = {"mtime": None, "map": {}}
@@ -1063,10 +1066,95 @@ def _extract_rtf_text(path):
     return "\n".join(line for line in lines if line)
 
 
-def extract_document_text(path, ext):
-    ext = (ext or "").lower().lstrip(".")
+class _HTMLTextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_data(self, data):
+        text = clean_text(data)
+        if text:
+            self.parts.append(text)
+
+
+def _extract_epub_text(path):
+    try:
+        if os.path.getsize(path) > 60 * 1024 * 1024:
+            return ""
+        chunks = []
+        with zipfile.ZipFile(path) as zf:
+            names = [
+                n for n in zf.namelist()
+                if n.lower().endswith((".xhtml", ".html", ".htm"))
+            ]
+            names.sort()
+            for name in names[:120]:
+                try:
+                    raw = zf.read(name)[:512 * 1024]
+                except Exception:
+                    continue
+                try:
+                    html = raw.decode("utf-8", "replace")
+                except Exception:
+                    continue
+                parser = _HTMLTextExtractor()
+                try:
+                    parser.feed(html)
+                except Exception:
+                    continue
+                text = clean_text(" ".join(parser.parts))
+                if text:
+                    chunks.append(text)
+                if sum(len(c) for c in chunks) > 1500000:
+                    break
+        return "\n".join(chunks)
+    except Exception:
+        return ""
+
+
+def _extract_legacy_office_text(path, ext):
+    tool = None
+    if ext == "doc":
+        tool = shutil.which("antiword") or shutil.which("catdoc")
+    elif ext == "xls":
+        tool = shutil.which("xls2csv") or shutil.which("catdoc")
+    elif ext == "ppt":
+        tool = shutil.which("catppt") or shutil.which("catdoc")
+    if not tool:
+        return ""
+    try:
+        res = subprocess.run(
+            [tool, path],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            timeout=1.5,
+        )
+        if res.returncode == 0 and res.stdout:
+            return res.stdout.decode("utf-8", "replace")
+    except Exception:
+        return ""
+    return ""
+
+
+def _document_cache_path(path, ext):
+    try:
+        st = os.stat(path)
+    except OSError:
+        return ""
+    base = os.environ.get("XDG_CACHE_HOME") or os.path.join(home_dir(), ".cache")
+    cache_dir = os.path.join(base, "ai-search-box@dale", "documents")
+    key = hashlib.sha1(
+        ("%s|%d|%d|%s" % (path, st.st_mtime_ns, st.st_size, ext)).encode("utf-8", "replace")
+    ).hexdigest()
+    return os.path.join(cache_dir, key + ".txt")
+
+
+def _extract_document_text_uncached(path, ext):
     if ext in ("docx", "odt", "pptx", "xlsx"):
         return _extract_zip_document_text(path, ext)
+    if ext == "epub":
+        return _extract_epub_text(path)
+    if ext in ("doc", "xls", "ppt"):
+        return _extract_legacy_office_text(path, ext)
     if ext == "rtf":
         return _extract_rtf_text(path)
     if ext == "pdf":
@@ -1086,6 +1174,38 @@ def extract_document_text(path, ext):
         except Exception:
             return ""
     return ""
+
+
+def extract_document_text(path, ext):
+    ext = (ext or "").lower().lstrip(".")
+    if ext not in _EXTRACT_DOC_EXTS:
+        return ""
+    cache_path = _document_cache_path(path, ext)
+    if cache_path:
+        try:
+            with open(cache_path, "r", encoding="utf-8", errors="replace") as fh:
+                return fh.read()
+        except OSError:
+            pass
+    text = _extract_document_text_uncached(path, ext)
+    if len(text) > 2000000:
+        text = text[:2000000]
+    if cache_path and text:
+        try:
+            os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+            fd, tmp_path = tempfile.mkstemp(prefix="doc-", dir=os.path.dirname(cache_path))
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    fh.write(text)
+                os.replace(tmp_path, cache_path)
+            except Exception:
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+        except OSError:
+            pass
+    return text
 
 
 def _document_matches(path, ext, tokens):
@@ -1412,6 +1532,14 @@ def handle_local(payload):
             or file_filters.get("type") == "document"
         )
         if missing_roots or want_content or should_search_docs:
+            if should_search_docs:
+                emit({"type": "status", "text": "Searching inside documents…"})
+                wants_pdf = "pdf" in doc_exts or file_filters.get("type") == "document"
+                if wants_pdf and not shutil.which("pdftotext"):
+                    emit({
+                        "type": "notice",
+                        "text": "PDF text search needs pdftotext (install poppler-utils).",
+                    })
             with ThreadPoolExecutor(max_workers=3) as pool:
                 find_future = None
                 content_future = None
@@ -3435,6 +3563,8 @@ def tool_execute(name, args, payload, apps_cache, suggestions=None):
     if name == "get_system_info":
         return system_info_report(args.get("topic") or args.get("query") or "all", payload)
     if name == "get_weather":
+        if payload.get("offline"):
+            return "Offline mode is enabled; weather lookup is unavailable."
         requests = requests_module()
         try:
             return weather_report(
@@ -3484,6 +3614,8 @@ def handle_ask(payload):
     mint_context = mint_help_for_prompt(query) if enable_tools else ""
     date_context = local_date_context() if intents & {"time", "calendar", "holiday", "moon"} else ""
     selected_names = select_tool_names(query, mint_context, date_context) if enable_tools else []
+    if payload.get("offline"):
+        selected_names = [name for name in selected_names if name != "get_weather"]
     tools = [TOOL_BY_NAME[name] for name in selected_names if name in TOOL_BY_NAME]
     if not tools:
         tools = None
@@ -3847,8 +3979,56 @@ def bing_search(query, limit=8):
     return results
 
 
-def web_search(query, limit=8):
-    """DuckDuckGo first (as configured), Bing as a keyless fallback."""
+def searxng_search(query, base, limit=8):
+    requests = requests_module()
+    base = (base or "").strip().rstrip("/")
+    if not re.match(r"^https?://", base, re.I):
+        raise HelperError("SearXNG URL must start with http:// or https://")
+    try:
+        resp = requests.get(
+            base + "/search",
+            params={"q": query, "format": "json", "language": "en"},
+            headers={"User-Agent": UA, "Accept": "application/json"},
+            timeout=10,
+        )
+    except Exception as exc:
+        raise HelperError("SearXNG request failed: %s" % exc)
+    if resp.status_code != 200:
+        raise HelperError("SearXNG returned HTTP %s." % resp.status_code)
+    try:
+        data = resp.json()
+    except Exception:
+        raise HelperError("SearXNG did not return JSON; enable its JSON search API.")
+    results = []
+    for item in data.get("results", []) or []:
+        url = (item.get("url") or "").strip()
+        title = clean_text(item.get("title") or "")
+        if not url or not title:
+            continue
+        results.append({
+            "title": title,
+            "url": url,
+            "snippet": clean_text(item.get("content") or item.get("snippet") or ""),
+        })
+        if len(results) >= limit:
+            break
+    if not results:
+        raise HelperError("SearXNG returned no results.")
+    return results
+
+
+def web_search(query, limit=8, searxng_url=""):
+    """SearXNG when configured, otherwise DuckDuckGo with Bing fallback."""
+    searx_error = None
+    if (searxng_url or "").strip():
+        try:
+            results = searxng_search(query, searxng_url, limit=limit)
+            for item in results:
+                item["engine"] = "SearXNG"
+            return results
+        except HelperError as exc:
+            searx_error = exc
+            emit({"type": "status", "text": "SearXNG unavailable; trying DuckDuckGo…"})
     try:
         results = ddg_search(query, limit=limit)
         for item in results:
@@ -3862,19 +4042,23 @@ def web_search(query, limit=8):
                 item["engine"] = "Bing"
             return results
         except HelperError as bing_error:
+            prefix = ("SearXNG: %s " % searx_error) if searx_error else ""
             raise HelperError(
-                "Web search failed. %s %s" % (ddg_error, bing_error), fallback="web"
+                "Web search failed. %s%s %s" % (prefix, ddg_error, bing_error), fallback="web"
             )
 
 
 def handle_web(payload):
+    if payload.get("offline"):
+        raise HelperError("Offline mode is enabled; web search is disabled.", fallback="web")
     query = (payload.get("query") or "").strip()
     if not query:
         raise HelperError("Type something to search the web for.", fallback="web")
     limit = int(payload.get("max_web_results") or 8)
     limit = max(1, min(limit, 15))
-    emit({"type": "status", "text": "Searching DuckDuckGo…"})
-    results = web_search(query, limit=limit)
+    searxng_url = (payload.get("searxng_url") or "").strip()
+    emit({"type": "status", "text": "Searching SearXNG…" if searxng_url else "Searching DuckDuckGo…"})
+    results = web_search(query, limit=limit, searxng_url=searxng_url)
     emit({"type": "web_results", "results": results})
     emit({"type": "done", "results": results})
 
@@ -3954,6 +4138,77 @@ def fetch_page_text(url, max_chars=2200):
     return {"url": final_url, "title": title, "text": text}
 
 
+def is_pdf_url(url):
+    try:
+        parsed = urllib.parse.urlparse(url)
+        return parsed.path.lower().endswith(".pdf")
+    except Exception:
+        return False
+
+
+def fetch_pdf_url_text(url, max_chars=5000):
+    pdftotext = shutil.which("pdftotext")
+    if not pdftotext:
+        return None
+    requests = requests_module()
+    try:
+        resp = requests.get(
+            url,
+            headers={"User-Agent": UA, "Accept": "application/pdf,*/*;q=0.8"},
+            timeout=(4, 15),
+            stream=True,
+            allow_redirects=True,
+        )
+    except Exception:
+        return None
+    tmp_path = ""
+    try:
+        if resp.status_code != 200:
+            return None
+        chunks = []
+        total = 0
+        for chunk in resp.iter_content(chunk_size=32768):
+            if not chunk:
+                continue
+            chunks.append(chunk)
+            total += len(chunk)
+            if total >= 20 * 1024 * 1024:
+                break
+        raw = b"".join(chunks)
+        if not raw:
+            return None
+        fd, tmp_path = tempfile.mkstemp(prefix="ai-search-", suffix=".pdf")
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(raw)
+        final_url = getattr(resp, "url", None) or url
+        res = subprocess.run(
+            [pdftotext, "-layout", tmp_path, "-"],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            timeout=8,
+        )
+        if res.returncode != 0 or not res.stdout:
+            return None
+        text = res.stdout.decode("utf-8", "replace").strip()
+        if not text:
+            return None
+        if len(text) > max_chars:
+            text = text[:max_chars].rsplit(" ", 1)[0] + " […]"
+        title = os.path.basename(urllib.parse.urlparse(final_url).path) or final_url
+        return {"url": final_url, "title": title, "text": text}
+    except Exception:
+        return None
+    finally:
+        try:
+            resp.close()
+        except Exception:
+            pass
+        if tmp_path:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+
+
 def extract_direct_url(query):
     text = (query or "").strip()
     if not text:
@@ -3974,21 +4229,32 @@ def extract_direct_url(query):
 
 
 def handle_web_ai(payload):
+    if payload.get("offline"):
+        raise HelperError("Offline mode is enabled; web search is disabled.", fallback="web")
     query = (payload.get("query") or "").strip()
     if not query:
         raise HelperError("Type a question to search and summarize.", fallback="web")
     page_count = int(payload.get("web_summary_pages") or 3)
     page_count = max(1, min(page_count, 5))
     direct_url = extract_direct_url(query)
+    searxng_url = (payload.get("searxng_url") or "").strip()
     sources = []
     context_parts = []
     summary_question = query
     if direct_url:
-        emit({"type": "status", "text": "Reading page…"})
-        page = fetch_page_text(direct_url, max_chars=5000)
+        emit({"type": "status", "text": "Reading PDF…" if is_pdf_url(direct_url) else "Reading page…"})
+        if is_pdf_url(direct_url):
+            page = fetch_pdf_url_text(direct_url, max_chars=5000)
+            if not page and not shutil.which("pdftotext"):
+                raise HelperError(
+                    "PDF URL summaries need pdftotext (install poppler-utils).",
+                    fallback="web",
+                )
+        else:
+            page = fetch_page_text(direct_url, max_chars=5000)
         if not page:
             raise HelperError(
-                "Could not read that page (%s). It may block automated reading or not be HTML."
+                "Could not read that page (%s). It may block automated reading, require login, or not be HTML/PDF."
                 % direct_url,
                 fallback="web",
             )
@@ -4003,8 +4269,8 @@ def handle_web_ai(payload):
         else:
             summary_question = "Summarize this page and its main points."
     else:
-        emit({"type": "status", "text": "Searching DuckDuckGo…"})
-        results = web_search(query, limit=max(6, page_count + 3))
+        emit({"type": "status", "text": "Searching SearXNG…" if searxng_url else "Searching DuckDuckGo…"})
+        results = web_search(query, limit=max(6, page_count + 3), searxng_url=searxng_url)
         candidates = results[:page_count + 2]
         emit({"type": "status", "text": "Reading top pages…"})
         fetched = []
@@ -4024,6 +4290,8 @@ def handle_web_ai(payload):
                     fetched.append((candidates[idx], by_index[idx]))
                     if len(fetched) >= page_count:
                         break
+        if candidates and not fetched:
+            emit({"type": "status", "text": "Could not read result pages; using search snippets…"})
         if fetched:
             for idx, (result, page) in enumerate(fetched, start=1):
                 title = page.get("title") or result["title"]
