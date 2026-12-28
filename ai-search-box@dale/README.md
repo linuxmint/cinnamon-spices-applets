@@ -1,4 +1,4 @@
-# Ollama Helper (AI Search)
+# Ollama Helper
 
 A Cinnamon panel applet that searches local applications and files, asks local
 Ollama models, and searches the web with optional AI page summaries.
@@ -209,7 +209,7 @@ sudo apt install python3-requests python3-bs4 plocate poppler-utils
 
 ## Installation
 
-Install **Ollama Helper (AI Search)** from **System Settings → Applets → Download**, then
+Install **Ollama Helper** from **System Settings → Applets → Download**, then
 add it to a panel and enable it. If Cinnamon does not refresh immediately,
 reload it with `Ctrl+Alt+Esc`, then type `r` and press `Enter`.
 
