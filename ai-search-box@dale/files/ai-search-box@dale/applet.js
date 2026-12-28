@@ -72,6 +72,55 @@ function _formatBytes(bytes) {
     return idx === 0 ? Math.round(value) + " B" : value.toFixed(1) + " " + units[idx];
 }
 
+function _parseDurationText(text) {
+    let raw = String(text || "").trim().toLowerCase();
+    if (!raw) return null;
+    raw = raw.replace(/\ban?\s+(?=(?:second|minute|min|hour|hr|day))/, "1 ");
+    const re = /(\d+(?:\.\d+)?)\s*(seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d)\b/g;
+    let ms = 0;
+    let parts = [];
+    let matched = false;
+    let m;
+    while ((m = re.exec(raw)) !== null) {
+        matched = true;
+        const value = Number(m[1]);
+        if (!isFinite(value) || value <= 0) return null;
+        const unit = m[2].charAt(0);
+        const factor = unit === "s" ? 1000 : unit === "m" ? 60000 : unit === "h" ? 3600000 : 86400000;
+        ms += value * factor;
+        const full = unit === "s" ? "second" : unit === "m" ? "minute" : unit === "h" ? "hour" : "day";
+        parts.push(value + " " + full + (value === 1 ? "" : "s"));
+    }
+    if (!matched || ms <= 0) return null;
+    const leftover = raw.replace(re, " ").replace(/\b(?:and)\b/g, " ").replace(/[,\s]+/g, " ").trim();
+    if (leftover) return null;
+    return { ms: Math.round(ms), label: parts.join(" ") };
+}
+
+function _parseTimerQuery(text) {
+    const q = String(text || "").trim();
+    if (!q) return null;
+    if (/^(?:cancel|stop|clear)\s+(?:all\s+)?(?:timers?|reminders?)$/i.test(q)) {
+        return { kind: "cancel" };
+    }
+    let m = q.match(/^(?:set\s+)?(?:a\s+)?timer\s+(?:(?:for|in|after)\s+)?(.+)$/i);
+    if (m) {
+        const dur = _parseDurationText(m[1]);
+        if (dur) return { kind: "timer", ms: dur.ms, label: dur.label, message: "" };
+    }
+    m = q.match(/^(?:set\s+)?(?:a\s+)?reminder\s+(?:(?:for|in|after)\s+)?(.+)$/i) ||
+        q.match(/^remind\s+me\s+(?:(?:in|after|for)\s+)?(.+)$/i);
+    if (m) {
+        const rest = m[1].trim();
+        const split = rest.match(/^(.+?)\s+(?:to|about|that)\s+(.+)$/i);
+        const durText = split ? split[1] : rest;
+        const message = split ? split[2].trim() : "";
+        const dur = _parseDurationText(durText);
+        if (dur) return { kind: "reminder", ms: dur.ms, label: dur.label, message: message };
+    }
+    return null;
+}
+
 function _formatFileSubtitle(f) {
     const parts = [];
     if (f.dir) parts.push(_shortenHome(f.dir));
@@ -156,9 +205,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._appsLoadedAt = 0;
         this._appsLastAttempt = 0;
         this._models = [];
+        this._modelDetails = {};
         this._modelsLoading = false;
         this._modelsLoadedAt = 0;
         this._modelsError = "";
+        this._pullModelBusy = false;
         this._conversation = [];
         this._rows = [];
         this._selectedIndex = -1;
@@ -194,6 +245,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._currentScrollHeight = 0;
         this._copyFlashId = 0;
         this._helpLineCount = 5;
+        this._timers = [];
+        this._timerSeq = 0;
 
         try {
             this.setAllowedLayout(Applet.AllowedLayout.BOTH);
@@ -678,6 +731,12 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             try { GLib.source_remove(this._copyFlashId); } catch (e) {}
             this._copyFlashId = 0;
         }
+        for (let timer of this._timers || []) {
+            if (timer.sourceId) {
+                try { GLib.source_remove(timer.sourceId); } catch (e) {}
+            }
+        }
+        this._timers = [];
         this._removeHotkey();
         try { this._signalManager.disconnectAllSignals(); } catch (e) {}
         try { this.settings.finalize(); } catch (e) {}
@@ -853,6 +912,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         if (parsed.mode === "files" || parsed.mode === "folders") {
             this._startFreshLocal(parsed, false);
             return;
+        }
+        if (parsed.mode === "all") {
+            const timerInfo = _parseTimerQuery(parsed.q);
+            if (timerInfo) {
+                this._showTimerAction(timerInfo);
+                return;
+            }
         }
         this._startFreshLocal(parsed, true);
     }
@@ -1038,6 +1104,80 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 title: "Clipboard actions",
                 subtitle: "Use :summarize, :explain, :fix, or :translate <language>",
                 badge: "",
+            });
+        }
+        this._view = "rows";
+        this._answerContainer.hide();
+        this._rowsContainer.show();
+        this._setRows(rows);
+        this._setResultsHeight(Math.min(this._maxResultsHeight(), Math.max(64, rows.length * 54 + 10)));
+        this._scrollToTop();
+    }
+
+    _startTimer(info) {
+        if (!info || !info.ms) return;
+        const ms = Math.max(1000, Math.min(Math.round(info.ms), 2147483647));
+        const title = info.kind === "reminder" ? "Reminder" : "Timer";
+        const body = info.kind === "reminder"
+            ? (info.message || ("Reminder: " + info.label + " elapsed."))
+            : ("Timer finished: " + info.label);
+        const timer = {
+            id: ++this._timerSeq,
+            sourceId: 0,
+            label: info.label,
+            title: title,
+            body: body,
+        };
+        timer.sourceId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
+            timer.sourceId = 0;
+            this._timers = (this._timers || []).filter(t => t.id !== timer.id);
+            try { Main.notify(timer.title, timer.body); } catch (e) {}
+            return GLib.SOURCE_REMOVE;
+        });
+        if (!Array.isArray(this._timers)) this._timers = [];
+        this._timers.push(timer);
+        const kindLabel = info.kind === "reminder" ? "Reminder" : "Timer";
+        this._showHint(kindLabel + " set: " + info.label + " · " + this._timers.length + " active");
+    }
+
+    _cancelTimers() {
+        const timers = this._timers || [];
+        for (let timer of timers) {
+            if (timer.sourceId) {
+                try { GLib.source_remove(timer.sourceId); } catch (e) {}
+                timer.sourceId = 0;
+            }
+        }
+        this._timers = [];
+    }
+
+    _showTimerAction(info) {
+        const rows = [];
+        if (info.kind === "cancel") {
+            rows.push({
+                id: "timer:cancel",
+                icon: "process-stop-symbolic",
+                title: "Cancel all timers and reminders",
+                subtitle: (this._timers ? this._timers.length : 0) + " active",
+                badge: "Timer",
+                activate: () => {
+                    this._cancelTimers();
+                    this._showHint("All timers and reminders cancelled");
+                },
+            });
+        } else {
+            const isReminder = info.kind === "reminder";
+            let subtitle = isReminder
+                ? (info.message ? ("Remind you to " + info.message) : "Reminder in " + info.label)
+                : "Notify after " + info.label;
+            if (isReminder && info.message) subtitle += " in " + info.label;
+            rows.push({
+                id: "timer:" + info.kind + ":" + info.ms + ":" + (info.message || ""),
+                icon: "alarm-symbolic",
+                title: (isReminder ? "Set reminder: " : "Set timer: ") + info.label,
+                subtitle: subtitle,
+                badge: isReminder ? "Reminder" : "Timer",
+                activate: () => this._startTimer(info),
             });
         }
         this._view = "rows";
@@ -1469,9 +1609,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
 
     _makeFileRow(f) {
         const system = f.scope === "system";
+        const name = String(f.name || f.path || "");
+        const isImage = !f.is_dir && /\.(?:png|jpe?g|webp|bmp|gif|svg|tiff?|avif|heic)$/i.test(name);
         return {
             id: (f.is_dir ? "dir:" : "file:") + f.path,
-            icon: f.is_dir ? "folder-symbolic" : "text-x-generic-symbolic",
+            icon: f.is_dir ? "folder-symbolic" : (isImage ? f.path : "text-x-generic-symbolic"),
             title: f.name || f.path,
             subtitle: _formatFileSubtitle(f),
             badge: system ? (f.is_dir ? "System folder" : "System") : (f.is_dir ? "Folder" : "File"),
@@ -1484,12 +1626,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     }
 
     _makeContentRow(c) {
+        const loc = c.page ? ("page " + c.page) : String(c.line_no || "");
         return {
-            id: "content:" + c.path,
+            id: "content:" + c.path + ":" + (c.line_no || 0),
             icon: "edit-find-symbolic",
             title: c.name,
-            subtitle: _shortenHome(c.dir) + ":" + c.line_no + " · " + (c.line || ""),
-            badge: "In file",
+            subtitle: _shortenHome(c.dir) + (loc ? ":" + loc : "") + " · " + (c.line || ""),
+            badge: c.kind ? ("In " + c.kind) : "In file",
             actions: this._makeFileActions(c),
             activate: () => {
                 this._openPath(c.path);
@@ -2625,13 +2768,15 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._spawnHelper({ action: "models", ollama_url: this.ollama_url }, (msg) => {
             if (this._destroyed) return;
             if (msg.type === "models" && Array.isArray(msg.models)) {
-                this._models = msg.models;
+                this._models = msg.models.map(m => (typeof m === "string") ? m : String(m.name || "")).filter(Boolean);
+                this._modelDetails = (msg.model_details && typeof msg.model_details === "object") ? msg.model_details : {};
                 this._modelsLoadedAt = Date.now();
                 this._modelsError = "";
                 got = true;
                 this._populateModelMenu();
             } else if (msg.type === "error") {
                 this._models = [];
+                this._modelDetails = {};
                 this._modelsError = msg.message || "Ollama unavailable";
                 this._modelsLoadedAt = Date.now();
                 got = true;
@@ -2649,6 +2794,80 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         });
     }
 
+    _modelMenuLabel(name) {
+        const det = this._modelDetails ? this._modelDetails[name] : null;
+        if (!det) return name;
+        const bits = [];
+        if (det.size) {
+            const size = _formatBytes(det.size);
+            if (size) bits.push(size);
+        }
+        if (det.parameter_size) bits.push(det.parameter_size);
+        if (det.loaded) bits.push("loaded" + (det.processor ? ", " + det.processor : ""));
+        return bits.length ? (name + " — " + bits.join(" · ")) : name;
+    }
+
+    _warmModel() {
+        const model = this.model;
+        if (!model) return;
+        let handled = false;
+        this._spawnHelper({
+            action: "model_warmup",
+            model: model,
+            ollama_url: this.ollama_url,
+        }, (msg) => {
+            if (this._destroyed || handled) return;
+            if (msg.type === "error") {
+                handled = true;
+                try { Main.notify("AI Search", msg.message || "Could not warm up the model."); } catch (e) {}
+            } else if (msg.type === "done") {
+                handled = true;
+                try { Main.notify("AI Search", "Model ready: " + model); } catch (e) {}
+                this._refreshModels(true);
+            }
+        }, (code) => {
+            if (this._destroyed || handled) return;
+            if (code !== 0) {
+                handled = true;
+                try { Main.notify("AI Search", "Model warm-up stopped."); } catch (e) {}
+            }
+        });
+    }
+
+    _pullRecommendedModel() {
+        if (this._pullModelBusy) return;
+        const model = "llama3.2:1b";
+        this._pullModelBusy = true;
+        this._populateModelMenu();
+        let handled = false;
+        const finish = (ok, text) => {
+            if (handled) return;
+            handled = true;
+            this._pullModelBusy = false;
+            if (!this._destroyed) {
+                try { Main.notify("AI Search", text); } catch (e) {}
+                this._refreshModels(true);
+                this._populateModelMenu();
+            }
+            return ok;
+        };
+        this._spawnHelper({
+            action: "model_pull",
+            model: model,
+            ollama_url: this.ollama_url,
+        }, (msg) => {
+            if (this._destroyed || handled) return;
+            if (msg.type === "error") {
+                finish(false, msg.message || "Could not download " + model);
+            } else if (msg.type === "done") {
+                finish(true, "Downloaded model: " + model);
+            }
+        }, (code) => {
+            if (this._destroyed || handled) return;
+            if (code !== 0) finish(false, "Model download stopped.");
+        });
+    }
+
     _populateModelMenu() {
         if (!this._modelMenuItem) return;
         try {
@@ -2663,7 +2882,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 return;
             }
             for (let name of this._models) {
-                const item = new PopupMenu.PopupMenuItem(name, { reactive: true });
+                const item = new PopupMenu.PopupMenuItem(this._modelMenuLabel(name), { reactive: true });
                 item.setShowDot(name === this.model);
                 item.connect("activate", () => {
                     this.settings.setValue("model", name);
@@ -2671,6 +2890,18 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                     this._populateModelMenu();
                 });
                 menu.addMenuItem(item);
+            }
+            menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+            const warm = new PopupMenu.PopupMenuItem("Warm up " + (this.model || "model"));
+            warm.connect("activate", () => this._warmModel());
+            menu.addMenuItem(warm);
+            if (this._models.indexOf("llama3.2:1b") === -1) {
+                const pull = new PopupMenu.PopupMenuItem(
+                    this._pullModelBusy ? "Downloading llama3.2:1b…" : "Download smaller model (llama3.2:1b)",
+                    { reactive: !this._pullModelBusy }
+                );
+                if (!this._pullModelBusy) pull.connect("activate", () => this._pullRecommendedModel());
+                menu.addMenuItem(pull);
             }
             menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             const refresh = new PopupMenu.PopupMenuItem("Refresh models");

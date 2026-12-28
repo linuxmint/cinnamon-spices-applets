@@ -285,9 +285,12 @@
         "background",
         "appearance",
         "look and feel",
-        "desktop effects"
+        "desktop effects",
+        "wallpaper folder",
+        "system wallpapers",
+        "linux mint wallpapers"
       ],
-      "content": "Open System Settings → Themes to switch between light and dark styles. The Themes page has controls for Window borders, Icons, Controls, Mouse pointer, and Desktop, plus a button to add/download more themes. Many Cinnamon themes work well with dark panels; the applet's **Match system theme** option follows the current theme's text color so it stays readable. Change the desktop wallpaper by right-clicking the desktop → Change Desktop Background, or via System Settings → Background. Font sizes and rendering are in System Settings → Font Selection; effects and animations are in System Settings → Effects. Applets, desklets, and extensions can be browsed and installed from their respective System Settings pages or from spices.linuxmint.com. If a theme makes text hard to read, switch back to the default Mint-Y theme."
+      "content": "Open System Settings → Themes to switch between light and dark styles. The Themes page has controls for Window borders, Icons, Controls, Mouse pointer, and Desktop, plus a button to add/download more themes. Many Cinnamon themes work well with dark panels; the applet's **Match system theme** option follows the current theme's text color so it stays readable. Change the desktop wallpaper by right-clicking the desktop → Change Desktop Background, or via System Settings → Background. Linux Mint's built-in wallpapers are stored in `/usr/share/backgrounds/linuxmint` and `/usr/share/backgrounds/linuxmint-wallpapers`; you can open those folders in Files to preview or copy them. Font sizes and rendering are in System Settings → Font Selection; effects and animations are in System Settings → Effects. Applets, desklets, and extensions can be browsed and installed from their respective System Settings pages or from spices.linuxmint.com. If a theme makes text hard to read, switch back to the default Mint-Y theme."
     },
     {
       "id": "desktop-icons",
@@ -303,7 +306,7 @@
         "wallpaper",
         "change background"
       ],
-      "content": "Right-click an empty spot on the desktop to change the background, create a launcher/folder, or open Desktop Settings. In System Settings → Desktop (or the desktop right-click menu), you can toggle icons for Home, Trash, Computer, mounted drives, and network locations, and adjust icon size. This behaves like Windows' Desktop Icon Settings. Desktop shortcuts are small .desktop launcher files; many apps have a menu entry even if no desktop icon exists. To put an app on the desktop, drag it from the Mint menu to the desktop. Note that files placed directly on the desktop live in ~/Desktop."
+      "content": "Right-click an empty spot on the desktop to change the background, create a launcher/folder, or open Desktop Settings. In System Settings → Desktop (or the desktop right-click menu), you can toggle icons for Home, Trash, Computer, mounted drives, and network locations, and adjust icon size. This behaves like Windows' Desktop Icon Settings. Desktop shortcuts are small .desktop launcher files; many apps have a menu entry even if no desktop icon exists. To put an app on the desktop, drag it from the Mint menu to the desktop. Note that files placed directly on the desktop live in ~/Desktop. System wallpapers are stored in `/usr/share/backgrounds/linuxmint` and `/usr/share/backgrounds/linuxmint-wallpapers`."
     },
     {
       "id": "display",

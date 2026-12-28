@@ -22,6 +22,8 @@ import subprocess
 import sys
 import time
 import urllib.parse
+import xml.etree.ElementTree as ET
+import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from zoneinfo import ZoneInfo
 
@@ -771,6 +773,7 @@ def extra_file_candidates(query, roots, excludes, timeout=2.5):
 
 _IMAGE_EXTS = {"png", "jpg", "jpeg", "webp", "bmp", "gif", "svg", "tif", "tiff", "avif", "heic"}
 _DOC_EXTS = {"pdf", "doc", "docx", "odt", "rtf", "txt", "md", "xls", "xlsx", "ods", "csv", "ppt", "pptx", "odp"}
+_EXTRACT_DOC_EXTS = {"pdf", "docx", "odt", "rtf", "pptx", "xlsx"}
 _AUDIO_EXTS = {"mp3", "flac", "wav", "ogg", "opus", "m4a", "aac", "wma"}
 _VIDEO_EXTS = {"mp4", "mkv", "webm", "avi", "mov", "m4v", "wmv", "flv"}
 
@@ -913,6 +916,227 @@ def filter_content_results(results, filters):
         if matches_file_filters(path, False, mtime, filters):
             out.append(item)
     return out
+
+
+def _xml_paragraphs(data, para_suffixes, text_suffix=None):
+    if isinstance(para_suffixes, str):
+        para_suffixes = (para_suffixes,)
+    try:
+        root = ET.fromstring(data)
+    except Exception:
+        return []
+    paragraphs = []
+    for elem in root.iter():
+        if not any(elem.tag.endswith(suffix) for suffix in para_suffixes):
+            continue
+        if text_suffix:
+            parts = [t.text for t in elem.iter() if t.tag.endswith(text_suffix) and t.text]
+        else:
+            parts = [t.strip() for t in elem.itertext() if t and t.strip()]
+        text = clean_text(" ".join(parts))
+        if text:
+            paragraphs.append(text)
+    return paragraphs
+
+
+def _extract_zip_document_text(path, ext):
+    try:
+        if os.path.getsize(path) > 30 * 1024 * 1024:
+            return ""
+    except OSError:
+        return ""
+    try:
+        with zipfile.ZipFile(path) as zf:
+            names = zf.namelist()
+            if ext == "docx":
+                if "word/document.xml" not in names:
+                    return ""
+                return "\n".join(_xml_paragraphs(zf.read("word/document.xml"), "}p", "}t"))
+            if ext == "odt":
+                if "content.xml" not in names:
+                    return ""
+                return "\n".join(_xml_paragraphs(zf.read("content.xml"), ("}p", "}h")))
+            if ext == "pptx":
+                slides = sorted(
+                    [n for n in names if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)],
+                    key=lambda n: int(re.search(r"(\d+)\.xml$", n).group(1)),
+                )
+                chunks = []
+                for slide in slides:
+                    try:
+                        root = ET.fromstring(zf.read(slide))
+                    except Exception:
+                        continue
+                    texts = [t.text for t in root.iter() if t.tag.endswith("}t") and t.text]
+                    if texts:
+                        chunks.append(clean_text(" ".join(texts)))
+                return "\n".join(chunks)
+            if ext == "xlsx":
+                chunks = []
+                for name in ["xl/sharedStrings.xml"] + sorted(n for n in names if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n)):
+                    if name not in names:
+                        continue
+                    try:
+                        root = ET.fromstring(zf.read(name))
+                    except Exception:
+                        continue
+                    texts = [t.text for t in root.iter() if t.tag.endswith("}t") and t.text]
+                    if texts:
+                        chunks.append(" ".join(texts))
+                return "\n".join(chunks)
+    except Exception:
+        return ""
+    return ""
+
+
+def _extract_rtf_text(path):
+    try:
+        if os.path.getsize(path) > 10 * 1024 * 1024:
+            return ""
+        with open(path, "rb") as fh:
+            raw = fh.read().decode("latin-1", "replace")
+    except OSError:
+        return ""
+    text = re.sub(r"\\par[d]?\b", "\n", raw)
+
+    def _hex_char(match):
+        try:
+            return bytes.fromhex(match.group(1)).decode("cp1252", "ignore")
+        except Exception:
+            return ""
+
+    text = re.sub(r"\\'([0-9a-fA-F]{2})", _hex_char, text)
+    text = re.sub(r"\\[a-zA-Z]+(-?\d+)? ?", "", text)
+    text = text.replace("{", "").replace("}", "").replace("\\", "")
+    lines = [clean_text(line) for line in text.splitlines()]
+    return "\n".join(line for line in lines if line)
+
+
+def extract_document_text(path, ext):
+    ext = (ext or "").lower().lstrip(".")
+    if ext in ("docx", "odt", "pptx", "xlsx"):
+        return _extract_zip_document_text(path, ext)
+    if ext == "rtf":
+        return _extract_rtf_text(path)
+    if ext == "pdf":
+        pdftotext = shutil.which("pdftotext")
+        if not pdftotext:
+            return ""
+        try:
+            if os.path.getsize(path) > 60 * 1024 * 1024:
+                return ""
+            res = subprocess.run(
+                [pdftotext, "-layout", path, "-"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                timeout=1.5,
+            )
+            if res.returncode == 0 and res.stdout:
+                return res.stdout.decode("utf-8", "replace")
+        except Exception:
+            return ""
+    return ""
+
+
+def _document_matches(path, ext, tokens):
+    text = extract_document_text(path, ext)
+    if not text:
+        return None
+    pages = text.split("\f") if ext == "pdf" else [text]
+    for page_idx, page_text in enumerate(pages, start=1):
+        lines = page_text.splitlines()
+        for line_idx, line in enumerate(lines, start=1):
+            low = line.lower()
+            if all(t in low for t in tokens):
+                snippet = clean_text(line)[:240]
+                if snippet:
+                    return {
+                        "line": snippet,
+                        "line_no": line_idx,
+                        "page": page_idx if ext == "pdf" else None,
+                        "kind": ext.upper(),
+                    }
+    # Fallback: all query words may appear on different lines of the document.
+    low_text = text.lower()
+    if all(t in low_text for t in tokens):
+        for line_idx, line in enumerate(text.splitlines(), start=1):
+            low = line.lower()
+            if any(t in low for t in tokens) and clean_text(line):
+                return {
+                    "line": clean_text(line)[:240],
+                    "line_no": line_idx,
+                    "page": 1 if ext == "pdf" else None,
+                    "kind": ext.upper(),
+                }
+    return None
+
+
+def search_document_contents(query, roots, excludes, max_results=5, timeout=2.5, filters=None):
+    tokens = query_tokens(query)
+    if not tokens:
+        return []
+    filters = filters or {}
+    wanted = set(_EXTRACT_DOC_EXTS)
+    if filters.get("exts"):
+        wanted &= {e.lower() for e in filters["exts"]}
+    if filters.get("type") == "image" or filters.get("type") == "folder":
+        return []
+    if not wanted:
+        return []
+    deadline = time.monotonic() + max(0.4, timeout)
+    results = []
+    seen = set()
+    scanned = 0
+    exclude_names = set()
+    for ex in excludes or []:
+        ex = ex.strip().strip("/")
+        if ex and "/" not in ex:
+            exclude_names.add(ex)
+    for root in roots:
+        if not root or not os.path.isdir(root):
+            continue
+        for dirpath, dirnames, filenames in os.walk(root):
+            if time.monotonic() >= deadline or len(results) >= max_results:
+                break
+            dirnames[:] = [
+                d for d in dirnames
+                if d not in exclude_names and not is_excluded(os.path.join(dirpath, d), roots, excludes)
+            ]
+            for filename in sorted(filenames):
+                if time.monotonic() >= deadline or len(results) >= max_results:
+                    break
+                ext = os.path.splitext(filename)[1].lstrip(".").lower()
+                if ext not in wanted:
+                    continue
+                path = os.path.join(dirpath, filename)
+                if is_excluded(path, roots, excludes):
+                    continue
+                try:
+                    st = os.stat(path)
+                    mtime = st.st_mtime
+                except OSError:
+                    continue
+                if not matches_file_filters(path, False, mtime, filters):
+                    continue
+                scanned += 1
+                if scanned > 120:
+                    return results
+                match = _document_matches(path, ext, tokens)
+                if not match:
+                    continue
+                key = path
+                if key in seen:
+                    continue
+                seen.add(key)
+                results.append({
+                    "path": path,
+                    "name": os.path.basename(path),
+                    "dir": os.path.dirname(path),
+                    "line": match["line"],
+                    "line_no": match["line_no"],
+                    "page": match.get("page"),
+                    "kind": match.get("kind") or ext.upper(),
+                })
+    return results
 
 
 def rank_file_results(
@@ -1122,10 +1346,16 @@ def handle_local(payload):
             and bool(payload.get("content", True))
             and len(search_query.strip()) >= 2
         )
-        if missing_roots or want_content:
-            with ThreadPoolExecutor(max_workers=2) as pool:
+        doc_exts = {e.lower() for e in (file_filters.get("exts") or [])}
+        should_search_docs = want_content and (
+            bool(doc_exts & _EXTRACT_DOC_EXTS)
+            or file_filters.get("type") == "document"
+        )
+        if missing_roots or want_content or should_search_docs:
+            with ThreadPoolExecutor(max_workers=3) as pool:
                 find_future = None
                 content_future = None
+                doc_future = None
                 if missing_roots and search_query.strip():
                     find_future = pool.submit(
                         extra_file_candidates, search_query, missing_roots, excludes, 2.5
@@ -1134,6 +1364,11 @@ def handle_local(payload):
                     # File contents stay limited to the user's configured roots.
                     content_future = pool.submit(
                         search_file_contents, search_query, user_roots, excludes, 5, 2.5
+                    )
+                if should_search_docs:
+                    doc_future = pool.submit(
+                        search_document_contents, search_query, user_roots, excludes, 5, 2.5,
+                        file_filters,
                     )
                 if find_future is not None:
                     extra = find_future.result()
@@ -1146,9 +1381,20 @@ def handle_local(payload):
                         )
                         if [f["path"] for f in merged] != [f["path"] for f in files]:
                             emit({"type": "files", "results": merged})
-                if content_future is not None:
-                    content = filter_content_results(content_future.result(), file_filters)
-                    emit({"type": "content", "results": content})
+                if content_future is not None or doc_future is not None:
+                    content = content_future.result() if content_future is not None else []
+                    if doc_future is not None:
+                        content.extend(doc_future.result())
+                    content = filter_content_results(content, file_filters)
+                    deduped = []
+                    seen_results = set()
+                    for item in content:
+                        key = (item.get("path"), item.get("line_no"), item.get("line"))
+                        if key in seen_results:
+                            continue
+                        seen_results.add(key)
+                        deduped.append(item)
+                    emit({"type": "content", "results": deduped})
     emit({"type": "done"})
 
 
@@ -2148,6 +2394,25 @@ def _system_os_report():
     return lines
 
 
+def wallpaper_open_options(query, answer=""):
+    text = (str(query or "") + " " + str(answer or "")).lower()
+    if not re.search(r"\b(?:wallpapers?|backgrounds?)\b", text):
+        return []
+    options = []
+    for path, label in (
+        ("/usr/share/backgrounds/linuxmint", "Open Linux Mint wallpapers"),
+        ("/usr/share/backgrounds/linuxmint-wallpapers", "Open Linux Mint extra wallpapers"),
+    ):
+        if os.path.isdir(path):
+            options.append({
+                "kind": "folder",
+                "name": os.path.basename(path),
+                "path": path,
+                "label": label,
+            })
+    return options
+
+
 def system_info_report(topic, payload=None):
     t = clean_text(topic or "").lower()
     if not t or t in ("all", "system", "overview", "info"):
@@ -2788,14 +3053,128 @@ def handle_models(payload):
         data = resp.json()
     except Exception:
         raise HelperError("Ollama returned an unreadable model list.")
+    loaded = {}
+    try:
+        ps_resp = requests.get(base + "/api/ps", timeout=2)
+        if ps_resp.status_code == 200:
+            for item in (ps_resp.json().get("models") or []):
+                name = item.get("name") or item.get("model")
+                if not name:
+                    continue
+                size = item.get("size") or 0
+                vram = item.get("size_vram") or 0
+                if size and vram >= size * 0.98:
+                    processor = "GPU"
+                elif vram > 0:
+                    processor = "CPU+GPU"
+                else:
+                    processor = "CPU"
+                loaded[name] = {"processor": processor, "size": size, "size_vram": vram}
+    except Exception:
+        pass
     models = []
+    details = {}
     for item in data.get("models", []) or []:
         name = item.get("name") or item.get("model")
-        if name:
-            models.append(name)
-    models.sort(key=lambda n: n.lower())
-    emit({"type": "models", "models": models})
+        if not name:
+            continue
+        d = item.get("details") or {}
+        info = {
+            "name": name,
+            "size": item.get("size") or 0,
+            "parameter_size": d.get("parameter_size") or "",
+            "quantization": d.get("quantization_level") or "",
+            "loaded": name in loaded,
+        }
+        if name in loaded:
+            info["processor"] = loaded[name].get("processor") or ""
+        models.append(info)
+        details[name] = info
+    models.sort(key=lambda m: m["name"].lower())
+    emit({
+        "type": "models",
+        "models": [m["name"] for m in models],
+        "model_details": details,
+    })
     emit({"type": "done"})
+
+
+def handle_model_warmup(payload):
+    requests = requests_module()
+    base = ollama_base(payload)
+    model = (payload.get("model") or "").strip()
+    if not model:
+        raise HelperError("No Ollama model is selected.")
+    body = {
+        "model": model,
+        "messages": [{"role": "user", "content": "Hi"}],
+        "stream": False,
+        "keep_alive": payload.get("keep_alive") or "10m",
+        "options": {"num_predict": 1},
+    }
+    try:
+        resp = requests.post(base + "/api/chat", json=body, timeout=(5, 180))
+    except Exception as exc:
+        raise HelperError(friendly_ollama_error(exc, base, model))
+    if resp.status_code != 200:
+        detail = ""
+        try:
+            detail = resp.text[:300]
+        except Exception:
+            pass
+        raise HelperError("Could not warm up model '%s' (HTTP %s): %s" % (
+            model, resp.status_code, clean_text(detail) or "unknown error",
+        ))
+    emit({"type": "done", "text": "Model ready: " + model})
+
+
+def handle_model_pull(payload):
+    requests = requests_module()
+    base = ollama_base(payload)
+    model = (payload.get("model") or "llama3.2:1b").strip()
+    if not re.match(r"^[A-Za-z0-9._:/-]+$", model):
+        raise HelperError("Invalid model name.")
+    try:
+        resp = requests.post(
+            base + "/api/pull",
+            json={"name": model, "stream": True},
+            stream=True,
+            timeout=(5, 900),
+        )
+    except Exception as exc:
+        raise HelperError(friendly_ollama_error(exc, base, model))
+    if resp.status_code != 200:
+        detail = ""
+        try:
+            detail = resp.text[:300]
+        except Exception:
+            pass
+        resp.close()
+        raise HelperError("Could not download model '%s' (HTTP %s): %s" % (
+            model, resp.status_code, clean_text(detail) or "unknown error",
+        ))
+    try:
+        for raw_line in resp.iter_lines(decode_unicode=True):
+            if not raw_line:
+                continue
+            try:
+                chunk = json.loads(raw_line)
+            except Exception:
+                continue
+            if chunk.get("error"):
+                raise HelperError("Download failed: %s" % chunk["error"])
+            if chunk.get("done"):
+                break
+    except HelperError:
+        raise
+    except Exception as exc:
+        raise HelperError("Model download interrupted: %s" % exc)
+    finally:
+        try:
+            resp.close()
+        except Exception:
+            pass
+    emit({"type": "done", "text": "Downloaded model: " + model})
 
 
 def tool_execute(name, args, payload, apps_cache, suggestions=None):
@@ -3084,6 +3463,8 @@ def handle_ask(payload):
                         return
             if not tool_calls:
                 final = content.strip()
+                for option in wallpaper_open_options(query, final):
+                    emit({"type": "open_option", "option": option})
                 emit({"type": "done", "text": final})
                 return
 
@@ -3529,6 +3910,10 @@ def dispatch(payload):
         handle_web_ai(payload)
     elif action == "models":
         handle_models(payload)
+    elif action == "model_warmup":
+        handle_model_warmup(payload)
+    elif action == "model_pull":
+        handle_model_pull(payload)
     else:
         raise HelperError("Unknown action: %s" % action)
 
