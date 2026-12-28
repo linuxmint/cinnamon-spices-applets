@@ -11,8 +11,14 @@ Ollama models, and searches the web with optional AI page summaries.
 - Optional prefixes for focused searches, including `//` for folders only.
 - File-search filters: `ext:pdf`, `in:Documents`, `modified:7d`, and
   `type:folder`/`file`/`image`/`document`.
+- Search inside PDF, DOCX, ODT, RTF, PPTX, and XLSX documents using local
+  extraction tools.
 - Clipboard actions for summarizing, explaining, fixing grammar, and translating
   copied text.
+- Timers and reminders with Cinnamon notifications, e.g. “set a timer for 10
+  minutes” or “remind me in 20 minutes to check the oven”.
+- Model menu shows model sizes and loaded/CPU/GPU status, with **Warm up model**
+  and an explicit option to download `llama3.2:1b`.
 - Calculator, unit/timezone conversions, date math, and direct URL handling.
 - File results show size and modified date and offer **Copy path** and
   **Folder**/**Parent** actions.
@@ -42,6 +48,9 @@ Open the popup from the panel icon or the global shortcut `Ctrl+Alt+Space`
 | `@https://example.com` | Read that page directly and summarize it |
 | `:summarize`, `:explain`, `:fix`, `:translate Spanish` | Clipboard actions |
 | `report ext:pdf modified:7d` | Combine text with file filters (`ext:`, `in:`, `modified:`, `type:`) |
+| `invoice ext:pdf` | Search inside PDF/DOCX/ODT/RTF/PPTX/XLSX documents |
+| `set a timer for 10 minutes` | Set a local timer; `cancel timers` clears active ones |
+| `remind me in 20 minutes to check the oven` | Set a reminder with a Cinnamon notification |
 | `2+2`, `sqrt(16)`, `50%` | Calculator (first row; Enter copies the result) |
 | `10 km in miles`, `72 F to C`, `3pm EST in PST` | Unit and timezone conversions |
 | `days between Dec 28 and Jan 15`, `25% of 84` | Date math and percentages |
@@ -108,6 +117,13 @@ and **Model** (lists models from Ollama; the choice is saved).
   buttons for existing directories when whole-system search is enabled. Nothing
   opens until you click it; the applet also offers an Open button when an answer
   clearly names an installed app and the model forgot to call the tool.
+- Wallpaper questions can offer explicit **Open Linux Mint wallpapers** /
+  **Open Linux Mint extra wallpapers** buttons for the system wallpaper folders.
+- The Model submenu shows each model's size, parameter size, and whether it is
+  currently loaded (and whether Ollama reports CPU, GPU, or CPU+GPU). **Warm up
+  model** sends a tiny request to load the selected model ahead of time.
+  **Download smaller model (llama3.2:1b)** downloads that model only after you
+  click it; model downloads go only to the configured Ollama server.
 - `get_weather` uses Open-Meteo for current conditions and a three-day outlook.
   Set **Weather location** in settings to a city, or leave it empty to detect
   an approximate location from your IP address.
@@ -142,15 +158,19 @@ GJS runtime; the search and AI backend is a Python 3 helper:
 - Python 3
 - `python3-requests` (Ollama and web requests)
 - `python3-bs4` (page text extraction for `@`)
-- Ollama running locally (optional, needed only for `?` and `@` summaries)
+- Ollama running locally (optional, needed only for `?`, `@` summaries, and
+  model warm-up/download)
 - `plocate`/`locate` (optional, for fast file-name search; a bounded scan is
   used for unindexed folders)
 - `grep` and `find` (file-content and fallback searches)
+- `pdftotext` from `poppler-utils` (optional, for PDF text search; DOCX/ODT/RTF/
+  PPTX/XLSX extraction uses Python’s built-in zip/XML support)
 
-On Linux Mint, the Python packages and plocate can be installed with:
+On Linux Mint, the Python packages, plocate, and PDF extraction can be
+installed with:
 
 ```bash
-sudo apt install python3-requests python3-bs4 plocate
+sudo apt install python3-requests python3-bs4 plocate poppler-utils
 ```
 
 ## Installation
@@ -217,6 +237,16 @@ extensions like `ext:txt,md`), `in:folder` (path substring), `modified:7d`
 (also `24h`, `today`, or `YYYY-MM-DD`), and `type:folder|file|image|document|
 audio|video`.
 
+Document text search runs when a document filter is used, such as
+`invoice ext:pdf`, `contract ext:docx`, or `budget type:document`. PDF text uses
+`pdftotext` when available; scanned/image-only PDFs require OCR and are not
+indexed. DOCX, ODT, PPTX, and XLSX files are read directly with Python’s
+standard library, and RTF uses a lightweight local text extractor. Document
+search remains limited to configured folders and the short search time budget.
+
+Image and wallpaper results use the image file as their row icon where
+Cinnamon can load a thumbnail.
+
 ## Limitations
 
 - `?`/`@` quality and speed depend on the selected Ollama model and GPU; small
@@ -229,6 +259,10 @@ audio|video`.
   roots use the bounded fallback scan.
 - Content search is intentionally bounded and may miss matches in large files
   or unusual file types.
+- Document search is bounded and skips very large files; PDF search requires
+  `pdftotext`, and scanned/image-only PDFs are not searchable without OCR.
+- Timers and reminders are local to the running Cinnamon session; removing the
+  applet cancels its active timers.
 - Local file tools only read from the configured search roots and respect
   excluded directories. System-wide search finds names and folders, not file
   contents. The model never modifies files or launches anything; apps and files
