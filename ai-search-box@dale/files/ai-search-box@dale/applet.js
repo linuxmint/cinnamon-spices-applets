@@ -4,9 +4,10 @@
 const Applet = imports.ui.applet;
 const PopupMenu = imports.ui.popupMenu;
 const Settings = imports.ui.settings;
+const SignalManager = imports.misc.signalManager;
 const Main = imports.ui.main;
-const Util = imports.misc.util;
 
+const Cinnamon = imports.gi.Cinnamon;
 const Clutter = imports.gi.Clutter;
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
@@ -47,6 +48,30 @@ function _splitSettingList(value) {
 function _normalizeQuery(query) {
     return String(query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
 }
+
+const APP_ALIASES = {
+    "task manager": "System Monitor",
+    "taskmanager": "System Monitor",
+    "file explorer": "Files",
+    "windows explorer": "Files",
+    "explorer": "Files",
+    "control panel": "System Settings",
+    "command prompt": "Terminal",
+    "cmd": "Terminal",
+    "powershell": "Terminal",
+    "notepad": "Text Editor",
+    "word": "LibreOffice Writer",
+    "microsoft word": "LibreOffice Writer",
+    "excel": "LibreOffice Calc",
+    "microsoft excel": "LibreOffice Calc",
+    "powerpoint": "LibreOffice Impress",
+    "microsoft powerpoint": "LibreOffice Impress",
+    "app store": "Software Manager",
+    "software store": "Software Manager",
+    "device manager": "Driver Manager",
+    "disk management": "Disks",
+    "disk cleanup": "Disk Usage Analyzer",
+};
 
 function _formatAnswerText(text) {
     // Light markdown cleanup for display; the raw answer is still copied unchanged.
@@ -116,10 +141,15 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerError = "";
         this._answerStopped = false;
         this._sources = [];
+        this._openOptions = [];
         this._activeQuery = "";
         this._resetting = false;
         this._hotkeyId = null;
-        this._pythonPath = GLib.find_program_in_path("python3") || "/usr/bin/python3";
+        this._signalManager = new SignalManager.SignalManager(null);
+        this._pythonPath = "/usr/bin/python3";
+        this._whiteIconPath = (this.metadata && this.metadata.path) ?
+            this.metadata.path + "/panel-icon.png" : "";
+        this._whiteIconExists = !!this._whiteIconPath;
         this._currentScrollHeight = 0;
         this._copyFlashId = 0;
         this._helpLineCount = 5;
@@ -133,8 +163,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._bindSettings();
         this._buildUi();
         this._ready = true;
+        this._resolvePythonPath();
         this._applyEntryStyle();
         this._applyIcon();
+        this._checkWhiteIcon();
         this._applyLayout();
         this._applyHotkey();
         this._updateTooltip();
@@ -231,16 +263,44 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         } catch (e) {}
     }
 
+    _resolvePythonPath() {
+        if (typeof Cinnamon.find_program_in_path === "function") {
+            Cinnamon.find_program_in_path("python3", (path) => {
+                if (!this._destroyed && path) this._pythonPath = path;
+            });
+        } else {
+            this._pythonPath = GLib.find_program_in_path("python3") || "/usr/bin/python3";
+        }
+    }
+
+    _checkWhiteIcon() {
+        if (!this._whiteIconPath) {
+            this._whiteIconExists = false;
+            this._applyIcon();
+            return;
+        }
+        Gio.File.new_for_path(this._whiteIconPath).query_info_async(
+            "standard::type", Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null,
+            (file, res) => {
+                let exists = false;
+                try { exists = !!file.query_info_finish(res); } catch (e) {}
+                if (this._destroyed) return;
+                if (exists !== this._whiteIconExists) {
+                    this._whiteIconExists = exists;
+                    this._applyIcon();
+                }
+            });
+    }
+
     _applyIcon() {
         if (!this.metadata || !this.metadata.path) return;
         try {
             this.set_applet_label("");
             if (typeof this.hide_applet_label === "function") this.hide_applet_label(true);
-            const whiteIcon = this.metadata.path + "/panel-icon.png";
-            if (this.use_themed_icon || !GLib.file_test(whiteIcon, GLib.FileTest.EXISTS)) {
+            if (this.use_themed_icon || !this._whiteIconExists || !this._whiteIconPath) {
                 this.set_applet_icon_symbolic_name("edit-find-symbolic");
             } else {
-                this.set_applet_icon_path(whiteIcon);
+                this.set_applet_icon_path(this._whiteIconPath);
             }
         } catch (e) {
             global.logWarning("AI Search: could not set applet icon: " + e);
@@ -270,22 +330,38 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         return Math.max(180, Number(this.popup_max_height) || 400);
     }
 
+    _removeHotkey() {
+        const kb = Main.keybindingManager;
+        try {
+            if (typeof kb.removeXletHotKey === "function") {
+                kb.removeXletHotKey(this, "toggle");
+            } else if (this._hotkeyId) {
+                kb.removeHotKey(this._hotkeyId);
+            }
+        } catch (e) {}
+        this._hotkeyId = null;
+    }
+
     _applyHotkey() {
-        if (this._hotkeyId) {
-            try { Main.keybindingManager.removeHotKey(this._hotkeyId); } catch (e) {}
-            this._hotkeyId = null;
-        }
-        this._hotkeyId = "ai-search-box-hotkey-" + this._instanceId;
+        this._removeHotkey();
         if (this.keybinding) {
+            const kb = Main.keybindingManager;
+            const callback = () => {
+                if (this._destroyed) return;
+                if (this.menu.isOpen) {
+                    this._focusEntry();
+                } else {
+                    this.menu.open();
+                }
+            };
             try {
-                Main.keybindingManager.addHotKey(this._hotkeyId, this.keybinding, () => {
-                    if (this._destroyed) return;
-                    if (this.menu.isOpen) {
-                        this._focusEntry();
-                    } else {
-                        this.menu.open();
-                    }
-                });
+                if (typeof kb.addXletHotKey === "function") {
+                    kb.addXletHotKey(this, "toggle", this.keybinding, callback);
+                    this._hotkeyId = "toggle";
+                } else {
+                    this._hotkeyId = "ai-search-box-hotkey-" + this._instanceId;
+                    kb.addHotKey(this._hotkeyId, this.keybinding, callback);
+                }
             } catch (e) {
                 global.logError("AI Search: invalid keybinding '" + this.keybinding + "': " + e);
             }
@@ -344,9 +420,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             this.searchEntryText.set_single_line_mode(true);
             this.searchEntryText.set_line_wrap(false);
         } catch (e) {}
-        this.searchEntryText.connect("text-changed", () => this._onSearchTextChanged());
-        this.searchEntryText.connect("key-press-event", (actor, event) => this._onKeyPress(actor, event));
-        this.searchEntry.connect("secondary-icon-clicked", () => this._resetSearch(true));
+        this._signalManager.connect(this.searchEntryText, "text-changed", () => this._onSearchTextChanged());
+        this._signalManager.connect(this.searchEntryText, "key-press-event", (actor, event) => this._onKeyPress(actor, event));
+        this._signalManager.connect(this.searchEntry, "secondary-icon-clicked", () => this._resetSearch(true));
 
         this._resultsScroll = new St.ScrollView({
             style_class: "ai-search-scroll",
@@ -387,6 +463,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         act.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR);
         this._answerContainer.add_actor(this._answerLabel);
 
+        // Open buttons (offered by the model's suggest_open tool or detected app names)
+        this._openActionsBox = new St.BoxLayout({ vertical: true, style_class: "ai-open-actions", x_expand: true });
+        this._openActionsBox.hide();
+        this._answerContainer.add_actor(this._openActionsBox);
+
         // Action buttons
         this._answerActionsBox = new St.BoxLayout({ vertical: false, style_class: "ai-answer-actions" });
         this._copyButton = new St.Button({
@@ -396,7 +477,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             track_hover: true,
             child: this._buttonContent("edit-copy-symbolic", "Copy"),
         });
-        this._copyButton.connect("clicked", () => this._copyCurrentAnswer());
+        this._signalManager.connect(this._copyButton, "clicked", () => this._copyCurrentAnswer());
         this._answerActionsBox.add_actor(this._copyButton);
 
         this._stopButton = new St.Button({
@@ -406,7 +487,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             track_hover: true,
             child: this._buttonContent("process-stop-symbolic", "Stop"),
         });
-        this._stopButton.connect("clicked", () => this._stopStreaming());
+        this._signalManager.connect(this._stopButton, "clicked", () => this._stopStreaming());
         this._answerActionsBox.add_actor(this._stopButton);
 
         this._newChatButton = new St.Button({
@@ -416,7 +497,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             track_hover: true,
             child: this._buttonContent("edit-clear-all-symbolic", "New chat"),
         });
-        this._newChatButton.connect("clicked", () => this._newChat(true));
+        this._signalManager.connect(this._newChatButton, "clicked", () => this._newChat(true));
         this._answerActionsBox.add_actor(this._newChatButton);
         this._answerContainer.add_actor(this._answerActionsBox);
 
@@ -430,19 +511,19 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
 
         // Context menu additions
         this._newChatItem = new PopupMenu.PopupMenuItem("New chat");
-        this._newChatItem.connect("activate", () => this._newChat(false));
+        this._signalManager.connect(this._newChatItem, "activate", () => this._newChat(false));
         this._applet_context_menu.addMenuItem(this._newChatItem);
 
         this._modelMenuItem = new PopupMenu.PopupSubMenuMenuItem("Model");
         this._applet_context_menu.addMenuItem(this._modelMenuItem);
         this._populateModelMenu();
         try {
-            this._applet_context_menu.connect("open-state-changed", (menu, open) => {
+            this._signalManager.connect(this._applet_context_menu, "open-state-changed", (menu, open) => {
                 if (open) this._refreshModels(false);
             });
         } catch (e) {}
 
-        this.menu.connect("open-state-changed", (menu, open) => this._onMenuOpenChanged(open));
+        this._signalManager.connect(this.menu, "open-state-changed", (menu, open) => this._onMenuOpenChanged(open));
     }
 
     _buttonContent(iconName, text) {
@@ -539,10 +620,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             try { GLib.source_remove(this._copyFlashId); } catch (e) {}
             this._copyFlashId = 0;
         }
-        if (this._hotkeyId) {
-            try { Main.keybindingManager.removeHotKey(this._hotkeyId); } catch (e) {}
-            this._hotkeyId = null;
-        }
+        this._removeHotkey();
+        try { this._signalManager.disconnectAllSignals(); } catch (e) {}
         try { this.settings.finalize(); } catch (e) {}
     }
 
@@ -625,6 +704,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerError = "";
         this._answerText = "";
         this._sources = [];
+        this._openOptions = [];
+        this._renderOpenOptions();
         this._parsed = { mode: "all", q: "" };
         this._activeQuery = "";
         this._clearQuery();
@@ -911,8 +992,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         inner.x_fill = true;
 
         let icon;
-        if (typeof row.icon === "string" && row.icon.charAt(0) === "/" &&
-            GLib.file_test(row.icon, GLib.FileTest.EXISTS)) {
+        if (typeof row.icon === "string" && row.icon.charAt(0) === "/") {
             icon = new St.Icon({
                 gicon: Gio.FileIcon.new(Gio.File.new_for_path(row.icon)),
                 icon_size: 24,
@@ -1495,11 +1575,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerError = "";
         this._answerStopped = false;
         this._sources = [];
+        this._openOptions = [];
         this._answerStreaming = true;
 
         this._answerLabel.set_text("");
         this._setStatus(initialStatus || "", "process-working-symbolic");
         this._renderSources([]);
+        this._renderOpenOptions();
         this._updateAnswerButtons();
         this._setResultsHeight(96);
         this._scrollToTop();
@@ -1616,6 +1698,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerError = "";
         this._setStatus("");
         this._renderSources(this._sources);
+        this._addFallbackAppSuggestions(query);
+        this._renderOpenOptions();
         this._updateAnswerButtons();
         if (this._answerText.trim().length > 0) {
             this._setResultsHeight(this._maxResultsHeight());
@@ -1702,6 +1786,160 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             clipboard.set_text(St.ClipboardType.CLIPBOARD, text);
         } catch (e) {
             global.logError("AI Search: clipboard error: " + e);
+        }
+    }
+
+    _openOptionKey(opt) {
+        if (!opt) return "";
+        if (opt.kind === "app") return "app:" + (opt.id || opt.path || opt.name || "");
+        return String(opt.kind || "file") + ":" + (opt.path || opt.name || "");
+    }
+
+    _pushOpenOption(opt) {
+        if (!opt || !opt.kind) return false;
+        const kind = String(opt.kind);
+        if (kind !== "app" && kind !== "file" && kind !== "folder") return false;
+        if (kind === "app") {
+            if (!opt.path && !opt.id && !opt.name) return false;
+        } else if (!opt.path) {
+            return false;
+        }
+        const key = this._openOptionKey(opt);
+        for (let existing of this._openOptions) {
+            if (this._openOptionKey(existing) === key) return false;
+        }
+        if (this._openOptions.length >= 4) return false;
+        this._openOptions.push({
+            kind: kind,
+            name: String(opt.name || ""),
+            path: String(opt.path || ""),
+            id: String(opt.id || ""),
+            icon: String(opt.icon || ""),
+            label: String(opt.label || ("Open " + (opt.name || (kind === "app" ? "app" : "item")))),
+        });
+        return true;
+    }
+
+    _renderOpenOptions() {
+        if (!this._openActionsBox) return;
+        this._clearContainer(this._openActionsBox);
+        const options = this._openOptions || [];
+        if (this._view !== "answer" || options.length === 0) {
+            this._openActionsBox.hide();
+            return;
+        }
+        this._openActionsBox.show();
+        for (let opt of options) {
+            const iconName = opt.kind === "app" ? "system-run-symbolic" :
+                (opt.kind === "folder" ? "folder-symbolic" : "text-x-generic-symbolic");
+            const inner = new St.BoxLayout({ vertical: false, style_class: "ai-search-action-inner" });
+            inner.add_actor(new St.Icon({
+                icon_name: iconName,
+                icon_type: St.IconType.SYMBOLIC,
+                icon_size: 15,
+            }));
+            const label = new St.Label({
+                text: _truncate(opt.label || ("Open " + (opt.name || "item")), 46),
+                style_class: "ai-open-button-label",
+            });
+            try { label.get_clutter_text().ellipsize = EllipsizeMode.END; } catch (e) {}
+            inner.add_actor(label);
+            const btn = new St.Button({
+                style_class: "ai-open-button",
+                can_focus: false,
+                reactive: true,
+                track_hover: true,
+                x_expand: true,
+                child: inner,
+            });
+            const chosen = opt;
+            btn.connect("clicked", () => this._openSuggestion(chosen));
+            this._openActionsBox.add_actor(btn);
+        }
+    }
+
+    _openSuggestion(opt) {
+        if (!opt) return;
+        if (opt.kind === "app") {
+            this._launchApp({ path: opt.path, id: opt.id, name: opt.name });
+        } else if (opt.path) {
+            this._openPath(opt.path);
+        } else {
+            return;
+        }
+        this._afterExternalAction();
+    }
+
+    _addFallbackAppSuggestions(query) {
+        // Small models do not always call suggest_open. As a safety net, offer a
+        // matching installed app when the user's question or a multi-word app
+        // name in the answer clearly names it.
+        if (!Array.isArray(this._apps) || this._apps.length === 0) return;
+        const queryText = String(query || "").toLowerCase();
+        const answerText = String(this._answerText || "").toLowerCase();
+        if (!queryText && !answerText) return;
+        const matches = [];
+        const seen = {};
+        const seenNames = {};
+        const canonicalByName = {};
+        for (let app of this._apps) {
+            const key = String(app.name || "").trim().toLowerCase().replace(/\s+/g, " ");
+            if (!key) continue;
+            const idLower = String(app.id || "").toLowerCase();
+            const penalty = (idLower.indexOf("kde4-") === 0 || idLower.indexOf("-kde") >= 0) ? 1 : 0;
+            if (!(key in canonicalByName) || penalty < canonicalByName[key]) canonicalByName[key] = penalty;
+        }
+        for (let app of this._apps) {
+            const name = String(app.name || "").trim();
+            if (name.length < 3) continue;
+            const nameKey = name.toLowerCase().replace(/\s+/g, " ");
+            if (seenNames[nameKey]) continue;
+            const idLower = String(app.id || "").toLowerCase();
+            const canonicalPenalty = (idLower.indexOf("kde4-") === 0 || idLower.indexOf("-kde") >= 0) ? 1 : 0;
+            if (canonicalPenalty > canonicalByName[nameKey]) continue;
+            const aliases = [];
+            for (let alias of Object.keys(APP_ALIASES)) {
+                if (String(APP_ALIASES[alias]).toLowerCase() === nameKey) aliases.push(alias);
+            }
+            const candidates = [nameKey].concat(aliases);
+            const words = nameKey.split(/\s+/).filter(Boolean);
+            const escaped = words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+            const namePattern = "(^|[^a-z0-9])" + escaped.join("[\\s_-]+") + "($|[^a-z0-9])";
+            let nameRe = null;
+            try { nameRe = new RegExp(namePattern, "i"); } catch (e) { continue; }
+            let queryMatch = nameRe.test(queryText);
+            let answerMatch = words.length >= 2 && nameRe.test(answerText);
+            if (!queryMatch) {
+                for (let alias of aliases) {
+                    const aliasWords = alias.split(/\s+/).filter(Boolean);
+                    const aliasEscaped = aliasWords.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+                    const aliasPattern = "(^|[^a-z0-9])" + aliasEscaped.join("[\\s_-]+") + "($|[^a-z0-9])";
+                    try {
+                        if (new RegExp(aliasPattern, "i").test(queryText)) {
+                            queryMatch = true;
+                            break;
+                        }
+                    } catch (e) {}
+                }
+            }
+            if (!queryMatch && !answerMatch) continue;
+            const key = app.id || app.path || app.name;
+            if (seen[key]) continue;
+            seen[key] = true;
+            seenNames[nameKey] = true;
+            matches.push({ app: app, rank: queryMatch ? 0 : 2 });
+        }
+        matches.sort((a, b) => a.rank - b.rank || String(a.app.name).localeCompare(String(b.app.name)));
+        for (let item of matches.slice(0, 2)) {
+            const app = item.app;
+            this._pushOpenOption({
+                kind: "app",
+                name: app.name,
+                path: app.path,
+                id: app.id,
+                icon: app.icon,
+                label: "Open " + app.name,
+            });
         }
     }
 
@@ -1794,6 +2032,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 this._clearAnswerText();
             } else if (msg.type === "delta") {
                 this._appendAnswerDelta(msg.text || "");
+            } else if (msg.type === "open_option") {
+                if (this._pushOpenOption(msg.option)) {
+                    this._renderOpenOptions();
+                    this._fitAnswerHeight();
+                }
             } else if (msg.type === "done") {
                 if (this._answerError) {
                     this._updateAnswerButtons();
@@ -2026,28 +2269,27 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     // ------------------------------------------------------------------
 
     _launchApp(app) {
+        if (!app) return;
         try {
-            const info = Gio.DesktopAppInfo.new_from_filename(app.path);
+            const appSystem = Cinnamon.AppSystem.get_default();
+            const id = app.id || (app.path ? GLib.path_get_basename(app.path) : "");
+            const info = id ? appSystem.lookup_app(id) : null;
             if (info) {
-                info.launch([], null);
+                info.activate();
                 return;
             }
         } catch (e) {
-            global.logWarning("AI Search: launch via DesktopAppInfo failed: " + e);
+            global.logWarning("AI Search: launch via AppSystem failed: " + e);
         }
-        try {
-            Util.spawn(["gtk-launch", app.id]);
-        } catch (e) {
-            global.logError("AI Search: could not launch app: " + e);
-        }
+        global.logError("AI Search: could not launch app: " + (app.name || app.id || ""));
     }
 
     _openPath(path) {
         try {
             const uri = Gio.File.new_for_path(path).get_uri();
-            Gio.AppInfo.launch_default_for_uri(uri, null);
+            Gio.AppInfo.launch_default_for_uri(uri, global.create_app_launch_context());
         } catch (e) {
-            try { Util.spawn(["xdg-open", path]); } catch (e2) { global.logError("AI Search: open failed: " + e2); }
+            global.logError("AI Search: open failed: " + e);
         }
     }
 
@@ -2055,9 +2297,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         url = String(url || "").trim();
         if (!/^https?:\/\//i.test(url)) return;
         try {
-            Gio.AppInfo.launch_default_for_uri(url, null);
+            Gio.AppInfo.launch_default_for_uri(url, global.create_app_launch_context());
         } catch (e) {
-            try { Util.spawn(["xdg-open", url]); } catch (e2) { global.logError("AI Search: open URL failed: " + e2); }
+            global.logError("AI Search: open URL failed: " + e);
         }
     }
 

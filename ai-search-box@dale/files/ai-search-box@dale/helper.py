@@ -35,11 +35,18 @@ DEFAULT_SYSTEM_PROMPT = (
     "Answer in the user's language. When the question concerns the user's computer, files, "
     "folders, installed apps, local documents, the current date or time, current weather, "
     "calendar dates or holidays, or the moon phase, use the provided read-only tools to find "
-    "facts instead of guessing. Only call the tools listed above; never invent a tool name "
-    "(such as eval) and never output JSON function calls as your answer. If no tool is "
-    "needed (for example, for arithmetic or general knowledge), answer directly without "
-    "calling a tool. Tools never modify or open anything. Do not claim you searched unless "
-    "you actually used a tool. Be brief unless detail is needed."
+    "facts instead of guessing. When the question is about how to use Linux Mint, Cinnamon, "
+    "or switching from Windows, first use search_mint_help and base your steps on that "
+    "built-in guide. When an answer involves a specific installed app, file, or folder that "
+    "the user might want to open (for example 'How do I use System Monitor?' or 'Where is my "
+    "budget file?'), also call suggest_open with the app name or file path so the user gets a "
+    "clickable Open button; suggest_open only offers the button and never opens anything "
+    "itself. Only call the tools listed above; never invent a tool name (such as eval) and "
+    "never output JSON function calls as your answer. If no tool is needed (for example, for "
+    "arithmetic or general knowledge), answer directly without calling a tool. Tools never "
+    "modify or open anything directly. Do not claim you searched or opened something unless "
+    "you actually used a tool, and never say you opened an app yourself. Be brief unless "
+    "detail is needed."
 )
 WEB_SUMMARY_SYSTEM = (
     "You are a helpful assistant. Answer the user's question using ONLY the web search "
@@ -983,6 +990,332 @@ def moon_phase_report(value):
     )
 
 
+
+# ---------------------------------------------------------------------------
+# Built-in Linux Mint help
+# ---------------------------------------------------------------------------
+
+_MINT_HELP_CACHE = None
+_HELP_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "can", "could", "do", "does",
+    "for", "from", "how", "i", "if", "in", "is", "it", "its", "me", "my", "of", "on",
+    "or", "should", "so", "that", "the", "their", "them", "then", "there", "these",
+    "this", "to", "use", "using", "want", "was", "we", "what", "when", "where", "which",
+    "who", "why", "will", "with", "would", "you", "your", "please", "help", "mint",
+}
+
+
+def mint_help_topics():
+    global _MINT_HELP_CACHE
+    if _MINT_HELP_CACHE is not None:
+        return _MINT_HELP_CACHE
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mint-help.json")
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        topics = data.get("topics") if isinstance(data, dict) else data
+        if not isinstance(topics, list):
+            topics = []
+        _MINT_HELP_CACHE = [t for t in topics if isinstance(t, dict) and t.get("title")]
+    except Exception:
+        _MINT_HELP_CACHE = []
+    return _MINT_HELP_CACHE
+
+
+def mint_help_words(text):
+    words = re.findall(r"[a-z0-9]+", (text or "").lower())
+    return [w for w in words if w not in _HELP_STOPWORDS and len(w) > 1]
+
+
+def mint_help_ranked(query):
+    topics = mint_help_topics()
+    raw = clean_text(query)
+    query_words = mint_help_words(raw)
+    if not raw or not query_words or not topics:
+        return []
+    raw_l = raw.lower()
+    scored = []
+    for topic in topics:
+        title = str(topic.get("title") or "")
+        title_l = title.lower()
+        title_words = set(mint_help_words(title))
+        kw_list = topic.get("keywords") or []
+        if isinstance(kw_list, str):
+            kw_list = [kw_list]
+        kw_l = " ".join(str(x) for x in kw_list).lower()
+        kw_words = set(mint_help_words(kw_l))
+        content_l = str(topic.get("content") or "").lower()
+        id_l = str(topic.get("id") or "").replace("-", " ").lower()
+        score = 0.0
+        if raw_l and raw_l in title_l:
+            score += 30.0
+        if raw_l and raw_l in kw_l:
+            score += 18.0
+        if raw_l and raw_l in id_l:
+            score += 10.0
+        for word in query_words:
+            if word in title_words:
+                score += 7.0
+            if word in kw_words:
+                score += 5.0
+            if word in id_l:
+                score += 2.0
+            if word in content_l:
+                score += 1.25
+        matched = sum(1 for w in set(query_words) if w in title_l or w in kw_l or w in content_l)
+        if matched >= 2:
+            score += matched * 1.5
+        if score > 0:
+            scored.append((score, title, topic))
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    return scored
+
+
+def search_mint_help(query, limit=3):
+    topics = mint_help_topics()
+    if not topics:
+        return "The built-in Linux Mint help file is unavailable."
+    raw = clean_text(query)
+    if not raw:
+        lines = ["Built-in Linux Mint help topics:"]
+        for t in topics:
+            lines.append("- %s" % t.get("title"))
+        return "\n".join(lines)
+    scored = mint_help_ranked(raw)
+    if not scored:
+        titles = ", ".join(str(t.get("title") or "") for t in topics[:12])
+        return (
+            "No built-in Linux Mint help topic matched '%s'. You can answer from general "
+            "knowledge about Linux Mint and Cinnamon, and mention these available topics: %s."
+            % (raw, titles)
+        )
+    parts = ["Built-in Linux Mint / Cinnamon help (offline):"]
+    for score, title, topic in scored[:max(1, int(limit or 3))]:
+        parts.append("\n## %s\n%s" % (title, str(topic.get("content") or "").strip()))
+    return "\n".join(parts)
+
+
+_HELP_INTENT_WORDS = {
+    "how", "where", "open", "install", "uninstall", "remove", "use", "using", "change",
+    "set", "make", "create", "fix", "restart", "switch", "connect", "print", "update",
+    "upgrade", "backup", "configure", "setup", "why", "help", "troubleshoot", "mount",
+    "format", "dual", "boot", "recover", "find", "access", "enable", "disable", "run",
+    "play", "record", "copy", "move", "delete", "share", "pair", "scale", "resize",
+    "rotate", "reload", "getting", "start", "stop", "turn",
+}
+
+
+def mint_help_for_prompt(query):
+    scored = mint_help_ranked(query)
+    if not scored:
+        return ""
+    best_score, best_title, best_topic = scored[0]
+    if best_score < 4.0:
+        return ""
+    raw_l = clean_text(query).lower()
+    raw_words = set(re.findall(r"[a-z0-9]+", raw_l))
+    help_intent = bool(raw_words & _HELP_INTENT_WORDS) or any(
+        term in raw_l for term in ("linux mint", "cinnamon", "windows")
+    )
+    # Avoid injecting Mint help into direct time/date/moon questions unless the
+    # user is actually asking how to change or use something.
+    if not help_intent and best_score < 20.0:
+        return ""
+    chosen = []
+    for score, title, topic in scored[:2]:
+        if score >= max(4.0, best_score * 0.55):
+            chosen.append((title, topic))
+    parts = [
+        "Relevant built-in Linux Mint / Cinnamon help (offline). Use it to answer the "
+        "user's question accurately and explain the steps; do not merely tell them to click "
+        "an open button:"
+    ]
+    for title, topic in chosen:
+        parts.append("\n## %s\n%s" % (title, str(topic.get("content") or "").strip()))
+    return "\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# Opening apps/files on the user's behalf (offer a button; never auto-open)
+# ---------------------------------------------------------------------------
+
+APP_ALIASES = {
+    "task manager": ["System Monitor", "task manager"],
+    "taskmanager": ["System Monitor"],
+    "file explorer": ["Files", "Nemo"],
+    "windows explorer": ["Files", "Nemo"],
+    "explorer": ["Files", "Nemo"],
+    "control panel": ["System Settings"],
+    "command prompt": ["Terminal"],
+    "cmd": ["Terminal"],
+    "powershell": ["Terminal"],
+    "notepad": ["Text Editor"],
+    "word": ["LibreOffice Writer"],
+    "microsoft word": ["LibreOffice Writer"],
+    "excel": ["LibreOffice Calc"],
+    "microsoft excel": ["LibreOffice Calc"],
+    "powerpoint": ["LibreOffice Impress"],
+    "microsoft powerpoint": ["LibreOffice Impress"],
+    "app store": ["Software Manager"],
+    "software store": ["Software Manager"],
+    "device manager": ["Driver Manager"],
+    "disk management": ["Disks", "GParted"],
+    "disk cleanup": ["Disk Usage Analyzer"],
+}
+
+
+def _plain_words(text):
+    return re.findall(r"[a-z0-9]+", (text or "").lower())
+
+
+def resolve_app(apps, name):
+    raw = clean_text(name)
+    if not raw:
+        return None
+    words = _plain_words(raw)
+    if not words:
+        return None
+    key = " ".join(words)
+    queries = [raw]
+    if key in APP_ALIASES:
+        queries.extend(APP_ALIASES[key])
+    # Also try dropping generic suffixes for names like "System Monitor app".
+    trimmed = [w for w in words if w not in ("app", "application", "program", "the")]
+    if trimmed and trimmed != words:
+        queries.append(" ".join(trimmed))
+    best = None
+    best_score = -1e9
+    for query in queries:
+        qwords = _plain_words(query)
+        if not qwords:
+            continue
+        qkey = " ".join(qwords)
+        for app in apps:
+            name_text = clean_text(app.get("name"))
+            name_words = _plain_words(name_text)
+            name_key = " ".join(name_words)
+            generic_l = (app.get("generic") or "").lower()
+            kw_l = (app.get("keywords") or "").lower()
+            comment_l = (app.get("comment") or "").lower()
+            id_l = (app.get("id") or "").lower()
+            id_words = _plain_words(id_l)
+            hay = " ".join([name_text.lower(), generic_l, kw_l, comment_l, id_l])
+            if not all(w in hay for w in qwords):
+                continue
+            score = 0.0
+            if name_key == qkey:
+                score += 1000.0
+            if qkey and qkey in name_key:
+                score += 420.0
+            if all(w in name_words for w in qwords):
+                score += 220.0
+            if qkey in kw_l:
+                score += 130.0
+            if qkey in generic_l:
+                score += 110.0
+            if qkey in id_l:
+                score += 60.0
+            if all(w in id_words for w in qwords):
+                score += 25.0
+            score -= len(name_key) * 0.1
+            if id_l.startswith("kde4-") or "-kde" in id_l:
+                score -= 15.0
+            if score > best_score:
+                best_score = score
+                best = app
+        if best_score >= 900.0:
+            break
+    return best
+
+
+def _looks_like_path(text):
+    text = str(text or "").strip()
+    return bool(text) and (
+        text.startswith("~/") or text.startswith("/") or text.startswith("./") or
+        text.startswith("../") or "/" in text or text.startswith("~")
+    )
+
+
+def suggest_open_target(args, payload, apps_cache, roots, excludes, suggestions):
+    args = args or {}
+    kind = str(args.get("kind") or "").strip().lower()
+    raw_path = str(args.get("path") or "").strip()
+    name = str(args.get("name") or args.get("app") or "").strip()
+    target = str(args.get("target") or "").strip()
+    if not raw_path and not name and target:
+        if _looks_like_path(target):
+            raw_path = target
+        else:
+            name = target
+    if not raw_path and name and _looks_like_path(name):
+        raw_path = name
+        name = ""
+    if not raw_path and not name:
+        return "No app name or file/folder path was provided."
+
+    option = None
+    if raw_path:
+        expanded = os.path.expandvars(os.path.expanduser(raw_path))
+        if not os.path.isabs(expanded):
+            expanded = os.path.join(home_dir(), expanded)
+        path = os.path.realpath(os.path.abspath(expanded))
+        real_roots = [os.path.realpath(r) for r in roots]
+        if not is_under_roots(path, real_roots):
+            return (
+                "Cannot offer to open %s: that path is outside the configured search folders."
+                % shorten_home(path)
+            )
+        if is_excluded(path, real_roots, excludes):
+            return "Cannot offer to open %s: that folder is excluded." % shorten_home(path)
+        if not os.path.exists(path):
+            return "Cannot offer to open %s: that file or folder does not exist." % shorten_home(path)
+        is_dir = os.path.isdir(path)
+        base = os.path.basename(path.rstrip(os.sep)) or shorten_home(path)
+        option = {
+            "kind": "folder" if is_dir else "file",
+            "name": base,
+            "path": path,
+            "label": "Open " + base,
+        }
+    else:
+        apps = apps_cache if apps_cache is not None else list_apps()
+        app = resolve_app(apps, name)
+        if app is None:
+            if kind in ("file", "folder"):
+                return "Cannot offer to open '%s': the path does not exist." % name
+            return (
+                "No installed application matched '%s'. Ask for the file path if the user "
+                "meant a file, or suggest installing it from Software Manager." % name
+            )
+        option = {
+            "kind": "app",
+            "name": app.get("name") or name,
+            "path": app.get("path") or "",
+            "id": app.get("id") or "",
+            "icon": app.get("icon") or "",
+            "label": "Open " + (app.get("name") or name),
+        }
+
+    key = (option["kind"], option.get("id") if option["kind"] == "app" else option.get("path"))
+    for existing in suggestions:
+        ekey = (existing.get("kind"), existing.get("id") if existing.get("kind") == "app" else existing.get("path"))
+        if ekey == key:
+            return "The open option for %s is already offered to the user." % option.get("name")
+    if len(suggestions) >= 4:
+        return "The maximum of 4 open options is already offered for this answer."
+    suggestions.append(option)
+    if option["kind"] == "app":
+        what = "the installed application %s" % option["name"]
+    else:
+        what = "the %s %s" % (option["kind"], shorten_home(option["path"]))
+    return (
+        "Added a clickable open button for %s. It is only an option; nothing was opened. "
+        "Continue answering the user's actual question with useful instructions (do not just "
+        "tell them to click the button), and mention that they can click the button to open it. "
+        "If the user asked how to use this app, also use search_mint_help for accurate steps."
+        % what
+    )
+
 TOOLS = [
     {
         "type": "function",
@@ -1142,6 +1475,57 @@ TOOLS = [
                         "type": "string",
                         "description": "Optional date in YYYY-MM-DD format. Omit for tonight/today.",
                     }
+                },
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_mint_help",
+            "description": (
+                "Search the built-in Linux Mint and Cinnamon guide, including Windows-to-Mint "
+                "equivalents, System Monitor, updates, software, drivers, terminal, backups, "
+                "drives, gaming, troubleshooting, and common settings. Use this first for any "
+                "question about how to use Linux Mint or Cinnamon."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "What the user wants help with, such as 'task manager' or 'how to install software'",
+                    }
+                },
+                "required": ["query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "suggest_open",
+            "description": (
+                "Offer the user a clickable Open button for an installed application, file, "
+                "or folder. This does not open anything itself; the user clicks the button. "
+                "Use this after answering when the question involves a specific app or file "
+                "(for example 'How do I use System Monitor?' or a file returned by search_files)."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Installed app name to offer opening, such as System Monitor or Files",
+                    },
+                    "path": {
+                        "type": "string",
+                        "description": "Existing file or folder path inside the configured search folders, as returned by search_files",
+                    },
+                    "kind": {
+                        "type": "string",
+                        "description": "Optional: app, file, or folder",
+                    },
                 },
             },
         },
@@ -1315,7 +1699,7 @@ def handle_models(payload):
     emit({"type": "done"})
 
 
-def tool_execute(name, args, payload, apps_cache):
+def tool_execute(name, args, payload, apps_cache, suggestions=None):
     args = args or {}
     if isinstance(args, str):
         try:
@@ -1429,6 +1813,12 @@ def tool_execute(name, args, payload, apps_cache):
         return "%s %d is on %s (%s)." % (holiday, year, day.strftime("%A, %B %d, %Y"), rule)
     if name == "get_moon_phase":
         return moon_phase_report(args.get("date"))
+    if name == "search_mint_help":
+        return search_mint_help(args.get("query"), limit=3)
+    if name == "suggest_open":
+        if suggestions is None:
+            suggestions = []
+        return suggest_open_target(args, payload, apps_cache, roots, excludes, suggestions)
     return "Unknown tool: %s" % name
 
 
@@ -1441,14 +1831,32 @@ def handle_ask(payload):
     system_prompt = payload.get("system_prompt")
     if not isinstance(system_prompt, str) or not system_prompt.strip():
         system_prompt = DEFAULT_SYSTEM_PROMPT
-    if payload.get("enable_tools", True) and "get_moon_phase" not in system_prompt:
+    if payload.get("enable_tools", True) and (
+        "search_mint_help" not in system_prompt or "suggest_open" not in system_prompt
+    ):
+        extra = []
+        if "search_mint_help" not in system_prompt:
+            extra.append(
+                "Linux Mint / Cinnamon / Windows-switcher help (search_mint_help)"
+            )
+        if "suggest_open" not in system_prompt:
+            extra.append(
+                "clickable Open buttons for matching apps or files (suggest_open, "
+                "which never opens anything by itself)"
+            )
         system_prompt = (
             system_prompt.rstrip()
             + " Read-only tools are available for current date/time (get_current_time), "
             + "weather and forecasts (get_weather), calendar dates and holidays "
-            + "(get_calendar_info, get_holiday), and moon phases (get_moon_phase); use them when relevant."
+            + "(get_calendar_info, get_holiday), moon phases (get_moon_phase), and "
+            + ", ".join(extra)
+            + ". Use them when relevant."
         )
     messages.append({"role": "system", "content": system_prompt})
+    if payload.get("enable_tools", True):
+        mint_context = mint_help_for_prompt(query)
+        if mint_context:
+            messages.append({"role": "system", "content": mint_context})
     history = payload.get("history") or []
     if isinstance(history, list):
         for item in history[-12:]:
@@ -1462,6 +1870,7 @@ def handle_ask(payload):
 
     tools = TOOLS if payload.get("enable_tools", True) else None
     apps_cache = None
+    open_suggestions = []
     tool_rounds = 0
     cleared = False
     streamed_any = False
@@ -1478,6 +1887,8 @@ def handle_ask(payload):
         "get_calendar_info": "Checking the calendar…",
         "get_holiday": "Checking the calendar…",
         "get_moon_phase": "Checking the moon phase…",
+        "search_mint_help": "Looking up Linux Mint help…",
+        "suggest_open": "Finding something to open…",
     }
 
     def on_delta(text):
@@ -1586,12 +1997,21 @@ def handle_ask(payload):
             name = tool_call_name(call)
             args = fn.get("arguments")
             emit({"type": "status", "text": tool_labels.get(name, "Using %s…" % (name or "a tool"))})
-            if name == "list_apps" and apps_cache is None:
+            if name in ("list_apps", "suggest_open") and apps_cache is None:
                 try:
                     apps_cache = list_apps()
                 except Exception:
                     apps_cache = []
-            result = tool_execute(name, args, payload, apps_cache)
+            before_count = len(open_suggestions)
+            try:
+                result = tool_execute(name, args, payload, apps_cache, open_suggestions)
+            except HelperError as exc:
+                result = "Tool error: %s" % exc
+            except Exception as exc:
+                result = "Tool error: %s" % exc
+            if len(open_suggestions) > before_count:
+                for option in open_suggestions[before_count:]:
+                    emit({"type": "open_option", "option": option})
             tool_msg = {"role": "tool", "content": result, "tool_name": name}
             if call.get("id"):
                 tool_msg["tool_call_id"] = call["id"]

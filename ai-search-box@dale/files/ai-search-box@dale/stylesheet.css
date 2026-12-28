@@ -136,6 +136,33 @@
     font-size: 1.05em;
 }
 
+.ai-open-actions {
+    spacing: 6px;
+    padding-top: 2px;
+}
+
+.ai-open-button {
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.42);
+    background-color: rgba(128, 128, 128, 0.22);
+    transition-duration: 120ms;
+}
+
+.ai-open-button:hover {
+    background-color: rgba(128, 128, 128, 0.34);
+    border-color: rgba(128, 128, 128, 0.62);
+}
+
+.ai-open-button:active {
+    background-color: rgba(128, 128, 128, 0.44);
+}
+
+.ai-open-button-label {
+    font-size: 0.90em;
+    font-weight: bold;
+}
+
 .ai-answer-actions {
     spacing: 8px;
     padding-top: 3px;

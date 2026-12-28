@@ -1,0 +1,747 @@
+{
+  "about": "Built-in Linux Mint and Cinnamon help for the AI Search Box applet.",
+  "topics": [
+    {
+      "id": "windows-switcher",
+      "title": "Coming from Windows: quick equivalents",
+      "keywords": [
+        "windows",
+        "switch",
+        "switching",
+        "switcher",
+        "beginner",
+        "new user",
+        "equivalent",
+        "task manager",
+        "control panel",
+        "file explorer",
+        "command prompt",
+        "powershell",
+        "notepad",
+        "word",
+        "excel",
+        "recycle bin",
+        "start menu",
+        "c drive",
+        "mac",
+        "microsoft"
+      ],
+      "content": "Most everyday tasks have a direct Linux Mint equivalent. The Mint menu (bottom-left, or the Super key) replaces the Windows Start menu; Files (Nemo) replaces File Explorer; System Settings replaces Control Panel; System Monitor replaces Task Manager; Terminal replaces Command Prompt or PowerShell; Update Manager replaces Windows Update; Software Manager replaces the Microsoft Store and Add/Remove Programs; Driver Manager replaces Device Manager; Disks and GParted replace Disk Management; Text Editor (xed) replaces Notepad; and LibreOffice Writer, Calc, and Impress replace Word, Excel, and PowerPoint. Your home folder (/home/yourname) is like C:\\Users\\you, Trash is the Recycle Bin, and the Super key acts like the Windows key. In a terminal, copying uses Ctrl+Shift+C and pasting Ctrl+Shift+V. Desktop applications are installed from repositories or Flatpak rather than downloaded from random websites; use Software Manager or Update Manager first."
+    },
+    {
+      "id": "start-menu-apps",
+      "title": "Finding and opening applications",
+      "keywords": [
+        "open app",
+        "launch",
+        "find app",
+        "start menu",
+        "mint menu",
+        "favorites",
+        "pin",
+        "search apps",
+        "application menu",
+        "installed apps"
+      ],
+      "content": "Open the Mint menu by clicking the Linux Mint button in the bottom-left corner of the panel or by pressing the Super key. Type part of an application's name to filter the menu, then press Enter or click the app to launch it. You can also search in the applet's own popup: plain text searches apps and files, and a leading > (greater-than sign) searches installed apps only. Right-clicking an app in the Mint menu lets you add it to favorites or preferences depending on the app. To put a launcher on the panel or desktop, find the app in the menu and drag it to the panel/desktop, or right-click it and choose the available pin/add option. System tools such as System Monitor, Update Manager, Driver Manager, and System Settings are all in the menu too."
+    },
+    {
+      "id": "files-nemo",
+      "title": "Files (Nemo): finding and organizing files",
+      "keywords": [
+        "files",
+        "file manager",
+        "nemo",
+        "explorer",
+        "folders",
+        "documents",
+        "downloads",
+        "trash",
+        "recycle bin",
+        "hidden files",
+        "path",
+        "copy",
+        "move",
+        "rename",
+        "search files",
+        "open folder"
+      ],
+      "content": "Files (Nemo) is Linux Mint's file manager, equivalent to Windows File Explorer. Open it from the panel/menu or run `nemo`. The sidebar has Home, Desktop, Documents, Downloads, Music, Pictures, Videos, Trash, and mounted drives. Ctrl+L opens the location bar so you can type a path such as /home/yourname/Documents; Ctrl+H shows hidden files and folders (names starting with a dot, like ~/.config). Use Ctrl+F or start typing to search the current folder, F2 to rename, Ctrl+C/Ctrl+V to copy/paste, and Delete to move items to Trash. Right-click a file to see Open With and other actions. Linux paths use forward slashes (/) and are case-sensitive. Removable drives usually appear under /media/yourname/LABEL and can be safely removed with the eject icon next to the drive in the sidebar."
+    },
+    {
+      "id": "file-locations",
+      "title": "Where files live on Linux",
+      "keywords": [
+        "where files",
+        "home folder",
+        "filesystem",
+        "root",
+        "etc",
+        "usr",
+        "opt",
+        "mnt",
+        "media",
+        "path",
+        "directories",
+        "rewind",
+        "documents",
+        "downloads"
+      ],
+      "content": "Your personal files belong in /home/yourname (shown as Home in Files and ~ in the terminal), with subfolders such as Documents, Downloads, Pictures, Music, and Videos. System-wide programs live under /usr, configuration files under /etc, optional third-party software under /opt, and mounted drives under /mnt or /media/yourname. The top-level / directory is the root of the filesystem; it is not the same as the root user's home (/root). You normally do not need to edit files outside your home folder. To open a path from the terminal or the applet's location field, use ~ for your home folder, for example ~/Documents/notes.txt. External drives must be mounted before you can browse them; if a drive is not mounted it may appear in Files but its path will have no contents. Use Files or Disks to mount/eject drives rather than unplugging storage while it is in use."
+    },
+    {
+      "id": "system-settings",
+      "title": "System Settings: changing Mint preferences",
+      "keywords": [
+        "settings",
+        "control panel",
+        "preferences",
+        "system settings",
+        "cinnamon settings",
+        "configure",
+        "change setting",
+        "options",
+        "display settings",
+        "mouse",
+        "keyboard"
+      ],
+      "content": "System Settings is Linux Mint's Control Panel equivalent. Open it from the Mint menu (type System Settings) or run `cinnamon-settings` in a terminal. The window has a search box at the top and groups settings into categories such as Appearance, Preferences, Hardware, and Administration. Common pages include Themes, Applets, Desklets, Extensions, Display, Sound, Network, Bluetooth, Power Management, Printers, Keyboard, Mouse and Touchpad, Users and Groups, Date & Time, Firewall Configuration, Driver Manager, Software Sources, and Startup Applications. Applets added through System Settings or by right-clicking the panel; themes are changed under Themes. Settings are saved per user, so changes apply to your account."
+    },
+    {
+      "id": "system-monitor",
+      "title": "System Monitor (Task Manager)",
+      "keywords": [
+        "system monitor",
+        "task manager",
+        "processes",
+        "cpu",
+        "memory",
+        "ram",
+        "end process",
+        "kill process",
+        "performance",
+        "resources",
+        "frozen app",
+        "not responding",
+        "disk usage",
+        "network usage",
+        "gnome-system-monitor"
+      ],
+      "content": "System Monitor is Linux Mint's equivalent of Windows Task Manager. Open it from the Mint menu (search for System Monitor) or run `gnome-system-monitor` in a terminal. The Processes tab lists running programs and background processes with CPU, memory, disk, and network columns. To close a frozen app, find it in the list, right-click it, and choose Stop or End (a polite close request) or Kill (force it to stop if End does not work). Ending a system process can log you out or destabilize the desktop, so only stop processes you recognize. The Resources tab shows live graphs for CPU, memory, swap, disk, and network; the File Systems tab shows mounted disks and free space. If the whole desktop is unresponsive, try switching windows or the terminal first, then restart Cinnamon with Alt+F2 and typing r, or reboot."
+    },
+    {
+      "id": "updates",
+      "title": "Installing updates with Update Manager",
+      "keywords": [
+        "update",
+        "updates",
+        "upgrade",
+        "update manager",
+        "windows update",
+        "security updates",
+        "kernel",
+        "linux kernels",
+        "mintupdate",
+        "apt upgrade",
+        "reboot"
+      ],
+      "content": "Update Manager (the shield icon in the panel, or `mintupdate` from the menu) is Linux Mint's equivalent of Windows Update. Open it, click Refresh to check for updates, review the list, and click Install to apply them. Updates include security patches, browser and app updates, and sometimes a newer kernel. Kernel updates are listed under View → Linux Kernels; keep at least one older kernel installed so you can boot it from the GRUB menu if a newer one causes trouble. Reboot when prompted or when the update manager shows a reboot required notice. In a terminal you can also run `sudo apt update` followed by `sudo apt upgrade`, but Update Manager is the recommended, safest default. Do not shut down during an update. If a package is held back, check Software Sources and PPAs rather than forcing it."
+    },
+    {
+      "id": "software-install",
+      "title": "Installing and removing software",
+      "keywords": [
+        "install",
+        "uninstall",
+        "remove app",
+        "software manager",
+        "software store",
+        "app store",
+        "flatpak",
+        "apt",
+        "deb",
+        "package",
+        "program",
+        "download app",
+        "mintinstall",
+        "repositories",
+        "ppa"
+      ],
+      "content": "Use Software Manager (`mintinstall` in the menu) to browse and install applications. It shows both native packages from Linux Mint's repositories and Flatpak apps; Flatpak versions are sandboxed and update independently. Search for an app, click Install, and enter your password. For a downloaded .deb file, double-click it to open it in the package installer, or in a terminal run `sudo apt install ./filename.deb` from the folder containing the file. Terminal package commands: `sudo apt update` refreshes package lists, `sudo apt install package-name` installs, and `sudo apt remove package-name` removes. To remove a Flatpak, use Software Manager or `flatpak uninstall app-id`. Prefer Software Manager or official repositories; avoid unknown websites, random scripts, and untrusted PPAs. If an app is not in Software Manager, check the project's official website for Linux Mint/Ubuntu/Debian instructions."
+    },
+    {
+      "id": "drivers",
+      "title": "Driver Manager and hardware drivers",
+      "keywords": [
+        "driver",
+        "drivers",
+        "driver manager",
+        "nvidia",
+        "amd",
+        "graphics",
+        "gpu",
+        "wifi driver",
+        "broadcom",
+        "touchpad",
+        "printer driver",
+        "secure boot",
+        "mok",
+        "mintdrivers"
+      ],
+      "content": "Driver Manager (`mintdrivers` in the menu) is Linux Mint's equivalent of Device Manager for proprietary drivers. Open it and wait while it detects hardware; it usually offers NVIDIA graphics drivers, some Wi-Fi adapters (for example Broadcom), and other proprietary devices. Pick the recommended driver, click Apply, and reboot when asked. For NVIDIA cards, the open-source nouveau driver works for basic use, while the proprietary NVIDIA driver is better for gaming and CUDA. On systems with Secure Boot enabled, installing a third-party driver may ask you to create a machine owner key (MOK) password and enroll it in the blue MOK Manager screen on reboot. Most Intel/AMD graphics and common hardware work out of the box without extra drivers. Avoid downloading driver installers from random sites; check Driver Manager and Update Manager first."
+    },
+    {
+      "id": "terminal-basics",
+      "title": "Terminal basics for beginners",
+      "keywords": [
+        "terminal",
+        "command line",
+        "shell",
+        "bash",
+        "command prompt",
+        "powershell",
+        "cmd",
+        "cd",
+        "ls",
+        "sudo",
+        "commands",
+        "console",
+        "copy paste terminal"
+      ],
+      "content": "Open Terminal from the Mint menu or press Ctrl+Alt+T. The prompt usually ends with $ and shows your username and current folder; ~ means your home folder. Useful commands: `pwd` prints the current folder, `ls` lists files (`ls -l` for details), `cd Documents` enters a folder (`cd ..` goes up, `cd ~` returns home), `mkdir newfolder` creates a folder, `cp file copy` copies, `mv file newname` moves/renames, `rm file` deletes a file permanently (not Trash), `cat file` displays a text file, and `nano file` opens a simple text editor (Ctrl+O saves, Ctrl+X exits). Press Tab to autocomplete names, Up to recall previous commands, and Ctrl+C to cancel a running command. In the terminal, copy is Ctrl+Shift+C and paste is Ctrl+Shift+V. `sudo` runs a single command as administrator after asking for your password; the password is not shown while typing. Only use sudo commands you understand, especially with rm, dd, or formatting tools."
+    },
+    {
+      "id": "keyboard-shortcuts",
+      "title": "Useful keyboard shortcuts",
+      "keywords": [
+        "keyboard",
+        "shortcut",
+        "shortcuts",
+        "hotkey",
+        "super key",
+        "windows key",
+        "alt tab",
+        "workspace",
+        "show desktop",
+        "lock screen",
+        "run dialog",
+        "reload cinnamon",
+        "restart cinnamon"
+      ],
+      "content": "Common Cinnamon shortcuts: Super (the Windows key) opens the Mint menu; Alt+Tab switches between windows; Alt+F2 opens the Run dialog (type `r` and press Enter to restart Cinnamon if it is misbehaving); Ctrl+Alt+T opens Terminal; Ctrl+Alt+L locks the screen; Ctrl+Alt+Left/Right switches workspaces; Print Screen takes a screenshot; and Ctrl+Alt+Esc followed by typing `r` and Enter restarts the Cinnamon desktop. In many apps Ctrl+C/Ctrl+V copy and paste, Ctrl+Z undoes, Ctrl+F finds, and Ctrl+S saves. You can view and change every shortcut in System Settings → Keyboard → Shortcuts. Creating a custom shortcut there lets you launch an app with a key combination of your choice."
+    },
+    {
+      "id": "windows-workspaces",
+      "title": "Windows, tiling, and workspaces",
+      "keywords": [
+        "window",
+        "windows",
+        "maximize",
+        "minimize",
+        "resize",
+        "move window",
+        "tile",
+        "snap",
+        "workspace",
+        "virtual desktop",
+        "alt tab",
+        "titlebar"
+      ],
+      "content": "Cinnamon is a traditional desktop: windows have title bars with minimize, maximize, and close buttons on the right. Drag a window by its title bar, double-click the title bar to maximize/restore it, and drag a window to the left or right edge to tile it side by side if edge tiling is enabled in System Settings → Windows. Alt+Tab cycles open windows and Super+Tab may show window thumbnails depending on your theme/settings. Workspaces are Linux Mint's virtual desktops. Add the Workspace switcher applet to the panel to see them; use Ctrl+Alt+Left/Right to move between workspaces, and drag window previews in the workspace switcher to move windows. Check System Settings → Windows for title-bar button layout, focus behavior, tiling, and Alt+Tab options; keyboard shortcuts are under System Settings → Keyboard → Shortcuts."
+    },
+    {
+      "id": "panel-customize",
+      "title": "Customizing the panel and adding applets",
+      "keywords": [
+        "panel",
+        "taskbar",
+        "applet",
+        "applets",
+        "add applet",
+        "move panel",
+        "panel settings",
+        "taskbar",
+        "notification area",
+        "system tray",
+        "desklet",
+        "extension",
+        "spices"
+      ],
+      "content": "The panel is the bar at the bottom of the screen (similar to the Windows taskbar). Right-click an empty area of the panel and choose Panel settings to change its height, visibility, position, and behavior, or choose Add applets to install/enable tools such as System Monitor, Weather, Workspace switcher, or this AI Search Box. Applets already enabled can be moved by entering panel edit mode via the panel's right-click menu or by dragging their handles. Right-click an applet for its settings; for AI Search Box, right-click the icon and choose Configure. Additional applets, desklets (desktop widgets), and extensions can be downloaded from System Settings → Applets, Desklets, and Extensions or from the Cinnamon Spices website. Themes and icon/cursor/window-border styles are under System Settings → Themes."
+    },
+    {
+      "id": "appearance-themes",
+      "title": "Themes, icons, and desktop appearance",
+      "keywords": [
+        "theme",
+        "themes",
+        "dark mode",
+        "dark theme",
+        "light theme",
+        "icons",
+        "cursor",
+        "fonts",
+        "wallpaper",
+        "background",
+        "appearance",
+        "look and feel",
+        "desktop effects"
+      ],
+      "content": "Open System Settings → Themes to switch between light and dark styles. The Themes page has controls for Window borders, Icons, Controls, Mouse pointer, and Desktop, plus a button to add/download more themes. Many Cinnamon themes work well with dark panels; the applet's **Match system theme** option follows the current theme's text color so it stays readable. Change the desktop wallpaper by right-clicking the desktop → Change Desktop Background, or via System Settings → Background. Font sizes and rendering are in System Settings → Font Selection; effects and animations are in System Settings → Effects. Applets, desklets, and extensions can be browsed and installed from their respective System Settings pages or from spices.linuxmint.com. If a theme makes text hard to read, switch back to the default Mint-Y theme."
+    },
+    {
+      "id": "desktop-icons",
+      "title": "Desktop icons and right-click menu",
+      "keywords": [
+        "desktop",
+        "desktop icons",
+        "icon",
+        "show icons",
+        "trash icon",
+        "home icon",
+        "right click desktop",
+        "wallpaper",
+        "change background"
+      ],
+      "content": "Right-click an empty spot on the desktop to change the background, create a launcher/folder, or open Desktop Settings. In System Settings → Desktop (or the desktop right-click menu), you can toggle icons for Home, Trash, Computer, mounted drives, and network locations, and adjust icon size. This behaves like Windows' Desktop Icon Settings. Desktop shortcuts are small .desktop launcher files; many apps have a menu entry even if no desktop icon exists. To put an app on the desktop, drag it from the Mint menu to the desktop. Note that files placed directly on the desktop live in ~/Desktop."
+    },
+    {
+      "id": "display",
+      "title": "Display, resolution, and scaling",
+      "keywords": [
+        "display",
+        "monitor",
+        "screen",
+        "resolution",
+        "refresh rate",
+        "scaling",
+        "scale",
+        "multiple monitors",
+        "dual monitor",
+        "mirror",
+        "rotate",
+        "flicker",
+        "screen too small",
+        "zoom"
+      ],
+      "content": "Open System Settings → Display to choose resolution, refresh rate, rotation, and arrangement for each monitor. For multiple monitors, select a monitor, pick its position, and choose whether to mirror displays or extend the desktop; drag monitors in the layout diagram to match their physical arrangement. Scaling changes the size of UI elements on high-DPI screens; fractional scaling may be available but can blur some apps, so 100% or 200% often looks sharpest. If a change makes the screen unreadable or black, changes usually revert automatically after a countdown—press Enter/Esc as prompted or wait for the revert. If no display mode works, boot a live USB or use `xrandr` in a terminal to inspect outputs. Laptop brightness is adjusted with the brightness keys or the Power Management/Brightness settings."
+    },
+    {
+      "id": "sound",
+      "title": "Sound, volume, and microphones",
+      "keywords": [
+        "sound",
+        "audio",
+        "volume",
+        "no sound",
+        "speaker",
+        "headphones",
+        "microphone",
+        "mic",
+        "mute",
+        "hdmi audio",
+        "bluetooth audio",
+        "pulseaudio",
+        "pipewire"
+      ],
+      "content": "Open System Settings → Sound to choose your output device (speakers, headphones, HDMI, Bluetooth), input device (microphone), and volume levels. To test speakers, select the output and click the Test button; make sure the output is not muted and the volume is up. Many apps also have their own mute/volume controls. If audio stops after plugging in HDMI or a headset, choose the correct device in Sound or click the volume icon in the panel. For per-application volumes and advanced routing, install `pavucontrol` from Software Manager. If no devices appear, check that the audio device is enabled in BIOS/UEFI for desktops and that the latest updates are installed; Bluetooth headsets must be paired under System Settings → Bluetooth. Microphone problems are usually fixed by selecting the right input device and raising its level while speaking."
+    },
+    {
+      "id": "network-wifi",
+      "title": "Wi-Fi, wired network, VPN, and network problems",
+      "keywords": [
+        "wifi",
+        "wi-fi",
+        "wireless",
+        "network",
+        "internet",
+        "ethernet",
+        "wired",
+        "vpn",
+        "dns",
+        "connection",
+        "not connecting",
+        "no internet",
+        "password",
+        "hotspot",
+        "network manager",
+        "nmcli"
+      ],
+      "content": "Click the network icon in the panel or open System Settings → Network to view Wi-Fi and wired connections. Select a Wi-Fi network, enter its password, and connect; right-click a saved network to forget it or edit its settings (IPv4, DNS, proxy). Wired Ethernet is usually automatic. VPN connections can be imported with the + button under Network → VPN. If Wi-Fi is missing entirely or extremely slow, open Driver Manager and install the recommended wireless driver (Broadcom adapters commonly need this). If the network icon disappears or connections fail, try `sudo systemctl restart NetworkManager` in a terminal, toggle Wi-Fi off/on, or reboot. Check that the router works with another device and that the correct network adapter is enabled in BIOS if applicable. System Settings → Network → Network Connections lets you edit saved profiles and set a static IP or custom DNS."
+    },
+    {
+      "id": "bluetooth",
+      "title": "Bluetooth devices",
+      "keywords": [
+        "bluetooth",
+        "pair",
+        "headphones",
+        "mouse",
+        "keyboard",
+        "speaker",
+        "controller",
+        "adapter",
+        "device"
+      ],
+      "content": "Open System Settings → Bluetooth and move the switch to On. Put your headphones, mouse, keyboard, speaker, or controller into pairing mode, then click the + or search button in the Bluetooth window, select the device, and confirm pairing. If the device asks for a PIN, try 0000 or 1234, or confirm the code shown on both devices. Right-click a paired device to connect, disconnect, or remove it. To use a Bluetooth headset for audio, also select it under System Settings → Sound. If the Bluetooth page says no adapter is found, the adapter may be disabled in BIOS/UEFI or need firmware/driver updates from Driver Manager/Update Manager. Bluetooth range is short; keep devices close while pairing."
+    },
+    {
+      "id": "printers-scanners",
+      "title": "Printers and scanners",
+      "keywords": [
+        "printer",
+        "printing",
+        "print",
+        "scanner",
+        "scan",
+        "scanning",
+        "document scanner",
+        "simple scan",
+        "network printer",
+        "usb printer",
+        "cups"
+      ],
+      "content": "Open System Settings → Printers, click Add, and select your USB or network printer. Most modern printers are detected automatically with driverless/IPP or built-in drivers; if prompted for a driver, choose the recommended model or a generic PCL/PostScript driver. Print a test page to confirm. For a shared Windows printer, add it by network address (IPP/SMB) and provide credentials if asked; enable sharing on the Windows PC. Scanners can be used with the Document Scanner (Simple Scan) app; install it from Software Manager if it is missing, or use the printer manufacturer's scan button/app. Linux Mint's Printers settings (system-config-printer) also shows print queues; use it to pause, cancel jobs, or set the default printer. If a job is stuck, cancel it from the printer queue or the panel printer applet and power-cycle the printer."
+    },
+    {
+      "id": "users-permissions",
+      "title": "Users, passwords, and permissions",
+      "keywords": [
+        "user",
+        "users",
+        "account",
+        "password",
+        "admin",
+        "administrator",
+        "sudo",
+        "root",
+        "permission",
+        "permissions",
+        "chmod",
+        "chown",
+        "login",
+        "auto login",
+        "add user",
+        "delete user"
+      ],
+      "content": "Open System Settings → Users and Groups (under Administration) to add or remove accounts, change your password, and choose whether an account is an Administrator or Standard user. Administrators can use sudo and change system settings. Your password is asked for when installing software or changing system configuration. To change your password from a terminal, run `passwd`; to run a single command as administrator, prefix it with `sudo`. The root account is normally locked in Linux Mint—use sudo instead of logging in as root. Each user has their own home folder under /home. File permissions determine who can read, write, or execute a file; `ls -l` shows them, `chmod +x script.sh` marks a file executable, and `chown` changes ownership. Avoid running `sudo` with graphical apps or changing permissions on system folders unless you understand the consequences. Automatic login and login-screen behavior are in System Settings → Login Window."
+    },
+    {
+      "id": "power-battery",
+      "title": "Power management, battery, and laptops",
+      "keywords": [
+        "battery",
+        "laptop",
+        "power",
+        "power management",
+        "suspend",
+        "sleep",
+        "hibernate",
+        "brightness",
+        "battery life",
+        "shutdown",
+        "restart",
+        "lid",
+        "fan"
+      ],
+      "content": "Linux Mint has Power Management settings under System Settings → Power Management (or Power). On laptops you can set what happens when the lid closes, how long to wait before dimming the screen or suspending, and battery-critical actions; brightness is under Brightness or the panel power applet. To save battery, lower screen brightness, disable Bluetooth/Wi-Fi when not needed, close unused apps, and avoid high-performance GPU modes on hybrid graphics laptops. Check which processes use power/CPU in System Monitor. Suspend writes your session to RAM and resumes quickly; hibernate saves to disk and may need swap configured. The power button behavior and shutdown/restart options are also configurable. If a laptop will not wake from suspend, try the latest kernel/driver updates and GPU driver from Driver Manager."
+    },
+    {
+      "id": "startup-apps",
+      "title": "Startup applications (programs that run at login)",
+      "keywords": [
+        "startup",
+        "autostart",
+        "login",
+        "startup applications",
+        "boot",
+        "run at startup",
+        "background app",
+        "task scheduler",
+        "services",
+        "systemctl"
+      ],
+      "content": "Open System Settings → Startup Applications to see programs that launch automatically when you log in. Use Add to choose an installed app or enter a custom command, or select an entry and click Remove to stop it starting; unchecking entries temporarily disables them. This is handy for chat apps, cloud sync clients, or scripts you want at login. Per-user autostart entries are stored as .desktop files in ~/.config/autostart. System services run in the background for all users and are managed with `systemctl` (for example `systemctl status service-name` or `sudo systemctl disable service-name`), but only change services if you know what they do. If your system is slow right after login, check Startup Applications and System Monitor to see what is launching or using CPU."
+    },
+    {
+      "id": "date-time",
+      "title": "Date, time, timezone, and keyboard layouts",
+      "keywords": [
+        "date",
+        "time",
+        "clock",
+        "timezone",
+        "time zone",
+        "utc",
+        "keyboard layout",
+        "language",
+        "locale",
+        "input method",
+        "keyboard switching",
+        "format"
+      ],
+      "content": "Open System Settings → Date & Time to set the timezone and enable automatic time synchronization from network time servers. If the clock is wrong in a dual-boot setup with Windows, check that both systems use the same UTC/local-time setting and enable network time. Keyboard layouts are under System Settings → Keyboard → Layouts; add a layout and choose a shortcut to switch between layouts (Super+Space is common). Language and regional formats are under System Settings → Languages; install language packs if needed. In a terminal, `timedatectl` shows and sets time settings (`timedatectl list-timezones` to search, `sudo timedatectl set-timezone Region/City`), and `date` prints the current date and time. This applet's AI can also answer time, date, calendar, and moon-phase questions using local tools."
+    },
+    {
+      "id": "backups-timeshift",
+      "title": "Backups and Timeshift (system restore)",
+      "keywords": [
+        "backup",
+        "backups",
+        "timeshift",
+        "restore",
+        "snapshot",
+        "system restore",
+        "deja dup",
+        "backup tool",
+        "external drive",
+        "recovery",
+        "undo update",
+        "before upgrade"
+      ],
+      "content": "Linux Mint separates system backups from personal-file backups. Timeshift (in the menu) creates snapshots of the operating system, installed packages, and settings so you can roll back a bad update or driver change; it is like Windows System Restore and does not back up your personal files in Documents/Pictures by default. Open Timeshift, choose RSYNC or BTRFS, pick a drive with enough space, and create a first snapshot; keep snapshots on an external drive if possible. Restore from within Timeshift, or from a Linux Mint live USB by installing Timeshift and selecting the snapshot location. For personal files, use the Backup Tool, Déjà Dup (Backups), or simply copy important folders to an external drive/cloud. Back up before major upgrades. Remember: installing Linux Mint or formatting a drive can erase data, so keep a separate backup copy."
+    },
+    {
+      "id": "firewall-security",
+      "title": "Firewall, privacy, and security basics",
+      "keywords": [
+        "firewall",
+        "security",
+        "antivirus",
+        "virus",
+        "malware",
+        "gufw",
+        "ufw",
+        "clamav",
+        "privacy",
+        "safe",
+        "untrusted",
+        "script",
+        "sudo",
+        "password"
+      ],
+      "content": "Linux Mint ships with the ufw firewall available but it is not necessary for most home desktop users; you can manage it with the Firewall Configuration (Gufw) app if installed, or `sudo ufw status` / `sudo ufw enable` in a terminal. For typical home use, a firewall mainly blocks unwanted incoming connections; be cautious when enabling it if you share files or run servers so you allow the needed ports/services. Linux malware is rare but not impossible: keep Update Manager current, install software from Software Manager/official sources, avoid running random scripts (especially `curl ... | bash`) or untrusted .deb files/PPAs, and use a standard account for daily work instead of running as root. If you exchange files with Windows computers, ClamAV (in Software Manager) can scan for Windows viruses. Browser safety still matters—use extensions carefully and check HTTPS sites when entering passwords or payment details."
+    },
+    {
+      "id": "windows-apps",
+      "title": "Running Windows programs on Linux Mint",
+      "keywords": [
+        "windows app",
+        "windows program",
+        "exe",
+        "wine",
+        "bottles",
+        "playonlinux",
+        "crossover",
+        "proton",
+        "run windows software",
+        "compatibility",
+        "microsoft office",
+        "photoshop"
+      ],
+      "content": "There is no native way to run every Windows program, but many work with Wine or related tools. Check first whether a Linux alternative exists (LibreOffice for Office, GIMP for Photoshop basics, Thunderbird for Outlook-style email). To try a Windows app, install Wine (Software Manager → Wine) or the easier Bottles/PlayOnLinux frontends; for games, Steam's Proton and Lutris/Heroic are usually better. A downloaded .exe may open with Wine when double-clicked once Wine is installed, or you can right-click → Open With → Wine Windows Program Loader. Not all apps work, especially those with kernel drivers, anti-cheat, or deep Windows integration; test with unimportant data. Prefer official Linux versions when available, and never run untrusted .exe files. For Microsoft 365, the web version in a browser is the most reliable option."
+    },
+    {
+      "id": "office-documents",
+      "title": "LibreOffice and Microsoft Office files",
+      "keywords": [
+        "libreoffice",
+        "office",
+        "word",
+        "excel",
+        "powerpoint",
+        "docx",
+        "xlsx",
+        "pptx",
+        "document",
+        "spreadsheet",
+        "presentation",
+        "pdf",
+        "microsoft office",
+        "writer",
+        "calc",
+        "impress",
+        "fonts"
+      ],
+      "content": "Linux Mint includes LibreOffice: Writer (word processor), Calc (spreadsheets), Impress (presentations), Draw (diagrams/PDF editing), Base (databases), and Math (formulas). It opens and saves Microsoft Word/Excel/PowerPoint formats (.docx, .xlsx, .pptx) and OpenDocument formats. When saving, choose the Microsoft format if you need to share with Office users, and review documents with complex formatting, macros, or unusual fonts after conversion. For Microsoft 365, use the web apps in Firefox; for better Microsoft compatibility some users install ONLYOFFICE from Software Manager. Microsoft core fonts can be installed through Software Manager (`ttf-mscorefonts-installer`) if documents look different. To export a document as PDF, use File → Export As → Export as PDF. LibreOffice can also open/edit PDFs with Draw, though complex PDFs may not preserve layout perfectly."
+    },
+    {
+      "id": "browsers",
+      "title": "Web browsers: Firefox, Chrome, and others",
+      "keywords": [
+        "browser",
+        "firefox",
+        "chrome",
+        "chromium",
+        "brave",
+        "edge",
+        "web",
+        "default browser",
+        "bookmarks",
+        "extensions",
+        "internet browser",
+        "google chrome"
+      ],
+      "content": "Firefox is preinstalled and is Linux Mint's default browser. Open it from the panel/menu or run `firefox`. To install Google Chrome, download the official 64-bit .deb from Google's website and double-click it (or `sudo apt install ./google-chrome-stable_current_amd64.deb`); Chromium, Brave, Vivaldi, and others can be installed from Software Manager/Flatpak or their official sites. Change the default browser in System Settings → Preferred Applications (or Firefox Settings → General → Make Default). Firefox supports profiles, bookmarks import from Windows (Bookmarks → Manage Bookmarks → Import and Backup), extensions from addons.mozilla.org, and synchronization with a Mozilla account. For banking or sensitive accounts, check for HTTPS and keep the browser updated through Update Manager. If a site asks to install an app, prefer the website's Linux instructions or Software Manager rather than random download sites."
+    },
+    {
+      "id": "gaming",
+      "title": "Gaming on Linux Mint",
+      "keywords": [
+        "game",
+        "games",
+        "gaming",
+        "steam",
+        "proton",
+        "lutris",
+        "heroic",
+        "wine",
+        "controller",
+        "gpu",
+        "fps",
+        "performance",
+        "anti-cheat",
+        "mangohud"
+      ],
+      "content": "Install Steam from Software Manager (or the official Valve .deb) and sign in. To run Windows games, open Steam → Settings → Compatibility and enable Steam Play for supported titles and/or all titles; Proton is Valve's Wine-based compatibility layer. Lutris and Heroic Games Launcher help with non-Steam games (Epic/GOG), and Bottles is useful for standalone Windows apps. Install the recommended GPU driver in Driver Manager (especially NVIDIA proprietary) and keep Update Manager current. Performance overlays like MangoHud and GameMode can be installed from Software Manager if you want FPS monitoring. Many games run well, but some multiplayer titles with kernel-level anti-cheat (for example certain competitive shooters) do not work on Linux; check ProtonDB for game-specific reports. Controllers usually work over USB/Bluetooth; configure them in Steam or the game."
+    },
+    {
+      "id": "screenshots",
+      "title": "Taking screenshots and recording the screen",
+      "keywords": [
+        "screenshot",
+        "screenshots",
+        "print screen",
+        "capture",
+        "record screen",
+        "screen recording",
+        "snip",
+        "clipboard",
+        "area screenshot",
+        "window screenshot"
+      ],
+      "content": "Press Print Screen (PrtSc) to capture the whole screen or open the Screenshot app from the Mint menu. The Screenshot app lets you choose the whole screen, current window, or a selected area, set a delay, and save to a folder or copy to clipboard. Default Cinnamon shortcuts usually include Print Screen for the screen and modified Print Screen combinations for a window or area; check System Settings → Keyboard → Shortcuts → Screenshots to see or customize them. For screen recording, install SimpleScreenRecorder or OBS Studio from Software Manager. If you press Print Screen and nothing seems to happen, check the Screenshot app's save location (often ~/Pictures or ~/Desktop) or the notification that appears; you can also launch `cinnamon-screenshot` from a terminal."
+    },
+    {
+      "id": "logs-troubleshoot",
+      "title": "Troubleshooting crashes, errors, and Cinnamon freezes",
+      "keywords": [
+        "crash",
+        "error",
+        "logs",
+        "log",
+        "troubleshoot",
+        "problem",
+        "fix",
+        "frozen",
+        "freeze",
+        "restart cinnamon",
+        "system reports",
+        "journalctl",
+        "dmesg",
+        "debug",
+        "unresponsive"
+      ],
+      "content": "Start with System Reports (Mint menu) to check for crash reports and hardware/driver notices; its System Information tab summarizes your Mint version, kernel, CPU, memory, and graphics—useful if you ask for help online. The Logs app displays system and application logs; in a terminal, `journalctl -b -p err` shows errors from the current boot and `journalctl -xe` shows recent messages. If Cinnamon (panel/desktop) freezes but apps still respond, press Alt+F2, type `r`, and press Enter to restart Cinnamon, or Ctrl+Alt+Esc then `r` Enter. You can also switch to a text console with Ctrl+Alt+F1 (and return with Ctrl+Alt+F7 or F2 depending on setup) to inspect processes or restart. For a totally frozen system, hold Alt+PrintScreen and press R, E, I, S, U, B one key at a time (with a short pause) for a safer reboot, or power off if nothing else works. After rebooting, update your system, install recommended drivers, and note recent changes (new app, driver, kernel, or update) as the likely cause."
+    },
+    {
+      "id": "slow-full-disk",
+      "title": "Slow computer or full disk",
+      "keywords": [
+        "slow",
+        "slow computer",
+        "performance",
+        "full disk",
+        "disk full",
+        "no space",
+        "free space",
+        "clean",
+        "cleanup",
+        "cache",
+        "trash",
+        "large files",
+        "autoremove",
+        "disk usage",
+        "storage"
+      ],
+      "content": "Open System Monitor (Resources tab) to see whether CPU, memory, disk, or network is the bottleneck and which processes are using resources. If the disk is full or nearly full, find large folders with Disk Usage Analyzer (`baobab`, available in Software Manager/Mint menu) or `du -sh *` in a terminal; check ~/Downloads, Trash, browser caches, old virtual machines/ISO files, and Timeshift snapshots (Timeshift snapshots can use a lot of space—open Timeshift → Settings → Location/Retention to manage them). Empty Trash, remove unused apps in Software Manager, and run `sudo apt autoremove` and `sudo apt clean` in a terminal. Flatpak apps can be cleaned with `flatpak uninstall --unused`. Check Startup Applications for unwanted login programs. If the system is slow only with 3D apps/games, install the recommended GPU driver in Driver Manager; adding RAM helps if memory is consistently near 100%. Avoid deleting files under /usr or /etc to free space."
+    },
+    {
+      "id": "boot-usb-install",
+      "title": "Installing or reinstalling Linux Mint (USB, dual boot)",
+      "keywords": [
+        "install mint",
+        "reinstall",
+        "usb",
+        "iso",
+        "bootable usb",
+        "live usb",
+        "dual boot",
+        "windows dual boot",
+        "partition",
+        "erase disk",
+        "mintstick",
+        "usb image writer",
+        "secure boot",
+        "installation"
+      ],
+      "content": "To create an installer: download the Linux Mint ISO from linuxmint.com, verify its SHA256 checksum, and use USB Image Writer (`mintstick` in the menu) to write it to a USB drive (at least 4 GB; this erases the USB). Back up anything important before installing—installing or partitioning can erase data. Boot the USB via the firmware boot menu (often F12/F10/F9/Esc, depending on the PC), try the live desktop, then click Install Linux Mint. For a simple single-OS install, choose Erase disk and install Linux Mint (this wipes the selected disk). For dual boot with Windows, first disable Windows Fast Startup, back up Windows, create free unpartitioned space from Windows Disk Management, choose Install alongside Windows or manual partitioning (EFI system partition for UEFI, ext4 root, optional swap), and leave the Windows partitions untouched. Secure Boot usually works with Mint; third-party drivers may require MOK enrollment. Install updates after the first boot and create a Timeshift snapshot."
+    },
+    {
+      "id": "windows-drives",
+      "title": "Accessing Windows drives and dual-boot files",
+      "keywords": [
+        "windows drive",
+        "ntfs",
+        "dual boot",
+        "c drive",
+        "d drive",
+        "mounted drive",
+        "bitlocker",
+        "fast startup",
+        "external drive",
+        "usb drive",
+        "mount",
+        "unmount",
+        "eject"
+      ],
+      "content": "Files (Nemo) shows internal Windows partitions and external drives in its sidebar. Click a drive to mount it; Linux Mint can read/write NTFS drives using ntfs-3g. If a Windows drive is not shown or opens read-only, Windows Fast Startup or hibernation may have left the filesystem in a locked state—boot Windows, disable Fast Startup (Control Panel → Power Options → Choose what the power buttons do), and shut down fully instead of hibernating. BitLocker-encrypted drives need the recovery key/password and may require `dislocker` or Windows to unlock. Never format a Windows partition if you want to keep its files. External USB drives mount under /media/yourname/; use the eject icon in Files or Disks before unplugging. For automount issues, open Disks, select the partition, and check mount options. If a dual-boot clock is off, configure both systems to use the same hardware clock mode or enable network time."
+    },
+    {
+      "id": "upgrade-mint",
+      "title": "Upgrading to a newer Linux Mint release",
+      "keywords": [
+        "upgrade",
+        "new release",
+        "new version",
+        "mint upgrade",
+        "mintupgrade",
+        "upgrade mint",
+        "major upgrade",
+        "migrate",
+        "version"
+      ],
+      "content": "Minor updates arrive normally through Update Manager. A major release upgrade (for example Linux Mint 21.x to 22) uses the built-in upgrade tool: first update Linux Mint fully with Update Manager, back up personal files, and create a Timeshift snapshot on an external drive if possible. Then open Update Manager → Refresh; when a new release is available, use the Edit/Upgrade menu option (or the Upgrade to Linux Mint entry shown in Update Manager/Welcome screen), follow the prompts, and keep the computer plugged in until it finishes and reboots. Do not edit /etc/apt/sources.list manually to force an upgrade. Remove or disable third-party PPAs beforehand if the upgrade tool warns about them, and reinstall/re-enable compatible apps afterward. After upgrading, check Driver Manager and create a fresh Timeshift snapshot. Downgrading or skipping releases is not officially supported."
+    },
+    {
+      "id": "help-resources",
+      "title": "Getting more help and learning Linux Mint",
+      "keywords": [
+        "help",
+        "documentation",
+        "manual",
+        "learn",
+        "guide",
+        "support",
+        "forums",
+        "where to ask",
+        "tutorial",
+        "linux mint help",
+        "mint help",
+        "man pages",
+        "command help"
+      ],
+      "content": "This applet's AI assistant includes this built-in Linux Mint guide and can answer Mint, Cinnamon, and Windows-switcher questions offline with the local model. It can also run read-only tools to search your files/apps, check time/weather/calendar/moon phase, and offer buttons to open installed apps or matching files. For more detailed or version-specific instructions, Linux Mint has official documentation and release notes at linuxmint.com/documentation.php, an active community forum at forums.linuxmint.com, and the Linux Mint subreddit/IRC/Matrix communities. On your computer, the Help app (if installed) and `man command` (for example `man apt`) explain terminal tools; many commands also accept `--help` (for example `apt --help`). In the applet popup you can ask a question with a leading `?`; for example: ?How do I use System Monitor? or ?How do I install software? When asking online, include your Linux Mint version from System Reports and the exact error message."
+    }
+  ]
+}
