@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-23 19:49+0100\n"
+"POT-Creation-Date: 2026-12-28 22:02+0100\n"
 "PO-Revision-Date: 2022-11-06 22:09+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -19,15 +19,15 @@ msgstr ""
 "X-Generator: Poedit 2.3\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. applet.js:178 6.6/applet.js:365 6.4/applet.js:250
+#. applet.js:178 6.6/applet.js:389 6.4/applet.js:250
 msgid "The following packages were not found:"
 msgstr "Die folgenden Pakete wurden nicht gefunden:"
 
-#. applet.js:179 6.6/applet.js:366 6.4/applet.js:251
+#. applet.js:179 6.6/applet.js:390 6.4/applet.js:251
 msgid "Please install the above packages to use the applet"
 msgstr "Bitte die obigen Pakete installieren, um das Applet zu benutzen"
 
-#. applet.js:564 6.6/applet.js:1095 6.4/applet.js:855
+#. applet.js:564 6.6/applet.js:1142 6.4/applet.js:855
 msgid "Screen"
 msgstr "Bildschirm"
 
@@ -61,11 +61,11 @@ msgstr "Grün"
 msgid "Blue"
 msgstr "Blau"
 
-#. 6.6/applet.js:74 6.6/applet.js:1266 6.4/applet.js:47 6.4/applet.js:1009
+#. 6.6/applet.js:74 6.6/applet.js:1313 6.4/applet.js:47 6.4/applet.js:1009
 msgid "Sunrise"
 msgstr ""
 
-#. 6.6/applet.js:75 6.6/applet.js:1268 6.4/applet.js:48 6.4/applet.js:1011
+#. 6.6/applet.js:75 6.6/applet.js:1315 6.4/applet.js:48 6.4/applet.js:1011
 msgid "Sunset"
 msgstr ""
 
@@ -90,21 +90,25 @@ msgstr ""
 msgid "All values at maximum"
 msgstr ""
 
-#. 6.6/applet.js:918 6.4/applet.js:760
+#. 6.6/applet.js:955 6.4/applet.js:760
 msgid "Toggle On / Off"
 msgstr ""
 
-#. 6.6/applet.js:928 6.4/applet.js:770
+#. 6.6/applet.js:965 6.4/applet.js:770
 msgid "Reload"
 msgstr ""
 
-#. 6.6/applet.js:938 6.4/applet.js:780
+#. 6.6/applet.js:975 6.4/applet.js:780
 msgid "Configure Presets"
+msgstr ""
+
+#. 6.6/applet.js:985
+msgid "Configure Adjustable Themes"
 msgstr ""
 
 #. 6.6->settings-schema.json->page_presets->title
 #. 6.4->settings-schema.json->page_presets->title
-#. 6.6/applet.js:1042 6.4/applet.js:824
+#. 6.6/applet.js:1089 6.4/applet.js:824
 msgid "Presets"
 msgstr ""
 
@@ -326,6 +330,10 @@ msgstr "Ein Symbol, das in der Leiste angezeigt wird"
 msgid "General"
 msgstr ""
 
+#. 6.6->settings-schema.json->page_themes->title
+msgid "Themes"
+msgstr ""
+
 #. 6.6->settings-schema.json->section_geoip->title
 msgid "Geolocation"
 msgstr ""
@@ -340,6 +348,10 @@ msgstr ""
 #. 6.4->settings-schema.json->section_presets->title
 #. 6.4->settings-schema.json->preset_list->description
 msgid "Your presets"
+msgstr ""
+
+#. 6.6->settings-schema.json->section_themes->title
+msgid "Your favorite Day / Night themes"
 msgstr ""
 
 #. 6.6->settings-schema.json->disable_nightmode->description
@@ -636,4 +648,40 @@ msgstr ""
 
 #. 6.6->settings-schema.json->geoip_button->description
 msgid "Change these values by using geolocation by ip"
+msgstr ""
+
+#. 6.6->settings-schema.json->theme_label->description
+msgid ""
+"You can choose a Day Theme and a Night Theme. Here's how:\n"
+"1. To give yourself some time, uncheck 'Make Theme Adjustable.'\n"
+"2. Click 'Open System Settings about Themes' to choose your day theme.\n"
+"3. Click 'Set the Current Theme as the Day Theme'\n"
+"4. In the 'Themes' window, choose your night theme.\n"
+"5. Click 'Set the Current Theme as the Night Theme'.\n"
+"6. Once you’ve made your selections, check 'Make Theme Adjustable.'\n"
+"7. Wait (less than a minute) or click on ‘Apply all changes’."
+msgstr ""
+
+#. 6.6->settings-schema.json->theme_adjustable->description
+msgid "Make Theme Adjustable (Day / Night)"
+msgstr ""
+
+#. 6.6->settings-schema.json->theme_day->description
+msgid "Day Theme"
+msgstr ""
+
+#. 6.6->settings-schema.json->current_theme_as_day_button->description
+msgid "Set the Current Theme as the Day Theme"
+msgstr ""
+
+#. 6.6->settings-schema.json->theme_night->description
+msgid "Night Theme"
+msgstr ""
+
+#. 6.6->settings-schema.json->current_theme_as_night_button->description
+msgid "Set the Current Theme as the Night Theme"
+msgstr ""
+
+#. 6.6->settings-schema.json->open_system_settings_themes_button->description
+msgid "Open System Settings about Themes"
 msgstr ""

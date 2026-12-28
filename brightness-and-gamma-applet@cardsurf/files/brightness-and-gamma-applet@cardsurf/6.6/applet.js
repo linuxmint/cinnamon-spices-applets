@@ -226,6 +226,36 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         });
     }
 
+    on_current_theme_as_day_button_pressed() {
+        var old_theme_adjustable = this.theme_adjustable;
+        this.theme_adjustable = false;
+        var theme_gsettings = Gio.Settings.new("org.cinnamon.theme");
+        var theme_name = theme_gsettings.get_string("name");
+        this.theme_day = theme_name;
+        let _idto = setTimeout( () => {
+            clearTimeout(_idto);
+            this.theme_adjustable = old_theme_adjustable;
+        },
+        0); // 0: next tick.
+    }
+
+    on_current_theme_as_night_button_pressed() {
+        var old_theme_adjustable = this.theme_adjustable;
+        this.theme_adjustable = false;
+        var theme_gsettings = Gio.Settings.new("org.cinnamon.theme");
+        var theme_name = theme_gsettings.get_string("name");
+        this.theme_night = theme_name;
+        let _idto = setTimeout( () => {
+            clearTimeout(_idto);
+            this.theme_adjustable = old_theme_adjustable;
+        },
+        0); // 0: next tick.
+    }
+
+    open_system_settings_themes() {
+        Util.spawn_async(["cinnamon-settings", "themes", "-t", "1"]);
+    }
+
     detect_resume() {
         if (this.resume_detect_method == null) return;
         if (this.last_resume_date == undefined) {
@@ -419,11 +449,18 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                         ["resume_detect_method", null],
                         ["show_shortcuts_in_menu", null],
                         ["last_values_string_temp", null],
-                        ["last_values_string", null] ]) {
+                        ["last_values_string", null],
+                        ["theme_adjustable", null],
+                        ["theme_day", null],
+                        ["theme_night", null], ]) {
                 this.settings.bind(property_name, property_name, callback, null);
                 this.old_preset_list = this.preset_list;
                 this.old_preset_list_temp = this.preset_list_temp;
         }
+        if (this.theme_day.length === 0)
+            this.on_current_theme_as_day_button_pressed();
+        if (this.theme_night.length === 0)
+            this.on_current_theme_as_night_button_pressed();
         if (this.geolat === "91.0" || this.geolon === "181.0")
             this.on_geoip_button_clicked();
         this.sunrise_sunset();
@@ -905,6 +942,7 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         //~ this._init_menu_item_outputs();
         this._init_menu_item_presets();
         this._init_menu_item_configure_presets();
+        this._init_menu_item_configure_themes();
         this._init_menu_item_reload_applet();
         this._init_menu_item_toggle_applet();
     }
@@ -936,6 +974,16 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         }
         this.menu_item_configure_presets = this._applet_context_menu.addAction(_("Configure Presets"), () => {
             this.configureApplet(1);
+        });
+    }
+
+    _init_menu_item_configure_themes() {
+        if (this.menu_item_configure_themes) {
+            let children = this._applet_context_menu._getMenuItems();
+            children[this.menu_item_configure_themes_position].destroy();
+        }
+        this.menu_item_configure_themes = this._applet_context_menu.addAction(_("Configure Adjustable Themes"), () => {
+            this.configureApplet(2);
         });
     }
 
@@ -1532,6 +1580,24 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                 this._use_first_sunrise_preset();
             else
                 this._use_first_sunset_preset();
+        }
+        if (this.theme_adjustable) {
+            var theme_gsettings = Gio.Settings.new("org.cinnamon.theme");
+            var old_theme_name = theme_gsettings.get_string("name");
+            var theme_name = this[`theme_${period}`];
+            if (theme_name.length > 0) {
+                try {
+                    theme_gsettings.set_string("name", theme_name);
+                } catch(e) {
+                    theme_gsettings.set_string("name", old_theme_name);
+                } finally {
+                    let _idto = setTimeout( () => {
+                        clearTimeout(_idto);
+                        Main.loadTheme();
+                    },
+                    0); // 0: next tick.
+                }
+            }
         }
     }
 

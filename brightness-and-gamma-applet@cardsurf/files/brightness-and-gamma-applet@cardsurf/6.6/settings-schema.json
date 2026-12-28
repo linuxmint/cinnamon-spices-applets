@@ -1,7 +1,7 @@
 {
     "BGAlayout" : {
         "type": "layout",
-        "pages": ["page_general", "page_presets"],
+        "pages": ["page_general", "page_presets", "page_themes"],
         "page_general": {
             "type": "page",
             "title" : "General",
@@ -17,6 +17,11 @@
             "type": "page",
             "title" : "Presets",
             "sections" : ["section_presets"]
+        },
+        "page_themes": {
+            "type": "page",
+            "title" : "Themes",
+            "sections" : ["section_themes"]
         },
         "section_config": {
             "type": "section",
@@ -92,6 +97,21 @@
                 "preset_reload",
                 "smooth_duration-label",
                 "smooth_duration"
+            ]
+        },
+        "section_themes": {
+            "type": "section",
+            "title": "Your favorite Day / Night themes",
+            "keys": [
+                "theme_label",
+                "theme_adjustable",
+                "open_system_settings_themes_button",
+                "theme_day",
+                "current_theme_as_day_button",
+                "theme_night",
+                "current_theme_as_night_button",
+                "theme_adjustable",
+                "preset_reload"
             ]
         }
     },
@@ -471,6 +491,49 @@
         "type": "button",
         "description": "Change these values by using geolocation by ip",
         "callback": "on_geoip_button_clicked"
+    },
+
+    "theme_label": {
+        "type": "label",
+        "description": "You can choose a Day Theme and a Night Theme. Here's how:\n1. To give yourself some time, uncheck 'Make Theme Adjustable.'\n2. Click 'Open System Settings about Themes' to choose your day theme.\n3. Click 'Set the Current Theme as the Day Theme'\n4. In the 'Themes' window, choose your night theme.\n5. Click 'Set the Current Theme as the Night Theme'.\n6. Once you’ve made your selections, check 'Make Theme Adjustable.'\n7. Wait (less than a minute) or click on ‘Apply all changes’."
+    },
+
+    "theme_adjustable": {
+        "type": "switch",
+        "default": false,
+        "description": "Make Theme Adjustable (Day / Night)"
+    },
+
+    "theme_day": {
+        "type": "entry",
+        "default": "",
+        "description": "Day Theme",
+        "expand-width": true
+    },
+
+    "current_theme_as_day_button": {
+        "type": "button",
+        "description": "Set the Current Theme as the Day Theme",
+        "callback": "on_current_theme_as_day_button_pressed"
+    },
+
+    "theme_night": {
+        "type": "entry",
+        "default": "",
+        "description": "Night Theme",
+        "expand-width": true
+    },
+
+    "current_theme_as_night_button": {
+        "type": "button",
+        "description": "Set the Current Theme as the Night Theme",
+        "callback": "on_current_theme_as_night_button_pressed"
+    },
+
+    "open_system_settings_themes_button": {
+        "type": "button",
+        "description": "Open System Settings about Themes",
+        "callback": "open_system_settings_themes"
     },
 
     "last_values_string_temp" : {
