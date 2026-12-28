@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: miau-focus@zuzk1 0.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-24 12:00-0600\n"
+"PO-Revision-Date: 2026-12-24 12:00-0600\n"
+"Last-Translator: Zuzk1\n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Start"
+msgstr "Inicio"
+
+msgid "End"
+msgstr "Fin"
+
+msgid "Session finished"
+msgstr "Sesión terminada"
+
+#, c-format
+msgid "Focus blocks completed: %d"
+msgstr "Bloques de enfoque completados: %d"
+
+#, c-format
+msgid "Until %s"
+msgstr "Hasta las %s"
+
+msgid "Time to focus"
+msgstr "Hora de enfocarse"
+
+msgid "Time for a break"
+msgstr "Hora de descansar"
+
+msgid "Study schedule"
+msgstr "Horario de estudio"
+
+#, c-format
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Start session"
+msgstr "Iniciar"
+
+msgid "Now"
+msgstr "Ahora"
+
+msgid "Focus"
+msgstr "Enfoque"
+
+msgid "Break"
+msgstr "Descanso"
+
+#, c-format
+msgid "Starts at %s"
+msgstr "Empieza a las %s"
+
+msgid "Paused"
+msgstr "En pausa"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Termina a las %s"
+
+msgid "Resume"
+msgstr "Reanudar"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Reset"
+msgstr "Reiniciar"
+
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgid "Show the remaining time in the panel"
+msgstr "Mostrar el tiempo restante en el panel"
+
+msgid "Show the cat in the window"
+msgstr "Mostrar el gatito en la ventana"
+
+msgid "Animate the cat"
+msgstr "Animar el gatito"
+
+msgid "Accent color"
+msgstr "Color de acento"
+
+msgid "When a block ends"
+msgstr "Al terminar un bloque"
+
+msgid "Show a notification"
+msgstr "Mostrar una notificación"
+
+msgid "Play a sound"
+msgstr "Reproducir un sonido"
+
+msgid "Sound"
+msgstr "Sonido"
+
+msgid "What are you going to study?"
+msgstr "¿Qué vas a estudiar?"
+
+#, c-format
+msgid "Focusing on: %s"
+msgstr "Enfocado en: %s"
+
+msgid "A quiet study timer: choose when you start and when you finish, and it splits the time into focus and breaks"
+msgstr "Un temporizador de estudio tranquilo: elige a qué hora empiezas y a qué hora terminas, y reparte el tiempo en enfoque y descansos"
+
+msgid "Blue"
+msgstr "Azul"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Cocoa"
+msgstr "Cacao"
+
+msgid "Orange"
+msgstr "Naranja"
+
+msgid "Red"
+msgstr "Rojo"
+
+msgid "Eucalyptus"
+msgstr "Eucalipto"
+
+msgid "Purple"
+msgstr "Morado"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Navy blue"
+msgstr "Azul Marino"
+
+msgid "Mustard"
+msgstr "Mostaza"
+
+msgid "Vanilla"
+msgstr "Vainilla"
+
+msgid "Turquoise"
+msgstr "Turquesa"
+
+msgid "Aquamarine"
+msgstr "Aguamarina"
+
+msgid "Graphite"
+msgstr "Grafito"
+
+msgid "Sage"
+msgstr "Salvia"
+
+msgid "Coral"
+msgstr "Coral"
+
+msgid "Denim"
+msgstr "Denim"
+
+msgid "Lavender"
+msgstr "Lavanda"
+
+msgid "Petrol"
+msgstr "Petróleo"
+
+msgid "Eggplant"
+msgstr "Berenjena"
+
+msgid "Crimson"
+msgstr "Carmesí"
+
+msgid "Sand"
+msgstr "Arena"
+
+msgid "Violet"
+msgstr "Violeta"
+
+msgid "Midnight"
+msgstr "Medianoche"
+
+msgid "Neon"
+msgstr "Neón"
+
+msgid "Ultramarine"
+msgstr "Ultramar"
+
+msgid "Lime"
+msgstr "Lima"

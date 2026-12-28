@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: miau-focus@zuzk1 0.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-24 12:00-0600\n"
+"PO-Revision-Date: 2026-12-24 12:00-0600\n"
+"Last-Translator: Zuzk1\n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Start"
+msgstr "Begin"
+
+msgid "End"
+msgstr "Einde"
+
+msgid "Session finished"
+msgstr "Sessie afgerond"
+
+#, c-format
+msgid "Focus blocks completed: %d"
+msgstr "Voltooide focusblokken: %d"
+
+#, c-format
+msgid "Until %s"
+msgstr "Tot %s"
+
+msgid "Time to focus"
+msgstr "Tijd om te focussen"
+
+msgid "Time for a break"
+msgstr "Tijd voor een pauze"
+
+msgid "Study schedule"
+msgstr "Studietijd"
+
+#, c-format
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Start session"
+msgstr "Starten"
+
+msgid "Now"
+msgstr "Nu"
+
+msgid "Focus"
+msgstr "Focus"
+
+msgid "Break"
+msgstr "Pauze"
+
+#, c-format
+msgid "Starts at %s"
+msgstr "Begint om %s"
+
+msgid "Paused"
+msgstr "Gepauzeerd"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Eindigt om %s"
+
+msgid "Resume"
+msgstr "Hervatten"
+
+msgid "Pause"
+msgstr "Pauzeren"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Reset"
+msgstr "Opnieuw instellen"
+
+msgid "Appearance"
+msgstr "Uiterlijk"
+
+msgid "Show the remaining time in the panel"
+msgstr "Resterende tijd in het paneel tonen"
+
+msgid "Show the cat in the window"
+msgstr "De kat in het venster tonen"
+
+msgid "Animate the cat"
+msgstr "De kat laten bewegen"
+
+msgid "Accent color"
+msgstr "Accentkleur"
+
+msgid "When a block ends"
+msgstr "Als een blok eindigt"
+
+msgid "Show a notification"
+msgstr "Een melding tonen"
+
+msgid "Play a sound"
+msgstr "Een geluid afspelen"
+
+msgid "Sound"
+msgstr "Geluid"
+
+msgid "What are you going to study?"
+msgstr "Wat ga je studeren?"
+
+#, c-format
+msgid "Focusing on: %s"
+msgstr "Focus op: %s"
+
+msgid "A quiet study timer: choose when you start and when you finish, and it splits the time into focus and breaks"
+msgstr "Een rustige studietimer: kies wanneer je begint en wanneer je stopt, en hij verdeelt de tijd in focus en pauzes"
+
+msgid "Blue"
+msgstr "Blauw"
+
+msgid "Green"
+msgstr "Groen"
+
+msgid "Cocoa"
+msgstr "Cacao"
+
+msgid "Orange"
+msgstr "Oranje"
+
+msgid "Red"
+msgstr "Rood"
+
+msgid "Eucalyptus"
+msgstr "Eucalyptus"
+
+msgid "Purple"
+msgstr "Paars"
+
+msgid "Pink"
+msgstr "Roze"
+
+msgid "Navy blue"
+msgstr "Marineblauw"
+
+msgid "Mustard"
+msgstr "Mosterd"
+
+msgid "Vanilla"
+msgstr "Vanille"
+
+msgid "Turquoise"
+msgstr "Turquoise"
+
+msgid "Aquamarine"
+msgstr "Aquamarijn"
+
+msgid "Graphite"
+msgstr "Grafiet"
+
+msgid "Sage"
+msgstr "Salie"
+
+msgid "Coral"
+msgstr "Koraal"
+
+msgid "Denim"
+msgstr "Denim"
+
+msgid "Lavender"
+msgstr "Lavendel"
+
+msgid "Petrol"
+msgstr "Petrol"
+
+msgid "Eggplant"
+msgstr "Aubergine"
+
+msgid "Crimson"
+msgstr "Karmozijn"
+
+msgid "Sand"
+msgstr "Zand"
+
+msgid "Violet"
+msgstr "Violet"
+
+msgid "Midnight"
+msgstr "Middernacht"
+
+msgid "Neon"
+msgstr "Neon"
+
+msgid "Ultramarine"
+msgstr "Ultramarijn"
+
+msgid "Lime"
+msgstr "Limoen"

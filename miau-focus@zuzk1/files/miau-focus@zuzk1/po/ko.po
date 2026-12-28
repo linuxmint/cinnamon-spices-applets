@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: miau-focus@zuzk1 0.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-24 12:00-0600\n"
+"PO-Revision-Date: 2026-12-24 12:00-0600\n"
+"Last-Translator: Zuzk1\n"
+"Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Start"
+msgstr "시작"
+
+msgid "End"
+msgstr "종료"
+
+msgid "Session finished"
+msgstr "세션이 끝났습니다"
+
+#, c-format
+msgid "Focus blocks completed: %d"
+msgstr "완료한 집중 블록: %d"
+
+#, c-format
+msgid "Until %s"
+msgstr "%s까지"
+
+msgid "Time to focus"
+msgstr "집중할 시간입니다"
+
+msgid "Time for a break"
+msgstr "쉴 시간입니다"
+
+msgid "Study schedule"
+msgstr "공부 시간표"
+
+#, c-format
+msgid "%d min"
+msgstr "%d분"
+
+msgid "Start session"
+msgstr "시작하기"
+
+msgid "Now"
+msgstr "지금"
+
+msgid "Focus"
+msgstr "집중"
+
+msgid "Break"
+msgstr "휴식"
+
+#, c-format
+msgid "Starts at %s"
+msgstr "%s에 시작"
+
+msgid "Paused"
+msgstr "일시정지됨"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "%s에 종료"
+
+msgid "Resume"
+msgstr "계속"
+
+msgid "Pause"
+msgstr "일시정지"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Reset"
+msgstr "초기화"
+
+msgid "Appearance"
+msgstr "모양"
+
+msgid "Show the remaining time in the panel"
+msgstr "패널에 남은 시간 표시"
+
+msgid "Show the cat in the window"
+msgstr "창에 고양이 표시"
+
+msgid "Animate the cat"
+msgstr "고양이 움직이기"
+
+msgid "Accent color"
+msgstr "강조 색상"
+
+msgid "When a block ends"
+msgstr "블록이 끝날 때"
+
+msgid "Show a notification"
+msgstr "알림 표시"
+
+msgid "Play a sound"
+msgstr "소리 재생"
+
+msgid "Sound"
+msgstr "소리"
+
+msgid "What are you going to study?"
+msgstr "무엇을 공부할까요?"
+
+#, c-format
+msgid "Focusing on: %s"
+msgstr "집중 대상: %s"
+
+msgid "A quiet study timer: choose when you start and when you finish, and it splits the time into focus and breaks"
+msgstr "조용한 공부 타이머. 시작 시각과 종료 시각을 고르면 시간을 집중과 휴식으로 나눕니다"
+
+msgid "Blue"
+msgstr "블루"
+
+msgid "Green"
+msgstr "그린"
+
+msgid "Cocoa"
+msgstr "카카오"
+
+msgid "Orange"
+msgstr "오렌지"
+
+msgid "Red"
+msgstr "레드"
+
+msgid "Eucalyptus"
+msgstr "유칼립투스"
+
+msgid "Purple"
+msgstr "퍼플"
+
+msgid "Pink"
+msgstr "핑크"
+
+msgid "Navy blue"
+msgstr "네이비"
+
+msgid "Mustard"
+msgstr "머스터드"
+
+msgid "Vanilla"
+msgstr "바닐라"
+
+msgid "Turquoise"
+msgstr "터콰이즈"
+
+msgid "Aquamarine"
+msgstr "아쿠아마린"
+
+msgid "Graphite"
+msgstr "그라파이트"
+
+msgid "Sage"
+msgstr "세이지"
+
+msgid "Coral"
+msgstr "코랄"
+
+msgid "Denim"
+msgstr "데님"
+
+msgid "Lavender"
+msgstr "라벤더"
+
+msgid "Petrol"
+msgstr "페트롤"
+
+msgid "Eggplant"
+msgstr "가지"
+
+msgid "Crimson"
+msgstr "크림슨"
+
+msgid "Sand"
+msgstr "샌드"
+
+msgid "Violet"
+msgstr "바이올렛"
+
+msgid "Midnight"
+msgstr "미드나이트"
+
+msgid "Neon"
+msgstr "네온"
+
+msgid "Ultramarine"
+msgstr "울트라마린"
+
+msgid "Lime"
+msgstr "라임"

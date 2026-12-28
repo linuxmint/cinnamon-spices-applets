@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: miau-focus@zuzk1 0.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-24 12:00-0600\n"
+"PO-Revision-Date: 2026-12-24 12:00-0600\n"
+"Last-Translator: Zuzk1\n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "End"
+msgstr "終了"
+
+msgid "Session finished"
+msgstr "セッションが終わりました"
+
+#, c-format
+msgid "Focus blocks completed: %d"
+msgstr "完了した集中ブロック: %d"
+
+#, c-format
+msgid "Until %s"
+msgstr "%s まで"
+
+msgid "Time to focus"
+msgstr "集中の時間です"
+
+msgid "Time for a break"
+msgstr "休憩の時間です"
+
+msgid "Study schedule"
+msgstr "勉強の予定"
+
+#, c-format
+msgid "%d min"
+msgstr "%d 分"
+
+msgid "Start session"
+msgstr "始める"
+
+msgid "Now"
+msgstr "今すぐ"
+
+msgid "Focus"
+msgstr "集中"
+
+msgid "Break"
+msgstr "休憩"
+
+#, c-format
+msgid "Starts at %s"
+msgstr "%s に開始"
+
+msgid "Paused"
+msgstr "一時停止中"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "%s に終了"
+
+msgid "Resume"
+msgstr "再開"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Appearance"
+msgstr "外観"
+
+msgid "Show the remaining time in the panel"
+msgstr "残り時間をパネルに表示する"
+
+msgid "Show the cat in the window"
+msgstr "ウィンドウに猫を表示する"
+
+msgid "Animate the cat"
+msgstr "猫を動かす"
+
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+msgid "When a block ends"
+msgstr "ブロックが終わったとき"
+
+msgid "Show a notification"
+msgstr "通知を表示する"
+
+msgid "Play a sound"
+msgstr "音を鳴らす"
+
+msgid "Sound"
+msgstr "サウンド"
+
+msgid "What are you going to study?"
+msgstr "何を勉強しますか?"
+
+#, c-format
+msgid "Focusing on: %s"
+msgstr "集中する内容: %s"
+
+msgid "A quiet study timer: choose when you start and when you finish, and it splits the time into focus and breaks"
+msgstr "静かな勉強タイマー。開始と終了の時刻を選ぶと、時間を集中と休憩に分けます"
+
+msgid "Blue"
+msgstr "ブルー"
+
+msgid "Green"
+msgstr "グリーン"
+
+msgid "Cocoa"
+msgstr "カカオ"
+
+msgid "Orange"
+msgstr "オレンジ"
+
+msgid "Red"
+msgstr "レッド"
+
+msgid "Eucalyptus"
+msgstr "ユーカリ"
+
+msgid "Purple"
+msgstr "パープル"
+
+msgid "Pink"
+msgstr "ピンク"
+
+msgid "Navy blue"
+msgstr "ネイビー"
+
+msgid "Mustard"
+msgstr "マスタード"
+
+msgid "Vanilla"
+msgstr "バニラ"
+
+msgid "Turquoise"
+msgstr "ターコイズ"
+
+msgid "Aquamarine"
+msgstr "アクアマリン"
+
+msgid "Graphite"
+msgstr "グラファイト"
+
+msgid "Sage"
+msgstr "セージ"
+
+msgid "Coral"
+msgstr "コーラル"
+
+msgid "Denim"
+msgstr "デニム"
+
+msgid "Lavender"
+msgstr "ラベンダー"
+
+msgid "Petrol"
+msgstr "ペトロール"
+
+msgid "Eggplant"
+msgstr "ナス"
+
+msgid "Crimson"
+msgstr "クリムゾン"
+
+msgid "Sand"
+msgstr "サンド"
+
+msgid "Violet"
+msgstr "バイオレット"
+
+msgid "Midnight"
+msgstr "ミッドナイト"
+
+msgid "Neon"
+msgstr "ネオン"
+
+msgid "Ultramarine"
+msgstr "ウルトラマリン"
+
+msgid "Lime"
+msgstr "ライム"

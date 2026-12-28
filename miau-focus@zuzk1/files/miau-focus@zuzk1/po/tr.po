@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: miau-focus@zuzk1 0.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-24 12:00-0600\n"
+"PO-Revision-Date: 2026-12-24 12:00-0600\n"
+"Last-Translator: Zuzk1\n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Start"
+msgstr "Başlangıç"
+
+msgid "End"
+msgstr "Bitiş"
+
+msgid "Session finished"
+msgstr "Oturum bitti"
+
+#, c-format
+msgid "Focus blocks completed: %d"
+msgstr "Tamamlanan odak blokları: %d"
+
+#, c-format
+msgid "Until %s"
+msgstr "Bitiş: %s"
+
+msgid "Time to focus"
+msgstr "Odaklanma zamanı"
+
+msgid "Time for a break"
+msgstr "Mola zamanı"
+
+msgid "Study schedule"
+msgstr "Çalışma saati"
+
+#, c-format
+msgid "%d min"
+msgstr "%d dk"
+
+msgid "Start session"
+msgstr "Başlat"
+
+msgid "Now"
+msgstr "Şimdi"
+
+msgid "Focus"
+msgstr "Odak"
+
+msgid "Break"
+msgstr "Mola"
+
+#, c-format
+msgid "Starts at %s"
+msgstr "Başlangıç: %s"
+
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Bitiş: %s"
+
+msgid "Resume"
+msgstr "Sürdür"
+
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgid "Show the remaining time in the panel"
+msgstr "Kalan süreyi panelde göster"
+
+msgid "Show the cat in the window"
+msgstr "Kediyi pencerede göster"
+
+msgid "Animate the cat"
+msgstr "Kediyi hareketlendir"
+
+msgid "Accent color"
+msgstr "Vurgu rengi"
+
+msgid "When a block ends"
+msgstr "Bir blok bittiğinde"
+
+msgid "Show a notification"
+msgstr "Bildirim göster"
+
+msgid "Play a sound"
+msgstr "Ses çal"
+
+msgid "Sound"
+msgstr "Ses"
+
+msgid "What are you going to study?"
+msgstr "Ne çalışacaksın?"
+
+#, c-format
+msgid "Focusing on: %s"
+msgstr "Odak: %s"
+
+msgid "A quiet study timer: choose when you start and when you finish, and it splits the time into focus and breaks"
+msgstr "Sakin bir çalışma zamanlayıcısı: ne zaman başlayıp ne zaman bitireceğini seç, süreyi odak ve molalara bölsün"
+
+msgid "Blue"
+msgstr "Mavi"
+
+msgid "Green"
+msgstr "Yeşil"
+
+msgid "Cocoa"
+msgstr "Kakao"
+
+msgid "Orange"
+msgstr "Turuncu"
+
+msgid "Red"
+msgstr "Kırmızı"
+
+msgid "Eucalyptus"
+msgstr "Okaliptüs"
+
+msgid "Purple"
+msgstr "Mor"
+
+msgid "Pink"
+msgstr "Pembe"
+
+msgid "Navy blue"
+msgstr "Lacivert"
+
+msgid "Mustard"
+msgstr "Hardal"
+
+msgid "Vanilla"
+msgstr "Vanilya"
+
+msgid "Turquoise"
+msgstr "Turkuaz"
+
+msgid "Aquamarine"
+msgstr "Akuamarin"
+
+msgid "Graphite"
+msgstr "Grafit"
+
+msgid "Sage"
+msgstr "Adaçayı"
+
+msgid "Coral"
+msgstr "Mercan"
+
+msgid "Denim"
+msgstr "Denim"
+
+msgid "Lavender"
+msgstr "Lavanta"
+
+msgid "Petrol"
+msgstr "Petrol"
+
+msgid "Eggplant"
+msgstr "Patlıcan"
+
+msgid "Crimson"
+msgstr "Koyu kırmızı"
+
+msgid "Sand"
+msgstr "Kum"
+
+msgid "Violet"
+msgstr "Menekşe"
+
+msgid "Midnight"
+msgstr "Gece yarısı"
+
+msgid "Neon"
+msgstr "Neon"
+
+msgid "Ultramarine"
+msgstr "Ultramarin"
+
+msgid "Lime"
+msgstr "Misket limonu"

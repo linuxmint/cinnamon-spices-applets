@@ -1,0 +1,61 @@
+{
+    "apariencia": {
+        "type": "header",
+        "description": "Appearance"
+    },
+    "mostrar-tiempo": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the remaining time in the panel"
+    },
+    "mostrar-gato": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the cat in the window"
+    },
+    "animar-gato": {
+        "type": "switch",
+        "default": true,
+        "description": "Animate the cat",
+        "dependency": "mostrar-gato"
+    },
+    "color": {
+        "type": "custom",
+        "file": "selector_color.py",
+        "widget": "SelectorColor",
+        "default": "#2196F3",
+        "description": "Accent color"
+    },
+    "alertas": {
+        "type": "header",
+        "description": "When a block ends"
+    },
+    "avisos": {
+        "type": "switch",
+        "default": true,
+        "description": "Show a notification"
+    },
+    "sonido": {
+        "type": "switch",
+        "default": false,
+        "description": "Play a sound"
+    },
+    "archivo-sonido": {
+        "type": "soundfilechooser",
+        "default": "/usr/share/sounds/freedesktop/stereo/complete.oga",
+        "description": "Sound",
+        "dependency": "sonido"
+    },
+    "sesion": {
+        "type": "generic",
+        "default": {}
+    },
+    "duracion": {
+        "type": "generic",
+        "default": 120
+    },
+    "tarea": {
+        "type": "generic",
+        "default": ""
+    }
+}

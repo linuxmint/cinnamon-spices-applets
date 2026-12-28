@@ -1,0 +1,7 @@
+{
+    "uuid": "miau-focus@zuzk1",
+    "name": "Miau Focus",
+    "description": "A quiet study timer: choose when you start and when you finish, and it splits the time into focus and breaks",
+    "version": "0.0.1",
+    "max-instances": 1
+}
