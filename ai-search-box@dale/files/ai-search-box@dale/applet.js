@@ -913,8 +913,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _updateTooltip() {
         if (!this._ready && !this.set_applet_tooltip) return;
         try {
-            const model = this.model || "Ollama";
-            this.set_applet_tooltip(_("Ollama Helper (AI Search) · %s — click to open").format(model));
+            this.set_applet_tooltip(_("Ollama Helper (AI Search)"));
         } catch (e) {}
     }
 
