@@ -1,0 +1,820 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the AI Search Box package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AI Search Box 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 15:03-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:153
+msgid "second"
+msgstr ""
+
+#: applet.js:153
+msgid "seconds"
+msgstr ""
+
+#: applet.js:154
+msgid "minute"
+msgstr ""
+
+#: applet.js:154
+msgid "minutes"
+msgstr ""
+
+#: applet.js:155
+msgid "hour"
+msgstr ""
+
+#: applet.js:155
+msgid "hours"
+msgstr ""
+
+#: applet.js:156
+msgid "day"
+msgstr ""
+
+#: applet.js:156
+msgid "days"
+msgstr ""
+
+#: applet.js:168
+msgid "PM"
+msgstr ""
+
+#: applet.js:168
+msgid "AM"
+msgstr ""
+
+#: applet.js:526 applet.js:529 applet.js:533 applet.js:541 applet.js:564
+#: applet.js:566 applet.js:714 applet.js:1069 applet.js:1737 applet.js:2987
+#: applet.js:2989 applet.js:3663 applet.js:3666 applet.js:3673 applet.js:3689
+msgid "AI Search"
+msgstr ""
+
+#: applet.js:526
+msgid "Could not clear document cache."
+msgstr ""
+
+#: applet.js:529
+msgid "Document cache cleared."
+msgstr ""
+
+#: applet.js:533
+msgid "Document cache clear stopped."
+msgstr ""
+
+#: applet.js:541
+msgid "No conversation to export."
+msgstr ""
+
+#: applet.js:550
+msgid "AI Search conversation"
+msgstr ""
+
+#: applet.js:553
+msgid "You"
+msgstr ""
+
+#: applet.js:553
+msgid "Assistant"
+msgstr ""
+
+#: applet.js:564
+#, javascript-format
+msgid "Exported conversation: %s"
+msgstr ""
+
+#: applet.js:566
+#, javascript-format
+msgid "Could not export conversation: %s"
+msgstr ""
+
+#: applet.js:581
+msgid "No recent queries"
+msgstr ""
+
+#: applet.js:595
+msgid "Clear recent queries"
+msgstr ""
+
+#: applet.js:714
+msgid "Saved history, app usage, and timers cleared"
+msgstr ""
+
+#: applet.js:914
+#, javascript-format
+msgid "AI Search (%s) — click to open"
+msgstr ""
+
+#: applet.js:936
+msgid "Search apps, files, or ask anything…"
+msgstr ""
+
+#: applet.js:937
+msgid "Search apps, files, or ask anything"
+msgstr ""
+
+#: applet.js:1025
+msgid "Copy"
+msgstr ""
+
+#: applet.js:1025
+msgid "Copy answer"
+msgstr ""
+
+#: applet.js:1026
+msgid "Save note"
+msgstr ""
+
+#: applet.js:1026
+msgid "Save answer as a note"
+msgstr ""
+
+#: applet.js:1027
+msgid "Copy code"
+msgstr ""
+
+#: applet.js:1027
+msgid "Copy code blocks"
+msgstr ""
+
+#: applet.js:1028
+msgid "Copy sources"
+msgstr ""
+
+#: applet.js:1029
+msgid "Open all"
+msgstr ""
+
+#: applet.js:1029
+msgid "Open all sources"
+msgstr ""
+
+#: applet.js:1030
+msgid "Stop"
+msgstr ""
+
+#: applet.js:1030
+msgid "Stop answering"
+msgstr ""
+
+#: applet.js:1031 applet.js:1062
+msgid "New chat"
+msgstr ""
+
+#: applet.js:1031
+msgid "Start a new chat"
+msgstr ""
+
+#: applet.js:1048
+msgid "Explain more"
+msgstr ""
+
+#: applet.js:1048
+msgid "Explain the answer in more detail"
+msgstr ""
+
+#: applet.js:1049
+msgid "Shorter"
+msgstr ""
+
+#: applet.js:1049
+msgid "Give a shorter answer"
+msgstr ""
+
+#: applet.js:1050
+msgid "Search web"
+msgstr ""
+
+#: applet.js:1050
+msgid "Search the web for this query"
+msgstr ""
+
+#: applet.js:1054 applet.js:2972
+msgid "Sources"
+msgstr ""
+
+#: applet.js:1066
+msgid "Cancel all timers"
+msgstr ""
+
+#: applet.js:1069 applet.js:1758 applet.js:1771
+msgid "All timers and reminders cancelled"
+msgstr ""
+
+#: applet.js:1073
+msgid "Clear saved history and usage"
+msgstr ""
+
+#: applet.js:1077
+msgid "Recent queries"
+msgstr ""
+
+#: applet.js:1083
+msgid "Export conversation"
+msgstr ""
+
+#: applet.js:1087
+msgid "Model"
+msgstr ""
+
+#: applet.js:1171 applet.js:2844
+msgid "Stopped. Press Enter to try again."
+msgstr ""
+
+#: applet.js:1373
+msgid "Type a question after ?"
+msgstr ""
+
+#: applet.js:1374
+msgid "Type a search after !"
+msgstr ""
+
+#: applet.js:1375
+msgid "Type a question after @"
+msgstr ""
+
+#: applet.js:1376
+msgid "Type an app name after >"
+msgstr ""
+
+#: applet.js:1377
+msgid "Type a folder name after //"
+msgstr ""
+
+#: applet.js:1378
+msgid "Type a file name after /"
+msgstr ""
+
+#: applet.js:1389 applet.js:3287 applet.js:3435
+msgid "Offline mode is on — web search is disabled in settings"
+msgstr ""
+
+#: applet.js:1449
+msgid "Search apps and files — or ask your local AI"
+msgstr ""
+
+#: applet.js:1450
+msgid "?  Ask Ollama   @  Web + AI   :  Clipboard actions"
+msgstr ""
+
+#: applet.js:1451
+msgid "!  Web results   >  apps   /  files   //  folders"
+msgstr ""
+
+#: applet.js:1452
+msgid "Enter open · Shift+Enter Google · Esc close"
+msgstr ""
+
+#: applet.js:1453
+#, javascript-format
+msgid "Model: %s · history: %d messages"
+msgstr ""
+
+#: applet.js:1507
+msgid "Clipboard is empty"
+msgstr ""
+
+#: applet.js:1513
+msgid "Could not read the clipboard"
+msgstr ""
+
+#: applet.js:1557
+msgid "Summarize clipboard"
+msgstr ""
+
+#: applet.js:1558
+msgid "Short summary of copied text"
+msgstr ""
+
+#: applet.js:1559 applet.js:1569 applet.js:1579 applet.js:1591
+msgid "Clip"
+msgstr ""
+
+#: applet.js:1567
+msgid "Explain clipboard"
+msgstr ""
+
+#: applet.js:1568
+msgid "Explain copied text or code in plain language"
+msgstr ""
+
+#: applet.js:1577
+msgid "Fix grammar and wording"
+msgstr ""
+
+#: applet.js:1578
+msgid "Correct copied text and return the fixed version"
+msgstr ""
+
+#: applet.js:1589
+#, javascript-format
+msgid "Translate clipboard to %s"
+msgstr ""
+
+#: applet.js:1589
+msgid "Translate clipboard to…"
+msgstr ""
+
+#: applet.js:1590
+msgid "Translate copied text and return only the translation"
+msgstr ""
+
+#: applet.js:1590
+msgid "Type :translate <language>"
+msgstr ""
+
+#: applet.js:1603
+msgid "Clipboard actions"
+msgstr ""
+
+#: applet.js:1604
+msgid "Use :summarize, :explain, :fix, or :translate <language>"
+msgstr ""
+
+#: applet.js:1630 applet.js:1646 applet.js:1742 applet.js:1784
+msgid "Reminder"
+msgstr ""
+
+#: applet.js:1630 applet.js:1646 applet.js:1690 applet.js:1691 applet.js:1755
+#: applet.js:1768 applet.js:1784
+msgid "Timer"
+msgstr ""
+
+#: applet.js:1632
+#, javascript-format
+msgid "Reminder: %s elapsed."
+msgstr ""
+
+#: applet.js:1633
+#, javascript-format
+msgid "Timer finished: %s"
+msgstr ""
+
+#: applet.js:1647
+#, javascript-format
+msgid "%s set: %s · %d active"
+msgstr ""
+
+#: applet.js:1708
+#, javascript-format
+msgid "Missed while Cinnamon was reloaded: %s"
+msgstr ""
+
+#: applet.js:1726
+msgid "No active timers or reminders"
+msgstr ""
+
+#: applet.js:1727
+msgid "Try: set a timer for 10 minutes"
+msgstr ""
+
+#: applet.js:1736
+msgid "No active timers"
+msgstr ""
+
+#: applet.js:1737
+#, javascript-format
+msgid "Timer cancelled: %s"
+msgstr ""
+
+#: applet.js:1742
+#, javascript-format
+msgid "Reminder: %s"
+msgstr ""
+
+#: applet.js:1742
+#, javascript-format
+msgid "Timer: %s"
+msgstr ""
+
+#: applet.js:1743
+#, javascript-format
+msgid "%s · ends in %s"
+msgstr ""
+
+#: applet.js:1743
+#, javascript-format
+msgid "ends in %s"
+msgstr ""
+
+#: applet.js:1745
+msgid "Cancel"
+msgstr ""
+
+#: applet.js:1753 applet.js:1766
+msgid "Cancel all timers and reminders"
+msgstr ""
+
+#: applet.js:1754 applet.js:1767
+#, javascript-format
+msgid "%d active"
+msgstr ""
+
+#: applet.js:1777
+#, javascript-format
+msgid "Remind you to %s in %s"
+msgstr ""
+
+#: applet.js:1777
+#, javascript-format
+msgid "Reminder in %s"
+msgstr ""
+
+#: applet.js:1778
+#, javascript-format
+msgid "Notify after %s"
+msgstr ""
+
+#: applet.js:1782
+#, javascript-format
+msgid "Set reminder: %s"
+msgstr ""
+
+#: applet.js:1782
+#, javascript-format
+msgid "Set timer: %s"
+msgstr ""
+
+#: applet.js:1810
+msgid " · can search files & apps"
+msgstr ""
+
+#: applet.js:1814
+#, javascript-format
+msgid "Ask Ollama: “%s”"
+msgstr ""
+
+#: applet.js:1815
+#, javascript-format
+msgid "Model: %s%s"
+msgstr ""
+
+#: applet.js:1816
+msgid "AI"
+msgstr ""
+
+#: applet.js:1825
+#, javascript-format
+msgid "Search the web + AI summary: “%s”"
+msgstr ""
+
+#: applet.js:1826
+#, javascript-format
+msgid "Web results · top %d pages · %s"
+msgstr ""
+
+#: applet.js:1827
+msgid "Web+AI"
+msgstr ""
+
+#: applet.js:1836
+#, javascript-format
+msgid "Search DuckDuckGo for “%s”"
+msgstr ""
+
+#: applet.js:1837
+msgid "Press Enter, or wait a moment…"
+msgstr ""
+
+#: applet.js:1838 applet.js:1849 applet.js:3339 applet.js:3362 applet.js:3376
+#: applet.js:3415
+msgid "Web"
+msgstr ""
+
+#: applet.js:1847 applet.js:3374 applet.js:3413
+#, javascript-format
+msgid "Search Google in browser for “%s”"
+msgstr ""
+
+#: applet.js:1978
+msgid "Result"
+msgstr ""
+
+#: applet.js:2016
+msgid "Row action"
+msgstr ""
+
+#: applet.js:2208
+msgid "No matching apps"
+msgstr ""
+
+#: applet.js:2209
+msgid "Still loading the app list…"
+msgstr ""
+
+#: applet.js:2209
+msgid "Try a different name or prefix"
+msgstr ""
+
+#: applet.js:2227
+msgid "App"
+msgstr ""
+
+#: applet.js:2239
+msgid "Copy path"
+msgstr ""
+
+#: applet.js:2246
+msgid "Copy folder"
+msgstr ""
+
+#: applet.js:2251
+msgid "Parent"
+msgstr ""
+
+#: applet.js:2251 applet.js:2270
+msgid "Folder"
+msgstr ""
+
+#: applet.js:2270
+msgid "System folder"
+msgstr ""
+
+#: applet.js:2270
+msgid "System"
+msgstr ""
+
+#: applet.js:2270
+msgid "File"
+msgstr ""
+
+#: applet.js:2280
+#, javascript-format
+msgid "page %d"
+msgstr ""
+
+#: applet.js:2286
+#, javascript-format
+msgid "In %s"
+msgstr ""
+
+#: applet.js:2286
+msgid "In file"
+msgstr ""
+
+#: applet.js:2409
+msgid "Press Enter to copy · "
+msgstr ""
+
+#: applet.js:2410
+msgid "Calc"
+msgstr ""
+
+#: applet.js:2425
+msgid "Open in default browser"
+msgstr ""
+
+#: applet.js:2426
+msgid "URL"
+msgstr ""
+
+#: applet.js:2448
+msgid "Searching files…"
+msgstr ""
+
+#: applet.js:2464
+msgid "Searching inside documents…"
+msgstr ""
+
+#: applet.js:2464
+msgid "Searching inside files…"
+msgstr ""
+
+#: applet.js:2465
+msgid "Name results are ready; content results will appear here"
+msgstr ""
+
+#: applet.js:2477
+msgid "No matching files"
+msgstr ""
+
+#: applet.js:2478
+msgid "Name and content searches found nothing"
+msgstr ""
+
+#: applet.js:2478
+msgid "Try a different name"
+msgstr ""
+
+#: applet.js:2487
+msgid "Local search problem"
+msgstr ""
+
+#: applet.js:2497
+msgid "Document search"
+msgstr ""
+
+#: applet.js:2809
+msgid "The model returned an empty answer."
+msgstr ""
+
+#: applet.js:2826
+msgid "Something went wrong."
+msgstr ""
+
+#: applet.js:2841
+msgid "Web search cancelled."
+msgstr ""
+
+#: applet.js:2872
+msgid "Copied to clipboard"
+msgstr ""
+
+#: applet.js:2970
+msgid "AI Search note"
+msgstr ""
+
+#: applet.js:2987
+#, javascript-format
+msgid "Saved note: %s"
+msgstr ""
+
+#: applet.js:2989
+#, javascript-format
+msgid "Could not save note: %s"
+msgstr ""
+
+#: applet.js:3023 applet.js:3047
+#, javascript-format
+msgid "Open %s"
+msgstr ""
+
+#: applet.js:3023
+msgid "app"
+msgstr ""
+
+#: applet.js:3023 applet.js:3047
+msgid "item"
+msgstr ""
+
+#: applet.js:3057
+msgid "Open"
+msgstr ""
+
+#: applet.js:3147
+msgid "Open "
+msgstr ""
+
+#: applet.js:3164
+msgid "["
+msgstr ""
+
+#: applet.js:3190
+#, javascript-format
+msgid "Open source: %s"
+msgstr ""
+
+#: applet.js:3231
+#, javascript-format
+msgid "Thinking with %s…"
+msgstr ""
+
+#: applet.js:3270
+msgid "Ollama request failed."
+msgstr ""
+
+#: applet.js:3273 applet.js:3474
+msgid "The helper process stopped unexpectedly. Check Cinnamon's logs for details."
+msgstr ""
+
+#: applet.js:3293 applet.js:3442
+msgid "Searching DuckDuckGo…"
+msgstr ""
+
+#: applet.js:3316
+msgid "Web search failed."
+msgstr ""
+
+#: applet.js:3319
+msgid "Web search helper stopped unexpectedly."
+msgstr ""
+
+#: applet.js:3339
+msgid "Bing"
+msgstr ""
+
+#: applet.js:3339
+msgid "SearXNG"
+msgstr ""
+
+#: applet.js:3351
+msgid "No web results found"
+msgstr ""
+
+#: applet.js:3352
+msgid "Try different words"
+msgstr ""
+
+#: applet.js:3360
+msgid "All web results"
+msgstr ""
+
+#: applet.js:3361
+msgid "Press Enter to open top results, or copy all links"
+msgstr ""
+
+#: applet.js:3365
+msgid "Copy links"
+msgstr ""
+
+#: applet.js:3404
+msgid "Web search failed"
+msgstr ""
+
+#: applet.js:3405
+msgid "DuckDuckGo may be rate-limiting requests."
+msgstr ""
+
+#: applet.js:3442
+msgid "Reading page…"
+msgstr ""
+
+#: applet.js:3471
+msgid "Web + AI summary failed."
+msgstr ""
+
+#: applet.js:3621 applet.js:3718
+msgid "Ollama unavailable"
+msgstr ""
+
+#: applet.js:3632
+msgid "Could not list Ollama models"
+msgstr ""
+
+#: applet.js:3647
+#, javascript-format
+msgid "loaded, %s"
+msgstr ""
+
+#: applet.js:3647
+msgid "loaded"
+msgstr ""
+
+#: applet.js:3663
+msgid "Could not warm up the model."
+msgstr ""
+
+#: applet.js:3666
+#, javascript-format
+msgid "Model ready: %s"
+msgstr ""
+
+#: applet.js:3673
+msgid "Model warm-up stopped."
+msgstr ""
+
+#: applet.js:3702
+#, javascript-format
+msgid "Could not download %s"
+msgstr ""
+
+#: applet.js:3704
+#, javascript-format
+msgid "Downloaded model: %s"
+msgstr ""
+
+#: applet.js:3708
+msgid "Model download stopped."
+msgstr ""
+
+#: applet.js:3718
+msgid "Loading…"
+msgstr ""
+
+#: applet.js:3718
+msgid "No models found"
+msgstr ""
+
+#: applet.js:3720 applet.js:3748
+msgid "Refresh models"
+msgstr ""
+
+#: applet.js:3736
+#, javascript-format
+msgid "Warm up %s"
+msgstr ""
+
+#: applet.js:3736
+msgid "model"
+msgstr ""
+
+#: applet.js:3741
+msgid "Downloading llama3.2:1b…"
+msgstr ""
+
+#: applet.js:3741
+msgid "Download smaller model (llama3.2:1b)"
+msgstr ""
