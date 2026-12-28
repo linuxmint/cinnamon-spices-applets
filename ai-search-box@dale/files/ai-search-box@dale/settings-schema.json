@@ -48,7 +48,8 @@
                 "model",
                 "temperature",
                 "context-size",
-                "enable-tools"
+                "enable-tools",
+                "weather-location"
             ]
         },
         "section-prompt": {
@@ -152,12 +153,18 @@
     "enable-tools": {
         "type": "switch",
         "default": true,
-        "description": "Let the model search files and apps",
-        "tooltip": "Read-only tools: search file names, search file contents, read text files, and list apps. The model can never open, edit, or delete anything."
+        "description": "Let the model use read-only tools",
+        "tooltip": "Read-only tools: search file names, search file contents, read text files, list apps, check the current time, and look up weather. The model can never open, edit, or delete anything."
+    },
+    "weather-location": {
+        "type": "entry",
+        "default": "",
+        "description": "Weather location",
+        "tooltip": "City or place for weather questions (for example, London or Lansing, Michigan). Leave empty to detect your approximate location automatically."
     },
     "system-prompt": {
         "type": "textview",
-        "default": "You are a helpful, concise desktop assistant built into the user's Cinnamon panel. Answer in the user's language. When the question concerns the user's computer, files, folders, installed apps, or local documents, use the provided read-only tools to find facts instead of guessing. Only call the tools listed above; never invent a tool name (such as eval) and never output JSON function calls as your answer. If no tool is needed (for example, for arithmetic or general knowledge), answer directly without calling a tool. Tools never modify or open anything. Do not claim you searched unless you actually used a tool. Be brief unless detail is needed.",
+        "default": "You are a helpful, concise desktop assistant built into the user's Cinnamon panel. Answer in the user's language. When the question concerns the user's computer, files, folders, installed apps, local documents, the current date or time, or current weather, use the provided read-only tools to find facts instead of guessing. Only call the tools listed above; never invent a tool name (such as eval) and never output JSON function calls as your answer. If no tool is needed (for example, for arithmetic or general knowledge), answer directly without calling a tool. Tools never modify or open anything. Do not claim you searched unless you actually used a tool. Be brief unless detail is needed.",
         "description": "System prompt",
         "tooltip": "Instructions sent to Ollama with every question",
         "height": 140

@@ -163,6 +163,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         bind("temperature", "temperature", null);
         bind("context-size", "context_size", null);
         bind("enable-tools", "enable_tools", null);
+        bind("weather-location", "weather_location", null);
         bind("system-prompt", "system_prompt", null);
         bind("search-roots", "search_roots", null);
         bind("excluded-dirs", "excluded_dirs", null);
@@ -223,10 +224,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 .replace(/border\s*:[^;]*;?/g, "")
                 .replace(/margin-bottom\s*:[^;]*;?/g, "");
             this.menu.actor.style = style +
-                " background-color: rgba(" + r + "," + g + "," + b + ",0.84);" +
+                " background-color: rgba(" + r + "," + g + "," + b + ",0.68);" +
                 " border-radius: 18px;" +
                 " border: 1px solid rgba(128,128,128,0.28);" +
-                " margin-bottom: 8px;";
+                " margin-bottom: 18px;";
         } catch (e) {}
     }
 
@@ -1779,6 +1780,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             context_size: this.context_size,
             system_prompt: this.system_prompt,
             enable_tools: !!this.enable_tools,
+            weather_location: this.weather_location || "",
             ollama_url: this.ollama_url,
             roots: this._settingsRoots(),
             excludes: this._settingsExcludes(),

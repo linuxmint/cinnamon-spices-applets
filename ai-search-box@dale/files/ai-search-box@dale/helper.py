@@ -33,8 +33,8 @@ DEFAULT_EXCLUDES = [
 DEFAULT_SYSTEM_PROMPT = (
     "You are a helpful, concise desktop assistant built into the user's Cinnamon panel. "
     "Answer in the user's language. When the question concerns the user's computer, files, "
-    "folders, installed apps, local documents, or the current date or time, use the provided "
-    "read-only tools to find facts instead of guessing. Only call the tools listed above; never invent a tool name "
+    "folders, installed apps, local documents, the current date or time, or current weather, "
+    "use the provided read-only tools to find facts instead of guessing. Only call the tools listed above; never invent a tool name "
     "(such as eval) and never output JSON function calls as your answer. If no tool is "
     "needed (for example, for arithmetic or general knowledge), answer directly without "
     "calling a tool. Tools never modify or open anything. Do not claim you searched unless "
@@ -661,6 +661,146 @@ def handle_local(payload):
 # Ollama
 # ---------------------------------------------------------------------------
 
+WMO_WEATHER_CODES = {
+    0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+    45: "Fog", 48: "Depositing rime fog",
+    51: "Light drizzle", 53: "Moderate drizzle", 55: "Dense drizzle",
+    56: "Light freezing drizzle", 57: "Dense freezing drizzle",
+    61: "Slight rain", 63: "Moderate rain", 65: "Heavy rain",
+    66: "Light freezing rain", 67: "Heavy freezing rain",
+    71: "Slight snow", 73: "Moderate snow", 75: "Heavy snow", 77: "Snow grains",
+    80: "Slight rain showers", 81: "Moderate rain showers", 82: "Violent rain showers",
+    85: "Slight snow showers", 86: "Heavy snow showers",
+    95: "Thunderstorm", 96: "Thunderstorm with slight hail", 99: "Thunderstorm with heavy hail",
+}
+
+
+def weather_description(code):
+    try:
+        return WMO_WEATHER_CODES.get(int(code), "Unknown conditions")
+    except Exception:
+        return "Unknown conditions"
+
+
+def weather_temp(celsius):
+    try:
+        c = float(celsius)
+    except Exception:
+        return "unknown"
+    return "%.1f °C (%.1f °F)" % (c, c * 9.0 / 5.0 + 32.0)
+
+
+def weather_geocode(requests, location):
+    resp = requests.get(
+        "https://geocoding-api.open-meteo.com/v1/search",
+        params={"name": location, "count": 1, "language": "en", "format": "json"},
+        headers={"User-Agent": UA},
+        timeout=8,
+    )
+    if resp.status_code != 200:
+        raise HelperError("Weather location search failed (HTTP %s)." % resp.status_code)
+    results = resp.json().get("results") or []
+    if not results:
+        raise HelperError("Could not find a location named '%s'." % location)
+    place = results[0]
+    label = ", ".join(part for part in [place.get("name"), place.get("admin1"), place.get("country")] if part)
+    return place.get("latitude"), place.get("longitude"), label or location
+
+
+def weather_detect_location(requests):
+    endpoints = [
+        ("https://ipwho.is/", "success"),
+        ("https://ipapi.co/json/", None),
+    ]
+    last_error = None
+    for url, success_key in endpoints:
+        try:
+            resp = requests.get(url, headers={"User-Agent": UA}, timeout=7)
+            if resp.status_code != 200:
+                last_error = HelperError("HTTP %s" % resp.status_code)
+                continue
+            data = resp.json()
+            if success_key and not data.get(success_key):
+                last_error = HelperError(str(data.get("message") or "location lookup failed"))
+                continue
+            lat = data.get("latitude")
+            lon = data.get("longitude")
+            if lat is None or lon is None:
+                last_error = HelperError("location lookup returned no coordinates")
+                continue
+            label = ", ".join(part for part in [data.get("city"), data.get("region"), data.get("country")] if part)
+            return lat, lon, label or "your location"
+        except Exception as exc:
+            last_error = exc
+    raise HelperError(
+        "Could not detect your location automatically (%s). Set Weather location in the applet settings."
+        % last_error
+    )
+
+
+def weather_report(requests, location, configured_location=""):
+    location = (location or configured_location or "").strip()
+    if location:
+        lat, lon, label = weather_geocode(requests, location)
+    else:
+        lat, lon, label = weather_detect_location(requests)
+    params = {
+        "latitude": lat,
+        "longitude": lon,
+        "current": (
+            "temperature_2m,relative_humidity_2m,apparent_temperature,"
+            "precipitation,weather_code,cloud_cover,wind_speed_10m"
+        ),
+        "daily": (
+            "temperature_2m_max,temperature_2m_min,"
+            "precipitation_probability_max,weather_code"
+        ),
+        "timezone": "auto",
+        "forecast_days": 3,
+        "temperature_unit": "celsius",
+        "wind_speed_unit": "kmh",
+    }
+    resp = requests.get(
+        "https://api.open-meteo.com/v1/forecast",
+        params=params,
+        headers={"User-Agent": UA},
+        timeout=10,
+    )
+    if resp.status_code != 200:
+        raise HelperError("Weather service returned HTTP %s." % resp.status_code)
+    data = resp.json()
+    current = data.get("current") or {}
+    lines = [
+        "Weather for %s (observation time %s):" % (label, current.get("time") or "unknown"),
+        "- Conditions: %s" % weather_description(current.get("weather_code")),
+        "- Temperature: %s; feels like %s" % (
+            weather_temp(current.get("temperature_2m")),
+            weather_temp(current.get("apparent_temperature")),
+        ),
+        "- Humidity: %s%%; cloud cover: %s%%; precipitation: %s mm" % (
+            current.get("relative_humidity_2m", "unknown"),
+            current.get("cloud_cover", "unknown"),
+            current.get("precipitation", "unknown"),
+        ),
+        "- Wind: %s km/h" % current.get("wind_speed_10m", "unknown"),
+    ]
+    daily = data.get("daily") or {}
+    dates = daily.get("time") or []
+    for i, day in enumerate(dates[:3]):
+        try:
+            high = weather_temp((daily.get("temperature_2m_max") or [])[i])
+            low = weather_temp((daily.get("temperature_2m_min") or [])[i])
+            precip = (daily.get("precipitation_probability_max") or [])[i]
+            code = (daily.get("weather_code") or [])[i]
+            lines.append(
+                "- %s: %s, high %s, low %s, precipitation chance %s%%"
+                % (day, weather_description(code), high, low, precip)
+            )
+        except Exception:
+            continue
+    return "\n".join(lines)
+
+
 TOOLS = [
     {
         "type": "function",
@@ -744,6 +884,26 @@ TOOLS = [
             "parameters": {
                 "type": "object",
                 "properties": {},
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_weather",
+            "description": (
+                "Get the current weather and short forecast for the user's location or a "
+                "named city. Use this whenever the user asks about the weather, temperature, "
+                "rain, or forecast."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "Optional city or place name. Omit to use the configured location or detect it automatically.",
+                    }
+                },
             },
         },
     },
@@ -999,6 +1159,20 @@ def tool_execute(name, args, payload, apps_cache):
             "Current local date and time: %s, %s. Timezone: %s (UTC%s)."
             % (now.strftime("%A, %B %d, %Y"), now.strftime("%I:%M:%S %p").lstrip("0"), tz, offset)
         )
+    if name == "get_weather":
+        requests = requests_module()
+        try:
+            return weather_report(
+                requests,
+                str(args.get("location") or "").strip(),
+                str(payload.get("weather_location") or "").strip(),
+            )
+        except Exception as exc:
+            if isinstance(exc, HelperError):
+                raise
+            if exc.__class__.__name__ in ("ConnectionError", "Timeout", "RequestException"):
+                raise HelperError("Weather lookup failed: %s" % exc)
+            raise HelperError("Weather lookup failed: %s" % exc)
     return "Unknown tool: %s" % name
 
 
@@ -1011,6 +1185,12 @@ def handle_ask(payload):
     system_prompt = payload.get("system_prompt")
     if not isinstance(system_prompt, str) or not system_prompt.strip():
         system_prompt = DEFAULT_SYSTEM_PROMPT
+    if payload.get("enable_tools", True) and "get_weather" not in system_prompt:
+        system_prompt = (
+            system_prompt.rstrip()
+            + " Read-only tools are available for current date/time (get_current_time) and "
+            + "current weather or forecasts (get_weather); use them when relevant."
+        )
     messages.append({"role": "system", "content": system_prompt})
     history = payload.get("history") or []
     if isinstance(history, list):
@@ -1037,6 +1217,7 @@ def handle_ask(payload):
         "list_apps": "Checking installed apps…",
         "read_text_file": "Reading a file…",
         "get_current_time": "Checking the clock…",
+        "get_weather": "Checking the weather…",
     }
 
     def on_delta(text):
