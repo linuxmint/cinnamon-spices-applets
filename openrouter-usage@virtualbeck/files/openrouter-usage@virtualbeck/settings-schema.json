@@ -1,0 +1,48 @@
+{
+    "head": {
+        "type": "header",
+        "description": "OpenRouter Usage"
+    },
+    "refresh-interval": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 1440,
+        "step": 1,
+        "units": "minutes",
+        "description": "Refresh interval",
+        "tooltip": "How often to query the OpenRouter API"
+    },
+    "decimals": {
+        "type": "spinbutton",
+        "default": 2,
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "units": "digits",
+        "description": "Decimal places",
+        "tooltip": "Number of decimal places shown for USD amounts"
+    },
+    "label-format": {
+        "type": "combobox",
+        "default": "today, remaining",
+        "description": "Panel label",
+        "options": {
+            "$today spent, $remaining left": "today, remaining",
+            "Today: $today": "today",
+            "Remaining: $remaining": "remaining"
+        }
+    },
+    "show-icon": {
+        "type": "switch",
+        "default": false,
+        "description": "Show icon in the panel",
+        "tooltip": "Show a small wallet icon next to the amounts"
+    },
+    "key-path": {
+        "type": "entry",
+        "default": "~/.config/openrouter/key",
+        "description": "API key file",
+        "tooltip": "File containing your OpenRouter API key (only your user can read it)"
+    }
+}

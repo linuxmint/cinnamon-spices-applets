@@ -1,0 +1,11 @@
+{
+    "uuid": "openrouter-usage@virtualbeck",
+    "name": "OpenRouter Usage",
+    "description": "Shows today's OpenRouter spend and the remaining credit in USD",
+    "author": "virtualbeck",
+    "max-instances": 1,
+    "version": "1.0.0",
+    "cinnamon-version": [
+        "6.0"
+    ]
+}
