@@ -11,18 +11,21 @@ Ollama models, and searches the web with optional AI page summaries.
 - Optional prefixes for focused searches, including `//` for folders only.
 - File-search filters: `ext:pdf`, `in:Documents`, `modified:7d`, and
   `type:folder`/`file`/`image`/`document`.
-- Search inside PDF, DOCX, ODT, RTF, PPTX, and XLSX documents using local
-  extraction tools.
+- Search inside PDF, DOCX, ODT, RTF, PPTX, XLSX, EPUB, and legacy DOC/XLS/PPT
+  documents using local extraction tools, with extracted text cached under the
+  user cache directory.
 - Clipboard actions for summarizing, explaining, fixing grammar, and translating
   copied text.
-- Answer actions: copy answer, **Save note**, **Copy code**, **Copy sources**,
-  and **Open all** sources.
+- Answer actions: copy answer, **Save note**, **Copy code**, **Search web**,
+  **Copy sources**, and **Open all** sources.
+- Web result lists include an **All web results** row for opening the top links
+  or copying all result links.
 - Conversation history and app-usage ranking are saved locally across Cinnamon
   reloads and can be cleared with **New chat**.
 - App search ranks frequently/recently launched apps higher and tolerates small
   typos.
-- Timers and reminders with Cinnamon notifications, e.g. “set a timer for 10
-  minutes” or “remind me in 20 minutes to check the oven”.
+- Timers and reminders with Cinnamon notifications, relative or clock times,
+  a timer list with per-timer cancellation, and persistence across reloads.
 - Model menu shows model sizes and loaded/CPU/GPU status, with **Warm up model**
   and an explicit option to download `llama3.2:1b`.
 - Calculator, unit/timezone conversions, date math, and direct URL handling.
@@ -55,8 +58,10 @@ Open the popup from the panel icon or the global shortcut `Ctrl+Alt+Space`
 | `:summarize`, `:explain`, `:fix`, `:translate Spanish` | Clipboard actions |
 | `report ext:pdf modified:7d` | Combine text with file filters (`ext:`, `in:`, `modified:`, `type:`) |
 | `invoice ext:pdf` | Search inside PDF/DOCX/ODT/RTF/PPTX/XLSX documents |
-| `set a timer for 10 minutes` | Set a local timer; `cancel timers` clears active ones |
+| `set a timer for 10 minutes` | Set a local timer; `timers` lists active timers; `cancel timers` clears active ones |
 | `remind me in 20 minutes to check the oven` | Set a reminder with a Cinnamon notification |
+| `remind me at 3pm to call Alex` / `timer until 6:30pm` | Clock-time timers and reminders |
+| `@https://example.com/file.pdf` | Read and summarize a PDF URL directly |
 | `2+2`, `sqrt(16)`, `50%` | Calculator (first row; Enter copies the result) |
 | `10 km in miles`, `72 F to C`, `3pm EST in PST` | Unit and timezone conversions |
 | `days between Dec 28 and Jan 15`, `25% of 84` | Date math and percentages |
@@ -201,8 +206,9 @@ Right-click the panel icon → **Configure**. Main options:
   names/paths with an **Add a folder to exclude** picker and reset button,
   content search toggle, max results, reset after action.
 - **System prompt**: editor plus **Reset system prompt** button.
-- **Web**: browser search URL (default `https://www.google.com/search?q=`), max
-  web results, pages to read for `@`.
+- **Web**: **Offline mode** (disables `!`/`@` built-in web search and external
+  weather lookups), optional **SearXNG URL**, browser search URL (default
+  `https://www.google.com/search?q=`), max web results, pages to read for `@`.
 - **Appearance**: **Match system theme** (default on) uses the Cinnamon theme
   foreground and neutral modern surfaces; turn it off to set custom search-box
   background and text colors. Also includes popup width, max results height,
@@ -234,10 +240,12 @@ Recently opened files (from `recently-used.xbel`) and recently/frequently
 launched apps receive a ranking boost. Folder and recent-document matches are
 preferred when scores tie.
 
-Conversation history and app-usage counts are stored under
+Conversation history, active timers, and app-usage counts are stored under
 `~/.local/state/ai-search-box@dale/state.json` (or the XDG state directory).
 **New chat** clears the saved conversation. Answer notes are saved only when
-you click **Save note**, into your Documents folder.
+you click **Save note**, into your Documents folder. Active timers are restored
+after reload, and timers that elapsed while Cinnamon was reloading produce a
+missed-timer notification.
 
 Relevant diagnostic and wallpaper answers emit explicit clickable Open buttons
 for system folders and tools such as System Monitor, Disks, and Update Manager.
@@ -262,14 +270,32 @@ extensions like `ext:txt,md`), `in:folder` (path substring), `modified:7d`
 audio|video`.
 
 Document text search runs when a document filter is used, such as
-`invoice ext:pdf`, `contract ext:docx`, or `budget type:document`. PDF text uses
-`pdftotext` when available; scanned/image-only PDFs require OCR and are not
-indexed. DOCX, ODT, PPTX, and XLSX files are read directly with Python’s
-standard library, and RTF uses a lightweight local text extractor. Document
-search remains limited to configured folders and the short search time budget.
+`invoice ext:pdf`, `contract ext:docx`, `book ext:epub`, or
+`budget type:document`. PDF text uses `pdftotext` when available;
+scanned/image-only PDFs require OCR and are not indexed. DOCX, ODT, PPTX, XLSX,
+and EPUB files are read directly with Python’s standard library; RTF uses a
+lightweight local extractor; legacy DOC/XLS/PPT formats use `antiword`/`catdoc`/
+`catppt`/`xls2csv` when installed. A missing `pdftotext` produces a visible
+notice when PDF searching is requested. Extracted document text is cached under
+`~/.cache/ai-search-box@dale/documents` and invalidated when the file changes.
+Document search remains limited to configured folders and the short search time
+budget.
 
 Image and wallpaper results use the image file as their row icon where
 Cinnamon can load a thumbnail.
+
+When a **SearXNG URL** is configured, `!` and `@` query its JSON search API
+first and fall back to DuckDuckGo/Bing if it is unavailable. **Offline mode**
+disables `!`, `@`, and external weather lookups; local `?` Ollama answers, local
+file searches, system diagnostics, and timers still work. **Clear saved history
+and usage** is available in settings and the right-click menu.
+
+Answer actions include **Search web** on local `?` answers to run a web+AI
+follow-up for the same query. Mode shortcuts in the search entry: `Ctrl+1` Ask,
+`Ctrl+2` Files, `Ctrl+3` Web, `Ctrl+4` Clipboard, and `Ctrl+5` Web+AI.
+
+The applet includes Gettext boilerplate for future translations; user-visible
+strings added going forward should be wrapped with `_()`.
 
 ## Limitations
 
@@ -287,9 +313,13 @@ Cinnamon can load a thumbnail.
   `pdftotext`, and scanned/image-only PDFs are not searchable without OCR.
 - Timers and reminders are local to the running Cinnamon session; removing the
   applet cancels its active timers.
-- Conversation persistence and app-usage ranking are local-only state; use
-  **New chat** to clear saved conversation history. Fuzzy app matching is
-  intentionally lightweight and may not catch every misspelling.
+- Conversation persistence, timers, and app-usage ranking are local-only state;
+  use **New chat** to clear saved conversation history or **Clear saved history
+  and usage** in the right-click menu/settings to clear all saved state. Fuzzy
+  app matching is intentionally lightweight and may not catch every misspelling.
+- SearXNG must have its JSON search API enabled (`format=json`). Offline mode
+  stops the applet's built-in web and weather requests; it does not prevent
+  explicit browser-opening actions such as Shift+Enter or opening a URL.
 - Local file tools only read from the configured search roots and respect
   excluded directories. System-wide search finds names and folders, not file
   contents. The model never modifies files or launches anything; apps and files
