@@ -2918,6 +2918,177 @@ def diagnostic_open_options(query, answer=""):
     return options
 
 
+_APP_RECOMMENDATION_RE = re.compile(
+    r"(?:\b(?:what|which|best|recommend(?:ed)?)\b.*\b(?:program|apps?|applications?|software|tools?|browser|editor|viewer|player|suite)\b|"
+    r"\b(?:program|apps?|applications?|software|tools?)\b.*\b(?:should i use|recommend|best)\b|"
+    r"^what should i use\b|\bwhat\b.*\bshould i use\b|\brecommend\b.*\b(?:use|using)\b)",
+    re.I,
+)
+
+_APP_DOMAIN_GROUPS = (
+    (
+        r"\b(?:paper|essay|document|documents|write|writing|word|report|letter|resume|"
+        r"office|docx|odt|rtf|text)\b",
+        ("document", "documents", "text", "word", "office", "writer", "write",
+         "report", "letter", "resume", "docx", "odt", "rtf"),
+    ),
+    (
+        r"\b(?:spreadsheet|spreadsheets|excel|calc|budget|ledger|csv|xlsx)\b",
+        ("spreadsheet", "spreadsheets", "excel", "calc", "xlsx", "csv", "office"),
+    ),
+    (
+        r"\b(?:presentation|presentations|slides?|powerpoint|deck|pptx|impress)\b",
+        ("presentation", "slides", "impress", "powerpoint", "pptx", "office"),
+    ),
+    (
+        r"\b(?:pdf|pdfs|scan|scanner)\b",
+        ("pdf", "document", "viewer", "editor", "scan"),
+    ),
+    (
+        r"\b(?:browser|web|website|internet|surf)\b",
+        ("browser", "web", "internet", "firefox", "chrome", "chromium"),
+    ),
+    (
+        r"\b(?:email|mail|outlook|thunderbird)\b",
+        ("email", "mail", "outlook", "thunderbird"),
+    ),
+    (
+        r"\b(?:image|images|photo|photos|picture|gimp|photoshop|graphics)\b",
+        ("image", "photo", "graphics", "paint", "gimp", "photoshop"),
+    ),
+    (
+        r"\b(?:video|videos|movie|movies|player|premiere)\b",
+        ("video", "movie", "player", "editor"),
+    ),
+    (
+        r"\b(?:music|audio|podcast|recording|sound)\b",
+        ("music", "audio", "sound", "player", "recorder"),
+    ),
+    (
+        r"\b(?:code|coding|programming|ide|developer|develop)\b",
+        ("code", "coding", "programming", "ide", "editor", "developer"),
+    ),
+    (
+        r"\b(?:terminal|command|shell|console)\b",
+        ("terminal", "console", "shell"),
+    ),
+    (
+        r"\b(?:notes?|notepad)\b",
+        ("text", "editor", "notes", "notepad"),
+    ),
+)
+
+
+def _format_app_usage(stats):
+    if not isinstance(stats, dict):
+        return "no recorded launches in this applet"
+    count = int(stats.get("count") or 0)
+    last_ms = stats.get("last")
+    try:
+        last_ms = float(last_ms) if last_ms else 0
+    except Exception:
+        last_ms = 0
+    if not count and not last_ms:
+        return "no recorded launches in this applet"
+    parts = []
+    if count:
+        parts.append("launched %d time%s" % (count, "" if count == 1 else "s"))
+    if last_ms:
+        age = max(0, time.time() - last_ms / 1000.0)
+        if age < 3600:
+            ago = "%d minute%s" % (max(1, int(age // 60)), "" if int(age // 60) == 1 else "s")
+        elif age < 86400:
+            ago = "%d hour%s" % (int(age // 3600), "" if int(age // 3600) == 1 else "s")
+        else:
+            ago = "%d day%s" % (int(age // 86400), "" if int(age // 86400) == 1 else "s")
+        parts.append("last used %s ago" % ago)
+    return ", ".join(parts)
+
+
+def app_recommendation_context(query, payload=None):
+    q = clean_text(query or "").lower()
+    if not q or not _APP_RECOMMENDATION_RE.search(q):
+        return ""
+    expanded = set()
+    writing_domain = False
+    for pattern, words in _APP_DOMAIN_GROUPS:
+        if re.search(pattern, q):
+            expanded.update(words)
+            if "writer" in words:
+                writing_domain = True
+    weak_words = {"document", "documents"} if writing_domain else set()
+    if not expanded:
+        # Broad recommendation question: still list the most recently used apps.
+        expanded.update(query_tokens(q))
+    apps = list_apps()
+    usage = (payload or {}).get("app_usage") or {}
+    if not isinstance(usage, dict):
+        usage = {}
+    stop_words = {
+        "what", "which", "should", "use", "using", "best", "program", "programs",
+        "app", "apps", "application", "applications", "software", "tool", "tools",
+        "recommend", "recommended", "for", "and", "the", "with", "can", "could",
+        "you", "me", "my", "to", "of", "in", "on", "is", "are", "it", "do", "i",
+    }
+    tokens = [t for t in query_tokens(q) if len(t) >= 3 and t not in stop_words]
+    scored = []
+    for app in apps:
+        hay = " ".join([
+            app.get("name", ""), app.get("generic", ""), app.get("comment", ""),
+            app.get("keywords", ""), app.get("categories", ""), app.get("id", ""),
+        ]).lower()
+        score = 0
+        for t in tokens:
+            if re.search(r"\b" + re.escape(t) + r"\b", hay):
+                score += 12
+        for kw in expanded:
+            if re.search(r"\b" + re.escape(kw) + r"\b", hay):
+                score += 1 if kw in weak_words else 4
+        if score < 8:
+            continue
+        stats = usage.get(app.get("id")) or usage.get(app.get("name")) or usage.get(app.get("path"))
+        if isinstance(stats, dict):
+            count = int(stats.get("count") or 0)
+            last_ms = float(stats.get("last") or 0) if stats.get("last") else 0
+            if count > 0:
+                score += min(count, 20)
+            if last_ms:
+                age = max(0, time.time() - last_ms / 1000.0)
+                if age < 7 * 86400:
+                    score += 12
+                if age < 86400:
+                    score += 8
+        scored.append((score, app, stats))
+    if not scored:
+        return ""
+    scored.sort(key=lambda item: (-item[0], item[1].get("name", "").lower()))
+    unique = []
+    seen_names = set()
+    for item in scored:
+        key = (item[1].get("name") or item[1].get("id") or "").lower()
+        if key in seen_names:
+            continue
+        seen_names.add(key)
+        unique.append(item)
+    lines = [
+        "Installed apps relevant to this question (from the desktop entries on this computer; "
+        "usage is recorded when launched through this applet):"
+    ]
+    for _, app, stats in unique[:6]:
+        lines.append("- %s — %s; usage: %s" % (
+            app.get("name") or app.get("id"),
+            clean_text(app.get("comment") or app.get("generic") or ""),
+            _format_app_usage(stats),
+        ))
+    lines.append(
+        "Recommend only from these installed apps when applicable, preferring the most recently/"
+        "frequently used app if it fits the task; mention the alternative installed options when "
+        "they are reasonable. If the user asks about Microsoft Office compatibility, compare the "
+        "installed options and explain tradeoffs. Do not invent apps that are not installed."
+    )
+    return "\n".join(lines)
+
+
 def wallpaper_open_options(query, answer=""):
     text = (str(query or "") + " " + str(answer or "")).lower()
     if not re.search(r"\b(?:wallpapers?|backgrounds?)\b", text):
@@ -3855,7 +4026,10 @@ def handle_ask(payload):
     intents = query_tool_intents(query)
     mint_context = mint_help_for_prompt(query) if enable_tools else ""
     date_context = local_date_context() if intents & {"time", "calendar", "holiday", "moon"} else ""
+    app_context = app_recommendation_context(query, payload)
     selected_names = select_tool_names(query, mint_context, date_context) if enable_tools else []
+    if app_context and enable_tools and "suggest_open" not in selected_names:
+        selected_names.append("suggest_open")
     if payload.get("offline"):
         selected_names = [name for name in selected_names if name != "get_weather"]
     tools = [TOOL_BY_NAME[name] for name in selected_names if name in TOOL_BY_NAME]
@@ -3903,6 +4077,8 @@ def handle_ask(payload):
     context_parts = []
     if mint_context:
         context_parts.append(mint_context)
+    if app_context:
+        context_parts.append(app_context)
     if date_context:
         context_parts.append(date_context)
     user_content = query

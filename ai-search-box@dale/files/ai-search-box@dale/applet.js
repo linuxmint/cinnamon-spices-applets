@@ -3239,6 +3239,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             system_prompt: this.system_prompt,
             enable_tools: !!this.enable_tools,
             offline: !!this.offline_mode,
+            app_usage: this._appUsage || {},
             weather_location: this.weather_location || "",
             ollama_url: this.ollama_url,
             roots: this._settingsRoots(),

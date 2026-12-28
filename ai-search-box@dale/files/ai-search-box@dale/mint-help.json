@@ -564,9 +564,17 @@
         "writer",
         "calc",
         "impress",
-        "fonts"
+        "fonts",
+        "paper",
+        "essay",
+        "write",
+        "writing",
+        "report",
+        "letter",
+        "word processor",
+        "documents"
       ],
-      "content": "Linux Mint includes LibreOffice: Writer (word processor), Calc (spreadsheets), Impress (presentations), Draw (diagrams/PDF editing), Base (databases), and Math (formulas). It opens and saves Microsoft Word/Excel/PowerPoint formats (.docx, .xlsx, .pptx) and OpenDocument formats. When saving, choose the Microsoft format if you need to share with Office users, and review documents with complex formatting, macros, or unusual fonts after conversion. For Microsoft 365, use the web apps in Firefox; for better Microsoft compatibility some users install ONLYOFFICE from Software Manager. Microsoft core fonts can be installed through Software Manager (`ttf-mscorefonts-installer`) if documents look different. To export a document as PDF, use File → Export As → Export as PDF. LibreOffice can also open/edit PDFs with Draw, though complex PDFs may not preserve layout perfectly."
+      "content": "Linux Mint includes LibreOffice: Writer (word processor), Calc (spreadsheets), Impress (presentations), Draw (diagrams/PDF editing), Base (databases), and Math (formulas). It opens and saves Microsoft Word/Excel/PowerPoint formats (.docx, .xlsx, .pptx) and OpenDocument formats. When saving, choose the Microsoft format if you need to share with Office users, and review documents with complex formatting, macros, or unusual fonts after conversion. For Microsoft 365, use the web apps in Firefox; for better Microsoft compatibility some users install ONLYOFFICE from Software Manager. LibreOffice is Linux Mint's default office suite, while ONLYOFFICE is another installed option that is often stronger with complex Microsoft Word/PowerPoint formatting. Compare installed options and prefer the app the user uses most if both fit. Microsoft core fonts can be installed through Software Manager (`ttf-mscorefonts-installer`) if documents look different. To export a document as PDF, use File → Export As → Export as PDF. LibreOffice can also open/edit PDFs with Draw, though complex PDFs may not preserve layout perfectly."
     },
     {
       "id": "browsers",
