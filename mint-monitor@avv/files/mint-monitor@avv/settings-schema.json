@@ -1,0 +1,128 @@
+{
+  "preview-position": { "type": "generic", "default": [] },
+  "preview-size": { "type": "generic", "default": [] },
+  "display": { "type": "header", "description": "Panel graphs" },
+  "cpu": { "type": "switch", "default": true, "description": "Processor" },
+  "ram": { "type": "switch", "default": true, "description": "Memory" },
+  "net": { "type": "switch", "default": true, "description": "NET (both directions)" },
+  "net-rx": { "type": "switch", "default": true, "description": "NET ↓ Download", "dependency": "net" },
+  "net-tx": { "type": "switch", "default": true, "description": "NET ↑ Upload", "dependency": "net" },
+  "disk": { "type": "switch", "default": true, "description": "HDD (both directions)" },
+  "disk-read": { "type": "switch", "default": true, "description": "HDD R — read", "dependency": "disk" },
+  "disk-write": { "type": "switch", "default": true, "description": "HDD W — write", "dependency": "disk" },
+  "temp": { "type": "switch", "default": true, "description": "CPU temperature" },
+  "metric-width": {
+    "type": "spinbutton", "default": 48, "min": 42, "max": 150, "step": 2, "units": "px",
+    "description": "Width of each graph"
+  },
+  "chart-height": {
+    "type": "spinbutton", "default": 23, "min": 6, "max": 80, "step": 1, "units": "px",
+    "description": "Graph height",
+    "tooltip": "The panel height limits the graph height."
+  },
+  "fill": { "type": "switch", "default": true, "description": "Fill below the line" },
+  "cpu-color": { "type": "colorchooser", "default": "#65E3B2", "description": "CPU color" },
+  "ram-color": { "type": "colorchooser", "default": "#BA9DFB", "description": "Memory color" },
+  "net-color": { "type": "colorchooser", "default": "#71C7FF", "description": "NET ↓ download color" },
+  "net-tx-color": { "type": "colorchooser", "default": "#FF806B", "description": "NET ↑ upload color" },
+  "disk-color": { "type": "colorchooser", "default": "#FFC072", "description": "HDD R — read color" },
+  "disk-write-color": { "type": "colorchooser", "default": "#54E6BA", "description": "HDD W — write color" },
+  "temp-color": { "type": "colorchooser", "default": "#FF9C93", "description": "Temperature color" },
+  "fonts": { "type": "header", "description": "Font sizes" },
+  "font-panel-caption": {
+    "type": "spinbutton", "default": 9, "min": 7, "max": 16, "step": 1, "units": "px",
+    "description": "Panel labels"
+  },
+  "font-panel-value": {
+    "type": "spinbutton", "default": 9, "min": 7, "max": 16, "step": 1, "units": "px",
+    "description": "Panel values"
+  },
+  "font-preview-title": {
+    "type": "spinbutton", "default": 15, "min": 7, "max": 24, "step": 1, "units": "px",
+    "description": "Preview title and value"
+  },
+  "font-preview-apps": {
+    "type": "spinbutton", "default": 12, "min": 7, "max": 24, "step": 1, "units": "px",
+    "description": "Application ranking"
+  },
+  "font-preview-summary": {
+    "type": "spinbutton", "default": 11, "min": 7, "max": 24, "step": 1, "units": "px",
+    "description": "Details below the graph"
+  },
+  "font-preview-scale": {
+    "type": "spinbutton", "default": 10, "min": 7, "max": 24, "step": 1, "units": "px",
+    "description": "Axis and ranking hints"
+  },
+  "activity": { "type": "header", "description": "Color by activity" },
+  "activity-colors": {
+    "type": "switch", "default": true, "description": "Green → yellow → red",
+    "tooltip": "NET and HDD show activity in the header and direction markers. The W label uses the panel text color. Line colors are set separately."
+  },
+  "cpu-red": {
+    "type": "spinbutton", "default": 90, "min": 50, "max": 100, "step": 1, "units": "%",
+    "description": "CPU turns red at", "dependency": "activity-colors"
+  },
+  "ram-red": {
+    "type": "spinbutton", "default": 92, "min": 50, "max": 100, "step": 1, "units": "%",
+    "description": "RAM turns red at", "dependency": "activity-colors"
+  },
+  "temp-red": {
+    "type": "spinbutton", "default": 90, "min": 50, "max": 120, "step": 1, "units": "°C",
+    "description": "TMP turns red at", "dependency": "activity-colors"
+  },
+  "net-red": {
+    "type": "spinbutton", "default": 100, "min": 1, "max": 10000, "step": 1, "units": "MB/s",
+    "description": "NET turns red at", "dependency": "activity-colors"
+  },
+  "disk-red": {
+    "type": "spinbutton", "default": 250, "min": 1, "max": 20000, "step": 1, "units": "MB/s",
+    "description": "HDD turns red at", "dependency": "activity-colors"
+  },
+  "automatic-preview": { "type": "header", "description": "Automatic preview" },
+  "auto-preview": {
+    "type": "switch", "default": false, "description": "Show top applications during high activity",
+    "tooltip": "The preview opens without taking focus after 3 seconds above the threshold. It closes after 5 seconds at or below it."
+  },
+  "cpu-alert": {
+    "type": "spinbutton", "default": 90, "min": 0, "max": 100, "step": 1, "units": "%",
+    "description": "CPU preview threshold", "dependency": "auto-preview",
+    "tooltip": "Set to 0 to disable the automatic CPU preview."
+  },
+  "ram-alert": {
+    "type": "spinbutton", "default": 92, "min": 0, "max": 100, "step": 1, "units": "%",
+    "description": "RAM preview threshold", "dependency": "auto-preview",
+    "tooltip": "Set to 0 to disable the automatic RAM preview."
+  },
+  "net-alert": {
+    "type": "spinbutton", "default": 100, "min": 0, "max": 10000, "step": 1, "units": "MB/s",
+    "description": "NET preview threshold", "dependency": "auto-preview",
+    "tooltip": "Set to 0 to disable the automatic NET preview."
+  },
+  "disk-alert": {
+    "type": "spinbutton", "default": 250, "min": 0, "max": 20000, "step": 1, "units": "MB/s",
+    "description": "HDD preview threshold", "dependency": "auto-preview",
+    "tooltip": "Set to 0 to disable the automatic HDD preview."
+  },
+  "temp-alert": {
+    "type": "spinbutton", "default": 90, "min": 0, "max": 120, "step": 1, "units": "°C",
+    "description": "TMP preview threshold", "dependency": "auto-preview",
+    "tooltip": "Set to 0 to disable the automatic TMP preview."
+  },
+  "sampling": { "type": "header", "description": "History and sources" },
+  "interval": {
+    "type": "spinbutton", "default": 1, "min": 0.5, "max": 5, "step": 0.5, "units": "s",
+    "description": "Polling interval"
+  },
+  "history": {
+    "type": "spinbutton", "default": 60, "min": 30, "max": 300, "step": 15, "units": "s",
+    "description": "History length"
+  },
+  "interfaces": {
+    "type": "entry", "default": "", "description": "Network interfaces, separated by commas",
+    "tooltip": "Leave blank to include all physical interfaces. Enter a virtual interface by name to include it."
+  },
+  "disks": {
+    "type": "entry", "default": "", "description": "Disk names, separated by commas",
+    "tooltip": "Leave blank to include all physical disks. Enter device names without /dev/ to select specific disks."
+  }
+}

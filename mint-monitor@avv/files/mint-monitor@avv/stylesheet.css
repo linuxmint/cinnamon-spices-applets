@@ -1,0 +1,34 @@
+.mint-monitor.applet-box,
+.mint-monitor.applet-box:hover,
+.mint-monitor.applet-box:checked {
+    padding: 0 2px;
+    spacing: 0;
+    background-color: transparent;
+}
+.mint-monitor-metric {
+    border-radius: 5px;
+}
+.mint-monitor-metric:hover,
+.mint-monitor-metric:focus,
+.mint-monitor-metric:checked {
+    background-color: rgba(144, 151, 164, 0.17);
+}
+.mint-monitor-caption, .mint-monitor-heading { font-weight: bold; }
+
+.popup-menu-content.mint-monitor-preview {
+    padding-top: 0;
+}
+
+.mint-monitor-preview-button {
+    padding: 2px;
+    border-radius: 4px;
+    border: 1px solid rgba(144, 151, 164, 0.20);
+    background-color: rgba(144, 151, 164, 0.08);
+}
+.mint-monitor-preview-button:hover, .mint-monitor-preview-button:focus {
+    background-color: rgba(144, 151, 164, 0.17);
+}
+.mint-monitor-preview-button:checked {
+    color: #65e3b2;
+    background-color: rgba(101, 227, 178, 0.16);
+}
