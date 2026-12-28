@@ -1,0 +1,7 @@
+{
+    "uuid": "grades-reviews-applet@mikemelen",
+    "name": "Grades.com Reviews",
+    "description": "Your Grades.com star rating and how many reviews need a reply, on the panel. Click to open the Grades.com dashboard.",
+    "version": "1.0.0",
+    "max-instances": "5"
+}
