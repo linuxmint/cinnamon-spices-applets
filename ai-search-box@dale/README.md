@@ -9,7 +9,8 @@ Ollama models, and searches the web with optional AI page summaries.
 - Optional prefixes for focused searches.
 - Calculator and direct URL handling.
 - Local Ollama chat with read-only tools for searching files, reading text,
-  checking the current time, and looking up weather.
+  checking the current time, looking up weather, calendar dates and holidays,
+  and moon phases.
 - DuckDuckGo web results with automatic Bing fallback.
 - `@` web search with page excerpts, an Ollama summary, and clickable sources.
 - Configurable search folders, excluding folders, colors, popup size, and shortcut.
@@ -56,11 +57,14 @@ and **Model** (lists models from Ollama; the choice is saved).
   `llama3.2:latest`.
 - `?` streams `/api/chat` and uses read-only tools when enabled:
   `search_files`, `search_file_contents`, `list_apps`, `read_text_file`,
-  `get_current_time`, `get_weather`. Models never open, launch, modify, or
-  delete anything.
+  `get_current_time`, `get_weather`, `get_calendar_info`, `get_holiday`,
+  `get_moon_phase`. Models never open, launch, modify, or delete anything.
 - `get_weather` uses Open-Meteo for current conditions and a three-day outlook.
   Set **Weather location** in settings to a city, or leave it empty to detect
   an approximate location from your IP address.
+- Calendar tools calculate dates locally, including common US/cultural holidays
+  (for example, Thanksgiving is the fourth Thursday in November). Moon phase
+  calculations are approximate and also run locally.
 - `@` searches the web, reads excerpts from the top pages (default 3), and asks
   the model to answer using only those excerpts, citing `[1]`, `[2]`, …
   Numbered source rows are clickable.
