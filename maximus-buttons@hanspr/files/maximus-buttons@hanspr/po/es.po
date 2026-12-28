@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: maximus-buttons@hanspr 0.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-01-11 16:54-0500\n"
+"POT-Creation-Date: 2026-12-24 16:55-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -40,9 +40,21 @@ msgstr ""
 "Estilo de los botones de la ventana  (Ejemplo: "
 "minimizar:maximizar:cerrar:icono)"
 
+#. settings-schema.json->use-theme-buttons->description
+msgid "Use buttons from the current theme"
+msgstr ""
+
+#. settings-schema.json->use-theme-buttons->tooltip
+msgid ""
+"Uses the close, minimize and maximize buttons from the current application "
+"theme, the same buttons shown on window title bars. While a window is "
+"maximized, the middle button shows that theme's restore button. If that "
+"theme has no button images, the Default buttons are used."
+msgstr ""
+
 #. settings-schema.json->buttons-theme->description
-msgid "Buttons Theme  (Needs Restart Cinnamon)"
-msgstr "Tema Botones  (Requiere reiniciar Cinnamon)"
+msgid "Buttons Theme"
+msgstr "Tema Botones"
 
 #. settings-schema.json->buttons-theme->options
 msgid "Default"

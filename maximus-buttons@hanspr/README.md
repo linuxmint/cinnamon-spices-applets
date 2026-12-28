@@ -11,6 +11,7 @@ This applet is desinged to work in pair with:
 # Features
 * It will show the minimize, maximize, close buttons on the panel when a window is maximized
 * It only makes sense with Maximus extension, because you loose those buttons, after maximize
+* Optional: use the close, minimize and maximize buttons from the current GTK theme, the same images shown on window title bars. If that theme has no button images, the Default buttons are used. The option is off until it is turned on, so the bundled button themes stay as they are.
 
 # How to configure
 * Install the applet

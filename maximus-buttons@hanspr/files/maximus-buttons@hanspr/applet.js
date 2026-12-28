@@ -3,7 +3,10 @@ const Applet = imports.ui.applet
 const Settings = imports.ui.settings
 const SignalManager = imports.misc.signalManager
 const Cinnamon = imports.gi.Cinnamon
+const Gio = imports.gi.Gio
 const St = imports.gi.St
+const Extension = imports.ui.extension
+const ThemeButtons = Extension.getCurrentExtension().imports.themeButtons.ThemeButtons
 
 const APPNAME = 'Maximus Tittle Buttons'
 const tracker = Cinnamon.WindowTracker.get_default()
@@ -46,7 +49,8 @@ class MyApplet extends Applet.TextIconApplet {
         this.settings = new Settings.AppletSettings(this, this.uuid, this.instanceId)
 
         this.settings.bind("buttons-style", "buttons_style", this.on_settings_changed)
-        this.settings.bind("buttons-theme", "buttonsTheme")
+        this.settings.bind("buttons-theme", "buttonsTheme", this.on_settings_changed)
+        this.settings.bind("use-theme-buttons", "useThemeButtons", this.on_settings_changed)
         this.settings.bind("only-maximized", "onlyMaximized", this.on_settings_changed)
         this.settings.bind("hide-buttons", "hideButtons", this.on_settings_changed)
     }
@@ -54,7 +58,8 @@ class MyApplet extends Applet.TextIconApplet {
     connectSignals() {
         this.signalManager = new SignalManager.SignalManager(null)
 
-        this.signalManager.connect(Main.themeManager, 'theme-set', this.loadTheme, this)
+        this.signalManager.connect(Main.themeManager, "theme-set", this._onDesktopThemeChanged, this)
+        this._watchThemeSettings()
         this.signalManager.connect(global.settings, 'changed::panel-edit-mode', this.on_panel_edit_mode_changed, this)
         this.signalManager.connect(global.window_manager, 'size-change', () => {
             let w = global.display.focus_window
@@ -124,20 +129,206 @@ class MyApplet extends Applet.TextIconApplet {
         return cssPath
     }
 
+    _stylesheetExists(path) {
+        try {
+            return Gio.File.new_for_path(path).query_exists(null)
+        } catch (e) {
+            return false
+        }
+    }
+
+    _watchThemeSettings() {
+        let watch = (schema, key) => {
+            try {
+                let settings = new Gio.Settings({ schema_id: schema })
+                this.signalManager.connect(settings, "changed::" + key, this._onDesktopThemeChanged, this)
+                if (!this._themeSettingObjects)
+                    this._themeSettingObjects = []
+                this._themeSettingObjects.push(settings)
+            } catch (e) {
+                global.log("maximus-buttons: not watching " + schema + " " + key)
+            }
+        }
+        watch("org.cinnamon.desktop.interface", "gtk-theme")
+        watch("org.gnome.desktop.interface", "gtk-theme")
+        watch("org.gnome.desktop.interface", "color-scheme")
+    }
+
+    _onDesktopThemeChanged() {
+        if (!this.initialized || !this.useThemeButtons)
+            return
+        this.on_settings_changed()
+    }
+
+    // Used only when the GTK theme does not say how big its title buttons are.
+    _themeButtonSize() {
+        return 16
+    }
+
+    _releaseStylesheet() {
+        if (!this._loadedStylesheet)
+            return
+        try {
+            let theme = St.ThemeContext.get_for_stage(global.stage).get_theme()
+            theme.unload_stylesheet(this._loadedStylesheet)
+        } catch (e) {
+            global.logError(e)
+        }
+        this._loadedStylesheet = null
+    }
+
     loadTheme() {
         this.actor.set_style_class_name("window-buttons")
-        let theme = St.ThemeContext.get_for_stage(global.stage).get_theme()
-        theme.load_stylesheet(this.getCssPath(this.buttonsTheme))
+        // Sheets loaded earlier in this Cinnamon process stay active and
+        // share the .minimize / .close selectors. A new sheet does not
+        // reliably replace them, so the buttons are painted inline below.
+        this._releaseStylesheet()
+
+        this._themeButtons = null
+        this._faces = null
+        this._showRestore = false
+        let cssPath = null
+        let label = this.buttonsTheme
+        if (this.useThemeButtons) {
+            try {
+                this._themeButtons = ThemeButtons.prepare({
+                    buttonSize: this._themeButtonSize(),
+                    instanceId: this.instanceId
+                })
+                if (this._themeButtons) {
+                    cssPath = this._themeButtons.cssPath
+                    label = this._themeButtons.themeName
+                }
+            } catch (e) {
+                global.logError("maximus-buttons: failed to read the current theme buttons: " + e)
+            }
+            if (!cssPath) {
+                global.log("maximus-buttons: current theme has no button images, using the Default buttons")
+                cssPath = this.getCssPath("default")
+                label = "default"
+            }
+        }
+        if (!cssPath) {
+            cssPath = this.getCssPath(this.buttonsTheme)
+            label = this.buttonsTheme
+            if (!this._stylesheetExists(cssPath)) {
+                cssPath = this.getCssPath("default")
+                label = "default"
+            }
+        }
+
+        try {
+            let described = ThemeButtons.describe(cssPath)
+            this._faces = ThemeButtons.publish(described, this.instanceId)
+        } catch (e) {
+            global.logError("maximus-buttons: could not prepare button images: " + e)
+            this._faces = null
+        }
+        if (!this._faces && label != "default") {
+            try {
+                let described = ThemeButtons.describe(this.getCssPath("default"))
+                this._faces = ThemeButtons.publish(described, this.instanceId)
+                label = "default"
+            } catch (e) {
+                global.logError(e)
+            }
+        }
+        if (this._faces) {
+            this._faces.label = label
+            global.log("maximus-buttons: showing " + label + " buttons at " + this._faces.width + "x" + this._faces.height)
+        } else {
+            global.log("maximus-buttons: no button images to show")
+        }
         this.oldTheme = this.buttonsTheme
+    }
+
+    _paintButton(name) {
+        let button = this.button ? this.button[name] : null
+        if (!button || !this._faces)
+            return
+        let kind = name
+        if (name == "maximize" && this._showRestore && this._faces.images.restore && this._faces.images.restore.normal)
+            kind = "restore"
+        let set = this._faces.images[kind]
+        if (!set || !set.normal)
+            return
+        let file = set.normal
+        if (button._mbPressed && set.active)
+            file = set.active
+        else if (button.hover && set.hover)
+            file = set.hover
+        let width = this._faces.width
+        let height = this._faces.height
+        let side = this._faces.sideMargin
+        if (side == null)
+            side = 2
+        button.style = [
+            "width: " + width + "px",
+            "height: " + height + "px",
+            "min-width: " + width + "px",
+            "min-height: " + height + "px",
+            "max-width: " + width + "px",
+            "max-height: " + height + "px",
+            "margin: 0px " + side + "px",
+            "padding: 0px",
+            "border-width: 0px",
+            "border-radius: 0px",
+            "background-color: transparent",
+            "background-size: contain",
+            "background-repeat: no-repeat",
+            'background-image: url("' + file + '")'
+        ].join("; ")
+    }
+
+    _watchButton(button, name) {
+        button.track_hover = true
+        button.connect("notify::hover", () => {
+            this._paintButton(name)
+        })
+        button.connect("button-release-event", () => {
+            button._mbPressed = false
+            this._paintButton(name)
+        })
+        button.connect("leave-event", () => {
+            button._mbPressed = false
+            this._paintButton(name)
+        })
+        this._paintButton(name)
+    }
+
+    _syncMaximizeIcon(window) {
+        let button = this.button["maximize"]
+        if (!button || !this._faces)
+            return
+        let maximized = false
+        if (this.useThemeButtons && this._faces.images.restore && this._faces.images.restore.normal) {
+            try {
+                if (window && window.get_maximized && window.get_maximized())
+                    maximized = true
+                if (!maximized && window && window.is_fullscreen && window.is_fullscreen())
+                    maximized = true
+            } catch (e) {
+                maximized = false
+            }
+        }
+        if (this._showRestore == maximized)
+            return
+        this._showRestore = maximized
+        this._paintButton("maximize")
+    }
+
+    on_applet_removed_from_panel() {
+        this._releaseStylesheet()
+        if (this.signalManager)
+            this.signalManager.disconnectAllSignals()
     }
 
     createButtons(buttonsStyle) {
         buttonsStyle = buttonsStyle.split(":")
         for (let i = 0; i < buttonsStyle.length; ++i) {
             let buttonName = buttonsStyle[i] + "Button"
-            if (this[buttonName]) {
+            if (this[buttonName])
                 this[buttonName]()
-            }
         }
     }
 
@@ -157,7 +348,10 @@ class MyApplet extends Applet.TextIconApplet {
             reactive: true
         })
         this.actor.add(this.button["minimize"])
+        this._watchButton(this.button["minimize"], "minimize")
         this.button["minimize"].connect("button-press-event", (actor, event) => {
+            this.button["minimize"]._mbPressed = true
+            this._paintButton("minimize")
             let button = event.get_button()
             if (button == 1) {
                 this.minimizeWindow()
@@ -189,7 +383,10 @@ class MyApplet extends Applet.TextIconApplet {
             reactive: true
         })
         this.actor.add(this.button["maximize"])
+        this._watchButton(this.button["maximize"], "maximize")
         this.button["maximize"].connect("button-press-event", (actor, event) => {
+            this.button["maximize"]._mbPressed = true
+            this._paintButton("maximize")
             let button = event.get_button()
             if (button == 1) {
                 this.maximizeWindow()
@@ -228,7 +425,10 @@ class MyApplet extends Applet.TextIconApplet {
             reactive: true
         })
         this.actor.add(this.button["close"])
+        this._watchButton(this.button["close"], "close")
         this.button["close"].connect("button-press-event", (actor, event) => {
+            this.button["close"]._mbPressed = true
+            this._paintButton("close")
             let button = event.get_button()
             if (button == 1) {
                 this.closeWindow()
@@ -299,6 +499,7 @@ class MyApplet extends Applet.TextIconApplet {
             this.setButtons("hide")
             return
         }
+        this._syncMaximizeIcon(w)
         if (this.onlyMaximized == true) {
             this.onlyMaximize(w)
         } else {
