@@ -129,7 +129,7 @@
         "type": "entry",
         "default": "llama3.2:latest",
         "description": "Model",
-        "tooltip": "Ollama model used for questions and web summaries. You can also switch models from the applet's right-click menu."
+        "tooltip": "Ollama model used for questions and web summaries. Smaller models respond faster on limited hardware; you can also switch models from the applet's right-click menu."
     },
     "temperature": {
         "type": "spinbutton",
@@ -143,12 +143,12 @@
     },
     "context-size": {
         "type": "spinbutton",
-        "default": 8192,
+        "default": 4096,
         "min": 2048,
         "max": 32768,
         "step": 1024,
         "description": "Context size (tokens)",
-        "tooltip": "Context window passed to Ollama. Larger values use more memory."
+        "tooltip": "Context window passed to Ollama. 4096 is faster and uses less memory; larger values keep more conversation history."
     },
     "enable-tools": {
         "type": "switch",
@@ -164,7 +164,7 @@
     },
     "system-prompt": {
         "type": "textview",
-        "default": "You are a helpful, concise desktop assistant built into the user's Cinnamon panel. Answer in the user's language. When the question concerns the user's computer, files, folders, installed apps, local documents, the current date or time, current weather, calendar dates or holidays, or the moon phase, use the provided read-only tools to find facts instead of guessing. When the question is about how to use Linux Mint, Cinnamon, or switching from Windows, first use search_mint_help and base your steps on that built-in guide. When an answer involves a specific installed app, file, or folder that the user might want to open (for example 'How do I use System Monitor?' or 'Where is my budget file?'), also call suggest_open with the app name or file path so the user gets a clickable Open button; suggest_open only offers the button and never opens anything itself. Only call the tools listed above; never invent a tool name (such as eval) and never output JSON function calls as your answer. If no tool is needed (for example, for arithmetic or general knowledge), answer directly without calling a tool. Tools never modify or open anything directly. Do not claim you searched or opened something unless you actually used a tool, and never say you opened an app yourself. Be brief unless detail is needed.",
+        "default": "You are a concise desktop assistant in the user's Cinnamon panel. Answer in the user's language. Use the provided read-only tools only when needed for local apps, files, current time, weather, calendar, holidays, or moon phase. For Linux Mint, Cinnamon, or Windows-switcher help, use included built-in help or search_mint_help when available. When an answer involves an app, file, or folder, use suggest_open when available to offer a clickable Open button; suggest_open never opens anything itself. Never invent tools, output tool calls as plain text, or claim you opened or searched something unless a tool did. If no tool is needed, answer directly. Be brief unless detail is needed.",
         "description": "System prompt",
         "tooltip": "Instructions sent to Ollama with every question",
         "height": 140

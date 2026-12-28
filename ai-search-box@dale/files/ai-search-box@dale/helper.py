@@ -31,22 +31,14 @@ DEFAULT_EXCLUDES = [
     ".dtrash", "System Volume Information",
 ]
 DEFAULT_SYSTEM_PROMPT = (
-    "You are a helpful, concise desktop assistant built into the user's Cinnamon panel. "
-    "Answer in the user's language. When the question concerns the user's computer, files, "
-    "folders, installed apps, local documents, the current date or time, current weather, "
-    "calendar dates or holidays, or the moon phase, use the provided read-only tools to find "
-    "facts instead of guessing. When the question is about how to use Linux Mint, Cinnamon, "
-    "or switching from Windows, first use search_mint_help and base your steps on that "
-    "built-in guide. When an answer involves a specific installed app, file, or folder that "
-    "the user might want to open (for example 'How do I use System Monitor?' or 'Where is my "
-    "budget file?'), also call suggest_open with the app name or file path so the user gets a "
-    "clickable Open button; suggest_open only offers the button and never opens anything "
-    "itself. Only call the tools listed above; never invent a tool name (such as eval) and "
-    "never output JSON function calls as your answer. If no tool is needed (for example, for "
-    "arithmetic or general knowledge), answer directly without calling a tool. Tools never "
-    "modify or open anything directly. Do not claim you searched or opened something unless "
-    "you actually used a tool, and never say you opened an app yourself. Be brief unless "
-    "detail is needed."
+    "You are a concise desktop assistant in the user's Cinnamon panel. Answer in the user's "
+    "language. Use the provided read-only tools only when needed for local apps, files, "
+    "current time, weather, calendar, holidays, or moon phase. For Linux Mint, Cinnamon, or "
+    "Windows-switcher help, use included built-in help or search_mint_help when available. "
+    "When an answer involves an app, file, or folder, use suggest_open when available to "
+    "offer a clickable Open button; suggest_open never opens anything itself. Never invent "
+    "tools, output tool calls as plain text, or claim you opened or searched something unless "
+    "a tool did. If no tool is needed, answer directly. Be brief unless detail is needed."
 )
 WEB_SUMMARY_SYSTEM = (
     "You are a helpful assistant. Answer the user's question using ONLY the web search "
@@ -60,6 +52,8 @@ UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/126.0.0.0 Safari/537.36"
 )
+HISTORY_LIMIT = 6
+HISTORY_CHARS = 1200
 
 
 class HelperError(Exception):
@@ -945,6 +939,34 @@ def calendar_report(value):
     return "\n".join(lines)
 
 
+def local_datetime_report():
+    now = datetime.datetime.now().astimezone()
+    offset = now.strftime("%z")
+    if len(offset) == 5:
+        offset = offset[:3] + ":" + offset[3:]
+    tz = now.tzname() or "local time"
+    return (
+        "Current local date and time: %s, %s. Timezone: %s (UTC%s)."
+        % (now.strftime("%A, %B %d, %Y"), now.strftime("%I:%M:%S %p").lstrip("0"), tz, offset)
+    )
+
+
+def local_date_context():
+    today = datetime.date.today()
+    yesterday = today - datetime.timedelta(days=1)
+    tomorrow = today + datetime.timedelta(days=1)
+    return (
+        "%s\nToday: %s (%s). Tomorrow: %s (%s). Yesterday: %s (%s). "
+        "Use these local dates to answer questions about today, the current time, or simple dates."
+        % (
+            local_datetime_report(),
+            today.isoformat(), today.strftime("%A"),
+            tomorrow.isoformat(), tomorrow.strftime("%A"),
+            yesterday.isoformat(), yesterday.strftime("%A"),
+        )
+    )
+
+
 SYNODIC_MONTH_DAYS = 29.530588853
 KNOWN_NEW_MOON_UTC = datetime.datetime(2000, 1, 6, 18, 14, tzinfo=datetime.timezone.utc)
 
@@ -1105,6 +1127,13 @@ _HELP_INTENT_WORDS = {
 }
 
 
+def _is_simple_open_command(text):
+    return bool(
+        re.match(r"^(?:please\s+)?(?:open|launch|start|run)\b", text)
+        and not re.search(r"\b(?:how|where|why|help|what|which|find|fix|change)\b", text)
+    )
+
+
 def mint_help_for_prompt(query):
     scored = mint_help_ranked(query)
     if not scored:
@@ -1121,14 +1150,32 @@ def mint_help_for_prompt(query):
     # user is actually asking how to change or use something.
     if not help_intent and best_score < 20.0:
         return ""
+    fact_intents = query_tool_intents(raw_l) & {"time", "weather", "calendar", "holiday", "moon"}
+    if (
+        fact_intents
+        and not help_intent
+        and not any(term in raw_l for term in ("linux mint", "cinnamon", "windows"))
+    ):
+        return ""
+    # Plain local file-search and open-app commands do not need the Mint
+    # guide injected; that only wastes prompt tokens.
+    if _is_simple_open_command(raw_l):
+        return ""
+    if (
+        _FILE_WORD_RE.search(raw_l)
+        and re.search(r"\b(?:where is|where are|find|locate|search for)\b", raw_l)
+        and not any(term in raw_l for term in ("linux mint", "cinnamon", "windows", "how "))
+        and not re.search(r"\b(?:help|guide|steps|manage|organize)\b", raw_l)
+    ):
+        return ""
     chosen = []
     for score, title, topic in scored[:2]:
         if score >= max(4.0, best_score * 0.55):
             chosen.append((title, topic))
     parts = [
-        "Relevant built-in Linux Mint / Cinnamon help (offline). Use it to answer the "
-        "user's question accurately and explain the steps; do not merely tell them to click "
-        "an open button:"
+        "Built-in Linux Mint / Cinnamon help is already retrieved below for this question. "
+        "Use it directly for accurate concrete steps, do not merely tell the user to click "
+        "an Open button, and do not call search_mint_help again:"
     ]
     for title, topic in chosen:
         parts.append("\n## %s\n%s" % (title, str(topic.get("content") or "").strip()))
@@ -1534,6 +1581,169 @@ TOOLS = [
 
 
 TOOL_NAMES = {tool["function"]["name"] for tool in TOOLS}
+TOOL_BY_NAME = {tool["function"]["name"]: tool for tool in TOOLS}
+
+_FILE_WORD_RE = re.compile(
+    r"\b(?:file|files|folder|folders|document|documents|directory|directories|path|"
+    r"downloads?|desktop|spreadsheet|spreadsheets|resume|invoice|pdf|docx?|xlsx?|"
+    r"pptx?|txt|csv|note|notes)\b"
+)
+_FILE_LOOKUP_RE = re.compile(r"\b(?:where is|where are|find|locate|search for)\b")
+_APP_HINT_RE = re.compile(
+    r"\b(?:system monitor|task manager|file manager|files|nemo|terminal|console|"
+    r"settings|control panel|software manager|update manager|driver manager|disks|"
+    r"gparted|timeshift|backup|text editor|calculator|firefox|chrome|chromium|"
+    r"thunderbird|libreoffice|writer|calc|impress|vlc|gimp|steam|discord|spotify|"
+    r"slack|zoom)\b"
+)
+_MINT_HINT_RE = re.compile(
+    r"\b(?:linux mint|mint|cinnamon|windows|nemo|timeshift|update manager|"
+    r"software manager|driver manager|system monitor|task manager|terminal|panel|"
+    r"applet|desklet)\b"
+)
+_HELP_DESKTOP_RE = re.compile(
+    r"\b(?:panel|applet|desklet|menu|window|terminal|command|file manager|settings|"
+    r"update|software|package|driver|printer|keyboard|shortcut|mouse|network|wifi|"
+    r"bluetooth|sound|audio|display|screen|wallpaper|theme|workspace|mount|usb|"
+    r"drive|backup|restore|boot|dual)\b"
+)
+
+
+def query_tool_intents(query):
+    """Return intent tags describing which tool groups a query may need."""
+    q = clean_text(query).lower()
+    intents = set()
+    if not q:
+        return intents
+    if re.search(r"\b(?:time|clock|date|timezone|time zone)\b", q) or re.search(
+        r"\b(?:today'?s (?:date|day)|current (?:date|day)|what(?:'s| is) (?:today|the day|the date))\b",
+        q,
+    ):
+        intents.add("time")
+    if re.search(
+        r"\b(?:calendar|weekday|day of the week|day of year|week number|iso week|"
+        r"days? (?:until|from|left|ago)|how many days|what day|which day|what date|"
+        r"what(?:'s| is) (?:the )?(?:day|date)|date of|today'?s (?:date|day)|"
+        r"tomorrow'?s (?:date|day)|next (?:week|month))\b",
+        q,
+    ):
+        intents.add("calendar")
+    if re.search(
+        r"\b(?:holiday|holidays|thanksgiving|easter|christmas|xmas|halloween|"
+        r"mother'?s? day|father'?s? day|labor day|memorial day|new year'?s?|"
+        r"valentine'?s?|st\.? patrick|martin luther king|independence day|july 4)\b",
+        q,
+    ):
+        intents.add("holiday")
+    if re.search(r"\b(?:moon|lunar|full moon|new moon|waxing|waning|illumination)\b", q):
+        intents.add("moon")
+    if re.search(
+        r"\b(?:weather|forecast|temperature|rain|raining|rainy|snow|snowing|snowy|"
+        r"wind|windy|humidity|sunny|cloudy|storm|stormy|thunder|degrees|umbrella)\b",
+        q,
+    ) or (
+        re.search(r"\b(?:is it|will it|how (?:hot|cold|warm|cool)|feels like)\b", q)
+        and re.search(r"\b(?:hot|cold|warm|cool|humid|outside)\b", q)
+    ):
+        intents.add("weather")
+    if _FILE_WORD_RE.search(q) or (
+        _FILE_LOOKUP_RE.search(q) and re.search(r"\b(?:my|our)\b", q)
+    ):
+        intents.add("files")
+    if "files" in intents:
+        if re.search(
+            r"\b(?:content|contents|contains|containing|mention|mentions|inside|"
+            r"which file|what file|says|say|text)\b",
+            q,
+        ):
+            intents.add("file_contents")
+        if re.search(
+            r"\b(?:read|show|view|summarize|summary|what does|what'?s in|what is in)\b",
+            q,
+        ) or re.search(r"\.(?:txt|md|py|json|csv|log|sh|conf|ini)\b", q):
+            intents.add("read_file")
+    app_alias = any(alias in q for alias in APP_ALIASES)
+    list_apps_query = bool(
+        re.search(
+            r"\b(?:list|what|which|show|find|is there|do i have|installed)\b.*"
+            r"\b(?:app|apps|application|applications|program|programs|software)\b",
+            q,
+        )
+        or re.search(
+            r"\b(?:app|apps|application|applications|program|programs|software)\b.*"
+            r"\b(?:installed|available)\b",
+            q,
+        )
+    )
+    if app_alias or _APP_HINT_RE.search(q) or re.match(
+        r"^(?:please\s+)?(?:open|launch|start|run)\b", q
+    ):
+        intents.add("apps")
+    elif re.search(
+        r"\b(?:app|apps|application|applications|program|programs)\b", q
+    ) and re.search(r"\b(?:open|launch|start|run|use|using|find|where)\b", q):
+        intents.add("apps")
+    if list_apps_query:
+        intents.add("list_apps")
+    return intents
+
+
+def select_tool_names(query, mint_context="", date_context=""):
+    """Pick only the tool schemas relevant to this query to cut prompt tokens."""
+    q = clean_text(query).lower()
+    intents = query_tool_intents(q)
+    names = []
+
+    def add(name):
+        if name not in names:
+            names.append(name)
+
+    # Current local date/time is injected directly for date questions so small
+    # models cannot ignore it or waste a tool round-trip just to learn today.
+    if "time" in intents and not date_context:
+        add("get_current_time")
+    if "calendar" in intents:
+        needs_calendar_tool = not date_context or bool(re.search(
+            r"\b(?:day of (?:the )?year|week number|iso week|"
+            r"days? (?:until|from|left|ago)|how many days|tomorrow|yesterday|"
+            r"next (?:week|month)|date of)\b|\d|"
+            r"\b(?:january|february|march|april|may|june|july|august|"
+            r"september|october|november|december)\b",
+            q,
+        ))
+        if needs_calendar_tool:
+            add("get_calendar_info")
+    if "holiday" in intents:
+        add("get_holiday")
+    if "moon" in intents:
+        add("get_moon_phase")
+    if "weather" in intents:
+        add("get_weather")
+    if "files" in intents:
+        add("search_files")
+        if "file_contents" in intents:
+            add("search_file_contents")
+        if "read_file" in intents:
+            add("read_text_file")
+    if "list_apps" in intents:
+        add("list_apps")
+    if "apps" in intents or "files" in intents:
+        add("suggest_open")
+    # When matching built-in help is already injected into the prompt, omit
+    # search_mint_help so the model answers in one round-trip instead of doing
+    # a redundant lookup call first.
+    if not mint_context and not _is_simple_open_command(q):
+        words = set(re.findall(r"[a-z0-9]+", q))
+        help_intent = bool(words & _HELP_INTENT_WORDS) or any(
+            term in q for term in ("linux mint", "cinnamon", "windows", "ubuntu")
+        )
+        if help_intent and (
+            _MINT_HINT_RE.search(q)
+            or _HELP_DESKTOP_RE.search(q)
+            or re.search(r"\b(?:linux|ubuntu|mint)\b", q)
+        ):
+            add("search_mint_help")
+    return names
 
 
 def tool_call_name(call):
@@ -1552,18 +1762,45 @@ def extract_pseudo_tool_call(content):
         text = fenced.group(1)
     if not (text.startswith("{") and text.endswith("}")):
         return None
+    obj = None
     try:
         obj = json.loads(text)
     except Exception:
-        return None
-    if not isinstance(obj, dict):
-        return None
-    name = obj.get("name")
+        obj = None
+
+    name = None
+    args = None
+    if isinstance(obj, dict):
+        name = obj.get("name")
+        fn = obj.get("function")
+        if not isinstance(name, str) and isinstance(fn, str):
+            name = fn
+        if not isinstance(name, str) and isinstance(fn, dict):
+            name = fn.get("name")
+        if args is None:
+            args = obj.get("parameters")
+        if args is None:
+            args = obj.get("arguments")
+        if args is None and isinstance(fn, dict):
+            args = fn.get("parameters")
+        if args is None and isinstance(fn, dict):
+            args = fn.get("arguments")
+    else:
+        # Some small models output a broken OpenAI-style call such as
+        # {"type":"function","function":"get_current_time","parameters"}
+        # where json.loads fails because the trailing key has no value.
+        fn_match = re.search(
+            r'"function"\s*:\s*(?:"([^"]+)"|\{[^{}]*"name"\s*:\s*"([^"]+)")',
+            text,
+            re.S,
+        )
+        name_match = re.search(r'"name"\s*:\s*"([^"]+)"', text)
+        if fn_match:
+            name = fn_match.group(1) or fn_match.group(2)
+        elif name_match and '"function"' in text:
+            name = name_match.group(1)
     if not isinstance(name, str) or not name.strip():
         return None
-    args = obj.get("parameters")
-    if args is None:
-        args = obj.get("arguments")
     if isinstance(args, str):
         try:
             args = json.loads(args)
@@ -1611,9 +1848,10 @@ def ollama_stream_chat(payload, messages, tools=None, on_delta=None):
         "model": model,
         "messages": messages,
         "stream": True,
+        "keep_alive": payload.get("keep_alive") or "10m",
         "options": {
             "temperature": float(payload.get("temperature", 0.4)),
-            "num_ctx": int(payload.get("context_size", 8192)),
+            "num_ctx": int(payload.get("context_size", 4096)),
         },
     }
     if tools:
@@ -1773,15 +2011,7 @@ def tool_execute(name, args, payload, apps_cache, suggestions=None):
             text = text[:max_chars] + "\n[... truncated ...]"
         return "Contents of %s:\n%s" % (shorten_home(path), text)
     if name == "get_current_time":
-        now = datetime.datetime.now().astimezone()
-        offset = now.strftime("%z")
-        if len(offset) == 5:
-            offset = offset[:3] + ":" + offset[3:]
-        tz = now.tzname() or "local time"
-        return (
-            "Current local date and time: %s, %s. Timezone: %s (UTC%s)."
-            % (now.strftime("%A, %B %d, %Y"), now.strftime("%I:%M:%S %p").lstrip("0"), tz, offset)
-        )
+        return local_datetime_report()
     if name == "get_weather":
         requests = requests_module()
         try:
@@ -1827,48 +2057,61 @@ def handle_ask(payload):
     if not query:
         raise HelperError("Type a question after ? first.")
     model = (payload.get("model") or "").strip() or "the selected model"
+    enable_tools = bool(payload.get("enable_tools", True))
+    intents = query_tool_intents(query)
+    mint_context = mint_help_for_prompt(query) if enable_tools else ""
+    date_context = local_date_context() if intents & {"time", "calendar", "holiday", "moon"} else ""
+    selected_names = select_tool_names(query, mint_context, date_context) if enable_tools else []
+    tools = [TOOL_BY_NAME[name] for name in selected_names if name in TOOL_BY_NAME]
+    if not tools:
+        tools = None
     messages = []
     system_prompt = payload.get("system_prompt")
     if not isinstance(system_prompt, str) or not system_prompt.strip():
         system_prompt = DEFAULT_SYSTEM_PROMPT
-    if payload.get("enable_tools", True) and (
-        "search_mint_help" not in system_prompt or "suggest_open" not in system_prompt
-    ):
-        extra = []
-        if "search_mint_help" not in system_prompt:
-            extra.append(
-                "Linux Mint / Cinnamon / Windows-switcher help (search_mint_help)"
+    if tools:
+        prompt_l = system_prompt.lower()
+        missing = []
+        if "search_mint_help" in selected_names and "search_mint_help" not in system_prompt:
+            missing.append("built-in Linux Mint help")
+        if (
+            "suggest_open" in selected_names
+            and "suggest_open" not in system_prompt
+            and "open button" not in prompt_l
+        ):
+            missing.append("clickable Open suggestions")
+        if missing or (
+            any(name.startswith("get_") for name in selected_names)
+            and "current" not in prompt_l
+        ):
+            system_prompt = (
+                system_prompt.rstrip()
+                + " Use the provided read-only tools when relevant for current facts"
+                + (", " + ", ".join(missing) if missing else "")
+                + ". Never invent tools."
             )
-        if "suggest_open" not in system_prompt:
-            extra.append(
-                "clickable Open buttons for matching apps or files (suggest_open, "
-                "which never opens anything by itself)"
-            )
-        system_prompt = (
-            system_prompt.rstrip()
-            + " Read-only tools are available for current date/time (get_current_time), "
-            + "weather and forecasts (get_weather), calendar dates and holidays "
-            + "(get_calendar_info, get_holiday), moon phases (get_moon_phase), and "
-            + ", ".join(extra)
-            + ". Use them when relevant."
-        )
     messages.append({"role": "system", "content": system_prompt})
-    if payload.get("enable_tools", True):
-        mint_context = mint_help_for_prompt(query)
-        if mint_context:
-            messages.append({"role": "system", "content": mint_context})
     history = payload.get("history") or []
     if isinstance(history, list):
-        for item in history[-12:]:
+        for item in history[-HISTORY_LIMIT:]:
             if not isinstance(item, dict):
                 continue
             role = item.get("role")
             content = item.get("content")
             if role in ("user", "assistant") and isinstance(content, str) and content.strip():
+                if len(content) > HISTORY_CHARS:
+                    content = content[:HISTORY_CHARS].rstrip() + "…"
                 messages.append({"role": role, "content": content})
-    messages.append({"role": "user", "content": query})
-
-    tools = TOOLS if payload.get("enable_tools", True) else None
+    context_parts = []
+    if mint_context:
+        context_parts.append(mint_context)
+    if date_context:
+        context_parts.append(date_context)
+    user_content = query
+    if context_parts:
+        user_content = "\n\n".join(context_parts) + "\n\nQuestion: " + query
+    messages.append({"role": "user", "content": user_content})
+    active_names = set(selected_names)
     apps_cache = None
     open_suggestions = []
     tool_rounds = 0
@@ -1917,8 +2160,9 @@ def handle_ask(payload):
             cleared = True
 
     def disable_tools_for(reason):
-        nonlocal tools, fallback_rounds
+        nonlocal tools, fallback_rounds, active_names
         tools = None
+        active_names = set()
         fallback_rounds += 1
         messages.append({
             "role": "user",
@@ -1940,43 +2184,45 @@ def handle_ask(payload):
             if msg.startswith("__TOOLS_UNSUPPORTED__"):
                 clear_stream()
                 tools = None
+                active_names = set()
                 continue
             raise
 
         if not tool_calls:
-            pseudo = extract_pseudo_tool_call(content)
-            if pseudo:
-                name, args = pseudo
-                if name in TOOL_NAMES:
-                    tool_calls = [{
-                        "id": "call_pseudo_%d" % tool_rounds,
-                        "function": {"name": name, "arguments": args, "index": 0},
-                    }]
-                    content = ""
-                else:
-                    clear_stream()
-                    if tools is not None and fallback_rounds < 2:
-                        disable_tools_for("The tool '%s' is not available." % name)
-                        continue
-                    emit({
-                        "type": "done",
-                        "text": "I couldn't answer that with the current model. Try rephrasing the question.",
-                    })
-                    return
-            else:
+            if tools is not None:
+                pseudo = extract_pseudo_tool_call(content)
+                if pseudo:
+                    name, args = pseudo
+                    if name in active_names:
+                        tool_calls = [{
+                            "id": "call_pseudo_%d" % tool_rounds,
+                            "function": {"name": name, "arguments": args, "index": 0},
+                        }]
+                        content = ""
+                    else:
+                        clear_stream()
+                        if fallback_rounds < 2:
+                            disable_tools_for("The tool '%s' is not available." % name)
+                            continue
+                        emit({
+                            "type": "done",
+                            "text": "I couldn't answer that with the current model. Try rephrasing the question.",
+                        })
+                        return
+            if not tool_calls:
                 final = content.strip()
                 emit({"type": "done", "text": final})
                 return
 
         # The model asked to use tools (natively or as printed JSON). Discard any
         # streamed preamble and run only the read-only tools we actually provide.
-        unknown = [tool_call_name(c) for c in tool_calls if tool_call_name(c) not in TOOL_NAMES]
+        unknown = [tool_call_name(c) for c in tool_calls if tool_call_name(c) not in active_names]
         if unknown:
             clear_stream()
             if tools is not None and fallback_rounds < 2:
                 disable_tools_for("The tool(s) %s are not available." % ", ".join(sorted(set(unknown))))
                 continue
-            valid = [c for c in tool_calls if tool_call_name(c) in TOOL_NAMES]
+            valid = [c for c in tool_calls if tool_call_name(c) in active_names]
             if not valid:
                 emit({
                     "type": "done",
@@ -2019,6 +2265,7 @@ def handle_ask(payload):
         tool_rounds += 1
         if tool_rounds >= 4:
             tools = None
+            active_names = set()
             messages.append({
                 "role": "user",
                 "content": "Using the information above, give the final answer to my original question now. Do not call more tools.",

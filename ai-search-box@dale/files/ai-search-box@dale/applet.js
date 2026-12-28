@@ -256,7 +256,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 .replace(/border\s*:[^;]*;?/g, "")
                 .replace(/margin-bottom\s*:[^;]*;?/g, "");
             this.menu.actor.style = style +
-                " background-color: rgba(" + r + "," + g + "," + b + ",0.68);" +
+                " background-color: rgba(" + r + "," + g + "," + b + ",0.84);" +
                 " border-radius: 18px;" +
                 " border: 1px solid rgba(128,128,128,0.28);" +
                 " margin-bottom: 18px;";
@@ -321,7 +321,6 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         } catch (e) {}
         if (this._view === "rows" || this._view === "idle") this._updateHeight();
         else if (this._view === "answer") {
-            this._setResultsHeight(this._maxResultsHeight());
             this._fitAnswerHeight();
         }
     }
@@ -1614,12 +1613,15 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         if (!text) return;
         const first = this._answerText.length === 0;
         this._answerText += text;
-        this._answerLabel.set_text(_formatAnswerText(this._answerText));
+        // Match the final trimmed display text so trailing whitespace/newlines
+        // streamed by the model cannot make the box shrink when done arrives.
+        this._answerLabel.set_text(_formatAnswerText(this._answerText.trim()));
         this._syncAnswerLabelHeight();
-        if (first) {
-            this._setResultsHeight(this._maxResultsHeight());
-            this._setStatus("Answering…", "process-working-symbolic");
-        }
+        // Keep the status row for thinking/tool phases only. Hiding it before
+        // answer text starts streaming avoids a height drop when the answer
+        // finishes and the status row disappears.
+        if (first) this._setStatus("");
+        this._fitAnswerHeight();
         this._scrollAnswerToBottom();
     }
 
@@ -1627,6 +1629,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerText = "";
         this._answerLabel.set_text("");
         this._updateAnswerButtons();
+        this._fitAnswerHeight();
     }
 
     _scrollAnswerToBottom() {
@@ -1666,7 +1669,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     }
 
     _fitAnswerHeight() {
+        if (this._fitAnswerPending) return;
+        this._fitAnswerPending = true;
         GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this._fitAnswerPending = false;
             if (this._destroyed || this._view !== "answer") return GLib.SOURCE_REMOVE;
             let target = 120;
             try {
@@ -1688,7 +1694,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _finishAnswer(finalText, sources, addToConversation, query) {
         if (typeof finalText === "string" && finalText.length > 0 && finalText.trim().length > 0) {
             this._answerText = finalText;
-            this._answerLabel.set_text(_formatAnswerText(finalText));
+            this._answerLabel.set_text(_formatAnswerText(finalText.trim()));
             this._syncAnswerLabelHeight();
         }
         if (Array.isArray(sources)) this._sources = sources;
@@ -1702,12 +1708,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._renderOpenOptions();
         this._updateAnswerButtons();
         if (this._answerText.trim().length > 0) {
-            this._setResultsHeight(this._maxResultsHeight());
             this._fitAnswerHeight();
         } else {
             this._setStatus("The model returned an empty answer.", "dialog-information-symbolic");
             this._answerStopped = true;
-            this._setResultsHeight(this._sources.length ? this._maxResultsHeight() : 120);
             this._fitAnswerHeight();
         }
 
@@ -1726,7 +1730,6 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._setStatus(this._answerError, "dialog-error-symbolic");
         if (this._sources.length > 0) this._renderSources(this._sources);
         this._updateAnswerButtons();
-        this._setResultsHeight(this._sources.length ? this._maxResultsHeight() : 120);
         this._fitAnswerHeight();
     }
 
@@ -2012,7 +2015,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const payload = {
             action: "ask",
             query: query,
-            history: this._conversation.slice(-12),
+            history: this._conversation.slice(-6),
             model: this.model,
             temperature: this.temperature,
             context_size: this.context_size,
@@ -2235,7 +2238,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
 
     _updateHeight() {
         if (this._view === "answer") {
-            this._setResultsHeight(this._answerText.trim().length || this._answerStreaming ? this._maxResultsHeight() : 96);
+            this._fitAnswerHeight();
             return;
         }
         if (this._view === "idle") {
