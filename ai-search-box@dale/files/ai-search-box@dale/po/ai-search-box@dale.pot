@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the Ollama Helper (AI Search) package.
+# This file is distributed under the same license as the Ollama Helper package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Ollama Helper (AI Search) 1.0.0\n"
+"Project-Id-Version: Ollama Helper 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 15:31-0500\n"
+"POT-Creation-Date: 2026-12-28 15:33-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,7 +61,7 @@ msgstr ""
 #: applet.js:566 applet.js:714 applet.js:916 applet.js:1071 applet.js:1739
 #: applet.js:2989 applet.js:2991 applet.js:3666 applet.js:3669 applet.js:3676
 #: applet.js:3692
-msgid "Ollama Helper (AI Search)"
+msgid "Ollama Helper"
 msgstr ""
 
 #: applet.js:526
@@ -259,7 +259,7 @@ msgid "Offline mode is on — web search is disabled in settings"
 msgstr ""
 
 #: applet.js:1451
-msgid "Ollama Helper (AI Search) — search apps and files, or ask your local AI"
+msgid "Ollama Helper — search apps and files, or ask your local AI"
 msgstr ""
 
 #: applet.js:1452
