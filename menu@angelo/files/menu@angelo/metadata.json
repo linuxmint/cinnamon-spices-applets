@@ -1,7 +1,7 @@
 {
     "uuid": "menu@angelo",
-    "name": "Angelomenu by Angelo",
-    "description": "A modernized Cinnamon menu with 6 opening effects",
+    "name": "Menu Aurora",
+    "description": "A refreshed Cinnamon menu with an overflowing round avatar and 6 opening effects",
     "max-instances": -1,
     "cinnamon-version": [
         "6.0",
@@ -9,5 +9,6 @@
         "6.4",
         "6.6",
         "6.8"
-    ]
+    ],
+    "version": "15.0"
 }

@@ -37,17 +37,17 @@ msgstr "Todas las aplicaciones"
 msgid "Alongside the search bar"
 msgstr "Junto a la barra de búsqueda"
 
-msgid "Angelomenu by Angelo"
-msgstr "Angelomenu by Angelo"
+msgid "Menu Aurora"
+msgstr "Menu Aurora"
 
-msgid "Angelomenu by Angelo - Opening effect"
-msgstr "Angelomenu by Angelo - Efecto de apertura"
+msgid "Menu Aurora - Opening effect"
+msgstr "Menu Aurora - Efecto de apertura"
 
-msgid "Angelomenu by Angelo - Search bar"
-msgstr "Angelomenu by Angelo - Barra de búsqueda"
+msgid "Menu Aurora - Search bar"
+msgstr "Menu Aurora - Barra de búsqueda"
 
-msgid "Angelomenu v14.5 by Angelo (custom Cinnamon menu with 6 opening effects)"
-msgstr "Angelomenu v14.5 by Angelo (menú de Cinnamon personalizado con 6 efectos de apertura)"
+msgid "Menu Aurora (custom Cinnamon menu with 6 opening effects)"
+msgstr "Menu Aurora (menú de Cinnamon personalizado con 6 efectos de apertura)"
 
 msgid "Appearance"
 msgstr "Apariencia"

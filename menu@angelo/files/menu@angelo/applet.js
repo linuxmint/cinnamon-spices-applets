@@ -1537,7 +1537,7 @@ class CinnamonMenuApplet extends Applet.TextIconApplet {
                     this._resetOpenEffect();
                 }
             } catch (e) {
-                global.logError("Angelomenu: keyframe effect failed: " + e);
+                global.logError("Menu Aurora: keyframe effect failed: " + e);
                 this._resetOpenEffect();
             }
         };
@@ -2846,7 +2846,6 @@ class CinnamonMenuApplet extends Applet.TextIconApplet {
     // Builds the user area: a round avatar that overflows the top edge of the menu
     // (half outside, half inside) and the user name right below it.
     _buildUserWidget(user) {
-        global.log("menu@angelo (modificato v14): avatar ripristinato, effetti aggiuntivi");
         this._avatarSize = 64;
         this._avatarUpdatePending = false;
 
@@ -2899,14 +2898,24 @@ class CinnamonMenuApplet extends Applet.TextIconApplet {
             let user = this._avatarUser;
             let size = this._avatarSize;
             let name = (user && user.is_loaded && user.get_real_name()) || GLib.get_real_name() || GLib.get_user_name();
-            this.userNameLabel.set_text(name);
 
             let file = (user && user.is_loaded) ? user.get_icon_file() : null;
             let base = `width: ${size}px; height: ${size}px; border-radius: ${size / 2}px;`;
-            if (file && GLib.file_test(file, GLib.FileTest.EXISTS))
+            let hasPhoto = !!file && GLib.file_test(file, GLib.FileTest.EXISTS);
+            this.userNameLabel.set_text(name);
+            if (hasPhoto) {
+                this._avatarActor.set_child(null);
                 this._avatarActor.set_style(base + ` background-image: url("file://${file}"); background-size: cover;`);
-            else
-                this._avatarActor.set_style(base + " background-color: rgba(255, 255, 255, 0.15);");
+            } else {
+                // No photo yet: solid gray circle with a person silhouette, no border.
+                this._avatarActor.set_child(new St.Icon({
+                    icon_name: 'avatar-default-symbolic',
+                    icon_type: St.IconType.SYMBOLIC,
+                    icon_size: size / 2,
+                    style: 'color: #ffffff;'
+                }));
+                this._avatarActor.set_style(base + " border: none; background-color: #3a3a3f;");
+            }
         } catch (e) {
             global.logError(e);
         }

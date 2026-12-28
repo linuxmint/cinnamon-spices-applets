@@ -37,16 +37,16 @@ msgstr ""
 msgid "Alongside the search bar"
 msgstr ""
 
-msgid "Angelomenu by Angelo"
+msgid "Menu Aurora"
 msgstr ""
 
-msgid "Angelomenu by Angelo - Opening effect"
+msgid "Menu Aurora - Opening effect"
 msgstr ""
 
-msgid "Angelomenu by Angelo - Search bar"
+msgid "Menu Aurora - Search bar"
 msgstr ""
 
-msgid "Angelomenu v14.5 by Angelo (custom Cinnamon menu with 6 opening effects)"
+msgid "Menu Aurora (custom Cinnamon menu with 6 opening effects)"
 msgstr ""
 
 msgid "Appearance"
