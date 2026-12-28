@@ -373,6 +373,15 @@ class MintMonitor extends Applet.Applet {
         chart.connect('repaint', area => this.paint(area, card, false));
         chart.connect('notify::mapped', () => this.redrawChart(chart, card));
         button.connect('clicked', () => this.queueDetails(metric.id, Clutter.get_current_event()));
+        button.reactive = this._draggable.inhibit;
+    }
+
+    _setAppletReactivity() {
+        super._setAppletReactivity();
+        // Metric buttons consume presses, so let the applet receive them in panel edit mode.
+        // The base constructor can call this before the cards exist.
+        for (const { button } of this.cards?.values() ?? [])
+            button.reactive = this._draggable.inhibit;
     }
 
     on_applet_added_to_panel() {
