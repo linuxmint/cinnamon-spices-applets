@@ -149,8 +149,12 @@ function _parseDurationText(text) {
         const unit = m[2].charAt(0);
         const factor = unit === "s" ? 1000 : unit === "m" ? 60000 : unit === "h" ? 3600000 : 86400000;
         ms += value * factor;
-        const full = unit === "s" ? "second" : unit === "m" ? "minute" : unit === "h" ? "hour" : "day";
-        parts.push(value + " " + full + (value === 1 ? "" : "s"));
+        let full;
+        if (unit === "s") full = value === 1 ? _("second") : _("seconds");
+        else if (unit === "m") full = value === 1 ? _("minute") : _("minutes");
+        else if (unit === "h") full = value === 1 ? _("hour") : _("hours");
+        else full = value === 1 ? _("day") : _("days");
+        parts.push(value + " " + full);
     }
     if (!matched || ms <= 0) return null;
     const leftover = raw.replace(re, " ").replace(/\b(?:and)\b/g, " ").replace(/[,\s]+/g, " ").trim();
@@ -161,7 +165,7 @@ function _parseDurationText(text) {
 function _formatClockLabel(date) {
     let hour = date.getHours();
     const minute = String(date.getMinutes()).padStart(2, "0");
-    const suffix = hour >= 12 ? "PM" : "AM";
+    const suffix = hour >= 12 ? _("PM") : _("AM");
     hour = hour % 12 || 12;
     return hour + ":" + minute + " " + suffix;
 }
@@ -519,14 +523,14 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             if (this._destroyed || handled) return;
             if (msg.type === "error") {
                 handled = true;
-                try { Main.notify("AI Search", msg.message || "Could not clear document cache."); } catch (e) {}
+                try { Main.notify(_("AI Search"), msg.message || _("Could not clear document cache.")); } catch (e) {}
             } else if (msg.type === "done") {
                 handled = true;
-                try { Main.notify("AI Search", msg.text || "Document cache cleared."); } catch (e) {}
+                try { Main.notify(_("AI Search"), msg.text || _("Document cache cleared.")); } catch (e) {}
             }
         }, (code) => {
             if (!this._destroyed && !handled && code !== 0) {
-                try { Main.notify("AI Search", "Document cache clear stopped."); } catch (e) {}
+                try { Main.notify(_("AI Search"), _("Document cache clear stopped.")); } catch (e) {}
             }
         });
     }
@@ -534,7 +538,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _exportConversation() {
         const conv = Array.isArray(this._conversation) ? this._conversation : [];
         if (!conv.length) {
-            try { Main.notify("AI Search", "No conversation to export."); } catch (e) {}
+            try { Main.notify(_("AI Search"), _("No conversation to export.")); } catch (e) {}
             return;
         }
         const now = new Date();
@@ -543,10 +547,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
         const dir = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOCUMENTS) || GLib.get_home_dir();
         const path = dir + "/ai-search-conversation-" + stamp + ".md";
-        const lines = ["# AI Search conversation", ""];
+        const lines = ["# " + _("AI Search conversation"), ""];
         for (let item of conv) {
             if (!item || !item.content) continue;
-            lines.push((item.role === "user" ? "## You" : "## Assistant"), "", item.content, "");
+            lines.push((item.role === "user" ? "## " + _("You") : "## " + _("Assistant")), "", item.content, "");
         }
         const content = lines.join("\n") + "\n";
         try {
@@ -557,9 +561,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 (f, res) => {
                     try {
                         f.replace_contents_finish(res);
-                        try { Main.notify("AI Search", "Exported conversation: " + path); } catch (e) {}
+                        try { Main.notify(_("AI Search"), _("Exported conversation: %s").format(path)); } catch (e) {}
                     } catch (e) {
-                        try { Main.notify("AI Search", "Could not export conversation: " + e.message); } catch (e2) {}
+                        try { Main.notify(_("AI Search"), _("Could not export conversation: %s").format(e.message)); } catch (e2) {}
                     }
                 });
         } catch (e) {
@@ -707,7 +711,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._recentQueryIndex = -1;
         this._cancelTimers();
         this._saveState();
-        try { Main.notify("AI Search", "Saved history, app usage, and timers cleared"); } catch (e) {}
+        try { Main.notify(_("AI Search"), _("Saved history, app usage, and timers cleared")); } catch (e) {}
         if (this._view === "idle") this._showIdle();
     }
 
@@ -907,7 +911,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         if (!this._ready && !this.set_applet_tooltip) return;
         try {
             const model = this.model || "Ollama";
-            this.set_applet_tooltip("AI Search (" + model + ") — click to open");
+            this.set_applet_tooltip(_("AI Search (%s) — click to open").format(model));
         } catch (e) {}
     }
 
@@ -1047,7 +1051,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerContainer.add_actor(this._followupActionsBox);
 
         // Sources
-        this._sourcesHeader = new St.Label({ text: "Sources", style_class: "ai-sources-header" });
+        this._sourcesHeader = new St.Label({ text: _("Sources"), style_class: "ai-sources-header" });
         this._sourcesHeader.hide();
         this._answerContainer.add_actor(this._sourcesHeader);
         this._sourcesBox = new St.BoxLayout({ vertical: true, style_class: "ai-sources-box", x_expand: true });
@@ -1062,7 +1066,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._cancelTimersItem = new PopupMenu.PopupMenuItem(_("Cancel all timers"));
         this._signalManager.connect(this._cancelTimersItem, "activate", () => {
             this._cancelTimers();
-            try { Main.notify("AI Search", "All timers and reminders cancelled"); } catch (e) {}
+            try { Main.notify(_("AI Search"), _("All timers and reminders cancelled")); } catch (e) {}
         });
         this._applet_context_menu.addMenuItem(this._cancelTimersItem);
 
@@ -1080,7 +1084,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._signalManager.connect(this._exportConversationItem, "activate", () => this._exportConversation());
         this._applet_context_menu.addMenuItem(this._exportConversationItem);
 
-        this._modelMenuItem = new PopupMenu.PopupSubMenuMenuItem("Model");
+        this._modelMenuItem = new PopupMenu.PopupSubMenuMenuItem(_("Model"));
         this._applet_context_menu.addMenuItem(this._modelMenuItem);
         this._populateModelMenu();
         try {
@@ -1164,7 +1168,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             this._answerStopped = true;
             this._busy = false;
             if (this._view === "answer") {
-                this._setStatus("Stopped. Press Enter to try again.", "dialog-information-symbolic");
+                this._setStatus(_("Stopped. Press Enter to try again."), "dialog-information-symbolic");
                 if (this._sources.length > 0) this._renderSources(this._sources);
                 this._updateAnswerButtons();
                 this._fitAnswerHeight();
@@ -1366,12 +1370,12 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             return;
         }
         if (!parsed.q) {
-            if (parsed.mode === "ask") this._showHint("Type a question after ?");
-            else if (parsed.mode === "web") this._showHint("Type a search after !");
-            else if (parsed.mode === "web_ai") this._showHint("Type a question after @");
-            else if (parsed.mode === "apps") this._showHint("Type an app name after >");
-            else if (parsed.mode === "folders") this._showHint("Type a folder name after //");
-            else if (parsed.mode === "files") this._showHint("Type a file name after /");
+            if (parsed.mode === "ask") this._showHint(_("Type a question after ?"));
+            else if (parsed.mode === "web") this._showHint(_("Type a search after !"));
+            else if (parsed.mode === "web_ai") this._showHint(_("Type a question after @"));
+            else if (parsed.mode === "apps") this._showHint(_("Type an app name after >"));
+            else if (parsed.mode === "folders") this._showHint(_("Type a folder name after //"));
+            else if (parsed.mode === "files") this._showHint(_("Type a file name after /"));
             else this._showIdle();
             return;
         }
@@ -1382,7 +1386,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         }
         if (parsed.mode === "web_ai" || parsed.mode === "web") {
             if (this.offline_mode) {
-                this._showHint("Offline mode is on — web search is disabled in settings");
+                this._showHint(_("Offline mode is on — web search is disabled in settings"));
                 return;
             }
             if (parsed.mode === "web_ai") {
@@ -1442,11 +1446,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._clearContainer(this._rowsContainer);
 
         const lines = [
-            { text: "Search apps and files — or ask your local AI", cls: "ai-search-help-title", opacity: 255 },
-            { text: "?  Ask Ollama   @  Web + AI   :  Clipboard actions", cls: "ai-search-help-line", opacity: 210 },
-            { text: "!  Web results   >  apps   /  files   //  folders", cls: "ai-search-help-line", opacity: 210 },
-            { text: "Enter open · Shift+Enter Google · Esc close", cls: "ai-search-help-line", opacity: 165 },
-            { text: "Model: " + (this.model || "—") + " · history: " + Math.floor(this._conversation.length / 2) + " messages", cls: "ai-search-help-line", opacity: 150 },
+            { text: _("Search apps and files — or ask your local AI"), cls: "ai-search-help-title", opacity: 255 },
+            { text: _("?  Ask Ollama   @  Web + AI   :  Clipboard actions"), cls: "ai-search-help-line", opacity: 210 },
+            { text: _("!  Web results   >  apps   /  files   //  folders"), cls: "ai-search-help-line", opacity: 210 },
+            { text: _("Enter open · Shift+Enter Google · Esc close"), cls: "ai-search-help-line", opacity: 165 },
+            { text: _("Model: %s · history: %d messages").format(this.model || "—", Math.floor(this._conversation.length / 2)), cls: "ai-search-help-line", opacity: 150 },
         ];
         this._helpLineCount = lines.length;
         for (let line of lines) {
@@ -1500,13 +1504,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 if (this._destroyed) return;
                 const value = String(text || "").trim();
                 if (!value) {
-                    this._showHint("Clipboard is empty");
+                    this._showHint(_("Clipboard is empty"));
                     return;
                 }
                 callback(value);
             });
         } catch (e) {
-            this._showHint("Could not read the clipboard");
+            this._showHint(_("Could not read the clipboard"));
         }
     }
 
@@ -1550,9 +1554,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             rows.push({
                 id: "clipboard:summarize",
                 icon: "edit-copy-symbolic",
-                title: "Summarize clipboard",
-                subtitle: "Short summary of copied text",
-                badge: "Clip",
+                title: _("Summarize clipboard"),
+                subtitle: _("Short summary of copied text"),
+                badge: _("Clip"),
                 activate: () => this._runClipboardAction("summarize", ""),
             });
         }
@@ -1560,9 +1564,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             rows.push({
                 id: "clipboard:explain",
                 icon: "dialog-information-symbolic",
-                title: "Explain clipboard",
-                subtitle: "Explain copied text or code in plain language",
-                badge: "Clip",
+                title: _("Explain clipboard"),
+                subtitle: _("Explain copied text or code in plain language"),
+                badge: _("Clip"),
                 activate: () => this._runClipboardAction("explain", ""),
             });
         }
@@ -1570,9 +1574,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             rows.push({
                 id: "clipboard:fix",
                 icon: "edit-copy-symbolic",
-                title: "Fix grammar and wording",
-                subtitle: "Correct copied text and return the fixed version",
-                badge: "Clip",
+                title: _("Fix grammar and wording"),
+                subtitle: _("Correct copied text and return the fixed version"),
+                badge: _("Clip"),
                 activate: () => this._runClipboardAction("fix", ""),
             });
         }
@@ -1582,9 +1586,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             rows.push({
                 id: "clipboard:translate",
                 icon: "web-browser-symbolic",
-                title: lang ? "Translate clipboard to " + lang : "Translate clipboard to…",
-                subtitle: lang ? "Translate copied text and return only the translation" : "Type :translate <language>",
-                badge: "Clip",
+                title: lang ? _("Translate clipboard to %s").format(lang) : _("Translate clipboard to…"),
+                subtitle: lang ? _("Translate copied text and return only the translation") : _("Type :translate <language>"),
+                badge: _("Clip"),
                 activate: () => {
                     if (lang) this._runClipboardAction("translate", lang);
                     else this._setSearchText(":translate ");
@@ -1596,8 +1600,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 id: "clipboard:help",
                 selectable: false,
                 icon: "dialog-information-symbolic",
-                title: "Clipboard actions",
-                subtitle: "Use :summarize, :explain, :fix, or :translate <language>",
+                title: _("Clipboard actions"),
+                subtitle: _("Use :summarize, :explain, :fix, or :translate <language>"),
                 badge: "",
             });
         }
@@ -1623,10 +1627,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _startTimer(info) {
         if (!info || !info.ms) return;
         const ms = Math.max(1000, Math.min(Math.round(info.ms), 2147483647));
-        const title = info.kind === "reminder" ? "Reminder" : "Timer";
+        const title = info.kind === "reminder" ? _("Reminder") : _("Timer");
         const body = info.kind === "reminder"
-            ? (info.message || ("Reminder: " + info.label + " elapsed."))
-            : ("Timer finished: " + info.label);
+            ? (info.message || _("Reminder: %s elapsed.").format(info.label))
+            : _("Timer finished: %s").format(info.label);
         if (!Array.isArray(this._timers)) this._timers = [];
         const timer = {
             id: ++this._timerSeq,
@@ -1639,8 +1643,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._timers.push(timer);
         this._scheduleTimer(timer, ms);
         this._saveState();
-        const kindLabel = info.kind === "reminder" ? "Reminder" : "Timer";
-        this._showHint(kindLabel + " set: " + info.label + " · " + this._timers.length + " active");
+        const kindLabel = info.kind === "reminder" ? _("Reminder") : _("Timer");
+        this._showHint(_("%s set: %s · %d active").format(kindLabel, info.label, this._timers.length));
     }
 
     _cancelTimer(id) {
@@ -1683,8 +1687,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             const timer = {
                 id: id || ++this._timerSeq,
                 sourceId: 0,
-                label: String(item.label || "Timer"),
-                title: String(item.title || "Timer"),
+                label: String(item.label || _("Timer")),
+                title: String(item.title || _("Timer")),
                 body: String(item.body || ""),
                 endsAt: Number(item.endsAt) || 0,
             };
@@ -1701,7 +1705,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 if (this._destroyed) return GLib.SOURCE_REMOVE;
                 for (let timer of missed) {
                     try {
-                        Main.notify(timer.title, "Missed while Cinnamon was reloaded: " + timer.body);
+                        Main.notify(timer.title, _("Missed while Cinnamon was reloaded: %s").format(timer.body));
                     } catch (e) {}
                 }
                 return GLib.SOURCE_REMOVE;
@@ -1719,8 +1723,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                     id: "timer:list:empty",
                     selectable: false,
                     icon: "alarm-symbolic",
-                    title: "No active timers or reminders",
-                    subtitle: "Try: set a timer for 10 minutes",
+                    title: _("No active timers or reminders"),
+                    subtitle: _("Try: set a timer for 10 minutes"),
                     badge: "",
                 });
             }
@@ -1729,16 +1733,16 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 const cancel = () => {
                     this._cancelTimer(timer.id);
                     if (this._timers.length) this._showTimerAction({ kind: "list" });
-                    else this._showHint("No active timers");
-                    try { Main.notify("AI Search", "Timer cancelled: " + timer.label); } catch (e) {}
+                    else this._showHint(_("No active timers"));
+                    try { Main.notify(_("AI Search"), _("Timer cancelled: %s").format(timer.label)); } catch (e) {}
                 };
                 rows.push({
                     id: "timer:list:" + timer.id,
                     icon: "alarm-symbolic",
-                    title: (timer.title === "Reminder" ? "Reminder: " : "Timer: ") + timer.label,
-                    subtitle: (timer.body ? timer.body + " · " : "") + "ends in " + remaining,
+                    title: (timer.title === _("Reminder") ? _("Reminder: %s") : _("Timer: %s")).format(timer.label),
+                    subtitle: timer.body ? _("%s · ends in %s").format(timer.body, remaining) : _("ends in %s").format(remaining),
                     badge: timer.title,
-                    actions: [{ icon: "process-stop-symbolic", label: "Cancel", activate: cancel }],
+                    actions: [{ icon: "process-stop-symbolic", label: _("Cancel"), activate: cancel }],
                     activate: cancel,
                 });
             }
@@ -1746,12 +1750,12 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 rows.push({
                     id: "timer:cancel",
                     icon: "process-stop-symbolic",
-                    title: "Cancel all timers and reminders",
-                    subtitle: timers.length + " active",
-                    badge: "Timer",
+                    title: _("Cancel all timers and reminders"),
+                    subtitle: _("%d active").format(timers.length),
+                    badge: _("Timer"),
                     activate: () => {
                         this._cancelTimers();
-                        this._showHint("All timers and reminders cancelled");
+                        this._showHint(_("All timers and reminders cancelled"));
                     },
                 });
             }
@@ -1759,26 +1763,25 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             rows.push({
                 id: "timer:cancel",
                 icon: "process-stop-symbolic",
-                title: "Cancel all timers and reminders",
-                subtitle: (this._timers ? this._timers.length : 0) + " active",
-                badge: "Timer",
+                title: _("Cancel all timers and reminders"),
+                subtitle: _("%d active").format(this._timers ? this._timers.length : 0),
+                badge: _("Timer"),
                 activate: () => {
                     this._cancelTimers();
-                    this._showHint("All timers and reminders cancelled");
+                    this._showHint(_("All timers and reminders cancelled"));
                 },
             });
         } else {
             const isReminder = info.kind === "reminder";
-            let subtitle = isReminder
-                ? (info.message ? ("Remind you to " + info.message) : "Reminder in " + info.label)
-                : "Notify after " + info.label;
-            if (isReminder && info.message) subtitle += " in " + info.label;
+            const subtitle = isReminder
+                ? (info.message ? _("Remind you to %s in %s").format(info.message, info.label) : _("Reminder in %s").format(info.label))
+                : _("Notify after %s").format(info.label);
             rows.push({
                 id: "timer:" + info.kind + ":" + info.ms + ":" + (info.message || ""),
                 icon: "alarm-symbolic",
-                title: (isReminder ? "Set reminder: " : "Set timer: ") + info.label,
+                title: (isReminder ? _("Set reminder: %s") : _("Set timer: %s")).format(info.label),
                 subtitle: subtitle,
-                badge: isReminder ? "Reminder" : "Timer",
+                badge: isReminder ? _("Reminder") : _("Timer"),
                 activate: () => this._startTimer(info),
             });
         }
@@ -1804,13 +1807,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     }
 
     _makeAskRow(query) {
-        const toolsText = this.enable_tools ? " · can search files & apps" : "";
+        const toolsText = this.enable_tools ? _(" · can search files & apps") : "";
         return {
             id: "action:ask:" + query,
             icon: "system-run-symbolic",
-            title: "Ask Ollama: “" + _truncate(query, 70) + "”",
-            subtitle: "Model: " + (this.model || "—") + toolsText,
-            badge: "AI",
+            title: _("Ask Ollama: “%s”").format(_truncate(query, 70)),
+            subtitle: _("Model: %s%s").format(this.model || "—", toolsText),
+            badge: _("AI"),
             activate: () => this._startAsk(query),
         };
     }
@@ -1819,9 +1822,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         return {
             id: "action:webai:" + query,
             icon: "web-browser-symbolic",
-            title: "Search the web + AI summary: “" + _truncate(query, 70) + "”",
-            subtitle: "Web results · top " + (Number(this.web_summary_pages) || 3) + " pages · " + (this.model || "—"),
-            badge: "Web+AI",
+            title: _("Search the web + AI summary: “%s”").format(_truncate(query, 70)),
+            subtitle: _("Web results · top %d pages · %s").format(Number(this.web_summary_pages) || 3, this.model || "—"),
+            badge: _("Web+AI"),
             activate: () => this._startWebAI(query),
         };
     }
@@ -1830,9 +1833,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         return {
             id: "action:web:" + query,
             icon: "web-browser-symbolic",
-            title: "Search DuckDuckGo for “" + _truncate(query, 70) + "”",
-            subtitle: "Press Enter, or wait a moment…",
-            badge: "Web",
+            title: _("Search DuckDuckGo for “%s”").format(_truncate(query, 70)),
+            subtitle: _("Press Enter, or wait a moment…"),
+            badge: _("Web"),
             activate: () => this._startWeb(query),
         };
     }
@@ -1841,9 +1844,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         return {
             id: "action:browser:" + query,
             icon: "web-browser-symbolic",
-            title: "Search Google in browser for “" + _truncate(query, 70) + "”",
+            title: _("Search Google in browser for “%s”").format(_truncate(query, 70)),
             subtitle: this.browser_search_url || "https://www.google.com/search?q=",
-            badge: "Web",
+            badge: _("Web"),
             activate: () => this._openBrowserSearch(query),
         };
     }
@@ -2202,8 +2205,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 id: "noapps:" + query,
                 selectable: false,
                 icon: "application-x-executable-symbolic",
-                title: "No matching apps",
-                subtitle: this._appsLoadedAt === 0 ? "Still loading the app list…" : "Try a different name or prefix",
+                title: _("No matching apps"),
+                subtitle: this._appsLoadedAt === 0 ? _("Still loading the app list…") : _("Try a different name or prefix"),
                 badge: "",
             });
         }
@@ -2221,7 +2224,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             fullcolor: true,
             title: app.name,
             subtitle: app.comment || app.generic || app.id,
-            badge: "App",
+            badge: _("App"),
             activate: () => {
                 this._launchApp(app);
                 this._afterExternalAction();
@@ -2233,19 +2236,19 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const actions = [
             {
                 icon: "edit-copy-symbolic",
-                label: "Copy path",
+                label: _("Copy path"),
                 activate: () => this._copyToClipboard(f.path),
             },
         ];
         if (f.dir && f.dir !== f.path) {
             actions.push({
                 icon: "folder-symbolic",
-                label: "Copy folder",
+                label: _("Copy folder"),
                 activate: () => this._copyToClipboard(f.dir),
             });
             actions.push({
                 icon: "folder-symbolic",
-                label: f.is_dir ? "Parent" : "Folder",
+                label: f.is_dir ? _("Parent") : _("Folder"),
                 activate: () => {
                     this._openPath(f.dir);
                     this._afterExternalAction();
@@ -2264,7 +2267,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             icon: f.is_dir ? "folder-symbolic" : (isImage ? f.path : "text-x-generic-symbolic"),
             title: f.name || f.path,
             subtitle: _formatFileSubtitle(f),
-            badge: system ? (f.is_dir ? "System folder" : "System") : (f.is_dir ? "Folder" : "File"),
+            badge: system ? (f.is_dir ? _("System folder") : _("System")) : (f.is_dir ? _("Folder") : _("File")),
             actions: this._makeFileActions(f),
             activate: () => {
                 this._openPath(f.path);
@@ -2274,13 +2277,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     }
 
     _makeContentRow(c) {
-        const loc = c.page ? ("page " + c.page) : String(c.line_no || "");
+        const loc = c.page ? _("page %d").format(c.page) : String(c.line_no || "");
         return {
             id: "content:" + c.path + ":" + (c.line_no || 0),
             icon: "edit-find-symbolic",
             title: c.name,
             subtitle: _shortenHome(c.dir) + (loc ? ":" + loc : "") + " · " + (c.line || ""),
-            badge: c.kind ? ("In " + c.kind) : "In file",
+            badge: c.kind ? _("In %s").format(c.kind) : _("In file"),
             actions: this._makeFileActions(c),
             activate: () => {
                 this._openPath(c.path);
@@ -2403,8 +2406,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 id: "calc:" + result,
                 icon: "accessories-calculator-symbolic",
                 title: hasEquals ? String(result) : "= " + result,
-                subtitle: "Press Enter to copy · " + this._localQuery,
-                badge: "Calc",
+                subtitle: _("Press Enter to copy · ") + this._localQuery,
+                badge: _("Calc"),
                 activate: () => {
                     this._copyToClipboard(String(result));
                     this._afterExternalAction();
@@ -2419,8 +2422,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 id: "url:" + url,
                 icon: "web-browser-symbolic",
                 title: _truncate(url, 90),
-                subtitle: "Open in default browser",
-                badge: "URL",
+                subtitle: _("Open in default browser"),
+                badge: _("URL"),
                 activate: () => {
                     this._openUrl(url);
                     this._afterExternalAction();
@@ -2442,7 +2445,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 id: "loading:files",
                 selectable: false,
                 icon: "process-working-symbolic",
-                title: "Searching files…",
+                title: _("Searching files…"),
                 subtitle: "",
                 badge: "",
             });
@@ -2458,8 +2461,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 id: "loading:content",
                 selectable: false,
                 icon: "process-working-symbolic",
-                title: searchingDocs ? "Searching inside documents…" : "Searching inside files…",
-                subtitle: this._local.status || "Name results are ready; content results will appear here",
+                title: searchingDocs ? _("Searching inside documents…") : _("Searching inside files…"),
+                subtitle: this._local.status || _("Name results are ready; content results will appear here"),
                 badge: "",
             });
         }
@@ -2471,8 +2474,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 id: "nofiles:" + this._localQuery,
                 selectable: false,
                 icon: "text-x-generic-symbolic",
-                title: "No matching files",
-                subtitle: this.search_content ? "Name and content searches found nothing" : "Try a different name",
+                title: _("No matching files"),
+                subtitle: this.search_content ? _("Name and content searches found nothing") : _("Try a different name"),
                 badge: "",
             });
         }
@@ -2481,7 +2484,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 id: "localerror",
                 selectable: false,
                 icon: "dialog-error-symbolic",
-                title: "Local search problem",
+                title: _("Local search problem"),
                 subtitle: this._local.error,
                 badge: "",
             });
@@ -2491,7 +2494,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 id: "localnotice",
                 selectable: false,
                 icon: "dialog-information-symbolic",
-                title: "Document search",
+                title: _("Document search"),
                 subtitle: this._local.notice,
                 badge: "",
             });
@@ -2803,7 +2806,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         if (this._answerText.trim().length > 0) {
             this._fitAnswerHeight();
         } else {
-            this._setStatus("The model returned an empty answer.", "dialog-information-symbolic");
+            this._setStatus(_("The model returned an empty answer."), "dialog-information-symbolic");
             this._answerStopped = true;
             this._fitAnswerHeight();
         }
@@ -2820,7 +2823,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerStreaming = false;
         this._busy = false;
         this._answerStopped = true;
-        this._answerError = message || "Something went wrong.";
+        this._answerError = message || _("Something went wrong.");
         this._setStatus(this._answerError, "dialog-error-symbolic");
         if (this._sources.length > 0) this._renderSources(this._sources);
         this._updateAnswerButtons();
@@ -2835,10 +2838,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerStopped = true;
         this._busy = false;
         if (mode === "web") {
-            this._showWebError("Web search cancelled.");
+            this._showWebError(_("Web search cancelled."));
             return;
         }
-        this._setStatus("Stopped. Press Enter to try again.", "dialog-information-symbolic");
+        this._setStatus(_("Stopped. Press Enter to try again."), "dialog-information-symbolic");
         if (this._sources.length > 0) this._renderSources(this._sources);
         this._updateAnswerButtons();
         this._fitAnswerHeight();
@@ -2866,7 +2869,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             this._copyFlashId = 0;
         }
         if (this._view === "answer" && !this._answerStreaming) {
-            this._setStatus("Copied to clipboard", "emblem-ok-symbolic");
+            this._setStatus(_("Copied to clipboard"), "emblem-ok-symbolic");
             this._copyFlashId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1800, () => {
                 this._copyFlashId = 0;
                 if (!this._destroyed && this._view === "answer" && !this._answerStreaming) {
@@ -2964,9 +2967,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
         const dir = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOCUMENTS) || GLib.get_home_dir();
         const path = dir + "/ai-search-note-" + stamp + ".md";
-        const parts = ["# AI Search note", "", text];
+        const parts = ["# " + _("AI Search note"), "", text];
         if (Array.isArray(this._sources) && this._sources.length > 0) {
-            parts.push("", "## Sources");
+            parts.push("", "## " + _("Sources"));
             for (let i = 0; i < this._sources.length; i++) {
                 const src = this._sources[i] || {};
                 parts.push((i + 1) + ". " + (src.title || src.url || "") + (src.url ? "\n   " + src.url : ""));
@@ -2981,9 +2984,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 (f, res) => {
                     try {
                         f.replace_contents_finish(res);
-                        try { Main.notify("AI Search", "Saved note: " + path); } catch (e) {}
+                        try { Main.notify(_("AI Search"), _("Saved note: %s").format(path)); } catch (e) {}
                     } catch (e) {
-                        try { Main.notify("AI Search", "Could not save note: " + e.message); } catch (e2) {}
+                        try { Main.notify(_("AI Search"), _("Could not save note: %s").format(e.message)); } catch (e2) {}
                     }
                 });
         } catch (e) {
@@ -3017,7 +3020,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             path: String(opt.path || ""),
             id: String(opt.id || ""),
             icon: String(opt.icon || ""),
-            label: String(opt.label || ("Open " + (opt.name || (kind === "app" ? "app" : "item")))),
+            label: String(opt.label || _("Open %s").format(opt.name || (kind === "app" ? _("app") : _("item")))),
         });
         return true;
     }
@@ -3041,7 +3044,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 icon_size: 15,
             }));
             const label = new St.Label({
-                text: _truncate(opt.label || ("Open " + (opt.name || "item")), 46),
+                text: _truncate(opt.label || _("Open %s").format(opt.name || _("item")), 46),
                 style_class: "ai-open-button-label",
             });
             try { label.get_clutter_text().ellipsize = EllipsizeMode.END; } catch (e) {}
@@ -3141,7 +3144,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 path: app.path,
                 id: app.id,
                 icon: app.icon,
-                label: "Open " + app.name,
+                label: _("Open ") + app.name,
             });
         }
     }
@@ -3158,7 +3161,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         for (let src of sources) {
             const inner = new St.BoxLayout({ vertical: false, style_class: "ai-source-inner", x_expand: true });
             inner.x_fill = true;
-            const num = new St.Label({ text: "[" + (src.index || "") + "]", style_class: "ai-source-index" });
+            const num = new St.Label({ text: _("[") + (src.index || "") + "]", style_class: "ai-source-index" });
             inner.add_actor(num);
             const textBox = new St.BoxLayout({ vertical: true, x_expand: true });
             const title = new St.Label({ text: _truncate(src.title || src.url || "", 92), style_class: "ai-source-title", x_expand: true });
@@ -3184,7 +3187,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 can_focus: false,
                 reactive: true,
                 track_hover: true,
-                accessible_name: _("Open source") + ": " + (src.title || src.url || ""),
+                accessible_name: _("Open source: %s").format(src.title || src.url || ""),
                 x_expand: true,
                 child: inner,
             });
@@ -3225,7 +3228,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._activeQuery = query;
         this._answerIsClipboard = false;
         this._recordRecentQuery(query);
-        this._enterAnswerView("ask", "Thinking with " + (this.model || "Ollama") + "…");
+        this._enterAnswerView("ask", _("Thinking with %s…").format(this.model || "Ollama"));
         const payload = {
             action: "ask",
             query: query,
@@ -3264,10 +3267,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 }
                 this._finishAnswer(msg.text || this._answerText, null, true, query);
             } else if (msg.type === "error") {
-                this._failAnswer(msg.message || "Ollama request failed.", "ask");
+                this._failAnswer(msg.message || _("Ollama request failed."), "ask");
             } else if (msg.type === "helper_exit") {
                 if (!this._answerError) {
-                    this._failAnswer("The helper process stopped unexpectedly. Check Cinnamon's logs for details.", "ask");
+                    this._failAnswer(_("The helper process stopped unexpectedly. Check Cinnamon's logs for details."), "ask");
                 }
             }
         });
@@ -3281,13 +3284,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         query = String(query || "").trim();
         if (!query) return;
         if (this.offline_mode) {
-            this._showHint("Offline mode is on — web search is disabled in settings");
+            this._showHint(_("Offline mode is on — web search is disabled in settings"));
             return;
         }
         this._webPending = false;
         this._activeQuery = query;
         this._recordRecentQuery(query);
-        this._enterAnswerView("web", "Searching DuckDuckGo…");
+        this._enterAnswerView("web", _("Searching DuckDuckGo…"));
         const payload = {
             action: "web",
             query: query,
@@ -3310,10 +3313,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                     this._showWebResults(results);
                 }
             } else if (msg.type === "error") {
-                this._showWebError(msg.message || "Web search failed.");
+                this._showWebError(msg.message || _("Web search failed."));
             } else if (msg.type === "helper_exit") {
                 if (this._view === "answer") {
-                    this._showWebError("Web search helper stopped unexpectedly.");
+                    this._showWebError(_("Web search helper stopped unexpectedly."));
                 }
             }
         });
@@ -3333,7 +3336,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 icon: "web-browser-symbolic",
                 title: r.title || r.url,
                 subtitle: _displayUrl(r.url) + (snippet ? " — " + snippet : ""),
-                badge: r.engine === "Bing" ? "Bing" : (r.engine === "SearXNG" ? "SearXNG" : "Web"),
+                badge: r.engine === "Bing" ? _("Bing") : (r.engine === "SearXNG" ? _("SearXNG") : _("Web")),
                 activate: () => {
                     this._openUrl(r.url);
                     this._afterExternalAction();
@@ -3345,8 +3348,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 id: "weberror:empty",
                 selectable: false,
                 icon: "dialog-information-symbolic",
-                title: "No web results found",
-                subtitle: "Try different words",
+                title: _("No web results found"),
+                subtitle: _("Try different words"),
                 badge: "",
             });
         }
@@ -3354,12 +3357,12 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             rows.push({
                 id: "web:all:" + this._activeQuery,
                 icon: "web-browser-symbolic",
-                title: "All web results",
-                subtitle: "Press Enter to open top results, or copy all links",
-                badge: "Web",
+                title: _("All web results"),
+                subtitle: _("Press Enter to open top results, or copy all links"),
+                badge: _("Web"),
                 actions: [{
                     icon: "edit-copy-symbolic",
-                    label: "Copy links",
+                    label: _("Copy links"),
                     activate: () => this._copyWebResults(webItems),
                 }],
                 activate: () => this._openWebResults(webItems),
@@ -3368,9 +3371,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         rows.push({
             id: "web:browser:" + this._activeQuery,
             icon: "web-browser-symbolic",
-            title: "Search Google in browser for “" + _truncate(this._activeQuery, 65) + "”",
+            title: _("Search Google in browser for “%s”").format(_truncate(this._activeQuery, 65)),
             subtitle: this.browser_search_url || "https://www.google.com/search?q=",
-            badge: "Web",
+            badge: _("Web"),
             activate: () => this._openBrowserSearch(this._activeQuery),
         });
         rows.push(this._makeWebAiRow(this._activeQuery));
@@ -3398,8 +3401,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             id: "weberror",
             selectable: false,
             icon: "dialog-error-symbolic",
-            title: "Web search failed",
-            subtitle: message || "DuckDuckGo may be rate-limiting requests.",
+            title: _("Web search failed"),
+            subtitle: message || _("DuckDuckGo may be rate-limiting requests."),
             badge: "",
         });
         const q = this._activeQuery || this._parsed.q || "";
@@ -3407,9 +3410,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             rows.push({
                 id: "web:browser:" + q,
                 icon: "web-browser-symbolic",
-                title: "Search Google in browser for “" + _truncate(q, 65) + "”",
+                title: _("Search Google in browser for “%s”").format(_truncate(q, 65)),
                 subtitle: this.browser_search_url || "https://www.google.com/search?q=",
-                badge: "Web",
+                badge: _("Web"),
                 activate: () => this._openBrowserSearch(q),
             });
             rows.push(this._makeWebAiRow(q));
@@ -3429,14 +3432,14 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         query = String(query || "").trim();
         if (!query) return;
         if (this.offline_mode) {
-            this._showHint("Offline mode is on — web search is disabled in settings");
+            this._showHint(_("Offline mode is on — web search is disabled in settings"));
             return;
         }
         this._webPending = false;
         this._activeQuery = query;
         this._recordRecentQuery(query);
         const directUrl = /^https?:\/\//i.test(query) || /^www\.\S+$/i.test(query);
-        this._enterAnswerView("web_ai", directUrl ? "Reading page…" : "Searching DuckDuckGo…");
+        this._enterAnswerView("web_ai", directUrl ? _("Reading page…") : _("Searching DuckDuckGo…"));
         const payload = {
             action: "web_ai",
             query: query,
@@ -3465,10 +3468,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 const sources = Array.isArray(msg.sources) ? msg.sources : this._sources;
                 this._finishAnswer(msg.text || this._answerText, sources, false, query);
             } else if (msg.type === "error") {
-                this._failAnswer(msg.message || "Web + AI summary failed.", "web_ai");
+                this._failAnswer(msg.message || _("Web + AI summary failed."), "web_ai");
             } else if (msg.type === "helper_exit") {
                 if (!this._answerError) {
-                    this._failAnswer("The helper process stopped unexpectedly. Check Cinnamon's logs for details.", "web_ai");
+                    this._failAnswer(_("The helper process stopped unexpectedly. Check Cinnamon's logs for details."), "web_ai");
                 }
             }
         });
@@ -3615,7 +3618,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             } else if (msg.type === "error") {
                 this._models = [];
                 this._modelDetails = {};
-                this._modelsError = msg.message || "Ollama unavailable";
+                this._modelsError = msg.message || _("Ollama unavailable");
                 this._modelsLoadedAt = Date.now();
                 got = true;
                 this._populateModelMenu();
@@ -3626,7 +3629,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         }, (code) => {
             this._modelsLoading = false;
             if (!got) {
-                this._modelsError = "Could not list Ollama models";
+                this._modelsError = _("Could not list Ollama models");
                 this._populateModelMenu();
             }
         });
@@ -3641,7 +3644,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             if (size) bits.push(size);
         }
         if (det.parameter_size) bits.push(det.parameter_size);
-        if (det.loaded) bits.push("loaded" + (det.processor ? ", " + det.processor : ""));
+        if (det.loaded) bits.push(det.processor ? _("loaded, %s").format(det.processor) : _("loaded"));
         return bits.length ? (name + " — " + bits.join(" · ")) : name;
     }
 
@@ -3657,17 +3660,17 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             if (this._destroyed || handled) return;
             if (msg.type === "error") {
                 handled = true;
-                try { Main.notify("AI Search", msg.message || "Could not warm up the model."); } catch (e) {}
+                try { Main.notify(_("AI Search"), msg.message || _("Could not warm up the model.")); } catch (e) {}
             } else if (msg.type === "done") {
                 handled = true;
-                try { Main.notify("AI Search", "Model ready: " + model); } catch (e) {}
+                try { Main.notify(_("AI Search"), _("Model ready: %s").format(model)); } catch (e) {}
                 this._refreshModels(true);
             }
         }, (code) => {
             if (this._destroyed || handled) return;
             if (code !== 0) {
                 handled = true;
-                try { Main.notify("AI Search", "Model warm-up stopped."); } catch (e) {}
+                try { Main.notify(_("AI Search"), _("Model warm-up stopped.")); } catch (e) {}
             }
         });
     }
@@ -3683,7 +3686,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             handled = true;
             this._pullModelBusy = false;
             if (!this._destroyed) {
-                try { Main.notify("AI Search", text); } catch (e) {}
+                try { Main.notify(_("AI Search"), text); } catch (e) {}
                 this._refreshModels(true);
                 this._populateModelMenu();
             }
@@ -3696,13 +3699,13 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         }, (msg) => {
             if (this._destroyed || handled) return;
             if (msg.type === "error") {
-                finish(false, msg.message || "Could not download " + model);
+                finish(false, msg.message || _("Could not download %s").format(model));
             } else if (msg.type === "done") {
-                finish(true, "Downloaded model: " + model);
+                finish(true, _("Downloaded model: %s").format(model));
             }
         }, (code) => {
             if (this._destroyed || handled) return;
-            if (code !== 0) finish(false, "Model download stopped.");
+            if (code !== 0) finish(false, _("Model download stopped."));
         });
     }
 
@@ -3712,9 +3715,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             const menu = this._modelMenuItem.menu;
             menu.removeAll();
             if (!this._models || this._models.length === 0) {
-                let label = this._modelsLoading ? "Loading…" : (this._modelsError ? "Ollama unavailable" : "No models found");
+                let label = this._modelsLoading ? _("Loading…") : (this._modelsError ? _("Ollama unavailable") : _("No models found"));
                 menu.addMenuItem(new PopupMenu.PopupMenuItem(label, { reactive: false }));
-                let retry = new PopupMenu.PopupMenuItem("Refresh models");
+                let retry = new PopupMenu.PopupMenuItem(_("Refresh models"));
                 retry.connect("activate", () => this._refreshModels(true));
                 menu.addMenuItem(retry);
                 return;
@@ -3730,19 +3733,19 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 menu.addMenuItem(item);
             }
             menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-            const warm = new PopupMenu.PopupMenuItem("Warm up " + (this.model || "model"));
+            const warm = new PopupMenu.PopupMenuItem(_("Warm up %s").format(this.model || _("model")));
             warm.connect("activate", () => this._warmModel());
             menu.addMenuItem(warm);
             if (this._models.indexOf("llama3.2:1b") === -1) {
                 const pull = new PopupMenu.PopupMenuItem(
-                    this._pullModelBusy ? "Downloading llama3.2:1b…" : "Download smaller model (llama3.2:1b)",
+                    this._pullModelBusy ? _("Downloading llama3.2:1b…") : _("Download smaller model (llama3.2:1b)"),
                     { reactive: !this._pullModelBusy }
                 );
                 if (!this._pullModelBusy) pull.connect("activate", () => this._pullRecommendedModel());
                 menu.addMenuItem(pull);
             }
             menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-            const refresh = new PopupMenu.PopupMenuItem("Refresh models");
+            const refresh = new PopupMenu.PopupMenuItem(_("Refresh models"));
             refresh.connect("activate", () => this._refreshModels(true));
             menu.addMenuItem(refresh);
         } catch (e) {
