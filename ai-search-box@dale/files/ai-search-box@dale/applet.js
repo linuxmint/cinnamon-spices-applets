@@ -1,4 +1,4 @@
-// Ollama Helper (AI Search) — Cinnamon applet
+// Ollama Helper — Cinnamon applet
 // Panel icon only, popup search for apps/files, Ollama chat, and web/AI summaries.
 
 const Applet = imports.ui.applet;
@@ -523,14 +523,14 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             if (this._destroyed || handled) return;
             if (msg.type === "error") {
                 handled = true;
-                try { Main.notify(_("Ollama Helper (AI Search)"), msg.message || _("Could not clear document cache.")); } catch (e) {}
+                try { Main.notify(_("Ollama Helper"), msg.message || _("Could not clear document cache.")); } catch (e) {}
             } else if (msg.type === "done") {
                 handled = true;
-                try { Main.notify(_("Ollama Helper (AI Search)"), msg.text || _("Document cache cleared.")); } catch (e) {}
+                try { Main.notify(_("Ollama Helper"), msg.text || _("Document cache cleared.")); } catch (e) {}
             }
         }, (code) => {
             if (!this._destroyed && !handled && code !== 0) {
-                try { Main.notify(_("Ollama Helper (AI Search)"), _("Document cache clear stopped.")); } catch (e) {}
+                try { Main.notify(_("Ollama Helper"), _("Document cache clear stopped.")); } catch (e) {}
             }
         });
     }
@@ -538,7 +538,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _exportConversation() {
         const conv = Array.isArray(this._conversation) ? this._conversation : [];
         if (!conv.length) {
-            try { Main.notify(_("Ollama Helper (AI Search)"), _("No conversation to export.")); } catch (e) {}
+            try { Main.notify(_("Ollama Helper"), _("No conversation to export.")); } catch (e) {}
             return;
         }
         const now = new Date();
@@ -561,9 +561,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 (f, res) => {
                     try {
                         f.replace_contents_finish(res);
-                        try { Main.notify(_("Ollama Helper (AI Search)"), _("Exported conversation: %s").format(path)); } catch (e) {}
+                        try { Main.notify(_("Ollama Helper"), _("Exported conversation: %s").format(path)); } catch (e) {}
                     } catch (e) {
-                        try { Main.notify(_("Ollama Helper (AI Search)"), _("Could not export conversation: %s").format(e.message)); } catch (e2) {}
+                        try { Main.notify(_("Ollama Helper"), _("Could not export conversation: %s").format(e.message)); } catch (e2) {}
                     }
                 });
         } catch (e) {
@@ -711,7 +711,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._recentQueryIndex = -1;
         this._cancelTimers();
         this._saveState();
-        try { Main.notify(_("Ollama Helper (AI Search)"), _("Saved history, app usage, and timers cleared")); } catch (e) {}
+        try { Main.notify(_("Ollama Helper"), _("Saved history, app usage, and timers cleared")); } catch (e) {}
         if (this._view === "idle") this._showIdle();
     }
 
@@ -913,7 +913,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _updateTooltip() {
         if (!this._ready && !this.set_applet_tooltip) return;
         try {
-            this.set_applet_tooltip(_("Ollama Helper (AI Search)"));
+            this.set_applet_tooltip(_("Ollama Helper"));
         } catch (e) {}
     }
 
@@ -1068,7 +1068,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._cancelTimersItem = new PopupMenu.PopupMenuItem(_("Cancel all timers"));
         this._signalManager.connect(this._cancelTimersItem, "activate", () => {
             this._cancelTimers();
-            try { Main.notify(_("Ollama Helper (AI Search)"), _("All timers and reminders cancelled")); } catch (e) {}
+            try { Main.notify(_("Ollama Helper"), _("All timers and reminders cancelled")); } catch (e) {}
         });
         this._applet_context_menu.addMenuItem(this._cancelTimersItem);
 
@@ -1448,7 +1448,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._clearContainer(this._rowsContainer);
 
         const lines = [
-            { text: _("Ollama Helper (AI Search) — search apps and files, or ask your local AI"), cls: "ai-search-help-title", opacity: 255 },
+            { text: _("Ollama Helper — search apps and files, or ask your local AI"), cls: "ai-search-help-title", opacity: 255 },
             { text: _("?  Ask Ollama   @  Web + AI   :  Clipboard actions"), cls: "ai-search-help-line", opacity: 210 },
             { text: _("!  Web results   >  apps   /  files   //  folders"), cls: "ai-search-help-line", opacity: 210 },
             { text: _("Enter open · Shift+Enter Google · Esc close"), cls: "ai-search-help-line", opacity: 165 },
@@ -1736,7 +1736,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                     this._cancelTimer(timer.id);
                     if (this._timers.length) this._showTimerAction({ kind: "list" });
                     else this._showHint(_("No active timers"));
-                    try { Main.notify(_("Ollama Helper (AI Search)"), _("Timer cancelled: %s").format(timer.label)); } catch (e) {}
+                    try { Main.notify(_("Ollama Helper"), _("Timer cancelled: %s").format(timer.label)); } catch (e) {}
                 };
                 rows.push({
                     id: "timer:list:" + timer.id,
@@ -2986,9 +2986,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 (f, res) => {
                     try {
                         f.replace_contents_finish(res);
-                        try { Main.notify(_("Ollama Helper (AI Search)"), _("Saved note: %s").format(path)); } catch (e) {}
+                        try { Main.notify(_("Ollama Helper"), _("Saved note: %s").format(path)); } catch (e) {}
                     } catch (e) {
-                        try { Main.notify(_("Ollama Helper (AI Search)"), _("Could not save note: %s").format(e.message)); } catch (e2) {}
+                        try { Main.notify(_("Ollama Helper"), _("Could not save note: %s").format(e.message)); } catch (e2) {}
                     }
                 });
         } catch (e) {
@@ -3663,17 +3663,17 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             if (this._destroyed || handled) return;
             if (msg.type === "error") {
                 handled = true;
-                try { Main.notify(_("Ollama Helper (AI Search)"), msg.message || _("Could not warm up the model.")); } catch (e) {}
+                try { Main.notify(_("Ollama Helper"), msg.message || _("Could not warm up the model.")); } catch (e) {}
             } else if (msg.type === "done") {
                 handled = true;
-                try { Main.notify(_("Ollama Helper (AI Search)"), _("Model ready: %s").format(model)); } catch (e) {}
+                try { Main.notify(_("Ollama Helper"), _("Model ready: %s").format(model)); } catch (e) {}
                 this._refreshModels(true);
             }
         }, (code) => {
             if (this._destroyed || handled) return;
             if (code !== 0) {
                 handled = true;
-                try { Main.notify(_("Ollama Helper (AI Search)"), _("Model warm-up stopped.")); } catch (e) {}
+                try { Main.notify(_("Ollama Helper"), _("Model warm-up stopped.")); } catch (e) {}
             }
         });
     }
@@ -3689,7 +3689,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             handled = true;
             this._pullModelBusy = false;
             if (!this._destroyed) {
-                try { Main.notify(_("Ollama Helper (AI Search)"), text); } catch (e) {}
+                try { Main.notify(_("Ollama Helper"), text); } catch (e) {}
                 this._refreshModels(true);
                 this._populateModelMenu();
             }
