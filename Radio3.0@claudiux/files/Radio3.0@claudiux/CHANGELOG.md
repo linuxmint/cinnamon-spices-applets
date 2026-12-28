@@ -1,3 +1,9 @@
+### v3.15.1~20261226
+  * Better control the radio's startup when this applet starts.
+  * Add option "Restore previous state (ON/OFF) at start-up".
+  * Refactor icons.
+  * Refactor context menu.
+
 ### v3.15.0~20261224
   * Improves yt-dlp detection.
   * Adds Brazilian translation.

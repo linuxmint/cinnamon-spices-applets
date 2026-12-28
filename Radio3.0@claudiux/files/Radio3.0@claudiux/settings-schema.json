@@ -239,6 +239,7 @@
       "title": "Start-up",
       "keys": [
         "switch-on-last-station-at-start-up",
+        "switch-restore-previous-state",
         "volume-at-startup",
         "waiting-time"
       ]
@@ -996,6 +997,12 @@
     "default": false,
     "description": "Turn on the radio when Cinnamon starts up",
     "tooltip": "The selected radio will be the last you listened to, even if you stopped it.\n\nVPN users: By checking this, the radio broadcast could use your VPN link in the event that this one is active before the start of this applet."
+  },
+  "switch-restore-previous-state": {
+    "type": "switch",
+    "default": false,
+    "description": "Restore previous state (ON/OFF) at start-up",
+    "tooltip": "When you log in, or when you restart this applet, you'll have the same state as before (radio station ON or OFF)."
   },
   "volume-at-startup": {
     "type": "combobox",

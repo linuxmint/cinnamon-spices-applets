@@ -62,6 +62,8 @@ To check if a spice with UUID satifies those requirements run the `validate-spic
 
 All submissions may be subject to AI code review as well as human review. If you are 'coding' using an AI tool, it is highly recommended you use [our review agent's instructions](.github/copilot-instructions.md) as a context guide and perform your own code review based on it prior to submission. You, the human, should read it as well.
 
+`AGENTS.md` and `CLAUDE.md` at the top of this repository point coding agents at those instructions and at the list of [what Cinnamon already provides](.github/instructions/cinnamon-api.instructions.md).
+
 ## Development
 
 To facilitate easier testing of Applets locally, run the `test-spice` script in this repo:
@@ -138,6 +140,56 @@ Cinnamon's lock screen handles authentication, input grabbing and session lockin
 Asking Cinnamon to lock the screen, or finding out whether it is locked, is fine. Use `Main.screensaverController` for this: `lockScreen()`, the `locked` and `active` properties, and the `locked-changed` signal. On versions of Cinnamon before 6.8, use `imports.misc.screenSaver.ScreenSaverProxy()` instead.
 
 The lock screen's internals are not an API: their names and structure change without notice, and a spice that depends on them will break. Our automated checks look for some of these things, but they are not a complete list, and a submission that gets past them is still not acceptable.
+
+# Use what Cinnamon provides
+
+A spice runs inside the Cinnamon process, so code it brings along adds to Cinnamon's startup time and memory. Before writing your own settings handling, translation loading, keyboard shortcuts, signal tracking, D-Bus proxies or similar, check whether Cinnamon already has it. Submissions that re-implement what Cinnamon provides will be asked to use the existing code.
+
+- [What Cinnamon already provides](.github/instructions/cinnamon-api.instructions.md) lists the common cases and the Cinnamon version each one needs.
+- Cinnamon's JavaScript is installed in `/usr/share/cinnamon/js`, and the stock applets in `/usr/share/cinnamon/applets` show how it is used.
+- The libraries Cinnamon runs with are available to a spice too: Muffin (`imports.gi.Meta`), cinnamon-desktop (`imports.gi.CinnamonDesktop`, `imports.gi.Cvc`) and XApp (`imports.gi.XApp`).
+
+# JavaScript modules
+
+Cinnamon 6.8 loads spices with the native CJS importer. The Node.js-style conventions that earlier versions provided are deprecated. They still work, but they log a warning, and pull requests that add them are flagged and may be refused.
+
+| Deprecated | Use instead |
+|---|---|
+| `require('./utils')` | `Me.imports.utils` (see below) |
+| `require('gi.St')`, `require('ui.main')` | `imports.gi.St`, `imports.ui.main` |
+| `module.exports = ...`, `exports.name = ...` | top-level `var` or `function` declarations |
+| `__meta` | the metadata passed to `main()` or `init()`, or `Me.meta` |
+
+These no longer exist at all in Cinnamon 6.8:
+
+| Removed | Use instead |
+|---|---|
+| `__dirname`, `__filename` | `Me.meta.path` for the spice's folder |
+| `FileUtils.requireModule()`, `getModuleByIndex()`, `unloadModule()` | `Me.imports` |
+
+To load one of your own modules:
+
+```js
+const Extension = imports.ui.extension;
+const Me = Extension.getCurrentExtension();
+
+const Utils = Me.imports.utils;          // utils.js in the spice's folder
+const Helper = Me.imports.lib.helper;    // lib/helper.js
+```
+
+Declare anything another file uses with a top-level `var` or `function`. A `let`, `const` or `class` reached from another file still resolves for now, but it logs a warning each time and is not something to rely on:
+
+```js
+var MAX_ITEMS = 10;
+
+var Helper = class Helper {
+};
+
+function formatName(name) {
+}
+```
+
+`Extension.getCurrentExtension()` does not exist before Cinnamon 6.8. If your spice also supports earlier versions, either put the new code in a `6.8` version folder, or fall back to `require()` only where `getCurrentExtension` is missing.
 
 # Pull requests from authors and workflow
 

@@ -126,11 +126,39 @@ severity.
   callback, instead of leveraging the return value (GLib.SOURCE_REMOVE or
   GLib.SOURCE_CONTINUE) to control whether it should repeat or not.
 
+### Module loading (Cinnamon 6.8 and later)
+
+- Cinnamon 6.8 loads xlets with the native CJS importer. Flag new uses of the
+  deprecated Node.js-style conventions: `require()`, `module.exports` or
+  `exports`, and the `__meta` global. They still work but log a warning.
+- Flag `__dirname`, `__filename` and `FileUtils.requireModule()`,
+  `getModuleByIndex()` and `unloadModule()` as broken: they no longer exist.
+- An xlet's own modules are loaded with
+  `const Me = imports.ui.extension.getCurrentExtension();` and then
+  `Me.imports.<module>`. GI and Cinnamon modules are loaded with `imports.gi.*`,
+  `imports.ui.*` and `imports.misc.*`. Metadata comes from the argument to
+  `main()` or `init()`, or from `Me.meta`.
+- Anything another file uses must be a top-level `var` or `function`. A `let`,
+  `const` or `class` reached from another file still resolves for now, but logs
+  a warning, so it has to become a `var`.
+- `getCurrentExtension()` does not exist before Cinnamon 6.8. In a file that
+  earlier versions also load, a `require()` fallback that is only used when
+  `getCurrentExtension` is missing is acceptable. Do not ask for it to be removed.
+- Never introduce `require()` or `module.exports` in code you write or suggest.
+
 ### API/General code 
 
 - Look for polyfills and shell scripts that do things that could be performed by
   existing Cinnamon or GObject/introspected APIs. If any are present, recommend
   refactoring to use native APIs instead.
+
+- Look for code that re-implements something Cinnamon provides: settings
+  wrappers, translation loaders, keybinding or signal managers, and D-Bus proxies
+  for logind, power, media players or the session are the common ones.
+  `.github/instructions/cinnamon-api.instructions.md` lists what exists and the
+  Cinnamon version each item needs. Name the replacement when flagging. Do not
+  flag a file that older versions of Cinnamon also load for not using something
+  newer than those versions.
 
 - Synchronous I/O functions should be avoided at all costs - this includes
   file operations, network calls, subprocess execution and dbus/ipc calls. If any
