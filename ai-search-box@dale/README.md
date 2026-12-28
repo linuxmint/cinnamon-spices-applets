@@ -315,8 +315,14 @@ local `?` answers. Mode shortcuts in the search entry: `Ctrl+1` Ask, `Ctrl+2`
 Files, `Ctrl+3` Web, `Ctrl+4` Clipboard, and `Ctrl+5` Web+AI. Recent queries
 are recalled with Up in an empty box or Alt+Up/Alt+Down.
 
-The applet includes Gettext boilerplate for future translations; user-visible
-strings added going forward should be wrapped with `_()`.
+### Translations
+
+The applet uses Gettext for its UI strings. The translation template is
+`po/ai-search-box@dale.pot` under the applet source directory. To add a
+translation, copy the template to `po/<locale>.po`, translate the `msgstr`
+entries with Poedit or a text editor, and commit the `.po` source file only—do
+not commit compiled `.mo` files. New user-visible strings should be wrapped with
+`_()` using complete sentences and `%s`/`%d` placeholders.
 
 ## Limitations
 
