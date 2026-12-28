@@ -9,6 +9,10 @@ Ollama models, and searches the web with optional AI page summaries.
 - Search file and folder names across the whole system by default, including
   Linux Mint wallpaper and theme folders, with local results ranked first.
 - Optional prefixes for focused searches, including `//` for folders only.
+- File-search filters: `ext:pdf`, `in:Documents`, `modified:7d`, and
+  `type:folder`/`file`/`image`/`document`.
+- Clipboard actions for summarizing, explaining, fixing grammar, and translating
+  copied text.
 - Calculator, unit/timezone conversions, date math, and direct URL handling.
 - File results show size and modified date and offer **Copy path** and
   **Folder**/**Parent** actions.
@@ -35,6 +39,9 @@ Open the popup from the panel icon or the global shortcut `Ctrl+Alt+Space`
 | `!query` | DuckDuckGo HTML results (automatically after a short pause) |
 | `?question` | Ask Ollama; follow-up questions keep a short conversation history |
 | `@question` | Web search, read the top pages, then ask Ollama to answer with numbered sources |
+| `@https://example.com` | Read that page directly and summarize it |
+| `:summarize`, `:explain`, `:fix`, `:translate Spanish` | Clipboard actions |
+| `report ext:pdf modified:7d` | Combine text with file filters (`ext:`, `in:`, `modified:`, `type:`) |
 | `2+2`, `sqrt(16)`, `50%` | Calculator (first row; Enter copies the result) |
 | `10 km in miles`, `72 F to C`, `3pm EST in PST` | Unit and timezone conversions |
 | `days between Dec 28 and Jan 15`, `25% of 84` | Date math and percentages |
@@ -109,7 +116,12 @@ and **Model** (lists models from Ollama; the choice is saved).
   calculations are approximate and also run locally.
 - `@` searches the web, reads excerpts from the top pages (default 3), and asks
   the model to answer using only those excerpts, citing `[1]`, `[2]`, …
-  Numbered source rows are clickable.
+  Numbered source rows are clickable. If the query contains a URL (for example
+  `@https://example.com/article`), that page is fetched directly instead of
+  running a web search.
+- Clipboard actions use the system clipboard when you select a `:` row; text is
+  sent only to the configured Ollama server. Very long clipboard text is
+  truncated before sending.
 - `!` and `@` use DuckDuckGo's HTML results. If DuckDuckGo is busy or rate
   limits the request, the helper falls back to Bing HTML results and marks
   those rows `Bing`.
@@ -154,7 +166,8 @@ Right-click the panel icon → **Configure**. Main options:
 - **Ollama**: URL, model, temperature, context size (default 4096, faster and
   uses less memory on 4 GB GPUs), read-only tools toggle, weather location,
   system prompt.
-- **Local search**: folders to search, **Search entire system for names and
+- **Local search**: folders to search, **Add a folder to search** picker,
+  **Clear custom search folders**, **Search entire system for names and
   folders** (default on), excluded directory names/paths, content search toggle,
   max results, reset after action.
 - **Web**: browser search URL (default `https://www.google.com/search?q=`), max
@@ -198,6 +211,11 @@ sudo updatedb
 Content search uses `grep` and is intentionally limited to a few seconds across
 all roots. It skips the configured excluded folders, including `.Trash-1000`,
 `$RECYCLE.BIN`, `.dtrash`, and `System Volume Information` by default.
+
+File filters apply after filename matching: `ext:pdf` (or comma-separated
+extensions like `ext:txt,md`), `in:folder` (path substring), `modified:7d`
+(also `24h`, `today`, or `YYYY-MM-DD`), and `type:folder|file|image|document|
+audio|video`.
 
 ## Limitations
 
