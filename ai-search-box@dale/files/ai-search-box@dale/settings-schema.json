@@ -64,6 +64,8 @@
             "title": "Apps and files",
             "keys": [
                 "search-roots",
+                "search-root-picker",
+                "search-roots-reset",
                 "search-system",
                 "excluded-dirs",
                 "search-content",
@@ -176,6 +178,19 @@
         "description": "Folders to search",
         "tooltip": "Comma-separated folders. Leave empty to search your home folder only. Example: /home/you/Documents, /mnt/backup"
     },
+    "search-root-picker": {
+        "type": "filechooser",
+        "default": "",
+        "description": "Add a folder to search",
+        "tooltip": "Choose a folder to append to Folders to search.",
+        "select-dir": true
+    },
+    "search-roots-reset": {
+        "type": "button",
+        "description": "Clear custom search folders",
+        "tooltip": "Reset Folders to search to the home folder default.",
+        "callback": "on_reset_search_roots"
+    },
     "search-system": {
         "type": "switch",
         "default": true,
@@ -211,11 +226,11 @@
     },
     "search-help": {
         "type": "label",
-        "description": "Type plain text to search apps and files.\nQuestion-like text selects Ask Ollama first; local matches stay below it.\nFiles are found with plocate, including system folders when enabled.\nShift+Enter opens a Google search in your browser.\nContent search is limited to your configured folders and a few seconds."
+        "description": "Type plain text to search apps and files.\nQuestion-like text selects Ask Ollama first; local matches stay below it.\nFilters: ext:pdf  in:Documents  modified:7d  type:folder\nFiles are found with plocate, including system folders when enabled.\nShift+Enter opens a Google search in your browser.\nContent search is limited to your configured folders and a few seconds."
     },
     "prefixes-help": {
         "type": "label",
-        "description": "> apps only        / files only        // folders only\n! DuckDuckGo results in the popup\n? ask Ollama        @ web results + AI summary\n\nUp/Down select · Enter open · Shift+Enter Google · Esc cancel or close"
+        "description": "> apps only        / files only        // folders only\n! DuckDuckGo results in the popup\n? ask Ollama        @ web results + AI summary\n: clipboard actions (summarize, explain, fix, translate)\n\nUp/Down select · Enter open · Shift+Enter Google · Esc cancel or close"
     },
     "browser-search-url": {
         "type": "entry",

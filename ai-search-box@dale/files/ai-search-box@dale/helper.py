@@ -769,9 +769,156 @@ def extra_file_candidates(query, roots, excludes, timeout=2.5):
     return paths
 
 
+_IMAGE_EXTS = {"png", "jpg", "jpeg", "webp", "bmp", "gif", "svg", "tif", "tiff", "avif", "heic"}
+_DOC_EXTS = {"pdf", "doc", "docx", "odt", "rtf", "txt", "md", "xls", "xlsx", "ods", "csv", "ppt", "pptx", "odp"}
+_AUDIO_EXTS = {"mp3", "flac", "wav", "ogg", "opus", "m4a", "aac", "wma"}
+_VIDEO_EXTS = {"mp4", "mkv", "webm", "avi", "mov", "m4v", "wmv", "flv"}
+
+
+def _parse_modified_filter(value):
+    text = (value or "").strip().lower()
+    if not text:
+        return None
+    now = time.time()
+    m = re.fullmatch(r"(\d+)\s*([smhdw])", text)
+    if m:
+        amount = int(m.group(1))
+        unit = m.group(2)
+        seconds = {
+            "s": 1, "m": 60, "h": 3600, "d": 86400, "w": 604800,
+        }[unit]
+        return now - amount * seconds
+    if text == "today":
+        today = datetime.date.today()
+        return datetime.datetime.combine(today, datetime.time.min).timestamp()
+    if text == "yesterday":
+        day = datetime.date.today() - datetime.timedelta(days=1)
+        return datetime.datetime.combine(day, datetime.time.min).timestamp()
+    try:
+        day = datetime.date.fromisoformat(text)
+        return datetime.datetime.combine(day, datetime.time.min).timestamp()
+    except ValueError:
+        pass
+    for fmt in ("%m/%d/%Y", "%Y/%m/%d"):
+        try:
+            day = datetime.datetime.strptime(text, fmt).date()
+            return datetime.datetime.combine(day, datetime.time.min).timestamp()
+        except ValueError:
+            continue
+    return None
+
+
+def parse_file_filters(query):
+    """Extract ext:, in:, modified:, and type: filters from a search query."""
+    tokens = (query or "").strip().split()
+    remaining = []
+    exts = []
+    in_terms = []
+    modified_after = None
+    type_filter = ""
+    for token in tokens:
+        low = token.lower()
+        if low.startswith("ext:"):
+            val = low[4:].lstrip(".")
+            for item in val.split(","):
+                item = item.strip().lstrip(".")
+                if item and item not in exts:
+                    exts.append(item)
+            continue
+        if low.startswith("in:"):
+            val = token[3:].strip().strip("\"'")
+            if val:
+                in_terms.append(val.lower())
+            continue
+        if low.startswith("modified:"):
+            cutoff = _parse_modified_filter(low[9:])
+            if cutoff is not None:
+                modified_after = cutoff
+            continue
+        if low.startswith("type:"):
+            val = low[5:].strip().lower()
+            if val in ("folder", "folders", "dir", "directory", "directories"):
+                type_filter = "folder"
+            elif val in ("file", "files"):
+                type_filter = "file"
+            elif val in ("image", "images", "photo", "photos"):
+                type_filter = "image"
+            elif val in ("doc", "docs", "document", "documents"):
+                type_filter = "document"
+            elif val in ("audio", "music"):
+                type_filter = "audio"
+            elif val in ("video", "videos", "movie", "movies"):
+                type_filter = "video"
+            continue
+        remaining.append(token)
+    filters = {
+        "exts": exts,
+        "in": in_terms,
+        "modified_after": modified_after,
+        "type": type_filter,
+    }
+    if not any(filters.values()):
+        filters = {}
+    return " ".join(remaining), filters
+
+
+def matches_file_filters(path, is_dir, mtime, filters):
+    if not filters:
+        return True
+    type_filter = filters.get("type") or ""
+    if type_filter == "folder" and not is_dir:
+        return False
+    if type_filter == "file" and is_dir:
+        return False
+    if type_filter in ("image", "document", "audio", "video"):
+        if is_dir:
+            return False
+        ext = os.path.splitext(path)[1].lstrip(".").lower()
+        mapping = {
+            "image": _IMAGE_EXTS,
+            "document": _DOC_EXTS,
+            "audio": _AUDIO_EXTS,
+            "video": _VIDEO_EXTS,
+        }
+        if ext not in mapping[type_filter]:
+            return False
+    exts = filters.get("exts") or []
+    if exts:
+        ext = os.path.splitext(path)[1].lstrip(".").lower()
+        if ext not in exts:
+            return False
+    in_terms = filters.get("in") or []
+    if in_terms:
+        low_path = path.lower().replace("\\", "/")
+        if not all(term.replace("\\", "/") in low_path for term in in_terms):
+            return False
+    modified_after = filters.get("modified_after")
+    if modified_after is not None:
+        if mtime is None or mtime < modified_after:
+            return False
+    return True
+
+
+def filter_content_results(results, filters):
+    if not filters:
+        return results
+    out = []
+    for item in results:
+        path = item.get("path") or ""
+        try:
+            st = os.stat(path)
+            mtime = st.st_mtime
+        except OSError:
+            mtime = None
+        if matches_file_filters(path, False, mtime, filters):
+            out.append(item)
+    return out
+
+
 def rank_file_results(
     candidates, query, roots, excludes, max_results=10,
     preferred_roots=None, folders_only=False, system_search=False,
+    filters=None,
 ):
     tokens = query_tokens(query)
     if not tokens:
@@ -803,6 +950,8 @@ def rank_file_results(
             continue
         size = None if is_dir else st.st_size
         mtime = st.st_mtime
+        if not matches_file_filters(path, is_dir, mtime, filters):
+            continue
         score = 0
         if base == q:
             score += 2000
@@ -851,6 +1000,7 @@ def rank_file_results(
 def search_files_names(
     query, roots, excludes, max_results=10, extra_candidates=None,
     preferred_roots=None, folders_only=False, system_search=False,
+    filters=None,
 ):
     tokens = query_tokens(query)
     if not tokens:
@@ -861,7 +1011,7 @@ def search_files_names(
     return rank_file_results(
         candidates, query, roots, excludes, max_results,
         preferred_roots=preferred_roots, folders_only=folders_only,
-        system_search=system_search,
+        system_search=system_search, filters=filters,
     )
 
 
@@ -945,7 +1095,8 @@ def handle_local(payload):
     max_results = max(1, min(max_results, 50))
     user_roots, name_roots, system_search = name_search_roots(payload)
     excludes = parse_excludes(payload)
-    folders_only = mode == "folders"
+    search_query, file_filters = parse_file_filters(query)
+    folders_only = mode == "folders" or file_filters.get("type") == "folder"
     if not query:
         emit({"type": "done"})
         return
@@ -958,43 +1109,45 @@ def handle_local(payload):
         # not in the locate database are probed with a bounded find in parallel
         # with the content grep, and a second files event updates the list.
         files = search_files_names(
-            query, name_roots, excludes, max_results,
+            search_query, name_roots, excludes, max_results,
             preferred_roots=user_roots, folders_only=folders_only,
-            system_search=system_search,
+            system_search=system_search, filters=file_filters,
         )
         emit({"type": "files", "results": files})
         missing_roots = unindexed_roots(name_roots)
         want_content = (
             not folders_only
             and mode != "folders"
+            and not (file_filters.get("type") in ("folder", "image", "audio", "video"))
             and bool(payload.get("content", True))
-            and len(query.strip()) >= 2
+            and len(search_query.strip()) >= 2
         )
         if missing_roots or want_content:
             with ThreadPoolExecutor(max_workers=2) as pool:
                 find_future = None
                 content_future = None
-                if missing_roots:
+                if missing_roots and search_query.strip():
                     find_future = pool.submit(
-                        extra_file_candidates, query, missing_roots, excludes, 2.5
+                        extra_file_candidates, search_query, missing_roots, excludes, 2.5
                     )
                 if want_content:
                     # File contents stay limited to the user's configured roots.
                     content_future = pool.submit(
-                        search_file_contents, query, user_roots, excludes, 5, 2.5
+                        search_file_contents, search_query, user_roots, excludes, 5, 2.5
                     )
                 if find_future is not None:
                     extra = find_future.result()
                     if extra:
                         merged = search_files_names(
-                            query, name_roots, excludes, max_results,
+                            search_query, name_roots, excludes, max_results,
                             extra_candidates=extra, preferred_roots=user_roots,
                             folders_only=folders_only, system_search=system_search,
+                            filters=file_filters,
                         )
                         if [f["path"] for f in merged] != [f["path"] for f in files]:
                             emit({"type": "files", "results": merged})
                 if content_future is not None:
-                    content = content_future.result()
+                    content = filter_content_results(content_future.result(), file_filters)
                     emit({"type": "content", "results": content})
     emit({"type": "done"})
 
@@ -2660,9 +2813,12 @@ def tool_execute(name, args, payload, apps_cache, suggestions=None):
         if not query:
             return "No query was provided."
         user_roots, name_roots, system_search = name_search_roots(payload)
+        search_query, file_filters = parse_file_filters(query)
+        folders_only = file_filters.get("type") == "folder"
         results = search_files_names(
-            query, name_roots, excludes, max_results=min(max_results, 10),
+            search_query, name_roots, excludes, max_results=min(max_results, 10),
             preferred_roots=user_roots, system_search=system_search,
+            folders_only=folders_only, filters=file_filters,
         )
         if not results:
             return "No matching files or folders were found."
@@ -3244,52 +3400,93 @@ def fetch_page_text(url, max_chars=2200):
     return {"url": final_url, "title": title, "text": text}
 
 
+def extract_direct_url(query):
+    text = (query or "").strip()
+    if not text:
+        return ""
+    m = re.search(r"https?://[^\s<>\"']+", text, re.I)
+    if m:
+        url = m.group(0).rstrip(".,);]}\"'")
+        try:
+            parsed = urllib.parse.urlparse(url)
+            if parsed.scheme in ("http", "https") and parsed.netloc:
+                return url
+        except Exception:
+            return ""
+        return ""
+    if re.fullmatch(r"(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:/\S*)?", text, re.I):
+        return "https://" + text
+    return ""
+
+
 def handle_web_ai(payload):
     query = (payload.get("query") or "").strip()
     if not query:
         raise HelperError("Type a question to search and summarize.", fallback="web")
     page_count = int(payload.get("web_summary_pages") or 3)
     page_count = max(1, min(page_count, 5))
-    emit({"type": "status", "text": "Searching DuckDuckGo…"})
-    results = web_search(query, limit=max(6, page_count + 3))
-    candidates = results[:page_count + 2]
-    emit({"type": "status", "text": "Reading top pages…"})
-    fetched = []
-    if candidates:
-        with ThreadPoolExecutor(max_workers=min(4, len(candidates))) as pool:
-            futures = {pool.submit(fetch_page_text, item["url"]): idx for idx, item in enumerate(candidates)}
-            by_index = {}
-            for fut in as_completed(futures):
-                idx = futures[fut]
-                try:
-                    page = fut.result()
-                except Exception:
-                    page = None
-                if page:
-                    by_index[idx] = page
-            for idx in sorted(by_index):
-                fetched.append((candidates[idx], by_index[idx]))
-                if len(fetched) >= page_count:
-                    break
+    direct_url = extract_direct_url(query)
     sources = []
     context_parts = []
-    if fetched:
-        for idx, (result, page) in enumerate(fetched, start=1):
-            title = page.get("title") or result["title"]
-            url = result["url"]
-            snippet = result.get("snippet", "")
-            sources.append({"index": idx, "title": title, "url": url, "snippet": snippet})
-            excerpt = page.get("text", "")
-            context_parts.append(
-                "[%d] %s\nURL: %s\nSearch snippet: %s\nPage excerpt:\n%s\n" % (idx, title, url, snippet, excerpt)
+    summary_question = query
+    if direct_url:
+        emit({"type": "status", "text": "Reading page…"})
+        page = fetch_page_text(direct_url, max_chars=5000)
+        if not page:
+            raise HelperError(
+                "Could not read that page (%s). It may block automated reading or not be HTML."
+                % direct_url,
+                fallback="web",
             )
+        title = page.get("title") or direct_url
+        url = page.get("url") or direct_url
+        sources.append({"index": 1, "title": title, "url": url, "snippet": ""})
+        context_parts.append(
+            "[1] %s\nURL: %s\nPage excerpt:\n%s\n" % (title, url, page.get("text", ""))
+        )
+        if query.lower() != direct_url.lower():
+            summary_question = query
+        else:
+            summary_question = "Summarize this page and its main points."
     else:
-        for idx, result in enumerate(results[:page_count], start=1):
-            sources.append({"index": idx, "title": result["title"], "url": result["url"],
-                            "snippet": result.get("snippet", "")})
-            context_parts.append(
-                "[%d] %s\nURL: %s\nSearch snippet: %s\n" % (idx, result["title"], result["url"], result.get("snippet", ""))
-            )
+        emit({"type": "status", "text": "Searching DuckDuckGo…"})
+        results = web_search(query, limit=max(6, page_count + 3))
+        candidates = results[:page_count + 2]
+        emit({"type": "status", "text": "Reading top pages…"})
+        fetched = []
+        if candidates:
+            with ThreadPoolExecutor(max_workers=min(4, len(candidates))) as pool:
+                futures = {pool.submit(fetch_page_text, item["url"]): idx for idx, item in enumerate(candidates)}
+                by_index = {}
+                for fut in as_completed(futures):
+                    idx = futures[fut]
+                    try:
+                        page = fut.result()
+                    except Exception:
+                        page = None
+                    if page:
+                        by_index[idx] = page
+                for idx in sorted(by_index):
+                    fetched.append((candidates[idx], by_index[idx]))
+                    if len(fetched) >= page_count:
+                        break
+        if fetched:
+            for idx, (result, page) in enumerate(fetched, start=1):
+                title = page.get("title") or result["title"]
+                url = result["url"]
+                snippet = result.get("snippet", "")
+                sources.append({"index": idx, "title": title, "url": url, "snippet": snippet})
+                excerpt = page.get("text", "")
+                context_parts.append(
+                    "[%d] %s\nURL: %s\nSearch snippet: %s\nPage excerpt:\n%s\n" % (idx, title, url, snippet, excerpt)
+                )
+        else:
+            for idx, result in enumerate(results[:page_count], start=1):
+                sources.append({"index": idx, "title": result["title"], "url": result["url"],
+                                "snippet": result.get("snippet", "")})
+                context_parts.append(
+                    "[%d] %s\nURL: %s\nSearch snippet: %s\n" % (idx, result["title"], result["url"], result.get("snippet", ""))
+                )
     emit({"type": "sources", "sources": sources})
     emit({"type": "status", "text": "Summarizing with %s…" % ((payload.get("model") or "").strip() or "Ollama")})
     context = "\n".join(context_parts)
@@ -3297,7 +3494,7 @@ def handle_web_ai(payload):
         context = context[:14000] + "\n[... more excerpts truncated ...]"
     messages = [
         {"role": "system", "content": WEB_SUMMARY_SYSTEM},
-        {"role": "user", "content": "Question: %s\n\nSources:\n%s" % (query, context)},
+        {"role": "user", "content": "Question: %s\n\nSources:\n%s" % (summary_question, context)},
     ]
 
     def on_delta(text):

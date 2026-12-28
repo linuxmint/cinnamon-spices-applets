@@ -239,6 +239,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         bind("weather-location", "weather_location", null);
         bind("system-prompt", "system_prompt", null);
         bind("search-roots", "search_roots", null);
+        bind("search-root-picker", "search_root_picker", () => this._addPickedSearchRoot());
         bind("search-system", "search_system", null);
         bind("excluded-dirs", "excluded_dirs", null);
         bind("search-content", "search_content", null);
@@ -254,6 +255,21 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         bind("popup-max-height", "popup_max_height", () => this._applyLayout());
         bind("use-themed-icon", "use_themed_icon", () => this._applyIcon());
         bind("keybinding", "keybinding", () => this._applyHotkey());
+    }
+
+    _addPickedSearchRoot() {
+        const picked = String(this.search_root_picker || "").trim();
+        if (!picked) return;
+        const roots = _splitSettingList(this.search_roots);
+        if (roots.indexOf(picked) === -1) {
+            roots.push(picked);
+            try { this.settings.setValue("search-roots", roots.join(",")); } catch (e) {}
+        }
+        try { this.settings.setValue("search-root-picker", ""); } catch (e) {}
+    }
+
+    on_reset_search_roots() {
+        try { this.settings.setValue("search-roots", ""); } catch (e) {}
     }
 
     _applyEntryStyle() {
@@ -803,6 +819,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const parsed = this._parseQuery(text);
         this._parsed = parsed;
 
+        if (parsed.mode === "clipboard") {
+            this._showClipboardActions(parsed.q);
+            return;
+        }
         if (!parsed.q) {
             if (parsed.mode === "ask") this._showHint("Type a question after ?");
             else if (parsed.mode === "web") this._showHint("Type a search after !");
@@ -845,6 +865,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         if (t.charAt(0) === "!") return { mode: "web", q: t.slice(1).trim() };
         if (t.charAt(0) === "?") return { mode: "ask", q: t.slice(1).trim() };
         if (t.charAt(0) === "@") return { mode: "web_ai", q: t.slice(1).trim() };
+        if (t.charAt(0) === ":") return { mode: "clipboard", q: t.slice(1).trim() };
         return { mode: "all", q: t };
     }
 
@@ -869,7 +890,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
 
         const lines = [
             { text: "Search apps and files — or ask your local AI", cls: "ai-search-help-title", opacity: 255 },
-            { text: "?  Ask Ollama        @  Web results + AI summary", cls: "ai-search-help-line", opacity: 210 },
+            { text: "?  Ask Ollama   @  Web + AI   :  Clipboard actions", cls: "ai-search-help-line", opacity: 210 },
             { text: "!  Web results   >  apps   /  files   //  folders", cls: "ai-search-help-line", opacity: 210 },
             { text: "Enter open · Shift+Enter Google · Esc close", cls: "ai-search-help-line", opacity: 165 },
             { text: "Model: " + (this.model || "—") + " · history: " + Math.floor(this._conversation.length / 2) + " messages", cls: "ai-search-help-line", opacity: 150 },
@@ -899,6 +920,131 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             },
         ]);
         this._setResultsHeight(64);
+        this._scrollToTop();
+    }
+
+    _setSearchText(text) {
+        try {
+            this.searchEntry.set_text(String(text || ""));
+            const ct = this.searchEntry.get_clutter_text();
+            if (ct && typeof ct.set_cursor_position === "function") {
+                ct.set_cursor_position(String(text || "").length);
+            }
+        } catch (e) {}
+        this._focusEntry();
+    }
+
+    _withClipboardText(callback) {
+        try {
+            const clipboard = St.Clipboard.get_default();
+            clipboard.get_text(St.ClipboardType.CLIPBOARD, (clip, text) => {
+                if (this._destroyed) return;
+                const value = String(text || "").trim();
+                if (!value) {
+                    this._showHint("Clipboard is empty");
+                    return;
+                }
+                callback(value);
+            });
+        } catch (e) {
+            this._showHint("Could not read the clipboard");
+        }
+    }
+
+    _runClipboardAction(kind, target) {
+        this._withClipboardText((text) => {
+            const clipped = text.length > 8000 ? text.slice(0, 8000) + "\n[... truncated ...]" : text;
+            let prompt = "";
+            let title = "";
+            if (kind === "summarize") {
+                title = "Summarize clipboard";
+                prompt = "Summarize the following clipboard text:\n\n" + clipped;
+            } else if (kind === "explain") {
+                title = "Explain clipboard";
+                prompt = "Explain the following clipboard text clearly:\n\n" + clipped;
+            } else if (kind === "fix") {
+                title = "Fix clipboard grammar";
+                prompt = "Fix the grammar and wording in the following text. Return only the corrected text:\n\n" + clipped;
+            } else if (kind === "translate") {
+                const lang = String(target || "").trim();
+                if (!lang) {
+                    this._setSearchText(":translate ");
+                    return;
+                }
+                title = "Translate clipboard";
+                prompt = "Translate the following text to " + lang + ". Return only the translation:\n\n" + clipped;
+            } else {
+                return;
+            }
+            this._activeQuery = title;
+            this._startAsk(prompt);
+        });
+    }
+
+    _showClipboardActions(arg) {
+        const q = String(arg || "").trim();
+        const low = q.toLowerCase();
+        const rows = [];
+        if (!low || "summarize".startsWith(low)) {
+            rows.push({
+                id: "clipboard:summarize",
+                icon: "edit-copy-symbolic",
+                title: "Summarize clipboard",
+                subtitle: "Short summary of copied text",
+                badge: "Clip",
+                activate: () => this._runClipboardAction("summarize", ""),
+            });
+        }
+        if (!low || "explain".startsWith(low)) {
+            rows.push({
+                id: "clipboard:explain",
+                icon: "dialog-information-symbolic",
+                title: "Explain clipboard",
+                subtitle: "Explain copied text or code in plain language",
+                badge: "Clip",
+                activate: () => this._runClipboardAction("explain", ""),
+            });
+        }
+        if (!low || "fix".startsWith(low)) {
+            rows.push({
+                id: "clipboard:fix",
+                icon: "edit-copy-symbolic",
+                title: "Fix grammar and wording",
+                subtitle: "Correct copied text and return the fixed version",
+                badge: "Clip",
+                activate: () => this._runClipboardAction("fix", ""),
+            });
+        }
+        const translateMatch = q.match(/^translate(?:\s+(.+))?$/i);
+        if (!low || "translate".startsWith(low) || translateMatch) {
+            const lang = translateMatch && translateMatch[1] ? translateMatch[1].trim() : "";
+            rows.push({
+                id: "clipboard:translate",
+                icon: "web-browser-symbolic",
+                title: lang ? "Translate clipboard to " + lang : "Translate clipboard to…",
+                subtitle: lang ? "Translate copied text and return only the translation" : "Type :translate <language>",
+                badge: "Clip",
+                activate: () => {
+                    if (lang) this._runClipboardAction("translate", lang);
+                    else this._setSearchText(":translate ");
+                },
+            });
+        }
+        if (!rows.length) {
+            rows.push({
+                id: "clipboard:help",
+                selectable: false,
+                icon: "dialog-information-symbolic",
+                title: "Clipboard actions",
+                subtitle: "Use :summarize, :explain, :fix, or :translate <language>",
+                badge: "",
+            });
+        }
+        this._view = "rows";
+        this._answerContainer.hide();
+        this._rowsContainer.show();
+        this._setRows(rows);
+        this._setResultsHeight(Math.min(this._maxResultsHeight(), Math.max(64, rows.length * 54 + 10)));
         this._scrollToTop();
     }
 
@@ -2311,7 +2457,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         if (!query) return;
         this._webPending = false;
         this._activeQuery = query;
-        this._enterAnswerView("web_ai", "Searching DuckDuckGo…");
+        const directUrl = /^https?:\/\//i.test(query) || /^www\.\S+$/i.test(query);
+        this._enterAnswerView("web_ai", directUrl ? "Reading page…" : "Searching DuckDuckGo…");
         const payload = {
             action: "web_ai",
             query: query,
