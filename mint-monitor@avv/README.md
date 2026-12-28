@@ -3,7 +3,7 @@
 Mint Monitor shows live history for CPU, RAM, network traffic, disk activity and CPU temperature on the Cinnamon panel. Choose which graphs to show, their size, polling interval, history and colors in the applet settings.
 
 - Click a graph to see its history and up to three applications using the selected resource. The CPU preview shows individual logical processors and a dashed line for total CPU usage.
-- Double-click a graph to open the system monitor. Pin a preview to keep it visible and drag its top bar to move it. Mint Monitor remembers its position.
+- Double-click a graph to open the system monitor. Pin a preview to keep it visible and drag its top bar to move it. Drag the top or right edge to resize it. Mint Monitor remembers its size and position.
 - Automatic previews can show the busiest applications above a configurable threshold. They are off by default.
 
 ## Requirements

@@ -213,8 +213,9 @@ class MintMonitor extends Applet.Applet {
         this.menu._calculatePosition = () => {
             if (!this.selected)
                 return anchoredPosition();
-            if (this.previewDrag?.position)
-                return this.previewDrag.position;
+            const gesture = this.previewResize ?? this.previewDrag;
+            if (gesture?.position)
+                return gesture.position;
 
             let position = this.previewPosition;
             if (!position) {
@@ -235,6 +236,7 @@ class MintMonitor extends Applet.Applet {
                 this.updatePinnedOverlay();
             if (!open && !this.changingPreviewMode) {
                 this.finishPreviewDrag(false);
+                this.finishPreviewResize(false);
                 this.resetPreviewMode();
                 this.stopTopApps();
                 if (!this.menu.animating)
@@ -247,14 +249,15 @@ class MintMonitor extends Applet.Applet {
         this.detailSection.actor.hide();
 
         const details = new St.BoxLayout({
-            vertical: true,
-            style: 'padding: 5px 10px 8px; spacing: 6px; min-width: 230px;',
+            vertical: true, x_expand: true, y_expand: true,
+            natural_width: 250 * global.ui_scale,
+            style: 'padding: 5px 10px 8px; spacing: 6px; min-width: 210px;',
         });
         this.detailTitle = label('mint-monitor-heading');
         this.detailValue = label('mint-monitor-detail-value');
         this.detailSummary = label('mint-monitor-summary');
         this.detailSummary.clutter_text.ellipsize = Pango.EllipsizeMode.END;
-        this.detailChart = new St.DrawingArea({ height: 68 * global.ui_scale });
+        this.detailChart = new St.DrawingArea({ min_height: 36 * global.ui_scale, natural_height: 68 * global.ui_scale });
         this.detailGrid = new St.DrawingArea();
         this.detailGrid.connect('repaint', area => this.paintGrid(area));
         this.detailChart.connect('repaint', area => {
@@ -279,11 +282,17 @@ class MintMonitor extends Applet.Applet {
         this.detailAxis.add_child(new St.Widget({ y_expand: true }));
         this.detailAxis.add_child(this.detailAxisBottom);
         plot.add_child(this.detailAxis);
-        this.detailBody = new St.BoxLayout({ vertical: true, style: 'spacing: 6px;' });
+        this.detailBody = new St.BoxLayout({ vertical: true, y_expand: true, style: 'spacing: 6px;' });
         this.detailBody.add_child(plot);
         this.detailBody.add_child(this.detailSummary);
         details.add_child(this.detailBody);
-        this.detailSection.box.add_child(details);
+        const preview = new St.Widget({ layout_manager: new Clutter.BinLayout(), y_expand: true });
+        preview.add_child(details);
+        this.addPreviewResizeHandle(preview, false, true, Cinnamon.Cursor.RESIZE_TOP);
+        this.addPreviewResizeHandle(preview, true, false, Cinnamon.Cursor.RESIZE_RIGHT);
+        this.addPreviewResizeHandle(preview, true, true, Cinnamon.Cursor.RESIZE_TOP_RIGHT);
+        this.detailSection.box.y_expand = true;
+        this.detailSection.box.add_child(preview);
 
         for (const metric of METRICS)
             this.addMetric(metric);
@@ -294,6 +303,9 @@ class MintMonitor extends Applet.Applet {
         const position = this.settings.getValue('preview-position');
         this.previewPosition = Array.isArray(position) && position.length === 2 &&
             position.every(Number.isFinite) ? position : null;
+        const size = this.settings.getValue('preview-size');
+        this.previewSize = Array.isArray(size) && size.length === 2 &&
+            size.every(value => Number.isFinite(value) && value > 0) ? size : null;
         const keys = ['metric-width', 'chart-height', 'fill', 'activity-colors', 'auto-preview',
             'interval', 'history', 'interfaces', 'disks', ...Object.keys(FONT_DEFAULTS)];
         for (const { id, directions } of METRICS) {
@@ -441,6 +453,7 @@ class MintMonitor extends Applet.Applet {
         this.cancellable.cancel();
         this.stopTopApps();
         this.finishPreviewDrag(false);
+        this.finishPreviewResize(false);
         this.settings.finalize();
         this.menu.close(false);
         this.resetPreviewMode();
@@ -481,10 +494,13 @@ class MintMonitor extends Applet.Applet {
         summaryLayout.set_text('Дg↑↓', -1);
         const [, lineHeight] = summaryLayout.get_pixel_size();
         this.detailSummaryLineHeight = lineHeight;
-        const [, chartHeight] = this.detailChart.get_preferred_height(-1);
+        const [minChartHeight, chartHeight] = this.detailChart.get_preferred_height(-1);
+        const axisHeight = this.detailAxisTop.get_preferred_height(-1)[0] + this.detailAxisBottom.get_preferred_height(-1)[0];
         const spacing = this.detailBody.get_theme_node().get_length('spacing');
         // Share the same vertical space between the chart and its details in every preview.
-        this.detailBody.set_height(chartHeight + spacing + PREVIEW_SUMMARY_LINES * lineHeight);
+        const footerHeight = spacing + PREVIEW_SUMMARY_LINES * lineHeight;
+        this.detailBody.min_height = Math.max(minChartHeight, axisHeight) + footerHeight;
+        this.detailBody.natural_height = Math.max(chartHeight, axisHeight) + footerHeight;
     }
 
     updateSettings(key) {
@@ -492,8 +508,11 @@ class MintMonitor extends Applet.Applet {
             this.updateFonts();
             if (key) {
                 this.on_panel_height_changed();
-                if (this.menu.isOpen && this.selected)
+                if (this.menu.isOpen && this.selected) {
                     this.renderDetails();
+                    if (!this.previewResize)
+                        this.applyPreviewSize();
+                }
                 return;
             }
         }
@@ -875,8 +894,10 @@ class MintMonitor extends Applet.Applet {
         this.detailTitle.x_expand = Boolean(metric.directions);
         this.detailChart.accessible_name = id === 'cpu' ?
             _('Logical processor and total CPU usage, from 0 to 100 percent') : metric.title;
-        this.menu.shiftToPosition(button.x + button.width / 2);
         this.renderDetails();
+        if (!this.menu.isOpen)
+            this.applyPreviewSize();
+        this.menu.shiftToPosition(button.x + button.width / 2);
         if (automatic) {
             // A background warning must not claim keyboard or pointer input.
             this.automaticPreview = true;
@@ -894,6 +915,7 @@ class MintMonitor extends Applet.Applet {
             return;
         this.selected = null;
         this.detailSection.actor.hide();
+        this.menu.actor.set_size(-1, -1);
         this.menu.box.remove_style_class_name('mint-monitor-preview');
         for (const item of this.contextItems)
             item.actor.show();
@@ -906,22 +928,126 @@ class MintMonitor extends Applet.Applet {
             card.button.checked = this.menu.isOpen && this.selected === id;
     }
 
-    clampPreviewPosition([x, y], width, height, monitorIndex) {
+    previewWorkArea([x, y], width, height, monitorIndex) {
         const layout = Main.layoutManager;
         const monitorAtPosition = monitorIndex ?? layout.findMonitorIndexAt(x + width / 2, y + height / 2);
         const index = monitorAtPosition >= 0 ? monitorAtPosition : layout.findMonitorForActor(this.actor).index;
-        const workArea = layout.getWorkAreaForMonitor(index);
+        return layout.getWorkAreaForMonitor(index);
+    }
+
+    clampPreviewPosition([x, y], width, height, monitorIndex) {
+        const workArea = this.previewWorkArea([x, y], width, height, monitorIndex);
         return [
             Math.round(Math.max(workArea.x, Math.min(x, workArea.x + workArea.width - width))),
             Math.round(Math.max(workArea.y, Math.min(y, workArea.y + workArea.height - height))),
         ];
     }
 
+    applyPreviewSize() {
+        const actor = this.menu.actor;
+        actor.set_size(-1, -1);
+        if (!this.previewSize)
+            return;
+        if (!actor.visible)
+            this.menu.box.show();
+        const [minWidth, minHeight, width, height] = this.menu.box.get_preferred_size();
+        const position = this.previewPosition ?? this.actor.get_transformed_position();
+        const area = this.previewWorkArea(position, width, height);
+        const [savedWidth, savedHeight] = this.previewSize.map(value => Math.round(value * global.ui_scale));
+        actor.set_size(Math.min(area.width, Math.max(minWidth, savedWidth)),
+            Math.min(area.height, Math.max(minHeight, savedHeight)));
+    }
+
+    addPreviewResizeHandle(preview, horizontal, vertical, cursor) {
+        const handle = new St.Widget({
+            reactive: true,
+            x_expand: !horizontal,
+            y_expand: !vertical,
+        });
+        const thickness = 7 * global.ui_scale;
+        if (horizontal)
+            handle.set_width(thickness);
+        if (vertical)
+            handle.set_height(thickness);
+        handle.connect('enter-event', () => {
+            if (!this.previewDrag && !this.previewResize)
+                global.set_cursor(cursor);
+            return Clutter.EVENT_PROPAGATE;
+        });
+        handle.connect('leave-event', () => {
+            if (!this.previewResize)
+                global.unset_cursor();
+            return Clutter.EVENT_PROPAGATE;
+        });
+        const action = new Clutter.DragAction();
+        action.connect('drag-begin', drag => {
+            if (!this.selected || !this.menu.isOpen || this.previewDrag)
+                return;
+            const actor = this.menu.actor;
+            const position = actor.get_position();
+            const size = actor.get_size();
+            this.previewResize = {
+                horizontal, vertical, position, size, start: size, origin: position,
+                press: drag.get_press_coords(), area: this.previewWorkArea(position, ...size),
+                minimum: this.menu.box.get_preferred_size().slice(0, 2), passEvents: this.menu.passEvents,
+            };
+            this.menu.passEvents = true;
+            global.set_cursor(cursor);
+        });
+        action.connect('drag-progress', drag => {
+            this.resizePreview(...drag.get_motion_coords());
+            return false;
+        });
+        action.connect('drag-end', (_drag, _handle, x, y) => {
+            this.resizePreview(x, y);
+            this.finishPreviewResize(true);
+        });
+        handle.add_action(action);
+        preview.add_child(handle);
+        const alignment = preview.layout_manager.get_child_meta(preview, handle);
+        alignment.x_align = horizontal ? Clutter.BinAlignment.END : Clutter.BinAlignment.FILL;
+        alignment.y_align = vertical ? Clutter.BinAlignment.START : Clutter.BinAlignment.FILL;
+    }
+
+    resizePreview(x, y) {
+        const drag = this.previewResize;
+        if (!drag)
+            return;
+        const [left, top] = drag.origin;
+        const [width, height] = drag.start;
+        const [px, py] = drag.press;
+        const [minWidth, minHeight] = drag.minimum;
+        const bottom = top + height;
+        const newWidth = drag.horizontal ? Math.min(drag.area.x + drag.area.width - left,
+            Math.max(minWidth, Math.round(width + x - px))) : width;
+        const newHeight = drag.vertical ? Math.min(bottom - drag.area.y,
+            Math.max(minHeight, Math.round(height + py - y))) : height;
+        drag.position = [left, bottom - newHeight];
+        drag.size = [newWidth, newHeight];
+        this.menu.actor.set_size(...drag.size);
+        this.menu.actor.set_position(...drag.position);
+    }
+
+    finishPreviewResize(save) {
+        const drag = this.previewResize;
+        if (!drag)
+            return;
+        this.previewResize = null;
+        this.menu.passEvents = drag.passEvents;
+        global.unset_cursor();
+        if (save && drag.size.some((value, index) => value !== drag.start[index])) {
+            this.previewSize = drag.size.map(value => value / global.ui_scale);
+            this.previewPosition = drag.position;
+            this.settings.setValue('preview-size', this.previewSize);
+            this.settings.setValue('preview-position', this.previewPosition);
+        }
+    }
+
     addPreviewDragHandle(handle) {
         handle.reactive = true;
         const action = new Clutter.DragAction();
         action.connect('drag-begin', drag => {
-            if (!this.selected || !this.menu.isOpen)
+            if (!this.selected || !this.menu.isOpen || this.previewResize)
                 return;
             const [pressX, pressY] = drag.get_press_coords();
             const [x, y] = this.menu.actor.get_position();

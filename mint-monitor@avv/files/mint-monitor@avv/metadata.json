@@ -2,7 +2,7 @@
   "uuid": "mint-monitor@avv",
   "name": "Mint Monitor",
   "description": "Panel graphs for CPU, memory, network, disk activity and CPU temperature",
-  "version": "1.10.3",
+  "version": "1.10.4",
   "cinnamon-version": ["6.8"],
   "max-instances": 1
 }

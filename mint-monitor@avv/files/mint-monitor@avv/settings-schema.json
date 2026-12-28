@@ -1,5 +1,6 @@
 {
   "preview-position": { "type": "generic", "default": [] },
+  "preview-size": { "type": "generic", "default": [] },
   "display": { "type": "header", "description": "Panel graphs" },
   "cpu": { "type": "switch", "default": true, "description": "Processor" },
   "ram": { "type": "switch", "default": true, "description": "Memory" },
