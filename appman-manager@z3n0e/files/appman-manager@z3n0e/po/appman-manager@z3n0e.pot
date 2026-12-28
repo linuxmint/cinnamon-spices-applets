@@ -1,0 +1,848 @@
+# APPMAN MANAGER
+# This file is put in the public domain.
+# z3n0e, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: appman-manager@z3n0e 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-28 13:56+0100\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. applet.js:114
+msgid "never"
+msgstr ""
+
+#. applet.js:123
+#, javascript-format
+msgid "tomorrow %s"
+msgstr ""
+
+#. applet.js:125
+#, javascript-format
+msgid "yesterday %s"
+msgstr ""
+
+#. applet.js:133
+msgid "no AM-updater script"
+msgstr ""
+
+#. applet.js:134
+msgid "non-standard updater script"
+msgstr ""
+
+#. applet.js:135
+msgid "updater script does more than a version lookup"
+msgstr ""
+
+#. applet.js:136
+msgid "lookup failed or timed out"
+msgstr ""
+
+#. applet.js:137
+msgid "empty response"
+msgstr ""
+
+#. applet.js:138
+msgid "GitHub API limit reached"
+msgstr ""
+
+#. applet.js:148
+msgid "nightly"
+msgstr ""
+
+#. applet.js:150
+msgid "pre-release"
+msgstr ""
+
+#. applet.js:224 applet.js:237
+msgid "checksum does not match"
+msgstr ""
+
+#. applet.js:233
+msgid "locked"
+msgstr ""
+
+#. applet.js:235
+msgid "self-updating"
+msgstr ""
+
+#. applet.js:256
+msgid "Use stable releases only"
+msgstr ""
+
+#. applet.js:259
+msgid "Download again"
+msgstr ""
+
+#. applet.js:260 applet.js:267
+msgid "Reinstall"
+msgstr ""
+
+#. applet.js:261
+msgid "Ignore until the next version"
+msgstr ""
+
+#. applet.js:263
+msgid "Keep the current version (lock)"
+msgstr ""
+
+#. applet.js:266 applet.js:1014
+msgid "Update now"
+msgstr ""
+
+#. applet.js:269
+msgid "Unlock updates"
+msgstr ""
+
+#. applet.js:271
+msgid "Lock at the current version"
+msgstr ""
+
+#. applet.js:272
+msgid "Remove"
+msgstr ""
+
+#. applet.js:320
+msgid "installed"
+msgstr ""
+
+#. applet.js:657
+msgid "offline"
+msgstr ""
+
+#. applet.js:659
+msgid "metered connection"
+msgstr ""
+
+#. applet.js:661
+msgid "on battery"
+msgstr ""
+
+#. applet.js:847
+msgid "stable release"
+msgstr ""
+
+#. applet.js:847
+msgid "new build"
+msgstr ""
+
+#. applet.js:879
+#, javascript-format
+msgid "Download %s again"
+msgstr ""
+
+#. applet.js:880
+#, javascript-format
+msgid "Download %d apps again"
+msgstr ""
+
+#. applet.js:892
+#, javascript-format
+msgid "GitHub API limit reached (resets at %s)"
+msgstr ""
+
+#. applet.js:893
+msgid "GitHub API limit was reached"
+msgstr ""
+
+#. applet.js:970
+msgid "Could not check for updates"
+msgstr ""
+
+#. applet.js:970
+msgid "No app could be checked. Is the network working?"
+msgstr ""
+
+#. applet.js:988
+#, javascript-format
+msgid ""
+"Could not check %d apps. Set a GitHub token (AppMan tools → Set GitHub "
+"token) to raise the limit."
+msgstr ""
+
+#. applet.js:998
+msgid "No updates found"
+msgstr ""
+
+#. applet.js:998
+#, javascript-format
+msgid "Apps checked: %d. Could not check: %d."
+msgstr ""
+
+#. applet.js:1000
+msgid "All AppImages are up to date"
+msgstr ""
+
+#. applet.js:1000
+#, javascript-format
+msgid "Apps checked: %d."
+msgstr ""
+
+#. applet.js:1012
+#, javascript-format
+msgid "… and %d more"
+msgstr ""
+
+#. applet.js:1013
+#, javascript-format
+msgid "AppImage updates available: %d"
+msgstr ""
+
+#. applet.js:1058
+msgid "AppMan is busy"
+msgstr ""
+
+#. applet.js:1058
+#, javascript-format
+msgid "Wait for \"%s\" to finish."
+msgstr ""
+
+#. applet.js:1077
+msgid "AppMan not found"
+msgstr ""
+
+#. applet.js:1077
+msgid "Set the path to appman in the applet settings."
+msgstr ""
+
+#. applet.js:1137
+msgid "Could not open a terminal"
+msgstr ""
+
+#. applet.js:1138
+msgid ""
+"This action needs a terminal. Check \"Terminal command\" in the applet "
+"settings."
+msgstr ""
+
+#. applet.js:1139
+msgid ""
+"Check the terminal setting, or turn off \"Run menu actions in a terminal "
+"window\"."
+msgstr ""
+
+#. applet.js:1142
+msgid "The terminal did not start the command"
+msgstr ""
+
+#. applet.js:1143
+msgid ""
+"Check \"Terminal command\" in the applet settings (for example \"gnome-"
+"terminal --\" or \"ghostty -e\")."
+msgstr ""
+
+#. applet.js:1263
+msgid "The operation was interrupted."
+msgstr ""
+
+#. applet.js:1305
+#, javascript-format
+msgid "Still installed: %s"
+msgstr ""
+
+#. applet.js:1310
+#, javascript-format
+msgid "Not installed after this operation: %s"
+msgstr ""
+
+#. applet.js:1334
+#, javascript-format
+msgid "Checksum mismatch: %s. Use \"Download again\" in the menu."
+msgstr ""
+
+#. applet.js:1336
+#, javascript-format
+msgid ""
+"The checksum of %s still does not match. The file is the one AppMan tracks: "
+"the checksum published upstream may be wrong. You can ignore the warning "
+"until the next version."
+msgstr ""
+
+#. applet.js:1349 applet.js:1352
+#, javascript-format
+msgid "%s: finished with problems"
+msgstr ""
+
+#. applet.js:1350 applet.js:1791
+msgid "Install again"
+msgstr ""
+
+#. applet.js:1354
+#, javascript-format
+msgid "%s: done"
+msgstr ""
+
+#. applet.js:1375
+msgid "Set GitHub token"
+msgstr ""
+
+#. applet.js:1382
+#, javascript-format
+msgid "Update %s"
+msgstr ""
+
+#. applet.js:1382
+#, javascript-format
+msgid "Update %d apps"
+msgstr ""
+
+#. applet.js:1389
+msgid "Full update"
+msgstr ""
+
+#. applet.js:1393
+#, javascript-format
+msgid "Install \"%s\"?"
+msgstr ""
+
+#. applet.js:1394 applet.js:1403
+#, javascript-format
+msgid "Install %s"
+msgstr ""
+
+#. applet.js:1403
+#, javascript-format
+msgid "Install %d apps"
+msgstr ""
+
+#. applet.js:1426
+#, javascript-format
+msgid ""
+"Reinstall %s?\n"
+"AppMan removes it and installs it again from its database. If the "
+"installation fails, the app stays removed: the menu then offers to install "
+"it again."
+msgstr ""
+
+#. applet.js:1428
+#, javascript-format
+msgid "Reinstall %s"
+msgstr ""
+
+#. applet.js:1428
+#, javascript-format
+msgid "Reinstall %d apps"
+msgstr ""
+
+#. applet.js:1434
+#, javascript-format
+msgid ""
+"Remove \"%s\"?\n"
+"The app and its launcher will be deleted."
+msgstr ""
+
+#. applet.js:1436
+#, javascript-format
+msgid "Remove %s"
+msgstr ""
+
+#. applet.js:1440
+#, javascript-format
+msgid ""
+"Use only stable releases of \"%s\"?\n"
+"The latest stable release replaces the installed version, even if that is "
+"newer. Nightly builds and other pre-releases are no longer offered."
+msgstr ""
+
+#. applet.js:1453
+#, javascript-format
+msgid "Switch to stable releases: %s"
+msgstr ""
+
+#. applet.js:1459
+#, javascript-format
+msgid "Lock %s"
+msgstr ""
+
+#. applet.js:1459
+#, javascript-format
+msgid "Unlock %s"
+msgstr ""
+
+#. applet.js:1475
+#, javascript-format
+msgid "Could not launch %s"
+msgstr ""
+
+#. applet.js:1544
+#, javascript-format
+msgid "Running: %s"
+msgstr ""
+
+#. applet.js:1546 applet.js:1725
+msgid "Checking for updates…"
+msgstr ""
+
+#. applet.js:1548
+#, javascript-format
+msgid "Updates available: %d"
+msgstr ""
+
+#. applet.js:1550
+msgid "All apps are up to date"
+msgstr ""
+
+#. applet.js:1552
+#, javascript-format
+msgid "Could not check: %d"
+msgstr ""
+
+#. applet.js:1555
+#, javascript-format
+msgid "Checksum mismatch: %d (see the menu)"
+msgstr ""
+
+#. applet.js:1556
+#, javascript-format
+msgid "Last check: %s"
+msgstr ""
+
+#. applet.js:1558
+#, javascript-format
+msgid "Last operation: %s (done)"
+msgstr ""
+
+#. applet.js:1559
+#, javascript-format
+msgid "Last operation: %s (problems)"
+msgstr ""
+
+#. applet.js:1562
+#, javascript-format
+msgid "Check postponed (%s)"
+msgstr ""
+
+#. applet.js:1564
+msgid "Automatic checks are off"
+msgstr ""
+
+#. applet.js:1566
+#, javascript-format
+msgid "Next check: %s"
+msgstr ""
+
+#. settings-schema.json->check-mode->description
+#. applet.js:1614 applet.js:1750
+msgid "Check for updates"
+msgstr ""
+
+#. applet.js:1618
+msgid "Update all"
+msgstr ""
+
+#. applet.js:1635
+msgid "Installed apps"
+msgstr ""
+
+#. applet.js:1652
+msgid "Search the AppMan database to install…"
+msgstr ""
+
+#. applet.js:1668
+msgid "AppMan tools"
+msgstr ""
+
+#. applet.js:1674
+msgid "Full update (appman -u)"
+msgstr ""
+
+#. applet.js:1675
+msgid "Reinstall apps whose install script changed"
+msgstr ""
+
+#. applet.js:1676
+msgid "Reinstall changed apps"
+msgstr ""
+
+#. applet.js:1677
+msgid "Update AppMan itself (appman -s)"
+msgstr ""
+
+#. applet.js:1678
+msgid "Update AppMan"
+msgstr ""
+
+#. applet.js:1679
+msgid "Clean up leftovers (appman -c)"
+msgstr ""
+
+#. applet.js:1680
+msgid "Clean up"
+msgstr ""
+
+#. applet.js:1681
+msgid "Set GitHub token (appman apikey)"
+msgstr ""
+
+#. applet.js:1682
+msgid "Open the apps folder"
+msgstr ""
+
+#. applet.js:1686
+msgid "Applet settings"
+msgstr ""
+
+#. applet.js:1723
+#, javascript-format
+msgid "Running: %s (since %s)"
+msgstr ""
+
+#. applet.js:1727
+#, javascript-format
+msgid "Apps: %d"
+msgstr ""
+
+#. applet.js:1730
+#, javascript-format
+msgid "Updates: %d"
+msgstr ""
+
+#. applet.js:1732
+msgid "up to date"
+msgstr ""
+
+#. applet.js:1734
+#, javascript-format
+msgid "not checked: %d"
+msgstr ""
+
+#. applet.js:1735
+#, javascript-format
+msgid "checked %s"
+msgstr ""
+
+#. applet.js:1742
+#, javascript-format
+msgid "%s: done at %s"
+msgstr ""
+
+#. applet.js:1743
+#, javascript-format
+msgid "%s: problems at %s"
+msgstr ""
+
+#. applet.js:1745
+msgid "show log"
+msgstr ""
+
+#. applet.js:1750
+msgid "Checking…"
+msgstr ""
+
+#. applet.js:1752
+#, javascript-format
+msgid "Update all (%d)"
+msgstr ""
+
+#. applet.js:1752
+msgid "Update"
+msgstr ""
+
+#. applet.js:1775
+msgid "AppMan not found: install it, or set its path in the applet settings."
+msgstr ""
+
+#. applet.js:1778
+msgid "AppMan is not set up: run \"appman\" once in a terminal."
+msgstr ""
+
+#. applet.js:1785
+#, javascript-format
+msgid "… and %d more (see Installed apps)"
+msgstr ""
+
+#. applet.js:1790
+#, javascript-format
+msgid "Not installed after a failed operation: %s"
+msgstr ""
+
+#. applet.js:1792
+msgid "Dismiss"
+msgstr ""
+
+#. applet.js:1800
+msgid "Checksum mismatch: download the app again"
+msgstr ""
+
+#. applet.js:1807
+#, javascript-format
+msgid "Download all again (%d)"
+msgstr ""
+
+#. applet.js:1816
+#, javascript-format
+msgid "Could not check: %s"
+msgstr ""
+
+#. applet.js:1822
+#, javascript-format
+msgid "%s: %d apps not checked"
+msgstr ""
+
+#. applet.js:1825
+msgid "Set a GitHub token to raise the limit (appman apikey)…"
+msgstr ""
+
+#. applet.js:1832
+#, javascript-format
+msgid "Installed apps (%d)"
+msgstr ""
+
+#. applet.js:1847
+msgid "No apps installed with AppMan"
+msgstr ""
+
+#. applet.js:1904
+msgid "AppMan database not found: run \"appman -l\" once"
+msgstr ""
+
+#. applet.js:1912
+msgid "No matches"
+msgstr ""
+
+#. metadata.json->name
+msgid "AppMan Manager"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Check, update, install, reinstall and remove AppImages and portable apps "
+"managed by AppMan (ivan-hc/AM). Battery friendly, with a user-defined update "
+"schedule."
+msgstr ""
+
+#. settings-schema.json->page-updates->title
+msgid "Updates"
+msgstr ""
+
+#. settings-schema.json->sec-schedule->title
+msgid "When to check for updates"
+msgstr ""
+
+#. settings-schema.json->sec-power->title
+msgid "Battery and network"
+msgstr ""
+
+#. settings-schema.json->sec-found->title
+msgid "When updates are found"
+msgstr ""
+
+#. settings-schema.json->page-operations->title
+msgid "Operations"
+msgstr ""
+
+#. settings-schema.json->sec-run->title
+msgid "How AppMan commands run"
+msgstr ""
+
+#. settings-schema.json->sec-advanced->title
+msgid "Advanced"
+msgstr ""
+
+#. settings-schema.json->page-panel->title
+msgid "Panel"
+msgstr ""
+
+#. settings-schema.json->sec-panel->title
+msgid "Panel and menu"
+msgstr ""
+
+#. settings-schema.json->check-mode->options
+msgid "Only when I ask (manual)"
+msgstr ""
+
+#. settings-schema.json->check-mode->options
+msgid "Every N hours"
+msgstr ""
+
+#. settings-schema.json->check-mode->options
+msgid "Every day at a set time"
+msgstr ""
+
+#. settings-schema.json->check-mode->options
+msgid "Once a week"
+msgstr ""
+
+#. settings-schema.json->check-mode->tooltip
+msgid ""
+"Checks only query the AppMan sources online. Nothing is downloaded or "
+"installed unless you choose to."
+msgstr ""
+
+#. settings-schema.json->check-interval->units
+msgid "hours"
+msgstr ""
+
+#. settings-schema.json->check-interval->description
+msgid "Interval"
+msgstr ""
+
+#. settings-schema.json->check-time->description
+#. settings-schema.json->check-weekly-time->description
+msgid "Time of day"
+msgstr ""
+
+#. settings-schema.json->check-weekday->description
+msgid "Day of the week"
+msgstr ""
+
+#. settings-schema.json->check-weekday->options
+msgid "Monday"
+msgstr ""
+
+#. settings-schema.json->check-weekday->options
+msgid "Tuesday"
+msgstr ""
+
+#. settings-schema.json->check-weekday->options
+msgid "Wednesday"
+msgstr ""
+
+#. settings-schema.json->check-weekday->options
+msgid "Thursday"
+msgstr ""
+
+#. settings-schema.json->check-weekday->options
+msgid "Friday"
+msgstr ""
+
+#. settings-schema.json->check-weekday->options
+msgid "Saturday"
+msgstr ""
+
+#. settings-schema.json->check-weekday->options
+msgid "Sunday"
+msgstr ""
+
+#. settings-schema.json->check-at-login->description
+msgid "Catch up at login if a scheduled check was missed"
+msgstr ""
+
+#. settings-schema.json->check-at-login->tooltip
+msgid ""
+"If the computer was off or asleep at the scheduled time, check once shortly "
+"after login or resume."
+msgstr ""
+
+#. settings-schema.json->login-delay->units
+msgid "minutes"
+msgstr ""
+
+#. settings-schema.json->login-delay->description
+msgid "Wait after login before catching up"
+msgstr ""
+
+#. settings-schema.json->btn-check-now->description
+msgid "Check for updates now"
+msgstr ""
+
+#. settings-schema.json->skip-on-battery->description
+msgid "Postpone automatic checks and updates while on battery"
+msgstr ""
+
+#. settings-schema.json->skip-on-battery->tooltip
+msgid ""
+"The postponed check runs as soon as the charger is connected (event-driven, "
+"no polling)."
+msgstr ""
+
+#. settings-schema.json->skip-on-metered->description
+msgid "Postpone automatic checks and updates on metered connections"
+msgstr ""
+
+#. settings-schema.json->power-note->description
+msgid "Manual checks and actions from the menu always run."
+msgstr ""
+
+#. settings-schema.json->on-updates->description
+msgid "Action"
+msgstr ""
+
+#. settings-schema.json->on-updates->options
+msgid "Show them in the panel only"
+msgstr ""
+
+#. settings-schema.json->on-updates->options
+msgid "Send a notification"
+msgstr ""
+
+#. settings-schema.json->on-updates->options
+msgid "Install them automatically (in background)"
+msgstr ""
+
+#. settings-schema.json->update-all-syncs->description
+msgid "\"Full update\" also updates AppMan itself"
+msgstr ""
+
+#. settings-schema.json->update-all-syncs->tooltip
+msgid "On: runs \"appman -u\". Off: runs \"appman -u --apps\" (apps only)."
+msgstr ""
+
+#. settings-schema.json->use-terminal->description
+msgid "Run menu actions in a terminal window (shows progress)"
+msgstr ""
+
+#. settings-schema.json->use-terminal->tooltip
+msgid ""
+"When off, actions run silently in background with \"-y\" (assume yes). "
+"Progress shows in the panel icon; the result and full log appear in the menu "
+"(\"Last operation\"). Automatic updates always run in background. Installs "
+"and reinstalls always open a terminal, because some installation scripts ask "
+"questions."
+msgstr ""
+
+#. settings-schema.json->terminal-command->description
+msgid "Terminal command (empty = system default)"
+msgstr ""
+
+#. settings-schema.json->terminal-command->tooltip
+msgid ""
+"The AppMan command is appended to this, e.g. \"gnome-terminal --\", "
+"\"ghostty -e\", \"xfce4-terminal -x\", \"kitty\"."
+msgstr ""
+
+#. settings-schema.json->appman-path->description
+msgid "Path to appman (empty = auto-detect)"
+msgstr ""
+
+#. settings-schema.json->check-jobs->units
+msgid "parallel lookups"
+msgstr ""
+
+#. settings-schema.json->check-jobs->description
+msgid "Update check parallelism"
+msgstr ""
+
+#. settings-schema.json->check-jobs->tooltip
+msgid ""
+"Lower values are gentler on CPU and network; higher values finish faster."
+msgstr ""
+
+#. settings-schema.json->check-timeout->units
+msgid "seconds"
+msgstr ""
+
+#. settings-schema.json->check-timeout->description
+msgid "Timeout per app lookup"
+msgstr ""
+
+#. settings-schema.json->show-count->description
+msgid "Show the number of available updates next to the icon"
+msgstr ""
+
+#. settings-schema.json->max-search-results->units
+msgid "results"
+msgstr ""
+
+#. settings-schema.json->max-search-results->description
+msgid "Search results shown in the install box"
+msgstr ""
