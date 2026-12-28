@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Hollow cup using compound cutout path so GTK symbolic CSS never fills the interior -->
+  <path fill="#bebebe" fill-rule="evenodd" d="
+    M 2.5 5.5 H 11.5 V 9.8 A 4.2 4.2 0 0 1 7.3 14.0 H 6.7 A 4.2 4.2 0 0 1 2.5 9.8 Z
+    M 4.1 7.0 V 9.8 A 2.6 2.6 0 0 0 6.7 12.4 H 7.3 A 2.6 2.6 0 0 0 9.9 9.8 V 7.0 Z
+  "/>
+  <!-- Hollow handle using compound cutout path -->
+  <path fill="#bebebe" fill-rule="evenodd" d="
+    M 11.3 6.3 H 13.0 A 2.2 2.2 0 0 1 13.0 10.7 H 11.3 V 9.3 H 12.8 A 0.8 0.8 0 0 0 12.8 7.7 H 11.3 Z
+  "/>
+  <!-- Saucer -->
+  <rect x="2.0" y="14.4" width="10.0" height="1.1" rx="0.55" fill="#bebebe"/>
+</svg>

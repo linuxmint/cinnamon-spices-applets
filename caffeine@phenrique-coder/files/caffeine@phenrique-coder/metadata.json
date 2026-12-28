@@ -1,0 +1,16 @@
+{
+  "uuid": "caffeine@phenrique-coder",
+  "name": "Caffeine",
+  "description": "Keep your screen awake and prevent suspend with timers, startup activation, fullscreen/app detection, battery protection, and X11/Wayland support.",
+  "version": "1.0.0",
+  "max-instances": 1,
+  "author": "phenrique-coder",
+  "website": "https://github.com/phenrique-coder/Caffeine-Cinnamon",
+  "cinnamon-version": [
+    "6.0",
+    "6.2",
+    "6.4",
+    "6.6",
+    "6.8"
+  ]
+}

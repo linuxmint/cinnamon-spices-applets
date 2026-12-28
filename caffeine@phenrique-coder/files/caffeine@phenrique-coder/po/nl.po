@@ -1,0 +1,285 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: caffeine@phenrique-coder 1.0.0\n"
+"POT-Creation-Date: 2026-12-28 10:45-0300\n"
+"PO-Revision-Date: 2026-12-28 10:45-0300\n"
+"Last-Translator: phenrique-coder\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Caffeine"
+msgstr "Caffeine"
+
+msgid "Keep your screen awake and prevent suspend with timers, startup activation, fullscreen/app detection, battery protection, and X11/Wayland support."
+msgstr "Houd je scherm wakker en voorkom slaapstand met timers, automatisch starten, volledig-scherm/app-detectie, batterijbescherming en X11/Wayland-ondersteuning."
+
+msgid "General"
+msgstr "Algemeen"
+
+msgid "Automation"
+msgstr "Automatisering"
+
+msgid "Appearance & Shortcuts"
+msgstr "Uiterlijk & Sneltoetsen"
+
+msgid "Power & Screen Behavior"
+msgstr "Scherm- & Energiegedrag"
+
+msgid "Startup"
+msgstr "Opstarten"
+
+msgid "Notifications"
+msgstr "Meldingen"
+
+msgid "Fullscreen Detection"
+msgstr "Volledig Scherm Detectie"
+
+msgid "Watched Applications"
+msgstr "Bewaakte Applicaties"
+
+msgid "Battery & Power Protection"
+msgstr "Batterij- & Energiebescherming"
+
+msgid "Panel Display"
+msgstr "Paneelweergave"
+
+msgid "Keyboard Shortcut"
+msgstr "Sneltoets"
+
+msgid "What to prevent when active"
+msgstr "Wat te voorkomen wanneer actief"
+
+msgid "Choose whether Caffeine prevents the screen from turning off, stops the computer from sleeping, or both."
+msgstr "Kies of Caffeine voorkomt dat het scherm uitgaat, de computer in slaapstand gaat, of beide."
+
+msgid "Keep screen awake & prevent sleep"
+msgstr "Scherm wakker houden & slaapstand voorkomen"
+
+msgid "Keep screen awake only (allow sleep)"
+msgstr "Alleen scherm wakker houden (slaapstand toestaan)"
+
+msgid "Prevent sleep only (allow screen to turn off)"
+msgstr "Alleen slaapstand voorkomen (scherm mag uit)"
+
+msgid "Default duration on click"
+msgstr "Standaardduur bij klikken"
+
+msgid "Duration used when left-clicking the icon or pressing the keyboard shortcut."
+msgstr "Duur bij linksklikken op het pictogram of bij gebruik van de sneltoets."
+
+msgid "Indefinite (until turned off)"
+msgstr "Onbeperkt (tot uitgeschakeld)"
+
+msgid "15 minutes"
+msgstr "15 minuten"
+
+msgid "30 minutes"
+msgstr "30 minuten"
+
+msgid "1 hour"
+msgstr "1 uur"
+
+msgid "2 hours"
+msgstr "2 uur"
+
+msgid "4 hours"
+msgstr "4 uur"
+
+msgid "Extra system sleep protection"
+msgstr "Extra systeemslaapbescherming"
+
+msgid "Adds an extra background lock so your screen stays awake reliably on both X11 and Wayland."
+msgstr "Voegt een extra achtergrondvergrendeling toe zodat je scherm betrouwbaar wakker blijft op zowel X11 als Wayland."
+
+msgid "Start enabled when logging in"
+msgstr "Ingeschakeld starten bij aanmelden"
+
+msgid "Automatically activates Caffeine whenever you turn on your computer and log in."
+msgstr "Activeert Caffeine automatisch telkens wanneer je je aanmeldt."
+
+msgid "Startup delay"
+msgstr "Opstartvertraging"
+
+msgid "Wait a few seconds after login before activating Caffeine."
+msgstr "Wacht enkele seconden na aanmelden voordat Caffeine wordt geactiveerd."
+
+msgid "seconds"
+msgstr "seconden"
+
+msgid "Duration when started at login"
+msgstr "Duur bij opstarten"
+
+msgid "Show notification when toggled manually"
+msgstr "Melding tonen bij handmatig schakelen"
+
+msgid "Show notification when timer ends or battery protection triggers"
+msgstr "Melding tonen wanneer timer afloopt of batterijbescherming activeert"
+
+msgid "Auto-enable for fullscreen windows"
+msgstr "Automatisch inschakelen bij volledig scherm"
+
+msgid "Automatically keeps your screen awake while watching videos or playing games in fullscreen (works on X11 and Wayland). Turns off when you exit fullscreen."
+msgstr "Houdt het scherm automatisch wakker tijdens video's of games op volledig scherm (X11 en Wayland). Schakelt uit bij verlaten."
+
+msgid "Auto-enable when specific apps are open"
+msgstr "Automatisch inschakelen bij specifieke apps"
+
+msgid "Automatically keeps the screen awake while any listed application is running."
+msgstr "Houdt het scherm automatisch wakker zolang een vermelde app actief is."
+
+msgid "Watched applications"
+msgstr "Bewaakte applicaties"
+
+msgid "Enter the application name or identifier (e.g. vlc, mpv, obs, steam)."
+msgstr "Voer de naam of ID van de applicatie in (bijv. vlc, mpv, obs, steam)."
+
+msgid "Application name or identifier"
+msgstr "Applicatienaam of ID"
+
+msgid "Turn off automatically when unplugged"
+msgstr "Automatisch uitschakelen op batterij"
+
+msgid "Immediately turns off Caffeine when your laptop switches to battery power."
+msgstr "Schakelt Caffeine direct uit wanneer de netstroom wordt losgekoppeld."
+
+msgid "Turn off automatically on low battery"
+msgstr "Automatisch uitschakelen bij lage batterij"
+
+msgid "Turns off Caffeine when battery charge drops to or below the threshold."
+msgstr "Schakelt Caffeine uit wanneer het batterijniveau onder de drempel zakt."
+
+msgid "Low battery threshold"
+msgstr "Drempel voor lage batterij"
+
+msgid "%"
+msgstr "%"
+
+msgid "Panel icon style"
+msgstr "Pictogramstijl in paneel"
+
+msgid "Colored (with animated steam)"
+msgstr "Gekleurd (met bewegende stoom)"
+
+msgid "Symbolic (adapts to panel theme)"
+msgstr "Symbolisch (past zich aan thema aan)"
+
+msgid "Custom icons"
+msgstr "Aangepaste pictogrammen"
+
+msgid "Animate panel icon"
+msgstr "Paneelpictogram animeren"
+
+msgid "Plays a smooth pop animation on toggle and rising steam animation in colored mode."
+msgstr "Speelt een vloeiende animatie af bij schakelen en stijgende stoom in kleurmodus."
+
+msgid "Custom active icon"
+msgstr "Aangepast actief pictogram"
+
+msgid "Custom inactive icon"
+msgstr "Aangepast inactief pictogram"
+
+msgid "Show countdown timer next to panel icon"
+msgstr "Afteltimer naast pictogram tonen"
+
+msgid "Toggle Caffeine"
+msgstr "Caffeine omschakelen"
+
+msgid "Global keyboard shortcut to turn Caffeine on or off."
+msgstr "Globale sneltoets om Caffeine aan of uit te zetten."
+
+msgid "Keep screen awake"
+msgstr "Scherm wakker houden"
+
+msgid "Activate for..."
+msgstr "Activeren voor..."
+
+msgid "Enable on startup"
+msgstr "Inschakelen bij opstarten"
+
+msgid "Caffeine enabled for %s"
+msgstr "Caffeine ingeschakeld voor %s"
+
+msgid "Caffeine enabled (indefinite)"
+msgstr "Caffeine ingeschakeld (onbeperkt)"
+
+msgid "Caffeine disabled"
+msgstr "Caffeine uitgeschakeld"
+
+msgid "Timer expired — normal power management resumed."
+msgstr "Timer verlopen — normaal energiebeheer hervat."
+
+msgid "Switched to battery power — Caffeine disabled automatically."
+msgstr "Overgeschakeld op batterij — Caffeine automatisch uitgeschakeld."
+
+msgid "Battery at %d%% — Caffeine disabled automatically."
+msgstr "Batterij op %d%% — Caffeine automatisch uitgeschakeld."
+
+msgid "%dh %dm"
+msgstr "%du %dm"
+
+msgid "%dh"
+msgstr "%du"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Active — %s left"
+msgstr "Actief — %s resterend"
+
+msgid "Caffeine: Active (%s remaining)\nMode: %s\nSession: %s"
+msgstr "Caffeine: Actief (%s resterend)\nModus: %s\nSessie: %s"
+
+msgid "Active — Indefinite"
+msgstr "Actief — Onbeperkt"
+
+msgid "Caffeine: Active (Indefinite)\nMode: %s\nSession: %s"
+msgstr "Caffeine: Actief (Onbeperkt)\nModus: %s\nSessie: %s"
+
+msgid "Fullscreen"
+msgstr "Volledig scherm"
+
+msgid "App running"
+msgstr "App actief"
+
+msgid "Active (Auto: %s)"
+msgstr "Actief (Auto: %s)"
+
+msgid "Caffeine: Auto-active (%s)\nMode: %s\nSession: %s"
+msgstr "Caffeine: Auto-actief (%s)\nModus: %s\nSessie: %s"
+
+msgid "Inactive"
+msgstr "Inactief"
+
+msgid "Caffeine: Inactive (click to keep awake)\nSession: %s"
+msgstr "Caffeine: Inactief (klik om wakker te houden)\nSessie: %s"
+
+msgid "Screen awake only"
+msgstr "Alleen scherm wakker"
+
+msgid "Prevent suspend only"
+msgstr "Alleen slaapstand voorkomen"
+
+msgid "Screen & suspend"
+msgstr "Scherm & slaapstand"
+
+msgid "Indefinite"
+msgstr "Onbeperkt"
+
+msgid "By %s  •  Session: %s"
+msgstr "Door %s  •  Sessie: %s"
+
+msgid "• Left-click: Toggle on/off\n• Middle-click: Quick 30-minute timer\n• Right-click: Presets, startup toggle & settings"
+msgstr "• Linksklik: Aan/uit\n• Middelklik: Snelle timer 30 min\n• Rechtsklik: Voorinstellingen, opstarten & opties"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "Configure"
+msgstr "Configureren"
+
+msgid "Close"
+msgstr "Sluiten"
+

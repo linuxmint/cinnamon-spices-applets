@@ -1,0 +1,284 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: caffeine@phenrique-coder 1.0.0\n"
+"POT-Creation-Date: 2026-12-28 10:45-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Caffeine"
+msgstr ""
+
+msgid "Keep your screen awake and prevent suspend with timers, startup activation, fullscreen/app detection, battery protection, and X11/Wayland support."
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Automation"
+msgstr ""
+
+msgid "Appearance & Shortcuts"
+msgstr ""
+
+msgid "Power & Screen Behavior"
+msgstr ""
+
+msgid "Startup"
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "Fullscreen Detection"
+msgstr ""
+
+msgid "Watched Applications"
+msgstr ""
+
+msgid "Battery & Power Protection"
+msgstr ""
+
+msgid "Panel Display"
+msgstr ""
+
+msgid "Keyboard Shortcut"
+msgstr ""
+
+msgid "What to prevent when active"
+msgstr ""
+
+msgid "Choose whether Caffeine prevents the screen from turning off, stops the computer from sleeping, or both."
+msgstr ""
+
+msgid "Keep screen awake & prevent sleep"
+msgstr ""
+
+msgid "Keep screen awake only (allow sleep)"
+msgstr ""
+
+msgid "Prevent sleep only (allow screen to turn off)"
+msgstr ""
+
+msgid "Default duration on click"
+msgstr ""
+
+msgid "Duration used when left-clicking the icon or pressing the keyboard shortcut."
+msgstr ""
+
+msgid "Indefinite (until turned off)"
+msgstr ""
+
+msgid "15 minutes"
+msgstr ""
+
+msgid "30 minutes"
+msgstr ""
+
+msgid "1 hour"
+msgstr ""
+
+msgid "2 hours"
+msgstr ""
+
+msgid "4 hours"
+msgstr ""
+
+msgid "Extra system sleep protection"
+msgstr ""
+
+msgid "Adds an extra background lock so your screen stays awake reliably on both X11 and Wayland."
+msgstr ""
+
+msgid "Start enabled when logging in"
+msgstr ""
+
+msgid "Automatically activates Caffeine whenever you turn on your computer and log in."
+msgstr ""
+
+msgid "Startup delay"
+msgstr ""
+
+msgid "Wait a few seconds after login before activating Caffeine."
+msgstr ""
+
+msgid "seconds"
+msgstr ""
+
+msgid "Duration when started at login"
+msgstr ""
+
+msgid "Show notification when toggled manually"
+msgstr ""
+
+msgid "Show notification when timer ends or battery protection triggers"
+msgstr ""
+
+msgid "Auto-enable for fullscreen windows"
+msgstr ""
+
+msgid "Automatically keeps your screen awake while watching videos or playing games in fullscreen (works on X11 and Wayland). Turns off when you exit fullscreen."
+msgstr ""
+
+msgid "Auto-enable when specific apps are open"
+msgstr ""
+
+msgid "Automatically keeps the screen awake while any listed application is running."
+msgstr ""
+
+msgid "Watched applications"
+msgstr ""
+
+msgid "Enter the application name or identifier (e.g. vlc, mpv, obs, steam)."
+msgstr ""
+
+msgid "Application name or identifier"
+msgstr ""
+
+msgid "Turn off automatically when unplugged"
+msgstr ""
+
+msgid "Immediately turns off Caffeine when your laptop switches to battery power."
+msgstr ""
+
+msgid "Turn off automatically on low battery"
+msgstr ""
+
+msgid "Turns off Caffeine when battery charge drops to or below the threshold."
+msgstr ""
+
+msgid "Low battery threshold"
+msgstr ""
+
+msgid "%"
+msgstr ""
+
+msgid "Panel icon style"
+msgstr ""
+
+msgid "Colored (with animated steam)"
+msgstr ""
+
+msgid "Symbolic (adapts to panel theme)"
+msgstr ""
+
+msgid "Custom icons"
+msgstr ""
+
+msgid "Animate panel icon"
+msgstr ""
+
+msgid "Plays a smooth pop animation on toggle and rising steam animation in colored mode."
+msgstr ""
+
+msgid "Custom active icon"
+msgstr ""
+
+msgid "Custom inactive icon"
+msgstr ""
+
+msgid "Show countdown timer next to panel icon"
+msgstr ""
+
+msgid "Toggle Caffeine"
+msgstr ""
+
+msgid "Global keyboard shortcut to turn Caffeine on or off."
+msgstr ""
+
+msgid "Keep screen awake"
+msgstr ""
+
+msgid "Activate for..."
+msgstr ""
+
+msgid "Enable on startup"
+msgstr ""
+
+msgid "Caffeine enabled for %s"
+msgstr ""
+
+msgid "Caffeine enabled (indefinite)"
+msgstr ""
+
+msgid "Caffeine disabled"
+msgstr ""
+
+msgid "Timer expired — normal power management resumed."
+msgstr ""
+
+msgid "Switched to battery power — Caffeine disabled automatically."
+msgstr ""
+
+msgid "Battery at %d%% — Caffeine disabled automatically."
+msgstr ""
+
+msgid "%dh %dm"
+msgstr ""
+
+msgid "%dh"
+msgstr ""
+
+msgid "%d min"
+msgstr ""
+
+msgid "Active — %s left"
+msgstr ""
+
+msgid "Caffeine: Active (%s remaining)\nMode: %s\nSession: %s"
+msgstr ""
+
+msgid "Active — Indefinite"
+msgstr ""
+
+msgid "Caffeine: Active (Indefinite)\nMode: %s\nSession: %s"
+msgstr ""
+
+msgid "Fullscreen"
+msgstr ""
+
+msgid "App running"
+msgstr ""
+
+msgid "Active (Auto: %s)"
+msgstr ""
+
+msgid "Caffeine: Auto-active (%s)\nMode: %s\nSession: %s"
+msgstr ""
+
+msgid "Inactive"
+msgstr ""
+
+msgid "Caffeine: Inactive (click to keep awake)\nSession: %s"
+msgstr ""
+
+msgid "Screen awake only"
+msgstr ""
+
+msgid "Prevent suspend only"
+msgstr ""
+
+msgid "Screen & suspend"
+msgstr ""
+
+msgid "Indefinite"
+msgstr ""
+
+msgid "By %s  •  Session: %s"
+msgstr ""
+
+msgid "• Left-click: Toggle on/off\n• Middle-click: Quick 30-minute timer\n• Right-click: Presets, startup toggle & settings"
+msgstr ""
+
+msgid "GitHub"
+msgstr ""
+
+msgid "Configure"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
