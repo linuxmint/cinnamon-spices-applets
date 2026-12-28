@@ -8,7 +8,8 @@ Ollama models, and searches the web with optional AI page summaries.
 - Search installed applications, file names, and text-file contents as you type.
 - Optional prefixes for focused searches.
 - Calculator and direct URL handling.
-- Local Ollama chat with read-only tools for searching files and reading text.
+- Local Ollama chat with read-only tools for searching files, reading text,
+  checking the current time, and looking up weather.
 - DuckDuckGo web results with automatic Bing fallback.
 - `@` web search with page excerpts, an Ollama summary, and clickable sources.
 - Configurable search folders, excluding folders, colors, popup size, and shortcut.
@@ -55,7 +56,11 @@ and **Model** (lists models from Ollama; the choice is saved).
   `llama3.2:latest`.
 - `?` streams `/api/chat` and uses read-only tools when enabled:
   `search_files`, `search_file_contents`, `list_apps`, `read_text_file`,
-  `get_current_time`. Models never open, launch, modify, or delete anything.
+  `get_current_time`, `get_weather`. Models never open, launch, modify, or
+  delete anything.
+- `get_weather` uses Open-Meteo for current conditions and a three-day outlook.
+  Set **Weather location** in settings to a city, or leave it empty to detect
+  an approximate location from your IP address.
 - `@` searches the web, reads excerpts from the top pages (default 3), and asks
   the model to answer using only those excerpts, citing `[1]`, `[2]`, …
   Numbered source rows are clickable.
@@ -65,9 +70,10 @@ and **Model** (lists models from Ollama; the choice is saved).
 - Web search results do not require an API key, but they depend on the public
   HTML pages; rate limits or site changes can reduce results or cause an error
   message with a browser-search fallback.
-- Network requests are sent only to the configured Ollama server and to
-  DuckDuckGo/Bing when web search is used. User queries and `@` page URLs are
-  sent to those web services as part of the search.
+- Network requests are sent only to the configured Ollama server, to
+  DuckDuckGo/Bing when web search is used, and to Open-Meteo and the IP location
+  service when weather is requested. User queries and `@` page URLs are sent to
+  those web services as part of the search.
 
 ## Requirements
 
@@ -99,7 +105,7 @@ reload it with `Ctrl+Alt+Esc`, then type `r` and press `Enter`.
 Right-click the panel icon → **Configure**. Main options:
 
 - **Ollama**: URL, model, temperature, context size, read-only tools toggle,
-  system prompt.
+  weather location, system prompt.
 - **Local search**: folders to search, excluded directory names/paths, content
   search toggle, max results, reset after action.
 - **Web**: browser search URL (default `https://www.google.com/search?q=`), max
