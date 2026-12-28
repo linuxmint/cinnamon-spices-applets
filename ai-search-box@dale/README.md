@@ -62,6 +62,15 @@ and **Model** (lists models from Ollama; the choice is saved).
   `get_current_time`, `get_weather`, `get_calendar_info`, `get_holiday`,
   `get_moon_phase`, `search_mint_help`, `suggest_open`. Models never open,
   launch, modify, or delete anything by themselves.
+- To keep local Ollama responses fast, only tools relevant to the question are
+  sent with each request (for example, a time question only gets
+  `get_current_time`, and general-knowledge questions get no tools), history is
+  limited to the last 6 messages, and the default context size is 4096 tokens.
+  The model also stays loaded for 10 minutes between requests to avoid reload
+  delays.
+- Date and time questions include the current local date, time, and
+  today/tomorrow/yesterday dates directly in the request, so simple date
+  questions are answered reliably without an extra tool round-trip.
 - `search_mint_help` uses an offline bundled guide covering common Linux Mint
   and Cinnamon tasks: finding apps, Files (Nemo), System Monitor (Task Manager),
   updates, Software Manager, drivers, terminal basics, keyboard shortcuts,
@@ -69,7 +78,8 @@ and **Model** (lists models from Ollama; the choice is saved).
   Windows apps and Office files, browsers, gaming, screenshots, logs,
   troubleshooting, slow/full disks, USB installs, Windows drives, upgrades, and
   Windows equivalents. Relevant help is also added automatically for Mint
-  questions so small models answer from accurate steps.
+  questions so small models answer in one pass from accurate steps without a
+  redundant lookup round-trip.
 - `suggest_open` never launches anything itself. It resolves an installed app
   (with aliases such as Task Manager → System Monitor, File Explorer → Files,
   Control Panel → System Settings, Command Prompt → Terminal) or an existing
@@ -127,8 +137,9 @@ reload it with `Ctrl+Alt+Esc`, then type `r` and press `Enter`.
 
 Right-click the panel icon → **Configure**. Main options:
 
-- **Ollama**: URL, model, temperature, context size, read-only tools toggle,
-  weather location, system prompt.
+- **Ollama**: URL, model, temperature, context size (default 4096, faster and
+  uses less memory on 4 GB GPUs), read-only tools toggle, weather location,
+  system prompt.
 - **Local search**: folders to search, excluded directory names/paths, content
   search toggle, max results, reset after action.
 - **Web**: browser search URL (default `https://www.google.com/search?q=`), max
@@ -169,8 +180,9 @@ all roots. It skips the configured excluded folders, including `.Trash-1000`,
 
 ## Limitations
 
-- `?`/`@` quality depends on the selected Ollama model; small models can be
-  slow to load on first request or may not follow instructions perfectly.
+- `?`/`@` quality and speed depend on the selected Ollama model and GPU; small
+  models can be slow on limited hardware or may not follow instructions
+  perfectly. The first request after the model unloads pays a model-load delay.
 - `@` answers are restricted to fetched page excerpts and are not a live
   browser; paywalled/dynamic pages may yield few or no excerpts.
 - Web scraping is best-effort and can hit DuckDuckGo/Bing rate limits.
