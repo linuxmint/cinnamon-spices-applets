@@ -17,6 +17,8 @@
     border-radius: 14px;
     border: 1px solid rgba(128, 128, 128, 0.30);
     background-color: rgba(128, 128, 128, 0.16);
+    selection-background-color: #0c75de;
+    selected-color: #ffffff;
     min-height: 24px;
     transition-duration: 140ms;
 }
