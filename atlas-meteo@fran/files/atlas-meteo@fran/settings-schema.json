@@ -1,0 +1,220 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["page-general"],
+        "page-general": {
+            "type": "page",
+            "title": "General",
+            "sections": ["sec-location", "sec-panel", "sec-units", "sec-refresh"]
+        },
+        "sec-location": {
+            "type": "section",
+            "title": "Place",
+            "keys": ["location-name", "location-sub", "latitude", "longitude", "location-help", "globe-animation"]
+        },
+        "sec-panel": {
+            "type": "section",
+            "title": "Panel and notifications",
+            "keys": ["view-level", "color-theme", "hotkey", "show-temp", "show-condition", "symbolic-icon", "show-rain-hint", "rain-notify", "show-alerts", "alert-notify"]
+        },
+        "sec-units": {
+            "type": "section",
+            "title": "Units and language",
+            "keys": ["language", "unit-temp", "unit-wind", "unit-pressure", "unit-distance", "clock-format"]
+        },
+        "sec-refresh": {
+            "type": "section",
+            "title": "Updates",
+            "keys": ["refresh-minutes", "nowcast-minutes"]
+        }
+    },
+    "location-name": {
+        "type": "entry",
+        "default": "Paris",
+        "description": "Displayed name"
+    },
+    "location-sub": {
+        "type": "entry",
+        "default": "Île-de-France, France",
+        "description": "Subtitle"
+    },
+    "latitude": {
+        "type": "spinbutton",
+        "default": 48.8566,
+        "min": -90,
+        "max": 90,
+        "step": 0.0001,
+        "units": "°",
+        "description": "Latitude"
+    },
+    "longitude": {
+        "type": "spinbutton",
+        "default": 2.3522,
+        "min": -180,
+        "max": 180,
+        "step": 0.0001,
+        "units": "°",
+        "description": "Longitude"
+    },
+    "location-help": {
+        "type": "label",
+        "description": "Tip: the easiest way is to choose the place from the applet's map or search."
+    },
+    "globe-animation": {
+        "type": "switch",
+        "default": true,
+        "description": "Animate the globe when opening the map and changing place"
+    },
+    "view-level": {
+        "type": "combobox",
+        "default": 3,
+        "description": "Window size",
+        "options": { "Compact": 1, "Medium": 2, "Full": 3 }
+    },
+    "color-theme": {
+        "type": "combobox",
+        "default": "night",
+        "description": "Colour theme",
+        "options": { "Night": "night", "Graphite": "graphite", "Black": "black", "Aurora": "aurora", "Dusk": "dusk", "Lavender": "lavender", "Daylight": "daylight", "Paper": "paper" }
+    },
+    "hotkey": {
+        "type": "keybinding",
+        "default": "::",
+        "description": "Keyboard shortcut to open the applet"
+    },
+    "show-temp": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the temperature in the panel"
+    },
+    "show-condition": {
+        "type": "switch",
+        "default": false,
+        "description": "Show the weather in words in the panel (“Overcast”)"
+    },
+    "symbolic-icon": {
+        "type": "switch",
+        "default": false,
+        "description": "Monochrome icon in the panel"
+    },
+    "show-rain-hint": {
+        "type": "switch",
+        "default": true,
+        "description": "Show upcoming rain in the panel (☂ 14:25)"
+    },
+    "rain-notify": {
+        "type": "switch",
+        "default": true,
+        "description": "Notify when rain is coming within the hour"
+    },
+    "show-alerts": {
+        "type": "switch",
+        "default": true,
+        "description": "Show official weather warnings (Europe, United States)"
+    },
+    "alert-notify": {
+        "type": "switch",
+        "default": true,
+        "dependency": "show-alerts",
+        "description": "Notify for an orange or red warning"
+    },
+    "alerts-seen": {
+        "type": "generic",
+        "default": []
+    },
+    "language": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Language",
+        "options": {
+            "Automatic": "auto",
+            "Deutsch": "de",
+            "English": "en",
+            "Español": "es",
+            "Français": "fr",
+            "Italiano": "it",
+            "Português": "pt"
+        }
+    },
+    "unit-temp": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Temperature",
+        "options": {
+            "Automatic": "auto",
+            "Celsius (°C)": "c",
+            "Fahrenheit (°F)": "f"
+        }
+    },
+    "unit-wind": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Wind",
+        "options": {
+            "Automatic": "auto",
+            "km/h": "kmh",
+            "mph": "mph",
+            "m/s": "ms",
+            "Knots": "kn",
+            "Beaufort": "bft"
+        }
+    },
+    "unit-pressure": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Pressure",
+        "options": {
+            "Automatic": "auto",
+            "hPa": "hpa",
+            "inHg": "inhg",
+            "mmHg": "mmhg"
+        }
+    },
+    "unit-distance": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Rain and distances",
+        "options": {
+            "Automatic": "auto",
+            "Metric (mm, km)": "metric",
+            "British (mm, miles)": "uk",
+            "US (inches, miles)": "imperial"
+        }
+    },
+    "clock-format": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Time format",
+        "options": {
+            "Automatic": "auto",
+            "24-hour": "24",
+            "12-hour (AM/PM)": "12"
+        }
+    },
+    "refresh-minutes": {
+        "type": "spinbutton",
+        "default": 20,
+        "min": 5,
+        "max": 180,
+        "step": 5,
+        "units": "min",
+        "description": "Forecast update interval"
+    },
+    "nowcast-minutes": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 5,
+        "max": 30,
+        "step": 1,
+        "units": "min",
+        "description": "Rain in the next hour update interval"
+    },
+    "location-state": {
+        "type": "generic",
+        "default": "new"
+    },
+    "favorites": {
+        "type": "generic",
+        "default": []
+    }
+}
