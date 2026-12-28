@@ -13,8 +13,8 @@ Ollama models, and searches the web with optional AI page summaries.
   `size:>10MB`, `recent`, `bookmark`, and
   `type:folder`/`file`/`image`/`document`/`audio`/`video`.
 - Search inside PDF, DOCX, ODT, RTF, PPTX, XLSX, EPUB, and legacy DOC/XLS/PPT
-  documents using local extraction tools, with extracted text cached under the
-  user cache directory.
+  documents using local extraction tools, with optional OCR fallback and
+  extracted text cached under the user cache directory.
 - Clipboard actions for summarizing, explaining, fixing grammar, and translating
   copied text.
 - Answer actions: copy answer, **Save note**, **Copy code**, **Copy sources**,
@@ -22,7 +22,11 @@ Ollama models, and searches the web with optional AI page summaries.
   **Explain more**, **Shorter**, and **Search web**.
 - Source rows show their search snippet and remain clickable to open the page.
 - Recent-query recall: press Up in an empty box, or Alt+Up / Alt+Down from the
-  search entry, to cycle through recent searches.
+  search entry, to cycle through recent searches. The right-click **Recent
+  queries** submenu lists them and can clear them.
+- Right-click **Export conversation** saves the current conversation as a
+  Markdown file in Documents. State writes are debounced to avoid repeated disk
+  writes.
 - Web result lists include an **All web results** row for opening the top links
   or copying all result links.
 - Conversation history and app-usage ranking are saved locally across Cinnamon
@@ -177,6 +181,8 @@ Tested on Cinnamon 6.8.7 (Linux Mint). The applet itself runs under Cinnamon's
 GJS runtime; the search and AI backend is a Python 3 helper:
 
 - Python 3
+- `tesseract-ocr` and `poppler-utils` (optional, `pdftoppm` + `tesseract` for
+  OCR fallback on scanned PDFs)
 - `python3-requests` (Ollama and web requests)
 - `python3-bs4` (page text extraction for `@`)
 - Ollama running locally (optional, needed only for `?`, `@` summaries, and
@@ -284,15 +290,16 @@ the shell process.
 
 Document text search runs when a document filter is used, such as
 `invoice ext:pdf`, `contract ext:docx`, `book ext:epub`, or
-`budget type:document`. PDF text uses `pdftotext` when available;
-scanned/image-only PDFs require OCR and are not indexed. DOCX, ODT, PPTX, XLSX,
+`budget type:document`. PDF text uses `pdftotext` when available; if a PDF
+yields no text, OCR is attempted for the first two pages when `pdftoppm` and
+`tesseract` are installed. DOCX, ODT, PPTX, XLSX,
 and EPUB files are read directly with Python’s standard library; RTF uses a
 lightweight local extractor; legacy DOC/XLS/PPT formats use `antiword`/`catdoc`/
 `catppt`/`xls2csv` when installed. A missing `pdftotext` produces a visible
 notice when PDF searching is requested. Extracted document text is cached under
 `~/.cache/ai-search-box@dale/documents` and invalidated when the file changes.
-Document search remains limited to configured folders and the short search time
-budget.
+Use **Clear document search cache** in settings to delete it. Document search
+remains limited to configured folders and the short search time budget.
 
 Image and wallpaper results use the image file as their row icon where
 Cinnamon can load a thumbnail.
@@ -324,7 +331,8 @@ strings added going forward should be wrapped with `_()`.
 - Content search is intentionally bounded and may miss matches in large files
   or unusual file types.
 - Document search is bounded and skips very large files; PDF search requires
-  `pdftotext`, and scanned/image-only PDFs are not searchable without OCR.
+  `pdftotext`, and scanned/image-only PDFs only work when optional OCR
+  (`pdftoppm` + `tesseract`) is installed and the first pages yield text.
 - Timers and reminders are local to the running Cinnamon session; removing the
   applet cancels its active timers.
 - Conversation persistence, timers, and app-usage ranking are local-only state;
