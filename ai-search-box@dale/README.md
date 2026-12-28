@@ -9,15 +9,20 @@ Ollama models, and searches the web with optional AI page summaries.
 - Search file and folder names across the whole system by default, including
   Linux Mint wallpaper and theme folders, with local results ranked first.
 - Optional prefixes for focused searches, including `//` for folders only.
-- File-search filters: `ext:pdf`, `in:Documents`, `modified:7d`, and
-  `type:folder`/`file`/`image`/`document`.
+- File-search filters: `ext:pdf`, `in:Documents`, `modified:7d`, `older:30d`,
+  `size:>10MB`, `recent`, `bookmark`, and
+  `type:folder`/`file`/`image`/`document`/`audio`/`video`.
 - Search inside PDF, DOCX, ODT, RTF, PPTX, XLSX, EPUB, and legacy DOC/XLS/PPT
   documents using local extraction tools, with extracted text cached under the
   user cache directory.
 - Clipboard actions for summarizing, explaining, fixing grammar, and translating
   copied text.
-- Answer actions: copy answer, **Save note**, **Copy code**, **Search web**,
-  **Copy sources**, and **Open all** sources.
+- Answer actions: copy answer, **Save note**, **Copy code**, **Copy sources**,
+  and **Open all** sources. Local `?` answers also get follow-up buttons:
+  **Explain more**, **Shorter**, and **Search web**.
+- Source rows show their search snippet and remain clickable to open the page.
+- Recent-query recall: press Up in an empty box, or Alt+Up / Alt+Down from the
+  search entry, to cycle through recent searches.
 - Web result lists include an **All web results** row for opening the top links
   or copying all result links.
 - Conversation history and app-usage ranking are saved locally across Cinnamon
@@ -102,9 +107,11 @@ and **Model** (lists models from Ollama; the choice is saved).
   and top memory processes, CPU load/temperature/top CPU processes, battery
   charge/health/cycles, active Wi‑Fi/Ethernet connection, network
   addresses/gateway, pending update count when available, kernel, and uptime.
-  It performs no network requests. Relevant answers can also offer explicit
-  **Open System Monitor**, **Open Disks**, **Open Update Manager**, **Open
-  Driver Manager**, or **Open Network** buttons.
+  It performs no network requests. It also summarizes the GPU/driver from
+  `lspci` and includes SMART health when `smartctl` is available and readable.
+  Relevant answers can also offer explicit **Open System Monitor**, **Open
+  Disks**, **Open Update Manager**, **Open Driver Manager**, or **Open Network**
+  buttons.
 - To keep local Ollama responses fast, only tools relevant to the question are
   sent with each request (for example, a time question only gets
   `get_current_time`, and general-knowledge questions get no tools), history is
@@ -266,8 +273,14 @@ all roots. It skips the configured excluded folders, including `.Trash-1000`,
 
 File filters apply after filename matching: `ext:pdf` (or comma-separated
 extensions like `ext:txt,md`), `in:folder` (path substring), `modified:7d`
-(also `24h`, `today`, or `YYYY-MM-DD`), and `type:folder|file|image|document|
-audio|video`.
+(also `24h`, `today`, or `YYYY-MM-DD`), `older:30d`, `size:>10MB` (also `<`,
+`<=`, `>=`, or ranges like `size:>=1MB`), `recent` (modified in the last
+7 days), `bookmark` (inside GTK bookmarked folders), and `type:folder|file|
+image|document|audio|video`.
+
+File result rows offer **Copy path**, **Copy folder**, and **Folder**/**Parent**;
+**Open with…** is not included because Cinnamon has no built-in app chooser in
+the shell process.
 
 Document text search runs when a document filter is used, such as
 `invoice ext:pdf`, `contract ext:docx`, `book ext:epub`, or
@@ -290,9 +303,10 @@ disables `!`, `@`, and external weather lookups; local `?` Ollama answers, local
 file searches, system diagnostics, and timers still work. **Clear saved history
 and usage** is available in settings and the right-click menu.
 
-Answer actions include **Search web** on local `?` answers to run a web+AI
-follow-up for the same query. Mode shortcuts in the search entry: `Ctrl+1` Ask,
-`Ctrl+2` Files, `Ctrl+3` Web, `Ctrl+4` Clipboard, and `Ctrl+5` Web+AI.
+Answer follow-ups include **Explain more**, **Shorter**, and **Search web** on
+local `?` answers. Mode shortcuts in the search entry: `Ctrl+1` Ask, `Ctrl+2`
+Files, `Ctrl+3` Web, `Ctrl+4` Clipboard, and `Ctrl+5` Web+AI. Recent queries
+are recalled with Up in an empty box or Alt+Up/Alt+Down.
 
 The applet includes Gettext boilerplate for future translations; user-visible
 strings added going forward should be wrapped with `_()`.
