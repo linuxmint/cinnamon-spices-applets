@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: domain-expiry@arabyhost 1.0.0\n"
+"Language: ar\n"
+"PO-Revision-Date: 2026-12-25 04:00+0000\n"
+"Last-Translator: ArabyHost <support@arabyhost.com>\n"
+"Language-Team: ArabyHost <support@arabyhost.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#: applet.js:133
+#, javascript-format
+msgid "%sd"
+msgstr "%s ي"
+
+#. metadata.json->name
+#: applet.js:134
+msgid "Domain Expiry"
+msgstr "انتهاء الدومينات"
+
+#: applet.js:140
+msgid "No domains yet"
+msgstr "لا توجد دومينات بعد"
+
+#: applet.js:144
+msgid "Asking the registries…"
+msgstr "جارٍ سؤال السجلات…"
+
+#: applet.js:144
+msgid "Check again now"
+msgstr "افحص الآن"
+
+#: applet.js:149
+msgid "Choose the domains…"
+msgstr "اختر الدومينات…"
+
+#: applet.js:173
+msgid "not a domain name"
+msgstr "ليس اسم دومين"
+
+#: applet.js:175
+msgid "no date"
+msgstr "بلا تاريخ"
+
+#: applet.js:175
+msgid "not checked yet"
+msgstr "لم يُفحص بعد"
+
+#: applet.js:177
+msgid "expired"
+msgstr "انتهى"
+
+#: applet.js:179
+msgid "expires today"
+msgstr "ينتهي اليوم"
+
+#: applet.js:180
+#, javascript-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d يوم"
+msgstr[1] "يوم واحد"
+msgstr[2] "يومان"
+msgstr[3] "%d أيام"
+msgstr[4] "%d يومًا"
+msgstr[5] "%d يوم"
+
+#: applet.js:186
+#, javascript-format
+msgid "Expires on %s"
+msgstr "ينتهي في %s"
+
+#: applet.js:188
+msgid "The date comes from your settings."
+msgstr "هذا التاريخ من إعداداتك."
+
+#: applet.js:190
+#, javascript-format
+msgid "Registered at %s"
+msgstr "مسجَّل لدى %s"
+
+#: applet.js:192
+msgid "The registry does not know this domain."
+msgstr "السجل لا يعرف هذا الدومين."
+
+#: applet.js:194
+msgid "Its registry does not publish the date. You can write it in the settings."
+msgstr "سجل هذا الدومين لا ينشر التاريخ. يمكنك كتابته في الإعدادات."
+
+#: applet.js:196
+msgid "The registry did not answer. The applet will ask again."
+msgstr "لم يجب السجل. ستسأله الأداة مرة أخرى."
+
+#: applet.js:198
+#, javascript-format
+msgid "Checked on %s"
+msgstr "فُحص في %s"
+
+#: applet.js:200
+msgid "Write it like example.com in the settings."
+msgstr "اكتبه في الإعدادات بصيغة مثل example.com."
+
+#: applet.js:201
+msgid "The registry has not been asked yet."
+msgstr "لم يُسأل السجل بعد."
+
+#: applet.js:317
+#, javascript-format
+msgid "%s has expired"
+msgstr "انتهى الدومين %s"
+
+#: applet.js:317
+#, javascript-format
+msgid "It expired on %s. Ask your registrar if it can still be renewed."
+msgstr "انتهى في %s. اسأل الشركة المسجَّل لديها إن كان تجديده ما زال ممكنًا."
+
+#: applet.js:319
+#, javascript-format
+msgid "%s expires soon"
+msgstr "يقترب انتهاء الدومين %s"
+
+#: applet.js:319
+#, javascript-format
+msgid "It expires on %s. Renew it before that day."
+msgstr "ينتهي في %s. جدّده قبل هذا اليوم."
+
+#. metadata.json->description
+msgid "Shows how many days your domain names have left and warns you before one expires."
+msgstr "يعرض عدد الأيام الباقية لدوميناتك وينبّهك قبل أن ينتهي أحدها."
+
+#. settings-schema.json->main->title
+msgid "Domains"
+msgstr "الدومينات"
+
+#. settings-schema.json->names->title
+#. settings-schema.json->domains->description
+msgid "Your domains"
+msgstr "دوميناتك"
+
+#. settings-schema.json->panel->title
+msgid "Panel"
+msgstr "الشريط"
+
+#. settings-schema.json->warnings->title
+msgid "Warnings"
+msgstr "التنبيهات"
+
+#. settings-schema.json->domains->columns->title
+msgid "Domain"
+msgstr "الدومين"
+
+#. settings-schema.json->domains->columns->title
+msgid "Expiry date, if the registry hides it"
+msgstr "تاريخ الانتهاء إن كان السجل يخفيه"
+
+#. settings-schema.json->domains-note->description
+msgid "Write a date as YYYY-MM-DD. Leave it empty for .com, .net, .org and most other endings: the applet asks their registry."
+msgstr "اكتب التاريخ بصيغة YYYY-MM-DD. واتركه فارغًا مع com. وnet. وorg. ومعظم النهايات الأخرى: فالأداة تسأل سجلها."
+
+#. settings-schema.json->show-days->description
+msgid "Show the days left of the first domain to expire"
+msgstr "اعرض الأيام الباقية لأقرب دومين ينتهي"
+
+#. settings-schema.json->warn-days->units
+msgid "days"
+msgstr "يوم"
+
+#. settings-schema.json->warn-days->description
+msgid "Warn me before a domain expires"
+msgstr "نبّهني قبل انتهاء الدومين"
+
+#. settings-schema.json->notify->description
+msgid "Send a desktop notification too"
+msgstr "أرسل إشعارًا على سطح المكتب أيضًا"

@@ -1,0 +1,7 @@
+{
+    "uuid": "domain-expiry@arabyhost",
+    "name": "Domain Expiry",
+    "description": "Shows how many days your domain names have left and warns you before one expires.",
+    "version": "1.0.0",
+    "max-instances": 1
+}
