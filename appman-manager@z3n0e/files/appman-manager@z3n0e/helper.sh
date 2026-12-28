@@ -6,12 +6,23 @@
 # niced, with limited parallelism and hard timeouts.
 #
 #   helper.sh list                    installed apps (TSV); the header line also
-#                                     carries the resolved path of appman. The
-#                                     last column is AppMan's checksum result:
-#                                     ok, fail, or empty (not verified)
+#                                     carries the resolved path of appman
 #   helper.sh check [APP...]          check for updates without applying them (TSV)
-#   helper.sh bg auto|user DIRECT CMD...   run CMD at lowered priority (background ops)
+#   helper.sh bg STAMP ID OUT auto|user DIRECT CMD...
+#                                     run CMD in background at lowered priority,
+#                                     with its output in the file OUT
 #   helper.sh run STAMP ID DIRECT CMD...   run an AppMan command inside a terminal
+#   helper.sh stable APPMAN APP...    switch apps from pre-releases to stable releases
+#
+# "list" prints: name, version, state, icon, folder, AppMan's checksum result
+# (ok, fail, or empty when not verified), full version, releases that its updater
+# takes from GitHub: "any" (the newest one, pre-releases included) or "latest".
+# "check" prints: name, status, latest version, detail code, full latest version.
+# The full version is what AM-updater scripts compare (often the download URL).
+# The short one is for display only: nightly builds can keep it unchanged.
+#
+# "bg" and "run" write "start ID" to the file STAMP when the command begins and
+# "done ID EXITCODE" when it ends. The applet watches it with inotify.
 #
 # DIRECT is a comma-separated list of apps to download directly instead of
 # with appimageupdatetool, or "-" for none: see _direct_downloads.
@@ -42,7 +53,7 @@ CHECK_TIMEOUT="${APPMAN_APPLET_TIMEOUT:-45}"
 
 _appspath() {
 	local cfg="$CONFIG_HOME/appman/appman-config" p=""
-	[ -f "$cfg" ] && p=$(head -n1 "$cfg")
+	[ -f "$cfg" ] && IFS= read -r p < "$cfg"
 	p="${p/#\~/$HOME}"
 	printf '%s' "${p%/}"
 }
@@ -162,8 +173,17 @@ _version_filter() {
 	}' | sed 's/^v//'
 }
 
-_human_version() { # $1 = app, stdin = raw version string/URL
-	head -n1 | _version_filter | tr '[:upper:]' '[:lower:]' | sed "s/$1//g"
+# _human_versions NAMES FULL OUT (names of arrays): fill OUT with the short
+# versions. One pipeline for all the apps instead of one per app.
+_human_versions() {
+	local -n _names="$1" _full="$2" _out="$3"
+	local i
+	_out=()
+	[ ${#_full[@]} -gt 0 ] || return 0
+	mapfile -t _out < <(printf '%s\n' "${_full[@]}" | _version_filter | tr '[:upper:]' '[:lower:]')
+	for i in "${!_names[@]}"; do
+		_out[i]="${_out[i]//"${_names[i]}"/}"
+	done
 }
 
 _app_dirs() {
@@ -178,49 +198,85 @@ _app_dirs() {
 }
 
 cmd_list() {
-	local amver="?" bin
+	local bin amver="" d f name i text
+	local -a dirs=() names=() firsts=() fulls=() states=() icons=() verifies=() versions=() releases=() lines
 	bin=$(_appman_bin)
-	[ -n "$bin" ] && amver=$(grep -m1 -oE '^AMVERSION="[^"]+"' "$bin" 2>/dev/null | cut -d'"' -f2)
+	if [ -n "$bin" ]; then
+		amver=$(grep -m1 '^AMVERSION="' "$bin" 2>/dev/null)
+		amver="${amver#*\"}"
+		amver="${amver%%\"*}"
+	fi
 	printf '#\t%s\t%s\t%s\n' "${amver:-?}" "$APPSPATH" "$bin"
-	local d f name ver state icon verify
-	while IFS= read -r d; do
+
+	mapfile -t dirs < <(_app_dirs)
+	for d in "${dirs[@]}"; do
 		name="${d##*/}"
-		if [ -f "$d/version" ]; then
-			ver=$(sort "$d/version" | _human_version "$name")
-		elif [ -f "$d/$name" ]; then
-			ver=$(date -r "$d/$name" "+%Y.%m.%d")
-		else
-			ver="?"
+		names+=("$name")
+
+		lines=()
+		[ -f "$d/version" ] && mapfile -t lines < "$d/version"
+		text="${lines[*]:-}"
+		fulls+=("${text//$'\t'/ }")
+		# AppMan shows the first line in sort order.
+		[ ${#lines[@]} -gt 1 ] && mapfile -t lines < <(sort "$d/version")
+		firsts+=("${lines[0]:-}")
+
+		if [ -f "$d/AM-updater" ]; then states+=(updatable)
+		elif [ -f "$d/AM-LOCK" ]; then states+=(locked)
+		else states+=(self)
 		fi
-		if [ -f "$d/AM-updater" ]; then state=updatable
-		elif [ -f "$d/AM-LOCK" ]; then state=locked
-		else state=self
-		fi
-		icon=""
-		for f in "$d"/icons/*; do [ -f "$f" ] && { icon="$f"; break; }; done
+
+		# "any" is what "appman --force-latest" can change to "latest".
+		text=""
+		[ -f "$d/AM-updater" ] && IFS= read -r -d '' text < "$d/AM-updater"
+		case "$text" in
+			*api.github.com*"/releases | "*|*api.github.com*"/releases' "*) releases+=(any) ;;
+			*api.github.com*/releases/latest*) releases+=(latest) ;;
+			*) releases+=("") ;;
+		esac
+
+		text=""
+		for f in "$d"/icons/*; do [ -f "$f" ] && { text="$f"; break; }; done
+		icons+=("$text")
+
 		# AM-VERIFIED holds the hashes when the download matched the digest
 		# published upstream, and "Checksum failure" when it did not.
-		verify=""
+		text=""
 		if [ -f "$d/AM-VERIFIED" ]; then
-			if grep -q "Checksum failure" "$d/AM-VERIFIED"; then verify=fail; else verify=ok; fi
+			IFS= read -r -d '' text < "$d/AM-VERIFIED"
+			case "$text" in *"Checksum failure"*) text=fail ;; *) text=ok ;; esac
 		fi
-		printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "${ver:--}" "$state" "$icon" "$d" "$verify"
-	done < <(_app_dirs)
+		verifies+=("$text")
+	done
+
+	_human_versions names firsts versions
+	for i in "${!names[@]}"; do
+		d="${dirs[i]}"
+		text="${versions[i]:--}"
+		if [ ! -f "$d/version" ]; then
+			text="?"
+			[ -f "$d/${names[i]}" ] && text=$(date -r "$d/${names[i]}" "+%Y.%m.%d")
+		fi
+		printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "${names[i]}" "$text" "${states[i]}" \
+			"${icons[i]}" "$d" "${verifies[i]}" "${fulls[i]}" "${releases[i]}"
+	done
 }
 
-# Print one TSV line: app, status, latest (human), detail code.
+# Print one TSV line: app, status, latest version (first line), detail code,
+# full latest version. cmd_check shortens the third column for display.
 # Detail codes (translated by the applet): no-updater, nonstandard, unsafe,
 # failed, empty, ratelimit.
 #
 # A failed checksum is not reported here as an update: "list" carries it, and
 # the applet offers to download the app again, directly (see _direct_downloads:
 # a plain `appman -u` can fail the same way again).
-_out() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "${3:-}" "${4:-}"; }
+_out() { printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "${3:-}" "${4:-}" "${5:-}"; }
 
+# $2 = updater script to look at, if not the one of the app.
 _check_one() {
-	local app="$1" dir="$APPSPATH/$1" upd cut tmp res status raw
+	local app="$1" dir="$APPSPATH/$1" upd cut tmp res status first full pid="" token=""
 	case "$app" in ''|.*|*/*) return ;; esac
-	upd="$dir/AM-updater"
+	upd="${2:-$dir/AM-updater}"
 	[ -f "$upd" ] || { _out "$app" unsupported "" no-updater; return; }
 
 	cut=$(grep -n -m1 -E '^[[:space:]]*if[[:space:]]+(command -v appimageupdatetool|\[ "\$version" != "\$version0" \])' "$upd" | cut -d: -f1)
@@ -230,35 +286,80 @@ _check_one() {
 
 	tmp="$WORKDIR/$app"
 	mkdir -p "$tmp"
-	head -n $((cut - 1)) "$upd" > "$tmp/check.sh"
+	# Use the user's own GitHub token (set with "appman apikey"), like appman
+	# does. Recent AM-updater scripts read it by themselves; a second
+	# Authorization header would make the request fail.
+	grep -qE 'ghapikey|gh[ps]_[A-Za-z0-9]{36}|github_pat_' "$upd" || token="$GH_AUTH"
+	{
+		# Ask for compressed answers: GitHub's release lists shrink from about
+		# 500 KB to 40 KB per app.
+		cat <<'EOF'
+curl() {
+	case "$*" in
+		*https://api.github.com/*)
+			[ -z "$APPMAN_APPLET_TOKEN" ] || set -- --header "Authorization: token $APPMAN_APPLET_TOKEN" "$@" ;;
+	esac
+	command curl $APPMAN_APPLET_CURL "$@"
+}
+EOF
+		head -n $((cut - 1)) "$upd"
+	} > "$tmp/check.sh"
 
 	# Refuse anything that is more than an online lookup.
 	if grep -qE '(^|[;&|(`]|then|do|else)[[:space:]]*(wget|curl[^|]*[[:space:]]-[oO]|mv|cp|rm|mkdir|chmod|ln|tar|unzip|7z|notify-send|appimageupdatetool|sudo|doas)([[:space:]]|$)' "$tmp/check.sh"; then
 		_out "$app" unsupported "" unsafe; return
 	fi
 
-	# Use the user's own GitHub token (set with "appman apikey"), like appman does.
-	if [ -n "$GH_AUTH" ] && grep -q "https://api.github.com" "$tmp/check.sh" &&
-		! grep -qE 'gh[ps]_[A-Za-z0-9]{36}|github_pat_' "$tmp/check.sh"; then
-		sed -i "s#https://api.github.com#--header \"Authorization: token $GH_AUTH\" https://api.github.com#g" "$tmp/check.sh"
-	fi
-
 	cat >> "$tmp/check.sh" <<'EOF'
 
 [ "$version" != "$version0" ] && __s=update || __s=current
-printf 'AMCHK\t%s\t%s\n' "$__s" "$(printf '%s\n' "$version" | head -n1)"
+printf 'AMCHK\t%s\t%s\t%s\n' "$__s" "$(printf '%s\n' "$version" | head -n1 | tr '\t' ' ')" "$(printf '%s' "$version" | tr '\n\t' '  ')"
 EOF
 
-	res=$(cd "$tmp" && timeout "$CHECK_TIMEOUT" sh ./check.sh 2>/dev/null | grep -m1 '^AMCHK')
+	# In background, so that a signal ends the lookup right away: "timeout"
+	# passes it on to everything it started.
+	trap '[ -n "$pid" ] && kill "$pid" 2>/dev/null; exit 143' TERM
+	(cd "$tmp" && APPMAN_APPLET_TOKEN="$token" APPMAN_APPLET_CURL="$CURL_OPTIONS" exec timeout "$CHECK_TIMEOUT" sh ./check.sh) > "$tmp/out" 2>/dev/null &
+	pid=$!
+	wait "$pid"
+	pid=""
+
+	res=$(grep -m1 '^AMCHK' "$tmp/out")
 	if [ -z "$res" ]; then
 		_out "$app" error "" failed; return
 	fi
-	status=$(printf '%s' "$res" | cut -f2)
-	raw=$(printf '%s' "$res" | cut -f3)
-	if [ -z "$raw" ]; then
+	res="${res#*$'\t'}"
+	status="${res%%$'\t'*}"
+	res="${res#*$'\t'}"
+	first="${res%%$'\t'*}"
+	full="${res#*$'\t'}"
+	if [ -z "$first" ]; then
 		_out "$app" error "" empty; return
 	fi
-	_out "$app" "$status" "$(printf '%s\n' "$raw" | _human_version "$app")" ""
+	_out "$app" "$status" "$first" "" "$full"
+}
+
+# Stop the lookups still running, then remove the temporary files.
+_check_cleanup() {
+	local -a pids
+	mapfile -t pids < <(jobs -p)
+	if [ ${#pids[@]} -gt 0 ]; then
+		kill "${pids[@]}" 2>/dev/null
+		wait
+	fi
+	rm -rf "$WORKDIR"
+}
+
+# What _check_one needs. The temporary files are removed on exit.
+_check_begin() {
+	WORKDIR=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/appman-applet.XXXXXX") || exit 1
+	trap _check_cleanup EXIT
+	trap 'exit 143' HUP INT TERM
+
+	GH_AUTH=""
+	[ -f "$AMDATADIR/ghapikey.txt" ] && IFS= read -r GH_AUTH < "$AMDATADIR/ghapikey.txt"
+	CURL_OPTIONS=""
+	curl --version 2>/dev/null | grep -q libz && CURL_OPTIONS="--compressed"
 }
 
 cmd_check() {
@@ -270,11 +371,7 @@ cmd_check() {
 		while IFS= read -r d; do apps+=("${d##*/}"); done < <(_app_dirs)
 	fi
 
-	WORKDIR=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/appman-applet.XXXXXX") || exit 1
-	trap 'rm -rf "$WORKDIR"' EXIT
-
-	GH_AUTH=""
-	[ -f "$AMDATADIR/ghapikey.txt" ] && GH_AUTH=$(head -n1 "$AMDATADIR/ghapikey.txt")
+	_check_begin
 
 	# Apps that query the GitHub API. With the quota known, check only as
 	# many as it allows; the others would fail anyway.
@@ -324,57 +421,93 @@ cmd_check() {
 
 	# Header line for the applet: when the GitHub quota resets.
 	[ "$limited" -eq 1 ] && printf '#ratelimit\t%s\n' "$reset"
-	cat "$out"
+
+	local -a names=() firsts=() versions=()
+	mapfile -t names < <(cut -f1 "$out")
+	mapfile -t firsts < <(cut -f3 "$out")
+	_human_versions names firsts versions
+	local i=0 app status first detail full
+	while IFS= read -r n; do
+		# Not "IFS=<tab> read": it would merge empty columns.
+		app="${n%%$'\t'*}"; n="${n#*$'\t'}"
+		status="${n%%$'\t'*}"; n="${n#*$'\t'}"
+		first="${n%%$'\t'*}"; n="${n#*$'\t'}"
+		detail="${n%%$'\t'*}"; full="${n#*$'\t'}"
+		_out "$app" "$status" "${first:+${versions[i]}}" "$detail" "$full"
+		i=$((i + 1))
+	done < "$out"
+}
+
+# Switch apps to stable releases: "appman --force-latest" makes their updater
+# ask GitHub for the latest release that is not a pre-release, and installs it.
+# AppMan does not check that there is one, and without it the app could never
+# be updated again. So look it up first.
+#
+# The apps must also be in DIRECT: appimageupdatetool would follow the channel
+# embedded in the installed nightly build, and download a nightly build again.
+cmd_stable() { # $1 = appman, then the apps
+	local bin="$1" app rc=0
+	shift
+	_check_begin
+	for app in "$@"; do
+		sed "s#/releases | #/releases/latest | #g; s#/releases' #/releases/latest' #g" \
+			"$APPSPATH/$app/AM-updater" > "$WORKDIR/.stable"
+		case "$(_check_one "$app" "$WORKDIR/.stable" | cut -f2)" in
+			update|current) "$bin" -y --force-latest "$app" || rc=$? ;;
+			*) printf ' ✖ %s: no stable release found, nothing changed.\n' "$app"; rc=1 ;;
+		esac
+	done
+	return "$rc"
+}
+
+# Common to "bg" and "run": the stamp file and the folder of _direct_downloads.
+_op_begin() { # $1 = stamp file, $2 = id, $3 = apps to download directly
+	OP_STAMP="$1" OP_ID="$2" OP_RC=130
+	trap _op_end EXIT
+	trap 'exit 130' HUP INT TERM
+	_direct_downloads "$3"
+	printf 'start %s\n' "$OP_ID" > "$OP_STAMP" 2>/dev/null
+}
+
+_op_end() {
+	trap - EXIT
+	[ -n "$DIRECT_DIR" ] && rm -rf "$DIRECT_DIR"
+	printf 'done %s %s\n' "$OP_ID" "$OP_RC" > "$OP_STAMP" 2>/dev/null
 }
 
 # Background operations: lower priority (idle I/O for automatic ones), then
-# run the command. No terminal: stdin is at EOF, so a prompt that "-y" does
-# not answer gets an empty answer instead of waiting forever.
+# run the command. Its standard input is empty, so a prompt that "-y" does not
+# answer gets an empty answer instead of waiting forever.
 #
-# This shell stays as the parent of the command (no exec): an applet started
-# while the command runs recognizes the operation by this process. SIGPIPE is
-# ignored, here and in the command: if Cinnamon restarts, nobody reads the
-# output any more, and AppMan must not be killed halfway for printing a line.
+# The output goes to a file, not to a pipe read by the applet: if Cinnamon
+# restarts, AppMan goes on undisturbed and the new applet still finds the
+# output and the exit code.
 cmd_bg() {
-	trap '' PIPE
-	if [ "$1" = auto ]; then _lower_priority 15 idle; else _lower_priority 10; fi
-	_direct_downloads "$2"
-	shift 2
-	trap '[ -n "$DIRECT_DIR" ] && rm -rf "$DIRECT_DIR"' EXIT
-	trap 'exit 143' HUP INT TERM
-	local rc=0
-	"$@" || rc=$?
-	exit "$rc"
+	local out="$3" mode="$4"
+	exec > "$out" 2>&1 < /dev/null
+	if [ "$mode" = auto ]; then _lower_priority 15 idle; else _lower_priority 10; fi
+	_op_begin "$1" "$2" "$5"
+	shift 5
+	"$@"
+	OP_RC=$?
+	exit "$OP_RC"
 }
 
-# The applet watches STAMP (inotify, no polling): "start <id>" when the
-# command begins, "done <id> <rc>" when it ends or the window is closed.
 cmd_run() {
-	local stamp="$1" id="$2"
-	_direct_downloads "$3"
+	_op_begin "$1" "$2" "$3"
 	shift 3
-	RUN_RC=130
-	_finish() {
-		printf 'done %s %s\n' "$id" "$RUN_RC" > "$stamp" 2>/dev/null
-		[ -n "$DIRECT_DIR" ] && rm -rf "$DIRECT_DIR"
-		DIRECT_DIR=""
-	}
-	trap _finish EXIT
-	trap 'exit 130' HUP INT TERM
-	printf 'start %s\n' "$id" > "$stamp" 2>/dev/null
 	printf '\033[1;34m:: %s\033[0m\n\n' "${*##*/}"
 	"$@"
-	RUN_RC=$?
+	OP_RC=$?
 	echo
-	if [ "$RUN_RC" -eq 0 ]; then
+	if [ "$OP_RC" -eq 0 ]; then
 		printf '\033[1;32m:: Done.\033[0m '
 	else
-		printf '\033[1;31m:: Finished with exit code %s.\033[0m ' "$RUN_RC"
+		printf '\033[1;31m:: Finished with exit code %s.\033[0m ' "$OP_RC"
 	fi
-	_finish
-	trap - EXIT
+	_op_end
 	read -r -p "Press Enter to close…" _ || true
-	exit "$RUN_RC"
+	exit "$OP_RC"
 }
 
 case "${1:-}" in
@@ -382,5 +515,6 @@ case "${1:-}" in
 	check) shift; export LC_ALL=C; cmd_check "$@" ;;
 	bg) shift; export LC_ALL=C.UTF-8; cmd_bg "$@" ;;
 	run) shift; cmd_run "$@" ;;
-	*) echo "usage: $0 {list|check [APP...]|bg auto|user DIRECT CMD...|run STAMP ID DIRECT CMD...}" >&2; exit 2 ;;
+	stable) shift; cmd_stable "$@" ;;
+	*) echo "usage: $0 {list|check [APP...]|bg STAMP ID OUT auto|user DIRECT CMD...|run STAMP ID DIRECT CMD...|stable APPMAN APP...}" >&2; exit 2 ;;
 esac
