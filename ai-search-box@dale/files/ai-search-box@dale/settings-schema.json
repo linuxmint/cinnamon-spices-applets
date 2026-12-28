@@ -56,18 +56,20 @@
             "type": "section",
             "title": "System prompt",
             "keys": [
-                "system-prompt"
+                "system-prompt",
+                "system-prompt-reset"
             ]
         },
         "section-search": {
             "type": "section",
             "title": "Apps and files",
             "keys": [
-                "search-roots",
-                "search-root-picker",
+                "search-roots-list",
                 "search-roots-reset",
-                "search-system",
+                "search-scope",
                 "excluded-dirs",
+                "excluded-dirs-picker",
+                "excluded-dirs-reset",
                 "search-content",
                 "max-results",
                 "reset-after-action"
@@ -172,36 +174,69 @@
         "tooltip": "Instructions sent to Ollama with every question",
         "height": 140
     },
-    "search-roots": {
-        "type": "entry",
-        "default": "",
-        "description": "Folders to search",
-        "tooltip": "Comma-separated folders. Leave empty to search your home folder only. Example: /home/you/Documents, /mnt/backup"
+    "system-prompt-reset": {
+        "type": "button",
+        "description": "Reset system prompt",
+        "tooltip": "Restore the default instructions sent to Ollama.",
+        "callback": "on_reset_system_prompt"
     },
-    "search-root-picker": {
-        "type": "filechooser",
-        "default": "",
-        "description": "Add a folder to search",
-        "tooltip": "Choose a folder to append to Folders to search.",
-        "select-dir": true
+    "search-roots-list": {
+        "type": "list",
+        "description": "Folders to search",
+        "tooltip": "Use the + button to add folders. Home is always searched. Leave empty to search only home and the selected system scope.",
+        "columns": [
+            {"id": "path", "title": "Folder", "type": "file", "select-dir": true, "expand-width": true}
+        ],
+        "default": [],
+        "height": 120
     },
     "search-roots-reset": {
         "type": "button",
         "description": "Clear custom search folders",
-        "tooltip": "Reset Folders to search to the home folder default.",
+        "tooltip": "Remove all custom folders from Folders to search.",
         "callback": "on_reset_search_roots"
+    },
+    "search-scope": {
+        "type": "combobox",
+        "default": "system",
+        "description": "Search scope for names and folders",
+        "tooltip": "Home and custom folders always search your search folders. Mint system folders adds wallpapers, themes, and icons. Entire system uses plocate across / for names and folders only; file contents and AI file reading still stay limited to your configured folders.",
+        "options": {
+            "Home and custom folders only": "home",
+            "Add Linux Mint system folders": "mint",
+            "Entire system (names and folders)": "system"
+        }
+    },
+    "search-roots": {
+        "type": "entry",
+        "default": "",
+        "description": "Legacy search folders",
+        "tooltip": "Old comma-separated search folders setting; migrated automatically to the folder list."
     },
     "search-system": {
         "type": "switch",
         "default": true,
-        "description": "Search entire system for names and folders",
-        "tooltip": "Use the system locate index to find matching file and folder names across the system, including Linux Mint wallpapers and themes. File contents and AI file reading stay limited to your configured folders."
+        "description": "Legacy entire-system search switch",
+        "tooltip": "Old setting; migrated automatically to the search scope selector."
     },
     "excluded-dirs": {
         "type": "entry",
         "default": ".cache,.git,node_modules,.local/share/Trash,.local/share/flatpak,.var,venv,.venv,__pycache__,.Trash-1000,$RECYCLE.BIN,.dtrash,System Volume Information",
         "description": "Excluded folders",
-        "tooltip": "Comma-separated folder names or relative paths skipped during file and content searches"
+        "tooltip": "Comma-separated folder names or paths skipped during file and content searches"
+    },
+    "excluded-dirs-picker": {
+        "type": "filechooser",
+        "default": "",
+        "description": "Add a folder to exclude",
+        "tooltip": "Choose a folder to add to Excluded folders.",
+        "select-dir": true
+    },
+    "excluded-dirs-reset": {
+        "type": "button",
+        "description": "Reset excluded folders",
+        "tooltip": "Restore the default excluded folder list.",
+        "callback": "on_reset_excluded_dirs"
     },
     "search-content": {
         "type": "switch",
@@ -226,7 +261,7 @@
     },
     "search-help": {
         "type": "label",
-        "description": "Type plain text to search apps and files.\nQuestion-like text selects Ask Ollama first; local matches stay below it.\nFilters: ext:pdf  in:Documents  modified:7d  type:folder\nDocument text search: invoice ext:pdf or budget type:document\nTimers: set a timer for 10 minutes / remind me in 20 minutes to ...\nFiles are found with plocate, including system folders when enabled.\nShift+Enter opens a Google search in your browser.\nContent search is limited to your configured folders and a few seconds."
+        "description": "Type plain text to search apps and files.\nQuestion-like text selects Ask Ollama first; local matches stay below it.\nFilters: ext:pdf  in:Documents  modified:7d  type:folder\nDocument text search: invoice ext:pdf or budget type:document\nTimers: set a timer for 10 minutes / remind me in 20 minutes to ...\nFiles are found with plocate; file contents stay limited to your configured folders.\nShift+Enter opens a Google search in your browser."
     },
     "prefixes-help": {
         "type": "label",

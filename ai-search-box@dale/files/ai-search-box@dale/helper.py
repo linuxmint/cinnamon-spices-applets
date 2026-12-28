@@ -156,16 +156,18 @@ def is_system_excluded(path):
 
 
 def name_search_roots(payload):
-    """Return (user_roots, name_roots, system_search_enabled)."""
+    """Return (user_roots, name_roots, whole_system_search_enabled)."""
     user_roots = parse_roots(payload)
     roots = list(user_roots)
-    enabled = bool(payload.get("system", True))
-    if enabled:
+    scope = payload.get("scope")
+    if scope not in ("home", "mint", "system"):
+        scope = "system" if payload.get("system", True) else "home"
+    if scope in ("mint", "system"):
         # Prefer the system locate index when it covers "/". It is fast and
         # already omits virtual filesystems and /tmp. If locate is missing or
         # has no root coverage, still make Mint asset folders searchable with a
         # bounded find rather than scanning the whole filesystem recursively.
-        if root_in_locate_db("/"):
+        if scope == "system" and root_in_locate_db("/"):
             if "/" not in roots:
                 roots.append("/")
         # Always include Mint asset roots as explicit roots too, so they still
@@ -173,7 +175,7 @@ def name_search_roots(payload):
         for asset in SYSTEM_ASSET_ROOTS:
             if os.path.isdir(asset) and asset not in roots and not is_under_roots(asset, user_roots):
                 roots.append(asset)
-    return user_roots, roots, enabled and "/" in roots
+    return user_roots, roots, scope == "system" and "/" in roots
 
 
 def is_excluded(path, roots, excludes):
@@ -776,6 +778,55 @@ _DOC_EXTS = {"pdf", "doc", "docx", "odt", "rtf", "txt", "md", "xls", "xlsx", "od
 _EXTRACT_DOC_EXTS = {"pdf", "docx", "odt", "rtf", "pptx", "xlsx"}
 _AUDIO_EXTS = {"mp3", "flac", "wav", "ogg", "opus", "m4a", "aac", "wma"}
 _VIDEO_EXTS = {"mp4", "mkv", "webm", "avi", "mov", "m4v", "wmv", "flv"}
+_RECENT_FILES_CACHE = {"mtime": None, "map": {}}
+_SKIP_FSTYPES = {
+    "autofs", "binfmt_misc", "bpf", "cgroup", "cgroup2", "configfs", "debugfs",
+    "devfs", "devpts", "devtmpfs", "efivarfs", "fusectl", "hugetlbfs", "mqueue",
+    "nsfs", "overlay", "proc", "pstore", "ramfs", "rpc_pipefs", "securityfs",
+    "squashfs", "sysfs", "tracefs", "tmpfs",
+}
+
+
+def recent_file_scores():
+    """Map recently opened file paths to a 0-based recency rank."""
+    path = os.path.join(
+        os.environ.get("XDG_DATA_HOME") or os.path.join(home_dir(), ".local", "share"),
+        "recently-used.xbel",
+    )
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        return {}
+    if _RECENT_FILES_CACHE.get("mtime") == mtime:
+        return _RECENT_FILES_CACHE["map"]
+    entries = []
+    try:
+        tree = ET.parse(path)
+        for elem in tree.getroot().iter():
+            if not elem.tag.endswith("bookmark"):
+                continue
+            href = elem.attrib.get("href") or ""
+            if not href.startswith("file://"):
+                continue
+            try:
+                parsed = urllib.parse.urlparse(href)
+                local = urllib.parse.unquote(parsed.path)
+            except Exception:
+                continue
+            if not local:
+                continue
+            stamp = elem.attrib.get("modified") or elem.attrib.get("added") or ""
+            entries.append((stamp, local))
+    except Exception:
+        entries = []
+    entries.sort(key=lambda item: item[0], reverse=True)
+    result = {}
+    for idx, (_, local) in enumerate(entries):
+        if local not in result:
+            result[local] = idx
+    _RECENT_FILES_CACHE["mtime"] = mtime
+    _RECENT_FILES_CACHE["map"] = result
+    return result
 
 
 def _parse_modified_filter(value):
@@ -1142,7 +1193,7 @@ def search_document_contents(query, roots, excludes, max_results=5, timeout=2.5,
 def rank_file_results(
     candidates, query, roots, excludes, max_results=10,
     preferred_roots=None, folders_only=False, system_search=False,
-    filters=None,
+    filters=None, recent_files=None,
 ):
     tokens = query_tokens(query)
     if not tokens:
@@ -1198,6 +1249,14 @@ def rank_file_results(
             score += 360
         elif system_search:
             score -= 120
+        if recent_files is not None:
+            recent_rank = recent_files.get(path)
+            if recent_rank is not None:
+                score += max(120, 320 - recent_rank * 3)
+        if mtime:
+            age_days = max(0.0, (time.time() - mtime) / 86400.0)
+            if age_days < 30:
+                score += (30.0 - age_days) * 0.6
         if base.startswith("."):
             score -= 80
         score -= min(low.count(os.sep), 20) * 4
@@ -1236,6 +1295,7 @@ def search_files_names(
         candidates, query, roots, excludes, max_results,
         preferred_roots=preferred_roots, folders_only=folders_only,
         system_search=system_search, filters=filters,
+        recent_files=recent_file_scores(),
     )
 
 
@@ -2172,6 +2232,23 @@ def _system_memory_report():
         total = info["SwapTotal"]
         free = info.get("SwapFree", 0)
         lines.append("Swap: %s total, %s used." % (_format_bytes(total), _format_bytes(max(0, total - free))))
+    ps = shutil.which("ps")
+    if ps:
+        try:
+            res = subprocess.run(
+                [ps, "-eo", "comm,%mem,%cpu", "--sort=-%mem"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                text=True, encoding="utf-8", errors="replace", timeout=2.0,
+            )
+            top = []
+            for line in res.stdout.splitlines()[1:7]:
+                parts = line.split()
+                if len(parts) >= 3:
+                    top.append("%s (%s%% RAM, %s%% CPU)" % (parts[0], parts[1], parts[2]))
+            if top:
+                lines.append("Top memory processes: " + "; ".join(top) + ".")
+        except Exception:
+            pass
     return lines
 
 
@@ -2183,21 +2260,14 @@ def _system_disk_report(payload=None):
         except Exception:
             pass
     roots.extend([home_dir(), "/"])
-    seen_dev = set()
+    seen_paths = set()
     lines = []
     for path in roots:
         if not path or not os.path.isdir(path):
             continue
-        try:
-            st = os.stat(path)
-            dev = (st.st_dev, st.st_fstype if hasattr(st, "st_fstype") else "")
-        except Exception:
-            dev = None
-        # Deduplicate paths on the same device by checking mount point is hard
-        # without psutil; show unique paths, but skip duplicate labels.
-        if path in seen_dev:
+        if path in seen_paths:
             continue
-        seen_dev.add(path)
+        seen_paths.add(path)
         try:
             usage = shutil.disk_usage(path)
             pct = usage.used / usage.total * 100.0 if usage.total else 0
@@ -2206,8 +2276,36 @@ def _system_disk_report(payload=None):
             ))
         except OSError:
             continue
-    # Keep output focused if many configured roots are mounted.
-    return lines[:8]
+    # Add mounted filesystems not already represented by the configured roots.
+    seen_dev = set()
+    extra = []
+    for line in _read_small_file("/proc/mounts", 65536).splitlines():
+        parts = line.split()
+        if len(parts) < 3:
+            continue
+        dev, mount, fstype = parts[0], parts[1].replace("\\040", " "), parts[2]
+        if fstype in _SKIP_FSTYPES or not mount.startswith("/"):
+            continue
+        if not dev.startswith("/dev/") and not fstype.startswith("fuse"):
+            continue
+        if dev in seen_dev or mount in seen_paths or mount == "/":
+            continue
+        seen_dev.add(dev)
+        seen_paths.add(mount)
+        try:
+            usage = shutil.disk_usage(mount)
+            if usage.total <= 0:
+                continue
+            pct = usage.used / usage.total * 100.0 if usage.total else 0
+            extra.append("%s (%s): %s free of %s (%.0f%% used)." % (
+                shorten_home(mount), fstype, _format_bytes(usage.free), _format_bytes(usage.total), pct,
+            ))
+        except OSError:
+            continue
+        if len(extra) >= 6:
+            break
+    lines.extend(extra)
+    return lines[:12]
 
 
 def _read_temperature_c():
@@ -2292,6 +2390,21 @@ def _system_battery_report():
                     parts.append("about %.1f h remaining" % hours)
             except Exception:
                 pass
+        full = _read_small_file(os.path.join(bat, "energy_full"), 64).strip() or _read_small_file(os.path.join(bat, "charge_full"), 64).strip()
+        design = _read_small_file(os.path.join(bat, "energy_full_design"), 64).strip() or _read_small_file(os.path.join(bat, "charge_full_design"), 64).strip()
+        if full and design:
+            try:
+                health = float(full) / float(design) * 100.0
+                if 0 < health <= 200:
+                    parts.append("health %.0f%%" % health)
+            except Exception:
+                pass
+        cycles = _read_small_file(os.path.join(bat, "cycle_count"), 64).strip()
+        if cycles:
+            try:
+                parts.append("%d cycles" % int(cycles))
+            except Exception:
+                pass
         lines.append(", ".join(parts) + ".")
     if not lines:
         return ["Battery: no battery detected (or battery information is unavailable)."]
@@ -2300,6 +2413,27 @@ def _system_battery_report():
 
 def _system_network_report():
     lines = []
+    nmcli = shutil.which("nmcli")
+    if nmcli:
+        try:
+            res = subprocess.run(
+                [nmcli, "-t", "-f", "DEVICE,TYPE,STATE,CONNECTION", "device", "status"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                text=True, encoding="utf-8", errors="replace", timeout=2.0,
+            )
+            active = []
+            for line in res.stdout.splitlines():
+                parts = line.split(":", 3)
+                if len(parts) < 4:
+                    continue
+                device, dev_type, state, connection = parts
+                if state == "connected" and dev_type in ("wifi", "ethernet"):
+                    label = "Wi-Fi" if dev_type == "wifi" else "Ethernet"
+                    active.append("%s %s (%s)" % (label, connection or "connected", device))
+            if active:
+                lines.append("Active connection: " + "; ".join(active) + ".")
+        except Exception:
+            pass
     ip_bin = shutil.which("ip")
     if ip_bin:
         try:
@@ -2392,6 +2526,45 @@ def _system_os_report():
             desktop or "desktop", (" / " + session) if session else "",
         ))
     return lines
+
+
+def diagnostic_open_options(query, answer=""):
+    text = str(query or "").lower()
+    wanted = []
+    if re.search(r"\b(?:disk|disks|storage|space|partition|partitions|drive|drives|filesystem|file system)\b", text):
+        wanted.extend(["System Monitor", "Disks"])
+    if re.search(r"\b(?:ram|memory|cpu|processor|process|processes|slow|frozen|freeze|load average|task manager)\b", text):
+        wanted.append("System Monitor")
+    if re.search(r"\b(?:updates?|upgrade|upgradable|update manager)\b", text):
+        wanted.append("Update Manager")
+    if re.search(r"\b(?:driver|drivers|nvidia|amdgpu)\b", text):
+        wanted.append("Driver Manager")
+    if re.search(r"\b(?:network|wifi|wi-fi|ip address|gateway|internet connection|ethernet)\b", text):
+        wanted.extend(["Network", "Advanced Network Configuration"])
+    if not wanted:
+        return []
+    apps = list_apps()
+    options = []
+    seen = set()
+    for name in wanted:
+        app = resolve_app(apps, name)
+        if not app:
+            continue
+        key = app.get("id") or app.get("name")
+        if key in seen:
+            continue
+        seen.add(key)
+        options.append({
+            "kind": "app",
+            "name": app.get("name") or name,
+            "path": app.get("path") or "",
+            "id": app.get("id") or "",
+            "icon": app.get("icon") or "",
+            "label": "Open " + (app.get("name") or name),
+        })
+        if len(options) >= 3:
+            break
+    return options
 
 
 def wallpaper_open_options(query, answer=""):
@@ -3463,7 +3636,7 @@ def handle_ask(payload):
                         return
             if not tool_calls:
                 final = content.strip()
-                for option in wallpaper_open_options(query, final):
+                for option in wallpaper_open_options(query, final) + diagnostic_open_options(query, final):
                     emit({"type": "open_option", "option": option})
                 emit({"type": "done", "text": final})
                 return

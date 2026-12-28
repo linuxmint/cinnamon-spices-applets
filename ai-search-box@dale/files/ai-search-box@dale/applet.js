@@ -6,6 +6,7 @@ const PopupMenu = imports.ui.popupMenu;
 const Settings = imports.ui.settings;
 const SignalManager = imports.misc.signalManager;
 const Main = imports.ui.main;
+const ByteArray = imports.byteArray;
 
 const Cinnamon = imports.gi.Cinnamon;
 const Clutter = imports.gi.Clutter;
@@ -16,6 +17,8 @@ const St = imports.gi.St;
 
 const UUID = "ai-search-box@dale";
 const EllipsizeMode = Pango.EllipsizeMode;
+const DEFAULT_EXCLUDED_DIRS = ".cache,.git,node_modules,.local/share/Trash,.local/share/flatpak,.var,venv,.venv,__pycache__,.Trash-1000,$RECYCLE.BIN,.dtrash,System Volume Information";
+const DEFAULT_SYSTEM_PROMPT = "You are a concise desktop assistant in the user's Cinnamon panel. Answer in the user's language. Use the provided read-only tools only when needed for local apps, files, current time, weather, calendar, holidays, moon phase, or local system status. For Linux Mint, Cinnamon, or Windows-switcher help, use included built-in help or search_mint_help when available. When an answer involves an app, file, or folder, use suggest_open when available to offer a clickable Open button; suggest_open never opens anything itself. Never invent tools, output tool calls as plain text, or claim you opened or searched something unless a tool did. If no tool is needed, answer directly. Be brief unless detail is needed.";
 
 function _truncate(text, max) {
     text = (text === undefined || text === null) ? "" : String(text);
@@ -58,6 +61,57 @@ function _looksLikeQuestion(text) {
     if (fileLookup) return false;
     if (q.endsWith("?")) return true;
     return /^(?:what|how|why|when|who|whom|whose|where|which|can you|could you|would you|should i|is it|are there|do you|does|define|explain|tell me|summarize|translate)\b/.test(q);
+}
+
+function _isSubsequence(needle, hay) {
+    let i = 0;
+    for (let j = 0; j < hay.length && i < needle.length; j++) {
+        if (hay.charAt(j) === needle.charAt(i)) i++;
+    }
+    return i === needle.length;
+}
+
+function _editDistance(a, b) {
+    if (a === b) return 0;
+    const rows = a.length + 1;
+    const cols = b.length + 1;
+    let prev = new Array(cols);
+    for (let j = 0; j < cols; j++) prev[j] = j;
+    for (let i = 1; i < rows; i++) {
+        const cur = new Array(cols);
+        cur[0] = i;
+        for (let j = 1; j < cols; j++) {
+            const cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+            cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+        }
+        prev = cur;
+    }
+    return prev[cols - 1];
+}
+
+function _fuzzyAppTokenScore(token, text) {
+    if (!token || !text) return 0;
+    if (text.indexOf(token) !== -1) return 400;
+    if (token.length < 4) return 0;
+    if (_isSubsequence(token, text)) return 170;
+    const maxDist = token.length >= 6 ? 2 : 1;
+    let best = 0;
+    for (let word of text.split(/[^a-z0-9]+/)) {
+        if (!word || Math.abs(word.length - token.length) > maxDist) continue;
+        if (_editDistance(token, word) <= maxDist) best = Math.max(best, 190);
+    }
+    return best;
+}
+
+function _extractCodeBlocks(text) {
+    const blocks = [];
+    const re = /```(?:[a-zA-Z0-9_+-]+)?\s*\n([\s\S]*?)```/g;
+    let m;
+    while ((m = re.exec(String(text || ""))) !== null) {
+        const body = m[1].replace(/\n$/, "");
+        if (body.trim()) blocks.push(body);
+    }
+    return blocks;
 }
 
 function _formatBytes(bytes) {
@@ -247,6 +301,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._helpLineCount = 5;
         this._timers = [];
         this._timerSeq = 0;
+        this._appUsage = {};
+        this._stateDir = "";
+        this._historyPath = "";
 
         try {
             this.setAllowedLayout(Applet.AllowedLayout.BOTH);
@@ -255,8 +312,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         }
 
         this._bindSettings();
+        this._migrateSettings();
+        this._initStatePaths();
         this._buildUi();
         this._ready = true;
+        this._loadState();
         this._resolvePythonPath();
         this._applyEntryStyle();
         this._applyIcon();
@@ -292,9 +352,11 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         bind("weather-location", "weather_location", null);
         bind("system-prompt", "system_prompt", null);
         bind("search-roots", "search_roots", null);
-        bind("search-root-picker", "search_root_picker", () => this._addPickedSearchRoot());
+        bind("search-roots-list", "search_roots_list", null);
+        bind("search-scope", "search_scope", null);
         bind("search-system", "search_system", null);
         bind("excluded-dirs", "excluded_dirs", null);
+        bind("excluded-dirs-picker", "excluded_dirs_picker", () => this._addPickedExcludedDir());
         bind("search-content", "search_content", null);
         bind("max-results", "max_results", null);
         bind("reset-after-action", "reset_after_action", null);
@@ -310,19 +372,161 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         bind("keybinding", "keybinding", () => this._applyHotkey());
     }
 
-    _addPickedSearchRoot() {
-        const picked = String(this.search_root_picker || "").trim();
-        if (!picked) return;
-        const roots = _splitSettingList(this.search_roots);
-        if (roots.indexOf(picked) === -1) {
-            roots.push(picked);
-            try { this.settings.setValue("search-roots", roots.join(",")); } catch (e) {}
+    _migrateSettings() {
+        // Older versions used a comma-separated string and a system switch.
+        // Convert those values in place the first time the new controls load.
+        let scopeChanged = false;
+        if (this.search_scope !== "home" && this.search_scope !== "mint" && this.search_scope !== "system") {
+            this.search_scope = this.search_system === false ? "home" : "system";
+            scopeChanged = true;
+        } else if (this.search_system === false && this.search_scope === "system") {
+            this.search_scope = "home";
+            scopeChanged = true;
         }
-        try { this.settings.setValue("search-root-picker", ""); } catch (e) {}
+        if (scopeChanged) {
+            try { this.settings.setValue("search-scope", this.search_scope); } catch (e) {}
+        }
+        if (this.search_system === false) {
+            this.search_system = true;
+            try { this.settings.setValue("search-system", true); } catch (e) {}
+        }
+        const legacyRoots = _splitSettingList(this.search_roots);
+        let paths = this._searchRootPathsFromList();
+        if (paths.length === 0 && legacyRoots.length > 0) {
+            this.search_roots_list = legacyRoots.map(p => ({ path: p }));
+            this.search_roots = "";
+            try {
+                this.settings.setValue("search-roots-list", this.search_roots_list);
+                this.settings.setValue("search-roots", "");
+            } catch (e) {}
+        }
+    }
+
+    _searchRootPathsFromList() {
+        const list = Array.isArray(this.search_roots_list) ? this.search_roots_list : [];
+        const paths = [];
+        for (let item of list) {
+            const value = (typeof item === "string") ? item : (item && item.path);
+            const path = String(value || "").trim();
+            if (path && paths.indexOf(path) === -1) paths.push(path);
+        }
+        return paths;
+    }
+
+    _addPickedExcludedDir() {
+        const picked = String(this.excluded_dirs_picker || "").trim();
+        if (!picked) return;
+        const dirs = _splitSettingList(this.excluded_dirs);
+        if (dirs.indexOf(picked) === -1) {
+            dirs.push(picked);
+            try { this.settings.setValue("excluded-dirs", dirs.join(",")); } catch (e) {}
+        }
+        try { this.settings.setValue("excluded-dirs-picker", ""); } catch (e) {}
     }
 
     on_reset_search_roots() {
-        try { this.settings.setValue("search-roots", ""); } catch (e) {}
+        this.search_roots_list = [];
+        this.search_roots = "";
+        try {
+            this.settings.setValue("search-roots-list", []);
+            this.settings.setValue("search-roots", "");
+        } catch (e) {}
+    }
+
+    on_reset_excluded_dirs() {
+        this.excluded_dirs = DEFAULT_EXCLUDED_DIRS;
+        try { this.settings.setValue("excluded-dirs", DEFAULT_EXCLUDED_DIRS); } catch (e) {}
+    }
+
+    on_reset_system_prompt() {
+        this.system_prompt = DEFAULT_SYSTEM_PROMPT;
+        try { this.settings.setValue("system-prompt", DEFAULT_SYSTEM_PROMPT); } catch (e) {}
+    }
+
+    _initStatePaths() {
+        let base = "";
+        try {
+            base = (typeof GLib.get_user_state_dir === "function") ? GLib.get_user_state_dir() : "";
+        } catch (e) {}
+        if (!base) {
+            try { base = GLib.get_user_data_dir(); } catch (e) { base = GLib.get_home_dir() + "/.local/share"; }
+        }
+        this._stateDir = base + "/" + UUID;
+        this._historyPath = this._stateDir + "/state.json";
+    }
+
+    _loadState() {
+        if (!this._historyPath) return;
+        try {
+            const file = Gio.File.new_for_path(this._historyPath);
+            file.load_contents_async(null, (f, res) => {
+                try {
+                    const [ok, contents] = f.load_contents_finish(res);
+                    if (!ok || !contents || this._destroyed) return;
+                    const raw = (typeof contents === "string") ? contents : ByteArray.toString(contents);
+                    const data = JSON.parse(raw);
+                    if (data && data.appUsage && typeof data.appUsage === "object") {
+                        this._appUsage = data.appUsage;
+                    }
+                    if (data && Array.isArray(data.conversation) && this._conversation.length === 0) {
+                        const loaded = [];
+                        for (let item of data.conversation) {
+                            if (!item || (item.role !== "user" && item.role !== "assistant")) continue;
+                            if (typeof item.content !== "string" || !item.content.trim()) continue;
+                            loaded.push({ role: item.role, content: item.content });
+                            if (loaded.length >= 12) break;
+                        }
+                        this._conversation = loaded;
+                        if (this._view === "idle" && !this.searchEntry.get_text().trim()) this._showIdle();
+                    }
+                } catch (e) {}
+            });
+        } catch (e) {}
+    }
+
+    _saveState() {
+        if (!this._historyPath) return;
+        let json = "";
+        try {
+            json = JSON.stringify({
+                conversation: (this._conversation || []).slice(-12),
+                appUsage: this._appUsage || {},
+            });
+        } catch (e) {
+            return;
+        }
+        const write = () => {
+            try {
+                const file = Gio.File.new_for_path(this._historyPath);
+                file.replace_contents_bytes_async(
+                    GLib.Bytes.new(ByteArray.fromString(json)),
+                    null, false, Gio.FileCreateFlags.NONE, null,
+                    (f, res) => {
+                        try { f.replace_contents_finish(res); } catch (e) {}
+                    });
+            } catch (e) {}
+        };
+        try {
+            const dir = Gio.File.new_for_path(this._stateDir);
+            dir.make_directory_with_parents_async(GLib.PRIORITY_DEFAULT, null, (d, res) => {
+                try { d.make_directory_with_parents_finish(res); } catch (e) {}
+                write();
+            });
+        } catch (e) {
+            write();
+        }
+    }
+
+    _recordAppUsage(app) {
+        if (!app) return;
+        const key = app.id || app.name || app.path;
+        if (!key) return;
+        if (!this._appUsage || typeof this._appUsage !== "object") this._appUsage = {};
+        const current = this._appUsage[key] || { count: 0, last: 0 };
+        current.count = Number(current.count || 0) + 1;
+        current.last = Date.now();
+        this._appUsage[key] = current;
+        this._saveState();
     }
 
     _applyEntryStyle() {
@@ -589,6 +793,46 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         });
         this._signalManager.connect(this._copyButton, "clicked", () => this._copyCurrentAnswer());
         this._answerActionsBox.add_actor(this._copyButton);
+
+        this._saveNoteButton = new St.Button({
+            style_class: "ai-search-action-button",
+            can_focus: false,
+            reactive: true,
+            track_hover: true,
+            child: this._buttonContent("document-save-symbolic", "Save note"),
+        });
+        this._signalManager.connect(this._saveNoteButton, "clicked", () => this._saveCurrentAnswerNote());
+        this._answerActionsBox.add_actor(this._saveNoteButton);
+
+        this._copyCodeButton = new St.Button({
+            style_class: "ai-search-action-button",
+            can_focus: false,
+            reactive: true,
+            track_hover: true,
+            child: this._buttonContent("text-x-generic-symbolic", "Copy code"),
+        });
+        this._signalManager.connect(this._copyCodeButton, "clicked", () => this._copyCurrentCode());
+        this._answerActionsBox.add_actor(this._copyCodeButton);
+
+        this._copySourcesButton = new St.Button({
+            style_class: "ai-search-action-button",
+            can_focus: false,
+            reactive: true,
+            track_hover: true,
+            child: this._buttonContent("edit-copy-symbolic", "Copy sources"),
+        });
+        this._signalManager.connect(this._copySourcesButton, "clicked", () => this._copyCurrentSources());
+        this._answerActionsBox.add_actor(this._copySourcesButton);
+
+        this._openSourcesButton = new St.Button({
+            style_class: "ai-search-action-button",
+            can_focus: false,
+            reactive: true,
+            track_hover: true,
+            child: this._buttonContent("web-browser-symbolic", "Open all"),
+        });
+        this._signalManager.connect(this._openSourcesButton, "clicked", () => this._openAllSources());
+        this._answerActionsBox.add_actor(this._openSourcesButton);
 
         this._stopButton = new St.Button({
             style_class: "ai-search-action-button",
@@ -1495,7 +1739,16 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     // ------------------------------------------------------------------
 
     _settingsRoots() {
+        const paths = this._searchRootPathsFromList();
+        if (paths.length > 0) return paths;
         return _splitSettingList(this.search_roots);
+    }
+
+    _settingsSearchScope() {
+        if (this.search_scope === "home" || this.search_scope === "mint" || this.search_scope === "system") {
+            return this.search_scope;
+        }
+        return this.search_system !== false ? "system" : "home";
     }
 
     _settingsExcludes() {
@@ -1526,26 +1779,56 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const tokens = _normalizeQuery(query);
         if (!tokens.length || !this._apps.length) return [];
         const phrase = tokens.join(" ");
+        const usage = this._appUsage || {};
+        const addUsageScore = (app, score) => {
+            const u = usage[app.id] || usage[app.name];
+            if (u) {
+                score += Math.min(20, Number(u.count || 0)) * 12;
+                if (Date.now() - Number(u.last || 0) < 7 * 86400000) score += 80;
+            }
+            return score;
+        };
         const scored = [];
-        for (let app of this._apps) {
+        const scoreApp = (app, fuzzy) => {
             const name = String(app.name || "").toLowerCase();
             const hay = [app.name, app.generic, app.comment, app.keywords, app.categories, app.id].join(" ").toLowerCase();
-            let ok = true;
-            for (let t of tokens) {
-                if (hay.indexOf(t) === -1) { ok = false; break; }
-            }
-            if (!ok) continue;
             let score = 0;
-            if (name === phrase) score += 1000;
-            else {
-                let allInName = true;
-                for (let t of tokens) if (name.indexOf(t) === -1) { allInName = false; break; }
-                if (allInName) score += 600;
+            if (!fuzzy) {
+                let ok = true;
+                for (let t of tokens) {
+                    if (hay.indexOf(t) === -1) { ok = false; break; }
+                }
+                if (!ok) return 0;
+                if (name === phrase) score += 1000;
+                else {
+                    let allInName = true;
+                    for (let t of tokens) if (name.indexOf(t) === -1) { allInName = false; break; }
+                    if (allInName) score += 600;
+                }
+                if (name.indexOf(tokens[0]) === 0) score += 300;
+                if (tokens.length > 1 && name.indexOf(tokens[0]) === 0) score += 100;
+            } else {
+                let total = 0;
+                for (let t of tokens) {
+                    const ts = Math.max(_fuzzyAppTokenScore(t, name), Math.floor(_fuzzyAppTokenScore(t, hay) * 0.55));
+                    if (!ts) return 0;
+                    total += ts;
+                }
+                score += total;
             }
-            if (name.indexOf(tokens[0]) === 0) score += 300;
-            if (tokens.length > 1 && name.indexOf(tokens[0]) === 0) score += 100;
             score -= name.length * 0.1;
-            scored.push({ score: score, app: app });
+            score = addUsageScore(app, score);
+            return score;
+        };
+        for (let app of this._apps) {
+            const score = scoreApp(app, false);
+            if (score > 0) scored.push({ score: score, app: app });
+        }
+        if (!scored.length) {
+            for (let app of this._apps) {
+                const score = scoreApp(app, true);
+                if (score > 0) scored.push({ score: score, app: app });
+            }
         }
         scored.sort((a, b) => (b.score - a.score) || a.app.name.localeCompare(b.app.name));
         return scored.slice(0, limit).map(x => x.app);
@@ -1642,7 +1925,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     }
 
     _settingsSystemSearch() {
-        return this.search_system !== false;
+        return this._settingsSearchScope() === "system";
     }
 
     _startFreshLocal(parsed, includeApps) {
@@ -1680,6 +1963,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             query: parsed.q,
             mode: parsed.mode,
             roots: this._settingsRoots(),
+            scope: this._settingsSearchScope(),
             system: this._settingsSystemSearch(),
             excludes: this._settingsExcludes(),
             content: !!this.search_content && parsed.mode !== "folders",
@@ -2015,8 +2299,15 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _updateAnswerButtons() {
         if (this._view !== "answer") return;
         const streaming = this._answerStreaming;
+        const hasText = !streaming && this._answerText.trim().length > 0;
+        const hasSources = !streaming && Array.isArray(this._sources) && this._sources.length > 0;
+        const hasCode = hasText && _extractCodeBlocks(this._answerText).length > 0;
         this._stopButton.visible = streaming;
-        this._copyButton.visible = !streaming && this._answerText.trim().length > 0;
+        this._copyButton.visible = hasText;
+        this._saveNoteButton.visible = hasText;
+        this._copyCodeButton.visible = hasCode;
+        this._copySourcesButton.visible = hasSources;
+        this._openSourcesButton.visible = hasSources;
         this._answerActionsBox.show();
     }
 
@@ -2130,6 +2421,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             this._conversation.push({ role: "user", content: query });
             this._conversation.push({ role: "assistant", content: this._answerText });
             if (this._conversation.length > 12) this._conversation = this._conversation.slice(-12);
+            this._saveState();
         }
     }
 
@@ -2200,6 +2492,76 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             clipboard.set_text(St.ClipboardType.CLIPBOARD, text);
         } catch (e) {
             global.logError("AI Search: clipboard error: " + e);
+        }
+    }
+
+    _copyCurrentCode() {
+        const blocks = _extractCodeBlocks(this._answerText);
+        if (!blocks.length) return;
+        this._copyToClipboard(blocks.join("\n\n"));
+        this._flashCopied();
+    }
+
+    _copyCurrentSources() {
+        const sources = Array.isArray(this._sources) ? this._sources : [];
+        if (!sources.length) return;
+        const lines = [];
+        for (let i = 0; i < sources.length; i++) {
+            const src = sources[i] || {};
+            const title = src.title || src.url || "";
+            const url = src.url || "";
+            lines.push("[" + (src.index || (i + 1)) + "] " + title + (url ? "\n" + url : ""));
+        }
+        this._copyToClipboard(lines.join("\n\n"));
+        this._flashCopied();
+    }
+
+    _openAllSources() {
+        const sources = Array.isArray(this._sources) ? this._sources : [];
+        let opened = 0;
+        for (let src of sources) {
+            if (opened >= 5) break;
+            const url = src && src.url;
+            if (url) {
+                this._openUrl(url);
+                opened++;
+            }
+        }
+    }
+
+    _saveCurrentAnswerNote() {
+        const text = String(this._answerText || "").trim();
+        if (!text) return;
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        const stamp = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + "-" +
+            pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
+        const dir = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOCUMENTS) || GLib.get_home_dir();
+        const path = dir + "/ai-search-note-" + stamp + ".md";
+        const parts = ["# AI Search note", "", text];
+        if (Array.isArray(this._sources) && this._sources.length > 0) {
+            parts.push("", "## Sources");
+            for (let i = 0; i < this._sources.length; i++) {
+                const src = this._sources[i] || {};
+                parts.push((i + 1) + ". " + (src.title || src.url || "") + (src.url ? "\n   " + src.url : ""));
+            }
+        }
+        const content = parts.join("\n") + "\n";
+        try {
+            const file = Gio.File.new_for_path(path);
+            file.replace_contents_bytes_async(
+                GLib.Bytes.new(ByteArray.fromString(content)),
+                null, false, Gio.FileCreateFlags.NONE, null,
+                (f, res) => {
+                    try {
+                        f.replace_contents_finish(res);
+                        try { Main.notify("AI Search", "Saved note: " + path); } catch (e) {}
+                    } catch (e) {
+                        try { Main.notify("AI Search", "Could not save note: " + e.message); } catch (e2) {}
+                    }
+                });
+        } catch (e) {
+            global.logError("AI Search: save note error: " + e);
         }
     }
 
@@ -2405,6 +2767,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._answerStreaming = false;
         this._busy = false;
         this._conversation = [];
+        this._saveState();
         this._answerText = "";
         this._sources = [];
         this._answerMode = null;
@@ -2435,6 +2798,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             weather_location: this.weather_location || "",
             ollama_url: this.ollama_url,
             roots: this._settingsRoots(),
+            scope: this._settingsSearchScope(),
             system: this._settingsSystemSearch(),
             excludes: this._settingsExcludes(),
             max_results: Number(this.max_results) || 10,
@@ -2692,6 +3056,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             const info = id ? appSystem.lookup_app(id) : null;
             if (info) {
                 info.activate();
+                this._recordAppUsage(app);
                 return;
             }
         } catch (e) {
