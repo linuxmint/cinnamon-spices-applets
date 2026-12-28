@@ -15,6 +15,12 @@ Ollama models, and searches the web with optional AI page summaries.
   extraction tools.
 - Clipboard actions for summarizing, explaining, fixing grammar, and translating
   copied text.
+- Answer actions: copy answer, **Save note**, **Copy code**, **Copy sources**,
+  and **Open all** sources.
+- Conversation history and app-usage ranking are saved locally across Cinnamon
+  reloads and can be cleared with **New chat**.
+- App search ranks frequently/recently launched apps higher and tolerates small
+  typos.
 - Timers and reminders with Cinnamon notifications, e.g. “set a timer for 10
   minutes” or “remind me in 20 minutes to check the oven”.
 - Model menu shows model sizes and loaded/CPU/GPU status, with **Warm up model**
@@ -87,10 +93,13 @@ and **Model** (lists models from Ollama; the choice is saved).
   `get_current_time`, `get_system_info`, `get_weather`, `get_calendar_info`,
   `get_holiday`, `get_moon_phase`, `search_mint_help`, `suggest_open`. Models
   never open, launch, modify, or delete anything by themselves.
-- `get_system_info` reports local disk space, RAM/swap, CPU load and
-  temperature, top CPU processes, battery status, network addresses/gateway,
-  pending update count when available, kernel, and uptime. It performs no
-  network requests.
+- `get_system_info` reports local disk space and mounted filesystems, RAM/swap
+  and top memory processes, CPU load/temperature/top CPU processes, battery
+  charge/health/cycles, active Wi‑Fi/Ethernet connection, network
+  addresses/gateway, pending update count when available, kernel, and uptime.
+  It performs no network requests. Relevant answers can also offer explicit
+  **Open System Monitor**, **Open Disks**, **Open Update Manager**, **Open
+  Driver Manager**, or **Open Network** buttons.
 - To keep local Ollama responses fast, only tools relevant to the question are
   sent with each request (for example, a time question only gets
   `get_current_time`, and general-knowledge questions get no tools), history is
@@ -186,10 +195,12 @@ Right-click the panel icon → **Configure**. Main options:
 - **Ollama**: URL, model, temperature, context size (default 4096, faster and
   uses less memory on 4 GB GPUs), read-only tools toggle, weather location,
   system prompt.
-- **Local search**: folders to search, **Add a folder to search** picker,
-  **Clear custom search folders**, **Search entire system for names and
-  folders** (default on), excluded directory names/paths, content search toggle,
-  max results, reset after action.
+- **Local search**: **Folders to search** list with add/edit/remove buttons,
+  **Clear custom search folders**, **Search scope** selector (home/custom only,
+  add Mint system folders, or entire system names/folders), excluded directory
+  names/paths with an **Add a folder to exclude** picker and reset button,
+  content search toggle, max results, reset after action.
+- **System prompt**: editor plus **Reset system prompt** button.
 - **Web**: browser search URL (default `https://www.google.com/search?q=`), max
   web results, pages to read for `@`.
 - **Appearance**: **Match system theme** (default on) uses the Cinnamon theme
@@ -208,15 +219,28 @@ more locations, enter comma-separated paths, for example:
 /home/you,/mnt/backup,/run/media/you/DRIVE_LABEL
 ```
 
-The applet searches all configured roots for files and content. With
-**Search entire system for names and folders** enabled, file/folder-name search
-also uses the system `plocate` index across `/`, while excluding virtual and
-noisy paths such as `/proc`, `/sys`, `/dev`, `/run`, `/tmp`, caches, containers,
-and Timeshift snapshots. Linux Mint wallpaper/theme folders are included even
-when `plocate` is unavailable. The read-only AI file-content tools
-(`search_file_contents`, `read_text_file`) and content search still use only the
-configured roots. External drives must be mounted; unmounted paths are ignored
-automatically.
+The applet searches all configured roots for files and content. The **Search
+scope** setting controls filename/folder search: **Home and custom folders
+only**, **Add Linux Mint system folders**, or **Entire system (names and
+folders)** (default). Entire-system search uses the system `plocate` index
+across `/`, while excluding virtual and noisy paths such as `/proc`, `/sys`,
+`/dev`, `/run`, `/tmp`, caches, containers, and Timeshift snapshots. Linux Mint
+wallpaper/theme folders are included even when `plocate` is unavailable. The
+read-only AI file-content tools (`search_file_contents`, `read_text_file`) and
+content search still use only the configured roots. External drives must be
+mounted; unmounted paths are ignored automatically.
+
+Recently opened files (from `recently-used.xbel`) and recently/frequently
+launched apps receive a ranking boost. Folder and recent-document matches are
+preferred when scores tie.
+
+Conversation history and app-usage counts are stored under
+`~/.local/state/ai-search-box@dale/state.json` (or the XDG state directory).
+**New chat** clears the saved conversation. Answer notes are saved only when
+you click **Save note**, into your Documents folder.
+
+Relevant diagnostic and wallpaper answers emit explicit clickable Open buttons
+for system folders and tools such as System Monitor, Disks, and Update Manager.
 
 File-name search uses `plocate` when a root is in its database. Roots that are
 not indexed are also scanned with a bounded breadth-first search (about 2.5 s,
@@ -263,6 +287,9 @@ Cinnamon can load a thumbnail.
   `pdftotext`, and scanned/image-only PDFs are not searchable without OCR.
 - Timers and reminders are local to the running Cinnamon session; removing the
   applet cancels its active timers.
+- Conversation persistence and app-usage ranking are local-only state; use
+  **New chat** to clear saved conversation history. Fuzzy app matching is
+  intentionally lightweight and may not catch every misspelling.
 - Local file tools only read from the configured search roots and respect
   excluded directories. System-wide search finds names and folders, not file
   contents. The model never modifies files or launches anything; apps and files
