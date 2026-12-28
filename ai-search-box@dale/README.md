@@ -6,10 +6,15 @@ Ollama models, and searches the web with optional AI page summaries.
 ## Features
 
 - Search installed applications, file names, and text-file contents as you type.
-- Optional prefixes for focused searches.
-- Calculator and direct URL handling.
+- Search file and folder names across the whole system by default, including
+  Linux Mint wallpaper and theme folders, with local results ranked first.
+- Optional prefixes for focused searches, including `//` for folders only.
+- Calculator, unit/timezone conversions, date math, and direct URL handling.
+- File results show size and modified date and offer **Copy path** and
+  **Folder**/**Parent** actions.
 - Local Ollama chat with read-only tools for searching files, reading text,
-  checking the current time, looking up weather, calendar dates and holidays,
+  checking the current time, checking local system status (disk, memory, CPU,
+  battery, network, updates), looking up weather, calendar dates and holidays,
   and moon phases.
 - Built-in Linux Mint and Cinnamon help, including Windows-to-Mint equivalents,
   with clickable **Open** buttons for matching installed apps, files, and folders.
@@ -26,16 +31,20 @@ Open the popup from the panel icon or the global shortcut `Ctrl+Alt+Space`
 | --- | --- |
 | `>term` | Installed applications only |
 | `/term` | Files/folders and matching file contents only |
+| `//term` | Folders only, across configured and system search scope |
 | `!query` | DuckDuckGo HTML results (automatically after a short pause) |
 | `?question` | Ask Ollama; follow-up questions keep a short conversation history |
 | `@question` | Web search, read the top pages, then ask Ollama to answer with numbered sources |
 | `2+2`, `sqrt(16)`, `50%` | Calculator (first row; Enter copies the result) |
+| `10 km in miles`, `72 F to C`, `3pm EST in PST` | Unit and timezone conversions |
+| `days between Dec 28 and Jan 15`, `25% of 84` | Date math and percentages |
 | `example.com` | Open a URL in the default browser |
 
-Plain text searches apps, file names, and file contents as you type. If there
-are no local matches, the first selectable row is **Ask Ollama**, followed by
-**Search Google in browser**. Direct URLs and calculator results float to the
-top when they apply.
+Plain text searches apps, file names, and file contents as you type. Questions
+are detected and **Ask Ollama** is selected first while local matches remain
+available below it. If there are no local matches, **Ask Ollama** and **Search
+Google in browser** are still offered. Direct URLs, conversions, date math, and
+calculator results float to the top when they apply.
 
 ### Keyboard
 
@@ -59,9 +68,13 @@ and **Model** (lists models from Ollama; the choice is saved).
   `llama3.2:latest`.
 - `?` streams `/api/chat` and uses read-only tools when enabled:
   `search_files`, `search_file_contents`, `list_apps`, `read_text_file`,
-  `get_current_time`, `get_weather`, `get_calendar_info`, `get_holiday`,
-  `get_moon_phase`, `search_mint_help`, `suggest_open`. Models never open,
-  launch, modify, or delete anything by themselves.
+  `get_current_time`, `get_system_info`, `get_weather`, `get_calendar_info`,
+  `get_holiday`, `get_moon_phase`, `search_mint_help`, `suggest_open`. Models
+  never open, launch, modify, or delete anything by themselves.
+- `get_system_info` reports local disk space, RAM/swap, CPU load and
+  temperature, top CPU processes, battery status, network addresses/gateway,
+  pending update count when available, kernel, and uptime. It performs no
+  network requests.
 - To keep local Ollama responses fast, only tools relevant to the question are
   sent with each request (for example, a time question only gets
   `get_current_time`, and general-knowledge questions get no tools), history is
@@ -84,9 +97,10 @@ and **Model** (lists models from Ollama; the choice is saved).
   (with aliases such as Task Manager → System Monitor, File Explorer → Files,
   Control Panel → System Settings, Command Prompt → Terminal) or an existing
   file/folder inside the configured search folders and offers a clickable
-  **Open** button under the answer. Nothing opens until you click it; the
-  applet also offers an Open button when an answer clearly names an installed
-  app and the model forgot to call the tool.
+  **Open** button under the answer. System search can also offer explicit Open
+  buttons for existing directories when whole-system search is enabled. Nothing
+  opens until you click it; the applet also offers an Open button when an answer
+  clearly names an installed app and the model forgot to call the tool.
 - `get_weather` uses Open-Meteo for current conditions and a three-day outlook.
   Set **Weather location** in settings to a city, or leave it empty to detect
   an approximate location from your IP address.
@@ -140,8 +154,9 @@ Right-click the panel icon → **Configure**. Main options:
 - **Ollama**: URL, model, temperature, context size (default 4096, faster and
   uses less memory on 4 GB GPUs), read-only tools toggle, weather location,
   system prompt.
-- **Local search**: folders to search, excluded directory names/paths, content
-  search toggle, max results, reset after action.
+- **Local search**: folders to search, **Search entire system for names and
+  folders** (default on), excluded directory names/paths, content search toggle,
+  max results, reset after action.
 - **Web**: browser search URL (default `https://www.google.com/search?q=`), max
   web results, pages to read for `@`.
 - **Appearance**: **Match system theme** (default on) uses the Cinnamon theme
@@ -160,9 +175,15 @@ more locations, enter comma-separated paths, for example:
 /home/you,/mnt/backup,/run/media/you/DRIVE_LABEL
 ```
 
-The applet searches all configured roots for files and content, and the
-read-only AI file tools use the same roots. External drives must be mounted;
-unmounted paths are ignored automatically.
+The applet searches all configured roots for files and content. With
+**Search entire system for names and folders** enabled, file/folder-name search
+also uses the system `plocate` index across `/`, while excluding virtual and
+noisy paths such as `/proc`, `/sys`, `/dev`, `/run`, `/tmp`, caches, containers,
+and Timeshift snapshots. Linux Mint wallpaper/theme folders are included even
+when `plocate` is unavailable. The read-only AI file-content tools
+(`search_file_contents`, `read_text_file`) and content search still use only the
+configured roots. External drives must be mounted; unmounted paths are ignored
+automatically.
 
 File-name search uses `plocate` when a root is in its database. Roots that are
 not indexed are also scanned with a bounded breadth-first search (about 2.5 s,
@@ -191,9 +212,14 @@ all roots. It skips the configured excluded folders, including `.Trash-1000`,
 - Content search is intentionally bounded and may miss matches in large files
   or unusual file types.
 - Local file tools only read from the configured search roots and respect
-  excluded directories. The model never modifies files or launches anything;
-  apps and files open only when you click an **Open** button. File/folder Open
-  buttons are limited to existing paths inside the configured search folders.
+  excluded directories. System-wide search finds names and folders, not file
+  contents. The model never modifies files or launches anything; apps and files
+  open only when you click an **Open** button or select a search row. File Open
+  buttons are limited to configured search folders; folder Open buttons can also
+  offer existing system folders when whole-system search is enabled.
+- System diagnostics depend on readable local files/commands (`/proc`,
+  `/sys`, `ip`, `ps`); some fields such as pending-update counts may be
+  unavailable on systems that do not provide them.
 
 ## License
 
