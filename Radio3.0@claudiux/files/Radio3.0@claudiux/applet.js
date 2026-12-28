@@ -281,28 +281,11 @@ const JOBS_DIR = DOT_CONFIG_DIR + "/scheduled-jobs";
 var Paths = {};
 var Programs = ["mpv", "sox", "yt-dlp", "youtube-dl", "pulseeffects", "easyeffects", "streamripper"];
 for (let program of Programs) Paths[`${program}`] = null;
-var populate_Paths = async function() {
-  for (let program of Programs) {
-    await find_program_in_path(`${program}`)
-    .then((result) => {Paths[`${program}`] = result})
-    .catch(e => {global.log("find_program_in_path() error: " + e)});
-  }
-}
 
 var MPV_PROGRAM = null;
 var SOX_PROGRAM = null;
 var YTDLP_PROGRAM = null;
 var YOUTUBEDL_PROGRAM = null;
-
-populate_Paths()
-.then( () => {
-  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2));
-  MPV_PROGRAM = Paths["mpv"];
-  SOX_PROGRAM = Paths["sox"];
-  YTDLP_PROGRAM = Paths["yt-dlp"];
-  YOUTUBEDL_PROGRAM = Paths["youtube-dl"];
-} )
-.catch( e => {global.log("populate_Paths() error: " + e)} );
 
 var YTDL_PROGRAM = () => {
   //returns : path to yt-dlp or youtube-dl; or null.
@@ -1347,6 +1330,8 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
     this.settings.bind("last-category", "last_category");
     this.settings.bind("switch-on-last-station-at-start-up", "switch_on_last_station_at_start_up",
       () => { this.on_switch_on_last_station_at_start_up() });
+    this.settings.bind("switch-restore-previous-state", "switch_restore_previous_state",
+      () => { this.on_switch_previous_state_at_start_up() });
     this.settings.bind("notif-station-change", "notif_station_change");
     this.settings.bind("notif-song-change", "notif_song_change");
     this.settings.bind("notif-buttons-allowed", "notif_buttons_allowed");
@@ -2012,6 +1997,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
     let connectivity = monitor.get_connectivity();
 
     if (this.mpvStatus === "PLAY") {
+      this.restart_after_reloading = true;
       if (network_available && (connectivity === NetworkConnectivity.FULL)) {
         let songTitle = this.songTitle;
         this.stop_mpv_radio(false);
@@ -2355,6 +2341,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
   set_color() {
     if (this.interval != 0 || (this.actor.get_stage() == null)) return;
     if (this.mpvStatus === "PLAY") {
+      this.restart_after_reloading = true;
       if (this.record_pid == null) {
         this.actor.style = `color: ${this.color_on};`;
       } else {
@@ -3641,6 +3628,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
       this.set_MPV_ALIAS();
       spawnCommandLine("%s %s".format(this.MPV_ALIAS, _id));
       this.mpvStatus = "PLAY";
+      this.restart_after_reloading = true;
 
       this._connect_signals();
 
@@ -3997,6 +3985,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
         this.start_mpv_radio(this.last_radio_listened_to);
       }
     }
+    this.restart_after_reloading = (this.mpvStatus === "PLAY");
   }
 
   _onButtonPressEvent(actor, event) {
@@ -4114,10 +4103,6 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
    * only if the reload of the applet is requested.
    **/
   on_applet_reloaded() {
-    if (this.mpvStatus === "PLAY") {
-      this.restart_after_reloading = true;
-    }
-
     if (this.menu.isOpen) this.menu.close();
     if (this._applet_context_menu.isOpen) this._applet_context_menu.close();
     this.songTitle = "";
@@ -4176,7 +4161,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
 
   listen_to_last_station() {
     let id = this.last_radio_listened_to;
-    if ((this.switch_on_last_station_at_start_up || this.restart_after_reloading) && id && id.length > 0) {
+    if ((this.switch_on_last_station_at_start_up || (this.switch_restore_previous_state && this.restart_after_reloading) && id && id.length > 0)) {
       this.start_mpv_radio(id);
     }
     id = null;
@@ -4295,8 +4280,6 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
 
     // Alarm Clock:
     this.onAlarmClockChanged();
-
-    this.restart_after_reloading = false;
   }
 
   on_applet_removed_from_panel() {
@@ -4615,8 +4598,20 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
     }
   }
 
+  on_switch_previous_state_at_start_up() {
+    //log("on_switch_previous_state_at_start_up");
+    if (this._applet_context_menu == null || this.context_menu_item_restorePreviousStateAtStartup == null) return;
+
+    let items = this._applet_context_menu._getMenuItems();
+    let index = items.indexOf(this.context_menu_item_restorePreviousStateAtStartup);
+
+    if (index > -1 && this.context_menu_item_restorePreviousStateAtStartup._switch.state != this.switch_restore_previous_state) {
+      this.context_menu_item_restorePreviousStateAtStartup._switch.setToggleState(this.switch_restore_previous_state);
+    }
+  }
+
   on_switch_show_favicon() {
-    //log("on_switch_on_last_station_at_start_up");
+    //log("on_switch_show_favicon");
     if (this._applet_context_menu == null || this.context_menu_item_showLogo == null) return;
 
     let items = this._applet_context_menu._getMenuItems();
@@ -5115,7 +5110,8 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
     }
 
     if (this.context_menu_section_switches == null) {
-      this.context_menu_section_switches = new PopupMenuSection(); // Section containing switches
+      //~ this.context_menu_section_switches = new PopupMenuSection(); // Section containing switches
+      this.context_menu_section_switches = new PopupSubMenuMenuItem(_("Options")); // Section containing switches
     }
 
 
@@ -5250,6 +5246,15 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
         });
     }
 
+    if (!this.context_menu_item_restorePreviousStateAtStartup) { // switch 'Restore previous state (ON/OFF) at start-up'
+        this.context_menu_item_restorePreviousStateAtStartup = new PopupSwitchMenuItem(_("Restore previous state (ON/OFF) at start-up"),
+          this.switch_restore_previous_state,
+          null);
+        this.context_menu_item_restorePreviousStateAtStartup.connect("toggled", () => {
+          this.switch_restore_previous_state = !this.switch_restore_previous_state;
+        });
+    }
+
     if (!this.context_menu_item_showLogo) { // switch 'Show Station Logo'
         this.context_menu_item_showLogo = new PopupSwitchMenuItem(_("Display Station Logo"),
           this.show_favicon,
@@ -5325,14 +5330,15 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
     this.context_menu_section_external.addMenuItem(this.context_menu_item_easyEffects);
     this.context_menu_section_external.addMenuItem(this.context_menu_separator4);
 
-    this.context_menu_section_switches.addMenuItem(this.context_menu_item_wakeMeUp);
-    this.context_menu_section_switches.addMenuItem(this.context_menu_item_showDesklet);
-    this.context_menu_section_switches.addMenuItem(this.context_menu_item_configDesklet);
-    this.context_menu_section_switches.addMenuItem(this.context_menu_item_onAtStartup);
-    this.context_menu_section_switches.addMenuItem(this.context_menu_item_showLogo);
-    this.context_menu_section_switches.addMenuItem(this.context_menu_item_showVolumeNearIcon);
-    this.context_menu_section_switches.addMenuItem(this.context_menu_item_dontCheckDep);
-    this.context_menu_section_switches.addMenuItem(this.context_menu_separator5);
+    this.context_menu_section_switches.menu.addMenuItem(this.context_menu_item_wakeMeUp);
+    this.context_menu_section_switches.menu.addMenuItem(this.context_menu_item_showDesklet);
+    this.context_menu_section_switches.menu.addMenuItem(this.context_menu_item_configDesklet);
+    this.context_menu_section_switches.menu.addMenuItem(this.context_menu_item_onAtStartup);
+    this.context_menu_section_switches.menu.addMenuItem(this.context_menu_item_restorePreviousStateAtStartup);
+    this.context_menu_section_switches.menu.addMenuItem(this.context_menu_item_showLogo);
+    this.context_menu_section_switches.menu.addMenuItem(this.context_menu_item_showVolumeNearIcon);
+    this.context_menu_section_switches.menu.addMenuItem(this.context_menu_item_dontCheckDep);
+    this.context_menu_section_switches.menu.addMenuItem(this.context_menu_separator5);
 
     /// Add sections in context menu:
     let contextMenuSections = this._applet_context_menu._getMenuItems();
@@ -5377,6 +5383,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
       }
     });
     this.context_menu_item_manageRecording.actor.visible = (this.mpvStatus === "PLAY");
+    this.restart_after_reloading = (this.mpvStatus === "PLAY");
 
     if (this.context_menu_yt_downloads && this.context_menu_yt_downloads.length > 0) {
       for (let dl of this.context_menu_yt_downloads) {
@@ -5417,6 +5424,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
     }, 300);
 
     this.context_menu_item_onAtStartup._switch.setToggleState(this.switch_on_last_station_at_start_up);
+    this.context_menu_item_restorePreviousStateAtStartup._switch.setToggleState(this.switch_restore_previous_state);
     this.context_menu_item_showLogo._switch.setToggleState(this.show_favicon);
     if (this.context_menu_item_showDesklet) {
       this.context_menu_item_showDesklet.actor.visible = !this.ignoreYT;
@@ -5428,6 +5436,7 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
     this.context_menu_item_dontCheckDep._switch.setToggleState(this.dont_check_dependencies);
     this.context_menu_item_showVolumeNearIcon._switch.setToggleState(this.show_volume_level_near_icon);
     this.context_menu_separator5.actor.visible = (this.mpvStatus === "PLAY");
+    this.restart_after_reloading = (this.mpvStatus === "PLAY");
   } // End of setContextMenuVisibilities
 
   _on_context_menu_item_wakeMeUp_toggled() {
@@ -6849,6 +6858,15 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
   }
 };
 
+var populate_Paths = async function() {
+  for (let program of Programs) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+};
+
+
 // Loading: In this order:
 // _init()
 // on_applet_added_to_panel()
@@ -6865,5 +6883,15 @@ var WebRadioReceiverAndRecorder = class WebRadioReceiverAndRecorder extends Text
 function main(metadata, orientation, panel_height, instance_id) {
   METADATA = metadata;
   VERSION = metadata.version;
+  populate_Paths()
+  .then( () => {
+    //~ global.log("Paths:" + JSON.stringify(Paths, null, 2));
+    MPV_PROGRAM = Paths["mpv"];
+    SOX_PROGRAM = Paths["sox"];
+    YTDLP_PROGRAM = Paths["yt-dlp"];
+    YOUTUBEDL_PROGRAM = Paths["youtube-dl"];
+  } )
+  .catch( e => {global.log("populate_Paths() error: " + e)} );
+
   return new WebRadioReceiverAndRecorder(orientation, panel_height, instance_id);
 }
