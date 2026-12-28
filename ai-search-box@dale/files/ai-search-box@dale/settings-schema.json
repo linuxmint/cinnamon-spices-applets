@@ -64,6 +64,7 @@
             "title": "Apps and files",
             "keys": [
                 "search-roots",
+                "search-system",
                 "excluded-dirs",
                 "search-content",
                 "max-results",
@@ -154,7 +155,7 @@
         "type": "switch",
         "default": true,
         "description": "Let the model use read-only tools",
-        "tooltip": "Read-only tools: search file names and contents, read text files, list apps, check time/weather/calendar/moon phase, look up built-in Linux Mint help, and offer buttons to open matching apps or files. The model can never open, edit, or delete anything by itself; apps and files open only when you click an Open button."
+        "tooltip": "Read-only tools: search file names and contents, read text files, list apps, check system status (disk, memory, CPU, battery, network), check time/weather/calendar/moon phase, look up built-in Linux Mint help, and offer buttons to open matching apps or files. The model can never open, edit, or delete anything by itself; apps and files open only when you click an Open button."
     },
     "weather-location": {
         "type": "entry",
@@ -164,7 +165,7 @@
     },
     "system-prompt": {
         "type": "textview",
-        "default": "You are a concise desktop assistant in the user's Cinnamon panel. Answer in the user's language. Use the provided read-only tools only when needed for local apps, files, current time, weather, calendar, holidays, or moon phase. For Linux Mint, Cinnamon, or Windows-switcher help, use included built-in help or search_mint_help when available. When an answer involves an app, file, or folder, use suggest_open when available to offer a clickable Open button; suggest_open never opens anything itself. Never invent tools, output tool calls as plain text, or claim you opened or searched something unless a tool did. If no tool is needed, answer directly. Be brief unless detail is needed.",
+        "default": "You are a concise desktop assistant in the user's Cinnamon panel. Answer in the user's language. Use the provided read-only tools only when needed for local apps, files, current time, weather, calendar, holidays, moon phase, or local system status. For Linux Mint, Cinnamon, or Windows-switcher help, use included built-in help or search_mint_help when available. When an answer involves an app, file, or folder, use suggest_open when available to offer a clickable Open button; suggest_open never opens anything itself. Never invent tools, output tool calls as plain text, or claim you opened or searched something unless a tool did. If no tool is needed, answer directly. Be brief unless detail is needed.",
         "description": "System prompt",
         "tooltip": "Instructions sent to Ollama with every question",
         "height": 140
@@ -174,6 +175,12 @@
         "default": "",
         "description": "Folders to search",
         "tooltip": "Comma-separated folders. Leave empty to search your home folder only. Example: /home/you/Documents, /mnt/backup"
+    },
+    "search-system": {
+        "type": "switch",
+        "default": true,
+        "description": "Search entire system for names and folders",
+        "tooltip": "Use the system locate index to find matching file and folder names across the system, including Linux Mint wallpapers and themes. File contents and AI file reading stay limited to your configured folders."
     },
     "excluded-dirs": {
         "type": "entry",
@@ -204,11 +211,11 @@
     },
     "search-help": {
         "type": "label",
-        "description": "Type plain text to search apps and files.\nIf nothing local matches, Enter asks Ollama.\nShift+Enter opens a Google search in your browser.\nFiles are found with plocate; content search is limited to a few seconds."
+        "description": "Type plain text to search apps and files.\nQuestion-like text selects Ask Ollama first; local matches stay below it.\nFiles are found with plocate, including system folders when enabled.\nShift+Enter opens a Google search in your browser.\nContent search is limited to your configured folders and a few seconds."
     },
     "prefixes-help": {
         "type": "label",
-        "description": "> apps only        / files only\n! DuckDuckGo results in the popup\n? ask Ollama        @ web results + AI summary\n\nUp/Down select · Enter open · Shift+Enter Google · Esc cancel or close"
+        "description": "> apps only        / files only        // folders only\n! DuckDuckGo results in the popup\n? ask Ollama        @ web results + AI summary\n\nUp/Down select · Enter open · Shift+Enter Google · Esc cancel or close"
     },
     "browser-search-url": {
         "type": "entry",

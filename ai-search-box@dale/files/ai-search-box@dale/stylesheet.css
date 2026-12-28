@@ -71,6 +71,35 @@
     border-color: transparent;
 }
 
+.ai-search-row-wrap {
+    spacing: 4px;
+}
+
+.ai-search-row-action {
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(128, 128, 128, 0.18);
+    background-color: rgba(128, 128, 128, 0.12);
+    transition-duration: 100ms;
+}
+
+.ai-search-row-action:hover {
+    background-color: rgba(128, 128, 128, 0.24);
+    border-color: rgba(128, 128, 128, 0.36);
+}
+
+.ai-search-row-action:active {
+    background-color: rgba(128, 128, 128, 0.34);
+}
+
+.ai-search-row-action-inner {
+    spacing: 4px;
+}
+
+.ai-search-row-action-label {
+    font-size: 0.78em;
+}
+
 .ai-search-row-inner {
     spacing: 12px;
 }

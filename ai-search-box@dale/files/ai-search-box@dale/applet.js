@@ -49,6 +49,47 @@ function _normalizeQuery(query) {
     return String(query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
 }
 
+function _looksLikeQuestion(text) {
+    const q = String(text || "").trim().toLowerCase();
+    if (!q) return false;
+    if (/^(?:please\s+)?(?:open|launch|start|run)\b/.test(q)) return false;
+    const fileLookup = /^(?:where\s+(?:is|are)|find|locate|search)\b/.test(q) &&
+        /\b(?:file|files|folder|folders|document|documents|directory|directories)\b/.test(q);
+    if (fileLookup) return false;
+    if (q.endsWith("?")) return true;
+    return /^(?:what|how|why|when|who|whom|whose|where|which|can you|could you|would you|should i|is it|are there|do you|does|define|explain|tell me|summarize|translate)\b/.test(q);
+}
+
+function _formatBytes(bytes) {
+    let value = Number(bytes);
+    if (!isFinite(value) || value < 0) return "";
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    let idx = 0;
+    while (value >= 1024 && idx < units.length - 1) {
+        value /= 1024;
+        idx++;
+    }
+    return idx === 0 ? Math.round(value) + " B" : value.toFixed(1) + " " + units[idx];
+}
+
+function _formatFileSubtitle(f) {
+    const parts = [];
+    if (f.dir) parts.push(_shortenHome(f.dir));
+    if (!f.is_dir && f.size !== null && f.size !== undefined) {
+        const s = _formatBytes(f.size);
+        if (s) parts.push(s);
+    }
+    if (f.mtime) {
+        try {
+            const d = new Date(Number(f.mtime) * 1000);
+            if (!isNaN(d.getTime())) {
+                parts.push(d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }));
+            }
+        } catch (e) {}
+    }
+    return parts.join(" · ");
+}
+
 const APP_ALIASES = {
     "task manager": "System Monitor",
     "taskmanager": "System Monitor",
@@ -198,6 +239,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         bind("weather-location", "weather_location", null);
         bind("system-prompt", "system_prompt", null);
         bind("search-roots", "search_roots", null);
+        bind("search-system", "search_system", null);
         bind("excluded-dirs", "excluded_dirs", null);
         bind("search-content", "search_content", null);
         bind("max-results", "max_results", null);
@@ -562,7 +604,8 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 this._refreshApps(true);
             }
             if (this._localAborted && this._view === "rows" && this._parsed.q &&
-                (this._parsed.mode === "all" || this._parsed.mode === "files")) {
+                (this._parsed.mode === "all" || this._parsed.mode === "files" ||
+                 this._parsed.mode === "folders")) {
                 this._localAborted = false;
                 this._startFreshLocal(this._parsed, this._parsed.mode === "all");
             } else if (this._webPending && this._parsed.mode === "web" &&
@@ -765,6 +808,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             else if (parsed.mode === "web") this._showHint("Type a search after !");
             else if (parsed.mode === "web_ai") this._showHint("Type a question after @");
             else if (parsed.mode === "apps") this._showHint("Type an app name after >");
+            else if (parsed.mode === "folders") this._showHint("Type a folder name after //");
             else if (parsed.mode === "files") this._showHint("Type a file name after /");
             else this._showIdle();
             return;
@@ -786,7 +830,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             this._renderAppsOnly(parsed.q);
             return;
         }
-        if (parsed.mode === "files") {
+        if (parsed.mode === "files" || parsed.mode === "folders") {
             this._startFreshLocal(parsed, false);
             return;
         }
@@ -796,6 +840,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _parseQuery(text) {
         const t = String(text || "").trim();
         if (t.charAt(0) === ">") return { mode: "apps", q: t.slice(1).trim() };
+        if (t.indexOf("//") === 0) return { mode: "folders", q: t.slice(2).trim() };
         if (t.charAt(0) === "/") return { mode: "files", q: t.slice(1).trim() };
         if (t.charAt(0) === "!") return { mode: "web", q: t.slice(1).trim() };
         if (t.charAt(0) === "?") return { mode: "ask", q: t.slice(1).trim() };
@@ -825,7 +870,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const lines = [
             { text: "Search apps and files — or ask your local AI", cls: "ai-search-help-title", opacity: 255 },
             { text: "?  Ask Ollama        @  Web results + AI summary", cls: "ai-search-help-line", opacity: 210 },
-            { text: "!  DuckDuckGo results        >  apps        /  files", cls: "ai-search-help-line", opacity: 210 },
+            { text: "!  Web results   >  apps   /  files   //  folders", cls: "ai-search-help-line", opacity: 210 },
             { text: "Enter open · Shift+Enter Google · Esc close", cls: "ai-search-help-line", opacity: 165 },
             { text: "Model: " + (this.model || "—") + " · history: " + Math.floor(this._conversation.length / 2) + " messages", cls: "ai-search-help-line", opacity: 150 },
         ];
@@ -1048,6 +1093,44 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             button.connect("clicked", () => {
                 if (index >= 0 && index < this._rows.length) this._activateRow(index);
             });
+            if (Array.isArray(row.actions) && row.actions.length > 0) {
+                row.mainActor = button;
+                const wrap = new St.BoxLayout({
+                    vertical: false,
+                    style_class: "ai-search-row-wrap",
+                    x_expand: true,
+                });
+                wrap.x_fill = true;
+                wrap.add(button, { x_expand: true, x_fill: true });
+                for (let action of row.actions) {
+                    const actionInner = new St.BoxLayout({
+                        vertical: false,
+                        style_class: "ai-search-row-action-inner",
+                    });
+                    actionInner.add_actor(new St.Icon({
+                        icon_name: action.icon || "edit-copy-symbolic",
+                        icon_type: St.IconType.SYMBOLIC,
+                        icon_size: 13,
+                    }));
+                    actionInner.add_actor(new St.Label({
+                        text: action.label || "",
+                        style_class: "ai-search-row-action-label",
+                    }));
+                    const actionButton = new St.Button({
+                        style_class: "ai-search-row-action",
+                        can_focus: false,
+                        reactive: true,
+                        track_hover: true,
+                        child: actionInner,
+                    });
+                    const fn = action.activate;
+                    actionButton.connect("clicked", () => {
+                        if (typeof fn === "function") fn();
+                    });
+                    wrap.add(actionButton, { y_fill: false, y_align: St.Align.MIDDLE });
+                }
+                return wrap;
+            }
             return button;
         }
         const holder = new St.BoxLayout({ vertical: false, style_class: "ai-search-row ai-search-row-disabled", x_expand: true });
@@ -1059,11 +1142,12 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
     _highlightSelection() {
         for (let i = 0; i < this._rows.length; i++) {
             const row = this._rows[i];
-            if (!row.actor || !row.actor.add_style_class_name) continue;
+            const target = row.mainActor || row.actor;
+            if (!target || !target.add_style_class_name) continue;
             if (i === this._selectedIndex && row.selectable !== false) {
-                row.actor.add_style_class_name("ai-search-row-selected");
+                target.add_style_class_name("ai-search-row-selected");
             } else {
-                row.actor.remove_style_class_name("ai-search-row-selected");
+                target.remove_style_class_name("ai-search-row-selected");
             }
         }
     }
@@ -1216,13 +1300,36 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         };
     }
 
+    _makeFileActions(f) {
+        const actions = [
+            {
+                icon: "edit-copy-symbolic",
+                label: "Copy path",
+                activate: () => this._copyToClipboard(f.path),
+            },
+        ];
+        if (f.dir && f.dir !== f.path) {
+            actions.push({
+                icon: "folder-symbolic",
+                label: f.is_dir ? "Parent" : "Folder",
+                activate: () => {
+                    this._openPath(f.dir);
+                    this._afterExternalAction();
+                },
+            });
+        }
+        return actions;
+    }
+
     _makeFileRow(f) {
+        const system = f.scope === "system";
         return {
             id: (f.is_dir ? "dir:" : "file:") + f.path,
             icon: f.is_dir ? "folder-symbolic" : "text-x-generic-symbolic",
             title: f.name || f.path,
-            subtitle: _shortenHome(f.dir),
-            badge: f.is_dir ? "Folder" : "File",
+            subtitle: _formatFileSubtitle(f),
+            badge: system ? (f.is_dir ? "System folder" : "System") : (f.is_dir ? "Folder" : "File"),
+            actions: this._makeFileActions(f),
             activate: () => {
                 this._openPath(f.path);
                 this._afterExternalAction();
@@ -1237,11 +1344,16 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             title: c.name,
             subtitle: _shortenHome(c.dir) + ":" + c.line_no + " · " + (c.line || ""),
             badge: "In file",
+            actions: this._makeFileActions(c),
             activate: () => {
                 this._openPath(c.path);
                 this._afterExternalAction();
             },
         };
+    }
+
+    _settingsSystemSearch() {
+        return this.search_system !== false;
     }
 
     _startFreshLocal(parsed, includeApps) {
@@ -1279,8 +1391,10 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             query: parsed.q,
             mode: parsed.mode,
             roots: this._settingsRoots(),
+            system: this._settingsSystemSearch(),
             excludes: this._settingsExcludes(),
-            content: !!this.search_content,
+            content: !!this.search_content && parsed.mode !== "folders",
+            folders_only: parsed.mode === "folders",
             max_results: Number(this.max_results) || 10,
             calc: parsed.mode === "all",
         };
@@ -1336,17 +1450,18 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             this._local.content === null &&
             !this._local.done;
 
-        // Calculator
+        // Calculator / conversions / date math
         if (parsed.mode === "all" && this._local.calc) {
             const result = this._local.calc;
+            const hasEquals = String(result).indexOf("=") >= 0;
             rows.push({
                 id: "calc:" + result,
                 icon: "accessories-calculator-symbolic",
-                title: "= " + result,
+                title: hasEquals ? String(result) : "= " + result,
                 subtitle: "Press Enter to copy · " + this._localQuery,
                 badge: "Calc",
                 activate: () => {
-                    this._copyToClipboard(result);
+                    this._copyToClipboard(String(result));
                     this._afterExternalAction();
                 },
             });
@@ -1427,13 +1542,20 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         }
 
         // Action rows in plain mode appear as soon as a selectable local row
-        // exists (or the file-name search has returned).
+        // exists (or the file-name search has returned). For question-like
+        // text, put Ask Ollama first so Enter asks without needing a "?" prefix
+        // while keeping local matches available below it.
         if (parsed.mode === "all") {
-            const showActions = this._local.files !== null ||
+            const questionFirst = !this._local.calc && _looksLikeQuestion(this._localQuery);
+            const showActions = questionFirst || this._local.files !== null ||
                 rows.some(r => r.selectable !== false && r.id.indexOf("loading:") !== 0);
             if (showActions) {
-                rows.push(this._makeAskRow(this._localQuery));
-                rows.push(this._makeBrowserRow(this._localQuery));
+                const actionRows = [
+                    this._makeAskRow(this._localQuery),
+                    this._makeBrowserRow(this._localQuery),
+                ];
+                if (questionFirst) rows.unshift(...actionRows);
+                else rows.push(...actionRows);
             }
         }
 
@@ -2024,6 +2146,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             weather_location: this.weather_location || "",
             ollama_url: this.ollama_url,
             roots: this._settingsRoots(),
+            system: this._settingsSystemSearch(),
             excludes: this._settingsExcludes(),
             max_results: Number(this.max_results) || 10,
             content: !!this.search_content,

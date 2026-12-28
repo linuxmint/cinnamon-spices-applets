@@ -23,6 +23,7 @@ import sys
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from zoneinfo import ZoneInfo
 
 DEFAULT_OLLAMA = "http://127.0.0.1:11434"
 DEFAULT_EXCLUDES = [
@@ -30,15 +31,31 @@ DEFAULT_EXCLUDES = [
     ".var", "venv", ".venv", "__pycache__", ".Trash-1000", "$RECYCLE.BIN",
     ".dtrash", "System Volume Information",
 ]
+SYSTEM_ASSET_ROOTS = [
+    "/usr/share/backgrounds/linuxmint",
+    "/usr/share/backgrounds/linuxmint-wallpapers",
+    "/usr/share/backgrounds",
+    "/usr/share/themes",
+    "/usr/share/icons",
+]
+SYSTEM_EXCLUDE_PREFIXES = [
+    "/proc", "/sys", "/dev", "/run", "/tmp", "/boot", "/lost+found",
+    "/var/cache", "/var/lib/docker", "/var/lib/containers", "/var/lib/snapd",
+    "/snap", "/timeshift", "/var/lib/timeshift",
+]
+SYSTEM_EXCLUDE_SUBSTRINGS = (
+    "/timeshift/snapshots/", "/.cache/", "/lost+found/",
+)
 DEFAULT_SYSTEM_PROMPT = (
     "You are a concise desktop assistant in the user's Cinnamon panel. Answer in the user's "
     "language. Use the provided read-only tools only when needed for local apps, files, "
-    "current time, weather, calendar, holidays, or moon phase. For Linux Mint, Cinnamon, or "
-    "Windows-switcher help, use included built-in help or search_mint_help when available. "
-    "When an answer involves an app, file, or folder, use suggest_open when available to "
-    "offer a clickable Open button; suggest_open never opens anything itself. Never invent "
-    "tools, output tool calls as plain text, or claim you opened or searched something unless "
-    "a tool did. If no tool is needed, answer directly. Be brief unless detail is needed."
+    "current time, weather, calendar, holidays, moon phase, or local system status. For "
+    "Linux Mint, Cinnamon, or Windows-switcher help, use included built-in help or "
+    "search_mint_help when available. When an answer involves an app, file, or folder, use "
+    "suggest_open when available to offer a clickable Open button; suggest_open never opens "
+    "anything itself. Never invent tools, output tool calls as plain text, or claim you "
+    "opened or searched something unless a tool did. If no tool is needed, answer directly. "
+    "Be brief unless detail is needed."
 )
 WEB_SUMMARY_SYSTEM = (
     "You are a helpful assistant. Answer the user's question using ONLY the web search "
@@ -123,6 +140,38 @@ def is_under_roots(path, roots):
         if path.startswith(prefix):
             return True
     return False
+
+
+def is_system_excluded(path):
+    path = os.path.abspath(path or "")
+    for prefix in SYSTEM_EXCLUDE_PREFIXES:
+        if path == prefix or path.startswith(prefix + os.sep):
+            return True
+    for needle in SYSTEM_EXCLUDE_SUBSTRINGS:
+        if needle in path + os.sep:
+            return True
+    return False
+
+
+def name_search_roots(payload):
+    """Return (user_roots, name_roots, system_search_enabled)."""
+    user_roots = parse_roots(payload)
+    roots = list(user_roots)
+    enabled = bool(payload.get("system", True))
+    if enabled:
+        # Prefer the system locate index when it covers "/". It is fast and
+        # already omits virtual filesystems and /tmp. If locate is missing or
+        # has no root coverage, still make Mint asset folders searchable with a
+        # bounded find rather than scanning the whole filesystem recursively.
+        if root_in_locate_db("/"):
+            if "/" not in roots:
+                roots.append("/")
+        # Always include Mint asset roots as explicit roots too, so they still
+        # work when a custom/small locate database does not cover them.
+        for asset in SYSTEM_ASSET_ROOTS:
+            if os.path.isdir(asset) and asset not in roots and not is_under_roots(asset, user_roots):
+                roots.append(asset)
+    return user_roots, roots, enabled and "/" in roots
 
 
 def is_excluded(path, roots, excludes):
@@ -236,6 +285,260 @@ def safe_calc(expr):
     if isinstance(value, int):
         return str(value)
     return format(value, ".10g")
+
+
+_LENGTH_UNITS = {
+    "mm": ("length", 0.001), "millimeter": ("length", 0.001), "millimeters": ("length", 0.001),
+    "cm": ("length", 0.01), "centimeter": ("length", 0.01), "centimeters": ("length", 0.01),
+    "m": ("length", 1.0), "meter": ("length", 1.0), "meters": ("length", 1.0),
+    "km": ("length", 1000.0), "kilometer": ("length", 1000.0), "kilometers": ("length", 1000.0),
+    "in": ("length", 0.0254), "inch": ("length", 0.0254), "inches": ("length", 0.0254),
+    "ft": ("length", 0.3048), "foot": ("length", 0.3048), "feet": ("length", 0.3048),
+    "yd": ("length", 0.9144), "yard": ("length", 0.9144), "yards": ("length", 0.9144),
+    "mi": ("length", 1609.344), "mile": ("length", 1609.344), "miles": ("length", 1609.344),
+    "nmi": ("length", 1852.0), "nautical mile": ("length", 1852.0),
+    "mg": ("mass", 0.000001), "milligram": ("mass", 0.000001), "milligrams": ("mass", 0.000001),
+    "g": ("mass", 0.001), "gram": ("mass", 0.001), "grams": ("mass", 0.001),
+    "kg": ("mass", 1.0), "kilogram": ("mass", 1.0), "kilograms": ("mass", 1.0),
+    "oz": ("mass", 0.028349523125), "ounce": ("mass", 0.028349523125), "ounces": ("mass", 0.028349523125),
+    "lb": ("mass", 0.45359237), "lbs": ("mass", 0.45359237), "pound": ("mass", 0.45359237), "pounds": ("mass", 0.45359237),
+    "stone": ("mass", 6.35029318), "st": ("mass", 6.35029318),
+    "ml": ("volume", 0.001), "milliliter": ("volume", 0.001), "milliliters": ("volume", 0.001),
+    "l": ("volume", 1.0), "liter": ("volume", 1.0), "liters": ("volume", 1.0),
+    "litre": ("volume", 1.0), "litres": ("volume", 1.0),
+    "tsp": ("volume", 0.00492892159375), "teaspoon": ("volume", 0.00492892159375), "teaspoons": ("volume", 0.00492892159375),
+    "tbsp": ("volume", 0.01478676478125), "tablespoon": ("volume", 0.01478676478125), "tablespoons": ("volume", 0.01478676478125),
+    "fl oz": ("volume", 0.0295735295625), "floz": ("volume", 0.0295735295625), "fluid ounce": ("volume", 0.0295735295625),
+    "cup": ("volume", 0.2365882365), "cups": ("volume", 0.2365882365),
+    "pint": ("volume", 0.473176473), "pints": ("volume", 0.473176473),
+    "quart": ("volume", 0.946352946), "quarts": ("volume", 0.946352946),
+    "gallon": ("volume", 3.785411784), "gallons": ("volume", 3.785411784),
+    "gal": ("volume", 3.785411784),
+    "m/s": ("speed", 1.0), "km/h": ("speed", 0.2777777778), "kph": ("speed", 0.2777777778),
+    "mph": ("speed", 0.44704), "knot": ("speed", 0.5144444444), "knots": ("speed", 0.5144444444), "kn": ("speed", 0.5144444444),
+    "b": ("data", 1.0), "byte": ("data", 1.0), "bytes": ("data", 1.0),
+    "kb": ("data", 1000.0), "mb": ("data", 1000000.0), "gb": ("data", 1000000000.0), "tb": ("data", 1000000000000.0),
+    "kib": ("data", 1024.0), "mib": ("data", 1048576.0), "gib": ("data", 1073741824.0), "tib": ("data", 1099511627776.0),
+    "sec": ("duration", 1.0), "second": ("duration", 1.0), "seconds": ("duration", 1.0),
+    "min": ("duration", 60.0), "minute": ("duration", 60.0), "minutes": ("duration", 60.0),
+    "hour": ("duration", 3600.0), "hours": ("duration", 3600.0), "hr": ("duration", 3600.0), "hrs": ("duration", 3600.0),
+    "day": ("duration", 86400.0), "days": ("duration", 86400.0),
+    "week": ("duration", 604800.0), "weeks": ("duration", 604800.0),
+}
+_TEMP_UNITS = {
+    "c": "c", "celsius": "c", "centigrade": "c", "°c": "c",
+    "f": "f", "fahrenheit": "f", "°f": "f",
+    "k": "k", "kelvin": "k",
+}
+_TZ_FIXED_OFFSETS = {
+    "utc": 0, "gmt": 0, "z": 0,
+    "est": -5, "edt": -4, "cst": -6, "cdt": -5,
+    "mst": -7, "mdt": -6, "pst": -8, "pdt": -7,
+    "akst": -9, "akdt": -8, "hst": -10,
+    "cet": 1, "cest": 2, "eet": 2, "eest": 3,
+    "ist": 5.5, "jst": 9, "aest": 10, "aedt": 11,
+}
+
+
+def _format_number(value):
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            return None
+        if abs(value - round(value)) < 1e-9 and abs(value) < 1e15:
+            value = int(round(value))
+    if isinstance(value, int):
+        return str(value)
+    return format(value, ".10g")
+
+
+def _normalize_unit(unit):
+    u = (unit or "").strip().lower().replace("°", "").replace("º", "")
+    u = re.sub(r"\s+", " ", u)
+    if u in ("°c", "degc"):
+        u = "c"
+    if u in ("°f", "degf"):
+        u = "f"
+    return u
+
+
+def _temp_to_c(value, unit):
+    if unit == "c":
+        return value
+    if unit == "f":
+        return (value - 32.0) * 5.0 / 9.0
+    return value - 273.15
+
+
+def _temp_from_c(value, unit):
+    if unit == "c":
+        return value
+    if unit == "f":
+        return value * 9.0 / 5.0 + 32.0
+    return value + 273.15
+
+
+def _parse_simple_date_token(text, today):
+    t = text.strip().lower().strip(",.")
+    if not t:
+        return None
+    if t in ("today", "now"):
+        return today
+    if t == "tomorrow":
+        return today + datetime.timedelta(days=1)
+    if t == "yesterday":
+        return today - datetime.timedelta(days=1)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):
+        try:
+            return datetime.date.fromisoformat(t)
+        except ValueError:
+            return None
+    m = re.fullmatch(r"([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?", t)
+    if m:
+        month_name, day_s, year_s = m.groups()
+        for fmt in ("%B %d %Y", "%b %d %Y"):
+            try:
+                probe = datetime.datetime.strptime(
+                    "%s %s %s" % (month_name, day_s, year_s or str(today.year)),
+                    fmt,
+                )
+                day = probe.date()
+                if not year_s and day < today - datetime.timedelta(days=180):
+                    day = day.replace(year=day.year + 1)
+                return day
+            except ValueError:
+                pass
+    digits = re.fullmatch(r"(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?", t)
+    if digits:
+        month, day, year = digits.groups()
+        if year:
+            if len(year) == 2:
+                year = "20" + year
+            try:
+                return datetime.date(int(year), int(month), int(day))
+            except ValueError:
+                return None
+        try:
+            result = datetime.date(today.year, int(month), int(day))
+            if result < today - datetime.timedelta(days=180):
+                result = result.replace(year=result.year + 1)
+            return result
+        except ValueError:
+            return None
+    return None
+
+
+def _parse_tz(name):
+    n = (name or "").strip().lower()
+    if n in _TZ_FIXED_OFFSETS:
+        return datetime.timezone(datetime.timedelta(hours=_TZ_FIXED_OFFSETS[n]), n.upper())
+    try:
+        from zoneinfo import ZoneInfoNotFoundError
+        return ZoneInfo(name.strip())
+    except Exception:
+        return None
+
+
+def safe_conversion(expr):
+    original = (expr or "").strip()
+    if not original or len(original) > 140:
+        return None
+    # "25% of 84"
+    m = re.fullmatch(r"([-+]?\d+(?:\.\d+)?)\s*%\s*of\s*([-+]?\d+(?:\.\d+)?)", original, re.I)
+    if m:
+        pct, value = float(m.group(1)), float(m.group(2))
+        return "%s%% of %s = %s" % (_format_number(pct), _format_number(value), _format_number(pct * value / 100.0))
+    # Base conversions such as "0xff in decimal".
+    m = re.fullmatch(r"0x([0-9a-f]+)\s+(?:in|to)\s+(?:decimal|base\s*10)", original, re.I)
+    if m:
+        return "0x%s = %d" % (m.group(1), int(m.group(1), 16))
+    m = re.fullmatch(r"0b([01]+)\s+(?:in|to)\s+(?:decimal|base\s*10)", original, re.I)
+    if m:
+        return "0b%s = %d" % (m.group(1), int(m.group(1), 2))
+
+    # Timezone conversion: "3pm EST in PST" / "15:30 UTC to America/New_York".
+    m = re.fullmatch(
+        r"(?:convert\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s+([A-Za-z0-9_+\-/]+)\s+(?:in|to)\s+([A-Za-z0-9_+\-/]+)",
+        original,
+        re.I,
+    )
+    if m and (m.group(2) or m.group(3)):
+        hour = int(m.group(1))
+        minute = int(m.group(2) or 0)
+        meridiem = (m.group(3) or "").lower()
+        if meridiem:
+            if hour < 1 or hour > 12:
+                return None
+            hour = hour % 12 + (12 if meridiem == "pm" else 0)
+        if hour > 23 or minute > 59:
+            return None
+        src = _parse_tz(m.group(4))
+        dst = _parse_tz(m.group(5))
+        if src and dst:
+            now = datetime.datetime.now().astimezone()
+            dt = datetime.datetime(now.year, now.month, now.day, hour, minute, tzinfo=src)
+            converted = dt.astimezone(dst)
+            return "%s %s = %s %s" % (
+                dt.strftime("%-I:%M %p").strip(),
+                m.group(4).strip().upper() if m.group(4).strip().lower() in _TZ_FIXED_OFFSETS else m.group(4).strip(),
+                converted.strftime("%-I:%M %p").strip(),
+                m.group(5).strip().upper() if m.group(5).strip().lower() in _TZ_FIXED_OFFSETS else m.group(5).strip(),
+            )
+
+    m = re.fullmatch(
+        r"(?:convert\s+)?([-+]?\d+(?:\.\d+)?)\s*([a-zA-Z°/]+)\s+(?:in|to|=)\s+([a-zA-Z°/]+)",
+        original,
+        re.I,
+    )
+    if not m:
+        return None
+    value = float(m.group(1))
+    src_raw, dst_raw = m.group(2), m.group(3)
+    src = _normalize_unit(src_raw)
+    dst = _normalize_unit(dst_raw)
+    if src in _TEMP_UNITS and dst in _TEMP_UNITS:
+        converted = _temp_from_c(_temp_to_c(value, _TEMP_UNITS[src]), _TEMP_UNITS[dst])
+        label_src = ("°" + src.upper()) if _TEMP_UNITS[src] in ("c", "f") else "K"
+        label_dst = ("°" + dst.upper()) if _TEMP_UNITS[dst] in ("c", "f") else "K"
+        return "%s %s = %s %s" % (
+            _format_number(value), label_src, _format_number(converted), label_dst,
+        )
+    if src in _LENGTH_UNITS and dst in _LENGTH_UNITS:
+        cat_s, factor_s = _LENGTH_UNITS[src]
+        cat_d, factor_d = _LENGTH_UNITS[dst]
+        if cat_s == cat_d:
+            converted = value * factor_s / factor_d
+            out_src = src_raw.strip()
+            out_dst = dst_raw.strip()
+            return "%s %s = %s %s" % (
+                _format_number(value), out_src, _format_number(converted), out_dst,
+            )
+    return None
+
+
+def safe_date_math(expr):
+    original = (expr or "").strip().lower()
+    if not original or len(original) > 160:
+        return None
+    today = datetime.date.today()
+    m = re.fullmatch(
+        r"(?:how many\s+)?days?\s+between\s+(.+?)\s+(?:and|to)\s+(.+)",
+        original,
+    )
+    if not m or not re.search(r"\d", original):
+        return None
+    start = _parse_simple_date_token(m.group(1), today)
+    end = _parse_simple_date_token(m.group(2), today)
+    if start and end:
+        days = (end - start).days
+        return "%s to %s = %d day%s" % (
+            start.strftime("%b %d, %Y"), end.strftime("%b %d, %Y"),
+            abs(days), "" if abs(days) == 1 else "s",
+        )
+    return None
+
+
+def safe_local_result(expr):
+    return safe_date_math(expr) or safe_conversion(expr) or safe_calc(expr)
 
 
 # ---------------------------------------------------------------------------
@@ -466,11 +769,15 @@ def extra_file_candidates(query, roots, excludes, timeout=2.5):
     return paths
 
 
-def rank_file_results(candidates, query, roots, excludes, max_results=10):
+def rank_file_results(
+    candidates, query, roots, excludes, max_results=10,
+    preferred_roots=None, folders_only=False, system_search=False,
+):
     tokens = query_tokens(query)
     if not tokens:
         return []
     q = " ".join(tokens)
+    preferred_roots = preferred_roots or []
     scored = []
     seen = set()
     for path in candidates:
@@ -481,10 +788,21 @@ def rank_file_results(candidates, query, roots, excludes, max_results=10):
             continue
         if is_excluded(path, roots, excludes):
             continue
+        if system_search and is_system_excluded(path):
+            continue
         low = path.lower()
         base = os.path.basename(path).lower()
         if not all(t in low for t in tokens):
             continue
+        try:
+            st = os.stat(path)
+            is_dir = os.path.isdir(path)
+        except OSError:
+            continue
+        if folders_only and not is_dir:
+            continue
+        size = None if is_dir else st.st_size
+        mtime = st.st_mtime
         score = 0
         if base == q:
             score += 2000
@@ -499,43 +817,52 @@ def rank_file_results(candidates, query, roots, excludes, max_results=10):
                 score += 120
             if t in low:
                 score += 40
+        if is_dir:
+            score += 450
+        if preferred_roots and is_under_roots(path, preferred_roots):
+            score += 450
+        elif is_under_roots(path, SYSTEM_ASSET_ROOTS):
+            score += 360
+        elif system_search:
+            score -= 120
         if base.startswith("."):
             score -= 80
         score -= min(low.count(os.sep), 20) * 4
         score -= min(len(base), 80) * 0.3
-        scored.append((score, path))
+        scored.append((score, path, is_dir, size, mtime))
     scored.sort(key=lambda item: (-item[0], len(item[1]), item[1]))
     results = []
-    checked = 0
-    for _, path in scored:
+    for _, path, is_dir, size, mtime in scored:
         if len(results) >= max_results:
             break
-        checked += 1
-        if checked > max_results * 12:
-            break
-        if not os.path.lexists(path):
-            continue
-        try:
-            is_dir = os.path.isdir(path)
-        except OSError:
-            is_dir = False
+        local_scope = bool(preferred_roots and is_under_roots(path, preferred_roots))
         results.append({
             "path": path,
             "name": os.path.basename(path) or path,
             "dir": os.path.dirname(path),
             "is_dir": bool(is_dir),
+            "size": size,
+            "mtime": mtime,
+            "scope": "local" if local_scope else "system",
         })
     return results
 
 
-def search_files_names(query, roots, excludes, max_results=10, extra_candidates=None):
+def search_files_names(
+    query, roots, excludes, max_results=10, extra_candidates=None,
+    preferred_roots=None, folders_only=False, system_search=False,
+):
     tokens = query_tokens(query)
     if not tokens:
         return []
     candidates = plocate_candidates(query)
     if extra_candidates:
         candidates.extend(extra_candidates)
-    return rank_file_results(candidates, query, roots, excludes, max_results)
+    return rank_file_results(
+        candidates, query, roots, excludes, max_results,
+        preferred_roots=preferred_roots, folders_only=folders_only,
+        system_search=system_search,
+    )
 
 
 def search_file_contents(query, roots, excludes, max_results=5, timeout=2.5):
@@ -616,23 +943,33 @@ def handle_local(payload):
     mode = payload.get("mode") or "all"
     max_results = int(payload.get("max_results") or 10)
     max_results = max(1, min(max_results, 50))
-    roots = parse_roots(payload)
+    user_roots, name_roots, system_search = name_search_roots(payload)
     excludes = parse_excludes(payload)
+    folders_only = mode == "folders"
     if not query:
         emit({"type": "done"})
         return
     if payload.get("calc", True) and mode == "all":
-        result = safe_calc(query)
+        result = safe_local_result(query)
         if result is not None:
             emit({"type": "calc", "query": query, "result": result})
-    if mode in ("all", "files"):
+    if mode in ("all", "files", "folders"):
         # Indexed roots answer instantly from plocate. External drives that are
         # not in the locate database are probed with a bounded find in parallel
         # with the content grep, and a second files event updates the list.
-        files = search_files_names(query, roots, excludes, max_results)
+        files = search_files_names(
+            query, name_roots, excludes, max_results,
+            preferred_roots=user_roots, folders_only=folders_only,
+            system_search=system_search,
+        )
         emit({"type": "files", "results": files})
-        missing_roots = unindexed_roots(roots)
-        want_content = bool(payload.get("content", True)) and len(query.strip()) >= 2
+        missing_roots = unindexed_roots(name_roots)
+        want_content = (
+            not folders_only
+            and mode != "folders"
+            and bool(payload.get("content", True))
+            and len(query.strip()) >= 2
+        )
         if missing_roots or want_content:
             with ThreadPoolExecutor(max_workers=2) as pool:
                 find_future = None
@@ -642,14 +979,17 @@ def handle_local(payload):
                         extra_file_candidates, query, missing_roots, excludes, 2.5
                     )
                 if want_content:
+                    # File contents stay limited to the user's configured roots.
                     content_future = pool.submit(
-                        search_file_contents, query, roots, excludes, 5, 2.5
+                        search_file_contents, query, user_roots, excludes, 5, 2.5
                     )
                 if find_future is not None:
                     extra = find_future.result()
                     if extra:
                         merged = search_files_names(
-                            query, roots, excludes, max_results, extra_candidates=extra
+                            query, name_roots, excludes, max_results,
+                            extra_candidates=extra, preferred_roots=user_roots,
+                            folders_only=folders_only, system_search=system_search,
                         )
                         if [f["path"] for f in merged] != [f["path"] for f in files]:
                             emit({"type": "files", "results": merged})
@@ -1307,12 +1647,18 @@ def suggest_open_target(args, payload, apps_cache, roots, excludes, suggestions)
             expanded = os.path.join(home_dir(), expanded)
         path = os.path.realpath(os.path.abspath(expanded))
         real_roots = [os.path.realpath(r) for r in roots]
-        if not is_under_roots(path, real_roots):
+        is_dir = os.path.exists(path) and os.path.isdir(path)
+        system_dir_allowed = (
+            is_dir
+            and bool(payload.get("system", True))
+            and not is_system_excluded(path)
+        )
+        if not is_under_roots(path, real_roots) and not system_dir_allowed:
             return (
                 "Cannot offer to open %s: that path is outside the configured search folders."
                 % shorten_home(path)
             )
-        if is_excluded(path, real_roots, excludes):
+        if is_excluded(path, real_roots, excludes) or (system_dir_allowed and is_system_excluded(path)):
             return "Cannot offer to open %s: that folder is excluded." % shorten_home(path)
         if not os.path.exists(path):
             return "Cannot offer to open %s: that file or folder does not exist." % shorten_home(path)
@@ -1362,6 +1708,334 @@ def suggest_open_target(args, payload, apps_cache, roots, excludes, suggestions)
         "If the user asked how to use this app, also use search_mint_help for accurate steps."
         % what
     )
+
+def _read_small_file(path, max_bytes=65536):
+    try:
+        with open(path, "rb") as fh:
+            return fh.read(max_bytes).decode("utf-8", "replace")
+    except OSError:
+        return ""
+
+
+def _format_bytes(num):
+    try:
+        value = float(num)
+    except Exception:
+        return "unknown"
+    for unit in ("B", "KiB", "MiB", "GiB", "TiB"):
+        if abs(value) < 1024.0 or unit == "TiB":
+            if unit == "B":
+                return "%d B" % int(value)
+            return "%.1f %s" % (value, unit)
+        value /= 1024.0
+    return "unknown"
+
+
+def _system_uptime():
+    text = _read_small_file("/proc/uptime")
+    try:
+        seconds = int(float(text.split()[0]))
+    except Exception:
+        return ""
+    days, rem = divmod(seconds, 86400)
+    hours, rem = divmod(rem, 3600)
+    minutes = rem // 60
+    parts = []
+    if days:
+        parts.append("%d day%s" % (days, "" if days == 1 else "s"))
+    if hours:
+        parts.append("%d hour%s" % (hours, "" if hours == 1 else "s"))
+    parts.append("%d minute%s" % (minutes, "" if minutes == 1 else "s"))
+    return " ".join(parts)
+
+
+def _system_memory_report():
+    info = {}
+    for line in _read_small_file("/proc/meminfo").splitlines():
+        if ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        parts = value.strip().split()
+        try:
+            info[key] = int(parts[0]) * 1024
+        except Exception:
+            continue
+    lines = []
+    if "MemTotal" in info:
+        total = info["MemTotal"]
+        available = info.get("MemAvailable", info.get("MemFree", 0))
+        used = max(0, total - available)
+        pct = (used / total * 100.0) if total else 0.0
+        lines.append("RAM: %s total, %s available, %s used (%.0f%%)." % (
+            _format_bytes(total), _format_bytes(available), _format_bytes(used), pct,
+        ))
+    if info.get("SwapTotal"):
+        total = info["SwapTotal"]
+        free = info.get("SwapFree", 0)
+        lines.append("Swap: %s total, %s used." % (_format_bytes(total), _format_bytes(max(0, total - free))))
+    return lines
+
+
+def _system_disk_report(payload=None):
+    roots = []
+    if payload:
+        try:
+            roots.extend(parse_roots(payload))
+        except Exception:
+            pass
+    roots.extend([home_dir(), "/"])
+    seen_dev = set()
+    lines = []
+    for path in roots:
+        if not path or not os.path.isdir(path):
+            continue
+        try:
+            st = os.stat(path)
+            dev = (st.st_dev, st.st_fstype if hasattr(st, "st_fstype") else "")
+        except Exception:
+            dev = None
+        # Deduplicate paths on the same device by checking mount point is hard
+        # without psutil; show unique paths, but skip duplicate labels.
+        if path in seen_dev:
+            continue
+        seen_dev.add(path)
+        try:
+            usage = shutil.disk_usage(path)
+            pct = usage.used / usage.total * 100.0 if usage.total else 0
+            lines.append("%s: %s free of %s (%.0f%% used)." % (
+                shorten_home(path), _format_bytes(usage.free), _format_bytes(usage.total), pct,
+            ))
+        except OSError:
+            continue
+    # Keep output focused if many configured roots are mounted.
+    return lines[:8]
+
+
+def _read_temperature_c():
+    temps = []
+    for pattern in ("/sys/class/thermal/thermal_zone*/temp", "/sys/class/hwmon/hwmon*/temp*_input"):
+        import glob
+        for path in sorted(glob.glob(pattern)):
+            raw = _read_small_file(path, 128).strip()
+            try:
+                val = float(raw)
+            except Exception:
+                continue
+            if val > 200:
+                val /= 1000.0
+            if -40 <= val <= 150:
+                label = os.path.basename(os.path.dirname(path)) or "sensor"
+                if "hwmon" in path:
+                    label_path = path[:-len("_input")] + "_label"
+                    lbl = _read_small_file(label_path, 128).strip()
+                    if lbl:
+                        label = lbl
+                temps.append("%s %.0f°C" % (label, val))
+    return temps[:6]
+
+
+def _system_cpu_report():
+    lines = []
+    try:
+        count = os.cpu_count()
+        load = os.getloadavg()
+        lines.append("CPU: %s logical core%s; load average: %.2f, %.2f, %.2f." % (
+            count or "unknown", "" if count == 1 else "s", load[0], load[1], load[2],
+        ))
+    except Exception:
+        pass
+    temps = _read_temperature_c()
+    if temps:
+        lines.append("Temperatures: " + "; ".join(temps) + ".")
+    ps = shutil.which("ps")
+    if ps:
+        try:
+            res = subprocess.run(
+                [ps, "-eo", "comm,%cpu,%mem", "--sort=-%cpu"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                text=True, encoding="utf-8", errors="replace", timeout=2.0,
+            )
+            top = []
+            for line in res.stdout.splitlines()[1:7]:
+                parts = line.split()
+                if len(parts) >= 3:
+                    top.append("%s (%s%% CPU, %s%% RAM)" % (parts[0], parts[1], parts[2]))
+            if top:
+                lines.append("Top CPU processes: " + "; ".join(top) + ".")
+        except Exception:
+            pass
+    return lines
+
+
+def _system_battery_report():
+    import glob
+    lines = []
+    for bat in sorted(glob.glob("/sys/class/power_supply/BAT*")):
+        status = _read_small_file(os.path.join(bat, "status"), 64).strip() or "unknown"
+        capacity = _read_small_file(os.path.join(bat, "capacity"), 64).strip()
+        parts = ["%s: %s%% (%s)" % (os.path.basename(bat), capacity or "?", status)]
+        power = _read_small_file(os.path.join(bat, "power_now"), 64).strip()
+        if not power:
+            power = _read_small_file(os.path.join(bat, "current_now"), 64).strip()
+            voltage = _read_small_file(os.path.join(bat, "voltage_now"), 64).strip()
+            if power and voltage:
+                try:
+                    power = str(int(power) * int(voltage) / 1000000)
+                except Exception:
+                    power = ""
+        if power and capacity:
+            try:
+                p = float(power) / 1e6
+                c = float(capacity) / 100.0
+                energy = _read_small_file(os.path.join(bat, "energy_full"), 64).strip()
+                if energy and p > 0:
+                    hours = (float(energy) / 1e6) * c / p
+                    parts.append("about %.1f h remaining" % hours)
+            except Exception:
+                pass
+        lines.append(", ".join(parts) + ".")
+    if not lines:
+        return ["Battery: no battery detected (or battery information is unavailable)."]
+    return lines
+
+
+def _system_network_report():
+    lines = []
+    ip_bin = shutil.which("ip")
+    if ip_bin:
+        try:
+            res = subprocess.run(
+                [ip_bin, "-o", "-4", "addr", "show", "scope", "global"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                text=True, encoding="utf-8", errors="replace", timeout=2.0,
+            )
+            addrs = []
+            for line in res.stdout.splitlines():
+                parts = line.split()
+                if len(parts) >= 4:
+                    iface = parts[1].split("@")[0]
+                    if "inet" in parts:
+                        idx = parts.index("inet")
+                        if idx + 1 < len(parts):
+                            addrs.append("%s: %s" % (iface, parts[idx + 1]))
+            if addrs:
+                lines.append("Network addresses: " + "; ".join(addrs) + ".")
+        except Exception:
+            pass
+        try:
+            res = subprocess.run(
+                [ip_bin, "route", "show", "default"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                text=True, encoding="utf-8", errors="replace", timeout=2.0,
+            )
+            for line in res.stdout.splitlines():
+                parts = line.split()
+                if "via" in parts:
+                    idx = parts.index("via")
+                    dev = ""
+                    if "dev" in parts:
+                        di = parts.index("dev")
+                        if di + 1 < len(parts):
+                            dev = parts[di + 1]
+                    gateway = parts[idx + 1] if idx + 1 < len(parts) else ""
+                    lines.append("Default gateway: %s%s." % (gateway, (" via " + dev) if dev else ""))
+                    break
+        except Exception:
+            pass
+    if not lines:
+        return ["Network: could not read network addresses."]
+    return lines
+
+
+def _system_updates_report():
+    for path in (
+        "/var/lib/update-notifier/updates-available",
+        "/var/lib/update-notifier/updates-available-apt",
+    ):
+        text = _read_small_file(path, 4096).strip()
+        if not text:
+            continue
+        lines = [clean_text(line) for line in text.splitlines() if clean_text(line)]
+        count_line = ""
+        for line in lines:
+            if re.search(r"\bupdates?\b.*\b(?:can be applied|available)\b|\b\d+\s+updates?\b", line, re.I):
+                count_line = line
+                break
+        if count_line:
+            return ["Updates: " + count_line[:240]]
+        if lines:
+            return ["Updates: " + lines[0][:240]]
+    return ["Updates: could not read a pending-update count. Open Update Manager to check."]
+
+
+def _system_os_report():
+    lines = []
+    os_release = {}
+    for line in _read_small_file("/etc/os-release").splitlines():
+        if "=" in line:
+            k, v = line.split("=", 1)
+            os_release[k.strip()] = v.strip().strip('"')
+    pretty = os_release.get("PRETTY_NAME")
+    if pretty:
+        lines.append("OS: " + pretty)
+    try:
+        uname = os.uname()
+        lines.append("Kernel: %s (%s)." % (uname.release, uname.machine))
+    except Exception:
+        pass
+    uptime = _system_uptime()
+    if uptime:
+        lines.append("Uptime: " + uptime + ".")
+    desktop = os.environ.get("XDG_CURRENT_DESKTOP") or ""
+    session = os.environ.get("XDG_SESSION_TYPE") or ""
+    if desktop or session:
+        lines.append("Session: %s%s." % (
+            desktop or "desktop", (" / " + session) if session else "",
+        ))
+    return lines
+
+
+def system_info_report(topic, payload=None):
+    t = clean_text(topic or "").lower()
+    if not t or t in ("all", "system", "overview", "info"):
+        topics = ["system", "disk", "memory", "cpu", "battery", "network", "updates"]
+    elif "disk" in t or "space" in t or "storage" in t or "drive" in t:
+        topics = ["disk"]
+    elif "ram" in t or "memory" in t or "swap" in t:
+        topics = ["memory"]
+    elif "cpu" in t or "processor" in t or "load" in t or "temp" in t or "thermal" in t or "process" in t:
+        topics = ["cpu"]
+    elif "battery" in t or "charge" in t or "power" in t:
+        topics = ["battery"]
+    elif "network" in t or "wifi" in t or "wi-fi" in t or "ip" in t or "network" in t or "gateway" in t:
+        topics = ["network"]
+    elif "update" in t or "upgrade" in t or "apt" in t:
+        topics = ["updates"]
+    elif "system" in t or "kernel" in t or "os" in t or "uptime" in t or "session" in t:
+        topics = ["system"]
+    else:
+        topics = ["all"]
+        t = "all"
+    # Recompute with the original empty/all fallback semantics.
+    if t == "all":
+        topics = ["system", "disk", "memory", "cpu", "battery", "network", "updates"]
+    lines = []
+    if "system" in topics:
+        lines.extend(_system_os_report())
+    if "disk" in topics:
+        lines.extend(_system_disk_report(payload))
+    if "memory" in topics:
+        lines.extend(_system_memory_report())
+    if "cpu" in topics:
+        lines.extend(_system_cpu_report())
+    if "battery" in topics:
+        lines.extend(_system_battery_report())
+    if "network" in topics:
+        lines.extend(_system_network_report())
+    if "updates" in topics:
+        lines.extend(_system_updates_report())
+    return "\n".join(lines) if lines else "No system information was available."
+
 
 TOOLS = [
     {
@@ -1446,6 +2120,27 @@ TOOLS = [
             "parameters": {
                 "type": "object",
                 "properties": {},
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_system_info",
+            "description": (
+                "Read local system status such as disk space, RAM, CPU/load/temperature, "
+                "battery, network addresses, pending updates, kernel, and uptime. "
+                "Use this for questions about the computer's hardware, storage, memory, "
+                "battery, network status, or why it is slow or full. Read-only."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "topic": {
+                        "type": "string",
+                        "description": "One of: disk, memory, cpu, battery, network, updates, system, or all",
+                    }
+                },
             },
         },
     },
@@ -1638,6 +2333,17 @@ def query_tool_intents(query):
     if re.search(r"\b(?:moon|lunar|full moon|new moon|waxing|waning|illumination)\b", q):
         intents.add("moon")
     if re.search(
+        r"\b(?:disk space|free space|storage|hard drive|drive space|disk full|"
+        r"full disk|low on (?:disk|space)|out of (?:disk )?space|ran out of space|"
+        r"ram|memory|swap|cpu|processor|load average|battery|charge level|"
+        r"temperature|overheating|thermal|ip address|ipv4|network status|"
+        r"network addresses|wifi status|wi-fi status|default gateway|"
+        r"kernel|uptime|system info(?:rmation)?|hardware|pending updates|"
+        r"upgradable|updates available|(?:using|eating) (?:cpu|ram|memory))\b",
+        q,
+    ):
+        intents.add("system")
+    if re.search(
         r"\b(?:weather|forecast|temperature|rain|raining|rainy|snow|snowing|snowy|"
         r"wind|windy|humidity|sunny|cloudy|storm|stormy|thunder|degrees|umbrella)\b",
         q,
@@ -1717,6 +2423,8 @@ def select_tool_names(query, mint_context="", date_context=""):
         add("get_holiday")
     if "moon" in intents:
         add("get_moon_phase")
+    if "system" in intents:
+        add("get_system_info")
     if "weather" in intents:
         add("get_weather")
     if "files" in intents:
@@ -1951,7 +2659,11 @@ def tool_execute(name, args, payload, apps_cache, suggestions=None):
         query = str(args.get("query") or "").strip()
         if not query:
             return "No query was provided."
-        results = search_files_names(query, roots, excludes, max_results=min(max_results, 10))
+        user_roots, name_roots, system_search = name_search_roots(payload)
+        results = search_files_names(
+            query, name_roots, excludes, max_results=min(max_results, 10),
+            preferred_roots=user_roots, system_search=system_search,
+        )
         if not results:
             return "No matching files or folders were found."
         lines = []
@@ -2012,6 +2724,8 @@ def tool_execute(name, args, payload, apps_cache, suggestions=None):
         return "Contents of %s:\n%s" % (shorten_home(path), text)
     if name == "get_current_time":
         return local_datetime_report()
+    if name == "get_system_info":
+        return system_info_report(args.get("topic") or args.get("query") or "all", payload)
     if name == "get_weather":
         requests = requests_module()
         try:
@@ -2080,6 +2794,8 @@ def handle_ask(payload):
             and "open button" not in prompt_l
         ):
             missing.append("clickable Open suggestions")
+        if "get_system_info" in selected_names and "system status" not in prompt_l:
+            missing.append("local system status")
         if missing or (
             any(name.startswith("get_") for name in selected_names)
             and "current" not in prompt_l
@@ -2126,6 +2842,7 @@ def handle_ask(payload):
         "list_apps": "Checking installed apps…",
         "read_text_file": "Reading a file…",
         "get_current_time": "Checking the clock…",
+        "get_system_info": "Checking system status…",
         "get_weather": "Checking the weather…",
         "get_calendar_info": "Checking the calendar…",
         "get_holiday": "Checking the calendar…",
@@ -2604,7 +3321,7 @@ def dispatch(payload):
         handle_local(payload)
     elif action == "calc":
         query = payload.get("query") or ""
-        result = safe_calc(query)
+        result = safe_local_result(query)
         emit({"type": "calc", "query": query, "result": result})
         emit({"type": "done"})
     elif action == "ask":
