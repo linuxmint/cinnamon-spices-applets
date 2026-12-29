@@ -1113,6 +1113,35 @@ function isAppWindow(win) {
 }
 
 /**
+ * isPopupWindow:
+ * Whether @win is a temporary popup window, such as a dropdown menu.
+ *
+ * Such a window can take the focus while it is open, but it is not a window
+ * of its own in the panel: it must not change the menus or their greyed state.
+ */
+function isPopupWindow(win) {
+    if (!win)
+        return false;
+
+    try {
+        if (win.is_override_redirect && win.is_override_redirect())
+            return true;
+    } catch (e) {
+        // Not an X11 window, or the window is already gone.
+    }
+
+    const type = win.get_window_type();
+    return type === Meta.WindowType.MENU
+        || type === Meta.WindowType.DROPDOWN_MENU
+        || type === Meta.WindowType.POPUP_MENU
+        || type === Meta.WindowType.TOOLTIP
+        || type === Meta.WindowType.NOTIFICATION
+        || type === Meta.WindowType.COMBO
+        || type === Meta.WindowType.DND
+        || type === Meta.WindowType.OVERRIDE_OTHER;
+}
+
+/**
  * writeTextFile:
  * Write @text to @path without blocking the panel.
  *
@@ -3274,8 +3303,32 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         return fallback;
     }
 
+    _hasOpenAppWindow() {
+        try {
+            for (const actor of global.get_window_actors()) {
+                const win = actor.meta_window;
+                if (win && isAppWindow(win))
+                    return true;
+            }
+        } catch (e) {
+            // No window actors: no application window is open.
+        }
+        return false;
+    }
+
     _onFocusChanged() {
         const focused = global.display.focus_window;
+
+        // A dropdown or another popup can take the focus while it is open.
+        // Keep the current menus and their greyed state.
+        if (isPopupWindow(focused))
+            return;
+
+        // Focus can be empty for a moment while a popup grabs input.  Keep
+        // greyed menus greyed while the application windows still exist.
+        if (!focused && this._inactive && this._hasOpenAppWindow())
+            return;
+
         const appWindow = isAppWindow(focused) ? focused : null;
 
         // Without an application window in focus the desktop's own menus are
