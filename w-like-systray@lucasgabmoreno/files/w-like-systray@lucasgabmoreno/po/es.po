@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0.0\n"
+"PO-Revision-Date: 2026-12-29 12:00-0300\n"
+"Last-Translator: lucasgabmoreno\n"
+"Language-Team: Spanish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+
+msgid "Show hidden icons"
+msgstr "Mostrar iconos ocultos"
+
+msgid "W-Like Collapsible Systray"
+msgstr "Bandeja plegable estilo Windows"
+
+msgid "Hides panel applets behind an arrow, like the Windows system tray, using drag and drop"
+msgstr "Oculta miniaplicaciones detrás de una flecha, como la bandeja de Windows, arrastrando y soltando"
+

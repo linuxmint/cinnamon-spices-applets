@@ -1,0 +1,6 @@
+{
+    "uuid": "w-like-systray@lucasgabmoreno",
+    "name": "W-Like Collapsible Systray",
+    "description": "Hides panel applets behind an arrow, like the Windows system tray, using drag and drop",
+    "version": "1.0.0"
+}
