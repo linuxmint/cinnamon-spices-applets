@@ -79,7 +79,7 @@ GraphicalHWMonitorApplet.prototype = {
         Applet.IconApplet.prototype._init.call(this, orientation, panel_height, instance_id);
         
         this.getOrientation(orientation); // Initialise for panel orientation
-        this.panel_height = panel_height;
+        this.panel_height = Math.round(panel_height);
         this.graphs = [];
 
         if (gtopFailed) {
@@ -173,7 +173,6 @@ GraphicalHWMonitorApplet.prototype = {
         this.getAvailableDisks();
 
         this.createAppletArea();
-
         this.actor.set_offscreen_redirect(Clutter.OffscreenRedirect.ALWAYS);
         this.addUpdateLoop(this.frequency);
 
@@ -272,7 +271,7 @@ GraphicalHWMonitorApplet.prototype = {
 
         this.appletArea.createDrawingArea();
 
-        this.appletArea.drawingArea.connect('repaint', Lang.bind(this, this.onGraphRepaint));        
+        this.appletArea.drawingArea.connect('repaint', (area) => this.onGraphRepaint(area));        
         this.actor.add_actor(this.appletArea.drawingArea);
     },
 
@@ -283,6 +282,35 @@ GraphicalHWMonitorApplet.prototype = {
         }
 
         this.createAppletArea();
+    },
+
+    // Resize drawing geometry while keeping Graph instances, datas, and providers
+    resizeAppletArea: function() {
+        if (this.appletArea) {
+            this.appletArea.destroyDrawingArea();
+            this.appletArea = null;
+        }
+
+        if (this.isHorizontal)
+            this.appletArea = new Support.AppletArea(this, this.isHorizontal, 0, this.panel_height);
+        else
+            this.appletArea = new Support.AppletArea(this, this.isHorizontal, this.panel_height, 0);
+
+        // Each graph keeps its own length; only the panel height side changes
+        for (let i = 0; i < this.graphs.length; i++) {
+            let oldArea = this.graphs[i].graph;
+            let graphArea = null;
+            if (this.isHorizontal)
+                graphArea = this.appletArea.addGraph(oldArea.width, this.panel_height);
+            else
+                graphArea = this.appletArea.addGraph(this.panel_height, oldArea.height);
+
+            this.graphs[i].resize(graphArea);
+        }
+
+        this.appletArea.createDrawingArea();
+        this.appletArea.drawingArea.connect('repaint', (area) => this.onGraphRepaint(area));
+        this.actor.add_actor(this.appletArea.drawingArea);
     },
 
     getOrientation: function (orientation) {
@@ -303,10 +331,19 @@ GraphicalHWMonitorApplet.prototype = {
         this.updateAppletArea();
     },
 
-    on_panel_height_changed: function() {  
-        this.panel_height = this._panelHeight
-        this.updateAppletArea();
-        this._update();
+    on_panel_height_changed: function() {
+        // Round: Auto hide can emit float noise like 59.999... / 60.000...
+        let newHeight = Math.round(this._panelHeight);
+        if (!newHeight || newHeight < 20 || newHeight === Math.round(this.panel_height)) {
+            if (this.appletArea && this.appletArea.drawingArea)
+                this.appletArea.drawingArea.queue_repaint();
+            return;
+        }
+
+        this.panel_height = newHeight;
+        this.resizeAppletArea();
+        if (this.appletArea && this.appletArea.drawingArea)
+            this.appletArea.drawingArea.queue_repaint();
     },
 
     on_applet_removed_from_panel: function() {
@@ -329,15 +366,19 @@ GraphicalHWMonitorApplet.prototype = {
         if (this.loopId) {
             Mainloop.source_remove(this.loopId);
         }
+        this.loopId = 0;
         this.shouldUpdate = false;
     },
 
     update: function() {
-        Mainloop.idle_add_full(Mainloop.PRIORITY_LOW, () => this._update());
+        this._update();
         return this.shouldUpdate;
     },
 
     _update: function() {
+        if (!this.appletArea || !this.appletArea.drawingArea)
+            return;
+
     	for (let i = 0; i < this.graphs.length; i++) {
             this.graphs[i].refreshData();
         }
@@ -364,7 +405,7 @@ GraphicalHWMonitorApplet.prototype = {
     },
 
     // Called when the settings have changed
-    settingsChanged: function () {        
+    settingsChanged: function () {
         this.restartGHW();
     },
 
@@ -435,7 +476,7 @@ GraphicalHWMonitorApplet.prototype = {
         this.createThemeObject();
         this.removeUpdateLoop();
         this.addUpdateLoop(this.frequency);
-        this.updateAppletArea();        
+        this.updateAppletArea();
         this.getAvailableDisks();
     },
 
