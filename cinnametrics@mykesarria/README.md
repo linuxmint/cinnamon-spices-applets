@@ -3,20 +3,21 @@
 A configurable system monitor for the Cinnamon panel, inspired by Vitals for GNOME.
 Keep the readings you need in the panel and open the popup for more detail.
 
-![CinnaMetrics panel indicators](screenshots/panel.png)
+![CinnaMetrics: sudden-rise pulse, panel organizer, alert colors and graphics card readings](screenshot.png)
 
 ## Features
 
 - CPU usage, logical CPU readings, frequency, load and uptime.
 - RAM and swap, filesystem capacity and block-device I/O.
 - Network traffic, interface selection and supported Wi-Fi readings.
-- GPU, battery, CPU package power and Linux hwmon sensors when exposed by the hardware and driver.
+- Graphics cards: usage, clocks, memory, temperature, power and fan, as exposed by the driver.
+- Battery, CPU package power and Linux hwmon sensors when exposed by the hardware and driver.
 - Click a reading in the popup to show or hide it in the panel.
 - Reorder readings and customize labels, icons, units and precision.
 - Sustained alert colors and a brief red pulse for sudden increases.
 - Horizontal and vertical panel layouts; English and Brazilian Portuguese translations.
 
-![CinnaMetrics popup](screenshot.png)
+![Graphics card readings rising under load while the CPU reading pulses red](screenshots/pulse.gif)
 
 ## Using the applet
 
@@ -43,8 +44,6 @@ on the kernel, driver and firmware.
 Yellow, orange and red mark increasing alert levels, in the panel and in the popup.
 A sudden rise makes the reading flash red briefly in the panel. Thresholds, colors
 and the flash can be changed or turned off in **Alerts**.
-
-![CPU, temperature and RAM alerts](screenshots/alerts.png)
 
 ## Requirements
 
