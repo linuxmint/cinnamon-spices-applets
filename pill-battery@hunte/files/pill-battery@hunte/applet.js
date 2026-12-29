@@ -72,7 +72,7 @@ MyApplet.prototype = {
         this._settleTimeout = Mainloop.timeout_add(150, () => {
             this._settleTimeout = 0;
             this.updateUI();
-            return false;
+            return GLib.SOURCE_REMOVE;
         });
     },
 
@@ -216,11 +216,10 @@ MyApplet.prototype = {
         file.load_contents_async(null, (obj, res) => {
             try {
                 let [ok, contents] = obj.load_contents_finish(res);
-                if (ok) {
-                    callback(ByteArray.toString(contents).trim());
-                }
+                callback(ok ? ByteArray.toString(contents).trim() : null);
             } catch (e) {
                 // File missing or unreadable on this device
+                callback(null);
             }
         });
     },
@@ -228,6 +227,13 @@ MyApplet.prototype = {
     _discoverPowerSuppliesAsync: function (onComplete) {
         let baseDir = Gio.File.new_for_path("/sys/class/power_supply");
         this.acFiles = [];
+        let finished = false;
+        let finish = () => {
+            if (!finished) {
+                finished = true;
+                if (onComplete) onComplete();
+            }
+        };
 
         baseDir.enumerate_children_async(
             "standard::name",
@@ -235,39 +241,76 @@ MyApplet.prototype = {
             GLib.PRIORITY_DEFAULT,
             null,
             (dir, res) => {
+                let enumerator;
                 try {
-                    let enumerator = dir.enumerate_children_finish(res);
-                    let info;
-                    while ((info = enumerator.next_file(null)) !== null) {
-                        let name = info.get_name();
-                        let childDir = dir.get_child(name);
-                        let capFile = childDir.get_child("capacity");
-                        let onlineFile = childDir.get_child("online");
+                    enumerator = dir.enumerate_children_finish(res);
+                } catch (e) {
+                    this.batteryDir = Gio.File.new_for_path("/sys/class/power_supply/BAT0");
+                    finish();
+                    return;
+                }
 
-                        if (!this.batteryDir) {
+                let pending = 0;
+                let doneListing = false;
+                let maybeFinish = () => {
+                    if (doneListing && pending === 0) {
+                        finish();
+                    }
+                };
+
+                let readBatch = () => {
+                    enumerator.next_files_async(16, GLib.PRIORITY_DEFAULT, null, (en, batchRes) => {
+                        let files;
+                        try {
+                            files = en.next_files_finish(batchRes);
+                        } catch (e) {
+                            doneListing = true;
+                            maybeFinish();
+                            return;
+                        }
+
+                        if (!files || files.length === 0) {
+                            try {
+                                en.close_async(GLib.PRIORITY_DEFAULT, null, null);
+                            } catch (e) {}
+                            doneListing = true;
+                            maybeFinish();
+                            return;
+                        }
+
+                        files.forEach((info) => {
+                            let childDir = dir.get_child(info.get_name());
+                            let capFile = childDir.get_child("capacity");
+                            let onlineFile = childDir.get_child("online");
+
+                            pending++;
                             capFile.query_info_async("standard::type", Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null, (f, qRes) => {
                                 try {
                                     f.query_info_finish(qRes);
                                     if (!this.batteryDir) {
                                         this.batteryDir = childDir;
-                                        if (onComplete) onComplete();
                                     }
                                 } catch (e) {}
+                                pending--;
+                                maybeFinish();
                             });
-                        }
 
-                        onlineFile.query_info_async("standard::type", Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null, (f, qRes) => {
-                            try {
-                                f.query_info_finish(qRes);
-                                this.acFiles.push(onlineFile);
-                                if (onComplete) onComplete();
-                            } catch (e) {}
+                            pending++;
+                            onlineFile.query_info_async("standard::type", Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null, (f, qRes) => {
+                                try {
+                                    f.query_info_finish(qRes);
+                                    this.acFiles.push(onlineFile);
+                                } catch (e) {}
+                                pending--;
+                                maybeFinish();
+                            });
                         });
-                    }
-                } catch (e) {
-                    this.batteryDir = Gio.File.new_for_path("/sys/class/power_supply/BAT0");
-                    if (onComplete) onComplete();
-                }
+
+                        readBatch();
+                    });
+                };
+
+                readBatch();
             }
         );
     },
@@ -301,30 +344,44 @@ MyApplet.prototype = {
     },
 
     refreshBatteryAsync: function (onDone) {
-        if (this.batteryDir) {
-            this._readFileAsync(this.batteryDir.get_child("capacity"), (capStr) => {
-                let parsed = parseInt(capStr, 10);
-                if (!isNaN(parsed)) this.batteryPercentage = parsed;
+        let pending = 0;
+        let stepDone = () => {
+            pending--;
+            if (pending <= 0 && onDone) {
                 onDone();
+            }
+        };
+
+        if (this.batteryDir) {
+            pending += 2;
+            this._readFileAsync(this.batteryDir.get_child("capacity"), (capStr) => {
+                if (capStr !== null) {
+                    let parsed = parseInt(capStr, 10);
+                    if (!isNaN(parsed)) this.batteryPercentage = parsed;
+                }
+                stepDone();
             });
 
             this._readFileAsync(this.batteryDir.get_child("status"), (statusStr) => {
-                this.batteryState = statusStr.toLowerCase();
-                onDone();
+                if (statusStr !== null) {
+                    this.batteryState = statusStr.toLowerCase();
+                }
+                stepDone();
             });
         }
 
         if (this.acFiles.length > 0) {
-            let pending = this.acFiles.length;
+            let acPending = this.acFiles.length;
             let anyOnline = false;
+            pending += acPending;
             this.acFiles.forEach((acFile) => {
                 this._readFileAsync(acFile, (valStr) => {
-                    if (parseInt(valStr, 10) === 1) anyOnline = true;
-                    pending--;
-                    if (pending <= 0) {
+                    if (valStr !== null && parseInt(valStr, 10) === 1) anyOnline = true;
+                    acPending--;
+                    if (acPending === 0) {
                         this.acOnline = anyOnline;
-                        onDone();
                     }
+                    stepDone();
                 });
             });
         }
@@ -390,8 +447,12 @@ MyApplet.prototype = {
         if (this.applet_running) {
             this.updateUI();
             this.timeout = Mainloop.timeout_add_seconds(this.refreshInterval || 30, () => {
-                this.updateLoop();
-                return false;
+                if (!this.applet_running) {
+                    this.timeout = 0;
+                    return GLib.SOURCE_REMOVE;
+                }
+                this.updateUI();
+                return GLib.SOURCE_CONTINUE;
             });
         }
     },
