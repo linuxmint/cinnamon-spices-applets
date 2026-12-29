@@ -1,0 +1,9 @@
+{
+    "uuid": "smart-tray@miknatr",
+    "name": "Smart Tray",
+    "description": "Pin apps to the panel or tuck them into one compact tray. Supports XApp and X11 tray icons.",
+    "version": "1.0.0",
+    "cinnamon-version": ["6.6"],
+    "max-instances": 1,
+    "role": "tray"
+}

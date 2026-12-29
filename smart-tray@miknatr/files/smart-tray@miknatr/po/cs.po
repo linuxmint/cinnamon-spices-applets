@@ -1,0 +1,246 @@
+# Czech translation of Smart Tray.
+# This file is distributed under the same license as the Smart Tray package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: smart-tray@miknatr 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-28 00:42+0200\n"
+"PO-Revision-Date: 2026-12-27 23:15+0200\n"
+"Last-Translator: Smart Tray contributors\n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. identity.js:116
+msgid "Unnamed icon"
+msgstr "Ikona bez názvu"
+
+#. identity.js:254
+#, javascript-format
+msgid "Steam %s"
+msgstr "Steam %s"
+
+#. popup.js:69
+msgid "Remove the other tray from the panel"
+msgstr "Odeberte z panelu druhou oznamovací oblast"
+
+#. popup.js:80
+msgid "No hidden icons"
+msgstr "Žádné skryté ikony"
+
+#. popup.js:87 popup.js:89 popup.js:118
+msgid "Manage icons"
+msgstr "Spravovat ikony"
+
+#. popup.js:95
+msgid "Show on panel"
+msgstr "Zobrazovat na panelu"
+
+#. popup.js:96
+msgid "Back to hidden icons"
+msgstr "Zpět ke skrytým ikonám"
+
+#. popup.js:123
+msgid "All icons"
+msgstr "Všechny ikony"
+
+#. popup.js:124
+msgid "Show all on panel"
+msgstr "Zobrazit všechny na panelu"
+
+#. popup.js:125
+msgid "Hide all"
+msgstr "Skrýt všechny"
+
+#. popup.js:126
+msgid "Forget inactive apps"
+msgstr "Zapomenout neaktivní aplikace"
+
+#. popup.js:173
+#, javascript-format
+msgid "%d hidden icon"
+msgid_plural "%d hidden icons"
+msgstr[0] "%d skrytá ikona"
+msgstr[1] "%d skryté ikony"
+msgstr[2] "%d skrytých ikon"
+
+#. popup.js:270
+msgid "No tray icons yet"
+msgstr "V oznamovací oblasti zatím nejsou žádné ikony"
+
+#. popup.js:275
+msgid "Not running"
+msgstr "Nespuštěné aplikace"
+
+#. popup.js:275
+msgid "Not managed by Smart Tray"
+msgstr "Mimo správu Smart Tray"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, shown on panel"
+msgstr "%s, ikona na panelu"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, hidden"
+msgstr "%s, skrytá ikona"
+
+#. popup.js:343 popup.js:347
+#, javascript-format
+msgid "Forget %s"
+msgstr "Zapomenout %s"
+
+#. metadata.json->name
+msgid "Smart Tray"
+msgstr "Smart Tray"
+
+#. metadata.json->description
+msgid ""
+"Pin apps to the panel or tuck them into one compact tray. Supports XApp and "
+"X11 tray icons."
+msgstr ""
+"Připněte aplikace na panel nebo seskupte jejich ikony v jedné kompaktní "
+"oznamovací oblasti. Podporovány jsou ikony XApp a X11."
+
+#. settings-schema.json->head-behaviour->description
+msgid "Behaviour"
+msgstr "Chování"
+
+#. settings-schema.json->hide-new-icons->description
+msgid "Hide new icons by default"
+msgstr "Ve výchozím nastavení skrývat nové ikony"
+
+#. settings-schema.json->hide-new-icons->tooltip
+msgid ""
+"This applies only to apps Smart Tray has not seen before. You can pin "
+"individual apps under Manage icons."
+msgstr ""
+"Platí pouze pro aplikace, které Smart Tray zjistí poprvé. Jednotlivé "
+"aplikace můžete připnout v nabídce „Spravovat ikony“."
+
+#. settings-schema.json->icon-color-mode->description
+msgid "Icon colors"
+msgstr "Barvy ikon"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Original colors"
+msgstr "Původní barvy"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel"
+msgstr "Odstíny šedi na panelu"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel and in the grid"
+msgstr "Odstíny šedi na panelu i v mřížce"
+
+#. settings-schema.json->icon-color-mode->tooltip
+msgid "Grayscale can make alerts that rely on color harder to spot."
+msgstr ""
+"V odstínech šedi můžete snáze přehlédnout upozornění signalizovaná pouze "
+"změnou barvy."
+
+#. settings-schema.json->head-button->description
+msgid "Panel button"
+msgstr "Tlačítko na panelu"
+
+#. settings-schema.json->use-custom-icon->description
+msgid "Use a custom icon"
+msgstr "Použít vlastní ikonu"
+
+#. settings-schema.json->button-icon->description
+msgid "Icon"
+msgstr "Ikona"
+
+#. settings-schema.json->button-icon->options
+msgid "Arrow (points to the popup)"
+msgstr "Šipka (směřuje k vyskakovacímu oknu)"
+
+#. settings-schema.json->button-icon->options
+msgid "Three dots"
+msgstr "Tři tečky"
+
+#. settings-schema.json->button-icon->options
+msgid "Grid"
+msgstr "Mřížka"
+
+#. settings-schema.json->button-custom-icon->description
+msgid "Custom icon"
+msgstr "Vlastní ikona"
+
+#. settings-schema.json->show-count->description
+msgid "Show hidden icon count"
+msgstr "Zobrazovat počet skrytých ikon"
+
+#. settings-schema.json->open-on-hover->description
+msgid "Open the popup when the mouse is over the button"
+msgstr "Otevřít okno při najetí ukazatelem na tlačítko"
+
+#. settings-schema.json->open-on-hover->tooltip
+msgid ""
+"The popup closes again when the mouse leaves it (not while an app's menu "
+"from the popup is open)."
+msgstr ""
+"Okno se zavře, jakmile ho ukazatel opustí. Zůstane otevřené, dokud je "
+"zobrazená nabídka aplikace vyvolaná z tohoto okna."
+
+#. settings-schema.json->hover-delay->units
+#. settings-schema.json->close-delay->units
+msgid "milliseconds"
+msgstr "ms"
+
+#. settings-schema.json->hover-delay->description
+msgid "Delay before opening"
+msgstr "Prodleva před otevřením"
+
+#. settings-schema.json->close-delay->description
+msgid "Delay before closing when the mouse leaves"
+msgstr "Prodleva před zavřením po odjetí ukazatele"
+
+#. settings-schema.json->head-look->description
+msgid "Hidden icons"
+msgstr "Skryté ikony"
+
+#. settings-schema.json->columns->units
+msgid "icons"
+msgstr "ks"
+
+#. settings-schema.json->columns->description
+msgid "Maximum icons per row"
+msgstr "Nejvyšší počet ikon na řádku"
+
+#. settings-schema.json->overflow-icon-size->units
+msgid "px"
+msgstr "px"
+
+#. settings-schema.json->overflow-icon-size->description
+msgid "Icon size"
+msgstr "Velikost ikon"
+
+#. settings-schema.json->head-troubleshooting->description
+msgid "Troubleshooting"
+msgstr "Řešení problémů"
+
+#. settings-schema.json->debug-log->description
+msgid "Write details to the log (Looking Glass)"
+msgstr "Zapisovat podrobnosti do protokolu (Looking Glass)"
+
+#. settings-schema.json->debug-log->tooltip
+msgid "Log tray events without app names or identifiers."
+msgstr ""
+"Zaznamenávat události v oznamovací oblasti bez názvů a identifikátorů "
+"aplikací."
+
+#. settings-schema.json->head-reset->description
+msgid "Reset"
+msgstr "Obnovit výchozí nastavení"
+
+#. settings-schema.json->show-all-button->description
+msgid "Show all icons in the panel again"
+msgstr "Znovu zobrazit všechny ikony na panelu"

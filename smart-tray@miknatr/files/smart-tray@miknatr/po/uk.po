@@ -1,0 +1,245 @@
+# Ukrainian translation of Smart Tray.
+# This file is distributed under the same license as the Smart Tray package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: smart-tray@miknatr 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-28 00:42+0200\n"
+"PO-Revision-Date: 2026-12-27 23:18+0200\n"
+"Last-Translator: Smart Tray contributors\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#. identity.js:116
+msgid "Unnamed icon"
+msgstr "Піктограма без назви"
+
+#. identity.js:254
+#, javascript-format
+msgid "Steam %s"
+msgstr "Steam %s"
+
+#. popup.js:69
+msgid "Remove the other tray from the panel"
+msgstr "Приберіть іншу системну тацю з панелі"
+
+#. popup.js:80
+msgid "No hidden icons"
+msgstr "Немає прихованих піктограм"
+
+#. popup.js:87 popup.js:89 popup.js:118
+msgid "Manage icons"
+msgstr "Керування піктограмами"
+
+#. popup.js:95
+msgid "Show on panel"
+msgstr "Показувати на панелі"
+
+#. popup.js:96
+msgid "Back to hidden icons"
+msgstr "Назад до прихованих піктограм"
+
+#. popup.js:123
+msgid "All icons"
+msgstr "Усі піктограми"
+
+#. popup.js:124
+msgid "Show all on panel"
+msgstr "Показати всі на панелі"
+
+#. popup.js:125
+msgid "Hide all"
+msgstr "Приховати всі"
+
+#. popup.js:126
+msgid "Forget inactive apps"
+msgstr "Забути неактивні програми"
+
+#. popup.js:173
+#, javascript-format
+msgid "%d hidden icon"
+msgid_plural "%d hidden icons"
+msgstr[0] "%d прихована піктограма"
+msgstr[1] "%d приховані піктограми"
+msgstr[2] "%d прихованих піктограм"
+
+#. popup.js:270
+msgid "No tray icons yet"
+msgstr "На таці ще немає піктограм"
+
+#. popup.js:275
+msgid "Not running"
+msgstr "Не запущено"
+
+#. popup.js:275
+msgid "Not managed by Smart Tray"
+msgstr "Піктограми поза Smart Tray"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, shown on panel"
+msgstr "%s, піктограма на панелі"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, hidden"
+msgstr "%s, піктограму приховано"
+
+#. popup.js:343 popup.js:347
+#, javascript-format
+msgid "Forget %s"
+msgstr "Забути «%s»"
+
+#. metadata.json->name
+msgid "Smart Tray"
+msgstr "Smart Tray"
+
+#. metadata.json->description
+msgid ""
+"Pin apps to the panel or tuck them into one compact tray. Supports XApp and "
+"X11 tray icons."
+msgstr ""
+"Закріплюйте програми на панелі або збирайте їхні піктограми на одній "
+"компактній таці. Підтримуються піктограми XApp і X11."
+
+#. settings-schema.json->head-behaviour->description
+msgid "Behaviour"
+msgstr "Поведінка"
+
+#. settings-schema.json->hide-new-icons->description
+msgid "Hide new icons by default"
+msgstr "Типово приховувати нові піктограми"
+
+#. settings-schema.json->hide-new-icons->tooltip
+msgid ""
+"This applies only to apps Smart Tray has not seen before. You can pin "
+"individual apps under Manage icons."
+msgstr ""
+"Стосується лише програм, які Smart Tray виявляє вперше. Закріпити окремі "
+"програми можна в розділі «Керування піктограмами»."
+
+#. settings-schema.json->icon-color-mode->description
+msgid "Icon colors"
+msgstr "Кольори піктограм"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Original colors"
+msgstr "Початкові кольори"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel"
+msgstr "Відтінки сірого на панелі"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel and in the grid"
+msgstr "Відтінки сірого на панелі та в сітці"
+
+#. settings-schema.json->icon-color-mode->tooltip
+msgid "Grayscale can make alerts that rely on color harder to spot."
+msgstr ""
+"У відтінках сірого легше пропустити сповіщення, якщо змінюється лише колір "
+"піктограми."
+
+#. settings-schema.json->head-button->description
+msgid "Panel button"
+msgstr "Кнопка на панелі"
+
+#. settings-schema.json->use-custom-icon->description
+msgid "Use a custom icon"
+msgstr "Використовувати власну піктограму"
+
+#. settings-schema.json->button-icon->description
+msgid "Icon"
+msgstr "Піктограма"
+
+#. settings-schema.json->button-icon->options
+msgid "Arrow (points to the popup)"
+msgstr "Стрілка (вказує на спливне вікно)"
+
+#. settings-schema.json->button-icon->options
+msgid "Three dots"
+msgstr "Три крапки"
+
+#. settings-schema.json->button-icon->options
+msgid "Grid"
+msgstr "Сітка"
+
+#. settings-schema.json->button-custom-icon->description
+msgid "Custom icon"
+msgstr "Власна піктограма"
+
+#. settings-schema.json->show-count->description
+msgid "Show hidden icon count"
+msgstr "Показувати кількість прихованих піктограм"
+
+#. settings-schema.json->open-on-hover->description
+msgid "Open the popup when the mouse is over the button"
+msgstr "Відкривати спливне вікно при наведенні на кнопку"
+
+#. settings-schema.json->open-on-hover->tooltip
+msgid ""
+"The popup closes again when the mouse leaves it (not while an app's menu "
+"from the popup is open)."
+msgstr ""
+"Вікно закривається, коли ви відводите вказівник за його межі. Якщо у вікні "
+"відкрито меню програми, воно залишається на екрані."
+
+#. settings-schema.json->hover-delay->units
+#. settings-schema.json->close-delay->units
+msgid "milliseconds"
+msgstr "мс"
+
+#. settings-schema.json->hover-delay->description
+msgid "Delay before opening"
+msgstr "Затримка перед відкриттям"
+
+#. settings-schema.json->close-delay->description
+msgid "Delay before closing when the mouse leaves"
+msgstr "Затримка закриття після відведення вказівника"
+
+#. settings-schema.json->head-look->description
+msgid "Hidden icons"
+msgstr "Приховані піктограми"
+
+#. settings-schema.json->columns->units
+msgid "icons"
+msgstr "шт."
+
+#. settings-schema.json->columns->description
+msgid "Maximum icons per row"
+msgstr "Максимальна кількість піктограм у рядку"
+
+#. settings-schema.json->overflow-icon-size->units
+msgid "px"
+msgstr "пікс."
+
+#. settings-schema.json->overflow-icon-size->description
+msgid "Icon size"
+msgstr "Розмір піктограми"
+
+#. settings-schema.json->head-troubleshooting->description
+msgid "Troubleshooting"
+msgstr "Усунення несправностей"
+
+#. settings-schema.json->debug-log->description
+msgid "Write details to the log (Looking Glass)"
+msgstr "Записувати подробиці до журналу (Looking Glass)"
+
+#. settings-schema.json->debug-log->tooltip
+msgid "Log tray events without app names or identifiers."
+msgstr "Записувати події на таці без назв та ідентифікаторів програм."
+
+#. settings-schema.json->head-reset->description
+msgid "Reset"
+msgstr "Скидання"
+
+#. settings-schema.json->show-all-button->description
+msgid "Show all icons in the panel again"
+msgstr "Знову показати всі піктограми на панелі"

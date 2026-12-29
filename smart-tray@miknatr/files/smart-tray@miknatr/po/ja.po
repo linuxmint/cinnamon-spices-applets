@@ -1,0 +1,241 @@
+# Japanese translation of Smart Tray.
+# This file is distributed under the same license as the Smart Tray package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: smart-tray@miknatr 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-28 00:42+0200\n"
+"PO-Revision-Date: 2026-12-27 23:15+0200\n"
+"Last-Translator: Smart Tray contributors\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. identity.js:116
+msgid "Unnamed icon"
+msgstr "名前のないアイコン"
+
+#. identity.js:254
+#, javascript-format
+msgid "Steam %s"
+msgstr "Steam %s"
+
+#. popup.js:69
+msgid "Remove the other tray from the panel"
+msgstr "パネルからもう一方のシステムトレイを削除してください"
+
+#. popup.js:80
+msgid "No hidden icons"
+msgstr "非表示のアイコンはありません"
+
+#. popup.js:87 popup.js:89 popup.js:118
+msgid "Manage icons"
+msgstr "アイコンの管理"
+
+#. popup.js:95
+msgid "Show on panel"
+msgstr "パネルに表示"
+
+#. popup.js:96
+msgid "Back to hidden icons"
+msgstr "非表示のアイコンに戻る"
+
+#. popup.js:123
+msgid "All icons"
+msgstr "すべてのアイコン"
+
+#. popup.js:124
+msgid "Show all on panel"
+msgstr "すべてパネルに表示"
+
+#. popup.js:125
+msgid "Hide all"
+msgstr "すべて非表示"
+
+#. popup.js:126
+msgid "Forget inactive apps"
+msgstr "起動していないアプリのアイコン設定を削除"
+
+#. popup.js:173
+#, javascript-format
+msgid "%d hidden icon"
+msgid_plural "%d hidden icons"
+msgstr[0] "非表示のアイコンは %d 個です"
+
+#. popup.js:270
+msgid "No tray icons yet"
+msgstr "トレイにアイコンはまだありません"
+
+#. popup.js:275
+msgid "Not running"
+msgstr "起動していないアプリ"
+
+#. popup.js:275
+msgid "Not managed by Smart Tray"
+msgstr "Smart Tray の管理対象外"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, shown on panel"
+msgstr "%s、パネルに表示中"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, hidden"
+msgstr "%s、非表示"
+
+#. popup.js:343 popup.js:347
+#, javascript-format
+msgid "Forget %s"
+msgstr "%s のアイコン設定を削除"
+
+#. metadata.json->name
+msgid "Smart Tray"
+msgstr "Smart Tray"
+
+#. metadata.json->description
+msgid ""
+"Pin apps to the panel or tuck them into one compact tray. Supports XApp and "
+"X11 tray icons."
+msgstr ""
+"アプリをパネルに固定したり、アイコンをコンパクトなトレイにまとめたりできま"
+"す。XApp と X11 のトレイアイコンに対応しています。"
+
+#. settings-schema.json->head-behaviour->description
+msgid "Behaviour"
+msgstr "動作"
+
+#. settings-schema.json->hide-new-icons->description
+msgid "Hide new icons by default"
+msgstr "新しいアイコンを既定で非表示にする"
+
+#. settings-schema.json->hide-new-icons->tooltip
+msgid ""
+"This applies only to apps Smart Tray has not seen before. You can pin "
+"individual apps under Manage icons."
+msgstr ""
+"Smart Tray が初めて検出したアプリにのみ適用されます。「アイコンの管理」でアプ"
+"リを個別にパネルに固定できます。"
+
+#. settings-schema.json->icon-color-mode->description
+msgid "Icon colors"
+msgstr "アイコンの色"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Original colors"
+msgstr "元の色"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel"
+msgstr "パネルではグレースケール"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel and in the grid"
+msgstr "パネルとグリッドではグレースケール"
+
+#. settings-schema.json->icon-color-mode->tooltip
+msgid "Grayscale can make alerts that rely on color harder to spot."
+msgstr ""
+"グレースケールでは、色の変化だけで示される通知を見落としやすくなります。"
+
+#. settings-schema.json->head-button->description
+msgid "Panel button"
+msgstr "パネルのボタン"
+
+#. settings-schema.json->use-custom-icon->description
+msgid "Use a custom icon"
+msgstr "独自のアイコンを使用する"
+
+#. settings-schema.json->button-icon->description
+msgid "Icon"
+msgstr "アイコン"
+
+#. settings-schema.json->button-icon->options
+msgid "Arrow (points to the popup)"
+msgstr "矢印（ポップアップの方向を指す）"
+
+#. settings-schema.json->button-icon->options
+msgid "Three dots"
+msgstr "3 つの点"
+
+#. settings-schema.json->button-icon->options
+msgid "Grid"
+msgstr "グリッド"
+
+#. settings-schema.json->button-custom-icon->description
+msgid "Custom icon"
+msgstr "独自のアイコン"
+
+#. settings-schema.json->show-count->description
+msgid "Show hidden icon count"
+msgstr "非表示のアイコンの数を表示する"
+
+#. settings-schema.json->open-on-hover->description
+msgid "Open the popup when the mouse is over the button"
+msgstr "ボタンにポインターを合わせるとポップアップを開く"
+
+#. settings-schema.json->open-on-hover->tooltip
+msgid ""
+"The popup closes again when the mouse leaves it (not while an app's menu "
+"from the popup is open)."
+msgstr ""
+"ポインターがポップアップから離れると閉じます。ただし、ポップアップから開いた"
+"アプリのメニューが表示されている間は閉じません。"
+
+#. settings-schema.json->hover-delay->units
+#. settings-schema.json->close-delay->units
+msgid "milliseconds"
+msgstr "ミリ秒"
+
+#. settings-schema.json->hover-delay->description
+msgid "Delay before opening"
+msgstr "開くまでの時間"
+
+#. settings-schema.json->close-delay->description
+msgid "Delay before closing when the mouse leaves"
+msgstr "ポインターが離れてから閉じるまでの時間"
+
+#. settings-schema.json->head-look->description
+msgid "Hidden icons"
+msgstr "非表示のアイコン"
+
+#. settings-schema.json->columns->units
+msgid "icons"
+msgstr "個"
+
+#. settings-schema.json->columns->description
+msgid "Maximum icons per row"
+msgstr "1 行あたりのアイコンの最大数"
+
+#. settings-schema.json->overflow-icon-size->units
+msgid "px"
+msgstr "ピクセル"
+
+#. settings-schema.json->overflow-icon-size->description
+msgid "Icon size"
+msgstr "アイコンの大きさ"
+
+#. settings-schema.json->head-troubleshooting->description
+msgid "Troubleshooting"
+msgstr "トラブルシューティング"
+
+#. settings-schema.json->debug-log->description
+msgid "Write details to the log (Looking Glass)"
+msgstr "詳細をログに記録する（Looking Glass）"
+
+#. settings-schema.json->debug-log->tooltip
+msgid "Log tray events without app names or identifiers."
+msgstr "アプリ名や識別子を含めずにトレイのイベントを記録します。"
+
+#. settings-schema.json->head-reset->description
+msgid "Reset"
+msgstr "リセット"
+
+#. settings-schema.json->show-all-button->description
+msgid "Show all icons in the panel again"
+msgstr "すべてのアイコンを再びパネルに表示する"

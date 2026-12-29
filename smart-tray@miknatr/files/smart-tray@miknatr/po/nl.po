@@ -1,0 +1,245 @@
+# Dutch translation of Smart Tray.
+# This file is distributed under the same license as the Smart Tray package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: smart-tray@miknatr 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-28 00:42+0200\n"
+"PO-Revision-Date: 2026-12-27 23:12+0200\n"
+"Last-Translator: Smart Tray contributors\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. identity.js:116
+msgid "Unnamed icon"
+msgstr "Naamloos pictogram"
+
+#. identity.js:254
+#, javascript-format
+msgid "Steam %s"
+msgstr "Steam %s"
+
+#. popup.js:69
+msgid "Remove the other tray from the panel"
+msgstr "Verwijder het andere systeemvak van de werkbalk"
+
+#. popup.js:80
+msgid "No hidden icons"
+msgstr "Geen verborgen pictogrammen"
+
+#. popup.js:87 popup.js:89 popup.js:118
+msgid "Manage icons"
+msgstr "Pictogrammen beheren"
+
+#. popup.js:95
+msgid "Show on panel"
+msgstr "Op de werkbalk tonen"
+
+#. popup.js:96
+msgid "Back to hidden icons"
+msgstr "Terug naar de verborgen pictogrammen"
+
+#. popup.js:123
+msgid "All icons"
+msgstr "Alle pictogrammen"
+
+#. popup.js:124
+msgid "Show all on panel"
+msgstr "Alles op de werkbalk tonen"
+
+#. popup.js:125
+msgid "Hide all"
+msgstr "Alles verbergen"
+
+#. popup.js:126
+msgid "Forget inactive apps"
+msgstr "Inactieve toepassingen vergeten"
+
+#. popup.js:173
+#, javascript-format
+msgid "%d hidden icon"
+msgid_plural "%d hidden icons"
+msgstr[0] "%d verborgen pictogram"
+msgstr[1] "%d verborgen pictogrammen"
+
+#. popup.js:270
+msgid "No tray icons yet"
+msgstr "Nog geen pictogrammen in het systeemvak"
+
+#. popup.js:275
+msgid "Not running"
+msgstr "Niet actief"
+
+#. popup.js:275
+msgid "Not managed by Smart Tray"
+msgstr "Niet beheerd door Smart Tray"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, shown on panel"
+msgstr "%s, zichtbaar op de werkbalk"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, hidden"
+msgstr "%s, verborgen"
+
+#. popup.js:343 popup.js:347
+#, javascript-format
+msgid "Forget %s"
+msgstr "%s vergeten"
+
+#. metadata.json->name
+msgid "Smart Tray"
+msgstr "Smart Tray"
+
+#. metadata.json->description
+msgid ""
+"Pin apps to the panel or tuck them into one compact tray. Supports XApp and "
+"X11 tray icons."
+msgstr ""
+"Zet toepassingen vast op de werkbalk of groepeer hun pictogrammen in één "
+"compact systeemvak. Ondersteunt systeempictogrammen van XApp en X11."
+
+#. settings-schema.json->head-behaviour->description
+msgid "Behaviour"
+msgstr "Gedrag"
+
+#. settings-schema.json->hide-new-icons->description
+msgid "Hide new icons by default"
+msgstr "Nieuwe pictogrammen standaard verbergen"
+
+#. settings-schema.json->hide-new-icons->tooltip
+msgid ""
+"This applies only to apps Smart Tray has not seen before. You can pin "
+"individual apps under Manage icons."
+msgstr ""
+"Dit geldt alleen voor toepassingen die Smart Tray voor het eerst ziet. Onder "
+"‘Pictogrammen beheren’ kunt u afzonderlijke toepassingen vastzetten."
+
+#. settings-schema.json->icon-color-mode->description
+msgid "Icon colors"
+msgstr "Pictogramkleuren"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Original colors"
+msgstr "Oorspronkelijke kleuren"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel"
+msgstr "Grijstinten op de werkbalk"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel and in the grid"
+msgstr "Grijstinten op de werkbalk en in het raster"
+
+#. settings-schema.json->icon-color-mode->tooltip
+msgid "Grayscale can make alerts that rely on color harder to spot."
+msgstr ""
+"In grijstinten vallen meldingen die alleen met kleur worden aangegeven "
+"minder op."
+
+#. settings-schema.json->head-button->description
+msgid "Panel button"
+msgstr "Werkbalkknop"
+
+#. settings-schema.json->use-custom-icon->description
+msgid "Use a custom icon"
+msgstr "Een eigen pictogram gebruiken"
+
+#. settings-schema.json->button-icon->description
+msgid "Icon"
+msgstr "Pictogram"
+
+#. settings-schema.json->button-icon->options
+msgid "Arrow (points to the popup)"
+msgstr "Pijl (wijst naar het pop-upvenster)"
+
+#. settings-schema.json->button-icon->options
+msgid "Three dots"
+msgstr "Drie stippen"
+
+#. settings-schema.json->button-icon->options
+msgid "Grid"
+msgstr "Raster"
+
+#. settings-schema.json->button-custom-icon->description
+msgid "Custom icon"
+msgstr "Eigen pictogram"
+
+#. settings-schema.json->show-count->description
+msgid "Show hidden icon count"
+msgstr "Aantal verborgen pictogrammen tonen"
+
+#. settings-schema.json->open-on-hover->description
+msgid "Open the popup when the mouse is over the button"
+msgstr "Pop-upvenster openen als de muisaanwijzer boven de knop staat"
+
+#. settings-schema.json->open-on-hover->tooltip
+msgid ""
+"The popup closes again when the mouse leaves it (not while an app's menu "
+"from the popup is open)."
+msgstr ""
+"Het venster sluit zodra de muisaanwijzer het verlaat. Het blijft open zolang "
+"een toepassingsmenu dat u vanuit dit venster hebt geopend nog zichtbaar is."
+
+#. settings-schema.json->hover-delay->units
+#. settings-schema.json->close-delay->units
+msgid "milliseconds"
+msgstr "ms"
+
+#. settings-schema.json->hover-delay->description
+msgid "Delay before opening"
+msgstr "Vertraging bij openen"
+
+#. settings-schema.json->close-delay->description
+msgid "Delay before closing when the mouse leaves"
+msgstr "Sluitvertraging na het verlaten van het venster"
+
+#. settings-schema.json->head-look->description
+msgid "Hidden icons"
+msgstr "Verborgen pictogrammen"
+
+#. settings-schema.json->columns->units
+msgid "icons"
+msgstr "pictogrammen"
+
+#. settings-schema.json->columns->description
+msgid "Maximum icons per row"
+msgstr "Maximumaantal pictogrammen per rij"
+
+#. settings-schema.json->overflow-icon-size->units
+msgid "px"
+msgstr "px"
+
+#. settings-schema.json->overflow-icon-size->description
+msgid "Icon size"
+msgstr "Pictogramgrootte"
+
+#. settings-schema.json->head-troubleshooting->description
+msgid "Troubleshooting"
+msgstr "Probleemoplossing"
+
+#. settings-schema.json->debug-log->description
+msgid "Write details to the log (Looking Glass)"
+msgstr "Details in het logboek schrijven (Looking Glass)"
+
+#. settings-schema.json->debug-log->tooltip
+msgid "Log tray events without app names or identifiers."
+msgstr ""
+"Gebeurtenissen in het systeemvak vastleggen zonder namen of "
+"identificatiecodes van toepassingen."
+
+#. settings-schema.json->head-reset->description
+msgid "Reset"
+msgstr "Herstellen"
+
+#. settings-schema.json->show-all-button->description
+msgid "Show all icons in the panel again"
+msgstr "Alle pictogrammen weer op de werkbalk tonen"
