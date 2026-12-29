@@ -5,11 +5,11 @@ const modules = imports.ui.appletManager.applets[UUID].modules;
 const periodFormat = modules.helpers.periodFormat;
 
 function fetchEUFiat(currency) {
-  return `https://api.ratesapi.io/api/latest?base=EUR&symbols=${currency}`;
+  return `https://allratestoday.com/api/compat/exchangeratesapi/latest?base=EUR&symbols=${currency}`;
 }
 
 function fetchPrevEUFiat(lastDate, currency) {
-  return `https://api.ratesapi.io/api/${lastDate}?base=EUR&symbols=${currency}`;
+  return `https://allratestoday.com/api/compat/exchangeratesapi/${lastDate}?base=EUR&symbols=${currency}`;
 }
 
 function fetchEUFiatHistory(currency) {

@@ -342,7 +342,7 @@ class RateCurrencyApplet extends Applet.TextIconApplet {
       const date = new Date(lastDate);
       let result = new Date(date.getFullYear(), date.getMonth(), date.getDate() - 1);
 
-      result = `${result.getFullYear()}-${('0' + (result.getMonth() + 1)).slice(-2)}-${result.getDate()}`;
+      result = `${result.getFullYear()}-${('0' + (result.getMonth() + 1)).slice(-2)}-${('0' + result.getDate()).slice(-2)}`;
 
       return this.$http(fetchPrevEUFiat(result, this.Currency), this.loadPrevPriceEU);
     }
