@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-28 22:02+0100\n"
-"PO-Revision-Date: 2026-11-22 21:49-0300\n"
+"PO-Revision-Date: 2026-12-28 22:33-0300\n"
 "Last-Translator: claudiux\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -104,7 +104,7 @@ msgstr "Configurar preajustes"
 
 #. 6.6/applet.js:985
 msgid "Configure Adjustable Themes"
-msgstr ""
+msgstr "Configurar temas personalizables"
 
 #. 6.6->settings-schema.json->page_presets->title
 #. 6.4->settings-schema.json->page_presets->title
@@ -331,7 +331,7 @@ msgstr "General"
 
 #. 6.6->settings-schema.json->page_themes->title
 msgid "Themes"
-msgstr ""
+msgstr "Temas"
 
 #. 6.6->settings-schema.json->section_geoip->title
 msgid "Geolocation"
@@ -351,7 +351,7 @@ msgstr "Tus preajustes"
 
 #. 6.6->settings-schema.json->section_themes->title
 msgid "Your favorite Day / Night themes"
-msgstr ""
+msgstr "Tus temas favoritos de Día/Noche"
 
 #. 6.6->settings-schema.json->disable_nightmode->description
 #. 6.4->settings-schema.json->disable_nightmode->description
@@ -697,27 +697,39 @@ msgid ""
 "6. Once you’ve made your selections, check 'Make Theme Adjustable.'\n"
 "7. Wait (less than a minute) or click on ‘Apply all changes’."
 msgstr ""
+"Puedes elegir un tema diurno y un tema nocturno. A continuación te "
+"explicamos cómo hacerlo:\n"
+"1. Para tener más tiempo, desmarca la casilla 'Hacer que el tema sea "
+"ajustable'.\n"
+"2. Haz clic en 'Abrir la configuración del sistema sobre los temas' para "
+"elegir tu tema diurno.\n"
+"3. Haz clic en 'Establecer el tema actual como tema diurno'.\n"
+"4. En la ventana 'Temas', elige tu tema nocturno.\n"
+"5. Haz clic en 'Establecer el tema actual como tema nocturno'.\n"
+"6. Una vez que hayas realizado tus selecciones, marca la casilla 'Hacer que "
+"el tema sea personalizable'.\n"
+"7. Espera (menos de un minuto) o haz clic en 'Aplicar todos los cambios'."
 
 #. 6.6->settings-schema.json->theme_adjustable->description
 msgid "Make Theme Adjustable (Day / Night)"
-msgstr ""
+msgstr "Hacer que el tema sea ajustable (Día/Noche)"
 
 #. 6.6->settings-schema.json->theme_day->description
 msgid "Day Theme"
-msgstr ""
+msgstr "Tema diurno"
 
 #. 6.6->settings-schema.json->current_theme_as_day_button->description
 msgid "Set the Current Theme as the Day Theme"
-msgstr ""
+msgstr "Establecer el tema actual como tema diurno"
 
 #. 6.6->settings-schema.json->theme_night->description
 msgid "Night Theme"
-msgstr ""
+msgstr "Tema nocturno"
 
 #. 6.6->settings-schema.json->current_theme_as_night_button->description
 msgid "Set the Current Theme as the Night Theme"
-msgstr ""
+msgstr "Establecer el tema actual como tema nocturno"
 
 #. 6.6->settings-schema.json->open_system_settings_themes_button->description
 msgid "Open System Settings about Themes"
-msgstr ""
+msgstr "Abrir la configuración del sistema sobre los temas"
