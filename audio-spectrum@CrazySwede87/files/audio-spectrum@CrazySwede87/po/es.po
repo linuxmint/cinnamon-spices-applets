@@ -4,7 +4,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: audio-spectrum@CrazySwede87 2.0\n"
-"POT-Creation-Date: 2026-12-25 15:40+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-29 10:36+0100\n"
 "PO-Revision-Date: 2026-12-25 15:40+0100\n"
 "Last-Translator: Audio Spectrum contributors\n"
 "Language-Team: es\n"
@@ -13,127 +15,159 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: applet.js:240
+#. applet.js:240
 msgid "Restart Audio Spectrum"
 msgstr "Reiniciar Audio Spectrum"
 
-#: applet.js:256
+#. applet.js:256
 msgid "Could not restart Audio Spectrum."
 msgstr "No se ha podido reiniciar Audio Spectrum."
 
-#: applet.js:311
-#: applet.js:354
+#. applet.js:311 applet.js:354
 msgid "Install CAVA"
 msgstr "Instalar CAVA"
 
-#: applet.js:312
+#. applet.js:312
 msgid "CAVA is missing. Right-click Audio Spectrum and choose Install CAVA."
-msgstr "Falta CAVA. Haz clic derecho en Audio Spectrum y elige «Instalar CAVA»."
+msgstr ""
+"Falta CAVA. Haz clic derecho en Audio Spectrum y elige «Instalar CAVA»."
 
-#: applet.js:334
-msgid "Could not open the installer. Install the cava package using your system's package manager."
-msgstr "No se ha podido abrir el instalador. Instala el paquete cava con el gestor de paquetes de tu sistema."
+#. applet.js:334
+msgid ""
+"Could not open the installer. Install the cava package using your system's "
+"package manager."
+msgstr ""
+"No se ha podido abrir el instalador. Instala el paquete cava con el gestor "
+"de paquetes de tu sistema."
 
-#: applet.js:335
-msgid "Audio Spectrum needs CAVA to display the spectrum. Would you like to install it now?"
-msgstr "Audio Spectrum necesita CAVA para mostrar el espectro. ¿Quieres instalarlo ahora?"
+#. applet.js:335
+msgid ""
+"Audio Spectrum needs CAVA to display the spectrum. Would you like to install "
+"it now?"
+msgstr ""
+"Audio Spectrum necesita CAVA para mostrar el espectro. ¿Quieres instalarlo "
+"ahora?"
 
-#: applet.js:336
+#. applet.js:336
 msgid "You can also right-click the applet later and choose Install CAVA."
-msgstr "También puedes hacer clic derecho en la miniaplicación más tarde y elegir «Instalar CAVA»."
+msgstr ""
+"También puedes hacer clic derecho en la miniaplicación más tarde y elegir "
+"«Instalar CAVA»."
 
-#: applet.js:342
-#: applet.js:762
+#. applet.js:342 applet.js:762
 msgid "OK"
 msgstr "OK"
 
-#: applet.js:342
+#. applet.js:342
 msgid "Later"
 msgstr "Más tarde"
 
-#: applet.js:634
+#. applet.js:634
 msgid "Check for CAVA updates"
 msgstr "Buscar actualizaciones de CAVA"
 
-#: applet.js:658
-msgid "Could not verify an update for the active CAVA. Check your system's package manager."
-msgstr "No se han podido comprobar las actualizaciones de la versión activa de CAVA. Consulta el gestor de paquetes de tu sistema."
+#. applet.js:658
+msgid ""
+"Could not verify an update for the active CAVA. Check your system's package "
+"manager."
+msgstr ""
+"No se han podido comprobar las actualizaciones de la versión activa de CAVA. "
+"Consulta el gestor de paquetes de tu sistema."
 
-#: applet.js:660
-msgid "The active CAVA is outside the system package path. Updating the system package may not change it."
-msgstr "La versión activa de CAVA está fuera de la ruta del paquete del sistema. Es posible que actualizar ese paquete no afecte a la versión activa."
+#. applet.js:660
+msgid ""
+"The active CAVA is outside the system package path. Updating the system "
+"package may not change it."
+msgstr ""
+"La versión activa de CAVA está fuera de la ruta del paquete del sistema. Es "
+"posible que actualizar ese paquete no afecte a la versión activa."
 
-#: applet.js:683
+#. applet.js:683
 msgid "No newer version of CAVA is available in the local package list."
-msgstr "La lista local de paquetes no contiene ninguna versión más reciente de CAVA."
+msgstr ""
+"La lista local de paquetes no contiene ninguna versión más reciente de CAVA."
 
-#: applet.js:696
+#. applet.js:696
 msgid "The CAVA package is on hold."
 msgstr "El paquete CAVA está retenido."
 
-#: applet.js:698
+#. applet.js:698
+#, javascript-format
 msgid "Available from your package manager: CAVA %s"
 msgstr "Disponible en el gestor de paquetes: CAVA %s"
 
-#: applet.js:710
+#. applet.js:710
+#, javascript-format
 msgid "Active CAVA: %s"
 msgstr "Versión activa de CAVA: %s"
 
-#: applet.js:712
+#. applet.js:712
 msgid "Audio Spectrum — CAVA updates"
 msgstr "Audio Spectrum — Actualizaciones de CAVA"
 
-#: applet.js:715
+#. applet.js:715
 msgid "Close"
 msgstr "Cerrar"
 
-#: applet.js:727
+#. applet.js:727
 msgid "Open Update Manager"
 msgstr "Abrir el gestor de actualizaciones"
 
-#: applet.js:733
+#. applet.js:733
 msgid "Open your system's package manager to review updates."
-msgstr "Abre el gestor de paquetes de tu sistema para consultar las actualizaciones."
+msgstr ""
+"Abre el gestor de paquetes de tu sistema para consultar las actualizaciones."
 
-#: applet.js:754
+#. applet.js:754
 msgid "Audio Spectrum — CAVA compatibility"
 msgstr "Audio Spectrum — Compatibilidad con CAVA"
 
-#: applet.js:755
-msgid "CAVA %s detected. Compatibility mode is active. Audio Spectrum has adjusted the frequency balance for this version."
-msgstr "Se ha detectado CAVA %s. El modo de compatibilidad está activo. Audio Spectrum ha ajustado el equilibrio de frecuencias para esta versión."
+#. applet.js:755
+#, javascript-format
+msgid ""
+"CAVA %s detected. Compatibility mode is active. Audio Spectrum has adjusted "
+"the frequency balance for this version."
+msgstr ""
+"Se ha detectado CAVA %s. El modo de compatibilidad está activo. Audio "
+"Spectrum ha ajustado el equilibrio de frecuencias para esta versión."
 
-#: applet.js:757
+#. applet.js:757
 msgid "Don't show this message again"
 msgstr "No volver a mostrar este mensaje"
 
-#: applet.js:897
-#: applet.js:916
+#. applet.js:897 applet.js:916
+#, javascript-format
 msgid "Sensitivity: %s"
 msgstr "Sensibilidad: %s"
 
-#: applet.js:908
+#. applet.js:908
 msgid "Unknown skin"
 msgstr "Diseño desconocido"
 
-#: applet.js:911
+#. applet.js:911
 msgid "CAVA (version unknown)"
 msgstr "CAVA (versión desconocida)"
 
-#: applet.js:912
+#. applet.js:912
+#, javascript-format
 msgid "%s bars"
 msgstr "%s barras"
 
-#: applet.js:919
+#. applet.js:914
+msgid "treble"
+msgstr "agudos"
+
 #. settings-schema.json->frequency_balance->options
+#. applet.js:919
 msgid "Original"
 msgstr "Original"
 
-#: applet.js:920
+#. applet.js:920
+#, javascript-format
 msgid "%s FPS"
 msgstr "%s FPS"
 
-#: applet.js:1303
+#. applet.js:1302
 msgid "Restart CAVA"
 msgstr "Reiniciar CAVA"
 
@@ -143,7 +177,12 @@ msgstr "Audio Spectrum"
 
 #. metadata.json->description
 msgid "System audio spectrum visualizer for the Cinnamon panel"
-msgstr "Visualizador del espectro de audio del sistema para el panel de Cinnamon"
+msgstr ""
+"Visualizador del espectro de audio del sistema para el panel de Cinnamon"
+
+#. metadata.json->contributors
+msgid "claudiux"
+msgstr "claudiux"
 
 #. settings-schema.json->appearance->title
 msgid "Audio Spectrum — Display"
@@ -233,21 +272,17 @@ msgstr "Wide Boys"
 msgid "Pulse"
 msgstr "Pulse"
 
-#. settings-schema.json->bar_count->description
-msgid "Visible spectrum bar count"
-msgstr "Recuento de barras en el espectro visible"
-
 #. settings-schema.json->bar_count->units
 msgid "EQ bars"
 msgstr "Barras de ecualización"
 
+#. settings-schema.json->bar_count->description
+msgid "Visible spectrum bar count"
+msgstr "Recuento de barras en el espectro visible"
+
 #. settings-schema.json->channel_mode->description
 msgid "Spectrum channel mode"
 msgstr "Modo de canales del espectro"
-
-#. settings-schema.json->channel_mode->tooltip
-msgid "Stereo requires at least 60 bars. Below 60, Combined is used until you raise the bar count again."
-msgstr "El modo estéreo requiere al menos 60 barras. Por debajo de 60 se usa el modo combinado hasta que vuelva a aumentar el número de barras."
 
 #. settings-schema.json->channel_mode->options
 msgid "Combined"
@@ -261,38 +296,48 @@ msgstr "Estéreo – Agudos en el centro"
 msgid "Stereo – Bass center"
 msgstr "Estéreo – Graves en el centro"
 
+#. settings-schema.json->channel_mode->tooltip
+msgid ""
+"Stereo requires at least 60 bars. Below 60, Combined is used until you raise "
+"the bar count again."
+msgstr ""
+"El modo estéreo requiere al menos 60 barras. Por debajo de 60 se usa el modo "
+"combinado hasta que vuelva a aumentar el número de barras."
+
 #. settings-schema.json->stereo_separator->description
 msgid "Stereo center separator"
 msgstr "Separador central estéreo"
 
 #. settings-schema.json->stereo_separator->tooltip
 msgid "Show a divider between the left and right channels in stereo mode."
-msgstr "Mostrar una línea entre los canales izquierdo y derecho en modo estéreo."
-
-#. settings-schema.json->sensitivity->description
-msgid "Audio Spectrum input sensitivity"
-msgstr "Sensibilidad de entrada del espectro de audio"
+msgstr ""
+"Mostrar una línea entre los canales izquierdo y derecho en modo estéreo."
 
 #. settings-schema.json->sensitivity->units
 #. settings-schema.json->gravity->units
 msgid "%"
 msgstr "%"
 
+#. settings-schema.json->sensitivity->description
+msgid "Audio Spectrum input sensitivity"
+msgstr "Sensibilidad de entrada del espectro de audio"
+
 #. settings-schema.json->wheel_sensitivity->description
 msgid "Adjust sensitivity with Ctrl + mouse wheel"
 msgstr "Ajustar la sensibilidad con Ctrl y la rueda del ratón"
 
 #. settings-schema.json->wheel_sensitivity->tooltip
-msgid "Hold Ctrl and scroll up or down over the spectrum to change its sensitivity. A short readout shows the new value."
-msgstr "Coloca el puntero sobre el espectro, mantén pulsada la tecla Ctrl y gira la rueda hacia arriba o hacia abajo para ajustar la sensibilidad. El nuevo valor se mostrará brevemente."
+msgid ""
+"Hold Ctrl and scroll up or down over the spectrum to change its sensitivity. "
+"A short readout shows the new value."
+msgstr ""
+"Coloca el puntero sobre el espectro, mantén pulsada la tecla Ctrl y gira la "
+"rueda hacia arriba o hacia abajo para ajustar la sensibilidad. El nuevo "
+"valor se mostrará brevemente."
 
 #. settings-schema.json->frequency_balance->description
 msgid "Spectrum frequency balance"
 msgstr "Equilibrio de frecuencias del espectro"
-
-#. settings-schema.json->frequency_balance->tooltip
-msgid "Original keeps the existing response. Balanced EQ lifts mids and treble. Treble enhanced gives high frequencies a stronger boost. Only the display changes."
-msgstr "«Original» conserva la respuesta actual. «Ecualización equilibrada» realza los medios y los agudos. «Agudos reforzados» realza aún más los agudos. Solo cambia la visualización."
 
 #. settings-schema.json->frequency_balance->options
 msgid "Balanced EQ"
@@ -302,15 +347,25 @@ msgstr "Ecualización equilibrada"
 msgid "Treble enhanced"
 msgstr "Agudos reforzados"
 
-#. settings-schema.json->bar_width->description
-msgid "Spectrum bar thickness"
-msgstr "Grosor de la barra del espectro"
+#. settings-schema.json->frequency_balance->tooltip
+msgid ""
+"Original keeps the existing response. Balanced EQ lifts mids and treble. "
+"Treble enhanced gives high frequencies a stronger boost. Only the display "
+"changes."
+msgstr ""
+"«Original» conserva la respuesta actual. «Ecualización equilibrada» realza "
+"los medios y los agudos. «Agudos reforzados» realza aún más los agudos. Solo "
+"cambia la visualización."
 
 #. settings-schema.json->bar_width->units
 #. settings-schema.json->height->units
 #. settings-schema.json->separator->units
 msgid "PX"
 msgstr "PX"
+
+#. settings-schema.json->bar_width->description
+msgid "Spectrum bar thickness"
+msgstr "Grosor de la barra del espectro"
 
 #. settings-schema.json->height_mode->description
 msgid "Spectrum height mode"
@@ -353,8 +408,12 @@ msgid "Panel color mode"
 msgstr "Modo de color del panel"
 
 #. settings-schema.json->panel_color_mode->tooltip
-msgid "Automatically detect the panel background, or force the light/dark skin variant"
-msgstr "Detectar automáticamente el fondo del panel o forzar la variante de tema claro u oscuro"
+msgid ""
+"Automatically detect the panel background, or force the light/dark skin "
+"variant"
+msgstr ""
+"Detectar automáticamente el fondo del panel o forzar la variante de tema "
+"claro u oscuro"
 
 #. settings-schema.json->panel_color_mode->options
 msgid "Auto detect"
@@ -373,8 +432,13 @@ msgid "Show spectrum details on hover"
 msgstr "Mostrar los detalles del espectro al pasar el puntero"
 
 #. settings-schema.json->show_tooltip->tooltip
-msgid "Show versions, skin, visible bars, sensitivity and FPS. Installation help stays available when CAVA is missing."
-msgstr "Muestra las versiones, el diseño, el número de barras visibles, la sensibilidad y los FPS. La ayuda de instalación sigue disponible si falta CAVA."
+msgid ""
+"Show versions, skin, visible bars, sensitivity and FPS. Installation help "
+"stays available when CAVA is missing."
+msgstr ""
+"Muestra las versiones, el diseño, el número de barras visibles, la "
+"sensibilidad y los FPS. La ayuda de instalación sigue disponible si falta "
+"CAVA."
 
 #. settings-schema.json->animation->title
 msgid "Audio Spectrum — Motion"
@@ -408,13 +472,13 @@ msgstr "60 FPS"
 msgid "Spectrum fall speed (higher is faster)"
 msgstr "Velocidad de caída del espectro (a mayor valor, mayor velocidad)"
 
-#. settings-schema.json->peak_hold->description
-msgid "Peak marker hold time (0 disables it)"
-msgstr "Tiempo de retención del marcador de pico (0 lo desactiva)"
-
 #. settings-schema.json->peak_hold->units
 msgid "ms"
 msgstr "ms"
+
+#. settings-schema.json->peak_hold->description
+msgid "Peak marker hold time (0 disables it)"
+msgstr "Tiempo de retención del marcador de pico (0 lo desactiva)"
 
 #. settings-schema.json->reset->title
 msgid "Audio Spectrum — Reset"
@@ -430,4 +494,5 @@ msgstr "Restablecer la configuración del espectro de audio"
 
 #. settings-schema.json->restore_defaults->tooltip
 msgid "Reset every Audio Spectrum option to its original value"
-msgstr "Restablece todas las opciones del espectro de audio a su valor original"
+msgstr ""
+"Restablece todas las opciones del espectro de audio a su valor original"
