@@ -1,0 +1,267 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "pGeneral",
+      "pAutomation",
+      "pAppearance"
+    ],
+    "pGeneral": {
+      "type": "page",
+      "title": "General",
+      "sections": [
+        "sectionBehavior",
+        "sectionStartup",
+        "sectionNotifications"
+      ]
+    },
+    "pAutomation": {
+      "type": "page",
+      "title": "Automation",
+      "sections": [
+        "sectionFullscreen",
+        "sectionApps",
+        "sectionPower"
+      ]
+    },
+    "pAppearance": {
+      "type": "page",
+      "title": "Appearance & Shortcuts",
+      "sections": [
+        "sectionPanel",
+        "sectionShortcuts"
+      ]
+    },
+    "sectionBehavior": {
+      "type": "section",
+      "title": "Power & Screen Behavior",
+      "keys": [
+        "inhibit-scope",
+        "default-duration",
+        "use-systemd-inhibit"
+      ]
+    },
+    "sectionStartup": {
+      "type": "section",
+      "title": "Startup",
+      "keys": [
+        "start-enabled",
+        "startup-delay",
+        "startup-duration"
+      ]
+    },
+    "sectionNotifications": {
+      "type": "section",
+      "title": "Notifications",
+      "keys": [
+        "notify-on-toggle",
+        "notify-on-auto"
+      ]
+    },
+    "sectionFullscreen": {
+      "type": "section",
+      "title": "Fullscreen Detection",
+      "keys": [
+        "auto-fullscreen"
+      ]
+    },
+    "sectionApps": {
+      "type": "section",
+      "title": "Watched Applications",
+      "keys": [
+        "auto-apps",
+        "watched-apps"
+      ]
+    },
+    "sectionPower": {
+      "type": "section",
+      "title": "Battery & Power Protection",
+      "keys": [
+        "disable-on-battery",
+        "disable-on-low-battery",
+        "low-battery-threshold"
+      ]
+    },
+    "sectionPanel": {
+      "type": "section",
+      "title": "Panel Display",
+      "keys": [
+        "icon-style",
+        "icon-animation-enabled",
+        "custom-active-icon",
+        "custom-inactive-icon",
+        "show-timer-label"
+      ]
+    },
+    "sectionShortcuts": {
+      "type": "section",
+      "title": "Keyboard Shortcut",
+      "keys": [
+        "toggle-keybinding"
+      ]
+    }
+  },
+  "inhibit-scope": {
+    "type": "combobox",
+    "default": "both",
+    "description": "What to prevent when active",
+    "options": {
+      "Keep screen awake & prevent sleep": "both",
+      "Keep screen awake only (allow sleep)": "screen",
+      "Prevent sleep only (allow screen to turn off)": "suspend"
+    },
+    "tooltip": "Choose whether Caffeine prevents the screen from turning off, stops the computer from sleeping, or both."
+  },
+  "default-duration": {
+    "type": "combobox",
+    "default": 0,
+    "description": "Default duration on click",
+    "options": {
+      "Indefinite (until turned off)": 0,
+      "15 minutes": 900,
+      "30 minutes": 1800,
+      "1 hour": 3600,
+      "2 hours": 7200,
+      "4 hours": 14400
+    },
+    "tooltip": "Duration used when left-clicking the icon or pressing the keyboard shortcut."
+  },
+  "use-systemd-inhibit": {
+    "type": "switch",
+    "default": true,
+    "description": "Extra system sleep protection",
+    "tooltip": "Adds an extra background lock so your screen stays awake reliably on both X11 and Wayland."
+  },
+  "start-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Start enabled when logging in",
+    "tooltip": "Automatically activates Caffeine whenever you turn on your computer and log in."
+  },
+  "startup-delay": {
+    "type": "spinbutton",
+    "default": 2,
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "units": "seconds",
+    "dependency": "start-enabled",
+    "description": "Startup delay",
+    "tooltip": "Wait a few seconds after login before activating Caffeine."
+  },
+  "startup-duration": {
+    "type": "combobox",
+    "default": 0,
+    "dependency": "start-enabled",
+    "description": "Duration when started at login",
+    "options": {
+      "Indefinite (until turned off)": 0,
+      "15 minutes": 900,
+      "30 minutes": 1800,
+      "1 hour": 3600,
+      "2 hours": 7200,
+      "4 hours": 14400
+    }
+  },
+  "notify-on-toggle": {
+    "type": "switch",
+    "default": false,
+    "description": "Show notification when toggled manually"
+  },
+  "notify-on-auto": {
+    "type": "switch",
+    "default": true,
+    "description": "Show notification when timer ends or battery protection triggers"
+  },
+  "auto-fullscreen": {
+    "type": "switch",
+    "default": false,
+    "description": "Auto-enable for fullscreen windows",
+    "tooltip": "Automatically keeps your screen awake while watching videos or playing games in fullscreen (works on X11 and Wayland). Turns off when you exit fullscreen."
+  },
+  "auto-apps": {
+    "type": "switch",
+    "default": false,
+    "description": "Auto-enable when specific apps are open",
+    "tooltip": "Automatically keeps the screen awake while any listed application is running."
+  },
+  "watched-apps": {
+    "type": "list",
+    "dependency": "auto-apps",
+    "description": "Watched applications",
+    "tooltip": "Enter the application name or identifier (e.g. vlc, mpv, obs, steam).",
+    "columns": [
+      {
+        "id": "app",
+        "title": "Application name or identifier",
+        "type": "string"
+      }
+    ],
+    "default": [
+      { "app": "vlc" },
+      { "app": "mpv" },
+      { "app": "obs" }
+    ]
+  },
+  "disable-on-battery": {
+    "type": "switch",
+    "default": false,
+    "description": "Turn off automatically when unplugged",
+    "tooltip": "Immediately turns off Caffeine when your laptop switches to battery power."
+  },
+  "disable-on-low-battery": {
+    "type": "switch",
+    "default": true,
+    "description": "Turn off automatically on low battery",
+    "tooltip": "Turns off Caffeine when battery charge drops to or below the threshold."
+  },
+  "low-battery-threshold": {
+    "type": "spinbutton",
+    "default": 20,
+    "min": 5,
+    "max": 60,
+    "step": 5,
+    "units": "%",
+    "dependency": "disable-on-low-battery",
+    "description": "Low battery threshold"
+  },
+  "icon-style": {
+    "type": "combobox",
+    "default": "color",
+    "description": "Panel icon style",
+    "options": {
+      "Colored (with animated steam)": "color",
+      "Symbolic (adapts to panel theme)": "symbolic",
+      "Custom icons": "custom"
+    }
+  },
+  "icon-animation-enabled": {
+    "type": "switch",
+    "default": true,
+    "description": "Animate panel icon",
+    "tooltip": "Plays a smooth pop animation on toggle and rising steam animation in colored mode."
+  },
+  "custom-active-icon": {
+    "type": "iconfilechooser",
+    "default": "",
+    "dependency": "icon-style=custom",
+    "description": "Custom active icon"
+  },
+  "custom-inactive-icon": {
+    "type": "iconfilechooser",
+    "default": "",
+    "dependency": "icon-style=custom",
+    "description": "Custom inactive icon"
+  },
+  "show-timer-label": {
+    "type": "switch",
+    "default": true,
+    "description": "Show countdown timer next to panel icon"
+  },
+  "toggle-keybinding": {
+    "type": "keybinding",
+    "default": "",
+    "description": "Toggle Caffeine",
+    "tooltip": "Global keyboard shortcut to turn Caffeine on or off."
+  }
+}

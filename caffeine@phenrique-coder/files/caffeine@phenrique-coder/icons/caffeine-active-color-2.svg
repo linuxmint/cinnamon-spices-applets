@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="porcelain" x1="10%" y1="15%" x2="95%" y2="85%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="72%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="30%" stop-color="#ffffff"/>
+      <stop offset="75%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="saucerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="55%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <radialGradient id="saucerShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#334155" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#334155" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="espressoGrad" cx="42%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#1c0a00"/>
+      <stop offset="58%" stop-color="#451a03"/>
+      <stop offset="86%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <linearGradient id="steamFade2" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.1"/>
+      <stop offset="45%" stop-color="#fffbeb" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="22.5" cy="42.2" rx="17.2" ry="3.8" fill="url(#saucerGrad)" stroke="#64748b" stroke-width="0.6"/>
+  <ellipse cx="22.5" cy="41.4" rx="14.2" ry="2.4" fill="#e2e8f0" opacity="0.55"/>
+  <ellipse cx="22.5" cy="40.9" rx="10.2" ry="2.0" fill="url(#saucerShadow)"/>
+
+  <path d="M34.0 21.8 H38.8 A4.8 4.8 0 0 1 38.8 31.8 H33.5" fill="none" stroke="#94a3b8" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M34.0 21.4 H38.6 A4.6 4.6 0 0 1 38.6 31.2 H33.5" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+
+  <path d="M9.0 18.8 H36.0 V28.8 A13.5 12.6 0 0 1 22.5 41.4 A13.5 12.6 0 0 1 9.0 28.8 Z" fill="url(#porcelain)" stroke="#94a3b8" stroke-width="0.6"/>
+  <path d="M12.2 22.5 C12.0 28.5, 13.0 33.8, 15.6 37.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+
+  <ellipse cx="22.5" cy="18.8" rx="13.5" ry="3.7" fill="url(#rimGrad)" stroke="#94a3b8" stroke-width="0.5"/>
+  <ellipse cx="22.5" cy="19.1" rx="11.6" ry="2.8" fill="#475569" opacity="0.35"/>
+  <ellipse cx="22.5" cy="19.6" rx="11.3" ry="2.45" fill="url(#espressoGrad)"/>
+  <ellipse cx="18.2" cy="19.2" rx="3.2" ry="0.65" fill="#fde68a" opacity="0.35"/>
+
+  <!-- Realistic wispy steam (Frame 2: rising & swaying) -->
+  <g stroke="url(#steamFade2)" stroke-linecap="round" fill="none">
+    <path d="M16.2 13.5 C18.2 10.2, 14.4 7.4, 16.6 3.8" stroke-width="1.8"/>
+    <path d="M22.5 12.6 C24.8 9.0, 20.4 6.2, 22.8 2.4" stroke-width="2.1"/>
+    <path d="M28.8 13.5 C30.8 10.2, 27.0 7.4, 29.2 3.8" stroke-width="1.8"/>
+  </g>
+</svg>

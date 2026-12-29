@@ -1,0 +1,285 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: caffeine@phenrique-coder 1.0.0\n"
+"POT-Creation-Date: 2026-12-28 10:45-0300\n"
+"PO-Revision-Date: 2026-12-28 10:45-0300\n"
+"Last-Translator: phenrique-coder\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Caffeine"
+msgstr "Caffeine"
+
+msgid "Keep your screen awake and prevent suspend with timers, startup activation, fullscreen/app detection, battery protection, and X11/Wayland support."
+msgstr "通过定时、开机自启、全屏/应用检测、电池保护以及 X11/Wayland 支持来保持屏幕常亮并防止系统休眠。"
+
+msgid "General"
+msgstr "常规"
+
+msgid "Automation"
+msgstr "自动化"
+
+msgid "Appearance & Shortcuts"
+msgstr "外观与快捷键"
+
+msgid "Power & Screen Behavior"
+msgstr "屏幕与电源行为"
+
+msgid "Startup"
+msgstr "启动"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Fullscreen Detection"
+msgstr "全屏检测"
+
+msgid "Watched Applications"
+msgstr "监控的应用"
+
+msgid "Battery & Power Protection"
+msgstr "电池与电源保护"
+
+msgid "Panel Display"
+msgstr "面板显示"
+
+msgid "Keyboard Shortcut"
+msgstr "键盘快捷键"
+
+msgid "What to prevent when active"
+msgstr "激活时阻止的操作"
+
+msgid "Choose whether Caffeine prevents the screen from turning off, stops the computer from sleeping, or both."
+msgstr "选择 Caffeine 阻止关闭屏幕、阻止电脑休眠或两者兼而有之。"
+
+msgid "Keep screen awake & prevent sleep"
+msgstr "保持屏幕常亮并阻止休眠"
+
+msgid "Keep screen awake only (allow sleep)"
+msgstr "仅保持屏幕常亮（允许休眠）"
+
+msgid "Prevent sleep only (allow screen to turn off)"
+msgstr "仅阻止休眠（允许关闭屏幕）"
+
+msgid "Default duration on click"
+msgstr "点击时的默认持续时间"
+
+msgid "Duration used when left-clicking the icon or pressing the keyboard shortcut."
+msgstr "左键点击图标或按快捷键时使用的持续时间。"
+
+msgid "Indefinite (until turned off)"
+msgstr "无限期（直到手动关闭）"
+
+msgid "15 minutes"
+msgstr "15 分钟"
+
+msgid "30 minutes"
+msgstr "30 分钟"
+
+msgid "1 hour"
+msgstr "1 小时"
+
+msgid "2 hours"
+msgstr "2 小时"
+
+msgid "4 hours"
+msgstr "4 小时"
+
+msgid "Extra system sleep protection"
+msgstr "额外的系统休眠保护"
+
+msgid "Adds an extra background lock so your screen stays awake reliably on both X11 and Wayland."
+msgstr "添加后台系统锁，以确保在 X11 和 Wayland 下都能可靠保持屏幕常亮。"
+
+msgid "Start enabled when logging in"
+msgstr "登录时自动启用"
+
+msgid "Automatically activates Caffeine whenever you turn on your computer and log in."
+msgstr "每次开机登录时自动激活 Caffeine。"
+
+msgid "Startup delay"
+msgstr "启动延迟"
+
+msgid "Wait a few seconds after login before activating Caffeine."
+msgstr "登录后等待几秒再激活 Caffeine。"
+
+msgid "seconds"
+msgstr "秒"
+
+msgid "Duration when started at login"
+msgstr "登录启动时的持续时间"
+
+msgid "Show notification when toggled manually"
+msgstr "手动切换时显示通知"
+
+msgid "Show notification when timer ends or battery protection triggers"
+msgstr "计时结束或电池保护触发时显示通知"
+
+msgid "Auto-enable for fullscreen windows"
+msgstr "全屏窗口时自动启用"
+
+msgid "Automatically keeps your screen awake while watching videos or playing games in fullscreen (works on X11 and Wayland). Turns off when you exit fullscreen."
+msgstr "全屏看视频或玩游戏时自动保持屏幕常亮（支持 X11 和 Wayland），退出全屏后自动关闭。"
+
+msgid "Auto-enable when specific apps are open"
+msgstr "特定应用运行时自动启用"
+
+msgid "Automatically keeps the screen awake while any listed application is running."
+msgstr "当列表中的任意应用运行时自动保持屏幕常亮。"
+
+msgid "Watched applications"
+msgstr "监控的应用"
+
+msgid "Enter the application name or identifier (e.g. vlc, mpv, obs, steam)."
+msgstr "输入应用名称或标识符（例如 vlc、mpv、obs、steam）。"
+
+msgid "Application name or identifier"
+msgstr "应用名称或标识符"
+
+msgid "Turn off automatically when unplugged"
+msgstr "使用电池时自动关闭"
+
+msgid "Immediately turns off Caffeine when your laptop switches to battery power."
+msgstr "拔掉电源切换到电池供电时立即关闭 Caffeine。"
+
+msgid "Turn off automatically on low battery"
+msgstr "低电量时自动关闭"
+
+msgid "Turns off Caffeine when battery charge drops to or below the threshold."
+msgstr "当电池电量低于设定阈值时关闭 Caffeine。"
+
+msgid "Low battery threshold"
+msgstr "低电量阈值"
+
+msgid "%"
+msgstr "%"
+
+msgid "Panel icon style"
+msgstr "面板图标样式"
+
+msgid "Colored (with animated steam)"
+msgstr "彩色（带蒸汽动画）"
+
+msgid "Symbolic (adapts to panel theme)"
+msgstr "符号（自适应面板主题）"
+
+msgid "Custom icons"
+msgstr "自定义图标"
+
+msgid "Animate panel icon"
+msgstr "面板图标动画"
+
+msgid "Plays a smooth pop animation on toggle and rising steam animation in colored mode."
+msgstr "切换时播放缩放动画，彩色模式下播放上升蒸汽动画。"
+
+msgid "Custom active icon"
+msgstr "自定义激活图标"
+
+msgid "Custom inactive icon"
+msgstr "自定义未激活图标"
+
+msgid "Show countdown timer next to panel icon"
+msgstr "在图标旁显示倒计时"
+
+msgid "Toggle Caffeine"
+msgstr "切换 Caffeine"
+
+msgid "Global keyboard shortcut to turn Caffeine on or off."
+msgstr "用于开启或关闭 Caffeine 的全局快捷键。"
+
+msgid "Keep screen awake"
+msgstr "保持屏幕常亮"
+
+msgid "Activate for..."
+msgstr "激活时长..."
+
+msgid "Enable on startup"
+msgstr "开机时自动启用"
+
+msgid "Caffeine enabled for %s"
+msgstr "Caffeine 已启用 %s"
+
+msgid "Caffeine enabled (indefinite)"
+msgstr "Caffeine 已启用（无限期）"
+
+msgid "Caffeine disabled"
+msgstr "Caffeine 已禁用"
+
+msgid "Timer expired — normal power management resumed."
+msgstr "计时结束 — 已恢复正常电源管理。"
+
+msgid "Switched to battery power — Caffeine disabled automatically."
+msgstr "已切换至电池供电 — Caffeine 已自动关闭。"
+
+msgid "Battery at %d%% — Caffeine disabled automatically."
+msgstr "电池电量 %d%% — Caffeine 已自动关闭。"
+
+msgid "%dh %dm"
+msgstr "%d小时 %d分"
+
+msgid "%dh"
+msgstr "%d小时"
+
+msgid "%d min"
+msgstr "%d 分钟"
+
+msgid "Active — %s left"
+msgstr "已激活 — 剩余 %s"
+
+msgid "Caffeine: Active (%s remaining)\nMode: %s\nSession: %s"
+msgstr "Caffeine：已激活（剩余 %s）\n模式：%s\n会话：%s"
+
+msgid "Active — Indefinite"
+msgstr "已激活 — 无限期"
+
+msgid "Caffeine: Active (Indefinite)\nMode: %s\nSession: %s"
+msgstr "Caffeine：已激活（无限期）\n模式：%s\n会话：%s"
+
+msgid "Fullscreen"
+msgstr "全屏"
+
+msgid "App running"
+msgstr "应用运行中"
+
+msgid "Active (Auto: %s)"
+msgstr "已激活（自动：%s）"
+
+msgid "Caffeine: Auto-active (%s)\nMode: %s\nSession: %s"
+msgstr "Caffeine：自动激活（%s）\n模式：%s\n会话：%s"
+
+msgid "Inactive"
+msgstr "未激活"
+
+msgid "Caffeine: Inactive (click to keep awake)\nSession: %s"
+msgstr "Caffeine：未激活（点击保持常亮）\n会话：%s"
+
+msgid "Screen awake only"
+msgstr "仅保持屏幕常亮"
+
+msgid "Prevent suspend only"
+msgstr "仅阻止休眠"
+
+msgid "Screen & suspend"
+msgstr "屏幕与休眠"
+
+msgid "Indefinite"
+msgstr "无限期"
+
+msgid "By %s  •  Session: %s"
+msgstr "作者：%s  •  会话：%s"
+
+msgid "• Left-click: Toggle on/off\n• Middle-click: Quick 30-minute timer\n• Right-click: Presets, startup toggle & settings"
+msgstr "• 左键点击：开启/关闭\n• 中键点击：快速 30 分钟定时\n• 右键点击：预设、开机自启与设置"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "Configure"
+msgstr "配置"
+
+msgid "Close"
+msgstr "关闭"
+

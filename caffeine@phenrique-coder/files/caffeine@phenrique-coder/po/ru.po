@@ -1,0 +1,285 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: caffeine@phenrique-coder 1.0.0\n"
+"POT-Creation-Date: 2026-12-28 10:45-0300\n"
+"PO-Revision-Date: 2026-12-28 10:45-0300\n"
+"Last-Translator: phenrique-coder\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Caffeine"
+msgstr "Caffeine"
+
+msgid "Keep your screen awake and prevent suspend with timers, startup activation, fullscreen/app detection, battery protection, and X11/Wayland support."
+msgstr "Не давайте экрану гаснуть и предотвращайте спящий режим с помощью таймеров, автозапуска, отслеживания полноэкранного режима/программ, защиты батареи и поддержки X11/Wayland."
+
+msgid "General"
+msgstr "Основные"
+
+msgid "Automation"
+msgstr "Автоматизация"
+
+msgid "Appearance & Shortcuts"
+msgstr "Внешний вид и горячие клавиши"
+
+msgid "Power & Screen Behavior"
+msgstr "Поведение экрана и питания"
+
+msgid "Startup"
+msgstr "Запуск"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Fullscreen Detection"
+msgstr "Полноэкранный режим"
+
+msgid "Watched Applications"
+msgstr "Отслеживаемые приложения"
+
+msgid "Battery & Power Protection"
+msgstr "Защита батареи и питания"
+
+msgid "Panel Display"
+msgstr "Отображение на панели"
+
+msgid "Keyboard Shortcut"
+msgstr "Горячая клавиша"
+
+msgid "What to prevent when active"
+msgstr "Что предотвращать при активности"
+
+msgid "Choose whether Caffeine prevents the screen from turning off, stops the computer from sleeping, or both."
+msgstr "Выберите, должен ли Caffeine блокировать отключение экрана, спящий режим или оба."
+
+msgid "Keep screen awake & prevent sleep"
+msgstr "Не гасить экран и запретить сон"
+
+msgid "Keep screen awake only (allow sleep)"
+msgstr "Только не гасить экран (разрешить сон)"
+
+msgid "Prevent sleep only (allow screen to turn off)"
+msgstr "Только запретить сон (разрешить гасить экран)"
+
+msgid "Default duration on click"
+msgstr "Длительность по умолчанию при клике"
+
+msgid "Duration used when left-clicking the icon or pressing the keyboard shortcut."
+msgstr "Длительность при нажатии левой кнопкой мыши или горячей клавишей."
+
+msgid "Indefinite (until turned off)"
+msgstr "Бессрочно (до выключения)"
+
+msgid "15 minutes"
+msgstr "15 минут"
+
+msgid "30 minutes"
+msgstr "30 минут"
+
+msgid "1 hour"
+msgstr "1 час"
+
+msgid "2 hours"
+msgstr "2 часа"
+
+msgid "4 hours"
+msgstr "4 часа"
+
+msgid "Extra system sleep protection"
+msgstr "Дополнительная системная защита от сна"
+
+msgid "Adds an extra background lock so your screen stays awake reliably on both X11 and Wayland."
+msgstr "Добавляет фоновую блокировку для надёжной работы как в X11, так и в Wayland."
+
+msgid "Start enabled when logging in"
+msgstr "Включать автоматически при входе"
+
+msgid "Automatically activates Caffeine whenever you turn on your computer and log in."
+msgstr "Автоматически активирует Caffeine при каждом входе в систему."
+
+msgid "Startup delay"
+msgstr "Задержка при запуске"
+
+msgid "Wait a few seconds after login before activating Caffeine."
+msgstr "Подождать несколько секунд после входа перед активацией Caffeine."
+
+msgid "seconds"
+msgstr "сек."
+
+msgid "Duration when started at login"
+msgstr "Длительность при запуске"
+
+msgid "Show notification when toggled manually"
+msgstr "Уведомлять при ручном переключении"
+
+msgid "Show notification when timer ends or battery protection triggers"
+msgstr "Уведомлять об окончании таймера или срабатывании защиты батареи"
+
+msgid "Auto-enable for fullscreen windows"
+msgstr "Автоматически включать в полноэкранном режиме"
+
+msgid "Automatically keeps your screen awake while watching videos or playing games in fullscreen (works on X11 and Wayland). Turns off when you exit fullscreen."
+msgstr "Не даёт экрану гаснуть при просмотре видео или в играх (X11 и Wayland). Отключается при выходе из полноэкранного режима."
+
+msgid "Auto-enable when specific apps are open"
+msgstr "Автоматически включать при открытых программах"
+
+msgid "Automatically keeps the screen awake while any listed application is running."
+msgstr "Поддерживает экран активным, пока запущено любое из указанных приложений."
+
+msgid "Watched applications"
+msgstr "Отслеживаемые приложения"
+
+msgid "Enter the application name or identifier (e.g. vlc, mpv, obs, steam)."
+msgstr "Введите имя или идентификатор приложения (например: vlc, mpv, obs, steam)."
+
+msgid "Application name or identifier"
+msgstr "Имя или идентификатор приложения"
+
+msgid "Turn off automatically when unplugged"
+msgstr "Автоматически отключать от батареи"
+
+msgid "Immediately turns off Caffeine when your laptop switches to battery power."
+msgstr "Немедленно отключает Caffeine при переходе на питание от батареи."
+
+msgid "Turn off automatically on low battery"
+msgstr "Автоматически отключать при низком заряде"
+
+msgid "Turns off Caffeine when battery charge drops to or below the threshold."
+msgstr "Отключает Caffeine, когда заряд батареи опускается ниже порога."
+
+msgid "Low battery threshold"
+msgstr "Порог низкого заряда"
+
+msgid "%"
+msgstr "%"
+
+msgid "Panel icon style"
+msgstr "Стиль значка на панели"
+
+msgid "Colored (with animated steam)"
+msgstr "Цветной (с анимацией пара)"
+
+msgid "Symbolic (adapts to panel theme)"
+msgstr "Символический (под тему панели)"
+
+msgid "Custom icons"
+msgstr "Свои значки"
+
+msgid "Animate panel icon"
+msgstr "Анимация значка"
+
+msgid "Plays a smooth pop animation on toggle and rising steam animation in colored mode."
+msgstr "Плавная анимация при переключении и поднимающийся пар в цветном режиме."
+
+msgid "Custom active icon"
+msgstr "Свой активный значок"
+
+msgid "Custom inactive icon"
+msgstr "Свой неактивный значок"
+
+msgid "Show countdown timer next to panel icon"
+msgstr "Показывать таймер рядом со значком"
+
+msgid "Toggle Caffeine"
+msgstr "Переключить Caffeine"
+
+msgid "Global keyboard shortcut to turn Caffeine on or off."
+msgstr "Глобальная горячая клавиша для включения и выключения Caffeine."
+
+msgid "Keep screen awake"
+msgstr "Не гасить экран"
+
+msgid "Activate for..."
+msgstr "Включить на..."
+
+msgid "Enable on startup"
+msgstr "Включать при запуске"
+
+msgid "Caffeine enabled for %s"
+msgstr "Caffeine включён на %s"
+
+msgid "Caffeine enabled (indefinite)"
+msgstr "Caffeine включён (бессрочно)"
+
+msgid "Caffeine disabled"
+msgstr "Caffeine отключён"
+
+msgid "Timer expired — normal power management resumed."
+msgstr "Таймер истёк — восстановлено обычное управление питанием."
+
+msgid "Switched to battery power — Caffeine disabled automatically."
+msgstr "Переход на батарею — Caffeine автоматически отключён."
+
+msgid "Battery at %d%% — Caffeine disabled automatically."
+msgstr "Заряд батареи %d%% — Caffeine автоматически отключён."
+
+msgid "%dh %dm"
+msgstr "%dч %dм"
+
+msgid "%dh"
+msgstr "%dч"
+
+msgid "%d min"
+msgstr "%d мин"
+
+msgid "Active — %s left"
+msgstr "Активно — осталось %s"
+
+msgid "Caffeine: Active (%s remaining)\nMode: %s\nSession: %s"
+msgstr "Caffeine: Активно (осталось %s)\nРежим: %s\nСессия: %s"
+
+msgid "Active — Indefinite"
+msgstr "Активно — Бессрочно"
+
+msgid "Caffeine: Active (Indefinite)\nMode: %s\nSession: %s"
+msgstr "Caffeine: Активно (Бессрочно)\nРежим: %s\nСессия: %s"
+
+msgid "Fullscreen"
+msgstr "Полный экран"
+
+msgid "App running"
+msgstr "Запущено приложение"
+
+msgid "Active (Auto: %s)"
+msgstr "Активно (Авто: %s)"
+
+msgid "Caffeine: Auto-active (%s)\nMode: %s\nSession: %s"
+msgstr "Caffeine: Авто-активно (%s)\nРежим: %s\nСессия: %s"
+
+msgid "Inactive"
+msgstr "Неактивно"
+
+msgid "Caffeine: Inactive (click to keep awake)\nSession: %s"
+msgstr "Caffeine: Неактивно (нажмите для активации)\nСессия: %s"
+
+msgid "Screen awake only"
+msgstr "Только не гасить экран"
+
+msgid "Prevent suspend only"
+msgstr "Только запретить сон"
+
+msgid "Screen & suspend"
+msgstr "Экран и сон"
+
+msgid "Indefinite"
+msgstr "Бессрочно"
+
+msgid "By %s  •  Session: %s"
+msgstr "Автор: %s  •  Сессия: %s"
+
+msgid "• Left-click: Toggle on/off\n• Middle-click: Quick 30-minute timer\n• Right-click: Presets, startup toggle & settings"
+msgstr "• Левый клик: Вкл/выкл\n• Средний клик: Быстрый таймер на 30 мин\n• Правый клик: Пресеты, автозапуск и настройки"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "Configure"
+msgstr "Настроить"
+
+msgid "Close"
+msgstr "Закрыть"
+

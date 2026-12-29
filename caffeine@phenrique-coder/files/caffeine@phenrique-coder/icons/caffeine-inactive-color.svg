@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="porcelainOff" x1="10%" y1="15%" x2="95%" y2="85%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="55%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <radialGradient id="emptyWell" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="70%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </radialGradient>
+  </defs>
+
+  <g opacity="0.72">
+    <ellipse cx="22.5" cy="42.2" rx="17.2" ry="3.8" fill="#94a3b8" stroke="#475569" stroke-width="0.6"/>
+    <ellipse cx="22.5" cy="41.2" rx="13.5" ry="2.2" fill="#cbd5e1" opacity="0.45"/>
+
+    <path d="M34.0 21.8 H38.8 A4.8 4.8 0 0 1 38.8 31.8 H33.5" fill="none" stroke="#64748b" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M34.0 21.4 H38.6 A4.6 4.6 0 0 1 38.6 31.2 H33.5" fill="none" stroke="#cbd5e1" stroke-width="2.0" stroke-linecap="round"/>
+
+    <path d="M9.0 18.8 H36.0 V28.8 A13.5 12.6 0 0 1 22.5 41.4 A13.5 12.6 0 0 1 9.0 28.8 Z" fill="url(#porcelainOff)" stroke="#64748b" stroke-width="0.6"/>
+    <ellipse cx="22.5" cy="18.8" rx="13.5" ry="3.7" fill="#cbd5e1" stroke="#64748b" stroke-width="0.5"/>
+    <ellipse cx="22.5" cy="19.3" rx="11.3" ry="2.45" fill="url(#emptyWell)"/>
+  </g>
+</svg>
