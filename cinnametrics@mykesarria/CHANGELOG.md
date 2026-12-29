@@ -1,3 +1,9 @@
+# 0.9.1 - Popup alignment (2026-12-29)
+
+### Fixed
+- Popup: the arrow of an expanded or collapsed group could stop slightly tilted, mostly on a busy system. Cinnamon turns it by the height of its animation and never sets the final angle.
+- Popup: read-only values, such as the network interface or the graphics driver, ended further right than the clickable ones. All values now share one right edge.
+
 # 0.9.0 - Accuracy audit and multi-hardware validation (2026-12-21)
 
 ### Fixed (audit)

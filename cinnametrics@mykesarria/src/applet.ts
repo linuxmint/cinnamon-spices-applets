@@ -4,7 +4,7 @@ const Mainloop = imports.mainloop;
 const Settings = imports.ui.settings;
 const GLibApplet = imports.gi.GLib;
 const StApplet = imports.gi.St;
-const CINNAMETRICS_VERSION = "0.9.0";
+const CINNAMETRICS_VERSION = "0.9.1";
 
 class CinnaMetricsApplet extends Applet.Applet {
   private readonly metadata: CinnaMetrics.AppletMetadata;

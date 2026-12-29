@@ -1,6 +1,6 @@
 # Architecture
 
-How CinnaMetrics 0.9.0 works and the rules a change must keep. Hardware sources
+How CinnaMetrics 0.9.1 works and the rules a change must keep. Hardware sources
 and their known limits are in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## Overview

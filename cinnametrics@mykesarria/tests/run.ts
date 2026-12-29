@@ -1633,6 +1633,25 @@ namespace CinnaMetricsTests {
     m.setPinnedMetrics(new Set(["memory.used.percent"]));eq(row.pinLabel.get_text(),"\u2713");
     m.setInteraction({...CinnaMetrics.DEFAULT_POPUP_INTERACTION,showStatus:false});eq(row.pinLabel.visible,false);assert(row.item.actor.reactive);m.destroy();
   });
+  test("Read-only rows reserve the membership column so every value ends at the same edge", () => {
+    const m=new CinnaMetrics.MetricsMenu({},0,new CinnaMetrics.I18n(),opts,()=>{},undefined,appearance,()=>{});
+    m.receive(snapshot(),opts);m.toggle();const row=(m as any).rows.get("interface");
+    assert(!row.metricId);assert(row.pinLabel);eq(row.item.actors[0].children.at(-1),row.pinLabel);
+    eq(row.pinLabel.get_text(),"");assert(row.pinLabel.visible!==false);assert(row.pinLabel.style_class.includes("cinnametrics-selection"));
+    m.setInteraction({...CinnaMetrics.DEFAULT_POPUP_INTERACTION,showStatus:false});eq(row.pinLabel.visible,false,"no empty column without marks");
+    m.setInteraction(CinnaMetrics.DEFAULT_POPUP_INTERACTION);eq(row.pinLabel.visible,true);m.destroy();
+    const plain=new CinnaMetrics.MetricsMenu({},0,new CinnaMetrics.I18n(),opts,()=>{});
+    plain.receive(snapshot(),opts);assert(!(plain as any).rows.get("interface").pinLabel);plain.destroy();
+  });
+  test("Expandable groups finish with an exact arrow angle after Cinnamon's animation", () => {
+    const m=new CinnaMetrics.MetricsMenu({},0,new CinnaMetrics.I18n(),opts,()=>{},undefined,appearance,()=>{});
+    m.receive(snapshot(),opts);m.toggle();const item=(m as any).groups.get("cores").item;
+    // Cinnamon derives the angle from the animated height, whose last frame may lag.
+    item._triangle.rotation_angle_z=84.8;item.menu.open(true);eq(item._triangle.rotation_angle_z,90);
+    item._triangle.rotation_angle_z=3.8;item.menu.close(true);eq(item._triangle.rotation_angle_z,0);
+    item.menu.actor.get_direction=()=>imports.gi.St.TextDirection.RTL;
+    item._triangle.rotation_angle_z=-84.8;item.menu.open(true);eq(item._triangle.rotation_angle_z,-90);m.destroy();
+  });
   test("Popup main RAM and temperature map to the default layout metric IDs", () => {
     const m=menu();eq((m as any).rows.get("ram").metricId,"memory.used.percent");
     eq((m as any).rows.get("cpu-temp-average").metricId,"temperature.cpu.average");

@@ -1,4 +1,4 @@
-# Hardware compatibility model — CinnaMetrics 0.9.0
+# Hardware compatibility model — CinnaMetrics 0.9.1
 
 CinnaMetrics does not ship hardware drivers. It consumes telemetry exposed by the running Linux kernel/driver stack and ranks sources by semantics rather than by device model.
 
@@ -77,6 +77,7 @@ CinnaMetrics supports Cinnamon top/bottom and left/right panels. Horizontal pane
 
 - Tested on Linux Mint 27 (Adrien, Ubuntu 26.04 base) with Cinnamon 6.8.4 (Wayland session), CJS 140.3, Muffin 6.8.6, Python 3.14.4 and Linux kernel 7.0.
 - Version 0.9.0 tested on Linux Mint 27 with Cinnamon 6.8.7 on Intel hardware, in both the X11 and the Wayland session, including suspend/resume.
+- Version 0.9.1 tested on Linux Mint 27 with Cinnamon 6.8.7 (X11) on an AMD A10-9700 with Radeon R7 graphics (amdgpu): readings compared with the kernel at idle and under CPU and GPU load.
 - System icon theme resolution includes XApp Symbolic Icon (`xsi-*-symbolic`) fallbacks so `Mint-Y` / `Mint-Y-Dark` / `Adwaita` resolve hardware icons alongside standard themes.
 - Applet translations are read from Cinnamon's user locale directory (`~/.local/share/locale`), where Cinnamon installs them; without a catalog there the applet shows English. Nothing is written at startup.
 - Sampling defers during Cinnamon `Overview` and `Expo` transition animations to avoid compositor frame hitches.

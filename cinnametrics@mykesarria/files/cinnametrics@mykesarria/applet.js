@@ -4666,6 +4666,11 @@ var CinnaMetrics;
             this.attachIcon(item, icon ?? (id === "cores" ? "cpu" : "network"));
             parent.addMenuItem(item);
             const openSignal = item.menu.connect("open-state-changed", (_menu, open) => {
+                // Cinnamon turns the arrow by the animated height and never sets the final
+                // angle: when the last frame lags, the arrow stays visibly tilted.
+                const rtl = item.menu.actor.get_direction?.() === St.TextDirection.RTL;
+                if (item._triangle)
+                    item._triangle.rotation_angle_z = open ? (rtl ? -90 : 90) : 0;
                 if (open && !this.disposed)
                     this.collapseCompetingSubmenus(id);
                 if (open)
@@ -4774,7 +4779,9 @@ var CinnaMetrics;
             this.flexLabel(name);
             content.add(name, { expand: true, x_fill: true, y_align: St.Align.MIDDLE });
             content.add(val, { y_align: St.Align.MIDDLE });
-            const pinLabel = interactive ? new St.Label({ text: "+", style_class: "cinnametrics-selection", reactive: false }) : undefined;
+            // Read-only rows keep the column empty, so every value ends at the same edge.
+            const pinLabel = this.onTogglePanelMetric
+                ? new St.Label({ text: interactive ? "+" : "", style_class: "cinnametrics-selection", reactive: false }) : undefined;
             if (pinLabel)
                 content.add(pinLabel, { y_align: St.Align.MIDDLE });
             item.addActor(content, { span: -1, expand: true, align: St.Align.START });
@@ -4897,12 +4904,13 @@ var CinnaMetrics;
          * A reading that cannot be clicked is still live information, not disabled. */
         keepReadable(actor) { actor.remove_style_pseudo_class("insensitive"); }
         updateRowState(row) {
+            if (row.pinLabel)
+                row.pinLabel.visible = this.interaction.showStatus;
             if (!row.metricId || !this.onTogglePanelMetric)
                 return;
             const active = this.pinned.has(row.metricId);
             if (row.pinLabel) {
                 row.pinLabel.set_text(active ? "\u2713" : "+");
-                row.pinLabel.visible = this.interaction.showStatus;
                 // Opacity (not visibility) keeps the column width, so values never shift.
                 row.pinLabel.opacity = active || (row.item.active && this.interaction.clickToggle) ? 255 : 0;
             }
@@ -5394,7 +5402,7 @@ const Mainloop = imports.mainloop;
 const Settings = imports.ui.settings;
 const GLibApplet = imports.gi.GLib;
 const StApplet = imports.gi.St;
-const CINNAMETRICS_VERSION = "0.9.0";
+const CINNAMETRICS_VERSION = "0.9.1";
 class CinnaMetricsApplet extends Applet.Applet {
     constructor(metadata, orientation, panelHeight, instanceId) {
         super(orientation, panelHeight, instanceId);

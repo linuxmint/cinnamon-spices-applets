@@ -5,6 +5,8 @@ Keep the readings you need in the panel and open the popup for more detail.
 
 ![CinnaMetrics: sudden-rise pulse, panel organizer, alert colors and graphics card readings](screenshot.png)
 
+*The images on this page show the real interface with example data. The readings you get depend on your hardware and driver.*
+
 ## Features
 
 - CPU usage, logical CPU readings, frequency, load and uptime.

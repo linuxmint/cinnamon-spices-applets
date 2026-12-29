@@ -195,7 +195,7 @@ state.scrollAt = (actor, delta) => {
   return null;
 };
 class SubItem extends MenuItem {
-  constructor(title) { super(title); this.menu = new SubMenu(); }
+  constructor(title) { super(title); this.menu = new SubMenu(); this._triangle = { rotation_angle_z: 0 }; }
   destroy() { this.menu.destroy(); super.destroy(); }
 }
 class Manager { constructor() { this.menus = []; } addMenu(menu) { this.menus.push(menu); } removeMenu(menu) { this.menus = this.menus.filter(x => x !== menu); } }
@@ -345,7 +345,7 @@ global.imports = {
     idle_add(fn) { const id = ++state.timerId; state.timers.set(id, {ms: -1, fn}); return id; },
     source_remove(id) { state.timers.delete(id); }
   },
-  gi: { St: {ScrollView, PolicyType: {NEVER: 0, AUTOMATIC: 1}, Label: Actor, BoxLayout: Actor, Icon: Actor, Button: Actor, Align: {START: 0, END: 1, MIDDLE: 2}, Side: {TOP: 0, BOTTOM: 1, LEFT: 2, RIGHT: 3}, IconType: {SYMBOLIC: 0},
+  gi: { St: {ScrollView, TextDirection: {NONE: 0, LTR: 1, RTL: 2}, PolicyType: {NEVER: 0, AUTOMATIC: 1}, Label: Actor, BoxLayout: Actor, Icon: Actor, Button: Actor, Align: {START: 0, END: 1, MIDDLE: 2}, Side: {TOP: 0, BOTTOM: 1, LEFT: 2, RIGHT: 3}, IconType: {SYMBOLIC: 0},
       Settings: {get: () => ({animations_enabled: state.animationsEnabled})}, TextureCache: {get_default: () => textureCache}}, Clutter: {ActorAlign: {FILL: 0, START: 1, END: 2, CENTER: 3}, EventType: {BUTTON_PRESS: 1, BUTTON_RELEASE: 2, KEY_PRESS: 3}},
     GLib: {get_user_data_dir: () => '/home/test/.local/share', SOURCE_REMOVE: false, SOURCE_CONTINUE: true, file_test: file => fs.existsSync(file), FileTest: {EXISTS: 1}, get_monotonic_time: () => state.now * 1000, get_language_names: () => [state.gettextLocale === 'en' ? 'en_US.UTF-8' : 'pt_BR.UTF-8'], get_home_dir: () => '/home/test', PRIORITY_DEFAULT: 0,
       mkdir_with_parents: () => 0, canonicalize_filename: (target, base) => path.resolve(base, target), path_get_dirname: path.dirname},

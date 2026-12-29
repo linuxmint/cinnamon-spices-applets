@@ -1,6 +1,6 @@
 {
   "name": "cinnametrics",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
   "description": "A TypeScript-first dynamic hardware and system monitor applet for Cinnamon.",
   "license": "GPL-3.0-or-later",
