@@ -698,6 +698,8 @@ class Sound150Applet extends Applet.TextIconApplet {
         this._icon_name = '';
         this._icon_path = null;
         this._iconTimeoutId = null;
+        this._artDirChangedId = null;
+        this._loopArtFetchedForTitle = null;
         this._iconLooping = true;
 
         this.scrollEventId = this.actor.connect("scroll-event", (...args) => this._onScrollEvent(...args));
@@ -859,6 +861,11 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
      unmonitor_art_dir() {
+        if (this._artDirChangedId != null) {
+            clearTimeout(this._artDirChangedId);
+            this._artDirChangedId = null;
+        }
+
         if (this.artsMonitor == null || this.artsMonitorId == null || this.artsMonitor.is_cancelled()) return;
 
         this.artsMonitor.disconnect(this.artsMonitorId);
@@ -904,6 +911,15 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
     on_art_dir_changed() {
+        if (this._artDirChangedId != null)
+            clearTimeout(this._artDirChangedId);
+        this._artDirChangedId = setTimeout(() => {
+            this._artDirChangedId = null;
+            this._on_art_dir_changed_real();
+        }, 500);
+    }
+
+    _on_art_dir_changed_real() {
         const icon_dir = Gio.file_new_for_path(ICONDIR);
         const art_dir = Gio.file_new_for_path(ARTDIR);
         const make_icon_script = `${PATH2SCRIPTS}/make_icon.sh`;
@@ -1524,6 +1540,7 @@ class Sound150Applet extends Applet.TextIconApplet {
                 this._on_sound_settings_change();
 
                 this._loopArtId = null;
+                this._loopArtFetchedForTitle = null;
                 this._artLooping = this.showalbum;
                 this._loopArtId = timeout_add_seconds(10, () => {
                     this.loopArt();
@@ -1567,6 +1584,10 @@ class Sound150Applet extends Applet.TextIconApplet {
         this._iconLooping = false;
         this._artLooping = false;
         this._loopArtId = null;
+        if (this._artDirChangedId != null) {
+            clearTimeout(this._artDirChangedId);
+            this._artDirChangedId = null;
+        }
         this.startingUp = true;
         if (this.actor && (this.actor.get_stage() != null) && this._control && (this._control.get_state() != Cvc.MixerControlState.CLOSED)) {
             try {
@@ -2120,7 +2141,16 @@ class Sound150Applet extends Applet.TextIconApplet {
         if (!this._artLooping) return;
 
         //~ if (this._playerctl && this._imagemagick && this.is_empty(ALBUMART_PICS_DIR)) {
-        if (this._playerctl && this._imagemagick && this.is_empty(ARTDIR)) {
+        // Fetch a missing cover once per title. setAppletText() updates
+        // title_text_old before this loop runs, so the title-change spawn
+        // below is usually skipped; retrying whenever ARTDIR is empty would
+        // otherwise respawn get_album_art.sh every 10 seconds.
+        let currentTitle = "";
+        if (this._activePlayer && this._players && this._players[this._activePlayer])
+            currentTitle = this._players[this._activePlayer]._title || "";
+        if (this._playerctl && this._imagemagick && this.is_empty(ARTDIR) &&
+            this._loopArtFetchedForTitle !== currentTitle) {
+            this._loopArtFetchedForTitle = currentTitle;
             if (this.runAsync) {
                 Util.spawnCommandLineAsync("/usr/bin/env bash -c %s/get_album_art.sh".format(PATH2SCRIPTS));
             } else {
