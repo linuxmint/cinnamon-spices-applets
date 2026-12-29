@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: sound150@claudiux 6.16.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-20 22:03+0100\n"
+"POT-Creation-Date: 2026-12-26 02:01+0100\n"
 "PO-Revision-Date: 2026-11-04 10:18+0100\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: \n"
@@ -19,22 +19,22 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 
 #. 6.2/applet.js:138 4.4/applet.js:72 5.4/applet.js:132 4.6/applet.js:73
-#. 6.6/applet.js:225 2.8/applet.js:65 6.4/applet.js:190 3.4/applet.js:65
+#. 6.6/applet.js:213 2.8/applet.js:65 6.4/applet.js:190 3.4/applet.js:65
 msgid "Playing"
 msgstr "Lejátszás"
 
 #. 6.2/applet.js:139 4.4/applet.js:73 5.4/applet.js:133 4.6/applet.js:74
-#. 6.6/applet.js:226 2.8/applet.js:66 6.4/applet.js:191 3.4/applet.js:66
+#. 6.6/applet.js:214 2.8/applet.js:66 6.4/applet.js:191 3.4/applet.js:66
 msgid "Paused"
 msgstr "Szüneteltetve"
 
 #. 6.2/applet.js:140 4.4/applet.js:74 5.4/applet.js:134 4.6/applet.js:75
-#. 6.6/applet.js:227 2.8/applet.js:67 6.4/applet.js:192 3.4/applet.js:67
+#. 6.6/applet.js:215 2.8/applet.js:67 6.4/applet.js:192 3.4/applet.js:67
 msgid "Stopped"
 msgstr "Leállítva"
 
 #. 6.2/applet.js:238 6.2/applet.js:2042 4.4/applet.js:1034 5.4/applet.js:224
-#. 5.4/applet.js:1964 4.6/applet.js:1050 6.6/applet.js:729
+#. 5.4/applet.js:1964 4.6/applet.js:1050 6.6/applet.js:718
 #. 6.6/lib/volumeSlider.js:50 6.6/lib/volumeSlider.js:56 2.8/applet.js:1277
 #. 6.4/applet.js:604 6.4/lib/volumeSlider.js:39 6.4/lib/volumeSlider.js:45
 #. 3.4/applet.js:1199
@@ -43,8 +43,8 @@ msgstr "Mikrofon"
 
 #. 6.2/applet.js:254 6.2/applet.js:2954 6.2/applet.js:3122 4.4/applet.js:1403
 #. 4.4/applet.js:1497 5.4/applet.js:241 5.4/applet.js:2742 5.4/applet.js:2902
-#. 4.6/applet.js:137 4.6/applet.js:1428 4.6/applet.js:1523 6.6/applet.js:2296
-#. 6.6/applet.js:2558 6.6/lib/volumeSlider.js:68 2.8/applet.js:1650
+#. 4.6/applet.js:137 4.6/applet.js:1428 4.6/applet.js:1523 6.6/applet.js:2285
+#. 6.6/applet.js:2547 6.6/lib/volumeSlider.js:68 2.8/applet.js:1650
 #. 2.8/applet.js:1735 6.4/applet.js:1903 6.4/applet.js:2110
 #. 6.4/lib/volumeSlider.js:57 3.4/applet.js:1577 3.4/applet.js:1662
 msgid "Volume"
@@ -64,8 +64,8 @@ msgstr "Videók"
 #. 4.4/applet.js:591 4.4/applet.js:723 4.4/applet.js:727 5.4/applet.js:1118
 #. 5.4/applet.js:1401 5.4/applet.js:1404 5.4/applet.js:1407 5.4/applet.js:1441
 #. 5.4/applet.js:1450 5.4/applet.js:2715 5.4/applet.js:2749 4.6/applet.js:600
-#. 4.6/applet.js:727 4.6/applet.js:731 6.6/applet.js:2258 6.6/applet.js:2262
-#. 6.6/applet.js:2347 6.6/applet.js:2349 6.6/lib/s150PopupMenu.js:277
+#. 4.6/applet.js:727 4.6/applet.js:731 6.6/applet.js:2247 6.6/applet.js:2251
+#. 6.6/applet.js:2336 6.6/applet.js:2338 6.6/lib/s150PopupMenu.js:277
 #. 6.6/lib/s150PopupMenu.js:624 6.6/lib/s150PopupMenu.js:627
 #. 6.6/lib/s150PopupMenu.js:629 6.6/lib/s150PopupMenu.js:661
 #. 6.6/lib/s150PopupMenu.js:668 2.8/applet.js:529 2.8/applet.js:761
@@ -89,7 +89,7 @@ msgstr "Ismeretlen album"
 #. 6.2/applet.js:1497 6.2/applet.js:2964 4.4/applet.js:593 4.4/applet.js:739
 #. 5.4/applet.js:1120 5.4/applet.js:1435 5.4/applet.js:1444 5.4/applet.js:1447
 #. 5.4/applet.js:1455 5.4/applet.js:2752 4.6/applet.js:602 4.6/applet.js:743
-#. 6.6/applet.js:2260 6.6/applet.js:2353 6.6/lib/s150PopupMenu.js:279
+#. 6.6/applet.js:2249 6.6/applet.js:2342 6.6/lib/s150PopupMenu.js:279
 #. 6.6/lib/s150PopupMenu.js:654 6.6/lib/s150PopupMenu.js:664
 #. 6.6/lib/s150PopupMenu.js:666 6.6/lib/s150PopupMenu.js:674 2.8/applet.js:531
 #. 2.8/applet.js:777 6.4/applet.js:1867 6.4/applet.js:1920
@@ -185,59 +185,59 @@ msgid "Shuffle"
 msgstr "Váltogatás"
 
 #. 6.2/applet.js:2023 4.4/applet.js:1019 5.4/applet.js:1945 4.6/applet.js:1035
-#. 6.6/applet.js:625 2.8/applet.js:1262 6.4/applet.js:494 3.4/applet.js:1184
+#. 6.6/applet.js:614 2.8/applet.js:1262 6.4/applet.js:494 3.4/applet.js:1184
 msgid "Mute output"
 msgstr "Kimenet némítása"
 
 #. 6.2/applet.js:2024 4.4/applet.js:1020 5.4/applet.js:1946 4.6/applet.js:1036
-#. 6.6/applet.js:626 2.8/applet.js:1263 6.4/applet.js:495 3.4/applet.js:1185
+#. 6.6/applet.js:615 2.8/applet.js:1263 6.4/applet.js:495 3.4/applet.js:1185
 msgid "Mute input"
 msgstr "Bemenet némítása"
 
 #. 6.2/applet.js:2034 4.4/applet.js:1026 5.4/applet.js:1956 4.6/applet.js:1042
-#. 6.6/applet.js:719 2.8/applet.js:1269 6.4/applet.js:596 3.4/applet.js:1191
+#. 6.6/applet.js:708 2.8/applet.js:1269 6.4/applet.js:596 3.4/applet.js:1191
 msgid "Applications"
 msgstr "Alkalmazások"
 
 #. 6.2/applet.js:2035 4.4/applet.js:1027 5.4/applet.js:1957 4.6/applet.js:1043
-#. 6.6/applet.js:720 2.8/applet.js:1270 6.4/applet.js:597 3.4/applet.js:1192
+#. 6.6/applet.js:709 2.8/applet.js:1270 6.4/applet.js:597 3.4/applet.js:1192
 msgid "Output device"
 msgstr "Kimeneti eszköz"
 
 #. 6.2/applet.js:2044 4.4/applet.js:1036 5.4/applet.js:1966 4.6/applet.js:1052
-#. 6.6/applet.js:731 2.8/applet.js:1280 6.4/applet.js:606 3.4/applet.js:1202
+#. 6.6/applet.js:720 2.8/applet.js:1280 6.4/applet.js:606 3.4/applet.js:1202
 msgid "Input device"
 msgstr "Bemeneti eszköz"
 
-#. 6.2/applet.js:2057 5.4/applet.js:1979 6.6/applet.js:743 6.4/applet.js:618
+#. 6.2/applet.js:2057 5.4/applet.js:1979 6.6/applet.js:732 6.4/applet.js:618
 msgid "Easy Effects"
 msgstr "Easy Effects"
 
-#. 6.2/applet.js:2064 5.4/applet.js:1986 6.6/applet.js:752 6.4/applet.js:627
+#. 6.2/applet.js:2064 5.4/applet.js:1986 6.6/applet.js:741 6.4/applet.js:627
 msgid "Pulse Effects"
 msgstr "Pulse Effects"
 
-#. 6.2/applet.js:2116 5.4/applet.js:2030 6.6/applet.js:1162 6.6/applet.js:1185
+#. 6.2/applet.js:2116 5.4/applet.js:2030 6.6/applet.js:1151 6.6/applet.js:1174
 #. 6.4/applet.js:915 6.4/applet.js:938
 #, javascript-format
 msgid "Are you sure you want to remove '%s'?"
 msgstr "Biztosan eltávolítja a következőt: „%s”?"
 
-#. 6.2/applet.js:2970 5.4/applet.js:2758 6.6/applet.js:2361 6.4/applet.js:1928
+#. 6.2/applet.js:2970 5.4/applet.js:2758 6.6/applet.js:2350 6.4/applet.js:1928
 msgid "The 'playerctl' package is required!"
 msgstr "A „playerctl” csomag telepítése szükséges!"
 
-#. 6.2/applet.js:2971 5.4/applet.js:2759 6.6/applet.js:2362 6.4/applet.js:1929
+#. 6.2/applet.js:2971 5.4/applet.js:2759 6.6/applet.js:2351 6.4/applet.js:1929
 msgid "Please select 'Install playerctl' in this menu"
 msgstr "Kérem válassza „A playerctl telepítése” almenüt a menüben"
 
 #. 6.2/applet.js:3110 4.4/applet.js:1397 5.4/applet.js:2890 4.6/applet.js:1417
-#. 6.6/applet.js:349 2.8/applet.js:1644 6.4/applet.js:262 3.4/applet.js:1571
+#. 6.6/applet.js:337 2.8/applet.js:1644 6.4/applet.js:262 3.4/applet.js:1571
 msgid "Launch player"
 msgstr "Lejátszó indítása"
 
 #. 6.2/applet.js:3115 4.4/applet.js:1392 5.4/applet.js:2895 4.6/applet.js:1422
-#. 6.6/applet.js:351 2.8/applet.js:1639 6.4/applet.js:264 3.4/applet.js:1566
+#. 6.6/applet.js:339 2.8/applet.js:1639 6.4/applet.js:264 3.4/applet.js:1566
 msgid "Choose player controls"
 msgstr "Médialejátszó vezérlőelemek kiválasztása"
 
@@ -249,92 +249,92 @@ msgstr "Médialejátszó vezérlőelemek kiválasztása"
 #. 6.4->settings-schema.json->sectionSound1->title
 #. 3.4->settings-schema.json->section3->description
 #. 6.2/applet.js:3130 4.4/applet.js:1409 5.4/applet.js:2910 4.6/applet.js:1434
-#. 6.6/applet.js:2589 2.8/applet.js:1657 6.4/applet.js:2118 3.4/applet.js:1584
+#. 6.6/applet.js:2578 2.8/applet.js:1657 6.4/applet.js:2118 3.4/applet.js:1584
 msgid "Sound Settings"
 msgstr "Hangbeállítások"
 
 #. 6.6->settings-schema.json->button-reload-applet->description
 #. 6.4->settings-schema.json->button-reload-applet->description
-#. 6.2/applet.js:3135 5.4/applet.js:2915 6.6/applet.js:185 6.4/applet.js:155
+#. 6.2/applet.js:3135 5.4/applet.js:2915 6.6/applet.js:173 6.4/applet.js:155
 msgid "Reload this applet"
 msgstr "Kisalkalmazás újratöltése"
 
-#. 6.2/applet.js:3141 5.4/applet.js:2921 6.6/applet.js:2597 6.4/applet.js:2124
+#. 6.2/applet.js:3141 5.4/applet.js:2921 6.6/applet.js:2586 6.4/applet.js:2124
 msgid "Remove sound applet"
 msgstr "Távolítsa el a hangkisalkalmazást"
 
-#. 6.2/applet.js:3150 5.4/applet.js:2930 6.6/applet.js:2619 6.4/applet.js:2144
+#. 6.2/applet.js:3150 5.4/applet.js:2930 6.6/applet.js:2608 6.4/applet.js:2144
 msgid "Install playerctl"
 msgstr "A playerctl telepítése"
 
-#. 6.6/applet.js:186 scripts/install_playerctl.sh:34 scripts/install_cava.sh:34
+#. 6.6/applet.js:174 scripts/install_playerctl.sh:34 scripts/install_cava.sh:34
 #. scripts/install_imagemagick.sh:34
 msgid "Package needed!"
 msgstr ""
 
-#. 6.6/applet.js:187 scripts/install_playerctl.sh:35
+#. 6.6/applet.js:175 scripts/install_playerctl.sh:35
 #, fuzzy
 msgid "Please install: playerctl"
 msgstr "A playerctl telepítése"
 
-#. 6.6/applet.js:188 scripts/install_imagemagick.sh:35
+#. 6.6/applet.js:176 scripts/install_imagemagick.sh:35
 #, fuzzy
 msgid "Please install: imagemagick"
 msgstr "Az imagemagick telepítése"
 
-#. 6.6/applet.js:189 scripts/install_cava.sh:35
+#. 6.6/applet.js:177 scripts/install_cava.sh:35
 #, fuzzy
 msgid "Please install: cava"
 msgstr "Az imagemagick telepítése"
 
 #. 6.6->settings-schema.json->audioSpectrumSensitivity->units
-#. 6.6/applet.js:308 6.6/applet.js:403 6.6/applet.js:405 6.4/applet.js:226
+#. 6.6/applet.js:296 6.6/applet.js:392 6.6/applet.js:394 6.4/applet.js:226
 #. 6.4/applet.js:305 6.4/applet.js:307
 msgid "%"
 msgstr "%"
 
 #. 6.6->settings-schema.json->custom-commands-list->description
 #. 6.4->settings-schema.json->custom-commands-list->description
-#. 6.6/applet.js:761 6.4/applet.js:636
+#. 6.6/applet.js:750 6.4/applet.js:636
 msgid "Commands"
 msgstr "Parancsok"
 
-#. 6.6/applet.js:774 6.4/applet.js:649
+#. 6.6/applet.js:763 6.4/applet.js:649
 msgid "Album Art desklet settings"
 msgstr "Albumborító asztalkalmazás beállításai"
 
-#. 6.6/applet.js:781 6.4/applet.js:656
+#. 6.6/applet.js:770 6.4/applet.js:656
 msgid "Show Album Art on desktop"
 msgstr "Albumborító megjelenítése az asztalon"
 
-#. 6.6/applet.js:796
+#. 6.6/applet.js:785
 msgid "Show Audio Spectrum"
 msgstr ""
 
-#. 6.6/applet.js:1052 6.4/applet.js:804
+#. 6.6/applet.js:1041 6.4/applet.js:804
 msgid "You need the 'Album Art 3.0' desklet"
 msgstr "Szükséges az „Albumborító 3.0” asztalkalmazás"
 
-#. 6.6/applet.js:1053 6.4/applet.js:805
+#. 6.6/applet.js:1042 6.4/applet.js:805
 msgid ""
 "You can install it by clicking on the first button and then searching for "
 "Album."
 msgstr "Úgy telepítheti, hogy az első gombra kattint, majd rákeres az Albumra."
 
-#. 6.6/applet.js:1054 6.6/applet.js:1072 6.4/applet.js:806 6.4/applet.js:825
+#. 6.6/applet.js:1043 6.6/applet.js:1061 6.4/applet.js:806 6.4/applet.js:825
 msgid "Desklets"
 msgstr "Asztalkalmazás"
 
-#. 6.6/applet.js:1055 6.6/applet.js:1073 6.6/applet.js:1105 6.4/applet.js:807
+#. 6.6/applet.js:1044 6.6/applet.js:1062 6.6/applet.js:1094 6.4/applet.js:807
 #. 6.4/applet.js:826 6.4/applet.js:857
 msgid "Cancel"
 msgstr "Mégse"
 
-#. 6.6/applet.js:1070 6.4/applet.js:823
+#. 6.6/applet.js:1059 6.4/applet.js:823
 msgid "You need to activate the 'Album Art 3.0' desklet"
 msgstr "Be kell kapcsolnia az „Albumborító 3.0” asztalkalmazást"
 
-#. 6.6/applet.js:1071 6.4/applet.js:824
+#. 6.6/applet.js:1060 6.4/applet.js:824
 msgid ""
 "You can activate it by clicking on the first button, then searching for "
 "Album and adding it with button [+]."
@@ -343,24 +343,24 @@ msgstr ""
 "gombbal hozzáadhatja."
 
 #. metadata.json->name
-#. 6.6/applet.js:1106 6.4/applet.js:858
+#. 6.6/applet.js:1095 6.4/applet.js:858
 msgid "Enhanced Sound applet"
 msgstr "Továbbfejlesztett hangkisalkalmazás"
 
-#. 6.6/applet.js:1109 6.4/applet.js:861
+#. 6.6/applet.js:1098 6.4/applet.js:861
 msgid "Enable the OSD150 extension"
 msgstr "Az OSD150 bővítmény engedélyezése"
 
-#. 6.6/applet.js:1110 6.4/applet.js:862
+#. 6.6/applet.js:1099 6.4/applet.js:862
 msgid "To obtain an horizontal OSD, you need to enable the OSD150 extension."
 msgstr ""
 "A vízszintes OSD megjelenítéséhez engedélyeznie kell az OSD150 bővítményt."
 
-#. 6.6/applet.js:1126 6.4/applet.js:878
+#. 6.6/applet.js:1115 6.4/applet.js:878
 msgid "Download the OSD150 extension"
 msgstr "Az OSD150 bővítmény letöltése"
 
-#. 6.6/applet.js:1127 6.4/applet.js:879
+#. 6.6/applet.js:1116 6.4/applet.js:879
 msgid ""
 "To obtain an horizontal OSD, you need to download the OSD150 extension.\n"
 "Click on the Download button then search for OSD150 and select the ⬇ button."
@@ -369,35 +369,35 @@ msgstr ""
 "Kattintson a „Letöltés” gombra, majd keresse meg az OSD150 bővítményt, és "
 "válassza a „⬇” gombot."
 
-#. 6.6/applet.js:2366 6.4/applet.js:1933
+#. 6.6/applet.js:2355 6.4/applet.js:1933
 msgid "The 'imagemagick' package is required!"
 msgstr "Az „imagemagick” csomag telepítése szükséges!"
 
-#. 6.6/applet.js:2367 6.4/applet.js:1934
+#. 6.6/applet.js:2356 6.4/applet.js:1934
 msgid "Please select 'Install imagemagick' in this menu"
 msgstr "Kérem válassza „Az imagemagick telepítése” menüelemet a menüben"
 
-#. 6.6/applet.js:2371
+#. 6.6/applet.js:2360
 #, fuzzy
 msgid "The 'cava' package is required!"
 msgstr "Az „imagemagick” csomag telepítése szükséges!"
 
-#. 6.6/applet.js:2372
+#. 6.6/applet.js:2361
 #, fuzzy
 msgid "Please select 'Install cava' in this menu"
 msgstr "Kérem válassza „Az imagemagick telepítése” menüelemet a menüben"
 
 #. 6.6->settings-schema.json->remove_OsdWithNumberATJosephMcc->description
 #. 6.4->settings-schema.json->remove_OsdWithNumberATJosephMcc->description
-#. 6.6/applet.js:2605 6.4/applet.js:2132
+#. 6.6/applet.js:2594 6.4/applet.js:2132
 msgid "Remove the OsdWithNumber extension"
 msgstr "Távolítsa el az OsdWithNumber kiterjesztést"
 
-#. 6.6/applet.js:2624 6.4/applet.js:2149
+#. 6.6/applet.js:2616 6.4/applet.js:2149
 msgid "Install imagemagick"
 msgstr "Az imagemagick telepítése"
 
-#. 6.6/applet.js:2629
+#. 6.6/applet.js:2623
 #, fuzzy
 msgid "Install cava"
 msgstr "Az imagemagick telepítése"
@@ -801,7 +801,6 @@ msgid "Maximum volume (%)"
 msgstr "Maximális hangerő (%)"
 
 #. 6.2->settings-schema.json->startupVolume->description
-#. 6.6->settings-schema.json->startupVolume->description
 #. 6.4->settings-schema.json->startupVolume->description
 msgid "Volume at start-up (%)"
 msgstr "Hangerő indításkor (%)"
@@ -1624,6 +1623,11 @@ msgstr "Helyi elérési út az ikonhoz"
 #. 6.4->settings-schema.json->showalbumDelay->description
 msgid "Delay between icon and album art display (seconds)"
 msgstr "Késleltetés az ikon és az albumborító megjelenítése között (másodperc)"
+
+#. 6.6->settings-schema.json->startupVolume->description
+#, fuzzy
+msgid "Volume level when this applet starts up (%)"
+msgstr "Hangerő indításkor (%)"
 
 #. 6.6->settings-schema.json->reverseScrolling->description
 #. 6.4->settings-schema.json->reverseScrolling->description

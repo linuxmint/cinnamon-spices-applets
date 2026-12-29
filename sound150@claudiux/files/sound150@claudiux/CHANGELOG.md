@@ -1,3 +1,11 @@
+### v17.2.0~20261226
+  * Better know which packages are needed.
+  * Always show an icon in the OSD when muted/unmuted using key.
+  * Clearer message in settings.
+  * Fixes [#9551](https://github.com/linuxmint/cinnamon-spices-applets/issues/9551)
+  * Fixes [#9549](https://github.com/linuxmint/cinnamon-spices-applets/issues/9549)
+  * Fixes [#9520](https://github.com/linuxmint/cinnamon-spices-applets/issues/9520)
+
 ### v17.1.1~20261223
   * The audio spectrum is now disabled by default.
   * Suggests installing `cava` only while the audio spectrum is enabled.

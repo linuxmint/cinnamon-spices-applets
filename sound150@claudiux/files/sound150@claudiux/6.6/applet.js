@@ -51,19 +51,6 @@ var { find_program_in_path } = _require("./lib/findProgramInPath");
 var Paths = {};
 var Programs = ["playerctl", "convert", "identify", "cava"];
 for (let program of Programs) Paths[`${program}`] = null;
-var populate_Paths = async function() {
-  for (let program of Programs) {
-    await find_program_in_path(`${program}`)
-    .then((result) => {Paths[`${program}`] = result})
-    .catch(e => {global.log("find_program_in_path() error: " + e)});
-  }
-}
-
-populate_Paths()
-.then( () => {
-  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2))
-} )
-.catch( e => {global.log("populate_Paths() error: " + e)} );
 
 var {
     xml2json
@@ -95,6 +82,7 @@ const HOME_DIR = GLib.get_home_dir();
 const USER_DATA_DIR = GLib.get_user_data_dir();
 const APPLET_DIR = USER_DATA_DIR + "/cinnamon/applets/" + UUID;
 const PATH2SCRIPTS = APPLET_DIR + "/scripts";
+const APPLET_ICONS_DIR = APPLET_DIR + "/6.6/icons";
 
 const XDG_RUNTIME_DIR = GLib.getenv("XDG_RUNTIME_DIR");
 const TMP_ALBUMART_DIR = XDG_RUNTIME_DIR + "/AlbumArt";
@@ -363,6 +351,7 @@ class Sound150Applet extends Applet.TextIconApplet {
             this._on_reload_this_applet_pressed();
         });
         this.settings.bind("doNotUsePlayerctld", "doNotUsePlayerctld", () => {
+            //~ this._showFixedElements.bind(this);
             this._on_reload_this_applet_pressed();
         });
         if (this._playerctl)
@@ -1451,6 +1440,7 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
     on_spectrum_settings_changed() {
+        this._showFixedElements();
         if (this.audioSpectrumEnabled && this._cava) {
             if (this.audioSpectrum == null) {
                 this.audioSpectrum = new AudioSpectrum(this);
@@ -1692,10 +1682,12 @@ class Sound150Applet extends Applet.TextIconApplet {
         // logDebug("_toggle_out_mute()");
         if (!this._output || this.actor.get_stage() == null)
             return;
+
         var iconName = "audio-volume-";
-        var icon, volume;
+        var icon, icon_file, volume;
         var _bar_level, _volume_str;
         var _maxLevel = Math.round(this._volumeMax / this._volumeNorm * 100) / 100;
+
         if (this._output && this._output.is_muted) {
             this._output.change_is_muted(false);
             if (this.mute_out_switch)
@@ -1717,20 +1709,13 @@ class Sound150Applet extends Applet.TextIconApplet {
             else if (this.showMicUnmutedOnIcon && (this.mute_in_switch && !this.mute_in_switch.state)) iconName += "-with-mic-enabled";
 
             iconName += "-symbolic";
-            this._outputIcon = iconName;if (volume < 1)
-                iconName += "muted";
-            else if (volume < 33)
-                iconName += "low";
-            else if (volume < 67)
-                iconName += "medium";
-            else if (volume <= 100)
-                iconName += "high";
-            else
-                iconName += "overamplified";
+            //~ global.log("iconName: " + iconName);
             this._outputIcon = iconName;
 
             if (this.showMediaKeysOSD && !this.is_fullscreen()) {
-                icon = Gio.Icon.new_for_string(this._outputIcon);
+                icon_file = APPLET_ICONS_DIR + "/" + this._outputIcon + ".svg";
+                //~ global.log("_toggle_out_mute() - icon_file: " + icon_file);
+                icon = Gio.Icon.new_for_string(icon_file);
                 _bar_level = null;
                 _volume_str = "";
                 if (this.showVolumeValue === true)
@@ -1758,7 +1743,9 @@ class Sound150Applet extends Applet.TextIconApplet {
             if (this.actor && this.actor.get_stage() != null)
                 this.set_applet_icon_symbolic_name(this._outputIcon);
             if (this.showMediaKeysOSD && !this.is_fullscreen()) {
-                icon = Gio.Icon.new_for_string(this._outputIcon);
+                icon_file = APPLET_ICONS_DIR + "/" + this._outputIcon + ".svg";
+                //~ global.log("_toggle_out_mute() - icon_file: " + icon_file);
+                icon = Gio.Icon.new_for_string(icon_file);
                 if (typeof(this.volume) == "string") {
                     if (this.volume.endsWith("%"))
                         volume = parseInt(this.volume.slice(0, -1));
@@ -1842,7 +1829,7 @@ class Sound150Applet extends Applet.TextIconApplet {
         var currentVolume = this._output.volume;
         var volumeChange = (direction === null) ? true : false;
         var player = this._players[this._activePlayer];
-
+        var icon_file;
 
 
         if (direction !== null) {
@@ -1920,7 +1907,9 @@ class Sound150Applet extends Applet.TextIconApplet {
                 icon_name += "-with-mic-enabled";
             icon_name += "-symbolic";
             this._outputIcon = icon_name;
-            var icon = Gio.Icon.new_for_string(icon_name);
+            icon_file = APPLET_ICONS_DIR + "/" + this._outputIcon + ".svg";
+            //~ global.log("_volumeChange() - icon_file: " + icon_file);
+            var icon = Gio.Icon.new_for_string(icon_file);
             if (! this.keepAlbumArtIcon) // Is it enough????
                 this.set_applet_icon_symbolic_name(icon_name);
             var _bar_level = null;
@@ -2615,20 +2604,27 @@ class Sound150Applet extends Applet.TextIconApplet {
         //button Install playerctl (when it isn't installed)
         var _to = setTimeout( () => {
             clearTimeout(_to);
-            if (this.playerControl && !this._playerctl && !this.doNotUsePlayerctld) {
-                var _install_playerctl_button = this.menu.addAction(_("Install playerctl"), () => {
+            if (this.playerControl && !this._playerctl && !this.doNotUsePlayerctld && !this._install_playerctl_button) {
+                this._install_playerctl_button = this.menu.addAction(_("Install playerctl"), () => {
                     Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_playerctl.sh'".format(PATH2SCRIPTS));
                 });
             }
-            if (!this._imagemagick) {
-                var _install_imagemagick_button = this.menu.addAction(_("Install imagemagick"), () => {
+            if (this.doNotUsePlayerctld) {
+                if (this._install_playerctl_button) this._install_playerctl_button.actor.hide();
+            }
+            if (!this._imagemagick && !this._install_imagemagick_button) {
+                this._install_imagemagick_button = this.menu.addAction(_("Install imagemagick"), () => {
                     Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_imagemagick.sh'".format(PATH2SCRIPTS));
                 });
+            } else {
+                if (this._install_imagemagick_button) this._install_imagemagick_button.actor.hide();
             }
-            if (this.audioSpectrumEnabled && !this._cava) {
-                var _install_cava_button = this.menu.addAction(_("Install cava"), () => {
+            if (this.audioSpectrumEnabled && !this._cava && !this._install_cava_button) {
+                this._install_cava_button = this.menu.addAction(_("Install cava"), () => {
                     Util.spawnCommandLineAsync("/usr/bin/env bash -C '%s/install_cava.sh'".format(PATH2SCRIPTS));
                 });
+            } else {
+                if (this._install_cava_button) this._install_cava_button.actor.hide();
             }
         }, 2100);
     }
@@ -3117,6 +3113,8 @@ class Sound150Applet extends Applet.TextIconApplet {
     volume_near_icon(comesFrom="") {
         if (!this.actor || this.actor.get_stage() == null) return;
 
+        var icon_file;
+
         //~ logDebug("volume_near_icon(comesFrom="+ comesFrom +")");
         if (this.showMediaKeysOSD && !this.is_fullscreen() &&
             this.alreadyCalledBysetAppletTooltip &&
@@ -3145,7 +3143,9 @@ class Sound150Applet extends Applet.TextIconApplet {
 
                 iconName += "-symbolic";
                 this._outputIcon = iconName;
-                icon = Gio.Icon.new_for_string(this._outputIcon);
+                icon_file = APPLET_ICONS_DIR + "/" + this._outputIcon + ".svg";
+                //~ global.log("volume_near_icon() - icon_file: " + icon_file);
+                icon = Gio.Icon.new_for_string(icon_file);
                 _bar_level = null;
                 _volume_str = "";
                 if (this.showVolumeValue === true)
@@ -3157,7 +3157,7 @@ class Sound150Applet extends Applet.TextIconApplet {
                     Main.osdWindowManager.show(-1, icon, _volume_str, _bar_level, _maxLevel, this.OSDhorizontal);
                 else
                     Main.osdWindowManager.show(-1, icon, _volume_str, _bar_level);
-                //~ this.setIcon();
+                this.setIcon(); //???
             //~ logDebug("this.volume: " + this.volume);
             //~ logDebug("this.old_volume: " + this.old_volume);
         }
@@ -3192,7 +3192,7 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _reset_colors() {
-        this.color0_100 = "#e4e4e4";
+        this.color0_100 = "#ebebeb" // "#e4e4e4";
         this.color101_115 = "yellow";
         this.color116_130 = "orange";
         this.color131_150 = "red";
@@ -3277,26 +3277,33 @@ class Sound150Applet extends Applet.TextIconApplet {
 
     get _playerctl() {
         this.playerctl_path = Paths["playerctl"];
-        if (!this.playerctl_path) {
-            populate_Paths();
-        }
+        find_program_in_path("playerctl", (result) => {
+            this.playerctl_path = result;
+            Paths["playerctl"] = result;
+        });
         return this.playerControl && !this.doNotUsePlayerctld && this.playerctl_path != null;
     }
 
     get _imagemagick() {
         this.convert_path = Paths["convert"];
         this.identify_path = Paths["identify"];
-        if (!this.convert_path || !this.identify_path) {
-            populate_Paths();
-        }
+        find_program_in_path("convert", (result) => {
+            this.convert_path = result;
+            Paths["convert"] = result;
+        });
+        find_program_in_path("identify", (result) => {
+            this.identify_path = result;
+            Paths["identify"] = result;
+        });
         return this.convert_path != null && this.identify_path != null;
     }
 
     get _cava() {
         this.cava_path = Paths["cava"];
-        if (!this.cava_path) {
-            populate_Paths();
-        }
+        find_program_in_path("cava", (result) => {
+            this.cava_path = result;
+            Paths["cava"] = result;
+        });
         return this.cava_path != null;
     }
 
@@ -3331,6 +3338,21 @@ class Sound150Applet extends Applet.TextIconApplet {
 }
 Signals.addSignalMethods(Sound150Applet.prototype);
 
+var populate_Paths = async function() {
+  for (let program of Programs) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+}
+
+
 function main(metadata, orientation, panel_height, instanceId) {
+    populate_Paths()
+    .then( () => {
+        //~ global.log("Paths:" + JSON.stringify(Paths, null, 2))
+    } )
+    .catch( e => {global.log("populate_Paths() error: " + e)} );
+
     return new Sound150Applet(metadata, orientation, panel_height, instanceId);
 }

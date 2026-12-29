@@ -19,13 +19,14 @@ const Applet = imports.ui.applet;
 const PopupMenu = imports.ui.popupMenu;
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
+const St = imports.gi.St;
 const Gettext = imports.gettext;
 const Lang = imports.lang;
 const ModalDialog = imports.ui.modalDialog;
 
 const UUID = "wireguard@nicoulaj.net";
 
-Gettext.bindtextdomain(UUID, GLib.get_home_dir() + "./local/share/locale");
+Gettext.bindtextdomain(UUID, GLib.get_home_dir() + "/.local/share/locale");
 
 function _(str) {
     return Gettext.dgettext(UUID, str)
@@ -42,9 +43,9 @@ const WireGuardApplet = class WireGuardApplet extends Applet.IconApplet {
 
         this._orientation = orientation;
         this._menu_manager = null;
+        this._menu_section = null;
         this._menu = null;
-        this._net_monitor = null;
-        this._net_monitor_id = null;
+        this._nm_signal_id = null;
         this._net_interfaces = null;
         this._wg_monitor = null;
         this._wg_monitor_id = null;
@@ -56,9 +57,9 @@ const WireGuardApplet = class WireGuardApplet extends Applet.IconApplet {
 
     on_applet_added_to_panel(userEnabled) {
 
-        if (!this._net_monitor) {
-            this._net_monitor = Gio.network_monitor_get_default();
-            this._net_monitor_id = this._net_monitor.connect('network-changed', (monitor, network_available, user_data) => this._on_net_changed());
+        if (!this._nm_signal_id) {
+            // GNetworkMonitor ignores tunnels since GLib 2.90, unlike NetworkManager
+            this._nm_signal_id = Gio.DBus.system.signal_subscribe("org.freedesktop.NetworkManager", "org.freedesktop.NetworkManager", null, "/org/freedesktop/NetworkManager", null, Gio.DBusSignalFlags.NONE, () => this._on_net_changed());
         }
 
         if (!this._wg_monitor) {
@@ -75,6 +76,17 @@ const WireGuardApplet = class WireGuardApplet extends Applet.IconApplet {
             this._menu_manager = new PopupMenu.PopupMenuManager(this);
             this._menu = new Applet.AppletPopupMenu(this, this._orientation);
             this._menu_manager.addMenu(this._menu);
+
+            this._menu_section = new PopupMenu.PopupMenuSection();
+            const scroll_view = new St.ScrollView({hscrollbar_policy: St.PolicyType.NEVER, vscrollbar_policy: St.PolicyType.NEVER});
+            scroll_view.add_actor(this._menu_section.actor);
+            this._menu.addActor(scroll_view);
+
+            // AUTOMATIC reserves room for the scrollbar even when hidden, so only use it when the tunnels do not fit
+            this._menu.connect('open-state-changed', (menu, open) => {
+                if (open)
+                    scroll_view.vscrollbar_policy = menu.actor.get_preferred_height(-1)[1] >= menu.actor.get_theme_node().get_max_height() ? St.PolicyType.AUTOMATIC : St.PolicyType.NEVER;
+            });
         }
 
         if (!this._net_interfaces)
@@ -87,9 +99,9 @@ const WireGuardApplet = class WireGuardApplet extends Applet.IconApplet {
     }
 
     on_applet_removed_from_panel(deleteConfig) {
-        if (this._net_monitor) {
-            this._net_monitor.disconnect(this._net_monitor_id);
-            this._net_monitor = null;
+        if (this._nm_signal_id) {
+            Gio.DBus.system.signal_unsubscribe(this._nm_signal_id);
+            this._nm_signal_id = null;
         }
 
         if (this._wg_monitor) {
@@ -100,6 +112,7 @@ const WireGuardApplet = class WireGuardApplet extends Applet.IconApplet {
         if (this._menu_manager) {
             this._menu_manager.removeMenu(this._menu);
             this._menu = null;
+            this._menu_section = null;
             this._menu_manager = null;
         }
 
@@ -127,9 +140,12 @@ const WireGuardApplet = class WireGuardApplet extends Applet.IconApplet {
             proc.communicate_utf8_async(null, null, (proc, res) => {
                 const [ok, stdout] = proc.communicate_utf8_finish(res);
 
-                if (!ok || proc.get_exit_status() !== 0) {
+                // pkexec exits with 126 when the authentication dialog is dismissed
+                if (!ok || ![0, 126].includes(proc.get_exit_status())) {
                     this._handle_error(_("Failed toggling WireGuard interface"), stdout, false);
                 }
+
+                this._on_net_changed();
             });
 
         } catch (e) {
@@ -178,7 +194,7 @@ const WireGuardApplet = class WireGuardApplet extends Applet.IconApplet {
             for (let file, enumerator = Gio.file_new_for_path("/etc/wireguard").enumerate_children("standard::name", Gio.FileQueryInfoFlags.NONE, null); (file = enumerator.next_file(null)) !== null;)
                 if (file.get_file_type() == Gio.FileType.REGULAR && file.get_name().endsWith(".conf"))
                     interfaces.push(file.get_name().slice(0, -5));
-            return interfaces;
+            return interfaces.sort((a, b) => a.localeCompare(b, undefined, {numeric: true}));
         } catch (e) {
             this._handle_error(_("Failed accessing WireGuard configs directory, please make sure it is accessible\nsudo chmod o+r /etc/wireguard or sudo setfacl -m u:$username:rx /etc/wireguard"), e);
         }
@@ -189,7 +205,7 @@ const WireGuardApplet = class WireGuardApplet extends Applet.IconApplet {
         if (!this._menu)
             return;
 
-        this._menu.removeAll();
+        this._menu_section.removeAll();
 
         let active_ifaces = 0;
 
@@ -202,7 +218,7 @@ const WireGuardApplet = class WireGuardApplet extends Applet.IconApplet {
 
             const item = new PopupMenu.PopupSwitchMenuItem(iface, enabled);
             item.connect('toggled', (object, value) => this.on_item_toggled(iface, object, value));
-            this._menu.addMenuItem(item);
+            this._menu_section.addMenuItem(item);
         }
 
         this.set_applet_icon_name(active_ifaces > 0 ? "on" : "off");
