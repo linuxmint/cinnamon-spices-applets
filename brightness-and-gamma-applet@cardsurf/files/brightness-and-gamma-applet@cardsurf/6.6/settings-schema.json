@@ -107,8 +107,10 @@
                 "theme_adjustable",
                 "open_system_settings_themes_button",
                 "theme_day",
+                "theme_day_exists_label",
                 "current_theme_as_day_button",
                 "theme_night",
+                "theme_night_exists_label",
                 "current_theme_as_night_button",
                 "theme_adjustable",
                 "preset_reload"
@@ -511,6 +513,12 @@
         "expand-width": true
     },
 
+    "theme_day_exists_label": {
+        "type": "label",
+        "description": "⚠️",
+        "dependency": "theme_day_doesnt_exist"
+    },
+
     "current_theme_as_day_button": {
         "type": "button",
         "description": "Set the Current Theme as the Day Theme",
@@ -522,6 +530,12 @@
         "default": "",
         "description": "Night Theme",
         "expand-width": true
+    },
+
+    "theme_night_exists_label": {
+        "type": "label",
+        "description": "⚠️",
+        "dependency": "theme_night_doesnt_exist"
     },
 
     "current_theme_as_night_button": {
@@ -579,5 +593,15 @@
     "paths_xsct": {
         "type": "generic",
         "default" : "null"
+    },
+
+    "theme_night_doesnt_exist": {
+        "type": "generic",
+        "default" : false
+    },
+
+    "theme_day_doesnt_exist": {
+        "type": "generic",
+        "default" : false
     }
 }

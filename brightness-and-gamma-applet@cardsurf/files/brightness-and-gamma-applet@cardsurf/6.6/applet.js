@@ -28,6 +28,7 @@ const PopupMenu = imports.ui.popupMenu;
 const Util = imports.misc.util;
 const windowTracker = imports.gi.Cinnamon.WindowTracker.get_default();
 const ByteArray = imports.byteArray;
+const ThemeManager = imports.ui.themeManager;
 const Extension = imports.ui.extension;
 function _require(relPath) {
     if (Extension.getCurrentExtension) {
@@ -74,6 +75,7 @@ const TR_BLUE = _("Blue");
 const TR_SUNRISE = _("Sunrise");
 const TR_SUNSET = _("Sunset");
 const TR_TEMPERATURE = _("Temperature");
+const TR_THEME = _("Theme");
 
 let dummy = _("Standard values");
 dummy = _("Day-time comfort");
@@ -81,7 +83,7 @@ dummy = _("Night-time comfort");
 dummy = _("All values at maximum");
 
 var MAX_TR_LENGTH = TR_TEMPERATURE.length;
-for (let tr of [TR_BRIGHTNESS, TR_RED, TR_GREEN, TR_BLUE, TR_SUNRISE, TR_SUNSET]) {
+for (let tr of [TR_BRIGHTNESS, TR_RED, TR_GREEN, TR_BLUE, TR_SUNRISE, TR_SUNSET, TR_THEME]) {
     if (tr.length > MAX_TR_LENGTH) MAX_TR_LENGTH = tr.length;
 }
 
@@ -100,6 +102,8 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this.panel_orientation = orientation;
         this.applet_directory = this._get_applet_directory();
         this.is_running = true;
+
+        this.themeManager = new ThemeManager.ThemeManager();
 
         this.suncalc = new SunCalc.sunCalc();
 
@@ -166,9 +170,15 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
 
         var defDisplay = Display.get_default();
         var defScreen = defDisplay.get_default_screen();
-        this.defScreenName = defDisplay.get_name().split([":"])[1].trim();
+        this.defScreenName = String(defScreen.get_number());// defDisplay.get_name().split([":"])[1].trim();
         var nbOfMonitors = defDisplay.get_n_monitors();
-        this.defMonitor = defDisplay.get_monitor(defDisplay.get_name()).get_model();
+        //~ this.defMonitor = defDisplay.get_monitor(defDisplay.get_name()).get_model();
+        this.defMonitor = null;
+        this._savedMonitor = null;
+        this._monitorReady = false;
+        this._monitorGeneration = 0;
+        this._monitorValues = {};
+        this._monitorMenuItems = {};
         // var defSeats = Util.getGObjectPropertyValues(defDisplay.list_seats());
         var defSeat = defDisplay.get_default_seat();
         //~ global.log("Default Screen Name: " + this.defScreenName);
@@ -229,9 +239,11 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     on_current_theme_as_day_button_pressed() {
         var old_theme_adjustable = this.theme_adjustable;
         this.theme_adjustable = false;
-        var theme_gsettings = Gio.Settings.new("org.cinnamon.theme");
-        var theme_name = theme_gsettings.get_string("name");
-        this.theme_day = theme_name;
+        var theme_name = this.get_current_theme_name();
+        if (this.theme_exists(theme_name))
+            this.theme_day = theme_name;
+        else
+            this.theme_day = "Mint-Y-Dark";
         let _idto = setTimeout( () => {
             clearTimeout(_idto);
             this.theme_adjustable = old_theme_adjustable;
@@ -242,8 +254,11 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     on_current_theme_as_night_button_pressed() {
         var old_theme_adjustable = this.theme_adjustable;
         this.theme_adjustable = false;
-        var theme_gsettings = Gio.Settings.new("org.cinnamon.theme");
-        var theme_name = theme_gsettings.get_string("name");
+        var theme_name = this.get_current_theme_name();
+        if (this.theme_exists(theme_name))
+            this.theme_day = theme_name;
+        else
+            this.theme_day = "Mint-Y";
         this.theme_night = theme_name;
         let _idto = setTimeout( () => {
             clearTimeout(_idto);
@@ -405,7 +420,11 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
         this._update_at_startup();
         this._init_menu_sliders();
         this._init_gui();
-        this._needed_updates();
+
+        if (this.useScreenTemp)
+            this._needed_updates();
+        else
+            this._refresh_monitor_controls();
 
         this.run();
     }
@@ -451,8 +470,11 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                         ["last_values_string_temp", null],
                         ["last_values_string", null],
                         ["theme_adjustable", null],
-                        ["theme_day", null],
-                        ["theme_night", null], ]) {
+                        ["theme_day_doesnt_exist", null],
+                        ["theme_night_doesnt_exist", null],
+                        ["theme_day", this.check_theme_day],
+                        ["theme_night", this.check_theme_night]
+                    ]) {
                 this.settings.bind(property_name, property_name, callback, null);
                 this.old_preset_list = this.preset_list;
                 this.old_preset_list_temp = this.preset_list_temp;
@@ -582,14 +604,17 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     set_MAX_TR_LENGTH() {
+        var TR_MYTHEME = this.theme_day;
+        if (this.theme_night.length > TR_MYTHEME.length)
+            TR_MYTHEME = this.theme_night;
         if (this.options_type == 2) {
             MAX_TR_LENGTH = TR_RED.length;
-            for (let tr of [TR_GREEN, TR_BLUE, TR_SUNRISE, TR_SUNSET, TR_TEMPERATURE]) {
+            for (let tr of [TR_GREEN, TR_BLUE, TR_SUNRISE, TR_SUNSET, TR_TEMPERATURE, TR_THEME, TR_MYTHEME]) {
                 if (tr.length > MAX_TR_LENGTH) MAX_TR_LENGTH = tr.length;
             }
         } else {
             MAX_TR_LENGTH = TR_BRIGHTNESS.length;
-            for (let tr of [TR_RED, TR_GREEN, TR_BLUE, TR_SUNRISE, TR_SUNSET, TR_TEMPERATURE]) {
+            for (let tr of [TR_RED, TR_GREEN, TR_BLUE, TR_SUNRISE, TR_SUNSET, TR_TEMPERATURE, TR_THEME, TR_MYTHEME]) {
                 if (tr.length > MAX_TR_LENGTH) MAX_TR_LENGTH = tr.length;
             }
         }
@@ -871,14 +896,126 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     _init_screen_output() {
-        let is_default = this.is_screen_output_default();
-        if(is_default) {
-            this.set_connected_screen();
+        //~ let is_default = this.is_screen_output_default();
+        //~ if(is_default) {
+            //~ this.set_connected_screen();
+        //~ }
+        const states = this._read_monitor_states();
+        const names = Object.keys(states);
+        const restored = this._savedMonitor && Object.prototype.hasOwnProperty.call(states, this._savedMonitor);
+        this.defMonitor = restored ? this._savedMonitor
+            : names.find(name => states[name].primary) || names[0] || null;
+        this.screen_name = "Screen " + this.defScreenName;
+        this._set_monitor_index();
+        if (this.defMonitor && (!restored || !this.apply_startup))
+            this._load_monitor_values(this.defMonitor, states[this.defMonitor]);
+        this._monitorReady = true;
+    }
+
+    _set_monitor_index() {
+        const outputs = this.screen_outputs[this.screen_name] || [];
+        const index = outputs.findIndex(output => output.output_name === this.defMonitor);
+        this.output_indexes = index >= 0 ? [index] : [];
+    }
+
+    _read_monitor_states() {
+        const states = Object.create(null);
+        try {
+            const env = GLib.environ_setenv(GLib.get_environ(), "LC_ALL", "C", true);
+            const [ok, stdout, stderr, status] = GLib.spawn_sync(null,
+                [this.xrandr_name, "--verbose"], env, GLib.SpawnFlags.SEARCH_PATH, null);
+            if (!ok || status !== 0) return states;
+            let current = null;
+            for (const line of ByteArray.toString(stdout).split("\n")) {
+                if (/^\S/.test(line)) {
+                    const match = line.match(/^([A-Za-z0-9_.-]+) connected(?: primary)? \d+x\d+[+-]\d+[+-]\d+/);
+                    current = match ? {brightness: 100, gamma_red: 100, gamma_green: 100, gamma_blue: 100} : null;
+                    if (current) {
+                        current.primary = / connected primary /.test(line);
+                        states[match[1]] = current;
+                    }
+                } else if (current) {
+                    const brightness = line.match(/^\s+Brightness:\s+([\d.]+)/);
+                    const gamma = line.match(/^\s+Gamma:\s+([\d.]+):([\d.]+):([\d.]+)/);
+                    if (brightness) current.brightness = Math.round(Number(brightness[1]) * 100);
+                    if (gamma) {
+                        // xrandr reports reciprocal, rounded gamma.
+                        for (const [i, key] of ["gamma_red", "gamma_green", "gamma_blue"].entries()) {
+                            const value = Number(gamma[i + 1]);
+                            if (value > 0) current[key] = Math.round(100 / value);
+                        }
+                    }
+                }
+            }
+        } catch (e) {
+            global.log("Brightness and gamma: " + e);
         }
+        return states;
+    }
+
+    _load_monitor_values(name, state) {
+        const cached = this._monitorValues[name];
+        const same = cached && Math.abs(cached.brightness - state.brightness) <= 1 &&
+            ["gamma_red", "gamma_green", "gamma_blue"].every(key =>
+                Math.abs(cached[key] - state[key]) <= Math.max(3, cached[key] * 0.06));
+        const values = same ? cached : state;
+        this.brightness = this.get_range_value(this.minimum_brightness, this.maximum_brightness, values.brightness);
+        for (const key of ["gamma_red", "gamma_green", "gamma_blue"])
+            this[key] = this.get_range_value(this.minimum_gamma, this.maximum_gamma, values[key]);
+        this.target_brightness = this.brightness;
+        this.target_gamma_red = this.gamma_red;
+        this.target_gamma_green = this.gamma_green;
+        this.target_gamma_blue = this.gamma_blue;
     }
 
     is_screen_output_default() {
         return (this.screen_name == this.default_screen_name) && (this.output_indexes == this.default_output_indexes);
+    }
+
+    _monitor_label(name) {
+        return name || _("No active output");
+    }
+
+    _refresh_monitor_controls() {
+        if (this.menu_sliders) {
+            this.menu_sliders.update_items_brightness();
+            this.menu_sliders.update_items_gamma_red();
+            this.menu_sliders.update_items_gamma_green();
+            this.menu_sliders.update_items_gamma_blue();
+            this.menu_sliders.update_preset_ornaments();
+        }
+        this.update_tooltip();
+        this._init_menu_item_presets();
+    }
+
+    _select_monitor(name) {
+        if (this.useScreenTemp || name === this.defMonitor) return;
+        const state = this._read_monitor_states()[name];
+        if (!state) return;
+        ++this._monitorGeneration;
+        this.defMonitor = name;
+        this._set_monitor_index();
+        this._load_monitor_values(name, state);
+        this._update_monitor_ornaments();
+        this._refresh_monitor_controls();
+        this.save_last_values();
+    }
+
+    _update_monitor_ornaments() {
+        this.menu_item_screen.label.set_text(_("Monitor") + ": " + this._monitor_label(this.defMonitor));
+        for (const name of Object.keys(this._monitorMenuItems))
+            this._monitorMenuItems[name].setOrnament(PopupMenu.OrnamentType.DOT, name === this.defMonitor);
+    }
+
+    _refresh_monitor_menu() {
+        const names = Object.keys(this._read_monitor_states());
+        this.menu_item_screen.menu.removeAll();
+        this._monitorMenuItems = {};
+        for (const name of names) {
+            this._monitorMenuItems[name] = this.menu_item_screen.menu.addAction(
+                this._monitor_label(name), () => this._select_monitor(name));
+        }
+        this._update_monitor_ornaments();
     }
 
     set_connected_screen() {
@@ -922,6 +1059,8 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
             } else {
                 if(this.last_values_string.length > 0) {
                     let row = Values.to_last_values_row(this.last_values_string);
+                    if (row.output_indexes_string && row.output_indexes_string.startsWith("output:"))
+                        this._savedMonitor = row.output_indexes_string.slice(7);
                     this.screen_name = row.screen_name;
                     let output_indexes = row.output_indexes_string.split(this.output_indexes_separator);
                     this.output_indexes = output_indexes.map(function(output_index) { return parseInt(output_index); });
@@ -1030,7 +1169,12 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
             this.target_gamma_red = Math.max(preset["gamma_red"], this.minimum_gamma);
             this.target_gamma_green = Math.max(preset["gamma_green"], this.minimum_gamma);
             this.target_gamma_blue = Math.max(preset["gamma_blue"], this.minimum_gamma);
+            const monitorGeneration = this._monitorGeneration;
             _interval = setInterval( () => {
+                if (monitorGeneration !== this._monitorGeneration) {
+                    clearInterval(_interval);
+                    return;
+                }
                 if (this.target_brightness === this.brightness &&
                     this.target_gamma_red ===  this.gamma_red &&
                     this.target_gamma_green === this.gamma_green &&
@@ -1138,11 +1282,20 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     _init_menu_item_screen() {
-        this.menu_item_screen = new PopupMenu.PopupMenuItem(
-            _("Screen") + " " +
-            this.default_screen_name + " " +
-            this.defMonitor
-        );
+        //~ this.menu_item_screen = new PopupMenu.PopupMenuItem(
+            //~ _("Screen") + " " +
+            //~ this.default_screen_name + " " +
+            //~ this.defMonitor
+        //~ );
+        if (this.useScreenTemp) {
+            this.menu_item_screen = new PopupMenu.PopupMenuItem(_("Monitor") + ": " + _("All (temperature)"), {reactive: false});
+        } else {
+            this.menu_item_screen = new PopupMenu.PopupSubMenuMenuItem(_("Monitor") + ": " + this._monitor_label(this.defMonitor));
+            this._refresh_monitor_menu();
+            this.menu_item_screen.menu.connect("open-state-changed", (menu, open) => {
+                if (open) this._refresh_monitor_menu();
+            });
+        }
         this._applet_context_menu.addMenuItem(this.menu_item_screen, this.menu_item_screen_position);
 
         //~ let screen_names = this.get_screen_names();
@@ -1336,7 +1489,33 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                 }
             }
         }
+        tips.push("—".repeat(MAX_TR_LENGTH + 6));
+        var lineForTheme = " ".repeat(Math.trunc(Math.max(MAX_TR_LENGTH - TR_THEME.length - 2, 0) / 2));
+        tips.push(lineForTheme + TR_THEME);
+        var theme_name = this.get_current_theme_name();
+        var str_theme_name = " ".repeat(Math.max(MAX_TR_LENGTH - theme_name.length, 0)) + theme_name;
+        tips.push(str_theme_name);
         this.set_applet_tooltip(tips.join("\n"), true);
+    }
+
+    get_current_theme_name() {
+        var theme_gsettings = Gio.Settings.new("org.cinnamon.theme");
+        var theme_name = theme_gsettings.get_string("name");
+        return theme_name;
+    }
+
+    theme_exists(name) {
+        var found = false;
+        var theme_path = this.themeManager._findTheme(name);
+        return theme_path != null;
+    }
+
+    check_theme_day() {
+        this.theme_day_doesnt_exist = !this.theme_exists(this.theme_day);
+    }
+
+    check_theme_night() {
+        this.theme_night_doesnt_exist = !this.theme_exists(this.theme_night);
     }
 
     update_temperature(value) {
@@ -1386,6 +1565,11 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
     }
 
     update_xrandr() {
+        if (!this._monitorReady || !this.defMonitor || this.useScreenTemp) return;
+        this._monitorValues[this.defMonitor] = {
+            brightness: this.brightness, gamma_red: this.gamma_red,
+            gamma_green: this.gamma_green, gamma_blue: this.gamma_blue
+        };
         let argv =  [this.xrandr_name, "--screen", this.defScreenName,
                                       "--output", this.defMonitor,
                                       "--brightness", this._get_brightness_parameter(),
@@ -1555,7 +1739,11 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
 
     save_last_values() {
         try {
-            let output_indexes_string = this.output_indexes.join(this.output_indexes_separator);
+            //~ let output_indexes_string = this.output_indexes.join(this.output_indexes_separator);
+            if (!this._monitorReady) return;
+            let output_indexes_string = this.useScreenTemp
+                ? this.output_indexes.join(this.output_indexes_separator)
+                : "output:" + this.defMonitor;
             let row;
             if (this.useScreenTemp) {
                 row = new TempValues.TempLastValuesRow(this.screen_name, output_indexes_string, this.brightness, this.screen_temp);
@@ -1582,9 +1770,13 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                 this._use_first_sunset_preset();
         }
         if (this.theme_adjustable) {
-            var theme_gsettings = Gio.Settings.new("org.cinnamon.theme");
-            var old_theme_name = theme_gsettings.get_string("name");
+            var old_theme_name = this.get_current_theme_name();
             var theme_name = this[`theme_${period}`];
+            if (!this.theme_exists(theme_name)) {
+                theme_name = (period === "day") ? "Mint-Y-Dark" : "Mint-Y";
+                this[`theme_${period}`] = theme_name;
+            }
+            var theme_gsettings = Gio.Settings.new("org.cinnamon.theme");
             if (theme_name.length > 0) {
                 try {
                     theme_gsettings.set_string("name", theme_name);
@@ -1598,6 +1790,7 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                     0); // 0: next tick.
                 }
             }
+            this.update_tooltip();
         }
     }
 
@@ -1646,7 +1839,12 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                     this.target_gamma_green = preset.gamma_green;
                     this.target_gamma_red = preset.gamma_red;
 
+                    const monitorGeneration = this._monitorGeneration;
                     let _interval = setInterval( () => {
+                        if (monitorGeneration !== this._monitorGeneration) {
+                            clearInterval(_interval);
+                            return;
+                        }
                         if (this.target_brightness === this.brightness &&
                             this.target_gamma_red ===  this.gamma_red &&
                             this.target_gamma_green === this.gamma_green &&
@@ -1715,7 +1913,12 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                     this.target_gamma_green = preset.gamma_green;
                     this.target_gamma_red = preset.gamma_red;
 
+                    const monitorGeneration = this._monitorGeneration;
                     let _interval = setInterval( () => {
+                        if (monitorGeneration !== this._monitorGeneration) {
+                            clearInterval(_interval);
+                            return;
+                        }
                         if (this.target_brightness === this.brightness &&
                             this.target_gamma_red ===  this.gamma_red &&
                             this.target_gamma_green === this.gamma_green &&

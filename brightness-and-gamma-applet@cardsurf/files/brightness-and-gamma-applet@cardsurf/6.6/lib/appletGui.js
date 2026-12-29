@@ -307,7 +307,12 @@ var MenuSliders = class MenuSliders {
                         this.applet.target_gamma_red = Math.min(Math.max(preset["gamma_red"], this.applet.minimum_gamma), this.applet.maximum_gamma);
                         this.applet.target_gamma_green = Math.min(Math.max(preset["gamma_green"], this.applet.minimum_gamma), this.applet.maximum_gamma);
                         this.applet.target_gamma_blue = Math.min(Math.max(preset["gamma_blue"], this.applet.minimum_gamma), this.applet.maximum_gamma);
+                        const monitorGeneration = this.applet._monitorGeneration;
                         let _interval = setInterval( () => {
+                            if (monitorGeneration !== this.applet._monitorGeneration) {
+                                clearInterval(_interval);
+                                return;
+                            }
                             if (this.applet.target_brightness === this.applet.brightness &&
                                 this.applet.target_gamma_red ===  this.applet.gamma_red &&
                                 this.applet.target_gamma_green === this.applet.gamma_green &&
@@ -315,6 +320,7 @@ var MenuSliders = class MenuSliders {
                             ) {
                                 clearInterval(_interval);
                                 this.applet.save_last_values();
+                                return; //???
                             }
 
                             if (this.applet.smooth_duration === 0) {
