@@ -1,0 +1,165 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 01:10-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:62 applet.js:495 applet.js:504 applet.js:514
+#, javascript-format
+msgid "RAM %s"
+msgstr ""
+
+#: applet.js:85 applet.js:537
+msgid "RAM: --"
+msgstr ""
+
+#: applet.js:86
+msgid "ZRAM: --"
+msgstr ""
+
+#: applet.js:87 applet.js:561
+msgid "Disk /: --"
+msgstr ""
+
+#: applet.js:88 applet.js:569
+msgid "CPU: -- °C"
+msgstr ""
+
+#: applet.js:91
+msgid "Free page cache"
+msgstr ""
+
+#: applet.js:94
+msgid "Clean APT cache..."
+msgstr ""
+
+#: applet.js:98
+msgid "Switch Performance / Aesthetic mode"
+msgstr ""
+
+#: applet.js:101
+msgid "Create backup"
+msgstr ""
+
+#: applet.js:519
+#, javascript-format
+msgid "CPU %s"
+msgstr ""
+
+#: applet.js:530
+#, javascript-format
+msgid "RAM: %s (%s free of %s)"
+msgstr ""
+
+#: applet.js:542
+#, javascript-format
+msgid "ZRAM: %s (%s / %s)"
+msgstr ""
+
+#: applet.js:549
+msgid "ZRAM: inactive"
+msgstr ""
+
+#: applet.js:554
+#, javascript-format
+msgid "Disk /: %s free (%s of %s)"
+msgstr ""
+
+#: applet.js:566
+#, javascript-format
+msgid "CPU: %s"
+msgstr ""
+
+#: applet.js:606
+#, javascript-format
+msgid "Command exited with code %s"
+msgstr ""
+
+#: applet.js:609
+msgid "Authorization was cancelled or the program is unavailable"
+msgstr ""
+
+#: applet.js:614
+msgid "Unknown error"
+msgstr ""
+
+#: applet.js:620 applet.js:633 applet.js:660 applet.js:673 applet.js:695
+#: applet.js:707 applet.js:715 applet.js:826
+msgid "Tech Control"
+msgstr ""
+
+#: applet.js:620
+msgid "Freeing page cache..."
+msgstr ""
+
+#: applet.js:634
+msgid "Page cache freed"
+msgstr ""
+
+#: applet.js:638
+msgid "Could not free page cache"
+msgstr ""
+
+#: applet.js:650
+msgid ""
+"This will clean the APT cache and remove packages that are no longer needed. "
+"Continue?"
+msgstr ""
+
+#: applet.js:660
+msgid "Cleaning APT cache..."
+msgstr ""
+
+#: applet.js:674
+msgid "APT cache cleaned"
+msgstr ""
+
+#: applet.js:678
+msgid "Could not clean APT cache"
+msgstr ""
+
+#: applet.js:696
+msgid "Cinnamon interface schema is not available"
+msgstr ""
+
+#: applet.js:709
+msgid "Performance mode enabled (animations off)"
+msgstr ""
+
+#: applet.js:710
+msgid "Aesthetic mode enabled (animations on)"
+msgstr ""
+
+#: applet.js:716
+msgid "Could not change the animation mode"
+msgstr ""
+
+#: applet.js:789 applet.js:805 applet.js:831
+msgid "Could not create the backup"
+msgstr ""
+
+#: applet.js:807
+msgid "Could not create the backup folder"
+msgstr ""
+
+#: applet.js:827
+#, javascript-format
+msgid "Backup saved to %s"
+msgstr ""
+
+#. tech-control@tech-0s->metadata.json->description
+msgid "Panel monitor of RAM, ZRAM, root disk and CPU temperature with cache, APT, animation and backup actions."
+msgstr ""

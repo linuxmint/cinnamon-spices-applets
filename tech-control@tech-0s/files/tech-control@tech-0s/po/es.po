@@ -1,0 +1,166 @@
+# Spanish translation for Tech Control.
+# Copyright (C) 2026 tech-0s
+# This file is distributed under the same license as the Tech Control package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Tech Control 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 01:10-0600\n"
+"PO-Revision-Date: 2026-12-29 01:15-0600\n"
+"Last-Translator: tech-0s\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: applet.js:62 applet.js:495 applet.js:504 applet.js:514
+#, javascript-format
+msgid "RAM %s"
+msgstr "RAM %s"
+
+#: applet.js:85 applet.js:537
+msgid "RAM: --"
+msgstr "RAM: --"
+
+#: applet.js:86
+msgid "ZRAM: --"
+msgstr "ZRAM: --"
+
+#: applet.js:87 applet.js:561
+msgid "Disk /: --"
+msgstr "Disco /: --"
+
+#: applet.js:88
+msgid "CPU: -- °C"
+msgstr "CPU: -- °C"
+
+#: applet.js:91
+msgid "Free page cache"
+msgstr "Liberar caché de página"
+
+#: applet.js:94
+msgid "Clean APT cache..."
+msgstr "Limpiar caché de APT..."
+
+#: applet.js:98
+msgid "Switch Performance / Aesthetic mode"
+msgstr "Cambiar modo Rendimiento / Estético"
+
+#: applet.js:101
+msgid "Create backup"
+msgstr "Crear respaldo"
+
+#: applet.js:519
+#, javascript-format
+msgid "CPU %s"
+msgstr "CPU %s"
+
+#: applet.js:530
+#, javascript-format
+msgid "RAM: %s (%s free of %s)"
+msgstr "RAM: %s (%s libres de %s)"
+
+#: applet.js:542
+#, javascript-format
+msgid "ZRAM: %s (%s / %s)"
+msgstr "ZRAM: %s (%s / %s)"
+
+#: applet.js:549
+msgid "ZRAM: inactive"
+msgstr "ZRAM: inactiva"
+
+#: applet.js:554
+#, javascript-format
+msgid "Disk /: %s free (%s of %s)"
+msgstr "Disco /: %s libre (%s de %s)"
+
+#: applet.js:566
+#, javascript-format
+msgid "CPU: %s"
+msgstr "CPU: %s"
+
+#: applet.js:606
+#, javascript-format
+msgid "Command exited with code %s"
+msgstr "El comando terminó con código %s"
+
+#: applet.js:609
+msgid "Authorization was cancelled or the program is unavailable"
+msgstr "Se canceló la autorización o el programa no está disponible"
+
+#: applet.js:614
+msgid "Unknown error"
+msgstr "Error desconocido"
+
+#: applet.js:620 applet.js:633 applet.js:660 applet.js:673 applet.js:695
+#: applet.js:707 applet.js:715 applet.js:826
+msgid "Tech Control"
+msgstr "Tech Control"
+
+#: applet.js:620
+msgid "Freeing page cache..."
+msgstr "Liberando caché de página..."
+
+#: applet.js:634
+msgid "Page cache freed"
+msgstr "Caché de página liberada"
+
+#: applet.js:638
+msgid "Could not free page cache"
+msgstr "No se pudo liberar la caché de página"
+
+#: applet.js:650
+msgid ""
+"This will clean the APT cache and remove packages that are no longer needed. "
+"Continue?"
+msgstr ""
+"Se limpiará la caché de APT y se eliminarán los paquetes que ya no son "
+"necesarios. ¿Continuar?"
+
+#: applet.js:660
+msgid "Cleaning APT cache..."
+msgstr "Limpiando caché de APT..."
+
+#: applet.js:674
+msgid "APT cache cleaned"
+msgstr "Caché de APT limpiada"
+
+#: applet.js:678
+msgid "Could not clean APT cache"
+msgstr "No se pudo limpiar la caché de APT"
+
+#: applet.js:696
+msgid "Cinnamon interface schema is not available"
+msgstr "El esquema de interfaz de Cinnamon no está disponible"
+
+#: applet.js:709
+msgid "Performance mode enabled (animations off)"
+msgstr "Modo Rendimiento activado (animaciones desactivadas)"
+
+#: applet.js:710
+msgid "Aesthetic mode enabled (animations on)"
+msgstr "Modo Estético activado (animaciones activadas)"
+
+#: applet.js:716
+msgid "Could not change the animation mode"
+msgstr "No se pudo cambiar el modo de animación"
+
+#: applet.js:789 applet.js:805 applet.js:831
+msgid "Could not create the backup"
+msgstr "No se pudo crear el respaldo"
+
+#: applet.js:807
+msgid "Could not create the backup folder"
+msgstr "No se pudo crear la carpeta de respaldo"
+
+#: applet.js:827
+#, javascript-format
+msgid "Backup saved to %s"
+msgstr "Respaldo guardado en %s"
+
+#. tech-control@tech-0s->metadata.json->description
+msgid "Panel monitor of RAM, ZRAM, root disk and CPU temperature with cache, APT, animation and backup actions."
+msgstr "Monitor de panel de RAM, ZRAM, disco raíz y temperatura de CPU con acciones de caché, APT, animaciones y respaldo."

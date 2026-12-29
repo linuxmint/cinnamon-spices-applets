@@ -1,0 +1,8 @@
+{
+    "uuid": "tech-control@tech-0s",
+    "name": "Tech Control",
+    "description": "Panel monitor of RAM, ZRAM, root disk and CPU temperature with cache, APT, animation and backup actions.",
+    "max-instances": -1,
+    "multiversion": true,
+    "version": "1.0.0"
+}
