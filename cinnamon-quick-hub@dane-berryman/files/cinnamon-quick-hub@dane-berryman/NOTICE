@@ -1,0 +1,17 @@
+Cinnamon Quick Hub is distributed under GPL-2.0-or-later.
+The full GNU General Public License version 2 is in LICENSE.
+
+Cinnamon Quick Hub is maintained by Dane Berryman and contributors.
+
+The applet and its settings derive from Quick Settings for Linux Mint,
+Copyright (C) Lucio Torelli. Quick Hub modifications from 2024 through 2026
+include the redesigned panel controls, Cinnamon 6.8 support, KDE Connect
+integration, and changes to status refresh and Keep Awake.
+Source and license notice: https://github.com/luciotorelli/quicksettings-mint
+
+The tray integration adapts Tray Overflow v2.0, Copyright (C) 2026 electricar.
+Tray Overflow incorporates parts of the XApp Status Applet from Linux Mint's
+Cinnamon. Quick Hub changes from 2026 integrate the tray with its panel and
+settings and add legacy XEmbed icon handling on X11.
+Source: https://github.com/electricar/tray-overflow/tree/v2.0
+XApp Status Applet: https://github.com/linuxmint/cinnamon/tree/master/files/usr/share/cinnamon/applets/xapp-status%40cinnamon.org

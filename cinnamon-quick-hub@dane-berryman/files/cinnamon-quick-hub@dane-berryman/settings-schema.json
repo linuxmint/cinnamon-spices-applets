@@ -1,0 +1,815 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "pillsPage",
+      "appearancePage",
+      "slidersPage",
+      "behaviourPage",
+      "trayPage",
+      "clockPage",
+      "kdePage"
+    ],
+    "pillsPage": {
+      "type": "page",
+      "title": "Pills",
+      "sections": [
+        "visibleSection",
+        "interactionSection"
+      ]
+    },
+    "appearancePage": {
+      "type": "page",
+      "title": "Appearance",
+      "sections": [
+        "popupSection",
+        "sizeSection",
+        "colourSection"
+      ]
+    },
+    "slidersPage": {
+      "type": "page",
+      "title": "Sliders & Panel",
+      "sections": [
+        "sliderSection",
+        "panelSection"
+      ]
+    },
+    "behaviourPage": {
+      "type": "page",
+      "title": "Behaviour",
+      "sections": [
+        "animationSection",
+        "loadingSection"
+      ]
+    },
+    "visibleSection": {
+      "type": "section",
+      "title": "Which pills to show",
+      "keys": [
+        "show-wired",
+        "show-bluetooth",
+        "show-kdeconnect",
+        "show-wifi",
+        "show-vpn",
+        "show-power",
+        "show-fan",
+        "show-nightlight",
+        "show-awake",
+        "show-airplane"
+      ]
+    },
+    "interactionSection": {
+      "type": "section",
+      "title": "What clicking does",
+      "keys": [
+        "body-toggles"
+      ]
+    },
+    "sizeSection": {
+      "type": "section",
+      "title": "Size and shape",
+      "keys": [
+        "pill-padding",
+        "pill-radius",
+        "pill-icon-size",
+        "pill-spacing"
+      ]
+    },
+    "colourSection": {
+      "type": "section",
+      "title": "Colour",
+      "keys": [
+        "use-theme-accent",
+        "custom-accent",
+        "text-contrast"
+      ]
+    },
+    "sliderSection": {
+      "type": "section",
+      "title": "Sliders in the popup",
+      "keys": [
+        "show-volume",
+        "show-panel-brightness",
+        "show-monitor-sliders"
+      ]
+    },
+    "panelSection": {
+      "type": "section",
+      "title": "The button in the panel",
+      "keys": [
+        "panel-show-battery-icon",
+        "panel-show-percentage"
+      ]
+    },
+    "animationSection": {
+      "type": "section",
+      "title": "Opening a panel",
+      "keys": [
+        "animate-panels",
+        "animation-duration"
+      ]
+    },
+    "loadingSection": {
+      "type": "section",
+      "title": "Loading",
+      "keys": [
+        "prefetch-panels"
+      ]
+    },
+    "trayPage": {
+      "type": "page",
+      "title": "Tray Overflow",
+      "sections": [
+        "head-behaviour",
+        "head-button",
+        "head-attention",
+        "head-look",
+        "head-troubleshooting",
+        "head-reset"
+      ]
+    },
+    "head-behaviour": {
+      "type": "section",
+      "title": "Behaviour",
+      "keys": [
+        "enable-tray",
+        "manage-tray-icons",
+        "hide-new-icons"
+      ]
+    },
+    "head-button": {
+      "type": "section",
+      "title": "Panel button",
+      "keys": [
+        "use-custom-icon",
+        "button-icon",
+        "button-custom-icon",
+        "show-count",
+        "open-on-hover",
+        "hover-delay",
+        "close-delay"
+      ]
+    },
+    "head-attention": {
+      "type": "section",
+      "title": "Icons that come back when they change",
+      "keys": [
+        "attention-delay-in",
+        "attention-delay-out"
+      ]
+    },
+    "head-look": {
+      "type": "section",
+      "title": "Overflow popup",
+      "keys": [
+        "columns",
+        "overflow-icon-size"
+      ]
+    },
+    "head-troubleshooting": {
+      "type": "section",
+      "title": "Troubleshooting",
+      "keys": [
+        "debug-log"
+      ]
+    },
+    "head-reset": {
+      "type": "section",
+      "title": "Reset",
+      "keys": [
+        "show-all-button"
+      ]
+    },
+    "clockPage": {
+      "type": "page",
+      "title": "Clock",
+      "sections": [
+        "clockDisplay",
+        "clockCalendar"
+      ]
+    },
+    "clockDisplay": {
+      "type": "section",
+      "title": "Panel clock",
+      "keys": [
+        "enable-clock",
+        "clock-format",
+        "clock-seconds",
+        "clock-blink",
+        "clock-blink-first",
+        "clock-date"
+      ]
+    },
+    "clockCalendar": {
+      "type": "section",
+      "title": "Calendar",
+      "keys": [
+        "show-week-numbers",
+        "show-events",
+        "clock-shortcut"
+      ]
+    },
+    "popupSection": {
+      "type": "section",
+      "title": "Quick Hub popup",
+      "keys": [
+        "popup-gap",
+        "popup-rounded",
+        "popup-radius"
+      ]
+    },
+    "kdePage": {
+      "type": "page",
+      "title": "KDE Connect",
+      "sections": [
+        "kdeStatus",
+        "kdeSection0",
+        "kdeSection1",
+        "kdeSection2",
+        "kdeSection3"
+      ]
+    },
+    "kdeSection0": {
+      "type": "section",
+      "title": "Everyday actions",
+      "keys": [
+        "kde-ring",
+        "kde-ping",
+        "kde-file",
+        "kde-browse",
+        "kde-clipboard",
+        "kde-sms"
+      ]
+    },
+    "kdeSection1": {
+      "type": "section",
+      "title": "Sharing and communication",
+      "keys": [
+        "kde-text",
+        "kde-url",
+        "kde-pingmsg",
+        "kde-notifications",
+        "kde-keys",
+        "kde-contacts"
+      ]
+    },
+    "kdeSection2": {
+      "type": "section",
+      "title": "Device controls",
+      "keys": [
+        "kde-previous",
+        "kde-play",
+        "kde-next",
+        "kde-commands",
+        "kde-lock",
+        "kde-unlock",
+        "kde-unmount",
+        "kde-editcommands"
+      ]
+    },
+    "kdeSection3": {
+      "type": "section",
+      "title": "Connection and pairing",
+      "keys": [
+        "kde-info",
+        "kde-open",
+        "kde-unpair",
+        "kde-refresh",
+        "kde-manage"
+      ]
+    },
+    "kdeStatus": {
+      "type": "section",
+      "title": "Device status in the header",
+      "keys": [
+        "kde-signal",
+        "kde-battery"
+      ]
+    }
+  },
+  "show-wired": {
+    "type": "switch",
+    "default": true,
+    "description": "Wired",
+    "tooltip": "Ethernet connection, with a panel listing every wired adapter"
+  },
+  "show-bluetooth": {
+    "type": "switch",
+    "default": true,
+    "description": "Bluetooth",
+    "tooltip": "Bluetooth radio, with a panel listing paired devices"
+  },
+  "show-kdeconnect": {
+    "type": "switch",
+    "default": true,
+    "description": "KDE Connect",
+    "tooltip": "Show connected devices and ring a phone when KDE Connect is installed"
+  },
+  "show-wifi": {
+    "type": "switch",
+    "default": true,
+    "description": "Wi-Fi",
+    "tooltip": "Wi-Fi radio, with a panel listing nearby networks"
+  },
+  "show-vpn": {
+    "type": "switch",
+    "default": true,
+    "description": "VPN",
+    "tooltip": "VPN and WireGuard tunnels known to NetworkManager, with a panel to connect or disconnect each one"
+  },
+  "show-power": {
+    "type": "switch",
+    "default": true,
+    "description": "Power Mode",
+    "tooltip": "Choose Battery Saver, Optimised or Performance using TuneD or power-profiles-daemon"
+  },
+  "show-fan": {
+    "type": "switch",
+    "default": true,
+    "description": "Fan Curve",
+    "tooltip": "Fan strategy, via fw-fanctrl. Only useful on a Framework laptop with fw-fanctrl installed"
+  },
+  "show-nightlight": {
+    "type": "switch",
+    "default": true,
+    "description": "Night Light",
+    "tooltip": "Warms the screen colour temperature"
+  },
+  "show-awake": {
+    "type": "switch",
+    "default": true,
+    "description": "Keep Awake",
+    "tooltip": "Holds a systemd inhibitor and clears the screen timeouts, restoring them when switched off"
+  },
+  "show-airplane": {
+    "type": "switch",
+    "default": true,
+    "description": "Airplane Mode",
+    "tooltip": "Switches every radio off"
+  },
+  "body-toggles": {
+    "type": "switch",
+    "default": true,
+    "description": "Clicking a pill toggles it, the arrow opens its panel",
+    "tooltip": "This is how GNOME's Quick Settings behave. Turn it off to swap the two halves round, so clicking the pill opens its panel and the arrow does the toggling"
+  },
+  "pill-padding": {
+    "type": "spinbutton",
+    "default": 9,
+    "min": 4,
+    "max": 22,
+    "step": 1,
+    "units": "pixels",
+    "description": "Pill height",
+    "tooltip": "Padding above and below the pill contents. Larger values make the whole grid taller"
+  },
+  "pill-radius": {
+    "type": "spinbutton",
+    "default": 22,
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "units": "pixels",
+    "description": "Corner rounding",
+    "tooltip": "0 gives square corners; anything at or above half the pill height gives a full capsule"
+  },
+  "pill-icon-size": {
+    "type": "spinbutton",
+    "default": 18,
+    "min": 12,
+    "max": 32,
+    "step": 1,
+    "units": "pixels",
+    "description": "Icon size",
+    "tooltip": "Size of the symbolic icon inside each pill"
+  },
+  "pill-spacing": {
+    "type": "spinbutton",
+    "default": 8,
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "units": "pixels",
+    "description": "Gap between pills",
+    "tooltip": "Applies both across a row and between rows"
+  },
+  "use-theme-accent": {
+    "type": "switch",
+    "default": true,
+    "description": "Take the accent colour from the desktop theme",
+    "tooltip": "Reads whatever the current theme paints a slider with, so the applet follows Mint-Y-Blue, -Orange, -Teal and the rest automatically"
+  },
+  "custom-accent": {
+    "type": "colorchooser",
+    "default": "rgb(255,113,57)",
+    "description": "Accent colour",
+    "dependency": "!use-theme-accent",
+    "tooltip": "Used for active pills, slider fills and panel badges"
+  },
+  "text-contrast": {
+    "type": "combobox",
+    "default": "auto",
+    "description": "Text on an active pill",
+    "options": {
+      "Choose automatically": "auto",
+      "Always dark": "dark",
+      "Always light": "light"
+    },
+    "tooltip": "Automatic picks dark or light from how bright the accent is, which keeps text readable on both a light orange and a dark blue"
+  },
+  "show-volume": {
+    "type": "switch",
+    "default": true,
+    "description": "Volume",
+    "tooltip": "Volume slider, with an arrow opening the output and input device list"
+  },
+  "show-panel-brightness": {
+    "type": "switch",
+    "default": true,
+    "description": "Screen brightness",
+    "tooltip": "Laptop panel backlight. Has no effect on a desktop with no internal display"
+  },
+  "show-monitor-sliders": {
+    "type": "switch",
+    "default": true,
+    "description": "External monitor brightness and contrast",
+    "tooltip": "Needs ddcutil installed and a monitor that speaks DDC/CI. Laptop panels do not"
+  },
+  "panel-show-battery-icon": {
+    "type": "switch",
+    "default": true,
+    "description": "Show the battery icon",
+    "tooltip": "Turn off to fall back to a settings cog. Machines with no battery always show the cog"
+  },
+  "panel-show-percentage": {
+    "type": "switch",
+    "default": true,
+    "description": "Show the battery percentage",
+    "tooltip": "The number beside the icon in the panel"
+  },
+  "animate-panels": {
+    "type": "switch",
+    "default": true,
+    "description": "Animate panels opening and closing",
+    "tooltip": "Turn off to have panels appear immediately"
+  },
+  "animation-duration": {
+    "type": "spinbutton",
+    "default": 170,
+    "min": 0,
+    "max": 600,
+    "step": 10,
+    "units": "milliseconds",
+    "description": "Animation length",
+    "dependency": "animate-panels",
+    "tooltip": "How long a panel takes to unfold. Around 150 to 250 feels responsive; higher starts to feel sluggish"
+  },
+  "prefetch-panels": {
+    "type": "switch",
+    "default": true,
+    "description": "Load panel contents as the popup opens",
+    "tooltip": "Preload panels for visible controls so they open faster. Turn off to load each panel when you expand it."
+  },
+  "enable-tray": {
+    "type": "switch",
+    "default": false,
+    "description": "Show the system tray in Cinnamon Quick Hub",
+    "tooltip": "Remove standalone Tray Overflow or XApp Status from the panel to avoid duplicate icons."
+  },
+  "hide-new-icons": {
+    "type": "switch",
+    "default": false,
+    "description": "Send new tray icons to the overflow automatically (like Windows 11)",
+    "tooltip": "When on, every icon you haven't decided about yet goes into the ^ popup. Pin the ones you want in the panel."
+  },
+  "use-custom-icon": {
+    "type": "switch",
+    "default": false,
+    "description": "Use a custom icon"
+  },
+  "button-icon": {
+    "type": "combobox",
+    "default": "arrow",
+    "description": "Icon",
+    "options": {
+      "Arrow (points to the popup)": "arrow",
+      "Three dots": "dots",
+      "Grid": "grid"
+    },
+    "dependency": "!use-custom-icon"
+  },
+  "button-custom-icon": {
+    "type": "iconfilechooser",
+    "default": "",
+    "description": "Custom icon",
+    "dependency": "use-custom-icon"
+  },
+  "show-count": {
+    "type": "switch",
+    "default": false,
+    "description": "Show the number of hidden icons next to it"
+  },
+  "open-on-hover": {
+    "type": "switch",
+    "default": false,
+    "description": "Open the popup when the mouse is over the button",
+    "tooltip": "The popup closes again when the mouse leaves it (not while an app's menu from the popup is open)."
+  },
+  "hover-delay": {
+    "type": "spinbutton",
+    "default": 300,
+    "min": 0,
+    "max": 1500,
+    "step": 50,
+    "units": "milliseconds",
+    "description": "Delay before opening",
+    "dependency": "open-on-hover"
+  },
+  "close-delay": {
+    "type": "spinbutton",
+    "default": 500,
+    "min": 100,
+    "max": 3000,
+    "step": 100,
+    "units": "milliseconds",
+    "description": "Delay before closing when the mouse leaves",
+    "dependency": "open-on-hover"
+  },
+  "attention-delay-in": {
+    "type": "spinbutton",
+    "default": 0.5,
+    "min": 0,
+    "max": 30,
+    "step": 0.5,
+    "units": "seconds",
+    "description": "Wait before moving an icon into the panel",
+    "tooltip": "The new look must stay this long. 0 = immediately."
+  },
+  "attention-delay-out": {
+    "type": "spinbutton",
+    "default": 3,
+    "min": 0,
+    "max": 60,
+    "step": 0.5,
+    "units": "seconds",
+    "description": "Wait before moving it back to the overflow",
+    "tooltip": "Prevents flickering when an app briefly shows its normal icon in between."
+  },
+  "columns": {
+    "type": "spinbutton",
+    "default": 5,
+    "min": 1,
+    "max": 12,
+    "step": 1,
+    "units": "icons",
+    "description": "Icons per row"
+  },
+  "overflow-icon-size": {
+    "type": "spinbutton",
+    "default": 22,
+    "min": 16,
+    "max": 48,
+    "step": 2,
+    "units": "px",
+    "description": "Icon size"
+  },
+  "debug-log": {
+    "type": "switch",
+    "default": false,
+    "description": "Write details to the log (Looking Glass)",
+    "tooltip": "Logs which app each tray icon belongs to and when icons move. Useful for bug reports."
+  },
+  "manage-tray-icons": {
+    "type": "custom",
+    "file": "traySettings.py",
+    "widget": "TraySettings",
+    "dependency": "enable-tray"
+  },
+  "show-all-button": {
+    "type": "button",
+    "description": "Show all icons in the panel again",
+    "callback": "on_show_all_clicked"
+  },
+  "hidden-list": {
+    "type": "generic",
+    "default": []
+  },
+  "shown-list": {
+    "type": "generic",
+    "default": []
+  },
+  "attention-rules": {
+    "type": "generic",
+    "default": {}
+  },
+  "enable-clock": {
+    "type": "switch",
+    "default": false,
+    "description": "Show the clock beside Cinnamon Quick Hub"
+  },
+  "clock-format": {
+    "type": "combobox",
+    "default": "24",
+    "description": "Time format",
+    "options": {
+      "12-hour": "12",
+      "24-hour": "24"
+    }
+  },
+  "clock-seconds": {
+    "type": "switch",
+    "default": false,
+    "description": "Show seconds"
+  },
+  "clock-blink": {
+    "type": "switch",
+    "default": false,
+    "description": "Blink the colon"
+  },
+  "clock-date": {
+    "type": "switch",
+    "default": false,
+    "description": "Show day and date"
+  },
+  "show-week-numbers": {
+    "type": "switch",
+    "default": false,
+    "description": "Show week numbers"
+  },
+  "show-events": {
+    "type": "switch",
+    "default": false,
+    "description": "Show calendar events"
+  },
+  "clock-shortcut": {
+    "type": "keybinding",
+    "default": "<Super>c",
+    "description": "Open calendar"
+  },
+  "clock-blink-first": {
+    "type": "switch",
+    "default": true,
+    "description": "Blink only the colon between hours and minutes",
+    "dependency": "clock-blink"
+  },
+  "popup-gap": {
+    "type": "spinbutton",
+    "description": "Gap from the panel",
+    "default": 6,
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "units": "pixels"
+  },
+  "popup-rounded": {
+    "type": "switch",
+    "description": "Rounded corners",
+    "default": true
+  },
+  "popup-radius": {
+    "type": "spinbutton",
+    "description": "Corner radius",
+    "default": 12,
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "units": "pixels",
+    "dependency": "popup-rounded"
+  },
+  "kde-ring": {
+    "type": "switch",
+    "default": true,
+    "description": "Ring"
+  },
+  "kde-ping": {
+    "type": "switch",
+    "default": false,
+    "description": "Ping"
+  },
+  "kde-file": {
+    "type": "switch",
+    "default": true,
+    "description": "Send file"
+  },
+  "kde-browse": {
+    "type": "switch",
+    "default": true,
+    "description": "Browse files"
+  },
+  "kde-clipboard": {
+    "type": "switch",
+    "default": false,
+    "description": "Send clipboard"
+  },
+  "kde-sms": {
+    "type": "switch",
+    "default": false,
+    "description": "Messages"
+  },
+  "kde-text": {
+    "type": "switch",
+    "default": false,
+    "description": "Send text"
+  },
+  "kde-url": {
+    "type": "switch",
+    "default": false,
+    "description": "Send link"
+  },
+  "kde-pingmsg": {
+    "type": "switch",
+    "default": false,
+    "description": "Custom ping"
+  },
+  "kde-notifications": {
+    "type": "switch",
+    "default": false,
+    "description": "Notifications"
+  },
+  "kde-keys": {
+    "type": "switch",
+    "default": false,
+    "description": "Send keystrokes"
+  },
+  "kde-contacts": {
+    "type": "switch",
+    "default": false,
+    "description": "Sync contacts"
+  },
+  "kde-battery": {
+    "type": "switch",
+    "default": true,
+    "description": "Battery status"
+  },
+  "kde-signal": {
+    "type": "switch",
+    "default": true,
+    "description": "Mobile signal"
+  },
+  "kde-previous": {
+    "type": "switch",
+    "default": false,
+    "description": "Previous track"
+  },
+  "kde-play": {
+    "type": "switch",
+    "default": false,
+    "description": "Play / pause"
+  },
+  "kde-next": {
+    "type": "switch",
+    "default": false,
+    "description": "Next track"
+  },
+  "kde-commands": {
+    "type": "switch",
+    "default": false,
+    "description": "Remote commands"
+  },
+  "kde-lock": {
+    "type": "switch",
+    "default": false,
+    "description": "Lock device"
+  },
+  "kde-unlock": {
+    "type": "switch",
+    "default": false,
+    "description": "Unlock device"
+  },
+  "kde-unmount": {
+    "type": "switch",
+    "default": false,
+    "description": "Unmount files"
+  },
+  "kde-info": {
+    "type": "switch",
+    "default": false,
+    "description": "Encryption info"
+  },
+  "kde-open": {
+    "type": "switch",
+    "default": false,
+    "description": "Open device"
+  },
+  "kde-unpair": {
+    "type": "switch",
+    "default": false,
+    "description": "Unpair"
+  },
+  "kde-refresh": {
+    "type": "switch",
+    "default": false,
+    "description": "Refresh devices"
+  },
+  "kde-manage": {
+    "type": "switch",
+    "default": false,
+    "description": "Manage Devices"
+  },
+  "kde-editcommands": {
+    "type": "switch",
+    "default": false,
+    "description": "Add commands"
+  }
+}
