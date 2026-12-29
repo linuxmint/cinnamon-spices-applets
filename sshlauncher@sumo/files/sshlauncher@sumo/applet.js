@@ -301,6 +301,10 @@ const terminalOptions = {
     "title": "-t",
     "execute": ["-x"]
   },
+  "velocitty": {
+    "title": "-T",
+    "execute": ["--"]
+  },
   "tilix": {
     "title": "-t",
     "execute": ["--new-process -e", "", "-e"]
