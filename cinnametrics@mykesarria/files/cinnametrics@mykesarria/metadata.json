@@ -1,0 +1,7 @@
+{
+  "uuid": "cinnametrics@mykesarria",
+  "name": "CinnaMetrics",
+  "description": "System monitor for the panel: CPU, memory, temperature, network, storage, GPU, battery and hardware sensors. Choose which readings to show, their order and format.",
+  "max-instances": -1,
+  "version": "0.9.0"
+}

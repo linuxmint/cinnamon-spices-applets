@@ -1,0 +1,26 @@
+{
+  "name": "cinnametrics",
+  "version": "0.9.0",
+  "private": true,
+  "description": "A TypeScript-first dynamic hardware and system monitor applet for Cinnamon.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "i18n:pot": "python3 scripts/i18n.py --pot",
+    "i18n:check": "python3 scripts/i18n.py --check",
+    "i18n:compile": "python3 scripts/i18n.py --compile",
+    "build": "npm run i18n:compile && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run i18n:compile && tsc -p tsconfig.tests.json && node tests/bootstrap.cjs",
+    "test:prefs": "npm run i18n:compile && python3 tests/test_panel_editor.py",
+    "test:live": "npm run build && node tests/live.cjs",
+    "clean": "rm -rf build files/cinnametrics@mykesarria/applet.js files/cinnametrics@mykesarria/locale",
+    "check": "npm run i18n:check && npm run typecheck && npm test && npm run test:prefs && npm run build && node --check files/cinnametrics@mykesarria/applet.js",
+    "i18n:audit": "python3 scripts/i18n.py --audit"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

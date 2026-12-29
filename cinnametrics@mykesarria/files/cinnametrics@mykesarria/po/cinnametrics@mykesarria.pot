@@ -1,0 +1,1212 @@
+# CinnaMetrics translation template.
+msgid ""
+msgstr ""
+"Project-Id-Version: CinnaMetrics\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-16 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "%s %s"
+msgstr ""
+
+msgid "%s - frequency"
+msgstr ""
+
+msgid "%s - usage"
+msgstr ""
+
+msgid "0 decimal places"
+msgstr ""
+
+msgid "1 decimal place"
+msgstr ""
+
+msgid "12 px"
+msgstr ""
+
+msgid "14 px"
+msgstr ""
+
+msgid "16 px"
+msgstr ""
+
+msgid "18 px"
+msgstr ""
+
+msgid "2 decimal places"
+msgstr ""
+
+msgid "20 px"
+msgstr ""
+
+msgid "22 px"
+msgstr ""
+
+msgid "24 px"
+msgstr ""
+
+msgid "28 px"
+msgstr ""
+
+msgid "3 decimal places"
+msgstr ""
+
+msgid "32 px"
+msgstr ""
+
+msgid "ACPI thermal zone"
+msgstr ""
+
+msgid "AMD CPU"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Activity"
+msgstr ""
+
+msgid "Activity (non-idle)"
+msgstr ""
+
+msgid "Actual clock"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Add metric"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Alerts"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Applies to temperatures and percentages throughout the applet. Panel metrics can override it individually. Clocks, bytes, network/disk rates and other technical values keep their own precision."
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic (recognized CPU only)"
+msgstr ""
+
+msgid "Automatic bytes"
+msgstr ""
+
+msgid "Automatic name"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "Available (estimate)"
+msgstr ""
+
+msgid "Average CPU temperature"
+msgstr ""
+
+msgid "Average frequency (logical CPUs)"
+msgstr ""
+
+msgid "BATTERY"
+msgstr ""
+
+msgid "Batteries"
+msgstr ""
+
+msgid "Battery critical (%)"
+msgstr ""
+
+msgid "Battery low (%)"
+msgstr ""
+
+msgid "Battery very low (%)"
+msgstr ""
+
+msgid "Battery · %s"
+msgstr ""
+
+msgid "Bits/s (kbit/s, Mbit/s)"
+msgstr ""
+
+msgid "Block devices"
+msgstr ""
+
+msgid "Briefly highlight sudden changes"
+msgstr ""
+
+msgid "Bytes (automatic)"
+msgstr ""
+
+msgid "Bytes/s (KiB/s, MiB/s)"
+msgstr ""
+
+msgid "CPU - average temperature"
+msgstr ""
+
+msgid "CPU - logical CPU average frequency"
+msgstr ""
+
+msgid "CPU - package power"
+msgstr ""
+
+msgid "CPU - primary temperature"
+msgstr ""
+
+msgid "CPU MHz"
+msgstr ""
+
+msgid "CPU critical (%)"
+msgstr ""
+
+msgid "CPU elevated (%)"
+msgstr ""
+
+msgid "CPU frequency"
+msgstr ""
+
+msgid "CPU sudden rise (percentage points)"
+msgstr ""
+
+msgid "CPU temperature"
+msgstr ""
+
+msgid "CPU very elevated (%)"
+msgstr ""
+
+msgid "CPU: name in the system icon theme"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Capacity and I/O"
+msgstr ""
+
+msgid "Celsius (°C)"
+msgstr ""
+
+msgid "Charge"
+msgstr ""
+
+msgid "Charging"
+msgstr ""
+
+msgid "Choose specific names from the icon theme"
+msgstr ""
+
+msgid "CinnaMetrics"
+msgstr ""
+
+msgid "CinnaMetrics (bundled with the applet)"
+msgstr ""
+
+msgid "Clean - whole temperatures and percentages"
+msgstr ""
+
+msgid "Clear all metrics"
+msgstr ""
+
+msgid "Click a reading to show/hide it in the panel"
+msgstr ""
+
+msgid "Click readings in the popup to show or hide them. Here you can edit appearance and drag rows to change the panel order."
+msgstr ""
+
+msgid "Click readings to show/hide them in the panel."
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Collecting data"
+msgstr ""
+
+msgid "Color elevated values"
+msgstr ""
+
+msgid "Compact rows"
+msgstr ""
+
+msgid "Could not save. Please try again."
+msgstr ""
+
+msgid "Current"
+msgstr ""
+
+msgid "Current energy"
+msgstr ""
+
+msgid "Custom label"
+msgstr ""
+
+msgid "Custom name"
+msgstr ""
+
+msgid "Custom thresholds"
+msgstr ""
+
+msgid "Customize alert thresholds"
+msgstr ""
+
+msgid "Cycles"
+msgstr ""
+
+msgid "DISK"
+msgstr ""
+
+msgid "Data collection"
+msgstr ""
+
+msgid "Decimal places"
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "Default icons"
+msgstr ""
+
+msgid "Default indicator precision"
+msgstr ""
+
+msgid "Design energy"
+msgstr ""
+
+msgid "Devices and sensors"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Discharging"
+msgstr ""
+
+msgid "Disk"
+msgstr ""
+
+msgid "Disk · %s"
+msgstr ""
+
+msgid "Displayed metrics"
+msgstr ""
+
+msgid "Dormant"
+msgstr ""
+
+msgid "Double-click to edit. Drag to reorder."
+msgstr ""
+
+msgid "Down"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Download: name in the system icon theme"
+msgstr ""
+
+msgid "Driver"
+msgstr ""
+
+msgid "Each metric can override this choice in the panel list."
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Edit: %s"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Encrypted volume"
+msgstr ""
+
+msgid "Energy"
+msgstr ""
+
+msgid "Fahrenheit (°F)"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "Fan %"
+msgstr ""
+
+msgid "Fan %s"
+msgstr ""
+
+msgid "Fan RPM"
+msgstr ""
+
+msgid "Fault"
+msgstr ""
+
+msgid "Filesystem"
+msgstr ""
+
+msgid "Filesystem · %s"
+msgstr ""
+
+msgid "Filesystems"
+msgstr ""
+
+msgid "Fixed value widths"
+msgstr ""
+
+msgid "Format"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Free on /"
+msgstr ""
+
+msgid "Frequency"
+msgstr ""
+
+msgid "Full"
+msgstr ""
+
+msgid "Full energy"
+msgstr ""
+
+msgid "GB (decimal)"
+msgstr ""
+
+msgid "GPU"
+msgstr ""
+
+msgid "GiB"
+msgstr ""
+
+msgid "Global"
+msgstr ""
+
+msgid "Graphics devices"
+msgstr ""
+
+msgid "HARDWARE SENSORS"
+msgstr ""
+
+msgid "Health"
+msgstr ""
+
+msgid "Hide all"
+msgstr ""
+
+msgid "Hide name"
+msgstr ""
+
+msgid "High - 2 decimals for temperatures and percentages"
+msgstr ""
+
+msgid "IOPS"
+msgstr ""
+
+msgid "Icon"
+msgstr ""
+
+msgid "Idle"
+msgstr ""
+
+msgid "Inherit global"
+msgstr ""
+
+msgid "Inherit global follows Appearance. Global precision affects temperatures and percentages; clocks, bytes, network/disk rates and other technical values keep their own precision. Any individual choice takes priority."
+msgstr ""
+
+msgid "Intel CPU"
+msgstr ""
+
+msgid "Intel Wi-Fi"
+msgstr ""
+
+msgid "Interaction and presentation"
+msgstr ""
+
+msgid "Interface"
+msgstr ""
+
+msgid "Interface used by the 'Selected network' metrics"
+msgstr ""
+
+msgid "Interfaces and totals"
+msgstr ""
+
+msgid "Internal ID"
+msgstr ""
+
+msgid "Invalid"
+msgstr ""
+
+msgid "Keep each panel value as wide as its widest recent reading, so the applet does not change width when a value gains or loses a digit. Narrower values then leave extra space after them."
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Limit of 64 items. Remove an item before adding another."
+msgstr ""
+
+msgid "Link speed"
+msgstr ""
+
+msgid "Load 1"
+msgstr ""
+
+msgid "Load 1 min"
+msgstr ""
+
+msgid "Load 15"
+msgstr ""
+
+msgid "Load 15 min"
+msgstr ""
+
+msgid "Load 5"
+msgstr ""
+
+msgid "Load 5 min"
+msgstr ""
+
+msgid "Load average - 1 min"
+msgstr ""
+
+msgid "Load average - 15 min"
+msgstr ""
+
+msgid "Load average - 5 min"
+msgstr ""
+
+msgid "Logical CPUs"
+msgstr ""
+
+msgid "Lower layer down"
+msgstr ""
+
+msgid "MB (decimal)"
+msgstr ""
+
+msgid "MEMORY"
+msgstr ""
+
+msgid "Memory"
+msgstr ""
+
+msgid "Memory / SPD"
+msgstr ""
+
+msgid "Memory activity"
+msgstr ""
+
+msgid "Memory clock"
+msgstr ""
+
+msgid "Metric"
+msgstr ""
+
+msgid "Metric (stable ID)"
+msgstr ""
+
+msgid "Metrics"
+msgstr ""
+
+msgid "Metrics displayed in the panel"
+msgstr ""
+
+msgid "MiB"
+msgstr ""
+
+msgid "Missing (saved selection)"
+msgstr ""
+
+msgid "Missing sensor"
+msgstr ""
+
+msgid "More CPU readings"
+msgstr ""
+
+msgid "More CPU temperatures"
+msgstr ""
+
+msgid "More memory readings"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "NETWORK"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Network · %s"
+msgstr ""
+
+msgid "New sensors appear when reopening the menu"
+msgstr ""
+
+msgid "No active metric currently has a reading"
+msgstr ""
+
+msgid "No active metrics. The applet remains accessible as CinnaMetrics."
+msgstr ""
+
+msgid "No hwmon sensors available"
+msgstr ""
+
+msgid "No icon"
+msgstr ""
+
+msgid "No icons (values or text only)"
+msgstr ""
+
+msgid "No matching metrics."
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Not charging"
+msgstr ""
+
+msgid "Not configured"
+msgstr ""
+
+msgid "Number"
+msgstr ""
+
+msgid "Only values where high or low levels are meaningful are colored. CPU, RAM, temperatures, storage usage and low battery have default policies. High GPU usage, network/disk throughput, clocks and IOPS are intentionally not treated as problems. Sudden changes use one short pulse, never repeated blinking."
+msgstr ""
+
+msgid "Optional theme customization"
+msgstr ""
+
+msgid "Organize panel"
+msgstr ""
+
+msgid "Organize panel..."
+msgstr ""
+
+msgid "Organize…"
+msgstr ""
+
+msgid "PROCESSOR"
+msgstr ""
+
+msgid "PWM / fan duty"
+msgstr ""
+
+msgid "Package power"
+msgstr ""
+
+msgid "Panel"
+msgstr ""
+
+msgid "Panel defaults"
+msgstr ""
+
+msgid "Panel icon size"
+msgstr ""
+
+msgid "Percentage"
+msgstr ""
+
+msgid "Physical"
+msgstr ""
+
+msgid "Popup"
+msgstr ""
+
+msgid "Power"
+msgstr ""
+
+msgid "Power domains"
+msgstr ""
+
+msgid "Power state"
+msgstr ""
+
+msgid "Power · %s"
+msgstr ""
+
+msgid "Primary CPU"
+msgstr ""
+
+msgid "Processor"
+msgstr ""
+
+msgid "RAM avail."
+msgstr ""
+
+msgid "RAM available"
+msgstr ""
+
+msgid "RAM critical (%)"
+msgstr ""
+
+msgid "RAM elevated (%)"
+msgstr ""
+
+msgid "RAM sudden rise (percentage points)"
+msgstr ""
+
+msgid "RAM total"
+msgstr ""
+
+msgid "RAM usage"
+msgstr ""
+
+msgid "RAM usage (%)"
+msgstr ""
+
+msgid "RAM used"
+msgstr ""
+
+msgid "RAM used / total"
+msgstr ""
+
+msgid "RAM very elevated (%)"
+msgstr ""
+
+msgid "RAM: name in the system icon theme"
+msgstr ""
+
+msgid "Rate per second"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Read IOPS"
+msgstr ""
+
+msgid "Read latency"
+msgstr ""
+
+msgid "Reads/s"
+msgstr ""
+
+msgid "Received (interface)"
+msgstr ""
+
+msgid "Recommended mode uses sensible defaults and hardware temperature limits when the kernel exposes them. Hysteresis prevents colors from flickering near a boundary. Hardware alarm bits always take priority and are shown as critical."
+msgstr ""
+
+msgid "Refresh interval (seconds)"
+msgstr ""
+
+msgid "Refresh: %d s"
+msgstr ""
+
+msgid "Remember expanded groups"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove this panel item?"
+msgstr ""
+
+msgid "Reopen the last expanded list (e.g. a GPU or sensor chip) the next time the popup opens. Off: the popup always opens collapsed."
+msgstr ""
+
+msgid "Replaces only the metric list, formats and order. Global appearance and sensors are unchanged."
+msgstr ""
+
+msgid "Requested clock"
+msgstr ""
+
+msgid "Rescan sensors"
+msgstr ""
+
+msgid "Restore default layout"
+msgstr ""
+
+msgid "Restore default panel?"
+msgstr ""
+
+msgid "Restore defaults"
+msgstr ""
+
+msgid "Root disk - activity (%)"
+msgstr ""
+
+msgid "Root disk - read"
+msgstr ""
+
+msgid "Root disk - read latency"
+msgstr ""
+
+msgid "Root disk - reads per second"
+msgstr ""
+
+msgid "Root disk - write"
+msgstr ""
+
+msgid "Root disk - write latency"
+msgstr ""
+
+msgid "Root disk - writes per second"
+msgstr ""
+
+msgid "STORAGE"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Search CPU, memory, disk, temperature..."
+msgstr ""
+
+msgid "Selected network - Wi-Fi signal"
+msgstr ""
+
+msgid "Selected network - download"
+msgstr ""
+
+msgid "Selected network - link speed"
+msgstr ""
+
+msgid "Selected network - total received"
+msgstr ""
+
+msgid "Selected network - total sent"
+msgstr ""
+
+msgid "Selected network - upload"
+msgstr ""
+
+msgid "Selected temperature"
+msgstr ""
+
+msgid "Sensor used by the 'Selected temperature' metric"
+msgstr ""
+
+msgid "Sensors"
+msgstr ""
+
+msgid "Sent (interface)"
+msgstr ""
+
+msgid "Shared memory"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Show icons in the popup too"
+msgstr ""
+
+msgid "Show label"
+msgstr ""
+
+msgid "Show level colors in the popup"
+msgstr ""
+
+msgid "Show name"
+msgstr ""
+
+msgid "Show names next to values"
+msgstr ""
+
+msgid "Show selection mark on readings"
+msgstr ""
+
+msgid "Show usage hint at the top"
+msgstr ""
+
+msgid "Shows only metrics not currently active. Hidden items are re-enabled preserving customization."
+msgstr ""
+
+msgid "Size of /"
+msgstr ""
+
+msgid "Sleeping"
+msgstr ""
+
+msgid "Spacing between indicators"
+msgstr ""
+
+msgid "Specific sensor metrics and average CPU temperature are also available separately."
+msgstr ""
+
+msgid "Standard - 1 decimal for temperatures and percentages"
+msgstr ""
+
+msgid "State"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Storage /"
+msgstr ""
+
+msgid "Storage / free"
+msgstr ""
+
+msgid "Storage / total"
+msgstr ""
+
+msgid "Storage / used"
+msgstr ""
+
+msgid "Storage critical (%)"
+msgstr ""
+
+msgid "Storage elevated (%)"
+msgstr ""
+
+msgid "Storage sudden rise (percentage points)"
+msgstr ""
+
+msgid "Storage very elevated (%)"
+msgstr ""
+
+msgid "Subtle (recommended)"
+msgstr ""
+
+msgid "Sudden-change pulse"
+msgstr ""
+
+msgid "Sum all (may double-count traffic)"
+msgstr ""
+
+msgid "Swap"
+msgstr ""
+
+msgid "Swap - total"
+msgstr ""
+
+msgid "Swap - used"
+msgstr ""
+
+msgid "Swap total"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "System - uptime"
+msgstr ""
+
+msgid "System icon theme"
+msgstr ""
+
+msgid "System monitor for the panel: CPU, memory, temperature, network, storage, GPU, battery and hardware sensors. Choose which readings to show, their order and format."
+msgstr ""
+
+msgid "Temperature"
+msgstr ""
+
+msgid "Temperature %s"
+msgstr ""
+
+msgid "Temperature critical (°C)"
+msgstr ""
+
+msgid "Temperature elevated (°C)"
+msgstr ""
+
+msgid "Temperature sudden rise (°C)"
+msgstr ""
+
+msgid "Temperature unit"
+msgstr ""
+
+msgid "Temperature very elevated (°C)"
+msgstr ""
+
+msgid "Temperature: name in the system icon theme"
+msgstr ""
+
+msgid "Temperatures and percentages use this profile in the panel, tooltip and popup. Per-metric decimal choices in Panel > Edit always take priority in the panel and tooltip."
+msgstr ""
+
+msgid "Testing"
+msgstr ""
+
+msgid "The applet position in the panel is controlled by Cinnamon panel edit mode, not by the metric order."
+msgstr ""
+
+msgid "These are the default panel appearance preferences. In Panel > Edit, each metric can inherit or override them."
+msgstr ""
+
+msgid "This item was removed in another window. Add it again to edit it."
+msgstr ""
+
+msgid "This item's customization will be removed. To keep its format, uncheck Show instead."
+msgstr ""
+
+msgid "Thresholds"
+msgstr ""
+
+msgid "Time remaining"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Total CPU - usage"
+msgstr ""
+
+msgid "Total RAM"
+msgstr ""
+
+msgid "Transfer rate"
+msgstr ""
+
+msgid "Transfer rate unit (network and disk)"
+msgstr ""
+
+msgid "Unavailable sensor"
+msgstr ""
+
+msgid "Units"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Up"
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+msgid "Upload: name in the system icon theme"
+msgstr ""
+
+msgid "Uptime"
+msgstr ""
+
+msgid "Usage"
+msgstr ""
+
+msgid "Usage / activity"
+msgstr ""
+
+msgid "Usage of /"
+msgstr ""
+
+msgid "Usage of / (%)"
+msgstr ""
+
+msgid "Use the applet icon when the system theme has no match"
+msgstr ""
+
+msgid "Used"
+msgstr ""
+
+msgid "Used / total"
+msgstr ""
+
+msgid "Used RAM"
+msgstr ""
+
+msgid "Used on /"
+msgstr ""
+
+msgid "Value precision"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Virtual"
+msgstr ""
+
+msgid "Visual attention"
+msgstr ""
+
+msgid "Voltage"
+msgstr ""
+
+msgid "Waiting for reading"
+msgstr ""
+
+msgid "Waiting for the applet catalog. Close and reopen after the first sample."
+msgstr ""
+
+msgid "Wi-Fi quality"
+msgstr ""
+
+msgid "Wi-Fi quality (estimate)"
+msgstr ""
+
+msgid "Wi-Fi signal"
+msgstr ""
+
+msgid "Write"
+msgstr ""
+
+msgid "Write IOPS"
+msgstr ""
+
+msgid "Write latency"
+msgstr ""
+
+msgid "Writes/s"
+msgstr ""
+
+msgid "accumulated energy"
+msgstr ""
+
+msgid "activity"
+msgstr ""
+
+msgid "actual clock"
+msgstr ""
+
+msgid "alarm"
+msgstr ""
+
+msgid "attention"
+msgstr ""
+
+msgid "charge"
+msgstr ""
+
+msgid "critical"
+msgstr ""
+
+msgid "current"
+msgstr ""
+
+msgid "current energy"
+msgstr ""
+
+msgid "cycles"
+msgstr ""
+
+msgid "design"
+msgstr ""
+
+msgid "design energy"
+msgstr ""
+
+msgid "download"
+msgstr ""
+
+msgid "estimated time"
+msgstr ""
+
+msgid "free"
+msgstr ""
+
+msgid "full"
+msgstr ""
+
+msgid "full energy"
+msgstr ""
+
+msgid "health"
+msgstr ""
+
+msgid "link speed"
+msgstr ""
+
+msgid "memory activity"
+msgstr ""
+
+msgid "memory clock"
+msgstr ""
+
+msgid "power"
+msgstr ""
+
+msgid "read"
+msgstr ""
+
+msgid "read latency"
+msgstr ""
+
+msgid "requested clock"
+msgstr ""
+
+msgid "status"
+msgstr ""
+
+msgid "temperature"
+msgstr ""
+
+msgid "time"
+msgstr ""
+
+msgid "total"
+msgstr ""
+
+msgid "total received"
+msgstr ""
+
+msgid "total sent"
+msgstr ""
+
+msgid "upload"
+msgstr ""
+
+msgid "usage"
+msgstr ""
+
+msgid "used"
+msgstr ""
+
+msgid "voltage"
+msgstr ""
+
+msgid "warning"
+msgstr ""
+
+msgid "write"
+msgstr ""
+
+msgid "write latency"
+msgstr ""
+
+msgid "%d active metric"
+msgid_plural "%d active metrics"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d active metric. This list order is the panel order."
+msgid_plural "%d active metrics. This list order is the panel order."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d configured metric"
+msgid_plural "%d configured metrics"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "… +%d panel metric"
+msgid_plural "… +%d panel metrics"
+msgstr[0] ""
+msgstr[1] ""
+

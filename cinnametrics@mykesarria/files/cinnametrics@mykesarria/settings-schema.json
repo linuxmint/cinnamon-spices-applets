@@ -1,0 +1,760 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "panel",
+      "popup",
+      "appearance",
+      "alerts",
+      "advanced"
+    ],
+    "panel": {
+      "type": "page",
+      "title": "Panel",
+      "sections": [
+        "panel-editor-section"
+      ]
+    },
+    "popup": {
+      "type": "page",
+      "title": "Popup",
+      "sections": [
+        "popup-section"
+      ]
+    },
+    "appearance": {
+      "type": "page",
+      "title": "Appearance",
+      "sections": [
+        "appearance-section",
+        "precision-section",
+        "units-section"
+      ]
+    },
+    "advanced": {
+      "type": "page",
+      "title": "Advanced",
+      "sections": [
+        "sampling-section",
+        "custom-icons-section"
+      ]
+    },
+    "panel-editor-section": {
+      "type": "section",
+      "title": "Metrics",
+      "keys": [
+        "panel-editor"
+      ]
+    },
+    "popup-section": {
+      "type": "section",
+      "title": "Interaction and presentation",
+      "keys": [
+        "popup-click-toggle",
+        "popup-show-status",
+        "popup-show-hint",
+        "popup-icons",
+        "popup-compact",
+        "popup-remember-groups"
+      ]
+    },
+    "appearance-section": {
+      "type": "section",
+      "title": "Panel defaults",
+      "keys": [
+        "icon-source",
+        "panel-labels",
+        "icon-size",
+        "panel-spacing",
+        "panel-fixed-widths",
+        "icon-fallback",
+        "appearance-help"
+      ]
+    },
+    "units-section": {
+      "type": "section",
+      "title": "Units",
+      "keys": [
+        "temperature-unit",
+        "rate-unit"
+      ]
+    },
+    "sampling-section": {
+      "type": "section",
+      "title": "Data collection",
+      "keys": [
+        "refresh-interval",
+        "network-interface",
+        "temperature-sensor",
+        "rescan-sensors",
+        "position-help"
+      ]
+    },
+    "custom-icons-section": {
+      "type": "section",
+      "title": "Optional theme customization",
+      "keys": [
+        "show-custom-icon-names",
+        "system-cpu-icon",
+        "system-memory-icon",
+        "system-temperature-icon",
+        "system-download-icon",
+        "system-upload-icon"
+      ]
+    },
+    "precision-section": {
+      "type": "section",
+      "title": "Value precision",
+      "keys": [
+        "precision-profile",
+        "precision-help"
+      ]
+    },
+    "alerts": {
+      "type": "page",
+      "title": "Alerts",
+      "sections": [
+        "alerts-behavior-section",
+        "alerts-thresholds-section",
+        "alerts-custom-section"
+      ]
+    },
+    "alerts-behavior-section": {
+      "type": "section",
+      "title": "Visual attention",
+      "keys": [
+        "alerts-enabled",
+        "spike-alerts-enabled",
+        "alert-pulse-style",
+        "alert-popup-colors",
+        "alerts-help"
+      ]
+    },
+    "alerts-thresholds-section": {
+      "type": "section",
+      "title": "Thresholds",
+      "keys": [
+        "custom-alert-thresholds",
+        "thresholds-help"
+      ]
+    },
+    "alerts-custom-section": {
+      "type": "section",
+      "title": "Custom thresholds",
+      "dependency": "custom-alert-thresholds",
+      "keys": [
+        "cpu-alert-attention",
+        "cpu-alert-warning",
+        "cpu-alert-critical",
+        "cpu-spike-threshold",
+        "ram-alert-attention",
+        "ram-alert-warning",
+        "ram-alert-critical",
+        "ram-spike-threshold",
+        "storage-alert-attention",
+        "storage-alert-warning",
+        "storage-alert-critical",
+        "storage-spike-threshold",
+        "temperature-alert-attention",
+        "temperature-alert-warning",
+        "temperature-alert-critical",
+        "temperature-spike-threshold",
+        "battery-alert-attention",
+        "battery-alert-warning",
+        "battery-alert-critical"
+      ]
+    }
+  },
+  "refresh-interval": {
+    "type": "spinbutton",
+    "default": 5,
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "description": "Refresh interval (seconds)"
+  },
+  "panel-layout": {
+    "type": "list",
+    "description": "Metrics displayed in the panel",
+    "columns": [
+      {
+        "id": "uid",
+        "title": "Internal ID",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "id": "metric",
+        "title": "Metric (stable ID)",
+        "type": "string"
+      },
+      {
+        "id": "enabled",
+        "title": "Enabled",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "label",
+        "title": "Custom label",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "id": "showLabel",
+        "title": "Show label",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "id": "icon",
+        "title": "Icon",
+        "type": "integer",
+        "default": 0,
+        "options": {
+          "Global": 0,
+          "CinnaMetrics": 1,
+          "System": 2,
+          "None": 3
+        }
+      },
+      {
+        "id": "format",
+        "title": "Format",
+        "type": "integer",
+        "default": 0,
+        "options": {
+          "Automatic": 0,
+          "Percentage": 1,
+          "Automatic bytes": 2,
+          "GiB": 3,
+          "MiB": 4,
+          "Temperature": 5,
+          "Transfer rate": 6,
+          "Number": 7,
+          "GB (decimal)": 8,
+          "MB (decimal)": 9
+        }
+      },
+      {
+        "id": "precision",
+        "title": "Decimal places",
+        "type": "integer",
+        "default": -1,
+        "min": -1,
+        "max": 3
+      },
+      {
+        "id": "labelMode",
+        "title": "Label",
+        "type": "integer",
+        "default": 0
+      }
+    ],
+    "default": [
+      {
+        "metric": "cpu.total.usage",
+        "enabled": true,
+        "label": "",
+        "showLabel": false,
+        "icon": 0,
+        "format": 0,
+        "precision": -1,
+        "uid": "default-0",
+        "labelMode": 0
+      },
+      {
+        "metric": "memory.used.percent",
+        "enabled": true,
+        "label": "",
+        "showLabel": false,
+        "icon": 0,
+        "format": 0,
+        "precision": -1,
+        "uid": "default-1",
+        "labelMode": 0
+      },
+      {
+        "metric": "temperature.cpu.average",
+        "enabled": true,
+        "label": "",
+        "showLabel": false,
+        "icon": 0,
+        "format": 0,
+        "precision": -1,
+        "uid": "default-2",
+        "labelMode": 0
+      },
+      {
+        "metric": "network.selected.download",
+        "enabled": true,
+        "label": "",
+        "showLabel": false,
+        "icon": 0,
+        "format": 0,
+        "precision": -1,
+        "uid": "default-3",
+        "labelMode": 0
+      },
+      {
+        "metric": "network.selected.upload",
+        "enabled": true,
+        "label": "",
+        "showLabel": false,
+        "icon": 0,
+        "format": 0,
+        "precision": -1,
+        "uid": "default-4",
+        "labelMode": 0
+      }
+    ],
+    "height": 300,
+    "hidden-buttons": [
+      "+"
+    ]
+  },
+  "reset-layout": {
+    "type": "button",
+    "description": "Restore default layout",
+    "callback": "on_reset_panel_layout"
+  },
+  "clear-layout": {
+    "type": "button",
+    "description": "Clear all metrics",
+    "callback": "on_clear_panel_layout"
+  },
+  "panel-spacing": {
+    "type": "spinbutton",
+    "default": 2,
+    "min": 1,
+    "max": 6,
+    "step": 1,
+    "description": "Spacing between indicators"
+  },
+  "panel-fixed-widths": {
+    "type": "switch",
+    "default": false,
+    "description": "Fixed value widths",
+    "tooltip": "Keep each panel value as wide as its widest recent reading, so the applet does not change width when a value gains or loses a digit. Narrower values then leave extra space after them."
+  },
+  "panel-style": {
+    "type": "generic",
+    "default": "icons"
+  },
+  "icon-source": {
+    "type": "combobox",
+    "default": "applet",
+    "description": "Default icons",
+    "options": {
+      "CinnaMetrics (bundled with the applet)": "applet",
+      "System icon theme": "system",
+      "No icons (values or text only)": "none"
+    },
+    "tooltip": "Each metric can override this choice in the panel list."
+  },
+  "popup-icons": {
+    "type": "switch",
+    "default": true,
+    "description": "Show icons in the popup too"
+  },
+  "icon-size": {
+    "type": "combobox",
+    "default": 0,
+    "description": "Panel icon size",
+    "options": {
+      "Automatic": 0,
+      "12 px": 12,
+      "14 px": 14,
+      "16 px": 16,
+      "18 px": 18,
+      "20 px": 20,
+      "22 px": 22,
+      "24 px": 24,
+      "28 px": 28,
+      "32 px": 32
+    }
+  },
+  "icon-fallback": {
+    "type": "switch",
+    "default": true,
+    "description": "Use the applet icon when the system theme has no match"
+  },
+  "temperature-sensor": {
+    "type": "combobox",
+    "default": "auto",
+    "description": "Sensor used by the 'Selected temperature' metric",
+    "options": {
+      "Automatic (recognized CPU only)": "auto"
+    },
+    "tooltip": "Specific sensor metrics and average CPU temperature are also available separately."
+  },
+  "temperature-unit": {
+    "type": "combobox",
+    "default": "celsius",
+    "description": "Temperature unit",
+    "options": {
+      "Celsius (°C)": "celsius",
+      "Fahrenheit (°F)": "fahrenheit"
+    }
+  },
+  "network-interface": {
+    "type": "combobox",
+    "default": "auto",
+    "description": "Interface used by the 'Selected network' metrics",
+    "options": {
+      "Automatic": "auto",
+      "Sum all (may double-count traffic)": "sum"
+    }
+  },
+  "rate-unit": {
+    "type": "combobox",
+    "default": "bytes",
+    "description": "Transfer rate unit (network and disk)",
+    "options": {
+      "Bytes/s (KiB/s, MiB/s)": "bytes",
+      "Bits/s (kbit/s, Mbit/s)": "bits"
+    }
+  },
+  "system-cpu-icon": {
+    "type": "entry",
+    "default": "",
+    "description": "CPU: name in the system icon theme",
+    "dependency": "show-custom-icon-names"
+  },
+  "system-memory-icon": {
+    "type": "entry",
+    "default": "",
+    "description": "RAM: name in the system icon theme",
+    "dependency": "show-custom-icon-names"
+  },
+  "system-temperature-icon": {
+    "type": "entry",
+    "default": "",
+    "description": "Temperature: name in the system icon theme",
+    "dependency": "show-custom-icon-names"
+  },
+  "system-download-icon": {
+    "type": "entry",
+    "default": "",
+    "description": "Download: name in the system icon theme",
+    "dependency": "show-custom-icon-names"
+  },
+  "system-upload-icon": {
+    "type": "entry",
+    "default": "",
+    "description": "Upload: name in the system icon theme",
+    "dependency": "show-custom-icon-names"
+  },
+  "saved-choices": {
+    "type": "generic",
+    "default": {}
+  },
+  "panel-layout-version": {
+    "type": "generic",
+    "default": 0
+  },
+  "show-cpu": {
+    "type": "generic",
+    "default": true
+  },
+  "show-memory": {
+    "type": "generic",
+    "default": true
+  },
+  "show-temperature": {
+    "type": "generic",
+    "default": true
+  },
+  "show-network": {
+    "type": "generic",
+    "default": true
+  },
+  "memory-format": {
+    "type": "generic",
+    "default": "percent"
+  },
+  "panel-editor": {
+    "type": "custom",
+    "file": "panel-editor.py",
+    "widget": "PanelEditor",
+    "description": "",
+    "default": ""
+  },
+  "metric-catalog": {
+    "type": "generic",
+    "default": []
+  },
+  "panel-labels": {
+    "type": "switch",
+    "default": false,
+    "description": "Show names next to values"
+  },
+  "popup-click-toggle": {
+    "type": "switch",
+    "default": true,
+    "description": "Click a reading to show/hide it in the panel"
+  },
+  "popup-show-status": {
+    "type": "switch",
+    "default": true,
+    "description": "Show selection mark on readings"
+  },
+  "popup-show-hint": {
+    "type": "switch",
+    "default": true,
+    "description": "Show usage hint at the top"
+  },
+  "popup-compact": {
+    "type": "switch",
+    "default": true,
+    "description": "Compact rows"
+  },
+  "popup-remember-groups": {
+    "type": "switch",
+    "default": false,
+    "description": "Remember expanded groups",
+    "tooltip": "Reopen the last expanded list (e.g. a GPU or sensor chip) the next time the popup opens. Off: the popup always opens collapsed."
+  },
+  "appearance-help": {
+    "type": "label",
+    "description": "These are the default panel appearance preferences. In Panel > Edit, each metric can inherit or override them."
+  },
+  "position-help": {
+    "type": "label",
+    "description": "The applet position in the panel is controlled by Cinnamon panel edit mode, not by the metric order."
+  },
+  "rescan-sensors": {
+    "type": "button",
+    "description": "Rescan sensors",
+    "callback": "on_rescan_sensors"
+  },
+  "show-custom-icon-names": {
+    "type": "switch",
+    "default": false,
+    "description": "Choose specific names from the icon theme"
+  },
+  "precision-profile": {
+    "type": "combobox",
+    "default": "clean",
+    "description": "Default indicator precision",
+    "options": {
+      "Clean - whole temperatures and percentages": "clean",
+      "Standard - 1 decimal for temperatures and percentages": "standard",
+      "High - 2 decimals for temperatures and percentages": "high"
+    },
+    "tooltip": "Applies to temperatures and percentages throughout the applet. Panel metrics can override it individually. Clocks, bytes, network/disk rates and other technical values keep their own precision."
+  },
+  "precision-help": {
+    "type": "label",
+    "description": "Temperatures and percentages use this profile in the panel, tooltip and popup. Per-metric decimal choices in Panel > Edit always take priority in the panel and tooltip."
+  },
+  "alerts-enabled": {
+    "type": "switch",
+    "default": true,
+    "description": "Color elevated values"
+  },
+  "spike-alerts-enabled": {
+    "type": "switch",
+    "default": true,
+    "description": "Briefly highlight sudden changes"
+  },
+  "alert-pulse-style": {
+    "type": "combobox",
+    "default": "subtle",
+    "description": "Sudden-change pulse",
+    "options": {
+      "Subtle (recommended)": "subtle",
+      "Normal": "normal"
+    },
+    "dependency": "spike-alerts-enabled"
+  },
+  "alert-popup-colors": {
+    "type": "switch",
+    "default": true,
+    "description": "Show level colors in the popup"
+  },
+  "alerts-help": {
+    "type": "label",
+    "description": "Only values where high or low levels are meaningful are colored. CPU, RAM, temperatures, storage usage and low battery have default policies. High GPU usage, network/disk throughput, clocks and IOPS are intentionally not treated as problems. Sudden changes use one short pulse, never repeated blinking."
+  },
+  "custom-alert-thresholds": {
+    "type": "switch",
+    "default": false,
+    "description": "Customize alert thresholds"
+  },
+  "thresholds-help": {
+    "type": "label",
+    "description": "Recommended mode uses sensible defaults and hardware temperature limits when the kernel exposes them. Hysteresis prevents colors from flickering near a boundary. Hardware alarm bits always take priority and are shown as critical."
+  },
+  "cpu-alert-attention": {
+    "type": "spinbutton",
+    "default": 70,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "CPU elevated (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "cpu-alert-warning": {
+    "type": "spinbutton",
+    "default": 85,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "CPU very elevated (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "cpu-alert-critical": {
+    "type": "spinbutton",
+    "default": 90,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "CPU critical (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "cpu-spike-threshold": {
+    "type": "spinbutton",
+    "default": 25,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "CPU sudden rise (percentage points)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "ram-alert-attention": {
+    "type": "spinbutton",
+    "default": 75,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "RAM elevated (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "ram-alert-warning": {
+    "type": "spinbutton",
+    "default": 85,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "RAM very elevated (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "ram-alert-critical": {
+    "type": "spinbutton",
+    "default": 95,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "RAM critical (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "ram-spike-threshold": {
+    "type": "spinbutton",
+    "default": 12,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "RAM sudden rise (percentage points)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "storage-alert-attention": {
+    "type": "spinbutton",
+    "default": 80,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "Storage elevated (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "storage-alert-warning": {
+    "type": "spinbutton",
+    "default": 90,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "Storage very elevated (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "storage-alert-critical": {
+    "type": "spinbutton",
+    "default": 95,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "Storage critical (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "storage-spike-threshold": {
+    "type": "spinbutton",
+    "default": 10,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "Storage sudden rise (percentage points)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "temperature-alert-attention": {
+    "type": "spinbutton",
+    "default": 75,
+    "min": 1,
+    "max": 125,
+    "step": 1,
+    "description": "Temperature elevated (°C)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "temperature-alert-warning": {
+    "type": "spinbutton",
+    "default": 85,
+    "min": 1,
+    "max": 125,
+    "step": 1,
+    "description": "Temperature very elevated (°C)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "temperature-alert-critical": {
+    "type": "spinbutton",
+    "default": 95,
+    "min": 1,
+    "max": 125,
+    "step": 1,
+    "description": "Temperature critical (°C)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "temperature-spike-threshold": {
+    "type": "spinbutton",
+    "default": 10,
+    "min": 1,
+    "max": 50,
+    "step": 1,
+    "description": "Temperature sudden rise (°C)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "battery-alert-attention": {
+    "type": "spinbutton",
+    "default": 20,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "Battery low (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "battery-alert-warning": {
+    "type": "spinbutton",
+    "default": 10,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "Battery very low (%)",
+    "dependency": "custom-alert-thresholds"
+  },
+  "battery-alert-critical": {
+    "type": "spinbutton",
+    "default": 5,
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "description": "Battery critical (%)",
+    "dependency": "custom-alert-thresholds"
+  }
+}

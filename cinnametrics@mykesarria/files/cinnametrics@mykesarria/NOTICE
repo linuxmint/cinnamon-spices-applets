@@ -1,0 +1,10 @@
+CinnaMetrics v0.9.0
+Source code, application icon and the fourteen bundled symbolic SVG icons: GPL-3.0-or-later (see LICENSE).
+The bundled SVG assets were authored for CinnaMetrics. No Vitals or Papirus code/artwork
+is included. Those projects were consulted only as references for symbolic-icon legibility
+and visual density.
+System theme icons are resolved from the user's installed theme at runtime;
+those theme assets are not copied into this distribution.
+
+The GTK3 preferences adapter uses Cinnamon JSONSettingsHandler, not a separate
+settings file or daemon. The runtime and collection logic remain TypeScript/CJS.
