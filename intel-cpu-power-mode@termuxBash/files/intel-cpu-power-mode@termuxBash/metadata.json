@@ -1,0 +1,7 @@
+{
+    "uuid": "intel-cpu-power-mode@termuxBash",
+    "name": "Intel CPU Energy Mode",
+    "description": "View and switch CPU energy-performance preference modes",
+    "version": "1.0",
+    "max-instances": 1
+}
