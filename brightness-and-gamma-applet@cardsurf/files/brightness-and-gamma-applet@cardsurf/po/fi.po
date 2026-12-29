@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-28 22:02+0100\n"
+"POT-Creation-Date: 2026-12-29 18:50+0100\n"
 "PO-Revision-Date: 2026-10-09 16:37+0300\n"
 "Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
 "Language-Team: \n"
@@ -19,15 +19,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#. applet.js:178 6.6/applet.js:389 6.4/applet.js:250
+#. applet.js:178 6.6/applet.js:404 6.4/applet.js:250
 msgid "The following packages were not found:"
 msgstr "Seuraavia paketteja ei löytynyt:"
 
-#. applet.js:179 6.6/applet.js:390 6.4/applet.js:251
+#. applet.js:179 6.6/applet.js:405 6.4/applet.js:251
 msgid "Please install the above packages to use the applet"
 msgstr "Asenna seuraavat ennen kuin voit käyttää sovelmaa"
 
-#. applet.js:564 6.6/applet.js:1142 6.4/applet.js:855
+#. applet.js:564 6.4/applet.js:855
 msgid "Screen"
 msgstr "Näyttö"
 
@@ -41,76 +41,93 @@ msgstr "Ulostulo"
 #. 6.6->settings-schema.json->preset_list_temp->columns->title
 #. 6.4->settings-schema.json->options_type->options
 #. 6.4->settings-schema.json->preset_list->columns->title
-#. appletGui.js:235 6.6/applet.js:70 6.6/lib/appletGui.js:214 6.4/applet.js:43
+#. appletGui.js:235 6.6/applet.js:71 6.6/lib/appletGui.js:214 6.4/applet.js:43
 #. 6.4/lib/appletGui.js:212
 msgid "Brightness"
 msgstr "Kirkkaus"
 
-#. appletGui.js:236 6.6/applet.js:71 6.6/lib/appletGui.js:215 6.4/applet.js:44
+#. appletGui.js:236 6.6/applet.js:72 6.6/lib/appletGui.js:215 6.4/applet.js:44
 #. 6.4/lib/appletGui.js:213
 msgid "Red"
 msgstr "Punainen"
 
-#. appletGui.js:237 6.6/applet.js:72 6.6/lib/appletGui.js:216 6.4/applet.js:45
+#. appletGui.js:237 6.6/applet.js:73 6.6/lib/appletGui.js:216 6.4/applet.js:45
 #. 6.4/lib/appletGui.js:214
 msgid "Green"
 msgstr "Vihreä"
 
-#. appletGui.js:238 6.6/applet.js:73 6.6/lib/appletGui.js:217 6.4/applet.js:46
+#. appletGui.js:238 6.6/applet.js:74 6.6/lib/appletGui.js:217 6.4/applet.js:46
 #. 6.4/lib/appletGui.js:215
 msgid "Blue"
 msgstr "Sininen"
 
-#. 6.6/applet.js:74 6.6/applet.js:1313 6.4/applet.js:47 6.4/applet.js:1009
+#. 6.6/applet.js:75 6.6/applet.js:1466 6.4/applet.js:47 6.4/applet.js:1009
 msgid "Sunrise"
 msgstr "Auringonousu"
 
-#. 6.6/applet.js:75 6.6/applet.js:1315 6.4/applet.js:48 6.4/applet.js:1011
+#. 6.6/applet.js:76 6.6/applet.js:1468 6.4/applet.js:48 6.4/applet.js:1011
 msgid "Sunset"
 msgstr "Auringonlasku"
 
 #. 6.6->settings-schema.json->preset_list_temp->columns->title
-#. 6.6/applet.js:76 6.6/lib/appletGui.js:218
+#. 6.6/applet.js:77 6.6/lib/appletGui.js:218
 msgid "Temperature"
 msgstr "Lämpötila"
 
 #. 6.6/applet.js:78
+msgid "Theme"
+msgstr ""
+
+#. 6.6/applet.js:80
 msgid "Standard values"
 msgstr "Vakioarvot"
 
-#. 6.6/applet.js:79
+#. 6.6/applet.js:81
 msgid "Day-time comfort"
 msgstr "Silmien mukavuus päivällä"
 
-#. 6.6/applet.js:80
+#. 6.6/applet.js:82
 msgid "Night-time comfort"
 msgstr "Silmien mukavuus illalla"
 
-#. 6.6/applet.js:81
+#. 6.6/applet.js:83
 msgid "All values at maximum"
 msgstr "Kaikki arvot maksimissaan"
 
-#. 6.6/applet.js:955 6.4/applet.js:760
+#. 6.6/applet.js:976
+msgid "No active output"
+msgstr ""
+
+#. 6.6/applet.js:1005 6.6/applet.js:1291 6.6/applet.js:1293
+msgid "Monitor"
+msgstr ""
+
+#. 6.6/applet.js:1094 6.4/applet.js:760
 msgid "Toggle On / Off"
 msgstr "Vaihda päälle/pois"
 
-#. 6.6/applet.js:965 6.4/applet.js:770
+#. 6.6/applet.js:1104 6.4/applet.js:770
 msgid "Reload"
 msgstr "Lataa uudelleen"
 
-#. 6.6/applet.js:975 6.4/applet.js:780
+#. 6.6/applet.js:1114 6.4/applet.js:780
 msgid "Configure Presets"
 msgstr "Esiasetusten määritys"
 
-#. 6.6/applet.js:985
+#. 6.6/applet.js:1124
 msgid "Configure Adjustable Themes"
 msgstr ""
 
 #. 6.6->settings-schema.json->page_presets->title
 #. 6.4->settings-schema.json->page_presets->title
-#. 6.6/applet.js:1089 6.4/applet.js:824
+#. 6.6/applet.js:1233 6.4/applet.js:824
 msgid "Presets"
 msgstr "Esiasetukset"
+
+#. 6.6/applet.js:1291
+#, fuzzy
+msgid "All (temperature)"
+msgstr "Lämpötila"
 
 #. metadata.json->description
 msgid "Sets brightness and gamma levels of a screen"
@@ -688,6 +705,11 @@ msgstr ""
 
 #. 6.6->settings-schema.json->theme_day->description
 msgid "Day Theme"
+msgstr ""
+
+#. 6.6->settings-schema.json->theme_day_exists_label->description
+#. 6.6->settings-schema.json->theme_night_exists_label->description
+msgid "⚠️"
 msgstr ""
 
 #. 6.6->settings-schema.json->current_theme_as_day_button->description
