@@ -1,0 +1,292 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: daynight-theme-sync@phenrique-coder 1.0.0\n"
+"PO-Revision-Date: 2026-12-19 10:30-0300\n"
+"Last-Translator: phenrique-coder\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "DayNight Theme Sync"
+msgstr "DayNight Theme Sync"
+
+msgid "(Unchanged)"
+msgstr "(Não alterar)"
+
+msgid "Current system themes saved for Light mode."
+msgstr "Temas atuais do sistema salvos para o modo Claro."
+
+msgid "Current system themes saved for Dark mode."
+msgstr "Temas atuais do sistema salvos para o modo Escuro."
+
+msgid "Installed themes list refreshed."
+msgstr "Lista de temas instalados atualizada."
+
+msgid "Dark Mode"
+msgstr "Modo Escuro"
+
+msgid "Light Mode"
+msgstr "Modo Claro"
+
+msgid "Resume automatic sync now"
+msgstr "Retomar sincronização automática agora"
+
+msgid "Automation Mode"
+msgstr "Modo de Automação"
+
+msgid "Manual only"
+msgstr "Apenas manual"
+
+msgid "Follow Night Light"
+msgstr "Seguir Luz Noturna"
+
+msgid "Fixed schedule"
+msgstr "Horário fixo"
+
+msgid "Configure..."
+msgstr "Configurar..."
+
+msgid "Night Light"
+msgstr "Luz Noturna"
+
+msgid "Schedule"
+msgstr "Horário fixo"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Manual override active"
+msgstr "Sobrescrita manual ativa"
+
+msgid "Left-click: menu | Middle-click: toggle"
+msgstr "Clique esquerdo: menu | Clique do meio: alternar"
+
+msgid "Left-click: toggle | Middle-click: menu"
+msgstr "Clique esquerdo: alternar | Clique do meio: menu"
+
+msgid "Current"
+msgstr "Atual"
+
+msgid "Automation"
+msgstr "Automação"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Themes"
+msgstr "Temas"
+
+msgid "Wallpaper"
+msgstr "Papel de Parede"
+
+msgid "Apps & Commands"
+msgstr "Apps e Comandos"
+
+msgid "Panel & Shortcut"
+msgstr "Painel e Atalho"
+
+msgid "Automatic Switching"
+msgstr "Alternância Automática"
+
+msgid "Screen Brightness"
+msgstr "Brilho da Tela"
+
+msgid "Quick Actions"
+msgstr "Ações Rápidas"
+
+msgid "Light Mode Themes"
+msgstr "Temas do Modo Claro"
+
+msgid "Dark Mode Themes"
+msgstr "Temas do Modo Escuro"
+
+msgid "Wallpaper Sync"
+msgstr "Sincronização de Papel de Parede"
+
+msgid "Single Image"
+msgstr "Imagem Única"
+
+msgid "Native Slideshow Folders"
+msgstr "Pastas de Slideshow Nativo"
+
+msgid "Third-Party App Themes"
+msgstr "Temas de Apps Terceiros"
+
+msgid "Custom Commands"
+msgstr "Comandos Personalizados"
+
+msgid "Left-click action"
+msgstr "Ação do clique esquerdo"
+
+msgid "Panel icon style"
+msgstr "Estilo do ícone no painel"
+
+msgid "Colored (Sun & Moon)"
+msgstr "Colorido (Sol e Lua)"
+
+msgid "Symbolic (Monochrome)"
+msgstr "Simbólico (Monocromático)"
+
+msgid "Animate icon when switching"
+msgstr "Animar ícone ao alternar"
+
+msgid "Smooth screen transition (Crossfade)"
+msgstr "Transição suave de tela (Crossfade)"
+
+msgid "Transition duration (ms)"
+msgstr "Duração da transição (ms)"
+
+msgid "Toggle Light/Dark immediately"
+msgstr "Alternar Claro/Escuro imediatamente"
+
+msgid "Open quick status menu"
+msgstr "Abrir menu rápido de status"
+
+msgid "Toggle Light/Dark shortcut"
+msgstr "Atalho para alternar Claro/Escuro"
+
+msgid "Automation mode"
+msgstr "Modo de automação"
+
+msgid "Follow Cinnamon Night Light"
+msgstr "Seguir Luz Noturna do Cinnamon"
+
+msgid "Switch to Light mode at"
+msgstr "Mudar para modo Claro às"
+
+msgid "Switch to Dark mode at"
+msgstr "Mudar para modo Escuro às"
+
+msgid "Sync screen brightness"
+msgstr "Sincronizar brilho da tela"
+
+msgid "Light mode brightness (%)"
+msgstr "Brilho no modo Claro (%)"
+
+msgid "Dark mode brightness (%)"
+msgstr "Brilho no modo Escuro (%)"
+
+msgid "Capture current system themes as Light"
+msgstr "Capturar temas atuais do sistema como Claro"
+
+msgid "Capture current system themes as Dark"
+msgstr "Capturar temas atuais do sistema como Escuro"
+
+msgid "Refresh installed themes list"
+msgstr "Atualizar lista de temas instalados"
+
+msgid "Applications (GTK) theme"
+msgstr "Tema de Aplicativos (GTK)"
+
+msgid "Desktop (Cinnamon) theme"
+msgstr "Tema do Desktop (Cinnamon)"
+
+msgid "Icons theme"
+msgstr "Tema de Ícones"
+
+msgid "Mouse pointer (Cursor) theme"
+msgstr "Tema do Ponteiro (Cursor)"
+
+msgid "Enable Day/Night wallpaper sync"
+msgstr "Ativar sincronização de papel de parede Dia/Noite"
+
+msgid "Wallpaper mode"
+msgstr "Modo de papel de parede"
+
+msgid "Single image"
+msgstr "Imagem única"
+
+msgid "Slideshow folder (native Cinnamon)"
+msgstr "Pasta de slideshow (nativo do Cinnamon)"
+
+msgid "Light mode wallpaper image"
+msgstr "Imagem de papel de parede (Claro)"
+
+msgid "Dark mode wallpaper image"
+msgstr "Imagem de papel de parede (Escuro)"
+
+msgid "Light mode wallpaper folder"
+msgstr "Pasta de papel de parede (Claro)"
+
+msgid "Dark mode wallpaper folder"
+msgstr "Pasta de papel de parede (Escuro)"
+
+msgid "Slideshow interval"
+msgstr "Intervalo do slideshow"
+
+msgid "Play slideshow in random order"
+msgstr "Reproduzir slideshow em ordem aleatória"
+
+msgid "Enable third-party app theme sync"
+msgstr "Ativar sincronização de temas em apps terceiros"
+
+msgid "Refresh detected apps and installed themes"
+msgstr "Atualizar apps detectados e temas instalados"
+
+msgid "Detected apps and installed themes refreshed."
+msgstr "Apps detectados e temas instalados atualizados."
+
+msgid "Sync VS Code"
+msgstr "Sincronizar VS Code"
+
+msgid "VS Code Light theme"
+msgstr "Tema Claro do VS Code"
+
+msgid "VS Code Dark theme"
+msgstr "Tema Escuro do VS Code"
+
+msgid "Sync Antigravity IDE"
+msgstr "Sincronizar Antigravity IDE"
+
+msgid "Antigravity Light theme"
+msgstr "Tema Claro do Antigravity"
+
+msgid "Antigravity Dark theme"
+msgstr "Tema Escuro do Antigravity"
+
+msgid "Sync Zed Editor"
+msgstr "Sincronizar Zed Editor"
+
+msgid "Zed Light theme"
+msgstr "Tema Claro do Zed"
+
+msgid "Zed Dark theme"
+msgstr "Tema Escuro do Zed"
+
+msgid "Sync Alacritty"
+msgstr "Sincronizar Alacritty"
+
+msgid "Alacritty Light theme file path"
+msgstr "Caminho do tema Claro do Alacritty"
+
+msgid "Alacritty Dark theme file path"
+msgstr "Caminho do tema Escuro do Alacritty"
+
+msgid "Sync Kitty"
+msgstr "Sincronizar Kitty"
+
+msgid "Kitty Light theme path"
+msgstr "Caminho do tema Claro do Kitty"
+
+msgid "Kitty Dark theme path"
+msgstr "Caminho do tema Escuro do Kitty"
+
+msgid "Sync Ghostty"
+msgstr "Sincronizar Ghostty"
+
+msgid "Ghostty Light theme"
+msgstr "Tema Claro do Ghostty"
+
+msgid "Ghostty Dark theme"
+msgstr "Tema Escuro do Ghostty"
+
+msgid "Run custom shell commands on switch"
+msgstr "Executar comandos shell personalizados ao alternar"
+
+msgid "Command for Light mode"
+msgstr "Comando para modo Claro"
+
+msgid "Command for Dark mode"
+msgstr "Comando para modo Escuro"

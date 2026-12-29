@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="dayBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+    <linearGradient id="nightBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#283593"/>
+      <stop offset="100%" stop-color="#0D1333"/>
+    </linearGradient>
+    <radialGradient id="sunIconCart" cx="38%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="60%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </radialGradient>
+    <radialGradient id="fullMoonIcon" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E1E8F0"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </radialGradient>
+    <clipPath id="leftHalf">
+      <rect x="0" y="0" width="32" height="64"/>
+    </clipPath>
+    <clipPath id="rightHalf">
+      <rect x="32" y="0" width="32" height="64"/>
+    </clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="29" fill="url(#dayBg)" clip-path="url(#leftHalf)"/>
+  <circle cx="32" cy="32" r="29" fill="url(#nightBg)" clip-path="url(#rightHalf)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+  <g clip-path="url(#leftHalf)">
+    <g stroke="#FFB300" stroke-width="2.8" stroke-linecap="round">
+      <line x1="19" y1="15.5" x2="19" y2="18.2"/>
+      <line x1="19" y1="36.8" x2="19" y2="39.5"/>
+      <line x1="7" y1="27.5" x2="9.7" y2="27.5"/>
+      <line x1="10.5" y1="19" x2="12.4" y2="20.9"/>
+      <line x1="27.5" y1="19" x2="25.6" y2="20.9"/>
+      <line x1="10.5" y1="36" x2="12.4" y2="34.1"/>
+    </g>
+    <circle cx="19" cy="27.5" r="7.2" fill="url(#sunIconCart)" stroke="#F57C00" stroke-width="1.3"/>
+    <path d="M12 48 H31 A5 5 0 0 0 32 38.2 A6.5 6.5 0 0 0 19.5 36 A5 5 0 0 0 12 48 Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  </g>
+  <g clip-path="url(#rightHalf)">
+    <circle cx="45" cy="27.5" r="9.5" fill="url(#fullMoonIcon)" stroke="#78909C" stroke-width="1.2"/>
+    <circle cx="41.8" cy="24.2" r="2.0" fill="#90A4AE" fill-opacity="0.58"/>
+    <circle cx="48.2" cy="23.5" r="1.4" fill="#90A4AE" fill-opacity="0.52"/>
+    <circle cx="47.5" cy="30.8" r="2.3" fill="#78909C" fill-opacity="0.55"/>
+    <circle cx="41.2" cy="31.0" r="1.3" fill="#78909C" fill-opacity="0.52"/>
+    <path d="M35 48 H54 A5 5 0 0 0 55 38.2 A6.5 6.5 0 0 0 42.5 36 A5 5 0 0 0 35 48 Z" fill="#7986CB" fill-opacity="0.92"/>
+  </g>
+</svg>
