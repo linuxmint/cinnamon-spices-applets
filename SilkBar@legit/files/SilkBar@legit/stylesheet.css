@@ -1,0 +1,48 @@
+.mac-menubar-box {
+    spacing: 2px;
+    padding-left: 2px;
+    padding-right: 6px;
+}
+
+.mac-menubar-item {
+    padding: 0 8px;
+    background-color: transparent;
+}
+
+.mac-menubar-item:hover {
+    background-color: transparent;
+}
+
+.mac-menubar-app-label {
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.85);
+    padding-top: 1px;
+}
+
+.mac-menubar-item:hover .mac-menubar-app-label {
+    color: #ffffff;
+}
+
+.mac-menubar-menu-label {
+    font-weight: normal;
+    color: rgba(255, 255, 255, 0.78);
+    padding-top: 1px;
+}
+
+.mac-menubar-item:hover .mac-menubar-menu-label {
+    color: #ffffff;
+}
+
+.mac-menubar-item .system-status-icon {
+    color: rgba(255, 255, 255, 0.82);
+    opacity: 0.82;
+}
+
+.mac-menubar-item:hover .system-status-icon {
+    color: #ffffff;
+    opacity: 1.0;
+}
+
+.mac-menubar-popup {
+    margin-top: 6px;
+}

@@ -1,0 +1,6 @@
+{
+    "uuid": "SilkBar@legit",
+    "name": "SilkBar",
+    "description": "macOS-style top-left Menu Bar applet featuring a system menu, bold active application menu, and dynamic context-aware File/Edit/View/Window menus.",
+    "max-instances": 1
+}
