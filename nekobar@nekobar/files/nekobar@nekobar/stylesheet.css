@@ -1,0 +1,18 @@
+.nekobar-popup { padding: 4px 18px; spacing: 10px; }
+.nekobar-name { font-size: 1.3em; font-weight: bold; }
+.nekobar-sub { font-size: 0.9em; }
+.nekobar-say { text-align: center; font-style: italic; }
+.nekobar-stats { spacing: 6px; }
+.nekobar-row { spacing: 8px; }
+.nekobar-label { min-width: 70px; }
+.nekobar-buttons { spacing: 6px; }
+.nekobar-button {
+    padding: 7px 4px;
+    border-radius: 10px;
+    background-color: rgba(128, 128, 128, 0.18);
+    border: 1px solid rgba(128, 128, 128, 0.25);
+}
+.nekobar-button:hover, .nekobar-button:focus { background-color: rgba(255, 130, 160, 0.35); }
+.nekobar-button:active { background-color: rgba(255, 130, 160, 0.6); }
+.nekobar-button-box { spacing: 4px; }
+.nekobar-button-label { font-size: 0.85em; }

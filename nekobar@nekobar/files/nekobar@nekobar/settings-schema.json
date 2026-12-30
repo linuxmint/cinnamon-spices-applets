@@ -1,0 +1,24 @@
+{
+    "head-cat": { "type": "header", "description": "The kitty" },
+    "name": { "type": "entry", "default": "Neko", "description": "Name" },
+    "coat": {
+        "type": "combobox", "default": "orange", "description": "Coat",
+        "options": {
+            "Orange tabby": "orange", "Grey tabby": "grey", "Black": "black", "White": "white",
+            "Siamese": "siamese", "Calico": "calico", "Tuxedo": "tuxedo"
+        }
+    },
+    "pace": {
+        "type": "combobox", "default": 1, "description": "How demanding it is",
+        "tooltip": "How quickly food, fun, cuddles… run down",
+        "options": { "Relaxed": 0.5, "Normal": 1, "Spoiled": 2 }
+    },
+    "head-panel": { "type": "header", "description": "Panel" },
+    "width": {
+        "type": "spinbutton", "default": 130, "min": 50, "max": 600, "step": 10, "units": "px",
+        "description": "Room to stroll",
+        "tooltip": "Applet width (horizontal panels only)"
+    },
+    "follow": { "type": "switch", "default": true, "description": "Chases the mouse pointer" },
+    "notify": { "type": "switch", "default": true, "description": "Notify me when it needs something" }
+}

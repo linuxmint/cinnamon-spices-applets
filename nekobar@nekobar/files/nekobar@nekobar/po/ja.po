@@ -1,0 +1,297 @@
+# Nekobar - Japanese
+msgid ""
+msgstr ""
+"Project-Id-Version: nekobar@nekobar\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-30 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: applet.js
+#, javascript-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d日"
+
+#: applet.js
+#, javascript-format
+msgid "%s (level %d)"
+msgstr "%s(レベル%d)"
+
+#: applet.js
+#, javascript-format
+msgid "%s reached level %d!"
+msgstr "%sがレベル%dになったよ!"
+
+#: pet.js
+msgid "*stretches* Good morning!"
+msgstr "*のび〜* おはよう!"
+
+#: json-strings.js
+msgid "A tamagotchi kitty living in your panel"
+msgstr "パネルで暮らす、たまごっち風の子猫"
+
+#: applet.js
+msgid "Accessories"
+msgstr "アクセサリー"
+
+#: json-strings.js
+msgid "Applet width (horizontal panels only)"
+msgstr "アプレットの幅(水平パネルのみ)"
+
+#: sprites.js json-strings.js
+msgid "Black"
+msgstr "黒猫"
+
+#: sprites.js
+msgid "Bow"
+msgstr "リボン"
+
+#: sprites.js json-strings.js
+msgid "Calico"
+msgstr "三毛"
+
+#: pet.js
+msgid "Can I have a cuddle?"
+msgstr "なでなでしてくれる?"
+
+#: json-strings.js
+msgid "Chases the mouse pointer"
+msgstr "マウスポインターを追いかける"
+
+#: applet.js
+msgid "Clean"
+msgstr "そうじ"
+
+#: json-strings.js
+msgid "Coat"
+msgstr "毛色"
+
+#: sprites.js
+msgid "Crown"
+msgstr "王冠"
+
+#: applet.js
+msgid "Cuddle"
+msgstr "なでる"
+
+#: pet.js
+msgid "Cuddles"
+msgstr "なでなで"
+
+#: pet.js
+msgid "Energy"
+msgstr "元気"
+
+#: applet.js
+msgid "Feed"
+msgstr "ごはん"
+
+#: pet.js
+msgid "Food"
+msgstr "ごはん"
+
+#: pet.js
+msgid "Fun"
+msgstr "遊び"
+
+#: pet.js
+msgid "Good night…"
+msgstr "おやすみ…"
+
+#: sprites.js json-strings.js
+msgid "Grey tabby"
+msgstr "サバトラ"
+
+#: json-strings.js
+msgid "How demanding it is"
+msgstr "お世話の手のかかり具合"
+
+#: json-strings.js
+msgid "How quickly food, fun, cuddles… run down"
+msgstr "ごはん、遊び、なでなでなどが減る速さ"
+
+#: pet.js
+msgid "Hygiene"
+msgstr "清潔さ"
+
+#: pet.js
+msgid "I can't keep my eyes open…"
+msgstr "もう目を開けていられない…"
+
+#: pet.js
+msgid "I'm a happy kitty!"
+msgstr "しあわせだニャ!"
+
+#: pet.js
+msgid "I'm bored… shall we play?"
+msgstr "たいくつ…遊ぼうよ?"
+
+#: pet.js
+msgid "I'm completely full, thank you!"
+msgstr "もうおなかいっぱい、ありがとう!"
+
+#: pet.js
+msgid "I'm hungry as a wolf. Well, as a cat!"
+msgstr "オオカミみたいにおなかぺこぺこ。あ、猫だった!"
+
+#: pet.js
+msgid "I'm not sleepy at all!"
+msgstr "ぜんぜん眠くないよ!"
+
+#: pet.js
+msgid "It's already sparkling clean!"
+msgstr "もうピカピカだよ!"
+
+#: applet.js
+msgid "Keep it up!"
+msgstr "その調子!"
+
+#: applet.js
+#, javascript-format
+msgid "Level %d (%d%%) · %s"
+msgstr "レベル%d (%d%%) · %s"
+
+#: applet.js
+#, javascript-format
+msgid "Level %d!"
+msgstr "レベル%d!"
+
+#: sprites.js
+msgid "Little bell"
+msgstr "小さな鈴"
+
+#: sprites.js
+msgid "Little flower"
+msgstr "小さなお花"
+
+#: pet.js
+msgid "Meow!"
+msgstr "ニャー!"
+
+#: pet.js
+msgid "Mmm, it smells so fresh!"
+msgstr "ん〜、さっぱりいい匂い!"
+
+#: json-strings.js
+msgid "Name"
+msgstr "名前"
+
+#: json-strings.js
+msgid "Nekobar"
+msgstr "Nekobar"
+
+#: applet.js
+#, javascript-format
+msgid "New accessory: %s (right-click the kitty)"
+msgstr "新しいアクセサリー: %s(子猫を右クリック)"
+
+#: pet.js
+msgid "Nom nom nom!"
+msgstr "もぐもぐもぐ!"
+
+#: sprites.js
+msgid "None"
+msgstr "なし"
+
+#: json-strings.js
+msgid "Normal"
+msgstr "ふつう"
+
+#: json-strings.js
+msgid "Notify me when it needs something"
+msgstr "何かしてほしいときに通知する"
+
+#: sprites.js json-strings.js
+msgid "Orange tabby"
+msgstr "茶トラ"
+
+#: json-strings.js
+msgid "Panel"
+msgstr "パネル"
+
+#: sprites.js
+msgid "Party hat"
+msgstr "パーティーハット"
+
+#: applet.js
+msgid "Play"
+msgstr "遊ぶ"
+
+#: pet.js
+msgid "Purrrrr…"
+msgstr "ゴロゴロ…"
+
+#: json-strings.js
+msgid "Relaxed"
+msgstr "のんびり"
+
+#: json-strings.js
+msgid "Room to stroll"
+msgstr "お散歩スペース"
+
+#: sprites.js
+msgid "Santa hat"
+msgstr "サンタ帽"
+
+#: sprites.js json-strings.js
+msgid "Siamese"
+msgstr "シャム"
+
+#: applet.js
+msgid "Sleep"
+msgstr "寝る"
+
+#: pet.js
+msgid "Sleeping… zzz"
+msgstr "おやすみ中… zzz"
+
+#: json-strings.js
+msgid "Spoiled"
+msgstr "甘えん坊"
+
+#: json-strings.js
+msgid "The kitty"
+msgstr "子猫"
+
+#: pet.js
+msgid "The yarn ball! Get it!"
+msgstr "毛糸玉だ!つかまえろ!"
+
+#: pet.js
+msgid "There's a funny smell in here…"
+msgstr "なんだかにおうよ…"
+
+#: pet.js
+msgid "Too tired to play… *yawn*"
+msgstr "疲れて遊べない… *ふわぁ*"
+
+#: sprites.js json-strings.js
+msgid "Tuxedo"
+msgstr "ハチワレ"
+
+#: applet.js
+msgid "Wake up"
+msgstr "起こす"
+
+#: sprites.js json-strings.js
+msgid "White"
+msgstr "白猫"
+
+#: pet.js
+msgid "Zzz… purr… zzz…"
+msgstr "すぴー… ゴロゴロ… すぴー…"
+
+#: json-strings.js
+msgid "px"
+msgstr "px"
+
+#: applet.js
+#, javascript-format
+msgid "“%s”"
+msgstr "「%s」"
