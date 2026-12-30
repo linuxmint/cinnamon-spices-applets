@@ -24,6 +24,37 @@ const APPLET_PATH = global.userdatadir + "/applets/" + UUID;
 const REFDOCS = APPLET_PATH + "/refdocs";
 
 
+function saveAddition(sheet, path, name, value, cancellable, done) {
+	// Work on a snapshot so a failed write leaves the displayed sheet unchanged.
+	let contents = JSON.parse(JSON.stringify(sheet.contents));
+	let folder = contents.sections;
+	for (let key of path) {
+		folder = folder[key];
+	}
+	if (Object.prototype.hasOwnProperty.call(folder, name)) {
+		done(_("This folder already contains that name."));
+		return;
+	}
+
+	// Define an own key even when the name is "__proto__".
+	Object.defineProperty(folder, name, { value, enumerable: true });
+	let bytes = new GLib.Bytes(ByteArray.fromString(JSON.stringify(contents, null, "\t") + "\n"));
+	sheet.file.replace_contents_bytes_async(bytes, sheet.etag, false, Gio.FileCreateFlags.NONE,
+		cancellable, (file, result) => {
+			try {
+				file.replace_contents_finish(result);
+			} catch (error) {
+				if (!cancellable.is_cancelled()) {
+					done(error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.WRONG_ETAG)
+						? _("The sheet changed on disk. Reopen it and try again.")
+						: _("Could not save the sheet: %s").format(error.message));
+				}
+				return;
+			}
+			if (!cancellable.is_cancelled()) done(null);
+		});
+}
+
 function SheetMenuItem()
 {
 	this._init.apply(this, arguments);
@@ -195,6 +226,10 @@ Cheaty.prototype = {
 
 		let currentDir = Gio.file_new_for_path(resolveHome(this.cheatsheetFolder));
 
+		let custom = !currentDir.equal(this.installDir) && !currentDir.has_prefix(this.installDir)
+			&& !currentDir.equal(Gio.File.new_for_path(APPLET_PATH))
+			&& !currentDir.has_prefix(Gio.File.new_for_path(APPLET_PATH));
+
 		let enumerator = currentDir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
 		let file;
 
@@ -243,7 +278,9 @@ Cheaty.prototype = {
 						let iconPath = resolveHome(this.cheatsheetFolder) + '/' + sheetName + '/icon.svg';
 
 						let root = new SheetMenuItem(contents, iconPath);
-						this._populateFolder(root, contents.sections, 1);
+						let editable = custom && !file.get_is_symlink() && etag
+							? { file: sheet, contents, etag } : null;
+						this._populateFolder(root, contents.sections, editable, []);
 						this.menu.addMenuItem(root);
 					}
 				} catch (e) {
@@ -256,15 +293,15 @@ Cheaty.prototype = {
 		}
 	},
 
-	_populateFolder: function(folder, children, depth) {
+	_populateFolder: function(folder, children, sheet, path) {
 		for (let [name, value] of Object.entries(children)) {
-			let row = new PopupMenu.PopupSubMenuMenuItem("\t".repeat(depth) + name);
+			let row = new PopupMenu.PopupSubMenuMenuItem("\t".repeat(path.length + 1) + name);
 			if (typeof value.code === "string") {
 				let code = new DescriptionMenuItem(value);
 				code.connect("activate", Lang.bind(this, this.copyToClipboard));
 				row.menu.addMenuItem(code);
 			} else {
-				this._populateFolder(row, value, depth + 1);
+				this._populateFolder(row, value, sheet, path.concat(name));
 			}
 			folder.menu.addMenuItem(row);
 		}
