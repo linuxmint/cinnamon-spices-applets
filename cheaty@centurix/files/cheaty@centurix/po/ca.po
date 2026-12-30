@@ -85,3 +85,62 @@ msgstr "Descripció"
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr "Autor"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "Ja hi ha un element amb aquest nom a la carpeta."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "El full ha canviat al disc. Torneu-lo a obrir i torneu-ho a provar."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "No s’ha pogut desar el full: %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Carpeta nova"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Entrada nova"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Nom de la carpeta"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Codi"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Empleneu tots els camps."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Cancel·la"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Crea"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Títol"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Suprimeix"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Voleu suprimir l’entrada «%s»?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Voleu suprimir la carpeta «%s» i totes les subcarpetes i entrades que conté?"

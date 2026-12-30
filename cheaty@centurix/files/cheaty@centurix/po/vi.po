@@ -86,3 +86,62 @@ msgstr "Mô tả"
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr "Tác giả"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "Thư mục này đã có một mục trùng tên."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "Bảng tra cứu đã thay đổi trên đĩa. Hãy mở lại và thử lại."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "Không thể lưu bảng tra cứu: %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Thư mục mới"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Mục mới"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Tên thư mục"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Mã"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Hãy điền tất cả các trường."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Hủy"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Tạo"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Tiêu đề"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Xóa"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Xóa mục “%s”?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Xóa thư mục “%s” cùng tất cả thư mục con và các mục bên trong?"

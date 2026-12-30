@@ -83,3 +83,62 @@ msgstr "Omschrijving"
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr "Auteur"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "Deze map bevat al een item met deze naam."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "Het spiekbriefje is op schijf gewijzigd. Open het opnieuw en probeer het nog eens."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "Kon het spiekbriefje niet opslaan: %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Nieuwe map"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Nieuw item"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Mapnaam"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Code"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Vul alle velden in."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Aanmaken"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Titel"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Item ‘%s’ verwijderen?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Map ‘%s’ met alle onderliggende mappen en items verwijderen?"

@@ -84,3 +84,62 @@ msgstr "Leírás"
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr "Szerző"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "Ebben a mappában már van ilyen nevű elem."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "A súgólap megváltozott a lemezen. Nyissa meg újra, és próbálja meg ismét."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "Nem sikerült menteni a súgólapot: %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Új mappa"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Új bejegyzés"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Mappanév"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Kód"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Töltse ki az összes mezőt."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Mégse"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Létrehozás"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Cím"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Törlés"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Törli a következő bejegyzést: „%s”?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Törli a(z) „%s” mappát az összes almappájával és bejegyzésével együtt?"

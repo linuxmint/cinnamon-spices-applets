@@ -85,3 +85,62 @@ msgstr "Description"
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr "Auteur"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "Ce dossier contient déjà un élément portant ce nom."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "La fiche a été modifiée sur le disque. Rouvrez-la et réessayez."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "Impossible d’enregistrer la fiche : %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Nouveau dossier"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Nouvelle entrée"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Nom du dossier"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Code"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Remplissez tous les champs."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Annuler"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Créer"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Titre"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Supprimer"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Supprimer l’entrée « %s » ?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Supprimer le dossier « %s » ainsi que tous ses sous-dossiers et toutes ses entrées ?"

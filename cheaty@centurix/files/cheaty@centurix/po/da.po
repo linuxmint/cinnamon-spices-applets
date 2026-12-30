@@ -85,3 +85,62 @@ msgstr "Beskrivelse"
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr "Forfatter"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "Der findes allerede et element med dette navn i mappen."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "Kodeoversigten er ændret på disken. Åbn den igen, og prøv igen."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "Kunne ikke gemme kodeoversigten: %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Ny mappe"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Ny post"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Mappenavn"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Kode"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Udfyld alle felter."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Annullér"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Opret"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Titel"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Slet"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Vil du slette posten “%s”?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Vil du slette mappen “%s” og alle dens undermapper og poster?"

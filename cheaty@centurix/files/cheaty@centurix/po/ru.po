@@ -80,3 +80,62 @@ msgstr "Описание"
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr "Автор"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "В этой папке уже есть элемент с таким именем."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "Шпаргалка на диске изменилась. Откройте её заново и повторите попытку."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "Не удалось сохранить шпаргалку: %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Новая папка"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Новая запись"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Имя папки"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Код"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Заполните все поля."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Отмена"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Создать"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Заголовок"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Удалить"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Удалить запись «%s»?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Удалить папку «%s» и все вложенные папки и записи?"

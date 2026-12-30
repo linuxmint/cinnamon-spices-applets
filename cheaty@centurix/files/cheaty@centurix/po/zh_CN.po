@@ -85,3 +85,62 @@ msgstr "描述"
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr "作者"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "此文件夹中已有同名项目。"
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "磁盘上的备忘单已更改。请重新打开后再试。"
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "无法保存备忘单：%s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "新建文件夹"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "新建条目"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "文件夹名称"
+
+#: applet.js:427
+msgid "Code"
+msgstr "代码"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "请填写所有字段。"
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "取消"
+
+#: applet.js:462
+msgid "Create"
+msgstr "创建"
+
+#: applet.js:425
+msgid "Title"
+msgstr "标题"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "删除"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "要删除条目“%s”吗？"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "要删除文件夹“%s”及其所有子文件夹和条目吗？"
