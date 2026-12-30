@@ -43,7 +43,7 @@ StEntry.cheaty-field {
 	margin-bottom: 0.9em;
 }
 
-.cheaty-error {
+.cheaty-confirm, .cheaty-error {
 	width: 24em;
 	margin-bottom: 0.6em;
 }

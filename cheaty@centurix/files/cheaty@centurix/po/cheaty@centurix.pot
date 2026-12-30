@@ -130,3 +130,17 @@ msgstr ""
 #: applet.js:398
 msgid "Title"
 msgstr ""
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr ""
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr ""
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr ""

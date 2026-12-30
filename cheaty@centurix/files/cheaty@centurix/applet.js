@@ -24,20 +24,23 @@ const APPLET_PATH = global.userdatadir + "/applets/" + UUID;
 const REFDOCS = APPLET_PATH + "/refdocs";
 
 
-function saveAddition(sheet, path, name, value, cancellable, done) {
+function saveChange(sheet, path, name, value, cancellable, done) {
 	// Work on a snapshot so a failed write leaves the displayed sheet unchanged.
 	let contents = JSON.parse(JSON.stringify(sheet.contents));
 	let folder = contents.sections;
 	for (let key of path) {
 		folder = folder[key];
 	}
-	if (Object.prototype.hasOwnProperty.call(folder, name)) {
-		done(_("This folder already contains that name."));
-		return;
+	if (value === null) {
+		delete folder[name];
+	} else {
+		if (Object.prototype.hasOwnProperty.call(folder, name)) {
+			done(_("This folder already contains that name."));
+			return;
+		}
+		// Define an own key even when the name is "__proto__".
+		Object.defineProperty(folder, name, { value, enumerable: true });
 	}
-
-	// Define an own key even when the name is "__proto__".
-	Object.defineProperty(folder, name, { value, enumerable: true });
 	let bytes = new GLib.Bytes(ByteArray.fromString(JSON.stringify(contents, null, "\t") + "\n"));
 	sheet.file.replace_contents_bytes_async(bytes, sheet.etag, false, Gio.FileCreateFlags.NONE,
 		cancellable, (file, result) => {
@@ -55,7 +58,7 @@ function saveAddition(sheet, path, name, value, cancellable, done) {
 		});
 }
 
-class FolderMenuItem extends PopupMenu.PopupSubMenuMenuItem {
+class SheetRow extends PopupMenu.PopupSubMenuMenuItem {
 	_onButtonReleaseEvent(actor, event) {
 		if (event.get_button() === Clutter.BUTTON_SECONDARY) {
 			if (this.showActions) this.showActions();
@@ -72,7 +75,7 @@ function SheetMenuItem()
 
 SheetMenuItem.prototype = 
 {
-	__proto__: FolderMenuItem.prototype,
+	__proto__: SheetRow.prototype,
 
 	_init: function(sheet, icon, params)
 	{
@@ -345,12 +348,17 @@ Cheaty.prototype = {
 			let row;
 
 			if (typeof value.code === "string") {
-				row = new PopupMenu.PopupSubMenuMenuItem(label);
+				row = new SheetRow(label);
+				if (sheet) {
+					row.showActions = () => {
+						if (sheet.writable) this._showActions(row, sheet, path.concat(name), true);
+					};
+				}
 				let code = new DescriptionMenuItem(value);
 				code.connect("activate", Lang.bind(this, this.copyToClipboard));
 				row.menu.addMenuItem(code);
 			} else {
-				row = new FolderMenuItem(label);
+				row = new SheetRow(label);
 				this._populateFolder(row, value, sheet, path.concat(name));
 			}
 			folder.menu.addMenuItem(row);
@@ -365,28 +373,31 @@ Cheaty.prototype = {
 		this._actions = null;
 	},
 
-	_showActions: function(folder, sheet, path) {
+	_showActions: function(target, sheet, path, entry = false) {
 		this._clearActions();
-		let actions = new PopupMenu.PopupMenu(folder.actor, St.Side.LEFT);
+		let actions = new PopupMenu.PopupMenu(target.actor, St.Side.LEFT);
 		this._actions = actions;
 		Main.uiGroup.add_actor(actions.actor);
 		actions.actor.hide();
 		this.menu.addChildMenu(actions);
-		let addChoice = (label, isEntry) => {
+		let addChoice = (label, isEntry, deleting = false) => {
 			let choice = new PopupMenu.PopupMenuItem(label);
 			// Normal action activation closes the popup. Keep it open for the form.
 			choice.activate = () => {
 				for (let item of actions.box.get_children()) item.hide();
-				this._showEditor(actions, sheet, path, isEntry);
+				this._showEditor(actions, sheet, path, isEntry, deleting);
 			};
 			actions.addMenuItem(choice);
 		};
-		addChoice(_("New folder"), false);
-		addChoice(_("New entry"), true);
+		if (!entry) {
+			addChoice(_("New folder"), false);
+			addChoice(_("New entry"), true);
+		}
+		if (path.length) addChoice(_("Delete"), entry, true);
 		actions.open(false);
 	},
 
-	_showEditor: function(actions, sheet, path, isEntry) {
+	_showEditor: function(actions, sheet, path, isEntry, deleting) {
 		let row = new PopupMenu.PopupBaseMenuItem({ reactive: false });
 		let form = new St.BoxLayout({ vertical: true });
 		row.addActor(form);
@@ -400,26 +411,41 @@ Cheaty.prototype = {
 			form.add_child(field);
 			return field;
 		};
-		let title = addField(isEntry ? _("Title") : _("Folder name"));
-		let description = isEntry ? addField(_("Description")) : null;
-		let code = isEntry ? addField(_("Code")) : null;
+		let title, description, code;
+		let name = path[path.length - 1];
+		if (deleting) {
+			let question = isEntry ? _("Delete entry '%s'?")
+				: _("Delete folder '%s' and all its subfolders and entries?");
+			let prompt = new St.Label({ text: question.format(name), style_class: "cheaty-confirm" });
+			prompt.clutter_text.line_wrap = true;
+			prompt.clutter_text.line_wrap_mode = Pango.WrapMode.WORD_CHAR;
+			prompt.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+			form.add_child(prompt);
+		} else {
+			title = addField(isEntry ? _("Title") : _("Folder name"));
+			description = isEntry ? addField(_("Description")) : null;
+			code = isEntry ? addField(_("Code")) : null;
+		}
 		let error = new St.Label({ style_class: "cheaty-error", visible: false });
 		error.clutter_text.line_wrap = true;
 		form.add_child(error);
 
 		let saving = false;
-		let create = () => {
+		let apply = () => {
 			if (saving) return;
-			let name = title.get_text().trim();
-			let details = isEntry ? description.get_text().trim() : "";
-			if (!name || (isEntry && (!details || !code.get_text().trim()))) {
-				error.text = _("Fill in all fields.");
-				error.show();
-				return;
+			let value = null;
+			if (!deleting) {
+				name = title.get_text().trim();
+				let details = isEntry ? description.get_text().trim() : "";
+				if (!name || (isEntry && (!details || !code.get_text().trim()))) {
+					error.text = _("Fill in all fields.");
+					error.show();
+					return;
+				}
+				value = isEntry ? { description: details, code: code.get_text() } : {};
 			}
-			let value = isEntry ? { description: details, code: code.get_text() } : {};
 			saving = true;
-			saveAddition(sheet, path, name, value, cancellable, (message, conflict) => {
+			saveChange(sheet, deleting ? path.slice(0, -1) : path, name, value, cancellable, (message, conflict) => {
 				saving = false;
 				if (message && !conflict && actions.isOpen) {
 					error.text = message;
@@ -433,20 +459,25 @@ Cheaty.prototype = {
 		};
 		let buttons = new St.BoxLayout({ style_class: "cheaty-buttons" });
 		let cancel = new St.Button({ label: _("Cancel"), style_class: "button", can_focus: true, x_expand: true });
-		let submit = new St.Button({ label: _("Create"), style_class: "button", can_focus: true, x_expand: true });
+		let submit = new St.Button({ label: deleting ? _("Delete") : _("Create"), style_class: "button", can_focus: true, x_expand: true });
 		cancel.connect("clicked", () => {
 			if (!saving) actions.close(false);
 		});
-		submit.connect("clicked", create);
+		submit.connect("clicked", apply);
 		buttons.add_child(cancel);
 		buttons.add_child(submit);
 		form.add_child(buttons);
+
+		if (deleting) {
+			cancel.grab_key_focus();
+			return;
+		}
 
 		if (isEntry) {
 			title.clutter_text.connect("activate", () => description.clutter_text.grab_key_focus());
 			description.clutter_text.connect("activate", () => code.clutter_text.grab_key_focus());
 		}
-		(code || title).clutter_text.connect("activate", create);
+		(code || title).clutter_text.connect("activate", apply);
 		// Wait for the popup to lay out the form after the menu choice is hidden.
 		let focusId = title.connect("notify::allocation", () => {
 			title.disconnect(focusId);
