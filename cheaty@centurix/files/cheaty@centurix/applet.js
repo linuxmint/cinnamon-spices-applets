@@ -237,13 +237,19 @@ Cheaty.prototype = {
 		this._checks = new Gio.Cancellable();
 		this.menu.removeAll();
 
-		let currentDir = Gio.file_new_for_path(resolveHome(this.cheatsheetFolder));
+		let currentDir = sheetDirectory(this.cheatsheetFolder);
 
 		// The development copy also points at the regular installation by default.
 		let installs = [this.installDir, Gio.File.new_for_path(APPLET_PATH)];
 		let custom = !installs.some(dir => currentDir.equal(dir) || currentDir.has_prefix(dir));
 
-		let enumerator = currentDir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
+		let enumerator;
+		try {
+			enumerator = currentDir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
+		} catch (error) {
+			Main.notify("Cheaty", error.message);
+			return;
+		}
 		let file;
 
 		let current_sheets = [];
@@ -257,7 +263,8 @@ Cheaty.prototype = {
 				let sheetName = file.get_name();
 				// For this to be a valid cheat sheet it must have a sheet.json file
 				try {
-					let sheet = Gio.file_new_for_path(resolveHome(this.cheatsheetFolder) + '/' + sheetName + '/sheet.json');
+					let directory = currentDir.get_child(sheetName);
+					let sheet = directory.get_child("sheet.json");
 					if (!sheet.query_exists(null)) {
 						global.log('No valid sheet.json file found in "' + sheetName + '"');
 						continue;
@@ -288,7 +295,7 @@ Cheaty.prototype = {
 							}
 						}
 
-						let iconPath = resolveHome(this.cheatsheetFolder) + '/' + sheetName + '/icon.svg';
+						let iconPath = directory.get_child("icon.svg").get_path();
 
 						let root = new SheetMenuItem(contents, iconPath);
 						let editable = custom && !file.get_is_symlink() && etag
@@ -519,9 +526,10 @@ Cheaty.prototype = {
 	}
 }
 
-function resolveHome(path) {
-	let home = GLib.get_home_dir();
-	return path.replace('~', home);
+function sheetDirectory(path) {
+	// Cinnamon's file chooser returns a URI, while the default uses ~/.
+	if (path.startsWith("file:")) return Gio.File.new_for_uri(path);
+	return Gio.File.new_for_path(path.replace(/^~(?=\/|$)/, GLib.get_home_dir()));
 }
 
 function showProperties(debug_object) {
