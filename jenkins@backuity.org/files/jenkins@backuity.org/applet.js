@@ -50,9 +50,14 @@ const KEYS = [
   JENKINS_PASSWORD
 ]
 
+// libsoup 3 replaced several libsoup 2 calls, and uses the system proxy by itself
+const SOUP2 = Soup.MAJOR_VERSION === 2
+
 // Soup session (see https://bugzilla.gnome.org/show_bug.cgi?id=661323#c64)
 const _httpSession = new Soup.Session()
-Soup.Session.prototype.add_feature.call(_httpSession, new Soup.ProxyResolverDefault())
+if (SOUP2) {
+    Soup.Session.prototype.add_feature.call(_httpSession, new Soup.ProxyResolverDefault())
+}
 
 function MyApplet(metadata, orientation, panel_height, instance_id) {
     this.settings = new Settings.AppletSettings(this, UUID, instance_id);
@@ -90,10 +95,12 @@ MyApplet.prototype = {
         //----------------------------------
 
         let applet = this;
-        _httpSession.connect("authenticate",function(session,message,auth,retrying) {
-            global.log("Authenticating with " + applet._jenkinsUsername);
-            auth.authenticate(applet._jenkinsUsername, applet._jenkinsPassword);
-        });
+        if (SOUP2) {
+            _httpSession.connect("authenticate",function(session,message,auth,retrying) {
+                global.log("Authenticating with " + applet._jenkinsUsername);
+                auth.authenticate(applet._jenkinsUsername, applet._jenkinsPassword);
+            });
+        }
 
         // PopupMenu
         //----------------------------------
@@ -141,7 +148,7 @@ MyApplet.prototype = {
     }
 
     , refreshAndRebuild: function() {
-        refreshBuildStatuses(false);
+        this.refreshBuildStatuses(false);
     }
 
     , refreshBuildStatuses: function(recurse) {
@@ -299,36 +306,70 @@ MyApplet.prototype = {
     , loadJsonAsync: function(url, callback) {
         let applet = this;
         let message = Soup.Message.new('GET', url);
-        if (this._jenkinsUsername && this._jenkinsPassword) {
-          let encoded = GLib.base64_encode(this._jenkinsUsername + ':' + this._jenkinsPassword);
-          message.request_headers.append('Authorization', 'Basic ' + encoded);
-        }
-        _httpSession.ssl_strict = this._sslStrict;
         if (!message) {
             if (this.initialMenuItem) this.initialMenuItem.label.set_text(_('No jobs'));
             return;
         }
-        _httpSession.queue_message(message, function soupQueue(session, message) {
+        if (this._jenkinsUsername && this._jenkinsPassword) {
+          let encoded = GLib.base64_encode(this._jenkinsUsername + ':' + this._jenkinsPassword);
+          message.request_headers.append('Authorization', 'Basic ' + encoded);
+        }
 
-            if( message.status_code != 200 ) {
-                global.logError("Got status " + message.status_code + " " + message.response_body.data);
+        let onResponse = function(status, reason, body) {
+            let root = null;
+            if( status == 200 ) {
+                try {
+                    let jp = new Json.Parser()
+                    jp.load_from_data(body, -1)
+                    root = jp.get_root()
+                } catch (e) {
+                    reason = e.message;
+                    body = '';
+                }
+            }
+
+            if( !root ) {
+                global.logError("Got status " + status + " " + body);
                 applet.destroyMenu();
-                this.initialMenuItem = null;
+                applet.initialMenuItem = null;
                 applet.set_applet_label('!');
                 applet.set_applet_icon_name('jenkins-grey');
 
-                let errorMsg = message.reason_phrase || '';
-                if( message.reason_phrase && message.response_body.data ) {
+                let errorMsg = reason || '';
+                if( reason && body ) {
                     errorMsg += '\n\n';
                 }
-                errorMsg += message.response_body.data || '';
+                errorMsg += body || '';
                 errorMsg = errorMsg || _('Unknown error');
                 applet.menu.addMenuItem(new PopupMenu.PopupMenuItem(errorMsg));
             } else {
-                let jp = new Json.Parser()
-                jp.load_from_data(message.response_body.data, -1)
-                callback.call(applet, jp.get_root().get_object())
+                callback.call(applet, root.get_object())
             }
+        }
+
+        if (SOUP2) {
+            _httpSession.ssl_strict = this._sslStrict;
+            _httpSession.queue_message(message, function soupQueue(session, message) {
+                onResponse(message.status_code, message.reason_phrase, message.response_body.data)
+            })
+            return;
+        }
+
+        message.connect('accept-certificate', () => !this._sslStrict);
+        message.connect('authenticate', (message, auth, retrying) => {
+            if (retrying || !this._jenkinsUsername) return false;
+            auth.authenticate(this._jenkinsUsername, this._jenkinsPassword);
+            return true;
+        });
+        _httpSession.send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (session, result) => {
+            let body = '';
+            try {
+                body = new TextDecoder().decode(session.send_and_read_finish(result).get_data());
+            } catch (e) {
+                onResponse(0, e.message, '');
+                return;
+            }
+            onResponse(message.get_status(), message.get_reason_phrase(), body);
         })
     }
 };
