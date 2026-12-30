@@ -1,0 +1,757 @@
+/* ==========================================================================
+   Clinnamon — styles
+   Base rules = "Midnight" theme. Other themes override colors below,
+   via the .cu-theme-<name> class set on each window root.
+   ========================================================================== */
+
+/* ---------- Panel ---------- */
+.cu-panel { spacing: 5px; padding: 0 6px; }
+.applet-box.cu-applet, .applet-box.cu-applet.vertical { padding: 0; }
+.applet-box.vertical .cu-panel { padding: 6px 0; }
+.cu-panel-label { font-weight: bold; }
+.cu-warn { color: #ffb84d; }
+.cu-crit { color: #ff6666; }
+
+/* ---------- Window root (popup and detached windows) ---------- */
+.cu-root {
+    background-gradient-direction: vertical;
+    background-gradient-start: #1f2230;
+    background-gradient-end: #12141c;
+    border-radius: 14px;
+    padding: 14px 16px 8px 16px;
+    color: #e9ebf2;
+    font-size: 13px;
+    spacing: 10px;
+}
+.cu-window {
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+    padding-top: 8px;
+}
+
+/* ---------- Header / title bar ---------- */
+.cu-header { spacing: 6px; }
+.cu-title { font-size: 17px; font-weight: bold; color: #ffffff; }
+.cu-brand { padding-bottom: 1px; }
+.cu-brand-text { font-size: 19px; font-weight: bold; }
+.cu-brand-btn { padding: 0; border-radius: 6px; }
+.cu-brand-btn:hover { background-color: rgba(255,255,255,0.06); }
+.cu-light .cu-brand-btn:hover { background-color: rgba(0,0,0,0.05); }
+.cu-plan { font-size: 11px; font-family: monospace; color: #9aa1b8; }
+
+.cu-titlebar { spacing: 8px; padding: 2px 0 4px 2px; }
+.cu-title-icon { icon-size: 15px; color: #9aa1b8; }
+.cu-window-title { font-size: 12.5px; font-weight: bold; color: #dfe3ee; }
+
+.cu-btn {
+    border-radius: 9px;
+    padding: 6px 7px;
+    background-color: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #dfe3ee;
+}
+.cu-btn:hover { background-color: rgba(255,255,255,0.15); }
+.cu-btn:active { background-color: rgba(255,255,255,0.22); }
+.cu-btn-icon { icon-size: 15px; }
+
+/* ---------- Terminal sessions behind the panel colour, above the tabs ---------- */
+.cu-alerts { spacing: 4px; }
+.cu-alert { border-radius: 8px; padding: 5px 10px; }
+.cu-alert-line { spacing: 10px; }
+.cu-alert-title { font-size: 12px; font-weight: bold; }
+.cu-alert-icon { icon-size: 14px; }
+.cu-alert-sub { font-size: 10.5px; }
+
+/* ---------- Tabs ---------- */
+.cu-tabs {
+    spacing: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background-color: rgba(255,255,255,0.05);
+}
+.cu-tab {
+    border-radius: 8px;
+    padding: 5px 0;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #9aa1b8;
+}
+.cu-tab:hover { color: #ffffff; background-color: rgba(255,255,255,0.06); }
+.cu-tab:checked { color: #ffffff; background-color: rgba(255,255,255,0.14); }
+
+/* ---------- Cards ---------- */
+.cu-pane { spacing: 10px; }
+.cu-body { spacing: 10px; }
+.cu-card {
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 12px 14px;
+    spacing: 8px;
+}
+.cu-card-title { font-size: 10.5px; font-weight: bold; color: #8a92aa; }
+
+/* ---------- Limits ---------- */
+.cu-limit { spacing: 5px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); }
+.cu-limit-first { padding-top: 0; border-top: 0; }
+.cu-limit-title { font-size: 14px; font-weight: bold; color: #ffffff; }
+.cu-limit-title-sm { font-size: 12.5px; color: #e9ebf2; }
+.cu-limit-sub { font-size: 11px; color: #8a92aa; }
+.cu-pct { font-size: 22px; font-weight: bold; color: #ffffff; }
+.cu-pct-sm { font-size: 13px; font-weight: bold; color: #ffffff; }
+.cu-reset { font-size: 11px; color: #a3aac0; }
+
+/* ---------- Breakdown ---------- */
+.cu-bd-row { spacing: 10px; }
+.cu-bd-name { width: 110px; font-size: 12px; color: #d4d8e4; }
+.cu-bd-val { width: 44px; font-size: 12px; color: #ffffff; text-align: right; }
+
+/* ---------- States ---------- */
+.cu-welcome { spacing: 9px; padding: 14px; }
+.cu-welcome-title { font-size: 14px; font-weight: bold; color: #ffffff; }
+.cu-welcome-text { font-size: 12px; color: #e3e6ef; }
+.cu-welcome-buttons { spacing: 10px; padding-top: 4px; }
+.cu-welcome-btn { padding: 6px 14px; border-radius: 8px; font-weight: bold; color: #ffffff;
+                  background-color: rgba(120,150,255,0.55); }
+.cu-welcome-btn:hover, .cu-welcome-btn:focus { background-color: rgba(120,150,255,0.75); }
+.cu-prompt-hint { padding: 8px 8px 4px 8px; }
+/* what the "steady pace" mark means, over the bar */
+.cu-pace-card { width: 310px; spacing: 7px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22);
+    background-gradient-direction: vertical; box-shadow: 0 4px 16px rgba(0,0,0,0.45); }
+.cu-pace-card.cu-light { border-color: rgba(0,0,0,0.20); }
+.cu-pace-row { spacing: 10px; }
+
+/* release notes */
+/* no negative margin here: St takes it for a huge width and the popup goes blank */
+.cu-version { padding: 0; border-radius: 4px; }
+.cu-version:hover, .cu-version:focus { background-color: rgba(255,255,255,0.12); }
+.cu-light .cu-version:hover, .cu-light .cu-version:focus { background-color: rgba(0,0,0,0.08); }
+.cu-notes { spacing: 10px; }
+.cu-note { spacing: 7px; }
+.cu-note-head { spacing: 8px; }
+.cu-note-version { font-size: 13px; font-weight: bold; color: #ffffff; }
+.cu-note-title { font-size: 12.5px; color: #dfe3ee; }
+.cu-note-date { font-size: 10.5px; color: #a4abc0; }
+.cu-note-current { font-size: 10px; font-weight: bold; color: #7fdca0; background-color: rgba(80,200,120,0.16); border-radius: 7px; padding: 1px 7px; }
+.cu-note-row { spacing: 9px; }
+.cu-note-tag { font-size: 9.5px; font-weight: bold; width: 54px; padding: 2px 0; border-radius: 5px; text-align: center; }
+.cu-note-new { color: #7fdca0; background-color: rgba(80,200,120,0.16); }
+.cu-note-improved { color: #8fb8ff; background-color: rgba(90,150,255,0.18); }
+.cu-note-fixed { color: #ffc27a; background-color: rgba(255,165,60,0.17); }
+.cu-note-changed { color: #cfd4e2; background-color: rgba(200,205,220,0.14); }
+.cu-light .cu-note-version { color: #151a26; }
+.cu-light .cu-note-title { color: #2a3142; }
+.cu-light .cu-note-date { color: #5a6276; }
+.cu-light .cu-note-new, .cu-light .cu-note-current { color: #17703a; background-color: rgba(30,140,70,0.14); }
+.cu-light .cu-note-improved { color: #1f55b0; background-color: rgba(40,100,210,0.13); }
+.cu-light .cu-note-fixed { color: #96570a; background-color: rgba(210,130,20,0.16); }
+.cu-light .cu-note-changed { color: #4a5266; background-color: rgba(60,70,95,0.12); }
+/* first-launch presentation */
+.cu-intro { spacing: 12px; padding: 16px 16px 12px 16px; }
+.cu-page-body { spacing: 12px; }
+.cu-about-card { spacing: 11px; }
+.cu-about-legal { font-size: 10.5px; }
+.cu-intro-head { spacing: 3px; padding-bottom: 2px; }
+.cu-intro-title { font-size: 17px; font-weight: bold; color: #ffffff; }
+.cu-intro-sub { font-size: 12px; color: #c3c9da; }
+.cu-intro-row { spacing: 12px; }
+.cu-intro-icon { icon-size: 20px; color: #9fb0ff; padding-top: 1px; }
+.cu-intro-item { font-size: 12.5px; font-weight: bold; color: #ffffff; }
+.cu-intro-text { font-size: 11.5px; color: #d3d8e6; }
+.cu-intro-note { font-size: 11px; color: #c3c9da; padding-top: 2px; }
+.cu-light .cu-intro-title, .cu-light .cu-intro-item { color: #151a26; }
+.cu-light .cu-intro-sub, .cu-light .cu-intro-note { color: #4a5266; }
+.cu-light .cu-intro-text { color: #2a3142; }
+.cu-light .cu-welcome-title { color: #151a26; }
+.cu-light .cu-welcome-text { color: #2a3142; }
+.cu-error-card { background-color: rgba(255,102,102,0.10); border-color: rgba(255,102,102,0.35); }
+.cu-error-title { font-weight: bold; color: #ff8a8a; }
+.cu-error-text { font-size: 11.5px; color: #f0d0d0; }
+.cu-muted { font-size: 11.5px; color: #8a92aa; }
+.cu-footer { font-size: 10.5px; color: #b4bbcf; padding-top: 4px; }
+
+/* ---------- Footer controls: size slider + theme dots ---------- */
+.cu-controls { spacing: 8px; padding-top: 2px; }
+.cu-size { spacing: 5px; }
+.cu-size-icon { icon-size: 11px; color: rgba(255,255,255,0.35); }
+.cu-slider { color: rgba(255,255,255,0.55); }
+.cu-slider:hover { color: #ffffff; }
+.cu-theme-current {
+    width: 13px; height: 13px; border-radius: 7px;
+    border: 2px solid #7b93ff;
+}
+.cu-theme-current:hover { border-color: #ffffff; }
+.cu-theme-panel {
+    spacing: 6px; padding: 10px 10px 8px 10px; border-radius: 12px;
+    background-color: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.10);
+}
+.cu-theme-grid-row { spacing: 4px; }
+.cu-theme-swatch { border-radius: 9px; padding: 6px 2px 4px 2px; border: 1px solid transparent; }
+.cu-theme-swatch:hover { background-color: rgba(255,255,255,0.08); }
+.cu-theme-swatch-box { spacing: 4px; }
+.cu-theme-chip { width: 30px; height: 20px; border-radius: 6px; border: 2px solid #ffffff; }
+.cu-theme-name { font-size: 10px; color: #c9cfe0; }
+
+/* ---------- Chat ---------- */
+.cu-chat { spacing: 8px; }
+.cu-chat-bar { spacing: 6px; }
+.cu-chat-bar .cu-btn { padding: 5px 7px; }
+.cu-path-btn { padding: 4px 8px 4px 2px; border-radius: 8px; }
+.cu-path-btn:hover, .cu-path-btn:checked { background-color: rgba(255,255,255,0.10); }
+.cu-light .cu-path-btn:hover, .cu-light .cu-path-btn:checked { background-color: rgba(0,0,0,0.07); }
+.cu-ctx-path-row { spacing: 6px; }
+.cu-ctx-icon { icon-size: 14px; color: #9fb0d8; }
+.cu-ctx-path { font-size: 12px; font-weight: bold; color: #dfe4f0; }
+.cu-light .cu-ctx-path { color: #1e2433; }
+.cu-light .cu-ctx-icon { color: #55638a; }
+/* permissions: one colour per level, from harmless to powerful */
+.cu-mode-row { spacing: 5px; }
+.cu-mode-dot { font-size: 9px; }
+.cu-mode-none { color: #aab2c3; }
+.cu-mode-read { color: #f5dc3c; }
+.cu-mode-edit { color: #ff9f2e; }
+.cu-mode-all  { color: #ff7a7a; }
+.cu-light .cu-mode-none { color: #5b6475; }
+.cu-light .cu-mode-read { color: #a08a00; }
+.cu-light .cu-mode-edit { color: #a86a00; }
+.cu-light .cu-mode-all  { color: #c42c2c; }
+/* call to action in the theme's accent (per-theme colours: tools/themes.py) */
+.cu-flashy { font-size: 11px; font-weight: bold; color: #ffffff; padding: 4px 13px; margin: 2px 0 6px 0; border-radius: 10px;
+             background-color: rgba(120,150,255,0.45); border: 1px solid rgba(120,150,255,0.65); }
+.cu-flashy:hover, .cu-flashy:focus { background-color: rgba(120,150,255,0.65); }
+.cu-model-chip {
+    font-size: 11px;
+    font-weight: normal;
+    color: #c9cfe0;
+    padding: 3px 10px;
+    border-radius: 9px;
+    background-color: rgba(255,255,255,0.07);
+}
+.cu-model-chip:hover { background-color: rgba(255,255,255,0.15); color: #ffffff; }
+.cu-chips { spacing: 6px; }
+/* what Claude may do without asking: the whole button tells,
+   yellow to read, orange to write files, red for everything */
+.cu-model-chip.cu-chip-read { color: #f7e36b; background-color: rgba(245,220,60,0.16); font-weight: bold; }
+.cu-model-chip.cu-chip-read:hover { color: #fff0a0; background-color: rgba(245,220,60,0.28); }
+.cu-model-chip.cu-chip-edit { color: #ffb056; background-color: rgba(245,130,20,0.28); font-weight: bold; }
+.cu-model-chip.cu-chip-edit:hover { color: #ffd596; background-color: rgba(242,150,40,0.38); }
+.cu-model-chip.cu-chip-all { color: #ff9a9a; background-color: rgba(235,60,60,0.28); font-weight: bold; }
+.cu-model-chip.cu-chip-all:hover { color: #ffc0c0; background-color: rgba(235,60,60,0.44); }
+.cu-light .cu-model-chip.cu-chip-read { color: #6f6000; background-color: rgba(240,215,40,0.34); }
+.cu-light .cu-model-chip.cu-chip-edit { color: #8f5600; background-color: rgba(240,150,30,0.24); }
+.cu-light .cu-model-chip.cu-chip-all { color: #b01e1e; background-color: rgba(225,50,50,0.16); }
+.cu-prompt-chip:checked { background-color: rgba(120,150,255,0.35); color: #ffffff; }
+.cu-light .cu-prompt-chip:checked { background-color: rgba(70,110,240,0.20); color: #151a26; }
+.cu-prompt-frame { min-height: 110px; }
+.cu-prompt-text { background-color: transparent; border: none; padding: 0; color: #ffffff; caret-color: #ffffff;
+    selected-color: #ffffff; selection-background-color: rgba(120,150,255,0.6); font-size: 12.5px; }
+.cu-light .cu-prompt-text { color: #151a26; caret-color: #151a26; }
+.cu-prompt-act:hover { color: #ffffff; background-color: rgba(255,255,255,0.10); }
+.cu-light .cu-prompt-act:hover { color: #151a26; background-color: rgba(0,0,0,0.06); }
+.cu-model-row { spacing: 4px; }
+.cu-model-opt {
+    font-size: 11px;
+    color: #c9cfe0;
+    padding: 3px 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.10);
+}
+.cu-model-opt:hover { background-color: rgba(255,255,255,0.10); }
+.cu-model-opt:checked { background-color: rgba(120,150,255,0.35); border-color: rgba(120,150,255,0.7); color: #ffffff; }
+.cu-model-group { spacing: 0; }
+.cu-model-opt-left { border-radius: 9px 0 0 9px; border-right-width: 0; }
+.cu-model-arrow { border-radius: 0 9px 9px 0; padding: 3px 5px 3px 4px; font-size: 9px; color: #8a92aa; }
+.cu-model-arrow:hover { color: #ffffff; }
+.cu-version-row { padding-left: 2px; }
+.cu-version-family { font-size: 10px; color: #8a92aa; padding-right: 2px; }
+.cu-version-opt { font-size: 10.5px; padding: 2px 7px; }
+.cu-light .cu-model-arrow { color: #6b7389; }
+.cu-light .cu-version-family { color: #6b7389; }
+
+.cu-chat-scroll {
+    border-radius: 12px;
+    background-color: rgba(0,0,0,0.18);
+    border: 1px solid rgba(255,255,255,0.06);
+}
+.cu-chat-list { spacing: 8px; padding: 10px 6px 10px 10px; }
+.cu-usage-scroll StScrollBar { padding: 0 0 0 6px; }
+.cu-usage-scroll StScrollBar StButton#vhandle { background-color: rgba(255,255,255,0.16); border-radius: 3px; }
+.cu-light .cu-usage-scroll StScrollBar StButton#vhandle { background-color: rgba(0,0,0,0.18); }
+/* slim scrollbars: the theme's take ~21 px, which left a wide empty strip on the right */
+.cu-chat-scroll StScrollBar { padding: 6px 3px 6px 2px; }
+.cu-table-scroll StScrollBar { padding: 3px 0 0 0; }
+.cu-chat-scroll StScrollBar StButton#vhandle, .cu-table-scroll StScrollBar StButton#hhandle { background-color: rgba(255,255,255,0.16); border-radius: 3px; }
+.cu-chat-scroll StScrollBar StButton#vhandle:hover, .cu-table-scroll StScrollBar StButton#hhandle:hover { background-color: rgba(255,255,255,0.30); }
+.cu-light .cu-chat-scroll StScrollBar StButton#vhandle, .cu-light .cu-table-scroll StScrollBar StButton#hhandle { background-color: rgba(0,0,0,0.18); }
+.cu-light .cu-chat-scroll StScrollBar StButton#vhandle:hover, .cu-light .cu-table-scroll StScrollBar StButton#hhandle:hover { background-color: rgba(0,0,0,0.32); }
+/* system prompts: a blueprint grid and monospace text, so that the list and
+   the editor are not mistaken for a conversation */
+.cu-prompt-panel { background-color: rgba(0,0,0,0.34); background-image: url("grid-dark.png"); background-repeat: repeat; }
+.cu-light .cu-prompt-panel { background-color: rgba(255,255,255,0.45); background-image: url("grid-light.png"); }
+.cu-prompt-panel .cu-panel-title { font-family: monospace; }
+.cu-prompt-panel .cu-prompt-text { font-family: monospace; font-size: 11.5px; }
+.cu-hist-list { spacing: 4px; padding: 10px; }
+.cu-hist-head { padding-bottom: 8px; spacing: 8px; }
+.cu-panel-title { font-size: 15px; font-weight: bold; color: #ffffff; }
+.cu-light .cu-panel-title { color: #151a26; }
+.cu-hist-item { border-radius: 9px; padding: 7px 10px; border: 1px solid transparent; }
+.cu-hist-item:hover { background-color: rgba(255,255,255,0.08); }
+.cu-hist-item:checked { border-color: rgba(255,255,255,0.4); }
+.cu-hist-title { font-size: 12.5px; color: #eef0f6; }
+.cu-hist-when { font-size: 10.5px; color: #8a92aa; }
+.cu-hist-row { spacing: 2px; }
+.cu-hist-del { border-radius: 8px; padding: 5px 6px; color: rgba(255,255,255,0.30); }
+.cu-hist-del:hover { color: #ff8a8a; background-color: rgba(255,102,102,0.12); }
+.cu-hist-del:checked { color: #ffffff; background-color: rgba(220,60,60,0.85); }
+.cu-hist-del-icon { icon-size: 14px; }
+.cu-hist-del-label { font-size: 10.5px; font-weight: bold; }
+.cu-light .cu-hist-del { color: rgba(0,0,0,0.30); }
+.cu-light .cu-hist-del:hover { color: #c43a3a; background-color: rgba(220,60,60,0.10); }
+.cu-light .cu-hist-del:checked { color: #ffffff; background-color: rgba(200,50,50,0.9); }
+.cu-chat-welcome { spacing: 6px; padding: 18px 8px; }
+.cu-msg { border-radius: 12px; padding: 8px 11px; spacing: 4px; }
+.cu-msg-user { background-color: rgba(120,150,255,0.30); }
+.cu-msg-assistant { background-color: rgba(255,255,255,0.07); }
+.cu-msg-text { font-size: 12.5px; color: #eef0f6; }
+.cu-msg-content { spacing: 8px; }
+.cu-table { border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; }
+.cu-table-scroll { }
+.cu-table-row { }
+.cu-table-head { background-color: rgba(255,255,255,0.10); }
+.cu-table-alt { background-color: rgba(255,255,255,0.04); }
+.cu-table-cell { font-size: 12px; color: #eef0f6; padding: 4px 7px; }
+.cu-msg-status { font-size: 11px; color: #8a92aa; padding-left: 4px; }
+.cu-msg-error { font-size: 11.5px; color: #ff9a9a; padding-left: 4px; }
+.cu-code { background-color: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 2px 8px 7px 8px; spacing: 2px; }
+.cu-code-head { }
+.cu-code-lang { font-size: 9.5px; color: #8a92aa; }
+.cu-code-text { font-family: monospace; font-size: 11px; color: #e6e9f2; }
+.cu-light .cu-code { background-color: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.10); }
+.cu-light .cu-code-lang { color: #6b7389; }
+.cu-light .cu-code-text { color: #1d2230; }
+.cu-copy { font-size: 10px; color: #8a92aa; padding: 1px 6px; border-radius: 6px; }
+.cu-earlier { font-size: 10.5px; padding: 4px 12px; margin-bottom: 4px; border: 1px dashed rgba(255,255,255,0.18); border-radius: 10px; }
+.cu-light .cu-earlier { border-color: rgba(0,0,0,0.18); }
+.cu-copy:hover { color: #ffffff; background-color: rgba(255,255,255,0.10); }
+
+.cu-chat-input { spacing: 6px; }
+.cu-attach-row { spacing: 8px; padding: 2px 2px 0 2px; }
+.cu-thumb-row { spacing: 6px; }
+.cu-file-chip {
+    spacing: 5px; padding: 3px 4px 3px 7px; border-radius: 7px; max-width: 220px;
+    background-color: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+}
+.cu-file-chip-icon { icon-size: 14px; color: #c9cfdd; }
+.cu-file-chip-name { font-size: 11.5px; color: #e6e9f2; }
+.cu-file-chip-remove { font-size: 11px; font-weight: bold; color: #c9cfdd; border-radius: 8px; padding: 0 5px; }
+.cu-file-chip-remove:hover { background-color: rgba(220,60,60,0.9); color: #fff; }
+.cu-light .cu-file-chip { background-color: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.12); }
+.cu-light .cu-file-chip-name, .cu-light .cu-file-chip-icon, .cu-light .cu-file-chip-remove { color: #1d2230; }
+.cu-window.cu-drop-target { border: 2px solid rgba(120,170,255,0.95); }
+.cu-thumb { border-radius: 6px; border: 1px solid rgba(255,255,255,0.18); }
+.cu-thumb:hover { border-color: rgba(255,255,255,0.5); }
+.cu-thumb-remove {
+    font-size: 11px; font-weight: bold; color: #fff;
+    background-color: rgba(0,0,0,0.65); border-radius: 9px;
+    width: 18px; height: 18px; padding: 0;
+}
+.cu-thumb-remove:hover { background-color: rgba(220,60,60,0.9); }
+.cu-chat-entry {
+    border-radius: 10px;
+    padding: 7px 10px;
+    background-color: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #ffffff;
+    caret-color: #ffffff;
+    selected-color: #ffffff;
+    selection-background-color: rgba(120,150,255,0.6);
+    font-size: 12.5px;
+}
+.cu-chat-entry:focus { border-color: rgba(120,150,255,0.7); }
+.cu-send { padding: 7px 9px; }
+
+/* ==========================================================================
+   Themes: colors come from THEMES in util.js; tools/themes.py generates the
+   accent rules below. Light themes also get the .cu-light class.
+   ========================================================================== */
+
+/* ---------- Light themes (Light, Paper): neutral colors; accents are generated ---------- */
+.cu-light {
+    color: #1d2230;
+}
+.cu-light.cu-window { box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+.cu-window.cu-resizing, .cu-light.cu-window.cu-resizing { box-shadow: none; }
+.cu-light .cu-title,
+.cu-light .cu-limit-title,
+.cu-light .cu-pct,
+.cu-light .cu-pct-sm,
+.cu-light .cu-bd-val,
+.cu-light .cu-window-title { color: #151a26; }
+.cu-light .cu-plan,
+.cu-light .cu-card-title,
+.cu-light .cu-limit-sub,
+.cu-light .cu-muted,
+.cu-light .cu-chat-ctx,
+.cu-light .cu-msg-status,
+.cu-light .cu-title-icon { color: #6b7389; }
+.cu-light .cu-reset,
+.cu-light .cu-bd-name,
+.cu-light .cu-limit-title-sm { color: #3b4256; }
+.cu-light .cu-footer { color: #4a5266; }
+.cu-light .cu-warn { color: #c77700; }
+.cu-light .cu-crit { color: #d23c3c; }
+.cu-light .cu-card { background-color: rgba(255,255,255,0.75); border-color: rgba(0,0,0,0.07); }
+.cu-light .cu-limit { border-top-color: rgba(0,0,0,0.07); }
+.cu-light .cu-limit-first { border-top: 0; }
+.cu-light .cu-btn { background-color: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.08); color: #3b4256; }
+.cu-light .cu-btn:hover { background-color: rgba(0,0,0,0.10); }
+.cu-light .cu-tabs { background-color: rgba(0,0,0,0.05); }
+.cu-light .cu-tab { color: #6b7389; }
+.cu-light .cu-tab:hover { color: #151a26; background-color: rgba(0,0,0,0.04); }
+.cu-light .cu-tab:checked { color: #151a26; background-color: #ffffff; }
+.cu-light .cu-size-icon { color: rgba(0,0,0,0.35); }
+.cu-light .cu-slider { color: rgba(0,0,0,0.55); }
+.cu-light .cu-slider:hover { color: #000000; }
+.cu-light .cu-error-text { color: #7a2a2a; }
+.cu-light .cu-error-title { color: #c43a3a; }
+.cu-light .cu-chat-scroll { background-color: rgba(255,255,255,0.65); border-color: rgba(0,0,0,0.08); }
+.cu-light .cu-msg-text { color: #1d2230; }
+.cu-light .cu-table-cell { color: #1d2230; }
+.cu-light .cu-table { border-color: rgba(0,0,0,0.15); }
+.cu-light .cu-table-head { background-color: rgba(0,0,0,0.07); }
+.cu-light .cu-table-alt { background-color: rgba(0,0,0,0.03); }
+.cu-light .cu-msg-assistant { background-color: rgba(0,0,0,0.05); }
+.cu-light .cu-msg-error { color: #c43a3a; }
+.cu-light .cu-copy { color: #6b7389; }
+.cu-light .cu-copy:hover { color: #151a26; background-color: rgba(0,0,0,0.06); }
+.cu-light .cu-model-chip { color: #3b4256; background-color: rgba(0,0,0,0.06); }
+.cu-light .cu-model-chip:hover { color: #151a26; background-color: rgba(0,0,0,0.12); }
+.cu-light .cu-model-opt { color: #3b4256; border-color: rgba(0,0,0,0.12); }
+.cu-light .cu-model-opt:hover { background-color: rgba(0,0,0,0.06); }
+.cu-light .cu-chat-entry {
+    background-color: #ffffff;
+    border-color: rgba(0,0,0,0.15);
+    color: #151a26;
+    caret-color: #151a26;
+    selected-color: #ffffff;
+    selection-background-color: rgba(70,110,240,0.8);
+}
+
+.cu-light .cu-hist-title, .cu-light .cu-theme-name { color: #1d2230; }
+.cu-light .cu-hist-item:hover, .cu-light .cu-theme-swatch:hover { background-color: rgba(0,0,0,0.05); }
+.cu-light .cu-theme-panel { background-color: rgba(255,255,255,0.7); border-color: rgba(0,0,0,0.10); }
+.cu-light .cu-theme-current:hover { border-color: #151a26; }
+
+/* ---- BEGIN GENERATED THEMES (tools/themes.py) ---- */
+/* Midnight */
+.cu-theme-midnight { background-gradient-start: #262c50; background-gradient-end: #13162c; }
+.cu-theme-midnight.cu-window { border-color: rgba(124, 145, 239, 0.38); }
+.cu-theme-midnight.cu-window.cu-drop-target { border-color: #7c91ef; }
+.cu-theme-midnight .cu-intro-icon { color: #7c91ef; }
+.cu-theme-midnight .cu-plan, .cu-theme-midnight .cu-card-title, .cu-theme-midnight .cu-limit-sub, .cu-theme-midnight .cu-chat-ctx, .cu-theme-midnight .cu-muted, .cu-theme-midnight .cu-msg-status, .cu-theme-midnight .cu-hist-when, .cu-theme-midnight .cu-title-icon, .cu-theme-midnight .cu-footer { color: #a6b1e2; }
+.cu-theme-midnight .cu-tabs { background-color: rgba(124, 145, 239, 0.09); }
+.cu-theme-midnight .cu-tab:checked { background-color: rgba(124, 145, 239, 0.27); }
+.cu-theme-midnight .cu-card { background-color: rgba(124, 145, 239, 0.06); border-color: rgba(124, 145, 239, 0.19); }
+.cu-theme-midnight .cu-btn { border-color: rgba(124, 145, 239, 0.19); }
+.cu-theme-midnight .cu-welcome-btn { background-color: rgba(124, 145, 239, 0.51); }
+.cu-theme-midnight .cu-flashy { background-color: rgba(124, 145, 239, 0.42); border-color: rgba(124, 145, 239, 0.68); }
+.cu-theme-midnight .cu-flashy:hover, .cu-theme-midnight .cu-flashy:focus { background-color: rgba(124, 145, 239, 0.64); }
+.cu-theme-midnight .cu-welcome-btn:hover, .cu-theme-midnight .cu-welcome-btn:focus { background-color: rgba(124, 145, 239, 0.72); }
+.cu-theme-midnight .cu-btn:hover, .cu-theme-midnight .cu-btn:checked { background-color: rgba(124, 145, 239, 0.26); }
+.cu-theme-midnight .cu-chat-scroll { border-color: rgba(124, 145, 239, 0.14); }
+.cu-theme-midnight .cu-msg-user { background-color: rgba(124, 145, 239, 0.34); }
+.cu-theme-midnight .cu-model-chip:hover { background-color: rgba(124, 145, 239, 0.21); }
+.cu-theme-midnight .cu-model-opt:checked { background-color: rgba(124, 145, 239, 0.36); border-color: rgba(124, 145, 239, 0.77); }
+.cu-theme-midnight .cu-chat-entry { selection-background-color: rgba(124, 145, 239, 0.55); }
+.cu-theme-midnight .cu-chat-entry:focus { border-color: #7c91ef; }
+.cu-theme-midnight .cu-hist-item:hover { background-color: rgba(124, 145, 239, 0.14); }
+.cu-theme-midnight .cu-hist-item:checked { border-color: rgba(124, 145, 239, 0.59); }
+.cu-theme-midnight .cu-theme-swatch:checked { border-color: #7c91ef; background-color: rgba(124, 145, 239, 0.15); }
+.cu-theme-midnight .cu-slider:hover { color: #7c91ef; }
+
+/* Ocean */
+.cu-theme-ocean { background-gradient-start: #164a5f; background-gradient-end: #0c2734; }
+.cu-theme-ocean.cu-window { border-color: rgba(51, 189, 216, 0.38); }
+.cu-theme-ocean.cu-window.cu-drop-target { border-color: #33bdd8; }
+.cu-theme-ocean .cu-intro-icon { color: #33bdd8; }
+.cu-theme-ocean .cu-plan, .cu-theme-ocean .cu-card-title, .cu-theme-ocean .cu-limit-sub, .cu-theme-ocean .cu-chat-ctx, .cu-theme-ocean .cu-muted, .cu-theme-ocean .cu-msg-status, .cu-theme-ocean .cu-hist-when, .cu-theme-ocean .cu-title-icon, .cu-theme-ocean .cu-footer { color: #85c5d8; }
+.cu-theme-ocean .cu-tabs { background-color: rgba(51, 189, 216, 0.09); }
+.cu-theme-ocean .cu-tab:checked { background-color: rgba(51, 189, 216, 0.27); }
+.cu-theme-ocean .cu-card { background-color: rgba(51, 189, 216, 0.06); border-color: rgba(51, 189, 216, 0.19); }
+.cu-theme-ocean .cu-btn { border-color: rgba(51, 189, 216, 0.19); }
+.cu-theme-ocean .cu-welcome-btn { background-color: rgba(51, 189, 216, 0.51); }
+.cu-theme-ocean .cu-flashy { background-color: rgba(51, 189, 216, 0.42); border-color: rgba(51, 189, 216, 0.68); }
+.cu-theme-ocean .cu-flashy:hover, .cu-theme-ocean .cu-flashy:focus { background-color: rgba(51, 189, 216, 0.64); }
+.cu-theme-ocean .cu-welcome-btn:hover, .cu-theme-ocean .cu-welcome-btn:focus { background-color: rgba(51, 189, 216, 0.72); }
+.cu-theme-ocean .cu-btn:hover, .cu-theme-ocean .cu-btn:checked { background-color: rgba(51, 189, 216, 0.26); }
+.cu-theme-ocean .cu-chat-scroll { border-color: rgba(51, 189, 216, 0.14); }
+.cu-theme-ocean .cu-msg-user { background-color: rgba(51, 189, 216, 0.34); }
+.cu-theme-ocean .cu-model-chip:hover { background-color: rgba(51, 189, 216, 0.21); }
+.cu-theme-ocean .cu-model-opt:checked { background-color: rgba(51, 189, 216, 0.36); border-color: rgba(51, 189, 216, 0.77); }
+.cu-theme-ocean .cu-chat-entry { selection-background-color: rgba(51, 189, 216, 0.55); }
+.cu-theme-ocean .cu-chat-entry:focus { border-color: #33bdd8; }
+.cu-theme-ocean .cu-hist-item:hover { background-color: rgba(51, 189, 216, 0.14); }
+.cu-theme-ocean .cu-hist-item:checked { border-color: rgba(51, 189, 216, 0.59); }
+.cu-theme-ocean .cu-theme-swatch:checked { border-color: #33bdd8; background-color: rgba(51, 189, 216, 0.15); }
+.cu-theme-ocean .cu-slider:hover { color: #33bdd8; }
+
+/* Forest */
+.cu-theme-forest { background-gradient-start: #1c4b2f; background-gradient-end: #0e2317; }
+.cu-theme-forest.cu-window { border-color: rgba(79, 202, 124, 0.38); }
+.cu-theme-forest.cu-window.cu-drop-target { border-color: #4fca7c; }
+.cu-theme-forest .cu-intro-icon { color: #4fca7c; }
+.cu-theme-forest .cu-plan, .cu-theme-forest .cu-card-title, .cu-theme-forest .cu-limit-sub, .cu-theme-forest .cu-chat-ctx, .cu-theme-forest .cu-muted, .cu-theme-forest .cu-msg-status, .cu-theme-forest .cu-hist-when, .cu-theme-forest .cu-title-icon, .cu-theme-forest .cu-footer { color: #92cbaf; }
+.cu-theme-forest .cu-tabs { background-color: rgba(79, 202, 124, 0.09); }
+.cu-theme-forest .cu-tab:checked { background-color: rgba(79, 202, 124, 0.27); }
+.cu-theme-forest .cu-card { background-color: rgba(79, 202, 124, 0.06); border-color: rgba(79, 202, 124, 0.19); }
+.cu-theme-forest .cu-btn { border-color: rgba(79, 202, 124, 0.19); }
+.cu-theme-forest .cu-welcome-btn { background-color: rgba(79, 202, 124, 0.51); }
+.cu-theme-forest .cu-flashy { background-color: rgba(79, 202, 124, 0.42); border-color: rgba(79, 202, 124, 0.68); }
+.cu-theme-forest .cu-flashy:hover, .cu-theme-forest .cu-flashy:focus { background-color: rgba(79, 202, 124, 0.64); }
+.cu-theme-forest .cu-welcome-btn:hover, .cu-theme-forest .cu-welcome-btn:focus { background-color: rgba(79, 202, 124, 0.72); }
+.cu-theme-forest .cu-btn:hover, .cu-theme-forest .cu-btn:checked { background-color: rgba(79, 202, 124, 0.26); }
+.cu-theme-forest .cu-chat-scroll { border-color: rgba(79, 202, 124, 0.14); }
+.cu-theme-forest .cu-msg-user { background-color: rgba(79, 202, 124, 0.34); }
+.cu-theme-forest .cu-model-chip:hover { background-color: rgba(79, 202, 124, 0.21); }
+.cu-theme-forest .cu-model-opt:checked { background-color: rgba(79, 202, 124, 0.36); border-color: rgba(79, 202, 124, 0.77); }
+.cu-theme-forest .cu-chat-entry { selection-background-color: rgba(79, 202, 124, 0.55); }
+.cu-theme-forest .cu-chat-entry:focus { border-color: #4fca7c; }
+.cu-theme-forest .cu-hist-item:hover { background-color: rgba(79, 202, 124, 0.14); }
+.cu-theme-forest .cu-hist-item:checked { border-color: rgba(79, 202, 124, 0.59); }
+.cu-theme-forest .cu-theme-swatch:checked { border-color: #4fca7c; background-color: rgba(79, 202, 124, 0.15); }
+.cu-theme-forest .cu-slider:hover { color: #4fca7c; }
+
+/* Violet */
+.cu-theme-violet { background-gradient-start: #472b6f; background-gradient-end: #201437; }
+.cu-theme-violet.cu-window { border-color: rgba(179, 139, 241, 0.38); }
+.cu-theme-violet.cu-window.cu-drop-target { border-color: #b38bf1; }
+.cu-theme-violet .cu-intro-icon { color: #b38bf1; }
+.cu-theme-violet .cu-plan, .cu-theme-violet .cu-card-title, .cu-theme-violet .cu-limit-sub, .cu-theme-violet .cu-chat-ctx, .cu-theme-violet .cu-muted, .cu-theme-violet .cu-msg-status, .cu-theme-violet .cu-hist-when, .cu-theme-violet .cu-title-icon, .cu-theme-violet .cu-footer { color: #bfafe3; }
+.cu-theme-violet .cu-tabs { background-color: rgba(179, 139, 241, 0.09); }
+.cu-theme-violet .cu-tab:checked { background-color: rgba(179, 139, 241, 0.27); }
+.cu-theme-violet .cu-card { background-color: rgba(179, 139, 241, 0.06); border-color: rgba(179, 139, 241, 0.19); }
+.cu-theme-violet .cu-btn { border-color: rgba(179, 139, 241, 0.19); }
+.cu-theme-violet .cu-welcome-btn { background-color: rgba(179, 139, 241, 0.51); }
+.cu-theme-violet .cu-flashy { background-color: rgba(179, 139, 241, 0.42); border-color: rgba(179, 139, 241, 0.68); }
+.cu-theme-violet .cu-flashy:hover, .cu-theme-violet .cu-flashy:focus { background-color: rgba(179, 139, 241, 0.64); }
+.cu-theme-violet .cu-welcome-btn:hover, .cu-theme-violet .cu-welcome-btn:focus { background-color: rgba(179, 139, 241, 0.72); }
+.cu-theme-violet .cu-btn:hover, .cu-theme-violet .cu-btn:checked { background-color: rgba(179, 139, 241, 0.26); }
+.cu-theme-violet .cu-chat-scroll { border-color: rgba(179, 139, 241, 0.14); }
+.cu-theme-violet .cu-msg-user { background-color: rgba(179, 139, 241, 0.34); }
+.cu-theme-violet .cu-model-chip:hover { background-color: rgba(179, 139, 241, 0.21); }
+.cu-theme-violet .cu-model-opt:checked { background-color: rgba(179, 139, 241, 0.36); border-color: rgba(179, 139, 241, 0.77); }
+.cu-theme-violet .cu-chat-entry { selection-background-color: rgba(179, 139, 241, 0.55); }
+.cu-theme-violet .cu-chat-entry:focus { border-color: #b38bf1; }
+.cu-theme-violet .cu-hist-item:hover { background-color: rgba(179, 139, 241, 0.14); }
+.cu-theme-violet .cu-hist-item:checked { border-color: rgba(179, 139, 241, 0.59); }
+.cu-theme-violet .cu-theme-swatch:checked { border-color: #b38bf1; background-color: rgba(179, 139, 241, 0.15); }
+.cu-theme-violet .cu-slider:hover { color: #b38bf1; }
+
+/* Rose */
+.cu-theme-rose { background-gradient-start: #632545; background-gradient-end: #2a0e1d; }
+.cu-theme-rose.cu-window { border-color: rgba(236, 99, 161, 0.38); }
+.cu-theme-rose.cu-window.cu-drop-target { border-color: #ec63a1; }
+.cu-theme-rose .cu-intro-icon { color: #ec63a1; }
+.cu-theme-rose .cu-plan, .cu-theme-rose .cu-card-title, .cu-theme-rose .cu-limit-sub, .cu-theme-rose .cu-chat-ctx, .cu-theme-rose .cu-muted, .cu-theme-rose .cu-msg-status, .cu-theme-rose .cu-hist-when, .cu-theme-rose .cu-title-icon, .cu-theme-rose .cu-footer { color: #d89dbf; }
+.cu-theme-rose .cu-tabs { background-color: rgba(236, 99, 161, 0.09); }
+.cu-theme-rose .cu-tab:checked { background-color: rgba(236, 99, 161, 0.27); }
+.cu-theme-rose .cu-card { background-color: rgba(236, 99, 161, 0.06); border-color: rgba(236, 99, 161, 0.19); }
+.cu-theme-rose .cu-btn { border-color: rgba(236, 99, 161, 0.19); }
+.cu-theme-rose .cu-welcome-btn { background-color: rgba(236, 99, 161, 0.51); }
+.cu-theme-rose .cu-flashy { background-color: rgba(236, 99, 161, 0.42); border-color: rgba(236, 99, 161, 0.68); }
+.cu-theme-rose .cu-flashy:hover, .cu-theme-rose .cu-flashy:focus { background-color: rgba(236, 99, 161, 0.64); }
+.cu-theme-rose .cu-welcome-btn:hover, .cu-theme-rose .cu-welcome-btn:focus { background-color: rgba(236, 99, 161, 0.72); }
+.cu-theme-rose .cu-btn:hover, .cu-theme-rose .cu-btn:checked { background-color: rgba(236, 99, 161, 0.26); }
+.cu-theme-rose .cu-chat-scroll { border-color: rgba(236, 99, 161, 0.14); }
+.cu-theme-rose .cu-msg-user { background-color: rgba(236, 99, 161, 0.34); }
+.cu-theme-rose .cu-model-chip:hover { background-color: rgba(236, 99, 161, 0.21); }
+.cu-theme-rose .cu-model-opt:checked { background-color: rgba(236, 99, 161, 0.36); border-color: rgba(236, 99, 161, 0.77); }
+.cu-theme-rose .cu-chat-entry { selection-background-color: rgba(236, 99, 161, 0.55); }
+.cu-theme-rose .cu-chat-entry:focus { border-color: #ec63a1; }
+.cu-theme-rose .cu-hist-item:hover { background-color: rgba(236, 99, 161, 0.14); }
+.cu-theme-rose .cu-hist-item:checked { border-color: rgba(236, 99, 161, 0.59); }
+.cu-theme-rose .cu-theme-swatch:checked { border-color: #ec63a1; background-color: rgba(236, 99, 161, 0.15); }
+.cu-theme-rose .cu-slider:hover { color: #ec63a1; }
+
+/* Ember */
+.cu-theme-ember { background-gradient-start: #5f2c1f; background-gradient-end: #27120d; }
+.cu-theme-ember.cu-window { border-color: rgba(232, 120, 69, 0.38); }
+.cu-theme-ember.cu-window.cu-drop-target { border-color: #e87845; }
+.cu-theme-ember .cu-intro-icon { color: #e87845; }
+.cu-theme-ember .cu-plan, .cu-theme-ember .cu-card-title, .cu-theme-ember .cu-limit-sub, .cu-theme-ember .cu-chat-ctx, .cu-theme-ember .cu-muted, .cu-theme-ember .cu-msg-status, .cu-theme-ember .cu-hist-when, .cu-theme-ember .cu-title-icon, .cu-theme-ember .cu-footer { color: #d6a696; }
+.cu-theme-ember .cu-tabs { background-color: rgba(232, 120, 69, 0.09); }
+.cu-theme-ember .cu-tab:checked { background-color: rgba(232, 120, 69, 0.27); }
+.cu-theme-ember .cu-card { background-color: rgba(232, 120, 69, 0.06); border-color: rgba(232, 120, 69, 0.19); }
+.cu-theme-ember .cu-btn { border-color: rgba(232, 120, 69, 0.19); }
+.cu-theme-ember .cu-welcome-btn { background-color: rgba(232, 120, 69, 0.51); }
+.cu-theme-ember .cu-flashy { background-color: rgba(232, 120, 69, 0.42); border-color: rgba(232, 120, 69, 0.68); }
+.cu-theme-ember .cu-flashy:hover, .cu-theme-ember .cu-flashy:focus { background-color: rgba(232, 120, 69, 0.64); }
+.cu-theme-ember .cu-welcome-btn:hover, .cu-theme-ember .cu-welcome-btn:focus { background-color: rgba(232, 120, 69, 0.72); }
+.cu-theme-ember .cu-btn:hover, .cu-theme-ember .cu-btn:checked { background-color: rgba(232, 120, 69, 0.26); }
+.cu-theme-ember .cu-chat-scroll { border-color: rgba(232, 120, 69, 0.14); }
+.cu-theme-ember .cu-msg-user { background-color: rgba(232, 120, 69, 0.34); }
+.cu-theme-ember .cu-model-chip:hover { background-color: rgba(232, 120, 69, 0.21); }
+.cu-theme-ember .cu-model-opt:checked { background-color: rgba(232, 120, 69, 0.36); border-color: rgba(232, 120, 69, 0.77); }
+.cu-theme-ember .cu-chat-entry { selection-background-color: rgba(232, 120, 69, 0.55); }
+.cu-theme-ember .cu-chat-entry:focus { border-color: #e87845; }
+.cu-theme-ember .cu-hist-item:hover { background-color: rgba(232, 120, 69, 0.14); }
+.cu-theme-ember .cu-hist-item:checked { border-color: rgba(232, 120, 69, 0.59); }
+.cu-theme-ember .cu-theme-swatch:checked { border-color: #e87845; background-color: rgba(232, 120, 69, 0.15); }
+.cu-theme-ember .cu-slider:hover { color: #e87845; }
+
+/* Sunset */
+.cu-theme-sunset { background-gradient-start: #71374c; background-gradient-end: #28142c; }
+.cu-theme-sunset.cu-window { border-color: rgba(233, 169, 78, 0.38); }
+.cu-theme-sunset.cu-window.cu-drop-target { border-color: #e9a94e; }
+.cu-theme-sunset .cu-intro-icon { color: #e9a94e; }
+.cu-theme-sunset .cu-plan, .cu-theme-sunset .cu-card-title, .cu-theme-sunset .cu-limit-sub, .cu-theme-sunset .cu-chat-ctx, .cu-theme-sunset .cu-muted, .cu-theme-sunset .cu-msg-status, .cu-theme-sunset .cu-hist-when, .cu-theme-sunset .cu-title-icon, .cu-theme-sunset .cu-footer { color: #d7bc9a; }
+.cu-theme-sunset .cu-tabs { background-color: rgba(233, 169, 78, 0.09); }
+.cu-theme-sunset .cu-tab:checked { background-color: rgba(233, 169, 78, 0.27); }
+.cu-theme-sunset .cu-card { background-color: rgba(233, 169, 78, 0.06); border-color: rgba(233, 169, 78, 0.19); }
+.cu-theme-sunset .cu-btn { border-color: rgba(233, 169, 78, 0.19); }
+.cu-theme-sunset .cu-welcome-btn { background-color: rgba(233, 169, 78, 0.51); }
+.cu-theme-sunset .cu-flashy { background-color: rgba(233, 169, 78, 0.42); border-color: rgba(233, 169, 78, 0.68); }
+.cu-theme-sunset .cu-flashy:hover, .cu-theme-sunset .cu-flashy:focus { background-color: rgba(233, 169, 78, 0.64); }
+.cu-theme-sunset .cu-welcome-btn:hover, .cu-theme-sunset .cu-welcome-btn:focus { background-color: rgba(233, 169, 78, 0.72); }
+.cu-theme-sunset .cu-btn:hover, .cu-theme-sunset .cu-btn:checked { background-color: rgba(233, 169, 78, 0.26); }
+.cu-theme-sunset .cu-chat-scroll { border-color: rgba(233, 169, 78, 0.14); }
+.cu-theme-sunset .cu-msg-user { background-color: rgba(233, 169, 78, 0.34); }
+.cu-theme-sunset .cu-model-chip:hover { background-color: rgba(233, 169, 78, 0.21); }
+.cu-theme-sunset .cu-model-opt:checked { background-color: rgba(233, 169, 78, 0.36); border-color: rgba(233, 169, 78, 0.77); }
+.cu-theme-sunset .cu-chat-entry { selection-background-color: rgba(233, 169, 78, 0.55); }
+.cu-theme-sunset .cu-chat-entry:focus { border-color: #e9a94e; }
+.cu-theme-sunset .cu-hist-item:hover { background-color: rgba(233, 169, 78, 0.14); }
+.cu-theme-sunset .cu-hist-item:checked { border-color: rgba(233, 169, 78, 0.59); }
+.cu-theme-sunset .cu-theme-swatch:checked { border-color: #e9a94e; background-color: rgba(233, 169, 78, 0.15); }
+.cu-theme-sunset .cu-slider:hover { color: #e9a94e; }
+
+/* Nord */
+.cu-theme-nord { background-gradient-start: #3e434f; background-gradient-end: #292d34; }
+.cu-theme-nord.cu-window { border-color: rgba(134, 181, 195, 0.38); }
+.cu-theme-nord.cu-window.cu-drop-target { border-color: #86b5c3; }
+.cu-theme-nord .cu-intro-icon { color: #86b5c3; }
+.cu-theme-nord .cu-plan, .cu-theme-nord .cu-card-title, .cu-theme-nord .cu-limit-sub, .cu-theme-nord .cu-chat-ctx, .cu-theme-nord .cu-muted, .cu-theme-nord .cu-msg-status, .cu-theme-nord .cu-hist-when, .cu-theme-nord .cu-title-icon, .cu-theme-nord .cu-footer { color: #aac2cf; }
+.cu-theme-nord .cu-tabs { background-color: rgba(134, 181, 195, 0.09); }
+.cu-theme-nord .cu-tab:checked { background-color: rgba(134, 181, 195, 0.27); }
+.cu-theme-nord .cu-card { background-color: rgba(134, 181, 195, 0.06); border-color: rgba(134, 181, 195, 0.19); }
+.cu-theme-nord .cu-btn { border-color: rgba(134, 181, 195, 0.19); }
+.cu-theme-nord .cu-welcome-btn { background-color: rgba(134, 181, 195, 0.51); }
+.cu-theme-nord .cu-flashy { background-color: rgba(134, 181, 195, 0.42); border-color: rgba(134, 181, 195, 0.68); }
+.cu-theme-nord .cu-flashy:hover, .cu-theme-nord .cu-flashy:focus { background-color: rgba(134, 181, 195, 0.64); }
+.cu-theme-nord .cu-welcome-btn:hover, .cu-theme-nord .cu-welcome-btn:focus { background-color: rgba(134, 181, 195, 0.72); }
+.cu-theme-nord .cu-btn:hover, .cu-theme-nord .cu-btn:checked { background-color: rgba(134, 181, 195, 0.26); }
+.cu-theme-nord .cu-chat-scroll { border-color: rgba(134, 181, 195, 0.14); }
+.cu-theme-nord .cu-msg-user { background-color: rgba(134, 181, 195, 0.34); }
+.cu-theme-nord .cu-model-chip:hover { background-color: rgba(134, 181, 195, 0.21); }
+.cu-theme-nord .cu-model-opt:checked { background-color: rgba(134, 181, 195, 0.36); border-color: rgba(134, 181, 195, 0.77); }
+.cu-theme-nord .cu-chat-entry { selection-background-color: rgba(134, 181, 195, 0.55); }
+.cu-theme-nord .cu-chat-entry:focus { border-color: #86b5c3; }
+.cu-theme-nord .cu-hist-item:hover { background-color: rgba(134, 181, 195, 0.14); }
+.cu-theme-nord .cu-hist-item:checked { border-color: rgba(134, 181, 195, 0.59); }
+.cu-theme-nord .cu-theme-swatch:checked { border-color: #86b5c3; background-color: rgba(134, 181, 195, 0.15); }
+.cu-theme-nord .cu-slider:hover { color: #86b5c3; }
+
+/* Graphite */
+.cu-theme-graphite { background-gradient-start: #2e2f33; background-gradient-end: #17181b; }
+.cu-theme-graphite.cu-window { border-color: rgba(215, 218, 224, 0.38); }
+.cu-theme-graphite.cu-window.cu-drop-target { border-color: #d7dae0; }
+.cu-theme-graphite .cu-intro-icon { color: #d7dae0; }
+.cu-theme-graphite .cu-plan, .cu-theme-graphite .cu-card-title, .cu-theme-graphite .cu-limit-sub, .cu-theme-graphite .cu-chat-ctx, .cu-theme-graphite .cu-muted, .cu-theme-graphite .cu-msg-status, .cu-theme-graphite .cu-hist-when, .cu-theme-graphite .cu-title-icon, .cu-theme-graphite .cu-footer { color: #cfd2dc; }
+.cu-theme-graphite .cu-tabs { background-color: rgba(215, 218, 224, 0.09); }
+.cu-theme-graphite .cu-tab:checked { background-color: rgba(215, 218, 224, 0.27); }
+.cu-theme-graphite .cu-card { background-color: rgba(215, 218, 224, 0.06); border-color: rgba(215, 218, 224, 0.19); }
+.cu-theme-graphite .cu-btn { border-color: rgba(215, 218, 224, 0.19); }
+.cu-theme-graphite .cu-welcome-btn { background-color: rgba(215, 218, 224, 0.51); }
+.cu-theme-graphite .cu-flashy { background-color: rgba(215, 218, 224, 0.42); border-color: rgba(215, 218, 224, 0.68); }
+.cu-theme-graphite .cu-flashy:hover, .cu-theme-graphite .cu-flashy:focus { background-color: rgba(215, 218, 224, 0.64); }
+.cu-theme-graphite .cu-welcome-btn:hover, .cu-theme-graphite .cu-welcome-btn:focus { background-color: rgba(215, 218, 224, 0.72); }
+.cu-theme-graphite .cu-btn:hover, .cu-theme-graphite .cu-btn:checked { background-color: rgba(215, 218, 224, 0.26); }
+.cu-theme-graphite .cu-chat-scroll { border-color: rgba(215, 218, 224, 0.14); }
+.cu-theme-graphite .cu-msg-user { background-color: rgba(215, 218, 224, 0.34); }
+.cu-theme-graphite .cu-model-chip:hover { background-color: rgba(215, 218, 224, 0.21); }
+.cu-theme-graphite .cu-model-opt:checked { background-color: rgba(215, 218, 224, 0.36); border-color: rgba(215, 218, 224, 0.77); }
+.cu-theme-graphite .cu-chat-entry { selection-background-color: rgba(215, 218, 224, 0.55); }
+.cu-theme-graphite .cu-chat-entry:focus { border-color: #d7dae0; }
+.cu-theme-graphite .cu-hist-item:hover { background-color: rgba(215, 218, 224, 0.14); }
+.cu-theme-graphite .cu-hist-item:checked { border-color: rgba(215, 218, 224, 0.59); }
+.cu-theme-graphite .cu-theme-swatch:checked { border-color: #d7dae0; background-color: rgba(215, 218, 224, 0.15); }
+.cu-theme-graphite .cu-slider:hover { color: #d7dae0; }
+
+/* High contrast */
+.cu-theme-contrast { background-gradient-start: #000000; background-gradient-end: #000000; }
+.cu-theme-contrast.cu-window { border-color: rgba(255, 214, 10, 0.38); }
+.cu-theme-contrast.cu-window.cu-drop-target { border-color: #ffd60a; }
+.cu-theme-contrast .cu-intro-icon { color: #ffd60a; }
+.cu-theme-contrast .cu-plan, .cu-theme-contrast .cu-card-title, .cu-theme-contrast .cu-limit-sub, .cu-theme-contrast .cu-chat-ctx, .cu-theme-contrast .cu-muted, .cu-theme-contrast .cu-msg-status, .cu-theme-contrast .cu-hist-when, .cu-theme-contrast .cu-title-icon, .cu-theme-contrast .cu-footer { color: #e1d07b; }
+.cu-theme-contrast .cu-tabs { background-color: rgba(255, 214, 10, 0.09); }
+.cu-theme-contrast .cu-tab:checked { background-color: rgba(255, 214, 10, 0.27); }
+.cu-theme-contrast .cu-card { background-color: rgba(255, 214, 10, 0.06); border-color: rgba(255, 214, 10, 0.19); }
+.cu-theme-contrast .cu-btn { border-color: rgba(255, 214, 10, 0.19); }
+.cu-theme-contrast .cu-welcome-btn { background-color: rgba(255, 214, 10, 0.51); }
+.cu-theme-contrast .cu-flashy { background-color: rgba(255, 214, 10, 0.42); border-color: rgba(255, 214, 10, 0.68); }
+.cu-theme-contrast .cu-flashy:hover, .cu-theme-contrast .cu-flashy:focus { background-color: rgba(255, 214, 10, 0.64); }
+.cu-theme-contrast .cu-welcome-btn:hover, .cu-theme-contrast .cu-welcome-btn:focus { background-color: rgba(255, 214, 10, 0.72); }
+.cu-theme-contrast .cu-btn:hover, .cu-theme-contrast .cu-btn:checked { background-color: rgba(255, 214, 10, 0.26); }
+.cu-theme-contrast .cu-chat-scroll { border-color: rgba(255, 214, 10, 0.14); }
+.cu-theme-contrast .cu-msg-user { background-color: rgba(255, 214, 10, 0.34); }
+.cu-theme-contrast .cu-model-chip:hover { background-color: rgba(255, 214, 10, 0.21); }
+.cu-theme-contrast .cu-model-opt:checked { background-color: rgba(255, 214, 10, 0.36); border-color: rgba(255, 214, 10, 0.77); }
+.cu-theme-contrast .cu-chat-entry { selection-background-color: rgba(255, 214, 10, 0.55); }
+.cu-theme-contrast .cu-chat-entry:focus { border-color: #ffd60a; }
+.cu-theme-contrast .cu-hist-item:hover { background-color: rgba(255, 214, 10, 0.14); }
+.cu-theme-contrast .cu-hist-item:checked { border-color: rgba(255, 214, 10, 0.59); }
+.cu-theme-contrast .cu-theme-swatch:checked { border-color: #ffd60a; background-color: rgba(255, 214, 10, 0.15); }
+.cu-theme-contrast .cu-slider:hover { color: #ffd60a; }
+
+/* Light */
+.cu-theme-light { background-gradient-start: #f7f8fb; background-gradient-end: #e6eaf2; }
+.cu-theme-light.cu-window { border-color: rgba(93, 128, 228, 0.25); }
+.cu-theme-light.cu-window.cu-drop-target { border-color: #5d80e4; }
+.cu-theme-light .cu-intro-icon { color: #5d80e4; }
+.cu-theme-light .cu-plan, .cu-theme-light .cu-card-title, .cu-theme-light .cu-limit-sub, .cu-theme-light .cu-chat-ctx, .cu-theme-light .cu-muted, .cu-theme-light .cu-msg-status, .cu-theme-light .cu-hist-when, .cu-theme-light .cu-title-icon, .cu-theme-light .cu-footer { color: #4a5e96; }
+.cu-theme-light .cu-tabs { background-color: rgba(93, 128, 228, 0.06); }
+.cu-theme-light .cu-tab:checked { background-color: rgba(93, 128, 228, 0.18); }
+.cu-theme-light .cu-card { background-color: rgba(93, 128, 228, 0.04); border-color: rgba(93, 128, 228, 0.12); }
+.cu-theme-light .cu-btn { border-color: rgba(93, 128, 228, 0.12); }
+.cu-theme-light .cu-welcome-btn { background-color: rgba(93, 128, 228, 0.33); }
+.cu-theme-light .cu-flashy { background-color: rgba(93, 128, 228, 0.88); border-color: rgba(93, 128, 228, 0.44); }
+.cu-theme-light .cu-flashy:hover, .cu-theme-light .cu-flashy:focus { background-color: rgba(93, 128, 228, 1); }
+.cu-theme-light .cu-welcome-btn:hover, .cu-theme-light .cu-welcome-btn:focus { background-color: rgba(93, 128, 228, 0.47); }
+.cu-theme-light .cu-btn:hover, .cu-theme-light .cu-btn:checked { background-color: rgba(93, 128, 228, 0.17); }
+.cu-theme-light .cu-chat-scroll { border-color: rgba(93, 128, 228, 0.09); }
+.cu-theme-light .cu-msg-user { background-color: rgba(93, 128, 228, 0.22); }
+.cu-theme-light .cu-model-chip:hover { background-color: rgba(93, 128, 228, 0.14); }
+.cu-theme-light .cu-model-opt:checked { background-color: rgba(93, 128, 228, 0.23); border-color: rgba(93, 128, 228, 0.50); }
+.cu-theme-light .cu-chat-entry { selection-background-color: rgba(93, 128, 228, 0.36); }
+.cu-theme-light .cu-chat-entry:focus { border-color: #5d80e4; }
+.cu-theme-light .cu-hist-item:hover { background-color: rgba(93, 128, 228, 0.09); }
+.cu-theme-light .cu-hist-item:checked { border-color: rgba(93, 128, 228, 0.39); }
+.cu-theme-light .cu-theme-swatch:checked { border-color: #5d80e4; background-color: rgba(93, 128, 228, 0.10); }
+.cu-theme-light .cu-slider:hover { color: #5d80e4; }
+
+/* Paper */
+.cu-theme-paper { background-gradient-start: #fbf6ec; background-gradient-end: #efe4cf; }
+.cu-theme-paper.cu-window { border-color: rgba(193, 99, 52, 0.25); }
+.cu-theme-paper.cu-window.cu-drop-target { border-color: #c16334; }
+.cu-theme-paper .cu-intro-icon { color: #c16334; }
+.cu-theme-paper .cu-plan, .cu-theme-paper .cu-card-title, .cu-theme-paper .cu-limit-sub, .cu-theme-paper .cu-chat-ctx, .cu-theme-paper .cu-muted, .cu-theme-paper .cu-msg-status, .cu-theme-paper .cu-hist-when, .cu-theme-paper .cu-title-icon, .cu-theme-paper .cu-footer { color: #775147; }
+.cu-theme-paper .cu-tabs { background-color: rgba(193, 99, 52, 0.06); }
+.cu-theme-paper .cu-tab:checked { background-color: rgba(193, 99, 52, 0.18); }
+.cu-theme-paper .cu-card { background-color: rgba(193, 99, 52, 0.04); border-color: rgba(193, 99, 52, 0.12); }
+.cu-theme-paper .cu-btn { border-color: rgba(193, 99, 52, 0.12); }
+.cu-theme-paper .cu-welcome-btn { background-color: rgba(193, 99, 52, 0.33); }
+.cu-theme-paper .cu-flashy { background-color: rgba(193, 99, 52, 0.88); border-color: rgba(193, 99, 52, 0.44); }
+.cu-theme-paper .cu-flashy:hover, .cu-theme-paper .cu-flashy:focus { background-color: rgba(193, 99, 52, 1); }
+.cu-theme-paper .cu-welcome-btn:hover, .cu-theme-paper .cu-welcome-btn:focus { background-color: rgba(193, 99, 52, 0.47); }
+.cu-theme-paper .cu-btn:hover, .cu-theme-paper .cu-btn:checked { background-color: rgba(193, 99, 52, 0.17); }
+.cu-theme-paper .cu-chat-scroll { border-color: rgba(193, 99, 52, 0.09); }
+.cu-theme-paper .cu-msg-user { background-color: rgba(193, 99, 52, 0.22); }
+.cu-theme-paper .cu-model-chip:hover { background-color: rgba(193, 99, 52, 0.14); }
+.cu-theme-paper .cu-model-opt:checked { background-color: rgba(193, 99, 52, 0.23); border-color: rgba(193, 99, 52, 0.50); }
+.cu-theme-paper .cu-chat-entry { selection-background-color: rgba(193, 99, 52, 0.36); }
+.cu-theme-paper .cu-chat-entry:focus { border-color: #c16334; }
+.cu-theme-paper .cu-hist-item:hover { background-color: rgba(193, 99, 52, 0.09); }
+.cu-theme-paper .cu-hist-item:checked { border-color: rgba(193, 99, 52, 0.39); }
+.cu-theme-paper .cu-theme-swatch:checked { border-color: #c16334; background-color: rgba(193, 99, 52, 0.10); }
+.cu-theme-paper .cu-slider:hover { color: #c16334; }
+/* ---- END GENERATED THEMES ---- */

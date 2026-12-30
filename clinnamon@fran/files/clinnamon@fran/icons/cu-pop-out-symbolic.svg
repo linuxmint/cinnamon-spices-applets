@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- "pop out": a frame open at the top right, with an arrow leaving it -->
+  <path fill="#bebebe" d="M2 4h5v1.5H3.5v7h7V9H12v5H2z"/>
+  <path fill="#bebebe" d="M9 2h5v5h-1.5V4.56L8.53 8.53 7.47 7.47l3.97-3.97H9z"/>
+</svg>
