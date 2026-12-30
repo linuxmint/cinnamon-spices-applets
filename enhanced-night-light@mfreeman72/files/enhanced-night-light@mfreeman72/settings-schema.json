@@ -1,0 +1,321 @@
+{
+  "_licenseNotice": {
+    "type": "generic",
+    "default": "Based on QRedshift (Copyright 2019 Raphael Quintão, Apache License 2.0). This file was changed for Enhanced Night Light. See NOTICE.txt."
+  },
+  "layout": {
+    "type": "layout",
+    "pages": ["panel-options", "panel-location", "panel-shortcuts"],
+
+    "panel-options": {
+      "type": "page",
+      "title": "Settings",
+      "sections": [
+        "opt-section",
+        "day-section",
+        "night-section"
+      ]
+    },
+    "panel-location": {
+      "type": "page",
+      "title": "Location",
+      "sections": [
+        "location-section"
+      ]
+    },
+    "panel-shortcuts": {
+      "type": "page",
+      "title": "Shortcuts",
+      "sections": [
+        "keybind-section",
+        "info-section"
+      ]
+    },
+
+    "info-section": {
+      "type": "section",
+      "title": "Tips",
+      "keys": [
+        "textTips",
+        "textNightLight",
+        "textInfo"
+      ]
+    },
+
+    "opt-section": {
+      "type": "section",
+      "title": "Options",
+      "keys": [
+        "enabled",
+        "enableAtStartup",
+        "autoUpdate",
+        "autoUpdateInterval",
+        "labelScrollAction",
+        "iconLabel",
+        "symbolicIcon"
+      ]
+    },
+
+    "day-section": {
+      "type": "section",
+      "title": "Day Settings",
+      "keys": [
+        "dayTemp",
+        "dayBrightness"
+      ]
+    },
+
+    "night-section": {
+      "type": "section",
+      "title": "Night Settings",
+      "keys": [
+        "enabledNight",
+        "manualNightTime",
+        "smoothTransition",
+        "transitionDuration",
+        "nightTimeStart",
+        "nightTimeEnd",
+        "nightTemp",
+        "nightBrightness"
+      ]
+    },
+
+    "keybind-section": {
+      "type": "section",
+      "title": "Key Bindings",
+      "keys": [
+        "keyToggle",
+        "keyBrightnessUp",
+        "keyBrightnessDown",
+        "keyTempUp",
+        "keyTempDown"
+      ]
+    },
+
+    "location-section": {
+      "type": "section",
+      "title": "Location Settings",
+      "keys": [
+        "locationRemote", "locationUpdate", "locationLatitude", "locationLongitude", "aboutLocation"
+      ]
+    }
+  },
+
+  "enabled": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Enabled",
+    "tooltip": "Enable Cinnamon Night Light control"
+  },
+  "enableAtStartup": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Reactivate Enhanced Night Light as soon as Cinnamon starts up",
+    "tooltip": "Turn the applet on when Cinnamon starts"
+  },
+  "autoUpdate": {
+    "type": "checkbox",
+    "dependency": "enabledNight=true",
+    "default": true,
+    "description": "Auto Update",
+    "tooltip": "Continuously adjust color temperature"
+  },
+  "autoUpdateInterval": {
+    "type": "spinbutton",
+    "dependency": "enabledNight=true",
+    "default": 5,
+    "min": 3,
+    "max": 1800,
+    "units": "Seconds",
+    "step": 1,
+    "description": "Update interval"
+  },
+  "labelScrollAction": {
+    "type": "combobox",
+    "default": "disabled",
+    "description": "Icon Scroll Action",
+    "options": {
+      "Disabled": "disabled",
+      "On/Off": "on_off",
+      "Temperature": "temp",
+      "Bright": "bright"
+    },
+    "tooltip": "Action when scroll on applet icon."
+  },
+  "iconLabel": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Show Label"
+  },
+  "symbolicIcon": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Use symbolic icon"
+  },
+
+  "keyToggle": {
+    "type": "keybinding",
+    "description": "On/Off",
+    "default": ""
+  },
+
+  "keyBrightnessUp": {
+    "type": "keybinding",
+    "description": "Increase brightness level",
+    "default": ""
+  },
+
+  "keyBrightnessDown": {
+    "type": "keybinding",
+    "description": "Decrease brightness level",
+    "default": ""
+  },
+
+  "keyTempUp": {
+    "type": "keybinding",
+    "description": "Increase temperature level",
+    "default": ""
+  },
+
+  "keyTempDown": {
+    "type": "keybinding",
+    "description": "Decrease temperature level",
+    "default": ""
+  },
+
+  "dayTemp": {
+    "type": "spinbutton",
+    "default": 6500,
+    "min": 1000,
+    "max": 10000,
+    "units": "K",
+    "step": 50,
+    "description": "Temperature"
+  },
+  "dayBrightness": {
+    "type": "spinbutton",
+    "default": 100,
+    "min": 10,
+    "max": 100,
+    "units": "%",
+    "step": 1,
+    "description": "Brightness"
+  },
+
+  "enabledNight": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Night Enabled"
+  },
+  "smoothTransition": {
+    "type": "checkbox",
+    "dependency": "enabledNight=true",
+    "default": true,
+    "description": "Smooth transition between day and night"
+  },
+  "transitionDuration": {
+    "type": "spinbutton",
+    "dependency": "enabledNight=true",
+    "default": 10,
+    "min": 5,
+    "max": 60,
+    "units": "Minutes",
+    "step": 1,
+    "description": "Transition Duration"
+  },
+  "manualNightTime": {
+    "type": "checkbox",
+    "dependency": "enabledNight=true",
+    "default": true,
+    "description": "Use Manual Night Time"
+  },
+  "nightTimeStart": {
+    "type": "timechooser",
+    "dependency": "manualNightTime=true",
+    "description": "Choose Start Time",
+    "default": {
+      "h": 20,
+      "m": 0,
+      "s": 0
+    }
+  },
+  "nightTimeEnd": {
+    "type": "timechooser",
+    "dependency": "manualNightTime=true",
+    "description": "Choose End Time",
+    "default": {
+      "h": 6,
+      "m": 0,
+      "s": 0
+    }
+  },
+  "nightTemp": {
+    "type": "spinbutton",
+    "dependency": "enabledNight=true",
+    "default": 3500,
+    "min": 1000,
+    "max": 10000,
+    "units": "K",
+    "step": 50,
+    "description": "Temperature"
+  },
+  "nightBrightness": {
+    "type": "spinbutton",
+    "dependency": "enabledNight=true",
+    "default": 100,
+    "min": 10,
+    "max": 100,
+    "units": "%",
+    "step": 1,
+    "description": "Brightness"
+  },
+
+  "locationRemote": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Remote Location",
+    "tooltip": "Use geolocation-db.com to find your location"
+  },
+  "locationUpdate": {
+    "type": "button",
+    "description": "Update Location",
+    "dependency": "locationRemote=true",
+    "callback": "setLocation",
+    "tooltip": "Get latitude and longitude from geolocation-db.com"
+  },
+  "locationLatitude": {
+    "type": "entry",
+    "default": "0",
+    "description": "Latitude"
+  },
+  "locationLongitude": {
+    "type": "entry",
+    "default": "0",
+    "description": "Longitude"
+  },
+  "aboutLocation": {
+    "type": "label",
+    "description": "Uses https://geolocation-db.com/ when Remote Location is enabled.\nCoordinates are also used for automatic sunrise and sunset times."
+  },
+  "textTips": {
+    "type": "label",
+    "description": "* Right-click the sliders to reset the default (neutral) value.\n* Brightness uses Cinnamon's screen brightness and is shown only when the device has a controllable backlight."
+  },
+  "textNightLight": {
+    "type": "label",
+    "description": "This applet controls Cinnamon's built-in Night Light. The applet uses Night Light's always-on mode to emulate day and night temperatures and smooth transitions."
+  },
+  "textInfo": {
+    "type": "label",
+    "description": "Enhanced Night Light is a fork of QRedshift by Raphael Quintão (2019), licensed under the Apache License 2.0. It controls Cinnamon Night Light instead of Redshift."
+  },
+
+  "nightLightSynced": {
+    "type": "generic",
+    "default": false
+  },
+  "brightnessInitialized": {
+    "type": "generic",
+    "default": false
+  }
+}

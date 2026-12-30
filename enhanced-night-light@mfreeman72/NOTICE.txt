@@ -1,0 +1,32 @@
+Enhanced Night Light
+Copyright 2026 Michael Freeman (mfreeman72)
+
+This product is based on QRedshift Cinnamon:
+https://github.com/raphaelquintao/QRedshiftCinnamon
+Copyright 2019 Raphael Quintão
+Licensed under the Apache License, Version 2.0.
+
+Changes made from QRedshift for Enhanced Night Light:
+- applet.js: changed to control Cinnamon's built-in Night Light through
+  GSettings and to control screen brightness through D-Bus. The Redshift
+  backend and gamma controls were removed.
+- js/QUtils.js: changed to trim unused popup toolkit helpers, use named
+  constants, use Cinnamon's notification API, and simplify debug logging.
+- applet.js and js/schedule.js: removed duplicate state and redundant work,
+  and cached daily sunrise/sunset values and unchanged UI state.
+- settings-schema.json: changed settings and labels for Cinnamon Night Light,
+  removed gamma settings, and added the attribution notice.
+- Removed Redshift assets and replaced the icons with original artwork.
+- Added js/schedule.js, metadata.json, po/enhanced-night-light@mfreeman72.pot,
+  README.md, and info.json.
+
+Unmodified QRedshift file retained:
+- stylesheet.css
+
+The LICENSE.txt file is the original QRedshift Apache License 2.0 file and
+retains the Copyright 2019 Raphael Quintão notice.
+
+Third-party material:
+- js/schedule.js uses the public-domain NOAA Solar Calculator formulas from
+  https://gml.noaa.gov/grad/solcalc/calcdetails.html
+- All artwork in assets/ and icon.png is original to this project.
