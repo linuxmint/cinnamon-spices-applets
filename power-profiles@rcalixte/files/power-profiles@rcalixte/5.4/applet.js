@@ -62,13 +62,13 @@ PowerProfilesApplet.prototype = {
     } catch (error) {
       global.log(`${UUID}: ` + _("Please make sure the power-profiles-daemon package is installed and the service is running."));
       global.logError(`${UUID}: ` + _("exception:") + ` ${error.toString()}`);
-      self._check_powerprofilesctl();
+      this._showUnavailable();
       return;
     }
 
     if (!this._profilesProxy.ActiveProfile) {
       global.logError(`${UUID}: ` + _("Please make sure the power-profiles-daemon package is installed and the service is running."));
-      self._check_powerprofilesctl();
+      this._showUnavailable();
       return;
     }
 
@@ -110,6 +110,12 @@ PowerProfilesApplet.prototype = {
     this._setKeybinding();
   },
 
+  _showUnavailable() {
+    this.set_applet_icon_symbolic_name("dialog-warning");
+    this.set_applet_tooltip(_("Please make sure the power-profiles-daemon package is installed and the service is running."));
+    this._check_powerprofilesctl();
+  },
+
   _check_powerprofilesctl() {
     if (!GLib.find_program_in_path("powerprofilesctl")) {
       let source = new MessageTray.Source(this.metadata.name);
@@ -127,7 +133,7 @@ PowerProfilesApplet.prototype = {
         });
 
         if (action == "open-readme") {
-          launcher.spawnv(["open", `${metadata.path}/../README.md`]);
+          launcher.spawnv(["open", `${this.metadata.path}/../README.md`]);
         } else if (action == "open-website") {
           launcher.spawnv(["open",
             "https://github.com/linuxmint/cinnamon-spices-applets/tree/master/power-profiles@rcalixte#dependencies"]);
@@ -257,7 +263,8 @@ PowerProfilesApplet.prototype = {
   },
 
   on_applet_clicked(event) {
-    this.menu.toggle();
+    if (this.menu)
+      this.menu.toggle();
   },
 
   _onIconStyleChanged() {
