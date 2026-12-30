@@ -1,0 +1,6 @@
+{
+    "uuid": "menu-custom@lucasgabmoreno",
+    "name": "Simple Menu",
+    "description": "The Cinnamon menu, as simple as possible: search programs and shut down. Most used programs come first.",
+    "max-instances": -1
+}
