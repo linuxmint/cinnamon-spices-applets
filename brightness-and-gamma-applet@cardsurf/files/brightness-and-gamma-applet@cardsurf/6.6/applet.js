@@ -1156,7 +1156,7 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                         this.screen_temp += 1000 * Math.sign(diff_temp);
                 }
 
-                if (menuItem) {
+                if (menuItem && menuItem.setOrnament) {
                     menuItem.setOrnament(
                         PopupMenu.OrnamentType.DOT,
                         this.brightness == preset["brightness"] && this.screen_temp ===  preset["temperature"]
@@ -1190,7 +1190,7 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                 this.gamma_blue = (this.smooth_duration == 0) ? this.target_gamma_blue : this.gamma_blue + Math.sign(this.target_gamma_blue - this.gamma_blue);
 
 
-                if (menuItem) {
+                if (menuItem && menuItem.setOrnament) {
                     menuItem.setOrnament(
                         PopupMenu.OrnamentType.DOT,
                         (this.brightness == preset["brightness"] &&
@@ -1246,10 +1246,12 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                         });
                         this.bagaShortcuts.push(nameShortcut);
                     }
-                    menuItem.setOrnament(
-                        PopupMenu.OrnamentType.DOT,
-                        this.brightness == preset["brightness"] && this.screen_temp == preset["temperature"]
-                    );
+                    if (menuItem && menuItem.setOrnament) {
+                        menuItem.setOrnament(
+                            PopupMenu.OrnamentType.DOT,
+                            this.brightness == preset["brightness"] && this.screen_temp == preset["temperature"]
+                        );
+                    }
                 }
             }
         } else {
@@ -1270,8 +1272,10 @@ var BrightnessAndGamma = class BrightnessAndGamma extends Applet.IconApplet {
                         this.gamma_red == preset["gamma_red"] &&
                         this.gamma_green == preset["gamma_green"] &&
                         this.gamma_blue == preset["gamma_blue"]) {
-                            menuItem.setOrnament(PopupMenu.OrnamentType.DOT, true);
+                            if (menuItem && menuItem.setOrnament)
+                                menuItem.setOrnament(PopupMenu.OrnamentType.DOT, true);
                     } else {
+                        if (menuItem && menuItem.setOrnament)
                             menuItem.setOrnament(PopupMenu.OrnamentType.DOT, false);
                     }
                 }

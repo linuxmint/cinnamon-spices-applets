@@ -1,3 +1,6 @@
+### v4.1.1~v20261230
+* Minor bug fix.
+
 ### v4.1.0~v20261229
 * Determines whether a theme exists or not.
 * Includes a Monitor Selector in the context menu (using Gamma method). Many thanks to [Rodrigo Schmidt](https://github.com/LoboSchmidt)!
