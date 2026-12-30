@@ -41,75 +41,75 @@ msgstr ""
 msgid "Day"
 msgstr ""
 
-#. applet.js:463 applet.js:837
+#. applet.js:463 applet.js:836
 msgid "Always"
 msgstr ""
 
 #. settings-schema.json->enabled->description
-#. applet.js:499
+#. applet.js:498
 msgid "Enabled"
 msgstr ""
 
-#. applet.js:506 applet.js:538
+#. applet.js:505 applet.js:537
 msgid "Temp:"
 msgstr ""
 
-#. applet.js:517 applet.js:549
+#. applet.js:516 applet.js:548
 msgid "Bright:"
 msgstr ""
 
-#. applet.js:525
+#. applet.js:524
 msgid "Brightness is not available on this device"
 msgstr ""
 
 #. settings-schema.json->enabledNight->description
-#. applet.js:531
+#. applet.js:530
 msgid "Night Enabled"
 msgstr ""
 
 #. settings-schema.json->iconLabel->description
-#. applet.js:579
+#. applet.js:578
 msgid "Show Label"
 msgstr ""
 
-#. applet.js:819 applet.js:833
+#. applet.js:818 applet.js:832
 msgid "Unavailable"
 msgstr ""
 
-#. applet.js:828
+#. applet.js:827
 msgid "On"
 msgstr ""
 
-#. applet.js:828
+#. applet.js:827
 msgid "Off"
 msgstr ""
 
-#. applet.js:843
+#. applet.js:842
 #, javascript-format
 msgid "Day Temperature: %dK"
 msgstr ""
 
-#. applet.js:845
+#. applet.js:844
 #, javascript-format
 msgid "Day Brightness: %d%%"
 msgstr ""
 
-#. applet.js:847
+#. applet.js:846
 #, javascript-format
 msgid "Night Temperature: %dK"
 msgstr ""
 
-#. applet.js:849
+#. applet.js:848
 #, javascript-format
 msgid "Night Brightness: %d%%"
 msgstr ""
 
-#. applet.js:852
+#. applet.js:851
 #, javascript-format
 msgid "Temperature: %dK"
 msgstr ""
 
-#. applet.js:854
+#. applet.js:853
 #, javascript-format
 msgid "Brightness: %d%%"
 msgstr ""

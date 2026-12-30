@@ -487,7 +487,6 @@ class EnhancedNightLight extends Applet.TextIconApplet {
     createPopup() {
         this.headerIcon = new QPopupHeader({
             label: this.metadata.name,
-            sub_label: this.metadata.version + "",
             iconPath: this.metadata.path + '/icon.png'
         });
         this.menu.addMenuItem(this.headerIcon);
