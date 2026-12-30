@@ -6545,6 +6545,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         searchRow.addActor(entry, { span: -1, expand: true });
 
         const resultsSection = new PopupMenu.PopupMenuSection();
+        const separator = new PopupMenu.PopupSeparatorMenuItem();
         const state = {
             container,
             entry,
@@ -6556,9 +6557,16 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         };
         container.__helpSearchState = state;
 
+        const syncSeparator = () => {
+            separator.actor.visible = normalItems.length > 0
+                || resultsSection.actor.visible;
+        };
+
         container.addMenuItem(searchRow, 0);
-        container.addMenuItem(resultsSection, 1);
+        container.addMenuItem(separator, 1);
+        container.addMenuItem(resultsSection, 2);
         resultsSection.actor.hide();
+        syncSeparator();
 
         const update = () => {
             if (entry.is_finalized() || container.__helpSearchState !== state)
@@ -6575,6 +6583,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
             if (!query) {
                 resultsSection.actor.hide();
+                syncSeparator();
                 this._syncColumnWidths(container);
                 return;
             }
@@ -6590,6 +6599,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 resultsSection.addMenuItem(empty);
             }
             resultsSection.actor.show();
+            syncSeparator();
             this._syncColumnWidths(container);
         };
 
