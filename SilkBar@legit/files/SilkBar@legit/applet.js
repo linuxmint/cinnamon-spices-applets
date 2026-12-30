@@ -24,6 +24,7 @@ class SilkBarApplet extends Applet.Applet {
         this.settings.bind("show-app-name", "showAppName", () => this._applyAppearance());
         this.settings.bind("show-dynamic-menus", "showDynamicMenus", () => this._applyAppearance());
 
+        this.settings.bind("space-left-icon", "spaceLeftIcon", () => this._applyAppearance());
         this.settings.bind("space-icon-bold", "spaceIconBold", () => this._applyAppearance());
         this.settings.bind("space-bold-row", "spaceBoldRow", () => this._applyAppearance());
         this.settings.bind("space-action-items", "spaceActionItems", () => this._applyAppearance());
@@ -64,7 +65,7 @@ class SilkBarApplet extends Applet.Applet {
         this._onFocusChanged();
     }
 
-    _createTopItem(labelText, isBold, isSysIcon) {
+    _createTopItem(labelText, isBold, isSysIcon, populate) {
         let btn = new St.BoxLayout({
             style_class: "mac-menubar-item",
             reactive: true,
@@ -102,7 +103,7 @@ class SilkBarApplet extends Applet.Applet {
             btn.add_child(label);
         }
 
-        let menu = new PopupMenu.PopupMenu(btn, 0.0, this.orientation, 0);
+        let menu = new PopupMenu.PopupMenu(btn, this._orientation);
 
         menu.actor.add_style_class_name("menu");
         menu.actor.add_style_class_name("mac-menubar-popup");
@@ -111,6 +112,11 @@ class SilkBarApplet extends Applet.Applet {
         menu.actor.hide();
 
         this.menuManager.addMenu(menu);
+
+        let openMenu = () => {
+            if (populate) populate();
+            menu.open();
+        };
 
         btn.connect("button-press-event", (actor, event) => {
             if (event.get_button() !== 1) {
@@ -123,7 +129,12 @@ class SilkBarApplet extends Applet.Applet {
                 }
             });
 
-            menu.toggle();
+            if (menu.isOpen) {
+                menu.close();
+            } else {
+                openMenu();
+            }
+
             return Clutter.EVENT_STOP;
         });
 
@@ -135,7 +146,7 @@ class SilkBarApplet extends Applet.Applet {
                     if (m.isOpen) m.close();
                 });
 
-                menu.open();
+                openMenu();
             }
         });
 
@@ -167,6 +178,7 @@ class SilkBarApplet extends Applet.Applet {
         let appVis = this.showAppName;
         let dynVis = this.showDynamicMenus;
 
+        let gapLeftIcon = this.spaceLeftIcon !== undefined ? this.spaceLeftIcon : 10;
         let gapIconBold = this.spaceIconBold !== undefined ? this.spaceIconBold : 8;
         let gapBoldRow = this.spaceBoldRow !== undefined ? this.spaceBoldRow : 10;
         let gapAction = this.spaceActionItems !== undefined ? this.spaceActionItems : 12;
@@ -179,13 +191,21 @@ class SilkBarApplet extends Applet.Applet {
             this._sysIconActor.set_icon_size(iconSz);
         }
 
+        // With the icon shown, the slider is the only space to its left, so drop
+        // the theme's applet padding and the box's own left padding.
+        this.actor.set_style(
+            "padding-top: 0px; padding-bottom: 0px;" +
+            (iconVis ? " padding-left: 0px;" : "")
+        );
+        this._box.set_style(iconVis ? "padding-left: 0px;" : null);
+
         if (this._sysItem) {
             this._sysItem.btn.visible = iconVis;
 
             let rightPad = (appVis || dynVis) ? gapIconBold : 4;
 
             this._sysItem.btn.set_style(
-                "padding-left: 4px; padding-right: " + rightPad + "px;"
+                "padding-left: " + gapLeftIcon + "px; padding-right: " + rightPad + "px;"
             );
         }
 
@@ -423,35 +443,46 @@ class SilkBarApplet extends Applet.Applet {
     }
 
     _openPrivateBrowserWindow() {
-        let wm = this._activeWmClass.toLowerCase();
-        let candidates = [];
-        let args = "--incognito";
+        // Prefer the browser's own launcher action. It always targets the
+        // active browser and also works for Flatpak installs.
+        let appInfo = this._activeApp ? this._activeApp.get_app_info() : null;
 
-        if (wm.includes("firefox")) {
-            candidates = ["firefox"];
-            args = "--private-window";
+        if (appInfo) {
+            let action = appInfo.list_actions().find(
+                name => /private|incognito/i.test(name)
+            );
 
-        } else if (wm.includes("brave")) {
-            candidates = ["brave-browser", "brave"];
-
-        } else if (wm.includes("chrom")) {
-            candidates = [
-                "google-chrome-stable",
-                "google-chrome",
-                "chromium",
-                "chromium-browser"
-            ];
-        }
-
-        for (let i = 0; i < candidates.length; i++) {
-            let executable = GLib.find_program_in_path(candidates[i]);
-
-            if (executable) {
-                Util.spawnCommandLine(
-                    GLib.shell_quote(executable) + " " + args
+            if (action) {
+                appInfo.launch_action(
+                    action,
+                    global.create_app_launch_context()
                 );
                 return;
             }
+        }
+
+        let wm = this._activeWmClass.toLowerCase();
+        let candidates = [];
+        let arg = "--incognito";
+
+        if (wm.includes("firefox")) {
+            candidates = ["firefox"];
+            arg = "--private-window";
+        } else if (wm.includes("brave")) {
+            candidates = ["brave-browser", "brave"];
+        } else if (wm.includes("chromium")) {
+            candidates = ["chromium", "chromium-browser"];
+        } else if (wm.includes("chrome")) {
+            candidates = ["google-chrome-stable", "google-chrome"];
+        }
+
+        let executable = candidates.find(
+            name => GLib.find_program_in_path(name)
+        );
+
+        if (executable) {
+            Util.spawn([executable, arg]);
+            return;
         }
 
         Main.notify(
@@ -460,31 +491,15 @@ class SilkBarApplet extends Applet.Applet {
         );
     }
 
-_getActionWindow() {
-    try {
-        let win = global.display.focus_window;
+    _tileActiveWindow(direction, tileMode) {
+        let win = this._activeWindow;
 
-        if (!win) return null;
-
-        if (win.get_window_type() !== Meta.WindowType.NORMAL) {
-            let parent = (
-                typeof win.get_transient_for === "function"
-            ) ? win.get_transient_for() : null;
-
-            if (!parent ||
-                parent.get_window_type() !== Meta.WindowType.NORMAL) {
-                return null;
-            }
-
-            win = parent;
+        // push_tile() moves one step at a time, so a window tiled on the
+        // opposite side needs a second push.
+        for (let i = 0; win && i < 2 && win.tile_mode !== tileMode; i++) {
+            global.display.push_tile(win, direction);
         }
-
-        return win;
-    } catch (err) {
-        logError(err, "SilkBar: Could not resolve active window");
-        return null;
     }
-}
 
     _addAction(menu, title, callback) {
         let item = new PopupMenu.PopupMenuItem(title);
@@ -497,11 +512,21 @@ _getActionWindow() {
         this._sysItem = this._createTopItem(null, false, true);
         this._populateSystemMenu();
 
-        this._appItem = this._createTopItem("Files", true, false);
-        this._fileItem = this._createTopItem("File", false, false);
-        this._editItem = this._createTopItem("Edit", false, false);
-        this._viewItem = this._createTopItem("View", false, false);
-        this._winItem = this._createTopItem("Window", false, false);
+        this._appItem = this._createTopItem(
+            "Files", true, false, () => this._populateAppMenu()
+        );
+        this._fileItem = this._createTopItem(
+            "File", false, false, () => this._populateFileMenu()
+        );
+        this._editItem = this._createTopItem(
+            "Edit", false, false, () => this._populateEditMenu()
+        );
+        this._viewItem = this._createTopItem(
+            "View", false, false, () => this._populateViewMenu()
+        );
+        this._winItem = this._createTopItem(
+            "Window", false, false, () => this._populateWindowMenu()
+        );
     }
 
     _populateSystemMenu() {
@@ -560,11 +585,10 @@ _getActionWindow() {
         );
     }
 
-    _rebuildDynamicMenus() {
-        let wm = this._activeWmClass.toLowerCase();
+    // Each menu is filled just before it opens, so switching windows only has
+    // to update the application label.
+    _populateAppMenu() {
         let appName = this._activeAppName;
-
-        // Application menu.
         let appM = this._appItem.menu;
         appM.removeAll();
 
@@ -609,8 +633,10 @@ _getActionWindow() {
                 this._activeWindow.delete(global.get_current_time());
             }
         });
+    }
 
-        // File menu.
+    _populateFileMenu() {
+        let wm = this._activeWmClass.toLowerCase();
         let fileM = this._fileItem.menu;
         fileM.removeAll();
 
@@ -692,8 +718,10 @@ _getActionWindow() {
                 }
             });
         }
+    }
 
-        // Edit / Quick Tools menu.
+    // Edit / Quick Tools menu.
+    _populateEditMenu() {
         let editM = this._editItem.menu;
         editM.removeAll();
 
@@ -722,9 +750,11 @@ _getActionWindow() {
             "Take Screenshot",
             () => Util.spawnCommandLine("gnome-screenshot -i")
         );
+    }
 
-        // View menu.
-        // Nemo tracks hidden-file visibility per window.
+    // Nemo tracks hidden-file visibility per window.
+    _populateViewMenu() {
+        let wm = this._activeWmClass.toLowerCase();
         let viewM = this._viewItem.menu;
         viewM.removeAll();
 
@@ -753,8 +783,10 @@ _getActionWindow() {
                 global.get_current_time()
             );
         });
+    }
 
-        // Window management menu.
+    // Window management menu.
+    _populateWindowMenu() {
         let winM = this._winItem.menu;
         winM.removeAll();
 
@@ -774,17 +806,13 @@ _getActionWindow() {
             }
         });
 
-        this._addAction(winM, "Tile Left", () => {
-            if (this._activeWindow) {
-                this._activeWindow.tile(Meta.TileMode.LEFT, false);
-            }
-        });
+        this._addAction(winM, "Tile Left", () => this._tileActiveWindow(
+            Meta.MotionDirection.LEFT, Meta.TileMode.LEFT
+        ));
 
-        this._addAction(winM, "Tile Right", () => {
-            if (this._activeWindow) {
-                this._activeWindow.tile(Meta.TileMode.RIGHT, false);
-            }
-        });
+        this._addAction(winM, "Tile Right", () => this._tileActiveWindow(
+            Meta.MotionDirection.RIGHT, Meta.TileMode.RIGHT
+        ));
 
         this._addAction(winM, "Always on Top", () => {
             if (!this._activeWindow) return;
@@ -814,7 +842,9 @@ _getActionWindow() {
     _onFocusChanged() {
         let win = global.display.focus_window;
 
-        if (!win) {
+        // The desktop counts as "no window", so a closed app never lingers here.
+        if (!win || win.get_window_type() === Meta.WindowType.DESKTOP) {
+            win = null;
             this._activeWindow = null;
             this._activeApp = null;
             this._activeAppName = "Files";
@@ -882,8 +912,10 @@ _getActionWindow() {
         if (this._appItem && this._appItem.label) {
             this._appItem.label.set_text(this._activeAppName);
         }
+    }
 
-        this._rebuildDynamicMenus();
+    on_orientation_changed(orientation) {
+        this._menus.forEach(m => m.setOrientation(orientation));
     }
 
     on_applet_removed_from_panel() {

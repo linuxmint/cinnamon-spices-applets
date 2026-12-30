@@ -28,6 +28,15 @@
         "type": "header",
         "description": "Horizontal Spacing"
     },
+    "space-left-icon": {
+        "type": "scale",
+        "default": 10,
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "dependency": "show-sys-icon",
+        "description": "Spacing: Left of Icon (px)"
+    },
     "space-icon-bold": {
         "type": "scale",
         "default": 8,

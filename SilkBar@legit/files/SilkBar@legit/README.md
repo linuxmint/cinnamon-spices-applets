@@ -9,11 +9,35 @@ A native macOS-style top-left Menu Bar applet for Linux Mint (Cinnamon), featuri
 * **Context-Aware Menus (`File`, `Edit`, `View`, `Window`):** Dynamically adapts menu items to the active app (File Manager, Browser, Terminal, or general apps) alongside native window tiling (`Tile Left`, `Tile Right`, `Always on Top`, `Scale`, `Expo`) and hover-scrubbing between open menus.
 * **Granular Appearance & Spacing Controls:** Toggle individual sections on/off with collapsible sliders for icon size, font sizes, and horizontal element spacing.
 
-## Manual Installation
-1. Copy the `SilkBar@legit` folder to `~/.local/share/cinnamon/applets/`.
-2. Reload Cinnamon (`Ctrl + Alt + Esc`).
-3. Right-click your top panel > **Applets**, add **SilkBar**, and drag it to the far-left zone in **Panel Edit Mode**.
+## Installation
 
-## Reccommended Usage (optional)
+### Automatic installation (recommended)
+
+Open a terminal and run:
+
+```bash
+git clone https://github.com/legitimate-g/SilkBar.git
+cd SilkBar
+bash install.sh
+```
+
+The installer places the applet in:
+
+`~/.local/share/cinnamon/applets/SilkBar@legit/`
+
+Then open **System Settings > Applets**, find **SilkBar**, and add it to a panel. For the intended layout, place it in the far-left panel zone.
+
+### Manual installation
+
+From the cloned or extracted repository directory, run:
+
+```bash
+mkdir -p ~/.local/share/cinnamon/applets/SilkBar@legit
+cp -a applet.js metadata.json settings-schema.json stylesheet.css icon.png icon.svg \
+  ~/.local/share/cinnamon/applets/SilkBar@legit/
+```
+
+Then open **System Settings > Applets**, find **SilkBar**, and add it to a panel. If it does not appear, log out and back in.
+## Recommended Usage (optional)
 1. Set top panel height to ~25
 2. Place applet in top left & configure code as you wish!
