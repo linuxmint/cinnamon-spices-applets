@@ -93,6 +93,22 @@ function displayLabel(label) {
     return label.replace(/__/g, '\u0000').replace(/_/g, '').replace(/\u0000/g, '_');
 }
 
+// The checked state of a stateful action, or null when its state is not a
+// check state.  appmenu-gtk3-module exports a widget menu bar as one action per
+// item and leaves toggle-state out of the menu model: a boolean action is a
+// check item, and in a radio group the chosen item has a non-empty string
+// state while the others have an empty one.
+function actionCheckState(value) {
+    if (!value || typeof value.get_type_string !== 'function')
+        return null;
+    const type = value.get_type_string();
+    if (type === 'b')
+        return value.get_boolean();
+    if (type === 's')
+        return value.get_string()[0] !== '';
+    return null;
+}
+
 const MENUS_IFACE = 'org.gtk.Menus';
 const ACTIONS_IFACE = 'org.gtk.Actions';
 
@@ -121,6 +137,7 @@ var GtkMenuClient = class GtkMenuClient {
         this._entries = new Map();  // generated item id -> action name
         this._items = new Map();    // generated item id -> item of the current tree
         this._actionInfo = new Map();  // "path name" -> parameter signature
+        this._actionStates = new Map(); // "path name" -> checked state from action
         this._actionNames = new Set();  // "path name" of every action a group holds
         this._actionGroups = new Set();   // paths whose actions were read
         this._actionsRequested = new Set();  // paths asked about, once
@@ -383,9 +400,15 @@ var GtkMenuClient = class GtkMenuClient {
                     if (actions && Object.keys(actions).length > 0) {
                         this._actionGroups.add(path);
                         for (const name in actions) {
-                            const [, signature] = actions[name];
-                            this._actionNames.add(`${path} ${name}`);
-                            this._actionInfo.set(`${path} ${name}`, signature || '');
+                            const [, signature, state] = actions[name];
+                            const key = `${path} ${name}`;
+                            this._actionNames.add(key);
+                            this._actionInfo.set(key, signature || '');
+                            const checked = path === this._menuPath
+                                && Array.isArray(state) && state.length === 1
+                                ? actionCheckState(state[0]) : null;
+                            if (checked !== null)
+                                this._actionStates.set(key, checked);
                         }
                     }
 
@@ -418,6 +441,7 @@ var GtkMenuClient = class GtkMenuClient {
         this._entries.clear();
         this._items.clear();
         this._actionInfo.clear();
+        this._actionStates.clear();
         this._actionNames.clear();
         this._actionGroups.clear();
     }
@@ -438,6 +462,30 @@ var GtkMenuClient = class GtkMenuClient {
             Gio.DBusSignalFlags.NONE, () => {
                 this._models.clear();
                 this._rebuild();
+            }));
+
+        this._signalIds.push(conn.signal_subscribe(
+            this._busName, ACTIONS_IFACE, 'Changed', this._menuPath, null,
+            Gio.DBusSignalFlags.NONE,
+            (c, sender, path, iface, signal, params) => {
+                if (this._destroyed)
+                    return;
+                const changes = params.get_child_value(2);
+                let updated = false;
+                for (let i = 0; i < changes.n_children(); i++) {
+                    const pair = changes.get_child_value(i);
+                    const name = pair.get_child_value(0).deep_unpack();
+                    const checked = actionCheckState(
+                        pair.get_child_value(1).get_variant());
+                    const key = `${this._menuPath} ${name}`;
+                    if (checked !== null
+                            && this._actionStates.get(key) !== checked) {
+                        this._actionStates.set(key, checked);
+                        updated = true;
+                    }
+                }
+                if (updated)
+                    this._rebuild();
             }));
 
         // The application may exit, or be replaced, while its menu is shown.
@@ -476,6 +524,7 @@ var GtkMenuClient = class GtkMenuClient {
         // would no longer match and every row would look like a heading.
         this._actionsLoaded = false;
         this._actionInfo.clear();
+        this._actionStates.clear();
         this._actionsRequested.clear();
         this._actionNames.clear();
         this._actionGroups.clear();
@@ -641,9 +690,21 @@ var GtkMenuClient = class GtkMenuClient {
 
             const toggle = attributes['toggle-state'];
             const toggleType = attributes['toggle-type'];
+            let type = toggleType === 'radio'
+                ? 'radio'
+                : ((toggle === 0 || toggle === 1) ? 'checkmark' : 'none');
+            let state = toggle === 1;
+            if (type === 'none' && attributes.action
+                    && attributes.action.indexOf('unity.') === 0) {
+                const stateKey = `${this._menuPath} ${attributes.action.slice(6)}`;
+                if (this._actionStates.has(stateKey)) {
+                    type = 'checkmark';
+                    state = this._actionStates.get(stateKey);
+                }
+            }
             const item = {
                 type: 'item',
-                id: this._register(attributes, raw),
+                id: this._register(attributes, raw, type, state),
                 action: attributes.action || '',
                 label: displayLabel(attributes.label),
                 visible: true,
@@ -653,10 +714,8 @@ var GtkMenuClient = class GtkMenuClient {
                 children: [],
                 accel: attributes.accel || '',
                 iconName: this._iconName(raw),
-                toggleType: toggleType === 'radio'
-                    ? 'radio'
-                    : ((toggle === 0 || toggle === 1) ? 'checkmark' : 'none'),
-                toggleState: toggle === 1,
+                toggleType: type,
+                toggleState: state,
             };
             children.push(item);
             if (item.id)
@@ -728,18 +787,17 @@ var GtkMenuClient = class GtkMenuClient {
      * Remember what activating an item means: its action, the target to pass as
      * the parameter, and its check state for toggles that carry no target.
      */
-    _register(attributes, rawGroup) {
+    _register(attributes, rawGroup, toggleType, toggleState) {
         if (!attributes.action)
             return 0;
 
         const id = this._nextId++;
-        const toggle = attributes['toggle-state'];
 
         this._entries.set(id, {
             action: attributes.action,
             target: this._rawAttribute(rawGroup, 'target'),
-            toggle: toggle === 0 || toggle === 1,
-            state: toggle === 1,
+            toggle: toggleType === 'checkmark' || toggleType === 'radio',
+            state: !!toggleState,
         });
         return id;
     }
