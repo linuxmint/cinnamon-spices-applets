@@ -77,7 +77,7 @@ def reduce():
 		t_list = []
 		for f in files:
 			# args= binds f now; the former lambda read f late, so threads could process the wrong file
-			t = threading.Thread(target = PdfCommand, args = (['gs', '-dBATCH', '-dNOPAUSE', '-q', '-sDEVICE=pdfwrite', '-sOutputFile=' + f + '_t', f], f))
+			t = threading.Thread(target = PdfCommand, args = (['gs', '-dBATCH', '-dNOPAUSE', '-q', '-sDEVICE=pdfwrite', '-sOutputFile=' + f.replace('%', '%%') + '_t', f], f))
 			t.start()
 			t_list.append(t)
 		
