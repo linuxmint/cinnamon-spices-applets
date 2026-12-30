@@ -21,7 +21,6 @@ function _(str) {
 }
 
 const APPLET_PATH = global.userdatadir + "/applets/" + UUID;
-const ICON = APPLET_PATH + "/icon.png";
 const REFDOCS = APPLET_PATH + "/refdocs";
 
 
@@ -144,7 +143,8 @@ DescriptionMenuItem.prototype =
 
 function Cheaty(metadata, orientation, panelHeight, instanceId) {
 	this.instance_id = instanceId;
-	this.settings = new Settings.AppletSettings(this, UUID, instanceId);
+	this.installDir = Gio.File.new_for_path(metadata.path);
+	this.settings = new Settings.AppletSettings(this, metadata.uuid, instanceId);
 	this._init(orientation, panelHeight, instanceId);
 }
 
@@ -153,7 +153,7 @@ Cheaty.prototype = {
 
 	_init: function(orientation, panelHeight, instanceId) {
 		Applet.IconApplet.prototype._init.call(this, orientation, panelHeight, instanceId);
-		this.set_applet_icon_path(ICON);
+		this.set_applet_icon_path(this.installDir.get_child("icon.png").get_path());
 		this.set_applet_tooltip(_("Cheaty: Easy access cheatsheets"));
 
 		this.menuManager = new PopupMenu.PopupMenuManager(this);
@@ -197,8 +197,6 @@ Cheaty.prototype = {
 
 		let enumerator = currentDir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
 		let file;
-
-		this._sheets = [];
 
 		let current_sheets = [];
 		let tmp_sheets = this.settings.getValue("cheatsheets")
@@ -244,24 +242,9 @@ Cheaty.prototype = {
 
 						let iconPath = resolveHome(this.cheatsheetFolder) + '/' + sheetName + '/icon.svg';
 
-						this._sheets[sheetName] = new SheetMenuItem(contents, iconPath);
-						this._sheets[sheetName]._sections = [];
-
-						for (var section in contents.sections) {
-							this._sheets[sheetName]._sections[section] = new PopupMenu.PopupSubMenuMenuItem('\t' + section);
-							this._sheets[sheetName]._sections[section]._items = [];
-							for (var item in contents.sections[section]) {
-								this._sheets[sheetName]._sections[section]._items[item] = new PopupMenu.PopupSubMenuMenuItem('\t\t' + item);
-
-								let code = new DescriptionMenuItem(contents.sections[section][item]);
-								code.connect("activate", Lang.bind(this, this.copyToClipboard));
-
-								this._sheets[sheetName]._sections[section]._items[item].menu.addMenuItem(code);
-								this._sheets[sheetName]._sections[section].menu.addMenuItem(this._sheets[sheetName]._sections[section]._items[item]);
-							}
-							this._sheets[sheetName].menu.addMenuItem(this._sheets[sheetName]._sections[section]);
-						}
-						this.menu.addMenuItem(this._sheets[sheetName]);
+						let root = new SheetMenuItem(contents, iconPath);
+						this._populateFolder(root, contents.sections, 1);
+						this.menu.addMenuItem(root);
 					}
 				} catch (e) {
 					global.log('Exception: ' + e)
@@ -270,6 +253,20 @@ Cheaty.prototype = {
 		}
 		if (updateSettings) {
 			this.settings.setValue("cheatsheets", tmp_sheets);
+		}
+	},
+
+	_populateFolder: function(folder, children, depth) {
+		for (let [name, value] of Object.entries(children)) {
+			let row = new PopupMenu.PopupSubMenuMenuItem("\t".repeat(depth) + name);
+			if (typeof value.code === "string") {
+				let code = new DescriptionMenuItem(value);
+				code.connect("activate", Lang.bind(this, this.copyToClipboard));
+				row.menu.addMenuItem(code);
+			} else {
+				this._populateFolder(row, value, depth + 1);
+			}
+			folder.menu.addMenuItem(row);
 		}
 	},
 
@@ -286,6 +283,7 @@ Cheaty.prototype = {
 	},
 
 	onCheatsheetFolderUpdate: function() {
+		this.refresh(true);
 	},
 
 	onCheatsheetsUpdate: function(newValue) {
