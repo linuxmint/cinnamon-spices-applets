@@ -45,14 +45,24 @@ function saveAddition(sheet, path, name, value, cancellable, done) {
 				file.replace_contents_finish(result);
 			} catch (error) {
 				if (!cancellable.is_cancelled()) {
-					done(error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.WRONG_ETAG)
-						? _("The sheet changed on disk. Reopen it and try again.")
-						: _("Could not save the sheet: %s").format(error.message));
+					let conflict = error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.WRONG_ETAG);
+					done(conflict ? _("The sheet changed on disk. Reopen it and try again.")
+						: _("Could not save the sheet: %s").format(error.message), conflict);
 				}
 				return;
 			}
 			if (!cancellable.is_cancelled()) done(null);
 		});
+}
+
+class FolderMenuItem extends PopupMenu.PopupSubMenuMenuItem {
+	_onButtonReleaseEvent(actor, event) {
+		if (event.get_button() === Clutter.BUTTON_SECONDARY) {
+			if (this.showActions) this.showActions();
+			return Clutter.EVENT_STOP;
+		}
+		return super._onButtonReleaseEvent(actor, event);
+	}
 }
 
 function SheetMenuItem()
@@ -62,7 +72,7 @@ function SheetMenuItem()
 
 SheetMenuItem.prototype = 
 {
-	__proto__: PopupMenu.PopupSubMenuMenuItem.prototype,
+	__proto__: FolderMenuItem.prototype,
 
 	_init: function(sheet, icon, params)
 	{
@@ -222,13 +232,16 @@ Cheaty.prototype = {
 	},
 
 	refresh: function(updateSettings=false) {
+		this._clearActions();
+		if (this._checks) this._checks.cancel();
+		this._checks = new Gio.Cancellable();
 		this.menu.removeAll();
 
 		let currentDir = Gio.file_new_for_path(resolveHome(this.cheatsheetFolder));
 
-		let custom = !currentDir.equal(this.installDir) && !currentDir.has_prefix(this.installDir)
-			&& !currentDir.equal(Gio.File.new_for_path(APPLET_PATH))
-			&& !currentDir.has_prefix(Gio.File.new_for_path(APPLET_PATH));
+		// The development copy also points at the regular installation by default.
+		let installs = [this.installDir, Gio.File.new_for_path(APPLET_PATH)];
+		let custom = !installs.some(dir => currentDir.equal(dir) || currentDir.has_prefix(dir));
 
 		let enumerator = currentDir.enumerate_children("standard::*", Gio.FileQueryInfoFlags.NONE, null);
 		let file;
@@ -280,6 +293,7 @@ Cheaty.prototype = {
 						let root = new SheetMenuItem(contents, iconPath);
 						let editable = custom && !file.get_is_symlink() && etag
 							? { file: sheet, contents, etag } : null;
+						if (editable) this._checkWritable(editable, currentDir);
 						this._populateFolder(root, contents.sections, editable, []);
 						this.menu.addMenuItem(root);
 					}
@@ -293,18 +307,160 @@ Cheaty.prototype = {
 		}
 	},
 
+	_checkWritable: function(sheet, directory) {
+		// Follow neither a linked sheet file nor a linked collection into bundled data.
+		let check = (file, next) => {
+			file.query_info_async("standard::is-symlink,access::can-write",
+				Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS, GLib.PRIORITY_DEFAULT, this._checks,
+				(source, result) => {
+					let info;
+					try {
+						info = source.query_info_finish(result);
+					} catch (error) {
+						return;
+					}
+					if (!info.get_is_symlink()) next(info);
+				});
+		};
+		check(directory, () => check(sheet.file, info => {
+			sheet.writable = info.get_attribute_boolean("access::can-write");
+		}));
+	},
+
 	_populateFolder: function(folder, children, sheet, path) {
+		if (sheet) {
+			folder.showActions = () => {
+				if (sheet.writable) this._showActions(folder, sheet, path);
+			};
+		}
 		for (let [name, value] of Object.entries(children)) {
-			let row = new PopupMenu.PopupSubMenuMenuItem("\t".repeat(path.length + 1) + name);
+			let label = "\t".repeat(path.length + 1) + name;
+			let row;
+
 			if (typeof value.code === "string") {
+				row = new PopupMenu.PopupSubMenuMenuItem(label);
 				let code = new DescriptionMenuItem(value);
 				code.connect("activate", Lang.bind(this, this.copyToClipboard));
 				row.menu.addMenuItem(code);
 			} else {
+				row = new FolderMenuItem(label);
 				this._populateFolder(row, value, sheet, path.concat(name));
 			}
 			folder.menu.addMenuItem(row);
 		}
+	},
+
+	_clearActions: function() {
+		if (!this._actions) return;
+		this._actions.close(false);
+		this.menu.removeChildMenu(this._actions);
+		this._actions.destroy();
+		this._actions = null;
+	},
+
+	_showActions: function(folder, sheet, path) {
+		this._clearActions();
+		let actions = new PopupMenu.PopupMenu(folder.actor, St.Side.LEFT);
+		this._actions = actions;
+		Main.uiGroup.add_actor(actions.actor);
+		actions.actor.hide();
+		this.menu.addChildMenu(actions);
+		let addChoice = (label, isEntry) => {
+			let choice = new PopupMenu.PopupMenuItem(label);
+			// Normal action activation closes the popup. Keep it open for the form.
+			choice.activate = () => {
+				for (let item of actions.box.get_children()) item.hide();
+				this._showEditor(actions, sheet, path, isEntry);
+			};
+			actions.addMenuItem(choice);
+		};
+		addChoice(_("New folder"), false);
+		addChoice(_("New entry"), true);
+		actions.open(false);
+	},
+
+	_showEditor: function(actions, sheet, path, isEntry) {
+		let row = new PopupMenu.PopupBaseMenuItem({ reactive: false });
+		let form = new St.BoxLayout({ vertical: true });
+		row.addActor(form);
+		actions.addMenuItem(row);
+		let cancellable = new Gio.Cancellable();
+		row.actor.connect("destroy", () => cancellable.cancel());
+
+		let addField = label => {
+			form.add_child(new St.Label({ text: label, style_class: "cheaty-label" }));
+			let field = new St.Entry({ can_focus: true, style_class: "run-dialog-entry cheaty-field" });
+			form.add_child(field);
+			return field;
+		};
+		let title = addField(isEntry ? _("Title") : _("Folder name"));
+		let description = isEntry ? addField(_("Description")) : null;
+		let code = isEntry ? addField(_("Code")) : null;
+		let error = new St.Label({ style_class: "cheaty-error", visible: false });
+		error.clutter_text.line_wrap = true;
+		form.add_child(error);
+
+		let saving = false;
+		let create = () => {
+			if (saving) return;
+			let name = title.get_text().trim();
+			let details = isEntry ? description.get_text().trim() : "";
+			if (!name || (isEntry && (!details || !code.get_text().trim()))) {
+				error.text = _("Fill in all fields.");
+				error.show();
+				return;
+			}
+			let value = isEntry ? { description: details, code: code.get_text() } : {};
+			saving = true;
+			saveAddition(sheet, path, name, value, cancellable, (message, conflict) => {
+				saving = false;
+				if (message && !conflict && actions.isOpen) {
+					error.text = message;
+					error.show();
+					return;
+				}
+				if (message) Main.notify("Cheaty", message);
+				actions.close(false);
+				if (!message || conflict) this.refresh();
+			});
+		};
+		let buttons = new St.BoxLayout({ style_class: "cheaty-buttons" });
+		let cancel = new St.Button({ label: _("Cancel"), style_class: "button", can_focus: true, x_expand: true });
+		let submit = new St.Button({ label: _("Create"), style_class: "button", can_focus: true, x_expand: true });
+		cancel.connect("clicked", () => {
+			if (!saving) actions.close(false);
+		});
+		submit.connect("clicked", create);
+		buttons.add_child(cancel);
+		buttons.add_child(submit);
+		form.add_child(buttons);
+
+		if (isEntry) {
+			title.clutter_text.connect("activate", () => description.clutter_text.grab_key_focus());
+			description.clutter_text.connect("activate", () => code.clutter_text.grab_key_focus());
+		}
+		(code || title).clutter_text.connect("activate", create);
+		// Wait for the popup to lay out the form after the menu choice is hidden.
+		let focusId = title.connect("notify::allocation", () => {
+			title.disconnect(focusId);
+			if (!actions.isOpen || !title.mapped) return;
+			if (isEntry) {
+				global.stage.set_key_focus(title);
+				return;
+			}
+
+			// Let the smaller folder popup finish repositioning under the pointer.
+			let pending = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+				pending = 0;
+				let focus = global.stage.get_key_focus();
+				if (actions.isOpen && title.mapped && (!focus || !buttons.contains(focus)))
+					global.stage.set_key_focus(title);
+				return GLib.SOURCE_REMOVE;
+			});
+			title.connect("destroy", () => {
+				if (pending) GLib.source_remove(pending);
+			});
+		});
 	},
 
 	_setKeybinding: function () {
@@ -312,6 +468,8 @@ Cheaty.prototype = {
 	},
 
 	on_applet_removed_from_panel: function () {
+		this._clearActions();
+		if (this._checks) this._checks.cancel();
 		Main.keybindingManager.removeHotKey("cheaty-show-" + this.instance_id);
 	},
 

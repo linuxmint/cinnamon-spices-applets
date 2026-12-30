@@ -85,3 +85,48 @@ msgstr ""
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr ""
+
+#: applet.js:36
+msgid "This folder already contains that name."
+msgstr ""
+
+#: applet.js:50
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr ""
+
+#: applet.js:51
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr ""
+
+#: applet.js:369
+msgid "New folder"
+msgstr ""
+
+#: applet.js:370
+msgid "New entry"
+msgstr ""
+
+#: applet.js:391
+msgid "Folder name"
+msgstr ""
+
+#: applet.js:392
+msgid "Code"
+msgstr ""
+
+#: applet.js:402
+msgid "Fill in all fields."
+msgstr ""
+
+#: applet.js:419
+msgid "Cancel"
+msgstr ""
+
+#: applet.js:422
+msgid "Create"
+msgstr ""
+
+#: applet.js:398
+msgid "Title"
+msgstr ""
