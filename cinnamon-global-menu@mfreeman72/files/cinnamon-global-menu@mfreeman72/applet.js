@@ -1368,6 +1368,7 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
         this._rowRecords = null;  // the rows of the menu, by item id
         this._rowRoot = null;     // the item whose rows they are
         this._structureSignature = ''; // shape of the rows that were built
+        this._rowShape = '';      // shape of the rows, without submenu contents
         this._rowsLimit = 0;      // height the rows may take, in device pixels
         this._scrollSyncId = 0;
 
@@ -1513,6 +1514,7 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
         this._rowRecords = null;
         this._rowRoot = null;
         this._structureSignature = '';
+        this._rowShape = '';
         // The rows live in a section inside the scroll view, not directly in
         // the menu box, so PopupMenu.destroy() cannot reach them.  Destroy the
         // section first to disconnect its signals and those of its submenus;
@@ -4864,14 +4866,17 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         const sameStructure = menu._rowRecords
             && menu._structureSignature === this._structureSignature(item);
+        const sameRows = menu._rowRecords
+            && menu._rowShape === this._structureSignature(item, undefined, true);
 
         if (menu.isOpen) {
-            // An open menu whose rows still have the same shape is updated in
-            // place: shortcuts and greyed rows appear at once, and the rows do
-            // not get torn out from under the pointer.  Only a change of the
+            // An open menu whose top-level rows still have the same shape is
+            // updated in place: shortcuts, greyed rows and the entries a
+            // submenu fills in after it opens appear at once, and neither the
+            // menu nor its open submenu closes.  Only a change of the top-level
             // rows themselves waits for the application to stop changing and
             // builds the menu again.
-            if (!menu._refillId && menu._prepareOpen === null && sameStructure
+            if (!menu._refillId && menu._prepareOpen === null && sameRows
                     && this._patchOpenMenu(menu)) {
                 menu._warmSignature = signature;
                 return;
@@ -6210,6 +6215,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         menu._rowRecords = records;
         menu._rowRoot = item;
         menu._structureSignature = this._structureSignature(item);
+        menu._rowShape = this._structureSignature(item, undefined, true);
     }
 
     /**
@@ -6219,9 +6225,11 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * (enabled, shortcut and toggle state).
      *
      * When this is unchanged, a menu that is already open can be updated in
-     * place instead of being built again.
+     * place instead of being built again.  With @shallowSubmenus the contents
+     * of submenus are left out, so a submenu that is filled in after it opens
+     * does not make the top-level menu look rebuilt.
      */
-    _structureSignature(item, nested) {
+    _structureSignature(item, nested, shallowSubmenus = false) {
         if (!item)
             return '';
 
@@ -6259,7 +6267,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             }
 
             if (child.childrenDisplay === 'section') {
-                parts.push('S[' + this._structureSignature(child, nested) + ']');
+                parts.push('S[' + this._structureSignature(child, nested,
+                    shallowSubmenus) + ']');
                 continue;
             }
 
@@ -6267,9 +6276,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 || this._entryIconName(child);
             if ((child.children || []).length > 0
                     || child.childrenDisplay === 'submenu') {
+                const inner = shallowSubmenus ? ''
+                    : this._structureSignature(child, true);
                 parts.push('M' + [cleanLabel(child.label), child.toggleType || '',
-                    child.symbolic ? 1 : 0, icon,
-                    this._structureSignature(child, true)].join('\u0001'));
+                    child.symbolic ? 1 : 0, icon, inner].join('\u0001'));
                 continue;
             }
 
@@ -6393,13 +6403,105 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             }
         }
 
-        for (const record of menu._rowRecords.list)
+        const records = menu._rowRecords;
+        for (const record of records.list.slice()) {
+            if (record.kind !== 'submenu' || !record.item || !record.widget)
+                continue;
+            if (record.structure === this._structureSignature(record.item, true))
+                continue;
+            this._refillSubmenu(records, record, live);
+        }
+
+        for (const record of records.list)
             this._updateRowRecord(record, live);
-        if (menu._barItem)
+        if (menu._barItem) {
             menu._rowRoot = menu._barItem;
+            menu._structureSignature = this._structureSignature(menu._barItem);
+            menu._rowShape = this._structureSignature(menu._barItem, undefined, true);
+        }
         if (live)
             this._scheduleMemorySave();
         return true;
+    }
+
+    /**
+     * _refillSubmenu:
+     * Build the rows of a submenu again from its current item tree.
+     *
+     * A submenu may be filled only after it is opened, when the application is
+     * asked for it.  Its rows are replaced in place and the submenu stays open;
+     * the top-level menu is not built again, so it does not close and keeps the
+     * pointer and focus.
+     */
+    _refillSubmenu(records, record, live) {
+        const row = record.widget;
+        if (!row || !row.menu || !row.menu.actor || row.menu.actor.is_finalized())
+            return;
+
+        this._removeRowRecords(records, record.childRecords);
+        const start = records.list.length;
+        this._populate(record.item, row.menu, true, undefined, record.memory,
+            record.rowPath, live, records);
+        record.childRecords = records.list.slice(start);
+        record.structure = this._structureSignature(record.item, true);
+
+        const top = row.menu._getTopMenu ? row.menu._getTopMenu() : null;
+        if (top && top.scheduleScrollbarSync)
+            top.scheduleScrollbarSync();
+    }
+
+    /**
+     * _removeRowRecords:
+     * Drop @list and everything under it from the row lookup of @records.
+     */
+    _removeRowRecords(records, list) {
+        if (!records || !list || list.length === 0)
+            return;
+
+        const removed = new Set(list);
+        for (let i = records.list.length - 1; i >= 0; i--) {
+            if (removed.has(records.list[i]))
+                records.list.splice(i, 1);
+        }
+        for (const record of list) {
+            const id = record.item && record.item.id;
+            if (id === undefined || id === null)
+                continue;
+            const byId = records.byId.get(id);
+            if (!byId)
+                continue;
+            const kept = byId.filter(other => !removed.has(other));
+            if (kept.length > 0)
+                records.byId.set(id, kept);
+            else
+                records.byId.delete(id);
+        }
+    }
+
+    /**
+     * _keepFocusForRebuild:
+     * Move the key focus out of @container before its rows are removed.
+     *
+     * The menu manager closes a menu when the key focus leaves it.  Destroying
+     * the focused row would clear the focus and close the whole menu, so it is
+     * moved to the menu itself, which stays.
+     */
+    _keepFocusForRebuild(container) {
+        if (!container || !container.actor || container.actor.is_finalized())
+            return;
+        const focus = global.stage.key_focus;
+        if (!focus || !container.actor.contains(focus))
+            return;
+
+        let actor = container.actor.get_parent();
+        while (actor) {
+            if (actor._delegate instanceof PopupMenu.PopupMenu
+                    && !actor.is_finalized()) {
+                actor.grab_key_focus();
+                return;
+            }
+            actor = actor.get_parent();
+        }
     }
 
     /**
@@ -6456,6 +6558,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * now, and what they show is kept for the next time.
      */
     _populate(item, container, nested, iconColumn, memory, rowPath, live, records) {
+        this._keepFocusForRebuild(container);
         container.removeAll();
 
         if (iconColumn === undefined)
@@ -6587,8 +6690,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                     record.label = cleanLabel(item.label);
                 }
                 this._addSubMenuIcon(submenuItem, item, iconColumn);
+                const childStart = records ? records.list.length : 0;
                 this._populate(item, submenuItem.menu, true, undefined, memory, rowPath,
                     live, records);
+                if (record) {
+                    record.childRecords = records ? records.list.slice(childStart) : [];
+                    record.structure = this._structureSignature(item, true);
+                }
                 submenuItem.menu._signals.connect(submenuItem.menu,
                     'open-state-changed', (menu, open) => {
                     if (open)
