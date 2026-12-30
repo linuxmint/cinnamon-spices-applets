@@ -1,29 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <linearGradient id="deskBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#323842"/>
-      <stop offset="100%" stop-color="#1c2026"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3350"/>
+      <stop offset="1" stop-color="#12141f"/>
     </linearGradient>
+    <linearGradient id="silkA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7be0c3"/>
+      <stop offset="0.5" stop-color="#4fa8f0"/>
+      <stop offset="1" stop-color="#8a6cf5"/>
+    </linearGradient>
+    <linearGradient id="silkB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3f7fe8"/>
+      <stop offset="0.55" stop-color="#8a5cf0"/>
+      <stop offset="1" stop-color="#f07ac0"/>
+    </linearGradient>
+    <linearGradient id="silkC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6a4fe0"/>
+      <stop offset="1" stop-color="#d65aa8"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect x="8" y="8" width="112" height="112" rx="27"/>
+    </clipPath>
   </defs>
 
-  <!-- Desktop Background Frame -->
-  <rect x="4" y="4" width="56" height="56" rx="12" fill="url(#deskBg)" stroke="#484f5c" stroke-width="2"/>
+  <!-- Everything is clipped to the frame, so nothing can spill past its corners -->
+  <g clip-path="url(#frame)">
+    <rect x="8" y="8" width="112" height="112" fill="url(#bg)"/>
 
-  <!-- Top Smoked-Glass Menu Bar -->
-  <path d="M 5 16 Q 5 5 16 5 L 59 5 L 59 22 L 5 22 Z" fill="#141414" fill-opacity="0.82"/>
-  <line x1="5" y1="22" x2="59" y2="22" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+    <!-- Flowing silk -->
+    <path d="M8 98 C30 76 48 80 66 94 S102 110 120 86 V120 H8 Z" fill="url(#silkC)" fill-opacity="0.75"/>
+    <path d="M8 80 C28 54 48 58 66 75 S102 94 120 64 V84 C102 112 84 108 66 93 S28 76 8 100 Z" fill="url(#silkB)" fill-opacity="0.9"/>
+    <path d="M8 66 C28 40 48 46 66 62 S102 78 120 50 V62 C102 92 84 88 66 73 S28 58 8 82 Z" fill="url(#silkA)"/>
+    <path d="M8 66 C28 40 48 46 66 62 S102 78 120 50" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6"/>
 
-  <!-- linuxmint-logo-badge-symbolic (Circular badge with stylized 'lm' monogram) -->
-  <circle cx="15" cy="13.5" r="5.5" fill="#ffffff" fill-opacity="0.92"/>
-  <path d="M 12.2 11.2 L 12.2 14.5 C 12.2 15.6 13.0 16.3 14.1 16.3 L 17.5 16.3 L 17.5 13.5 C 17.5 12.6 16.8 12.0 16.0 12.0 C 15.5 12.0 15.1 12.2 14.9 12.5 C 14.7 12.2 14.3 12.0 13.8 12.0 L 13.8 14.8 M 15.0 12.5 L 15.0 14.8"
-        fill="none" stroke="#141414" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Menu bar -->
+    <rect x="8" y="8" width="112" height="30" fill="#0d0f17" fill-opacity="0.88"/>
+    <rect x="8" y="37" width="112" height="1.5" fill="#ffffff" fill-opacity="0.18"/>
+    <circle cx="28" cy="23.5" r="7" fill="#ffffff"/>
+    <rect x="42" y="19.5" width="27" height="8" rx="4" fill="#ffffff"/>
+    <rect x="75" y="19.5" width="15" height="8" rx="4" fill="#ffffff" fill-opacity="0.55"/>
+    <rect x="95" y="19.5" width="15" height="8" rx="4" fill="#ffffff" fill-opacity="0.55"/>
+  </g>
 
-  <!-- Bold Active Application Text ("Files") -->
-  <text x="24" y="16.5" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="9.5" letter-spacing="0.2">Files</text>
-
-  <!-- Subtle Dropdown Menu Card Below the Bar -->
-  <rect x="10" y="25" width="44" height="30" rx="7" fill="#181818" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1"/>
-  <rect x="15" y="31" width="24" height="3.2" rx="1.6" fill="#ffffff" fill-opacity="0.82"/>
-  <rect x="15" y="38.5" width="31" height="3.2" rx="1.6" fill="#ffffff" fill-opacity="0.55"/>
-  <rect x="15" y="46" width="20" height="3.2" rx="1.6" fill="#ffffff" fill-opacity="0.55"/>
+  <rect x="9" y="9" width="110" height="110" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
 </svg>
