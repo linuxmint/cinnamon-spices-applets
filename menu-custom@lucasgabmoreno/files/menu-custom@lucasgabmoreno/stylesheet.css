@@ -1,0 +1,35 @@
+.appmenu-system-box .simple-menu-system-button {
+    background-color: #4a4a4a;
+    color: #ffffff;
+    border-radius: 99px;
+    padding: 10px;
+    margin: 6px;
+}
+.appmenu-system-box .simple-menu-system-button:hover { background-color: #606060; }
+.appmenu-system-box .simple-menu-system-button.appmenu-system-button-shutdown { background-color: #c01c28; }
+.appmenu-system-box .simple-menu-system-button.appmenu-system-button-shutdown:hover { background-color: #e01b24; }
+
+.appmenu-footer-box {
+    spacing: 8px;
+    padding-top: 6px;
+}
+.appmenu-footer-box .appmenu-search-box {
+    min-width: 220px;
+}
+
+/* Buscador: borde propio, para que no dependa del tema */
+.appmenu-footer-box .appmenu-search-box #appmenu-search-entry {
+    padding: 0 8px;
+    border-image: none;
+    border: 1px solid #5a5a5a;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.15);
+}
+.appmenu-footer-box .appmenu-search-box #appmenu-search-entry:focus {
+    border: 1px solid #3584e4;
+}
+
+/* Mosaico */
+.simple-menu-grid { spacing: 10px; }
+.simple-menu-grid .simple-menu-tile { padding: 8px 4px; spacing: 6px; border-radius: 8px; }
+.simple-menu-grid .simple-menu-tile-label { text-align: center; max-height: 3.9em; }
