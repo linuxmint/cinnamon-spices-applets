@@ -20,6 +20,17 @@ declare namespace imports.gi.cairo {
     getHeight(): number
   }
 
+  class ImageSurface extends Surface {
+    /**
+     * Creates an image surface of the specified format and dimensions.
+     *
+     * @param format format of pixels in the surface to create
+     * @param width width of the surface, in pixels
+     * @param height height of the surface, in pixels
+     */
+    constructor(format: Format, width: number, height: number)
+  }
+
   // manually added from Cairo reference: https://www.cairographics.org/manual/api-index-all.html
   interface Pattern {
     /**

@@ -140,9 +140,11 @@ export class FishApplet extends Applet {
     // Subscribe to theme changes to adjust the applet's own theme accordingly (dark / light mode styles).
     this.signalManager.connect(themeManager, "theme-set", this.changeTheme.bind(this), this)
 
+    // Must exist before initAnimation(): its error handling shows the error popup through the menu manager.
+    this.menuManager = new PopupMenuManager(this)
+
     this.initAnimation()
 
-    this.menuManager = new PopupMenuManager(this)
     this.updateMessagePopup()
 
     // inits the tooltip
@@ -439,6 +441,11 @@ If you prefer not to install any additional packages, you can change the command
   }
 
   private initAnimation(): void {
+    if (this.panelHeight <= 0) {
+      // Since Cinnamon 6.8, an applet that is loaded at login is created before its panel has a height.
+      // on_panel_height_changed() is called once the height is known and creates the animation then.
+      return
+    }
     try {
       // delete previous error if there were any
       this.errorManager.deleteError("animation")

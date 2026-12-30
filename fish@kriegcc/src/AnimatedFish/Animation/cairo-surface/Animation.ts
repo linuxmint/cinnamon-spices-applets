@@ -190,7 +190,17 @@ export const Animation = GObject.registerClass(
           throw new AnimationError(`Image rotation failed.`)
         }
       }
-      const surface = Gdk.cairo_surface_create_from_pixbuf(pixbuf, 1, null)
+      // Not Gdk.cairo_surface_create_from_pixbuf(): without a window it uses GDK's default display.
+      // Cinnamon has none in a Wayland session, and the call crashes Cinnamon there.
+      const surface = new imports.gi.cairo.ImageSurface(
+        imports.gi.cairo.Format.ARGB32,
+        pixbuf.get_width(),
+        pixbuf.get_height(),
+      )
+      const surfaceContext = new imports.gi.cairo.Context(surface)
+      Gdk.cairo_set_source_pixbuf(surfaceContext, pixbuf, 0, 0)
+      surfaceContext.paint()
+      surfaceContext.$dispose()
 
       let frameWidth: number
       let frameHeight: number

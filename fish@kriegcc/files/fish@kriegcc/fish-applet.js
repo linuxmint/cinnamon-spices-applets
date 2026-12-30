@@ -700,7 +700,11 @@ const Animation = Animation_GObject.registerClass(class Animation extends Animat
                 throw new AnimationError(`Image rotation failed.`);
             }
         }
-        const surface = Gdk.cairo_surface_create_from_pixbuf(pixbuf, 1, null);
+        const surface = new imports.gi.cairo.ImageSurface(imports.gi.cairo.Format.ARGB32, pixbuf.get_width(), pixbuf.get_height());
+        const surfaceContext = new imports.gi.cairo.Context(surface);
+        Gdk.cairo_set_source_pixbuf(surfaceContext, pixbuf, 0, 0);
+        surfaceContext.paint();
+        surfaceContext.$dispose();
         let frameWidth;
         let frameHeight;
         switch (rotation) {
@@ -1266,8 +1270,8 @@ class FishApplet extends Applet {
         this.settingsObject.imagePath = this.settings.getValue("keyImagePath");
         this.signalManager = new SignalManager();
         this.signalManager.connect(themeManager, "theme-set", this.changeTheme.bind(this), this);
-        this.initAnimation();
         this.menuManager = new PopupMenuManager(this);
+        this.initAnimation();
         this.updateMessagePopup();
         this.updateName();
         this.updateCommand();
@@ -1488,6 +1492,9 @@ If you prefer not to install any additional packages, you can change the command
         });
     }
     initAnimation() {
+        if (this.panelHeight <= 0) {
+            return;
+        }
         try {
             this.errorManager.deleteError("animation");
             const configuration = {
