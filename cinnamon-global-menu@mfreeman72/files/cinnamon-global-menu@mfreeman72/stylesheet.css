@@ -61,9 +61,11 @@
     padding-bottom: 4px;
 }
 
-/* The keyboard shortcut at the end of an entry is quieter than its label. */
+/* The keyboard shortcut at the end of an entry is quieter than its label.
+ * The left padding keeps the label column and shortcut column apart. */
 .globalmenu-accel {
     color: #999999;
+    padding-left: 1.5em;
 }
 
 /* A row of buttons inside a menu (see _createButtonRowItem). */
@@ -148,18 +150,27 @@
 }
 
 /*
- * Recent Items: a quiet label for each group, with its entries indented under
- * it.  The theme's own :ltr/:rtl padding is more specific than a single class,
- * so the padding is set with the same pseudo-classes.
+ * Recent Items: a quiet bold label for each group.  The rows have icons of
+ * their own, so their labels line up in the icon column without extra indent.
  */
 .popup-menu-item.globalmenu-recent-header {
     font-weight: bold;
 }
 
-.popup-menu-item.globalmenu-recent-item:ltr {
-    padding-left: 2em;
+/*
+ * Help search: an entry across the top of the Help menu, and result rows with
+ * the command on the left and its menu path at the right edge.
+ */
+.globalmenu-search-entry {
+    min-width: 18em;
 }
 
-.popup-menu-item.globalmenu-recent-item:rtl {
-    padding-right: 2em;
+.globalmenu-search-entry StLabel.hint-text {
+    color: #999999;
+    padding-left: 6px;
+}
+
+.globalmenu-search-path {
+    font-size: 0.9em;
+    padding-left: 1.5em;
 }

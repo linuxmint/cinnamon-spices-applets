@@ -45,7 +45,7 @@ function log(message) {
 let iconTheme = null;
 const iconNameCache = new Map();
 
-function themeIconName(names) {
+var themeIconName = function(names) {
     if (iconTheme === null) {
         try {
             iconTheme = Gtk.IconTheme.get_default();
@@ -81,7 +81,7 @@ function themeIconName(names) {
     }
 
     return null;
-}
+};
 
 // Menu labels use "_" to mark a mnemonic and "__" for a literal underscore,
 // which a plain menu label cannot show.

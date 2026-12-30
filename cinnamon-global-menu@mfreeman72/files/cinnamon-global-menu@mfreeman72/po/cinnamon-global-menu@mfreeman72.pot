@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: cinnamon-global-menu@mfreeman72 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-18 17:15-0800\n"
+"POT-Creation-Date: 2026-12-30 10:00-0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -287,3 +287,28 @@ msgid ""
 "commas.  The name the menu bar shows, the window class and the desktop file "
 "name all work."
 msgstr ""
+
+#. settings-schema.json->hover-delay->description
+msgid "Menu hover delay"
+msgstr ""
+
+#. settings-schema.json->hover-delay->tooltip
+msgid ""
+"In Mac-like menu click mode, how long the pointer must rest on another menu "
+"title before the open menu switches to it, in milliseconds.  0 switches at "
+"once."
+msgstr ""
+
+#. applet.js:6413
+msgid "Search"
+msgstr ""
+
+#. applet.js:6462
+msgid "No Results"
+msgstr ""
+
+#. applet.js:6563
+msgid "Application"
+msgstr ""
+
+

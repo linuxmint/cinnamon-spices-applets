@@ -67,6 +67,7 @@ Right-click the applet and choose **Configure**.
 | Option | Effect |
 | --- | --- |
 | Menu click mode | **Panel default** uses the panel's own click rule, as the other applets do: a click on another button only closes the open menu. **Mac-like** lets one click move an open menu to another button, and an open menu follows the mouse as it passes over the buttons. |
+| Menu hover delay | In Mac-like mode, how long the pointer must rest on another menu title before the open menu switches to it, in milliseconds. 0 switches at once. |
 
 **Menu size**
 

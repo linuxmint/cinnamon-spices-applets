@@ -55,7 +55,7 @@ function localModule(path) {
 }
 
 const { MenuClient } = localModule('./dbusmenu');
-const { GtkMenuClient } = localModule('./gtkmenu');
+const { GtkMenuClient, themeIconName } = localModule('./gtkmenu');
 const { Registrar, makeDirectoryAsync, writeTextFile } = localModule('./registrar');
 
 // How long to coalesce menu tree changes before touching the panel.
@@ -93,6 +93,9 @@ const ABOUT_TO_SHOW_DELAY_MS = 50;
 // wrong click mode until Cinnamon is restarted.
 const GRAB_RETRY_MS = 50;
 const GRAB_RETRY_MAX = 12;
+const HOVER_DELAY_DEFAULT_MS = 200;
+const TYPE_AHEAD_TIMEOUT_MS = 900;
+const HELP_SEARCH_RESULT_LIMIT = 40;
 
 // How long a focused window may take to show menus before the panel falls back
 // to the most recent window with a menu that is still running.
@@ -380,6 +383,16 @@ function isLeafItem(item) {
 }
 
 /**
+ * isSubmenuItem:
+ * An entry that opens a submenu.  dbusmenu leaves the type property out on
+ * some applications' submenus (Chrome does), so the tree shape counts too.
+ */
+function isSubmenuItem(item) {
+    return !!item
+        && (item.type === 'submenu' || item.childrenDisplay === 'submenu');
+}
+
+/**
  * isBlankItem:
  * A row that would show nothing: no text and no picture of its own.
  *
@@ -572,15 +585,11 @@ const FALLBACK_ACTIONS = [
     [/\badd\b/, 'list-add'],
 ];
 
-const fallbackIconCache = new Map();
 const fallbackIconResult = new Map();
 
 /**
  * fallbackIconName:
  * The icon theme's picture of an action an entry only names.
- *
- * Returns an empty string for a label that names nothing common, and for an
- * icon the theme does not have, so a row never asks St for a missing icon.
  */
 function fallbackIconName(label) {
     const key = cleanLabel(label || '')
@@ -603,30 +612,14 @@ function fallbackIconName(label) {
     // of them (Mint-Y has document-send but not document-export).  The
     // symbolic variant wins, so the icon is drawn in the menu's text colour
     // like the theme's own menu icons instead of in its own palette.
-    for (const base of [].concat(names || [])) {
-        for (const name of [base + '-symbolic', base]) {
-            if (!fallbackIconCache.has(name)) {
-                let usable = false;
-                try {
-                    usable = Gtk.IconTheme.get_default().lookup_icon(name, 16, 0) !== null;
-                } catch (e) {
-                    usable = false;
-                }
-                fallbackIconCache.set(name, usable);
-            }
+    const candidates = [];
+    for (const base of [].concat(names || []))
+        candidates.push(base + '-symbolic', base);
 
-            if (fallbackIconCache.get(name)) {
-                fallbackIconResult.set(key, name);
-                return name;
-            }
-        }
-    }
-
-    fallbackIconResult.set(key, '');
-    return '';
+    const found = themeIconName(candidates) || '';
+    fallbackIconResult.set(key, found);
+    return found;
 }
-
-const appletIconCache = new Map();
 
 // Symbolic icons for the rows the applet adds to its own menus.  Each row
 // lists preferred names first; the first icon the theme carries is used, so
@@ -637,6 +630,9 @@ const APPLET_ICONS = {
     preferences: ['preferences-system-symbolic', 'emblem-system-symbolic'],
     software: ['system-software-install-symbolic', 'system-software-install', 'applications-system-symbolic'],
     recent: ['document-open-recent-symbolic', 'document-open-recent'],
+    recentApp: ['application-x-executable-symbolic', 'application-x-executable', 'system-run-symbolic'],
+    recentFile: ['text-x-generic-symbolic', 'text-x-generic', 'document-open-recent-symbolic'],
+    recentLocation: ['folder-remote-symbolic', 'folder-remote', 'network-workgroup-symbolic'],
     clearRecent: ['edit-clear-all-symbolic', 'edit-clear-symbolic', 'user-trash-symbolic'],
     forceQuit: ['process-stop-symbolic', 'window-close-symbolic'],
     sleep: ['system-suspend-symbolic', 'weather-clear-night-symbolic', 'night-light-symbolic'],
@@ -649,41 +645,8 @@ const APPLET_ICONS = {
     quit: ['application-exit-symbolic', 'window-close-symbolic'],
 };
 
-function appletIconName(candidates) {
-    const key = candidates.join('\u0000');
-    if (appletIconCache.has(key))
-        return appletIconCache.get(key);
-
-    let found = '';
-    for (const name of candidates) {
-        let usable = false;
-        try {
-            usable = Gtk.IconTheme.get_default().lookup_icon(name, 16, 0) !== null;
-        } catch (e) {
-            usable = false;
-        }
-        if (usable) {
-            found = name;
-            break;
-        }
-    }
-    appletIconCache.set(key, found);
-    return found;
-}
-
 function appletIcon(key) {
-    return appletIconName(APPLET_ICONS[key] || []);
-}
-
-/**
- * menuHasIcons:
- * Whether any row of a menu tree sends an icon of its own.
- */
-function menuHasIcons(item) {
-    if (item.iconName || item.iconData)
-        return true;
-
-    return (item.children || []).some(child => menuHasIcons(child));
+    return themeIconName(APPLET_ICONS[key] || []) || '';
 }
 
 /**
@@ -895,6 +858,166 @@ var MenuClickManager = class MenuClickManager extends PopupMenu.PopupMenuManager
         super._init(owner);
         this._grabRetryId = 0;
         this._grabRetryCount = 0;
+        this._hoverSwitchId = 0;
+        this._hoverMenu = null;
+        this._typeAheadBuffer = '';
+        this._typeAheadTimeoutId = 0;
+    }
+
+    addMenu(menu, position) {
+        super.addMenu(menu, position);
+        if (menu.sourceActor) {
+            this._signals.connect(menu.sourceActor, 'leave-event',
+                () => this._onMenuSourceLeave(menu));
+        }
+    }
+
+    _hoverDelay() {
+        const value = Number(this._owner && this._owner.hoverDelay);
+        if (!Number.isFinite(value))
+            return HOVER_DELAY_DEFAULT_MS;
+        return Math.max(0, Math.min(1000, value));
+    }
+
+    _cancelHoverSwitch() {
+        if (this._hoverSwitchId) {
+            GLib.source_remove(this._hoverSwitchId);
+            this._hoverSwitchId = 0;
+        }
+        this._hoverMenu = null;
+    }
+
+    _onMenuSourceLeave(menu) {
+        if (this._hoverMenu === menu)
+            this._cancelHoverSwitch();
+    }
+
+    _switchToSource(menu) {
+        return super._onMenuSourceEnter(menu);
+    }
+
+    _resetTypeAhead() {
+        if (this._typeAheadTimeoutId) {
+            GLib.source_remove(this._typeAheadTimeoutId);
+            this._typeAheadTimeoutId = 0;
+        }
+        this._typeAheadBuffer = '';
+    }
+
+    _resetTypeAheadTimeout() {
+        if (this._typeAheadTimeoutId) {
+            GLib.source_remove(this._typeAheadTimeoutId);
+            this._typeAheadTimeoutId = 0;
+        }
+        this._typeAheadTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT,
+            TYPE_AHEAD_TIMEOUT_MS, () => {
+                this._typeAheadTimeoutId = 0;
+                this._typeAheadBuffer = '';
+                return GLib.SOURCE_REMOVE;
+            });
+    }
+
+    _onTypeAheadKey(event) {
+        if (!this.grabbed || !this._activeMenu)
+            return null;
+        const focus = global.stage.key_focus;
+        if (focus && (focus instanceof St.Entry || focus._globalmenuSearchEntry))
+            return null;
+
+        const mods = event.get_state();
+        const blocking = Clutter.ModifierType.CONTROL_MASK
+            | Clutter.ModifierType.MOD1_MASK
+            | Clutter.ModifierType.SUPER_MASK;
+        if (mods & blocking)
+            return null;
+
+        const symbol = event.get_key_symbol();
+        if (symbol === Clutter.KEY_BackSpace) {
+            if (!this._typeAheadBuffer)
+                return null;
+            this._typeAheadBuffer = '';
+            this._resetTypeAheadTimeout();
+            return Clutter.EVENT_STOP;
+        }
+
+        let unicode = 0;
+        try {
+            unicode = Gdk.keyval_to_unicode(symbol);
+        } catch (e) {
+            unicode = 0;
+        }
+        if (!unicode || unicode < 32 || unicode === 127)
+            return null;
+
+        const char = String.fromCharCode(unicode);
+        if (char === ' ' && !this._typeAheadBuffer)
+            return null;
+
+        const items = this._typeAheadItems(this._activeMenu);
+        if (!items.length)
+            return null;
+
+        const next = this._typeAheadBuffer + char;
+        let match = items.find(entry =>
+            entry.label.toLowerCase().startsWith(next.toLowerCase()));
+        let buffer = next;
+        if (!match && this._typeAheadBuffer) {
+            buffer = char;
+            match = items.find(entry =>
+                entry.label.toLowerCase().startsWith(char.toLowerCase()));
+        }
+
+        this._typeAheadBuffer = buffer;
+        this._resetTypeAheadTimeout();
+        if (match && match.item.actor && !match.item.actor.is_finalized())
+            match.item.actor.grab_key_focus();
+        return Clutter.EVENT_STOP;
+    }
+
+    _typeAheadItems(menu) {
+        const items = [];
+        const add = item => {
+            if (!item || !item.actor || item.actor.is_finalized())
+                return;
+            if (item instanceof PopupMenu.PopupMenuSection) {
+                for (const child of item._getMenuItems ? item._getMenuItems() : [])
+                    add(child);
+                return;
+            }
+            if (!(item instanceof PopupMenu.PopupBaseMenuItem))
+                return;
+            if (!item.actor.visible || item.sensitive === false)
+                return;
+            if (item.actor._globalmenuSearchRow)
+                return;
+            const label = item.label && typeof item.label.get_text === 'function'
+                ? item.label.get_text() : '';
+            if (label)
+                items.push({ item, label });
+        };
+        if (menu._getMenuItems) {
+            for (const item of menu._getMenuItems())
+                add(item);
+        }
+        if (menu._section && menu._section._getMenuItems) {
+            for (const item of menu._section._getMenuItems())
+                add(item);
+        }
+        return items;
+    }
+
+    _onMenuOpenState(menu, open) {
+        if (open) {
+            this._cancelHoverSwitch();
+            this._resetTypeAhead();
+        }
+        super._onMenuOpenState(menu, open);
+    }
+
+    _changeMenu(newMenu) {
+        this._cancelHoverSwitch();
+        this._resetTypeAhead();
+        super._changeMenu(newMenu);
     }
 
     /**
@@ -991,12 +1114,53 @@ var MenuClickManager = class MenuClickManager extends PopupMenu.PopupMenuManager
      *
      * Only "Mac-like" moves the menu there without a click.
      */
-    _onMenuSourceEnter(menu) {
-        if (!this._owner || typeof this._owner._hoverSwitchesMenus !== 'function'
-                || !this._owner._hoverSwitchesMenus())
+    _onMenuSourceEnter(menu, actor, event) {
+        const owner = this._owner;
+        const hover = owner && typeof owner._hoverSwitchesMenus === 'function'
+            && owner._hoverSwitchesMenus();
+        if (!hover) {
+            this._cancelHoverSwitch();
+            return false;
+        }
+        if (!this.grabbed || !menu || menu === this._activeMenu
+                || !menu.actor || menu.actor.is_finalized()) {
+            this._cancelHoverSwitch();
+            return false;
+        }
+
+        // key-focus-in has no pointer event: an arrow key moves at once.
+        if (!event) {
+            this._cancelHoverSwitch();
+            return this._switchToSource(menu);
+        }
+
+        const delay = this._hoverDelay();
+        if (delay <= 0) {
+            this._cancelHoverSwitch();
+            return this._switchToSource(menu);
+        }
+
+        if (this._hoverMenu === menu && this._hoverSwitchId)
             return false;
 
-        return super._onMenuSourceEnter(menu);
+        this._cancelHoverSwitch();
+        this._hoverMenu = menu;
+        this._hoverSwitchId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
+            this._hoverSwitchId = 0;
+            const pending = this._hoverMenu;
+            this._hoverMenu = null;
+            if (!pending || !this.grabbed || pending === this._activeMenu
+                    || !pending.actor || pending.actor.is_finalized())
+                return GLib.SOURCE_REMOVE;
+            const current = this._owner;
+            const stillHover = current && typeof current._hoverSwitchesMenus === 'function'
+                && current._hoverSwitchesMenus();
+            if (!stillHover)
+                return GLib.SOURCE_REMOVE;
+            this._switchToSource(pending);
+            return GLib.SOURCE_REMOVE;
+        });
+        return false;
     }
 
     /**
@@ -1010,6 +1174,16 @@ var MenuClickManager = class MenuClickManager extends PopupMenu.PopupMenuManager
      * it, and no button of ours takes the event.
      */
     _onEventCapture(actor, event) {
+        if (!this.grabbed)
+            return super._onEventCapture(actor, event);
+
+        const eventType = event.type();
+        if (eventType === Clutter.EventType.KEY_PRESS) {
+            const handled = this._onTypeAheadKey(event);
+            if (handled !== null)
+                return handled;
+        }
+
         const owner = this._owner;
         const switchOnClick = owner && typeof owner._clickSwitchesMenus === 'function'
             && owner._clickSwitchesMenus();
@@ -1038,12 +1212,16 @@ var MenuClickManager = class MenuClickManager extends PopupMenu.PopupMenuManager
      */
     _ungrab() {
         this._cancelGrabRetry();
+        this._cancelHoverSwitch();
+        this._resetTypeAhead();
         super._ungrab();
         this._didPop = false;
     }
 
     destroy() {
         this._cancelGrabRetry();
+        this._cancelHoverSwitch();
+        this._resetTypeAhead();
         super.destroy();
     }
 
@@ -1490,6 +1668,8 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
         this._syncScrollbar();
 
         super.open(animate);
+        if (this._syncColumns)
+            this._syncColumns();
     }
 
     /**
@@ -1635,7 +1815,6 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._panelIconSize = Math.max(12, Math.round(panelHeight * 0.55));
         this._iconSize = this._panelIconSize;
         this._slotSize = 0;          // leading icon column of the menus
-        this._appHasIcons = true;    // the application sends icons of its own
 
         this._appSignals = new SignalManager.SignalManager(null);
         this._menusManager = null;  // manager for every menu of the applet
@@ -1687,6 +1866,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._systemMenu = null;           // the system menu at the far left
         this._systemRecentItems = null;    // its Recent Items submenu
         this._systemForceQuitItem = null;  // its Force Quit row
+        this._systemForceQuitMenu = null;  // its Force Quit app list
+        this._systemForceQuitMode = '';    // row, app list, or disabled
+        this._systemForceQuitSignature = '';
+        this._forceQuitTargetWindows = null; // app of the single Force Quit row
         this._systemButton = null;
         this._recentApps = [];        // applications used recently
         this._recentAppsLoaded = false; // the history has been read back
@@ -1724,6 +1907,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._onFocusChanged();
         });
         this.settings.bind('menu-click-mode', 'menuClickMode', () => {});
+        this.settings.bind('hover-delay', 'hoverDelay', () => {});
         this.settings.bind('compress-menu-sizing', 'compressMenuSizing',
             () => this._syncMenuCompression());
         this._ignoredKeys = ignoreKeys(this.ignoredApps);
@@ -1879,7 +2063,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._menusManager = new MenuClickManager(this);
 
         this._systemMenu = new GlobalMenuPopup(this._systemButton, this._panelOrientation);
-        this._systemMenu._prepareEachOpen = () => this._refreshRecentItems();
+        this._systemMenu._prepareEachOpen = () => {
+            this._refreshRecentItems();
+            this._updateSystemForceQuit();
+        };
         this._menusManager.addMenu(this._systemMenu);
         this._trackMenuButton(this._systemButton, this._systemMenu);
         this._buildSystemMenu();
@@ -2296,6 +2483,76 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     }
 
     /**
+     * _syncColumnWidths:
+     * Give every row of @container the same label and shortcut columns.
+     *
+     * A row is a small column layout of its own: leading icon, label and
+     * shortcut.  Without shared widths a long label can reach into the space
+     * where the shortcuts sit.  The widest label and the widest shortcut set
+     * the two columns for the whole menu.
+     */
+    _syncColumnWidths(container) {
+        if (!container || !container.box || container.box.is_finalized()
+                || !container.actor || container.actor.is_finalized())
+            return;
+        // Rows of a menu that is not on the stage have no theme sizes yet.
+        if (typeof container.actor.get_stage === 'function'
+                && !container.actor.get_stage())
+            return;
+        const rows = [];
+        const widths = [];
+        const collect = box => {
+            for (const actor of box.get_children()) {
+                if (!actor.visible || actor._globalmenuSearchRow)
+                    continue;
+                const delegate = actor._delegate;
+                if (delegate instanceof PopupMenu.PopupMenuSection) {
+                    collect(actor);
+                    continue;
+                }
+                // Submenus live in the same box, but their rows form their
+                // own columns.  Stock setColumnWidths() would copy the
+                // parent's widths into them.
+                if (!(delegate instanceof PopupMenu.PopupBaseMenuItem))
+                    continue;
+                const itemWidths = delegate.getColumnWidths();
+                if (!itemWidths || !itemWidths.length)
+                    continue;
+                rows.push(delegate);
+                for (let j = 0; j < itemWidths.length; j++) {
+                    if (widths[j] === undefined || itemWidths[j] > widths[j])
+                        widths[j] = itemWidths[j];
+                }
+            }
+        };
+        try {
+            collect(container.box);
+            if (rows.length === 0 || widths.length === 0)
+                return;
+            for (const row of rows)
+                row.setColumnWidths(widths);
+        } catch (e) {
+            // A container with no rows has no columns to set.
+        }
+    }
+
+    _columnContainer(actor) {
+        let parent = actor && !actor.is_finalized() ? actor.get_parent() : null;
+        let section = null;
+        while (parent) {
+            const delegate = parent._delegate;
+            if (delegate instanceof PopupMenu.PopupMenuSection)
+                section = delegate;
+            else if (delegate instanceof PopupMenu.PopupSubMenu)
+                return delegate;
+            else if (delegate instanceof PopupMenu.PopupMenu)
+                return section || delegate;
+            parent = parent.get_parent();
+        }
+        return section;
+    }
+
+    /**
      * _createAppEntry:
      * A row the panel adds to the Title menu, laid out like the application's
      * own rows.
@@ -2306,8 +2563,9 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * when it has not.  PopupMenuItem adds its ornament after the label, so its
      * text cannot take that column at all.
      */
-    _createAppEntry(label, activate, iconColumn, accel, iconName) {
+    _createAppEntry(label, activate, iconColumn, accel, iconName, gicon) {
         const item = new PopupMenu.PopupIndicatorMenuItem(label);
+        item.__activate = activate;
         item._signals.connect(item, 'activate', activate);
 
         const text = formatAccel(accel);
@@ -2317,8 +2575,11 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._placeAccel(item);
         }
 
-        if (iconColumn || iconName) {
-            if (iconName) {
+        if (iconColumn || iconName || gicon) {
+            if (gicon) {
+                item._icon.gicon = gicon;
+                item._icon.icon_type = St.IconType.FULLCOLOR;
+            } else if (iconName) {
                 item._icon.icon_name = iconName;
                 item._icon.icon_type = St.IconType.SYMBOLIC;
             } else {
@@ -2470,11 +2731,15 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         this._systemRecentItems = this._recentItemsMenu();
         add(this._systemRecentItems);
-        addEntry(_('Clear Recent Items'), () => this._clearRecentItems(), true, 'clearRecent');
         addSeparator();
 
         this._systemForceQuitItem = addEntry(_('Force Quit'),
-            () => this._forceQuitApplication(), false, 'forceQuit');
+            () => this._forceQuitSingle(), false, 'forceQuit');
+        this._systemForceQuitMenu = new PopupMenu.PopupSubMenuMenuItem(_('Force Quit'));
+        this._addSubMenuIcon(this._systemForceQuitMenu,
+            { iconName: appletIcon('forceQuit'), symbolic: true }, true);
+        this._systemForceQuitMenu.actor.visible = false;
+        add(this._systemForceQuitMenu);
         addSeparator();
 
         addEntry(_('Sleep'), () => this._sleep(), true, 'sleep');
@@ -2490,20 +2755,145 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._updateSystemForceQuit();
     }
 
-    _forceQuitTarget() {
-        if (!this._window || this._desktopFallback)
-            return '';
-        return this._appNameText || '';
-    }
-
     _updateSystemForceQuit() {
         const item = this._systemForceQuitItem;
-        if (!item)
+        const list = this._systemForceQuitMenu;
+        if (!item || !list)
             return;
 
-        const target = this._forceQuitTarget();
-        item.setLabel(target ? _('Force Quit %s').format(target) : _('Force Quit'));
-        item.setSensitive(!!target);
+        const groups = this._forceQuitApplications();
+        if (groups.length > 1) {
+            item.actor.visible = false;
+            list.actor.visible = true;
+            if (this._systemForceQuitMode !== 'list') {
+                list.menu.removeAll();
+                this._systemForceQuitSignature = '';
+                this._systemForceQuitMode = 'list';
+            }
+            const signature = groups.map(group => [
+                group.key,
+                cleanLabel(group.name),
+                group.windows.map(win => windowXid(win)).sort((a, b) => a - b).join(','),
+            ].join('\u0001')).join('\u0002');
+            if (signature !== this._systemForceQuitSignature) {
+                list.menu.removeAll();
+                for (const group of groups) {
+                    const entry = this._createAppEntry(group.name,
+                        () => this._forceQuitWindows(group.windows), true, undefined,
+                        appletIcon('recentApp'), group.gicon);
+                    list.menu.addMenuItem(entry);
+                }
+                this._systemForceQuitSignature = signature;
+            }
+            this._forceQuitTargetWindows = null;
+            return;
+        }
+
+        if (this._systemForceQuitMode === 'list') {
+            list.menu.removeAll();
+            this._systemForceQuitSignature = '';
+        }
+        this._systemForceQuitMode = groups.length === 1 ? 'single' : 'empty';
+        list.actor.visible = false;
+        item.actor.visible = true;
+
+        if (groups.length === 1) {
+            const group = groups[0];
+            const label = _('Force Quit %s').format(group.name);
+            if (!item.label || item.label.get_text() !== label)
+                item.setLabel(label);
+            item.setSensitive(true);
+            this._forceQuitTargetWindows = group.windows;
+        } else {
+            if (!item.label || item.label.get_text() !== _('Force Quit'))
+                item.setLabel(_('Force Quit'));
+            item.setSensitive(false);
+            this._forceQuitTargetWindows = null;
+        }
+    }
+
+    /**
+     * _forceQuitApplications:
+     * Applications that have an open window, one group for each application.
+     */
+    _forceQuitApplications() {
+        const groups = new Map();
+        for (const actor of global.get_window_actors()) {
+            const win = actor.meta_window;
+            if (!win || win.skip_taskbar || !isAppWindow(win))
+                continue;
+
+            const app = this._appOf(win);
+            const wmClass = win.get_wm_class ? (win.get_wm_class() || '') : '';
+            const pid = win.get_pid ? (win.get_pid() || 0) : 0;
+            const appId = app && app.get_id ? (app.get_id() || '') : '';
+            let key = appId ? `app:${appId}` : '';
+            if (!key && wmClass)
+                key = `class:${wmClass.toLowerCase()}`;
+            if (!key && pid > 1)
+                key = `pid:${pid}`;
+            if (!key)
+                key = `win:${windowXid(win)}`;
+
+            let group = groups.get(key);
+            if (!group) {
+                let name = app && app.get_name ? (app.get_name() || '') : '';
+                if (name.toLowerCase() === wmClass.toLowerCase()) {
+                    const desktopName = this._desktopAppName(wmClass);
+                    if (desktopName)
+                        name = desktopName;
+                }
+                if (!name && wmClass)
+                    name = this._desktopAppName(wmClass) || '';
+                if (!name)
+                    name = this._appNameOf(win) || '';
+                if (!name)
+                    name = (win.get_title ? (win.get_title() || '') : '').trim()
+                        || _('Application');
+
+                let gicon = null;
+                try {
+                    const info = app && app.get_app_info ? app.get_app_info() : null;
+                    gicon = info && info.get_icon ? info.get_icon() : null;
+                } catch (e) {
+                    gicon = null;
+                }
+                group = { key, name, gicon, windows: [] };
+                groups.set(key, group);
+            }
+            group.windows.push(win);
+        }
+
+        const result = Array.from(groups.values());
+        for (const group of result) {
+            group.windows.sort((a, b) => windowXid(a) - windowXid(b));
+            if (this._window && group.windows.indexOf(this._window) !== -1
+                    && this._appNameText)
+                group.name = this._appNameText;
+        }
+        result.sort((a, b) => a.name.localeCompare(b.name));
+        return result;
+    }
+
+    _forceQuitSingle() {
+        const windows = this._forceQuitTargetWindows;
+        if (windows && windows.length) {
+            this._forceQuitWindows(windows);
+            return;
+        }
+        this._forceQuitApplication();
+    }
+
+    _forceQuitWindows(windows) {
+        for (const win of windows || []) {
+            if (!win)
+                continue;
+            try {
+                win.kill();
+            } catch (e) {
+                global.logError(`Global Menu: could not force quit: ${e.message}`);
+            }
+        }
     }
 
     _refreshRecentItems() {
@@ -2518,11 +2908,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         // Meta drops the window's connection, which is what Force Quit does to
         // an application that no longer answers its own close requests.
-        try {
-            win.kill();
-        } catch (e) {
-            global.logError(`Global Menu: could not force quit: ${e.message}`);
-        }
+        this._forceQuitWindows([win]);
     }
 
     _recentItemsMenu() {
@@ -2550,6 +2936,12 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         } catch (e) {
             global.logError(`Global Menu: could not clear recent files: ${e.message}`);
         }
+
+        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            if (!this._removed)
+                this._refreshRecentItems();
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     /**
@@ -2568,17 +2960,16 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         let added = 0;
 
-        const add = (label, activate) => {
-            const item = new PopupMenu.PopupMenuItem(label);
-            item.actor.add_style_class_name('globalmenu-recent-item');
-            item._signals.connect(item, 'activate', activate);
+        const add = (label, activate, gicon, iconKey) => {
+            const item = this._createAppEntry(label, activate, true, undefined,
+                appletIcon(iconKey), gicon);
             menu.addMenuItem(item);
             added++;
         };
-        const header = (label) => {
+        const header = label => {
             if (added > 0)
                 menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-            const item = new PopupMenu.PopupMenuItem(label);
+            const item = this._createAppEntry(label, () => {}, true, undefined, '');
             item.setSensitive(false);
             item.actor.add_style_class_name('globalmenu-recent-header');
             menu.addMenuItem(item);
@@ -2593,48 +2984,68 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         if (apps.length) {
             header(_('Recent Apps'));
-            for (const [label, info] of apps)
-                add(label, () => this._launchAppInfo(info));
+            for (const [label, info] of apps) {
+                let gicon = null;
+                try {
+                    const appInfo = info.get_app_info ? info.get_app_info() : null;
+                    gicon = appInfo && appInfo.get_icon ? appInfo.get_icon() : null;
+                } catch (e) {
+                    gicon = null;
+                }
+                add(label, () => this._launchAppInfo(info), gicon, 'recentApp');
+            }
         }
 
-        if (this._rememberRecents()) {
-            const documents = [];
-            const locations = [];
+        const recent = this._recentDocuments();
+        if (recent.documents.length) {
+            header(_('Recent Files'));
+            for (const info of recent.documents)
+                add(this._recentLabel(info), () => this._openUri(info.uri),
+                    info.gicon, 'recentFile');
+        }
 
-            for (const info of this._recentInfos()) {
-                const uri = info.uri || '';
-                const scheme = uri.split(':', 1)[0].toLowerCase();
-
-                if (scheme === 'file') {
-                    if (documents.length < RECENT_DOCUMENTS_MAX)
-                        documents.push(info);
-                } else if (NETWORK_SCHEMES.indexOf(scheme) !== -1) {
-                    if (locations.length < RECENT_LOCATIONS_MAX)
-                        locations.push(info);
-                }
-            }
-
-            if (documents.length)
-                header(_('Recent Files'));
-            for (const info of documents) {
-                const uri = info.uri || '';
-                add(this._recentLabel(info), () => this._openUri(uri));
-            }
-
-            if (locations.length) {
-                header(_('Recent Network Locations'));
-                for (const info of locations) {
-                    const uri = info.uri || '';
-                    add(this._recentLabel(info), () => this._openUri(uri));
-                }
-            }
+        if (recent.locations.length) {
+            header(_('Recent Network Locations'));
+            for (const info of recent.locations)
+                add(this._recentLabel(info), () => this._openUri(info.uri),
+                    info.gicon, 'recentLocation');
         }
 
         if (added === 0) {
-            const empty = new PopupMenu.PopupMenuItem(_('No Recent Items'));
+            const empty = this._createAppEntry(_('No Recent Items'), () => {},
+                true, undefined, appletIcon('recent'));
             empty.setSensitive(false);
             menu.addMenuItem(empty);
         }
+
+        if (added > 0)
+            menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        const clear = this._createAppEntry(_('Clear Recent Items'),
+            () => this._clearRecentItems(), true, undefined,
+            appletIcon('clearRecent'));
+        menu.addMenuItem(clear);
+    }
+
+    _recentDocuments() {
+        const documents = [];
+        const locations = [];
+        if (!this._rememberRecents())
+            return { documents, locations };
+
+        for (const info of this._recentInfos()) {
+            const uri = info.uri || '';
+            const scheme = uri.split(':', 1)[0].toLowerCase();
+
+            if (scheme === 'file') {
+                if (documents.length < RECENT_DOCUMENTS_MAX)
+                    documents.push(info);
+            } else if (NETWORK_SCHEMES.indexOf(scheme) !== -1) {
+                if (locations.length < RECENT_LOCATIONS_MAX)
+                    locations.push(info);
+            }
+        }
+
+        return { documents, locations };
     }
 
     _recentInfos() {
@@ -3088,6 +3499,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 this._recentAppsDirty = false;
                 this._saveRecentApps();
             }
+            this._refreshRecentItems();
         });
     }
 
@@ -4824,7 +5236,6 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         }
 
         let allMenus = this._dedupeMenus(this._client.getRoot().children);
-        this._appHasIcons = menuHasIcons(this._client.getRoot());
 
         // An application that exports its own title menu keeps it: the panel
         // shows that menu as the Title menu instead of a second one of the same
@@ -5445,6 +5856,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * was the About item would otherwise open as an empty popup.
      */
     _showsItems(item, nested) {
+        if (item.__helpSearch)
+            return true;
         for (const child of item.children) {
             if (!child.visible)
                 continue;
@@ -5616,7 +6029,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         // rows of its own kind, so File does not stand twice on the bar.
         // Other menus the application exports stay beside it; _orderMenus puts
         // them after the common menus and before Help.
-        const index = items.findIndex(item => item.type === 'submenu'
+        const index = items.findIndex(item => isSubmenuItem(item)
             && menuKey(item) === 'options');
         if (index === -1)
             return items;
@@ -5682,7 +6095,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
             // A menu of that name the window exported itself takes the rows,
             // so the bar keeps the rows the application already put there.
-            const at = kept.findIndex(item => item.type === 'submenu'
+            const at = kept.findIndex(item => isSubmenuItem(item)
                 && menuKey(item) === menu.label.toLowerCase());
             if (at === -1) {
                 created.push(this._submenuItem(menu.label, entries));
@@ -5704,7 +6117,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         // and a Help menu the window exported itself is filled instead.
         const help = this._trimSeparators(groups.get('Help'));
         if (help.length > 0) {
-            const at = kept.findIndex(item => item.type === 'submenu'
+            const at = kept.findIndex(item => isSubmenuItem(item)
                 && menuKey(item) === 'help');
             if (at === -1) {
                 kept.push(this._submenuItem('Help', help));
@@ -5738,7 +6151,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const known = new Map();
 
         for (const item of items) {
-            const label = item.type === 'submenu' ? menuKey(item) : '';
+            const label = isSubmenuItem(item) ? menuKey(item) : '';
 
             if (label === 'help') {
                 help.push(item);
@@ -5915,7 +6328,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         });
 
         for (const [target, nodes] of nodesByTarget) {
-            const at = menus.findIndex(item => item.type === 'submenu'
+            const at = menus.findIndex(item => isSubmenuItem(item)
                 && menuKey(item) === target.toLowerCase());
             if (at !== -1) {
                 menus[at] = copyMenuItem(menus[at], nodes.concat(menus[at].children || []));
@@ -5923,7 +6336,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             }
 
             const created = this._submenuItem(target, nodes);
-            let pos = menus.findIndex(item => item.type === 'submenu'
+            let pos = menus.findIndex(item => isSubmenuItem(item)
                 && menuKey(item) === 'options');
             if (pos === -1)
                 pos = menus.length;
@@ -6059,34 +6472,297 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * nothing is added to them.
      */
     _syncHelpMenu(items) {
-        if (!this._menuIsOptions)
-            return items;
+        let menuItems = items;
 
-        // An application that attaches a Help menu of its own to the hamburger
-        // menu keeps it as written.
-        const existing = items.find(item => item.type !== 'separator'
-            && menuKey(item) === 'help');
-        if (existing)
-            return items;
+        if (this._menuIsOptions) {
+            // An application that attaches a Help menu of its own to the
+            // hamburger menu keeps its rows as written.
+            const existing = menuItems.find(item => item.type !== 'separator'
+                && menuKey(item) === 'help');
+            if (!existing) {
+                const moved = [];       // the entry that opens Help
+                const helpEntries = []; // "Keyboard shortcuts", "Documentation"
+                const kept = menuItems.map(item =>
+                    this._splitHelpItems(item, moved, helpEntries));
 
-        const moved = [];       // the entry that opens Help
-        const helpEntries = []; // "Keyboard shortcuts", "Documentation", links
+                if (moved.length > 0 || helpEntries.length > 0) {
+                    kept.push(this._submenuItem('Help',
+                        this._trimSeparators(moved.concat(helpEntries))));
+                    menuItems = kept;
+                }
+            }
+        }
 
-        const kept = items.map(item => this._splitHelpItems(item, moved, helpEntries));
+        const helpIndex = menuItems.findIndex(item => isSubmenuItem(item)
+            && (menuKey(item) === 'help'
+                || cleanLabel(item.label || '').trim().toLowerCase() === 'help'));
+        if (helpIndex !== -1) {
+            const help = menuItems[helpIndex];
+            if (!help.__helpSearch) {
+                const copy = copyMenuItem(help, (help.children || []).slice());
+                copy.__helpSearch = true;
+                menuItems = menuItems.slice();
+                menuItems[helpIndex] = copy;
+            }
+            return menuItems;
+        }
 
-        if (moved.length === 0 && helpEntries.length === 0)
-            return items;
+        if (menuItems.length === 0)
+            return menuItems;
 
-        kept.push({
-            type: 'submenu',
-            id: 0,
-            label: 'Help',
-            visible: true,
-            enabled: true,
-            childrenDisplay: 'submenu',
-            children: this._trimSeparators(moved.concat(helpEntries)),
+        menuItems = menuItems.slice();
+        const help = this._submenuItem('Help', []);
+        help.__helpSearch = true;
+        menuItems.push(help);
+        return menuItems;
+    }
+
+    _installHelpSearch(item, container) {
+        if (!item || !container || typeof container.addMenuItem !== 'function')
+            return;
+
+        const normalItems = container._getMenuItems
+            ? container._getMenuItems().slice() : [];
+
+        const searchRow = new PopupMenu.PopupBaseMenuItem({
+            reactive: true,
+            activate: false,
+            hover: false,
+            focusOnHover: false,
         });
-        return kept;
+        searchRow.actor.can_focus = false;
+        searchRow.actor._globalmenuSearchRow = true;
+
+        const entry = new St.Entry({
+            style_class: 'globalmenu-search-entry',
+            hint_text: _('Search'),
+            can_focus: true,
+            track_hover: true,
+            x_expand: true,
+        });
+        entry._globalmenuSearchEntry = true;
+        entry.clutter_text._globalmenuSearchEntry = true;
+        searchRow.addActor(entry, { span: -1, expand: true });
+
+        const resultsSection = new PopupMenu.PopupMenuSection();
+        const state = {
+            container,
+            entry,
+            searchRow,
+            resultsSection,
+            normalItems,
+            results: [],
+            topMenu: null,
+        };
+        container.__helpSearchState = state;
+
+        container.addMenuItem(searchRow, 0);
+        container.addMenuItem(resultsSection, 1);
+        resultsSection.actor.hide();
+
+        const update = () => {
+            if (entry.is_finalized() || container.__helpSearchState !== state)
+                return;
+            const query = (entry.get_text ? entry.get_text()
+                : entry.clutter_text.get_text()).trim();
+            resultsSection.removeAll();
+            state.results = [];
+
+            for (const normal of normalItems) {
+                if (normal && normal.actor && !normal.actor.is_finalized())
+                    normal.actor.visible = !query;
+            }
+
+            if (!query) {
+                resultsSection.actor.hide();
+                this._syncColumnWidths(container);
+                return;
+            }
+
+            const results = this._searchHelpCommands(query);
+            state.results = results;
+            for (const result of results)
+                resultsSection.addMenuItem(this._createSearchResultItem(result));
+
+            if (results.length === 0) {
+                const empty = new PopupMenu.PopupMenuItem(_('No Results'));
+                empty.setSensitive(false);
+                resultsSection.addMenuItem(empty);
+            }
+            resultsSection.actor.show();
+            this._syncColumnWidths(container);
+        };
+
+        try {
+            entry.clutter_text.connect('text-changed', update);
+        } catch (e) {
+            entry.connect('text-changed', update);
+        }
+        entry.clutter_text.connect('key-press-event', (actor, event) => {
+            const symbol = event.get_key_symbol();
+            if ((symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter)
+                    && state.results.length > 0) {
+                this._runHelpSearchResult(state.results[0]);
+                return Clutter.EVENT_STOP;
+            }
+            return Clutter.EVENT_PROPAGATE;
+        });
+    }
+
+    _createSearchResultItem(result) {
+        const item = new PopupMenu.PopupIndicatorMenuItem(result.label);
+        if (item._ornament)
+            item.removeActor(item._ornament);
+        if (item._accel)
+            item.removeActor(item._accel);
+        const pathLabel = new St.Label({
+            text: result.path.join(' > '),
+            style_class: 'globalmenu-search-path',
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        item.addActor(pathLabel, { span: -1, align: St.Align.END });
+        item._signals.connect(item, 'activate',
+            () => this._runHelpSearchResult(result));
+        return item;
+    }
+
+    _runHelpSearchResult(result) {
+        if (!result || !result.item)
+            return;
+        const item = result.item;
+        if (typeof item.__activate === 'function')
+            item.__activate();
+        else
+            this._activateItem(item);
+        this._closeAllMenus();
+    }
+
+    _connectHelpSearchFocus(menu) {
+        if (!menu || menu.__helpFocusConnected)
+            return;
+        menu.__helpFocusConnected = true;
+        menu._signals.connect(menu, 'open-state-changed', (m, open) => {
+            const state = m.__helpSearchState;
+            if (!state || !state.entry || state.entry.is_finalized())
+                return;
+            if (!open) {
+                const text = state.entry.get_text ? state.entry.get_text()
+                    : state.entry.clutter_text.get_text();
+                if (text)
+                    state.entry.set_text('');
+                return;
+            }
+            const focusEntry = () => {
+                if (!m.isOpen || m.__helpSearchState !== state
+                        || !state.entry || state.entry.is_finalized())
+                    return;
+                const current = global.stage.key_focus;
+                if (current === state.entry
+                        || current === state.entry.clutter_text)
+                    return;
+                if (current && current !== m.actor
+                        && current !== state.searchRow.actor
+                        && m.actor.contains(current))
+                    return;
+                state.entry.grab_key_focus();
+            };
+            GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                focusEntry();
+                return GLib.SOURCE_REMOVE;
+            });
+            GLib.timeout_add(GLib.PRIORITY_DEFAULT, 80, () => {
+                focusEntry();
+                return GLib.SOURCE_REMOVE;
+            });
+        });
+    }
+
+    _searchHelpCommands(query) {
+        const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+        if (!terms.length)
+            return [];
+
+        const entries = [];
+        for (const menu of this._menus) {
+            if (!menu || !menu._barItem)
+                continue;
+            const label = cleanLabel(menu._barItem.label || '').trim();
+            if (!label)
+                continue;
+            this._collectHelpSearchEntries(menu._barItem, [label], false, entries);
+        }
+
+        if (this._appMenu && this._appMenu._getMenuItems) {
+            const appLabel = this._appNameText || _('Application');
+            for (const item of this._appMenu._getMenuItems()) {
+                if (!item || !item.actor || item.actor.is_finalized()
+                        || !item.actor.visible || item.sensitive === false
+                        || typeof item.__activate !== 'function')
+                    continue;
+                const label = item.label && typeof item.label.get_text === 'function'
+                    ? item.label.get_text().trim() : '';
+                if (!label)
+                    continue;
+                entries.push({
+                    item,
+                    label,
+                    path: [appLabel, label],
+                    order: entries.length,
+                });
+            }
+        }
+
+        const lowerQuery = query.toLowerCase();
+        const matches = [];
+        for (const entry of entries) {
+            const haystack = (entry.label + ' ' + entry.path.join(' ')).toLowerCase();
+            if (!terms.every(term => haystack.indexOf(term) !== -1))
+                continue;
+            const label = entry.label.toLowerCase();
+            let score = 2;
+            if (label === lowerQuery)
+                score = 0;
+            else if (label.startsWith(lowerQuery))
+                score = 1;
+            entry.score = score;
+            matches.push(entry);
+        }
+
+        matches.sort((a, b) => a.score - b.score || a.order - b.order);
+        return matches.slice(0, HELP_SEARCH_RESULT_LIMIT);
+    }
+
+    _collectHelpSearchEntries(node, path, nested, out) {
+        for (const child of (node && node.children) || []) {
+            if (!child || child.visible === false)
+                continue;
+            if (child.type === 'separator' || child.type === 'buttonRow')
+                continue;
+            if (isBlankItem(child))
+                continue;
+            if (!nested && (child.__about || child.__settings
+                    || this._leavesQuitRowOut(child)))
+                continue;
+
+            const label = cleanLabel(child.label || '').trim();
+            const section = child.childrenDisplay === 'section';
+            const submenu = child.childrenDisplay === 'submenu'
+                || (!section && child.children && child.children.length > 0);
+
+            if (section) {
+                this._collectHelpSearchEntries(child, path, nested, out);
+            } else if (submenu) {
+                this._collectHelpSearchEntries(child,
+                    label ? path.concat([label]) : path, true, out);
+            } else if (isLeafItem(child) && child.enabled !== false && label) {
+                out.push({
+                    item: child,
+                    label,
+                    path: path.concat([label]),
+                    order: out.length,
+                });
+            }
+        }
     }
 
     /**
@@ -6195,6 +6871,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         // Built ahead of opening (see _warmStep), and from what the application
         // gave the last time when the build did not reach it.
         menu._prepareOpen = () => this._populateMenu(item, menu, false);
+        menu._syncColumns = () => this._syncColumnWidths(menu._section);
         this._menuSignatures[this._menus.length] = this._itemSignature(item);
 
         this._menusManager.addMenu(menu);
@@ -6260,7 +6937,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         return [item.id || 0, item.action || '', item.label, item.type,
             item.enabled ? 1 : 0, item.toggleState ? 1 : 0,
-            item.accel || '', item.iconKey || item.iconName || this._entryIconName(item),
+            item.accel || '', item.iconKey || item.iconName
+                || (item.gicon ? 'gicon' : '') || fallbackIconName(item.label),
             item.children.map(child => this._itemSignature(child)).join('\u0002')]
             .join('\u0001');
     }
@@ -6319,6 +6997,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         const records = this._newRowRecords();
         this._populate(item, menu._section, false, undefined,
             this._memoryFor(item.label), undefined, live, records);
+
+        if (item.__helpSearch && menu._section.__helpSearchState) {
+            const state = menu._section.__helpSearchState;
+            state.topMenu = menu;
+            menu.__helpSearchState = state;
+            this._connectHelpSearchFocus(menu);
+        }
 
         menu._rowRecords = records;
         menu._rowRoot = item;
@@ -6381,7 +7066,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             }
 
             const icon = child.iconKey || child.iconName
-                || this._entryIconName(child);
+                || (child.gicon ? 'gicon' : '') || fallbackIconName(child.label);
             if ((child.children || []).length > 0
                     || child.childrenDisplay === 'submenu') {
                 const inner = shallowSubmenus ? ''
@@ -6522,8 +7207,16 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._refillSubmenu(records, record, live);
         }
 
-        for (const record of records.list)
-            this._updateRowRecord(record, live);
+        const changedColumns = new Set();
+        for (const record of records.list) {
+            if (this._updateRowRecord(record, live) && live && record.widget) {
+                const container = this._columnContainer(record.widget.actor);
+                if (container)
+                    changedColumns.add(container);
+            }
+        }
+        for (const container of changedColumns)
+            this._syncColumnWidths(container);
         if (menu._barItem) {
             menu._rowRoot = menu._barItem;
             menu._structureSignature = this._structureSignature(menu._barItem);
@@ -6636,6 +7329,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         if (this._appMenu && this._appMenu.isOpen && this._appMenu._rowRecords)
             menus.push(this._appMenu);
 
+        const changedColumns = new Set();
         let touched = false;
         for (const menu of menus) {
             const recordsById = menu._rowRecords.byId;
@@ -6648,12 +7342,18 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 for (const record of list) {
                     if (current && record.item !== current)
                         continue;
-                    this._updateRowRecord(record, true);
+                    if (this._updateRowRecord(record, true) && record.widget) {
+                        const container = this._columnContainer(record.widget.actor);
+                        if (container)
+                            changedColumns.add(container);
+                    }
                     touched = true;
                 }
             }
         }
 
+        for (const container of changedColumns)
+            this._syncColumnWidths(container);
         if (touched)
             this._scheduleMemorySave();
     }
@@ -6753,6 +7453,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         for (const row of rows)
             container.addMenuItem(row.item);
 
+        if (item.__helpSearch)
+            this._installHelpSearch(item, container);
+        this._syncColumnWidths(container);
+
         // What the rows of an open menu show is kept, and written out once the
         // menus have stopped changing (see _scheduleMemorySave).
         if (live && rowPath.length === 0)
@@ -6798,6 +7502,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 // The stock open checks the height after showing the submenu.
                 // Show it now so the same height decides both animations.
                 menu.actor.show();
+                this._syncColumnWidths(menu);
                 const animateClose = animate
                     && Main.wm.desktop_effects_menus
                     && !menu._needsScrollbar();
@@ -6814,6 +7519,11 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 const childStart = records ? records.list.length : 0;
                 this._populate(item, submenuItem.menu, true, undefined, memory, rowPath,
                     live, records, submenuItem.menu);
+                if (item.__helpSearch && submenuItem.menu.__helpSearchState) {
+                    const state = submenuItem.menu.__helpSearchState;
+                    state.topMenu = submenuItem.menu;
+                    this._connectHelpSearchFocus(submenuItem.menu);
+                }
                 if (record) {
                     record.childRecords = records ? records.list.slice(childStart) : [];
                     record.structure = this._structureSignature(item, true);
@@ -6878,7 +7588,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             menuItem.setSensitive(false);
 
         menuItem._signals.connect(menuItem, 'activate',
-            () => this._activateItem(item));
+            item.__activate ? () => item.__activate() : () => this._activateItem(item));
         return menuItem;
     }
 
@@ -6935,7 +7645,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 return false;
 
             return child.toggleType === 'checkmark' || child.toggleType === 'radio'
-                || !!iconGIcon(child) || !!child.iconName || !!this._entryIconName(child);
+                || !!child.gicon || !!iconGIcon(child) || !!child.iconName
+                || !!fallbackIconName(child.label);
         });
     }
 
@@ -6993,17 +7704,6 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     }
 
     /**
-     * _entryIconName:
-     * The icon of a row of an application that sends no icons at all.
-     */
-    _entryIconName(item) {
-        if (this._appHasIcons)
-            return '';
-
-        return fallbackIconName(item.label);
-    }
-
-    /**
      * _useIconSlot:
      * Reserve the leading icon column of a row that has no icon.
      *
@@ -7045,15 +7745,19 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * none but the menu shows a leading column.
      */
     _applyIcon(icon, item) {
-        const gicon = iconGIcon(item);
-        const iconName = item.iconName || this._entryIconName(item);
+        const gicon = item.gicon || iconGIcon(item);
+        const iconName = item.iconName || fallbackIconName(item.label);
 
-        if (gicon)
+        if (gicon) {
             icon.gicon = gicon;
-        else if (iconName)
+            icon.icon_type = St.IconType.FULLCOLOR;
+        } else if (iconName) {
             icon.icon_name = iconName;
-        else
+            if (item.symbolic)
+                icon.icon_type = St.IconType.SYMBOLIC;
+        } else {
             this._useIconSlot(icon);
+        }
     }
 
     /**
@@ -7677,6 +8381,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         }
         this._systemRecentItems = null;
         this._systemForceQuitItem = null;
+        this._systemForceQuitMenu = null;
+        this._systemForceQuitMode = '';
+        this._systemForceQuitSignature = '';
+        this._forceQuitTargetWindows = null;
         if (this._menusManager) {
             this._menusManager.destroy();
             this._menusManager = null;

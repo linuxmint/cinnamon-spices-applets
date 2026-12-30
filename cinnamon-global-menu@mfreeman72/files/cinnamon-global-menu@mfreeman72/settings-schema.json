@@ -79,6 +79,16 @@
             "Mac-like": "mac"
         }
     },
+    "hover-delay": {
+        "type": "spinbutton",
+        "default": 200,
+        "min": 0,
+        "max": 1000,
+        "step": 50,
+        "units": "ms",
+        "description": "Menu hover delay",
+        "tooltip": "In Mac-like menu click mode, how long the pointer must rest on another menu title before the open menu switches to it, in milliseconds.  0 switches at once."
+    },
     "section-menu-size": {
         "type": "section",
         "description": "Menu size"
