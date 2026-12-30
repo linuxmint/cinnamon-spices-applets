@@ -28,6 +28,10 @@ const OPTIONS_NAME = 'org.cinnamon.GlobalMenu';
 const OPTIONS_PATH = '/org/cinnamon/GlobalMenu';
 const OPTIONS_IFACE = 'org.cinnamon.GlobalMenu.Options';
 
+/**
+ * makeDirectoryAsync:
+ * Make @path and its missing parents without blocking the panel.
+ */
 function makeDirectoryAsync(path, callback) {
     const dir = Gio.File.new_for_path(path);
     const parent = dir.get_parent();
@@ -54,6 +58,11 @@ function makeDirectoryAsync(path, callback) {
         make();
 }
 
+/**
+ * writeTextFile:
+ * Write @text to @path without blocking the panel.  The parent directory is
+ * made first if it is missing; a failure is ignored.
+ */
 function writeTextFile(path, text) {
     makeDirectoryAsync(GLib.path_get_dirname(path), () => {
         try {
@@ -64,11 +73,11 @@ function writeTextFile(path, text) {
                     try {
                         file.replace_contents_finish(res);
                     } catch (e) {
-                        // The cache is a convenience; the registry works without it.
+                        // The file is a convenience; the caller works without it.
                     }
                 });
         } catch (e) {
-            // The cache is a convenience; the registry works without it.
+            // The file is a convenience; the caller works without it.
         }
     });
 }
@@ -261,6 +270,19 @@ var Registrar = class Registrar {
             this._entriesLoaded = true;
             this._markReady();
         });
+        // Forget windows of applications that exit, whether another registrar
+        // owns the name or this applet does.
+        if (!this._nameWatchId) {
+            this._nameWatchId = Gio.DBus.session.signal_subscribe(
+                'org.freedesktop.DBus', 'org.freedesktop.DBus', 'NameOwnerChanged',
+                '/org/freedesktop/DBus', null, Gio.DBusSignalFlags.NONE,
+                (conn, sender, path, iface, signal, params) => {
+                    const [name, oldOwner, newOwner] = params.deep_unpack();
+                    if (!newOwner)
+                        this._forgetOwner(name);
+                });
+        }
+
         // Watch the name first: a reload hands the name over from the old
         // instance to this one, and the release must not be missed.
         this._watchRegistrarName();
@@ -562,19 +584,8 @@ var Registrar = class Registrar {
                 }
                 this._owner = false;
                 this._entries.clear();
+                this._scheduleSave();
             });
-
-        // Forget windows of applications that exited.
-        if (!this._nameWatchId) {
-            this._nameWatchId = Gio.DBus.session.signal_subscribe(
-                'org.freedesktop.DBus', 'org.freedesktop.DBus', 'NameOwnerChanged',
-                '/org/freedesktop/DBus', null, Gio.DBusSignalFlags.NONE,
-                (conn, sender, path, iface, signal, params) => {
-                    const [name, oldOwner, newOwner] = params.deep_unpack();
-                    if (!newOwner)
-                        this._forgetOwner(name);
-                });
-        }
 
         this._clientMode = false;
         this._markReady();
@@ -673,14 +684,19 @@ var Registrar = class Registrar {
     }
 
     _forgetOwner(owner) {
+        let removed = false;
         for (const [xid, entry] of this._entries) {
-            if (entry.busName === owner)
+            if (entry.busName === owner) {
                 this._entries.delete(xid);
+                removed = true;
+            }
         }
         for (const [xid, entry] of this._options) {
             if (entry.busName === owner)
                 this._options.delete(xid);
         }
+        if (removed)
+            this._scheduleSave();
     }
 
     _onMethodCall(conn, sender, objectPath, ifaceName, methodName, params, invocation) {

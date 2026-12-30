@@ -646,10 +646,10 @@ var MenuClient = class MenuClient {
      * Drop all pending subtree reads.  A whole-tree read is kept.
      */
     cancelSubtreeRefreshes() {
-        for (const parentId of Array.from(this._refreshParents)) {
-            if (parentId !== 0)
-                this._refreshParents.delete(parentId);
-        }
+        const whole = this._refreshParents.has(0);
+        this._refreshParents.clear();
+        if (whole)
+            this._refreshParents.add(0);
     }
 
     destroy() {
@@ -676,6 +676,7 @@ var MenuClient = class MenuClient {
             this._signalIds = [];
             this._proxy = null;
         }
+        this._items.clear();
         this._root = new MenuItem(0, {});
         this._lastLayout = null;
     }
@@ -729,13 +730,12 @@ var MenuClient = class MenuClient {
         if (this._destroyed || this._refreshBusy || this._refreshParents.size === 0)
             return;
 
-        const parents = Array.from(this._refreshParents);
         let parentId;
-        if (parents.includes(0)) {
+        if (this._refreshParents.has(0)) {
             parentId = 0;
             this._refreshParents.clear();
         } else {
-            parentId = parents[0];
+            parentId = this._refreshParents.values().next().value;
             this._refreshParents.delete(parentId);
         }
 

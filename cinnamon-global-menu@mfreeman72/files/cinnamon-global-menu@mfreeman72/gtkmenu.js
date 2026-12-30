@@ -120,7 +120,7 @@ var GtkMenuClient = class GtkMenuClient {
         this._models = new Map();   // "sub:menu" -> array of item attribute dictionaries
         this._entries = new Map();  // generated item id -> action name
         this._items = new Map();    // generated item id -> item of the current tree
-        this._actionInfo = new Map();  // "path name" -> { signature } of an action
+        this._actionInfo = new Map();  // "path name" -> parameter signature
         this._actionNames = new Set();  // "path name" of every action a group holds
         this._actionGroups = new Set();   // paths whose actions were read
         this._actionsRequested = new Set();  // paths asked about, once
@@ -259,7 +259,11 @@ var GtkMenuClient = class GtkMenuClient {
                     try {
                         conn.call_finish(res);
                     } catch (e) {
-                        log(`Global Menu: activating ${entry.action} failed: ${e.message}`);
+                        // An action that quits the application disconnects it
+                        // before it can answer.
+                        if (!/org\.freedesktop\.DBus\.Error\.(NoReply|ServiceUnknown|NameHasNoOwner)/
+                                .test(e.message || ''))
+                            log(`Global Menu: activating ${entry.action} failed: ${e.message}`);
                     }
                 });
         });
@@ -273,7 +277,7 @@ var GtkMenuClient = class GtkMenuClient {
     _describe(actionTarget, callback) {
         const key = `${actionTarget.path} ${actionTarget.name}`;
         if (this._actionInfo.has(key)) {
-            callback(this._actionInfo.get(key).signature);
+            callback(this._actionInfo.get(key));
             return;
         }
 
@@ -295,11 +299,11 @@ var GtkMenuClient = class GtkMenuClient {
                     for (const name in actions) {
                         const [, signature] = actions[name];
                         this._actionInfo.set(`${actionTarget.path} ${name}`,
-                            { signature: signature || '' });
+                            signature || '');
                     }
                 }
 
-                callback((this._actionInfo.get(key) || { signature: '' }).signature);
+                callback(this._actionInfo.get(key) || '');
             });
     }
 
@@ -345,19 +349,19 @@ var GtkMenuClient = class GtkMenuClient {
      * than greying all of them.
      */
     _loadActions() {
-        const paths = [];
+        const paths = new Set();
         for (const entry of this._entries.values()) {
             const target = this._actionTarget(entry.action);
-            if (!this._actionsRequested.has(target.path) && paths.indexOf(target.path) === -1)
-                paths.push(target.path);
+            if (!this._actionsRequested.has(target.path))
+                paths.add(target.path);
         }
 
-        if (paths.length === 0) {
+        if (paths.size === 0) {
             this._actionsLoaded = true;
             return;
         }
 
-        let pending = paths.length;
+        let pending = paths.size;
         for (const path of paths) {
             this._actionsRequested.add(path);
 
@@ -378,8 +382,11 @@ var GtkMenuClient = class GtkMenuClient {
                     // whole truth would grey every row as a heading.
                     if (actions && Object.keys(actions).length > 0) {
                         this._actionGroups.add(path);
-                        for (const name in actions)
+                        for (const name in actions) {
+                            const [, signature] = actions[name];
                             this._actionNames.add(`${path} ${name}`);
+                            this._actionInfo.set(`${path} ${name}`, signature || '');
+                        }
                     }
 
                     if (this._destroyed || --pending > 0)
@@ -410,6 +417,9 @@ var GtkMenuClient = class GtkMenuClient {
         this._models.clear();
         this._entries.clear();
         this._items.clear();
+        this._actionInfo.clear();
+        this._actionNames.clear();
+        this._actionGroups.clear();
     }
 
     // -------------------------------------------------------------------
@@ -777,7 +787,7 @@ var GtkMenuClient = class GtkMenuClient {
 
         for (let i = 0; i < group.n_children(); i++) {
             const pair = group.get_child_value(i);
-            const key = pair.get_child_value(0).get_string();
+            const key = pair.get_child_value(0).deep_unpack();
             if (key.indexOf(':section') !== 0 && key.indexOf(':submenu') !== 0)
                 continue;
 

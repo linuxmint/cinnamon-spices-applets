@@ -23,6 +23,8 @@ const Meta = imports.gi.Meta;
 const PopupMenu = imports.ui.popupMenu;
 const Settings = imports.ui.settings;
 const DocInfo = imports.misc.docInfo;
+const GnomeSession = imports.misc.gnomeSession;
+const ScreenSaver = imports.misc.screenSaver;
 const Extension = imports.ui.extension;
 const SignalManager = imports.misc.signalManager;
 const St = imports.gi.St;
@@ -31,7 +33,7 @@ const Util = imports.misc.util;
 const UUID = 'cinnamon-global-menu@mfreeman72';
 const Gettext = imports.gettext;
 
-Gettext.bindtextdomain(UUID, GLib.get_user_data_dir() + '/locale');
+Gettext.bindtextdomain(UUID, GLib.get_home_dir() + '/.local/share/locale');
 
 function _(text) {
     return Gettext.dgettext(UUID, text);
@@ -54,7 +56,7 @@ function localModule(path) {
 
 const { MenuClient } = localModule('./dbusmenu');
 const { GtkMenuClient } = localModule('./gtkmenu');
-const { Registrar } = localModule('./registrar');
+const { Registrar, makeDirectoryAsync, writeTextFile } = localModule('./registrar');
 
 // How long to coalesce menu tree changes before touching the panel.
 const UPDATE_DELAY_MS = 30;
@@ -294,16 +296,7 @@ function formatAccel(accel) {
     }
 }
 
-/**
- * plainAccel:
- * The readable text of an accelerator GTK cannot read.
- *
- * GTK wants the name of a key, not the mark on it ("comma", not ","), and a
- * program may send something it does not know.  The parts are then named here,
- * so that a row never shows a name like "<Primary>" - that is GTK's name for
- * the Ctrl key of the desktop, and it says nothing to the person reading the
- * menu.
- */
+// How the modifier keys are written when GTK cannot read an accelerator.
 const ACCEL_MODIFIERS = {
     primary: 'Ctrl', control: 'Ctrl', ctrl: 'Ctrl',
     shift: 'Shift',
@@ -416,6 +409,8 @@ function isBlankItem(item) {
  * never came in.
  */
 function setClient(item, client) {
+    if (item.__client === client)
+        return;
     Object.defineProperty(item, '__client',
         { value: client, writable: true, configurable: true });
 }
@@ -712,8 +707,16 @@ function isAboutItem(item) {
  * quitsWithCtrlQ).
  */
 function isQuitItem(item) {
-    return isLeafItem(item)
-        && /\b(quit|exit)\b/i.test(cleanLabel(item.label || ''));
+    if (!isLeafItem(item))
+        return false;
+    const label = cleanLabel(item.label || '').trim();
+    if (!/\b(quit|exit)\b/i.test(label))
+        return false;
+    // A file name can contain the word ("quit-notes.txt"); a Quit command
+    // starts with it without a file extension, or carries Ctrl+Q.
+    return (/^(quit|exit)\b/i.test(label)
+            && !/\.[a-z0-9]{1,8}$/i.test(label))
+        || isQuitAccel(item.accel);
 }
 
 /**
@@ -1142,58 +1145,6 @@ function isPopupWindow(win) {
 }
 
 /**
- * writeTextFile:
- * Write @text to @path without blocking the panel.
- *
- * The parent directory is made first if it is missing.  The data is a
- * convenience only, so a failure is ignored.
- */
-function makeDirectoryAsync(path, callback) {
-    const dir = Gio.File.new_for_path(path);
-    const parent = dir.get_parent();
-    const parentPath = parent ? parent.get_path() : null;
-    const make = () => {
-        try {
-            dir.make_directory_async(GLib.PRIORITY_DEFAULT, null,
-                (folder, res) => {
-                    try {
-                        folder.make_directory_finish(res);
-                    } catch (e) {
-                        // The directory is already there, or cannot be made.
-                    }
-                    callback();
-                });
-        } catch (e) {
-            callback();
-        }
-    };
-
-    if (parentPath && parentPath !== path)
-        makeDirectoryAsync(parentPath, make);
-    else
-        make();
-}
-
-function writeTextFile(path, text) {
-    makeDirectoryAsync(GLib.path_get_dirname(path), () => {
-        try {
-            Gio.File.new_for_path(path).replace_contents_async(
-                ByteArray.fromString(text), null, false,
-                Gio.FileCreateFlags.REPLACE_DESTINATION, null,
-                (file, res) => {
-                    try {
-                        file.replace_contents_finish(res);
-                    } catch (e) {
-                        // The file is a convenience; the menu works without it.
-                    }
-                });
-        } catch (e) {
-            // The file is a convenience; the menu works without it.
-        }
-    });
-}
-
-/**
  * appmenuGtkModuleInstalled:
  * Whether the appmenu-gtk3-module package is installed.
  *
@@ -1201,41 +1152,103 @@ function writeTextFile(path, text) {
  * which is under /usr/lib/<triplet>/ on Debian and Ubuntu and under
  * /usr/lib64/ on Fedora.  The installer checks the same files.
  */
-function appmenuGtkModuleInstalled() {
-    for (const base of ['/usr/lib', '/usr/lib64', '/usr/local/lib']) {
-        let enumerator = null;
-        try {
-            if (Gio.File.new_for_path(
-                GLib.build_filenamev([base, 'gtk-3.0', 'modules',
-                    'libappmenu-gtk-module.so'])).query_exists(null))
-                return true;
+function appmenuGtkModuleInstalled(callback) {
+    const bases = ['/usr/lib', '/usr/lib64', '/usr/local/lib'];
+    const filename = 'libappmenu-gtk-module.so';
 
-            enumerator = Gio.File.new_for_path(base).enumerate_children(
-                'standard::name,standard::type',
-                Gio.FileQueryInfoFlags.NONE, null);
-            let info;
-            while ((info = enumerator.next_file(null))) {
-                if (info.get_file_type() !== Gio.FileType.DIRECTORY)
-                    continue;
-                if (Gio.File.new_for_path(GLib.build_filenamev([base,
-                    info.get_name(), 'gtk-3.0', 'modules',
-                    'libappmenu-gtk-module.so'])).query_exists(null))
-                    return true;
-            }
-        } catch (e) {
-            // The directory is absent, or cannot be read.
-        } finally {
-            if (enumerator) {
+    const exists = (path, done) => {
+        Gio.File.new_for_path(path).query_info_async(
+            Gio.FILE_ATTRIBUTE_STANDARD_TYPE, Gio.FileQueryInfoFlags.NONE,
+            GLib.PRIORITY_DEFAULT, null, (file, res) => {
+                let found = false;
                 try {
-                    enumerator.close(null);
+                    found = !!file.query_info_finish(res);
                 } catch (e) {
-                    // Nothing left to close.
+                    // The file is absent.
                 }
-            }
-        }
-    }
+                done(found);
+            });
+    };
 
-    return false;
+    const close = enumerator => {
+        try {
+            enumerator.close_async(GLib.PRIORITY_DEFAULT, null, () => {});
+        } catch (e) {
+            // Already closed.
+        }
+    };
+
+    const modulePath = (base, octet) => GLib.build_filenamev(
+        octet ? [base, octet, 'gtk-3.0', 'modules', filename]
+            : [base, 'gtk-3.0', 'modules', filename]);
+
+    const scanBase = (index, done) => {
+        if (index >= bases.length) {
+            done(false);
+            return;
+        }
+        const base = bases[index];
+        exists(modulePath(base), found => {
+            if (found) {
+                done(true);
+                return;
+            }
+            Gio.File.new_for_path(base).enumerate_children_async(
+                'standard::name,standard::type',
+                Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null,
+                (file, res) => {
+                    let enumerator = null;
+                    try {
+                        enumerator = file.enumerate_children_finish(res);
+                    } catch (e) {
+                        // The directory is absent, or cannot be read.
+                    }
+                    if (!enumerator) {
+                        scanBase(index + 1, done);
+                        return;
+                    }
+                    const nextBatch = () => {
+                        enumerator.next_files_async(32, GLib.PRIORITY_DEFAULT,
+                            null, (source, res2) => {
+                                let files = [];
+                                try {
+                                    files = source.next_files_finish(res2);
+                                } catch (e) {
+                                    // The directory cannot be read.
+                                }
+                                if (!files.length) {
+                                    close(source);
+                                    scanBase(index + 1, done);
+                                    return;
+                                }
+                                const scanNext = i => {
+                                    if (i >= files.length) {
+                                        nextBatch();
+                                        return;
+                                    }
+                                    const info = files[i];
+                                    if (info.get_file_type() !== Gio.FileType.DIRECTORY) {
+                                        scanNext(i + 1);
+                                        return;
+                                    }
+                                    exists(modulePath(base, info.get_name()), result => {
+                                        if (result) {
+                                            close(source);
+                                            done(true);
+                                        } else {
+                                            scanNext(i + 1);
+                                        }
+                                    });
+                                };
+                                scanNext(0);
+                            });
+                    };
+                    nextBatch();
+                });
+        });
+    };
+
+    scanBase(0, callback);
 }
 
 /**
@@ -1261,6 +1274,47 @@ var GlobalMenuWarningSource = class GlobalMenuWarningSource extends MessageTray.
 
     open() {
         // Keep the warning on screen; only its close button dismisses it.
+    }
+};
+
+/**
+ * GlobalSubMenuMenuItem:
+ * A submenu row that prepares its menu before the menu starts to open.
+ */
+var GlobalSubMenuMenuItem = class GlobalSubMenuMenuItem extends PopupMenu.PopupSubMenuMenuItem {
+    _init(text, beforeOpen) {
+        super._init(text);
+        this._beforeOpen = beforeOpen;
+    }
+
+    _openMenu(animate) {
+        if (!this.menu.isOpen)
+            this._beforeOpen(animate);
+        this.menu.open(animate);
+    }
+
+    activate(event) {
+        this._openMenu(true);
+    }
+
+    _onButtonReleaseEvent(actor) {
+        if (!this.menu.isOpen)
+            this._beforeOpen(true);
+        super._onButtonReleaseEvent(actor);
+    }
+
+    _onKeyPressEvent(actor, event) {
+        const symbol = event.get_key_symbol();
+        const rtl = this.actor.get_direction() === St.TextDirection.RTL;
+        const shouldOpen = (symbol === Clutter.KEY_Right && !rtl)
+            || (symbol === Clutter.KEY_Left && rtl);
+
+        if (shouldOpen) {
+            this._openMenu(true);
+            this.menu.actor.navigate_focus(null, Gtk.DirectionType.DOWN, false);
+            return true;
+        }
+        return super._onKeyPressEvent(actor, event);
     }
 };
 
@@ -1363,8 +1417,10 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
         });
 
         // What fills the menu before it opens, or null when its rows are
-        // already there (see _queuePopulate).
+        // already there (see _queuePopulate).  _prepareEachOpen runs on every
+        // open, for the Recent Items of the System menu.
         this._prepareOpen = null;
+        this._prepareEachOpen = null;
         this._rowRecords = null;  // the rows of the menu, by item id
         this._rowRoot = null;     // the item whose rows they are
         this._structureSignature = ''; // shape of the rows that were built
@@ -1413,13 +1469,16 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
      * opened instead, and only when what it shows has changed.
      */
     open(animate) {
-        if (!this.isOpen && this._prepareOpen) {
+        if (!this.isOpen) {
             const prepare = this._prepareOpen;
             this._prepareOpen = null;
             // A row that cannot be built must not keep the whole menu shut: an
             // error here used to leave the panel's menu buttons doing nothing.
             try {
-                prepare();
+                if (prepare)
+                    prepare();
+                if (this._prepareEachOpen)
+                    this._prepareEachOpen();
             } catch (e) {
                 logError(e, 'Global Menu: could not build the menu');
             }
@@ -1431,6 +1490,43 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
         this._syncScrollbar();
 
         super.open(animate);
+    }
+
+    /**
+     * close:
+     * Close the menu and reset every submenu to its closed state first.
+     *
+     * The stock close leaves an open submenu for the menu actor to unmap,
+     * which can happen after the menu is opened again.  Closing the submenus
+     * here hides them without an animation, before the menu starts to close.
+     */
+    close(animate) {
+        if (this.isOpen) {
+            this._closeSubmenusNow(this._section);
+            this._closeSubmenusNow(this);
+        }
+        super.close(animate);
+    }
+
+    /**
+     * _closeSubmenusNow:
+     * Close every submenu of @menu at once, without animation.  Closed
+     * submenus are walked too, so a child that was left open is reset as well.
+     */
+    _closeSubmenusNow(menu) {
+        if (!menu)
+            return;
+
+        for (const item of menu._getMenuItems()) {
+            if (item instanceof PopupMenu.PopupMenuSection) {
+                this._closeSubmenusNow(item);
+            } else if (item instanceof PopupMenu.PopupSubMenuMenuItem
+                    && item.menu) {
+                this._closeSubmenusNow(item.menu);
+                if (item.menu.isOpen)
+                    item.menu.close(false);
+            }
+        }
     }
 
     /**
@@ -1511,6 +1607,7 @@ var GlobalMenuPopup = class GlobalMenuPopup extends Applet.AppletPopupMenu {
             this._refillId = 0;
         }
         this._prepareOpen = null;
+        this._prepareEachOpen = null;
         this._rowRecords = null;
         this._rowRoot = null;
         this._structureSignature = '';
@@ -1575,6 +1672,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._appNameText = '';
         this._appMenuHasQuit = false;
         this._quitAccel = '';         // keybinding of the entry the panel's Quit replaces
+        this._quitItem = null;        // the application's own Quit entry
         this._resubscribed = false;   // menu model came back empty once
         this._menuOwnerWindow = null; // window the panel's menus come from
         this._menuOwnerAppName = '';  // and the application it belongs to
@@ -1586,7 +1684,9 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._preferenceLabels = '';
         this._titleHost = null;       // the title menu the application exports
         this._titleHostSignature = '';
-        this._systemMenu = null;       // the system menu at the far left
+        this._systemMenu = null;           // the system menu at the far left
+        this._systemRecentItems = null;    // its Recent Items submenu
+        this._systemForceQuitItem = null;  // its Force Quit row
         this._systemButton = null;
         this._recentApps = [];        // applications used recently
         this._recentAppsLoaded = false; // the history has been read back
@@ -1604,6 +1704,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._aboutToShowTimers = new Map(); // item -> delayed AboutToShow timer
         this._lookupToken = 0;
         this._actionWatchId = 0;     // timer raising a window a menu entry opened
+        this._fileManagerIdValue = null; // cached file manager desktop file id
         this._desktopFallback = false; // the desktop's menus stand in for a window
         this._appMenuEmpty = true;
 
@@ -1666,9 +1767,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * exports GTK3 menus is not installed.
      */
     _warnIfAppmenuModuleMissing() {
-        if (appmenuGtkModuleInstalled())
-            return;
+        appmenuGtkModuleInstalled(installed => {
+            if (!installed && !this._removed)
+                this._showAppmenuModuleWarning();
+        });
+    }
 
+    _showAppmenuModuleWarning() {
         // A reload must not stack another copy on the warning already shown.
         const shown = Main.messageTray._notification;
         const pending = Main.messageTray._notificationQueue || [];
@@ -1774,8 +1879,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._menusManager = new MenuClickManager(this);
 
         this._systemMenu = new GlobalMenuPopup(this._systemButton, this._panelOrientation);
+        this._systemMenu._prepareEachOpen = () => this._refreshRecentItems();
         this._menusManager.addMenu(this._systemMenu);
         this._trackMenuButton(this._systemButton, this._systemMenu);
+        this._buildSystemMenu();
 
         // The application name has a small menu of its own, like the application
         // menu on the left of the macOS menu bar.
@@ -1905,12 +2012,15 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * The desktop file id of the program the system opens folders with.
      */
     _fileManagerId() {
+        if (this._fileManagerIdValue !== null)
+            return this._fileManagerIdValue;
         try {
             const info = Gio.AppInfo.get_default_for_type('inode/directory', false);
-            return info && info.get_id ? (info.get_id() || '') : '';
+            this._fileManagerIdValue = info && info.get_id ? (info.get_id() || '') : '';
         } catch (e) {
-            return '';
+            this._fileManagerIdValue = '';
         }
+        return this._fileManagerIdValue;
     }
 
     /**
@@ -1967,6 +2077,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._appLabel.set_text(label);
         this.set_applet_tooltip(label);
         this._buildAppMenu();
+        this._updateSystemForceQuit();
     }
 
     /**
@@ -2087,7 +2198,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         let any = false;
         const addRow = (child, stayActive) => {
             setClient(child, this._client);
-            const item = this._createShellItem(child, false, iconColumn);
+            const item = this._createShellItem(child, false, iconColumn,
+                undefined, undefined, undefined, undefined, this._appMenu);
             if (!item)
                 return;
             // While the menu bar is greyed out, only Quit stays usable in the
@@ -2312,7 +2424,6 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         }
 
         this._closeAllMenus();
-        this._buildSystemMenu();
         this._systemMenu.open(true);
     }
 
@@ -2320,8 +2431,9 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * _buildSystemMenu:
      * Fill the system menu in the order macOS uses it.
      *
-     * It is rebuilt every time it opens: the application name of Force Quit and
-     * the entries of Recent Items change while the applet runs.
+     * Built once, when the applet starts.  The changing rows are updated
+     * separately: Force Quit by _updateSystemForceQuit and Recent Items by
+     * _refreshRecentItems.
      */
     _buildSystemMenu() {
         this._systemMenu.removeAll();
@@ -2340,18 +2452,11 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             pendingSeparator = any;
         };
         const addEntry = (label, activate, sensitive, iconKey) => {
-            const item = new PopupMenu.PopupIndicatorMenuItem(label);
-            const iconName = appletIcon(iconKey);
-            if (iconName) {
-                item._icon.icon_name = iconName;
-                item._icon.icon_type = St.IconType.SYMBOLIC;
-            } else {
-                this._useIconSlot(item._icon);
-            }
-            item._ornament.set_width(this._menuSlotSize());
+            const item = this._createAppEntry(label, activate, true, undefined,
+                appletIcon(iconKey));
             item.setSensitive(sensitive !== false);
-            item._signals.connect(item, 'activate', activate);
             add(item);
+            return item;
         };
 
         const systemInformation = this._systemInformationAction();
@@ -2363,29 +2468,47 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         addEntry(_('Software Manager'), () => this._launchSoftwareManager(), true, 'software');
         addSeparator();
 
-        add(this._recentItemsMenu());
+        this._systemRecentItems = this._recentItemsMenu();
+        add(this._systemRecentItems);
         addEntry(_('Clear Recent Items'), () => this._clearRecentItems(), true, 'clearRecent');
         addSeparator();
 
-        const target = this._forceQuitTarget();
-        addEntry(target ? _('Force Quit %s').format(target) : _('Force Quit'),
-            () => this._forceQuitApplication(), !!target, 'forceQuit');
+        this._systemForceQuitItem = addEntry(_('Force Quit'),
+            () => this._forceQuitApplication(), false, 'forceQuit');
         addSeparator();
 
         addEntry(_('Sleep'), () => this._sleep(), true, 'sleep');
-        addEntry(_('Restart'), () => this._sessionQuit('--reboot'), true, 'restart');
-        addEntry(_('Shut Down'), () => this._sessionQuit('--power-off'), true, 'shutdown');
+        addEntry(_('Restart'), () => this._sessionQuit('restart'), true, 'restart');
+        addEntry(_('Shut Down'), () => this._sessionQuit('shutdown'), true, 'shutdown');
         addSeparator();
 
         addEntry(_('Lock Screen'), () => this._lockScreen(), true, 'lock');
         addEntry(_('Log Out %s').format(this._userName()),
-            () => this._sessionQuit('--logout'), true, 'logout');
+            () => this._sessionQuit('logout'), true, 'logout');
+
+        this._refreshRecentItems();
+        this._updateSystemForceQuit();
     }
 
     _forceQuitTarget() {
         if (!this._window || this._desktopFallback)
             return '';
         return this._appNameText || '';
+    }
+
+    _updateSystemForceQuit() {
+        const item = this._systemForceQuitItem;
+        if (!item)
+            return;
+
+        const target = this._forceQuitTarget();
+        item.setLabel(target ? _('Force Quit %s').format(target) : _('Force Quit'));
+        item.setSensitive(!!target);
+    }
+
+    _refreshRecentItems() {
+        if (this._systemRecentItems && this._systemRecentItems.menu)
+            this._fillRecentItems(this._systemRecentItems.menu);
     }
 
     _forceQuitApplication() {
@@ -2396,24 +2519,16 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         // Meta drops the window's connection, which is what Force Quit does to
         // an application that no longer answers its own close requests.
         try {
-            if (typeof win.kill === 'function') {
-                win.kill();
-                return;
-            }
+            win.kill();
         } catch (e) {
-            // Fall back to the process itself.
+            global.logError(`Global Menu: could not force quit: ${e.message}`);
         }
-
-        const pid = win.get_pid ? win.get_pid() : 0;
-        if (pid)
-            this._spawn(['kill', '-9', String(pid)]);
     }
 
     _recentItemsMenu() {
         const submenu = new PopupMenu.PopupSubMenuMenuItem(_('Recent Items'));
         this._addSubMenuIcon(submenu,
             { iconName: appletIcon('recent'), symbolic: true }, true);
-        this._fillRecentItems(submenu.menu);
         return submenu;
     }
 
@@ -2473,7 +2588,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         for (const recent of this._recentApps) {
             const info = this._desktopInfo(recent.id);
             if (info)
-                apps.push([recent.name || info.get_display_name(), info]);
+                apps.push([recent.name || info.get_name(), info]);
         }
 
         if (apps.length) {
@@ -2574,11 +2689,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return () => this._launchAppInfo(info);
 
         // Ubuntu's Settings has the same page behind "About".
-        if (this._programPaths.get('gnome-control-center') !== null)
-            return () => this._findProgram('gnome-control-center', path => {
-                if (path)
-                    this._spawn([path, 'info-overview']);
-            });
+        const controlCenter = this._programPaths.get('gnome-control-center');
+        if (controlCenter) {
+            return () => Util.spawn([controlCenter, 'info-overview']);
+        }
 
         return null;
     }
@@ -2600,7 +2714,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 return;
             this._findProgram(commands[index], path => {
                 if (path)
-                    this._spawn([path]);
+                    Util.spawn([path]);
                 else
                     tryNext(index + 1);
             });
@@ -2633,47 +2747,51 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     }
 
     _sleep() {
-        this._findProgram('systemctl', path => {
-            if (path)
-                this._spawn([path, 'suspend']);
-            else
-                this._spawn(['loginctl', 'suspend']);
-        });
+        Gio.DBus.system.call(
+            'org.freedesktop.login1', '/org/freedesktop/login1',
+            'org.freedesktop.login1.Manager', 'Suspend',
+            new GLib.Variant('(b)', [true]), null,
+            Gio.DBusCallFlags.NONE, -1, null, (conn, res) => {
+                try {
+                    conn.call_finish(res);
+                } catch (e) {
+                    global.logError(`Global Menu: could not sleep: ${e.message}`);
+                }
+            });
     }
 
     /**
      * _sessionQuit:
-     * Log out, restart or shut down through Cinnamon's own session dialog, which
-     * asks before it ends the session.  Without it, logind and systemd do the
-     * same thing directly.
+     * Log out, restart or shut down through Cinnamon's own session manager, which
+     * asks before it ends the session.
      */
-    _sessionQuit(flag) {
-        this._findProgram('cinnamon-session-quit', path => {
-            if (path) {
-                this._spawn([path, flag]);
-                return;
-            }
+    _sessionQuit(action) {
+        if (action === 'restart') {
+            Gio.DBus.session.call(
+                'org.gnome.SessionManager', '/org/gnome/SessionManager',
+                'org.gnome.SessionManager', 'Reboot', null, null,
+                Gio.DBusCallFlags.NONE, -1, null, (conn, res) => {
+                    try {
+                        conn.call_finish(res);
+                    } catch (e) {
+                        global.logError(`Global Menu: could not restart: ${e.message}`);
+                    }
+                });
+            return;
+        }
 
-            if (flag === '--logout') {
-                this._spawn(['loginctl', 'terminate-user', GLib.get_user_name()]);
-                return;
-            }
-
-            this._spawn(['systemctl', flag === '--reboot' ? 'reboot' : 'poweroff']);
-        });
+        const manager = GnomeSession.SessionManager();
+        if (action === 'shutdown')
+            manager.ShutdownRemote();
+        else
+            manager.LogoutRemote(0);
     }
 
     _lockScreen() {
-        this._findProgram('cinnamon-screensaver-command', path => {
-            if (path) {
-                this._spawn([path, '-l']);
-                return;
-            }
-            this._findProgram('xdg-screensaver', fallback => {
-                if (fallback)
-                    this._spawn([fallback, 'lock']);
-            });
-        });
+        if (Main.screensaverController)
+            Main.screensaverController.lockScreen(true);
+        else
+            ScreenSaver.ScreenSaverProxy().LockRemote('', () => {});
     }
 
     _userName() {
@@ -2776,9 +2894,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     _desktopInfo(id) {
         if (!id)
             return null;
-
         try {
-            return Gio.DesktopAppInfo.new(id) || null;
+            return Cinnamon.AppSystem.get_default().lookup_app(id) || null;
         } catch (e) {
             return null;
         }
@@ -2786,10 +2903,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
     /**
      * _desktopInfoForClass:
-     * The desktop file of the application whose StartupWMClass is @wmClass,
-     * compared without regard to case (Electron applications use their package
-     * name as the window class, while the desktop file names itself in
-     * StartupWMClass: "codebuff-freebuff-desktop" for "Freebuff").
+     * The application whose StartupWMClass is @wmClass, compared without
+     * regard to case (Electron applications use their package name as the
+     * window class, while the desktop file names itself in StartupWMClass:
+     * "codebuff-freebuff-desktop" for "Freebuff").
      */
     _desktopInfoForClass(wmClass) {
         const wanted = (wmClass || '').toLowerCase();
@@ -2797,15 +2914,17 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return null;
 
         try {
-            for (const info of Gio.AppInfo.get_all()) {
-                if (typeof info.get_startup_wm_class !== 'function')
-                    continue;
-                if ((info.get_startup_wm_class() || '').toLowerCase() !== wanted)
-                    continue;
+            const system = Cinnamon.AppSystem.get_default();
+            const matched = system.lookup_desktop_wmclass(wmClass);
+            if (matched)
+                return matched;
 
-                const desktop = this._desktopInfo(info.get_id());
-                if (desktop)
-                    return desktop;
+            for (const app of system.get_all()) {
+                const info = app.get_app_info ? app.get_app_info() : null;
+                if (!info || typeof info.get_startup_wm_class !== 'function')
+                    continue;
+                if ((info.get_startup_wm_class() || '').toLowerCase() === wanted)
+                    return app;
             }
         } catch (e) {
             // Match the words of the class instead.
@@ -2821,17 +2940,12 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      */
     _desktopInfoForToken(token) {
         try {
-            for (const group of Gio.DesktopAppInfo.search(token) || []) {
-                for (const id of group) {
-                    const base = id.replace(/\.desktop$/, '').split('.').pop()
-                        .toLowerCase();
-                    if (base !== token)
-                        continue;
-
-                    const info = this._desktopInfo(id);
-                    if (info)
-                        return info;
-                }
+            for (const app of Cinnamon.AppSystem.get_default().get_all()) {
+                const id = app.get_id ? (app.get_id() || '') : '';
+                const base = id.replace(/\.desktop$/, '').split('.').pop()
+                    .toLowerCase();
+                if (base === token)
+                    return app;
             }
         } catch (e) {
             // Try the next word.
@@ -2892,15 +3006,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return;
 
         try {
-            info.launch([], global.create_app_launch_context());
+            info.activate();
         } catch (e) {
             global.logError(`Global Menu: could not launch ${info.get_id()}: ${e.message}`);
         }
-    }
-
-    _spawn(argv) {
-        // Util.spawn reports a command it cannot start itself.
-        Util.spawn(argv);
     }
 
     _spawnCommandLine(command) {
@@ -2920,14 +3029,14 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * Look up the programs the system menu may start once, in the background.
      */
     _warmProgramPaths() {
-        for (const program of ['gnome-control-center', 'cinnamon-settings', 'systemctl',
-                'cinnamon-session-quit', 'cinnamon-screensaver-command', 'xdg-screensaver'])
+        for (const program of ['gnome-control-center', 'cinnamon-settings'])
             this._findProgram(program, () => {});
     }
 
     _findProgram(program, callback) {
-        if (this._programPaths.has(program)) {
-            callback(this._programPaths.get(program));
+        const known = this._programPaths.get(program);
+        if (known !== undefined) {
+            callback(known);
             return;
         }
         findProgramInPath(program, path => {
@@ -2942,8 +3051,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
     _recentAppsPath() {
         return GLib.build_filenamev([
-            GLib.get_user_cache_dir(), 'cinnamon-global-menu@mfreeman72',
-            'recent-apps.json']);
+            GLib.get_user_cache_dir(), UUID, 'recent-apps.json']);
     }
 
     _loadRecentApps() {
@@ -3033,6 +3141,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._systemMenu.close(true);
 
         this._syncSystemIcon();
+        this._updateSystemForceQuit();
 
         this._appLabel.visible = this.showAppName;
         this._appIcon.visible = this.showAppIcon && !!this._appIconGIcon
@@ -3952,7 +4061,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
             const info = this._desktopInfo(`${token}.desktop`);
             if (info)
-                return info.get_display_name() || info.get_name() || '';
+                return info.get_name() || '';
         }
 
         return '';
@@ -4043,7 +4152,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             }
         }
 
-        const name = info ? (info.get_display_name() || '') : '';
+        const name = info ? (info.get_name() || '') : '';
         this._desktopNames.set(wmClass, name);
         return name;
     }
@@ -4118,8 +4227,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
     _writeIgnoredApps() {
         try {
             const path = GLib.build_filenamev([
-                GLib.get_user_state_dir(), 'cinnamon-global-menu@mfreeman72',
-                'ignored-apps.txt']);
+                GLib.get_user_state_dir(), UUID, 'ignored-apps.txt']);
             const names = [];
 
             for (const entry of String(this.ignoredApps || '').split(/[,\n]/)) {
@@ -4470,6 +4578,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 // "Quit App.py" and "About App.py" name the program, so the
                 // Title menu is built again with the name that just came in.
                 this._buildAppMenu();
+                this._updateSystemForceQuit();
             });
         }
 
@@ -4608,6 +4717,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         this._preferenceItems = [];
         this._preferenceLabels = '';
         this._quitAccel = '';
+        this._quitItem = null;
         this._titleHost = null;
         this._titleHostSignature = '';
         this._menuSignature = '';
@@ -5135,8 +5245,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * The file the memory is kept in, next to the list of ignored programs.
      */
     _menuMemoryPath() {
-        return GLib.build_filenamev([GLib.get_user_state_dir(),
-            'cinnamon-global-menu@mfreeman72', 'menu-memory.json']);
+        return GLib.build_filenamev([GLib.get_user_state_dir(), UUID,
+            'menu-memory.json']);
     }
 
     /**
@@ -5217,12 +5327,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 apps.push(app);
         }
 
-        while (apps.length > MEMORY_APPS_MAX) {
-            const drop = apps.shift();
-            for (const key of Array.from(this._menuMemory.keys())) {
-                if (key.split('\u0001')[0] === drop)
-                    this._menuMemory.delete(key);
-            }
+        if (apps.length <= MEMORY_APPS_MAX)
+            return;
+
+        const drop = new Set(apps.slice(0, apps.length - MEMORY_APPS_MAX));
+        for (const key of Array.from(this._menuMemory.keys())) {
+            if (drop.has(key.split('\u0001')[0]))
+                this._menuMemory.delete(key);
         }
     }
 
@@ -5449,26 +5560,33 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * The keybinding of the entry the panel's Quit stands in for.
      *
      * The application's own Quit is taken out of its menu, and the panel's
-     * Quit takes its place in the Title menu.  The shortcut the application
-     * labels that entry with has to move with it, or the panel would be the one
-     * place where it is not mentioned.  Only an entry that stays out of its
-     * menu is used: an application that exports a title menu keeps its own
-     * Quit there, with its keybinding, and leaves the panel's out of it.
+     * Quit takes its place in the Title menu and runs that same entry, so the
+     * application can save work and show its exit prompt.  The shortcut the
+     * application labels that entry with has to move with it, or the panel
+     * would be the one place where it is not mentioned.  Only an entry that
+     * stays out of its menu is used: an application that exports a title menu
+     * keeps its own Quit there, with its keybinding, and leaves the panel's out
+     * of it.
      *
      * A Close entry that closes one window stays in its menu, so its shortcut
      * stays with it and is never put on the panel's Quit.  A Close entry with
      * Ctrl+Q does quit the program, so it is read like a Quit.
      */
     _syncQuitItem(items) {
-        if (this._titleHost)
-            return;
-
         const found = [];
         this._collectMenuItems(items, isQuitLikeItem, found);
 
-        const quit = found[found.length - 1];
-        const accel = quit && quit.accel ? quit.accel : '';
+        const quit = found[found.length - 1] || null;
+        this._quitItem = quit;
+        if (quit)
+            setClient(quit, this._client);
 
+        if (this._titleHost) {
+            this._quitAccel = '';
+            return;
+        }
+
+        const accel = quit && quit.accel ? quit.accel : '';
         if (accel === this._quitAccel)
             return;
 
@@ -5789,7 +5907,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return changed ? kept : entries;
         };
 
-        let menus = allMenus.map(menu => {
+        const menus = allMenus.map(menu => {
             if (!menu.children || !menu.children.length)
                 return menu;
             const children = strip(menu.children);
@@ -5878,10 +5996,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 can_focus: enabled,
                 x_expand: true,
             });
-            if (!enabled) {
+            if (!enabled)
                 btn.add_style_class_name('globalmenu-layout-button-disabled');
-                btn.can_focus = false;
-            }
             if (button.toggle)
                 btn.checked = !!button.checked;
 
@@ -5917,21 +6033,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 content.add(label, { x_fill: false, x_align: St.Align.MIDDLE });
             }
 
-            if (typeof btn.set_child === 'function')
-                btn.set_child(content);
-            else
-                btn.child = content;
+            btn.set_child(content);
 
             row._signals.connect(btn, 'clicked', () => {
                 if (!this._client || button.item.__client !== this._client)
                     return;
                 this._activateItem(button.item);
-                for (const menu of this._menus) {
-                    if (menu.isOpen) {
-                        menu.close(true);
-                        break;
-                    }
-                }
+                this._closeOpenMenus();
             });
             box.add(btn, { x_fill: true });
         }
@@ -6404,8 +6512,10 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         }
 
         const records = menu._rowRecords;
-        for (const record of records.list.slice()) {
-            if (record.kind !== 'submenu' || !record.item || !record.widget)
+        const submenuRecords = records.list.filter(record =>
+            record.kind === 'submenu' && record.item && record.widget);
+        for (const record of submenuRecords) {
+            if (!records.list.includes(record))
                 continue;
             if (record.structure === this._structureSignature(record.item, true))
                 continue;
@@ -6557,7 +6667,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
      * the menu is on the screen: its rows are then built from the tree as it is
      * now, and what they show is kept for the next time.
      */
-    _populate(item, container, nested, iconColumn, memory, rowPath, live, records) {
+    _populate(item, container, nested, iconColumn, memory, rowPath, live, records,
+        parentMenu = container) {
         this._keepFocusForRebuild(container);
         container.removeAll();
 
@@ -6608,7 +6719,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                     continue;
 
                 const shellItem = this._createShellItem(child, nested, iconColumn, memory,
-                    rowPath.concat([cleanLabel(child.label)]), live, records);
+                    rowPath.concat([cleanLabel(child.label)]), live, records, parentMenu);
                 if (!shellItem)
                     continue;
 
@@ -6648,7 +6759,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._scheduleMemorySave();
     }
 
-    _createShellItem(item, nested, iconColumn, memory, rowPath, live, records) {
+    _createShellItem(item, nested, iconColumn, memory, rowPath, live, records,
+        parentMenu) {
         if (item.type === 'separator')
             return new PopupMenu.PopupSeparatorMenuItem();
 
@@ -6672,7 +6784,7 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             const section = new PopupMenu.PopupMenuSection();
             try {
                 this._populate(item, section, nested, iconColumn, memory, rowPath,
-                    live, records);
+                    live, records, parentMenu);
             } catch (e) {
                 section.destroy();
                 throw e;
@@ -6681,7 +6793,16 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         }
 
         if (item.children.length > 0 || item.childrenDisplay === 'submenu') {
-            const submenuItem = new PopupMenu.PopupSubMenuMenuItem(cleanLabel(item.label));
+            const submenuItem = new GlobalSubMenuMenuItem(cleanLabel(item.label), animate => {
+                const menu = submenuItem.menu;
+                // The stock open checks the height after showing the submenu.
+                // Show it now so the same height decides both animations.
+                menu.actor.show();
+                const animateClose = animate
+                    && Main.wm.desktop_effects_menus
+                    && !menu._needsScrollbar();
+                this._closeSiblingSubmenus(parentMenu, submenuItem, animateClose);
+            });
             try {
                 const record = this._trackRow(records, item, rowPath, memory);
                 if (record) {
@@ -6692,13 +6813,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
                 this._addSubMenuIcon(submenuItem, item, iconColumn);
                 const childStart = records ? records.list.length : 0;
                 this._populate(item, submenuItem.menu, true, undefined, memory, rowPath,
-                    live, records);
+                    live, records, submenuItem.menu);
                 if (record) {
                     record.childRecords = records ? records.list.slice(childStart) : [];
                     record.structure = this._structureSignature(item, true);
                 }
-                submenuItem.menu._signals.connect(submenuItem.menu,
-                    'open-state-changed', (menu, open) => {
+                const menu = submenuItem.menu;
+                menu._signals.connect(menu, 'open-state-changed', (menu, open) => {
                     if (open)
                         this._notifyOpened(item);
                     else
@@ -6759,6 +6880,44 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         menuItem._signals.connect(menuItem, 'activate',
             () => this._activateItem(item));
         return menuItem;
+    }
+
+    /**
+     * _closeSiblingSubmenus:
+     * Close every open submenu of @menu except the one given by @keepItem.
+     *
+     * Sections are transparent, so their rows count as rows of the same
+     * parent menu.  Parent submenus stay open, and the new submenu keeps its
+     * place and focus.
+     */
+    _closeSiblingSubmenus(menu, keepItem, animate = true) {
+        for (const item of menu._getMenuItems()) {
+            if (item instanceof PopupMenu.PopupMenuSection) {
+                this._closeSiblingSubmenus(item, keepItem, animate);
+            } else if (item !== keepItem
+                    && item instanceof PopupMenu.PopupSubMenuMenuItem
+                    && item.menu && item.menu.actor && item.menu.actor.visible) {
+                this._closeSubmenuTree(item.menu, animate);
+            }
+        }
+    }
+
+    /**
+     * _closeSubmenuTree:
+     * Close @menu and every open submenu inside it, without leaving a child
+     * open while its parent closes.
+     */
+    _closeSubmenuTree(menu, animate) {
+        for (const item of menu._getMenuItems()) {
+            if (item instanceof PopupMenu.PopupMenuSection) {
+                this._closeSubmenuTree(item, animate);
+            } else if (item instanceof PopupMenu.PopupSubMenuMenuItem
+                    && item.menu && item.menu.actor && item.menu.actor.visible) {
+                this._closeSubmenuTree(item.menu, animate);
+            }
+        }
+        if (menu.isOpen)
+            menu.close(animate);
     }
 
     /**
@@ -6934,7 +7093,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             return;
         this._client.sendEvent(item.id, 'clicked', new GLib.Variant('i', 0),
             global.get_current_time());
-        this._watchActionWindow(this._window);
+        if (!isQuitLikeItem(item))
+            this._watchActionWindow(this._window);
     }
 
     /**
@@ -7102,8 +7262,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         if (!this._client || item.__client !== this._client)
             return;
         this._cancelAboutToShow(item);
-        const topLevel = this._menus.some(menu => menu._barItem === item)
-            || (this._appMenu && this._appMenu._barItem === item);
+        const barLevel = this._menus.some(menu => menu._barItem === item);
+        const topLevel = barLevel || (this._appMenu && this._appMenu._barItem === item);
         if (topLevel)
             this._client.cancelSubtreeRefreshes();
         else
@@ -7114,18 +7274,13 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
 
         // A menu of the bar keeps the shortcuts it was just showing, for the
         // next time it opens (see _storeMemory).
-        if (this._menus.some(menu => menu._barItem === item))
+        if (barLevel)
             this._storeMemory(item);
     }
 
     // ---------------------------------------------------------------------
     // Application menu actions
     // ---------------------------------------------------------------------
-
-    _closeFocusedWindow() {
-        if (this._window)
-            this._window.delete(global.get_current_time());
-    }
 
     /**
      * _appWindows:
@@ -7340,16 +7495,136 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
         if (this._desktopFallback)
             return;
 
-        // The focused window is in this list even when the tracker leaves it
-        // out of the application's windows.
-        const windows = this._appWindows();
-        if (windows.length === 0) {
-            this._closeFocusedWindow();
+        // Run the application's own Quit entry so it can save work and show
+        // its exit prompt.  If it has none, end its processes directly.
+        if (this._quitItem && this._client
+                && this._quitItem.__client === this._client) {
+            this._activateItem(this._quitItem);
             return;
         }
-        const timestamp = global.get_current_time();
-        for (const win of windows)
-            win.delete(timestamp);
+
+        // The focused window is in this list even when the tracker leaves it
+        // out of the application's windows.
+        const pids = this._applicationPids(this._appWindows());
+        if (!pids.length)
+            return;
+
+        // Check the same process again before signalling, so an exited
+        // process id that was reused is not signalled.
+        this._processIdentities(pids, identities => {
+            if (this._removed || !identities.size)
+                return;
+            this._liveProcesses(identities, live => {
+                if (live.length && !this._removed)
+                    this._signalProcesses(live, 'TERM');
+            });
+        });
+    }
+
+    /**
+     * _applicationPids:
+     * The process ids of the application of @windows.
+     */
+    _applicationPids(windows) {
+        const pids = new Set();
+        for (const win of windows) {
+            const pid = win && win.get_pid ? win.get_pid() : 0;
+            if (pid > 1)
+                pids.add(pid);
+        }
+        if (this._app && this._app.get_pids) {
+            try {
+                for (const pid of this._app.get_pids() || []) {
+                    if (pid > 1)
+                        pids.add(pid);
+                }
+            } catch (e) {
+                // The window's process id is enough.
+            }
+        }
+        pids.delete(global.get_pid());
+        return Array.from(pids);
+    }
+
+    /**
+     * _processStart:
+     * The start time of @pid from /proc, or ''.  A process id can be used
+     * again after the process exits; the start time tells the same process
+     * from a new one.
+     */
+    _processStart(pid, callback) {
+        Gio.File.new_for_path(`/proc/${pid}/stat`).load_contents_async(null,
+            (file, res) => {
+                let start = '';
+                try {
+                    const [, contents] = file.load_contents_finish(res);
+                    const stat = ByteArray.toString(contents);
+                    const end = stat.lastIndexOf(')');
+                    if (end !== -1) {
+                        const fields = stat.slice(end + 2).split(' ');
+                        const state = fields[0] || '';
+                        if (state && state !== 'Z' && state !== 'X' && state !== 'x')
+                            start = fields[19] || '';
+                    }
+                } catch (e) {
+                    // The process has exited.
+                }
+                callback(start);
+            });
+    }
+
+    _processIdentities(pids, callback) {
+        const identities = new Map();
+        let pending = pids.length;
+        if (!pending) {
+            callback(identities);
+            return;
+        }
+        for (const pid of pids) {
+            this._processStart(pid, start => {
+                if (start)
+                    identities.set(pid, start);
+                if (--pending === 0)
+                    callback(identities);
+            });
+        }
+    }
+
+    _liveProcesses(identities, callback) {
+        const live = [];
+        let pending = identities.size;
+        if (!pending) {
+            callback(live);
+            return;
+        }
+        for (const [pid, start] of identities) {
+            this._processStart(pid, current => {
+                if (current && current === start)
+                    live.push(pid);
+                if (--pending === 0)
+                    callback(live);
+            });
+        }
+    }
+
+    _signalProcesses(pids, signal) {
+        // GJS has no POSIX signal call; the standard kill program sends it.
+        // Its output is discarded so a gone process cannot log an error.
+        const argv = ['kill', `-${signal}`, ...pids.map(pid => String(pid))];
+        try {
+            const [ok, child] = GLib.spawn_async(null, argv, null,
+                GLib.SpawnFlags.SEARCH_PATH | GLib.SpawnFlags.DO_NOT_REAP_CHILD
+                    | GLib.SpawnFlags.STDOUT_TO_DEV_NULL
+                    | GLib.SpawnFlags.STDERR_TO_DEV_NULL,
+                null);
+            if (ok) {
+                GLib.child_watch_add(GLib.PRIORITY_DEFAULT, child, () => {
+                    GLib.spawn_close_pid(child);
+                });
+            }
+        } catch (e) {
+            // The kill program could not be started.
+        }
     }
 
     // ---------------------------------------------------------------------
@@ -7400,6 +7675,8 @@ var GlobalMenuApplet = class GlobalMenuApplet extends Applet.Applet {
             this._systemMenu.destroy();
             this._systemMenu = null;
         }
+        this._systemRecentItems = null;
+        this._systemForceQuitItem = null;
         if (this._menusManager) {
             this._menusManager.destroy();
             this._menusManager = null;
