@@ -190,7 +190,7 @@ def extract():
 									Gtk.STOCK_SAVE, Gtk.ResponseType.OK)
 				dialogE.set_default_response(Gtk.ResponseType.OK)
 				dialogE.set_do_overwrite_confirmation(True)
-				dialogE.set_current_name("*.pdf")
+				dialogE.set_current_name("extract.pdf")
 				dialogE.add_filter(filter)
 				response = dialogE.run()
 		
