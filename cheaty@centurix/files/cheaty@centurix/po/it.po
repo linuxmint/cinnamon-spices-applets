@@ -85,3 +85,62 @@ msgstr "Descrizione"
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr "Autore"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "La cartella contiene già un elemento con questo nome."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "Il foglio è stato modificato sul disco. Riaprilo e riprova."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "Impossibile salvare il foglio: %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Nuova cartella"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Nuova voce"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Nome della cartella"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Codice"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Compila tutti i campi."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Annulla"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Crea"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Titolo"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Elimina"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Eliminare la voce «%s»?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Eliminare la cartella «%s» con tutte le sottocartelle e le voci che contiene?"

@@ -57,3 +57,92 @@ msgstr "Cheaty - Lathundsarkiv"
 #. cheaty@centurix->settings-schema.json->cheatsheetFolder->description
 msgid "cheatsheetFolder"
 msgstr "Lathundsmapp"
+
+#. settings-schema.json->keyOpen->description
+msgid "Show Cheaty popup menu"
+msgstr "Visa Cheaty-menyn"
+
+#. settings-schema.json->keyOpen->tooltip
+msgid "Set keybinding(s) to show the Cheaty popup menu."
+msgstr "Ange ett kortkommando för att öppna Cheaty-menyn."
+
+#. settings-schema.json->cheatsheets->description
+msgid "Cheat sheet selector"
+msgstr "Välj lathundar"
+
+#. settings-schema.json->cheatsheets->columns->title
+msgid "Enabled"
+msgstr "Aktiverad"
+
+#. settings-schema.json->cheatsheets->columns->title
+msgid "Name"
+msgstr "Namn"
+
+#. #-#-#-#-#  live.pot (PACKAGE VERSION)  #-#-#-#-#
+#. settings-schema.json->cheatsheets->columns->title
+#: applet.js:426
+msgid "Description"
+msgstr "Beskrivning"
+
+#. settings-schema.json->cheatsheets->columns->title
+msgid "Author"
+msgstr "Upphovsman"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "Det finns redan ett objekt med det namnet i mappen."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "Lathunden har ändrats på disken. Öppna den igen och försök på nytt."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "Kunde inte spara lathunden: %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Ny mapp"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Ny post"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Mappnamn"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Kod"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Fyll i alla fält."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Skapa"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Titel"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Ta bort"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Ta bort posten ”%s”?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Ta bort mappen ”%s” och alla dess undermappar och poster?"

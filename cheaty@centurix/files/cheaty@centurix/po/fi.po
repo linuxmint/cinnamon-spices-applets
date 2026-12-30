@@ -85,3 +85,62 @@ msgstr "Kuvaus"
 #. settings-schema.json->cheatsheets->columns->title
 msgid "Author"
 msgstr "Tekijä"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "Kansiossa on jo samanniminen kohde."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "Muistilistaa on muutettu levyllä. Avaa se uudelleen ja yritä uudestaan."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "Muistilistan tallentaminen epäonnistui: %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Uusi kansio"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Uusi merkintä"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Kansion nimi"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Koodi"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Täytä kaikki kentät."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Peru"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Luo"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Otsikko"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Poista"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Poistetaanko merkintä ”%s”?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Poistetaanko kansio ”%s” ja kaikki sen alikansiot ja merkinnät?"

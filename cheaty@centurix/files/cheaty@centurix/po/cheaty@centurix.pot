@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: cheaty@centurix 0.0.2\n"
+"Project-Id-Version: cheaty@centurix 0.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2023-04-27 13:15+0200\n"
+"POT-Creation-Date: 2026-12-30 10:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,31 +18,31 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: applet.js:87
+#: applet.js:130
 msgid "version"
 msgstr ""
 
-#: applet.js:87
+#: applet.js:130
 msgid "Author:"
 msgstr ""
 
-#: applet.js:87
+#: applet.js:130
 msgid "Email:"
 msgstr ""
 
-#: applet.js:87
+#: applet.js:130
 msgid "Repository:"
 msgstr ""
 
-#: applet.js:157
+#: applet.js:201
 msgid "Cheaty: Easy access cheatsheets"
 msgstr ""
 
-#: applet.js:307
+#: applet.js:522
 msgid "Configure..."
 msgstr ""
 
-#: applet.js:321
+#: applet.js:536
 msgid "Code copied to the clipboard"
 msgstr ""
 
@@ -78,7 +78,9 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
+#. #-#-#-#-#  live.pot (PACKAGE VERSION)  #-#-#-#-#
 #. settings-schema.json->cheatsheets->columns->title
+#: applet.js:426
 msgid "Description"
 msgstr ""
 
@@ -86,48 +88,48 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
-#: applet.js:36
+#: applet.js:38
 msgid "This folder already contains that name."
 msgstr ""
 
-#: applet.js:50
+#: applet.js:52
 msgid "The sheet changed on disk. Reopen it and try again."
 msgstr ""
 
-#: applet.js:51
+#: applet.js:53
 #, javascript-format
 msgid "Could not save the sheet: %s"
 msgstr ""
 
-#: applet.js:369
+#: applet.js:393
 msgid "New folder"
 msgstr ""
 
-#: applet.js:370
+#: applet.js:394
 msgid "New entry"
 msgstr ""
 
-#: applet.js:391
+#: applet.js:425
 msgid "Folder name"
 msgstr ""
 
-#: applet.js:392
+#: applet.js:427
 msgid "Code"
 msgstr ""
 
-#: applet.js:402
+#: applet.js:441
 msgid "Fill in all fields."
 msgstr ""
 
-#: applet.js:419
+#: applet.js:461
 msgid "Cancel"
 msgstr ""
 
-#: applet.js:422
+#: applet.js:462
 msgid "Create"
 msgstr ""
 
-#: applet.js:398
+#: applet.js:425
 msgid "Title"
 msgstr ""
 

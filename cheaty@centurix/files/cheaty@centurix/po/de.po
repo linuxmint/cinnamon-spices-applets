@@ -57,3 +57,92 @@ msgstr "Cheaty - Spickzettel-Wächter"
 #. cheaty@centurix->settings-schema.json->cheatsheetFolder->description
 msgid "cheatsheetFolder"
 msgstr "Spickzettel-Ordner"
+
+#. settings-schema.json->keyOpen->description
+msgid "Show Cheaty popup menu"
+msgstr "Cheaty-Menü anzeigen"
+
+#. settings-schema.json->keyOpen->tooltip
+msgid "Set keybinding(s) to show the Cheaty popup menu."
+msgstr "Tastenkombination zum Öffnen des Cheaty-Menüs festlegen."
+
+#. settings-schema.json->cheatsheets->description
+msgid "Cheat sheet selector"
+msgstr "Spickzettel auswählen"
+
+#. settings-schema.json->cheatsheets->columns->title
+msgid "Enabled"
+msgstr "Aktiviert"
+
+#. settings-schema.json->cheatsheets->columns->title
+msgid "Name"
+msgstr "Name"
+
+#. #-#-#-#-#  live.pot (PACKAGE VERSION)  #-#-#-#-#
+#. settings-schema.json->cheatsheets->columns->title
+#: applet.js:426
+msgid "Description"
+msgstr "Beschreibung"
+
+#. settings-schema.json->cheatsheets->columns->title
+msgid "Author"
+msgstr "Autor"
+
+#: applet.js:38
+msgid "This folder already contains that name."
+msgstr "In diesem Ordner ist der Name bereits vergeben."
+
+#: applet.js:52
+msgid "The sheet changed on disk. Reopen it and try again."
+msgstr "Der Spickzettel wurde auf dem Datenträger geändert. Öffnen Sie ihn erneut und versuchen Sie es noch einmal."
+
+#: applet.js:53
+#, javascript-format
+msgid "Could not save the sheet: %s"
+msgstr "Der Spickzettel konnte nicht gespeichert werden: %s"
+
+#: applet.js:393
+msgid "New folder"
+msgstr "Neuer Ordner"
+
+#: applet.js:394
+msgid "New entry"
+msgstr "Neuer Eintrag"
+
+#: applet.js:425
+msgid "Folder name"
+msgstr "Ordnername"
+
+#: applet.js:427
+msgid "Code"
+msgstr "Code"
+
+#: applet.js:441
+msgid "Fill in all fields."
+msgstr "Bitte füllen Sie alle Felder aus."
+
+#: applet.js:461
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: applet.js:462
+msgid "Create"
+msgstr "Erstellen"
+
+#: applet.js:425
+msgid "Title"
+msgstr "Titel"
+
+#: applet.js:396 applet.js:462
+msgid "Delete"
+msgstr "Löschen"
+
+#: applet.js:417
+#, javascript-format
+msgid "Delete entry '%s'?"
+msgstr "Eintrag „%s“ löschen?"
+
+#: applet.js:418
+#, javascript-format
+msgid "Delete folder '%s' and all its subfolders and entries?"
+msgstr "Ordner „%s“ mit allen Unterordnern und Einträgen löschen?"
