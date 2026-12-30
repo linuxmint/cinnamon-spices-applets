@@ -1,4 +1,4 @@
-# AUTOMATIC DARK/LIGHT THEMES
+# AUTOMATIC DARK/LIGHT APPEARANCE
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # guillaume-mueller, 2024
@@ -6,9 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2025-05-18 11:37+0200\n"
+"POT-Creation-Date: 2026-12-03 09:11+0100\n"
 "PO-Revision-Date: 2025-05-18 11:23-0400\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,468 +16,467 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"issues\n"
 "X-Generator: Poedit 3.4.4\n"
 
-#. 5.8/applet.js:33
-msgid "Click: toggle dark/light mode"
-msgstr "点击：切换深色/浅色模式"
-
-#. 5.8/applet.js:34
-msgid "Middle-click: toggle automatic switch mode"
-msgstr "鼠标中键点击：切换自动切换模式"
-
-#. 5.8/applet.js:367
-msgid "Today's automatic mode switch times"
-msgstr "今天的自动模式切换时间"
-
-#. 5.8/applet.js:367 5.8/applet.js:368 5.8/applet.js:369 5.8/applet.js:412
-#. 5.8/applet.js:418 5.8/lib/time_change_listener/time_change_listener.js:95
-#. 5.8/lib/commands_launcher/commands_launcher.js:37
-#. 5.8/lib/commands_launcher/commands_launcher.js:44
-#. 5.8/lib/commands_launcher/commands_launcher.js:50
-#. 5.8/lib/commands_launcher/commands_launcher.js:53 2.2/applet.js:19
+#. _applet.js:5593 _applet.js:8312 _applet.js:8313
 msgid ":"
 msgstr ":"
 
-#. 5.8->settings-schema.json->light-mode->title
-#. 5.8/applet.js:368
-msgid "Light mode"
-msgstr "浅色模式"
-
-#. 5.8->settings-schema.json->dark-mode->title
-#. 5.8/applet.js:369
-msgid "Dark mode"
-msgstr "深色模式"
-
-#. 5.8/applet.js:412
-msgid "Error"
-msgstr "错误"
-
-#. 5.8/applet.js:418 2.2/applet.js:19
-msgid "Critical error"
-msgstr "严重错误"
-
-#. 5.8/lib/time_change_listener/time_change_listener.js:28
-msgid ""
-"Missing dependencies `make` and/or `g++`. Install them, in e.g. on Debian-"
-"based system with `sudo apt install make g++`, then reload the applet in "
-"restarting Cinnamon."
+#. _applet.js:5672
+msgid "Report the issue"
 msgstr ""
-"缺少依赖项 `make` 和/或 `g++`。 安装它们，例如在基于 Debian 的系统上使用 "
-"`sudo apt install make g++`，然后在重新启动 Cinnamon 后重新加载小程序。"
 
-#. 5.8/lib/time_change_listener/time_change_listener.js:41
-msgid "Compilation of"
-msgstr "编译"
+#. _applet.js:5680
+msgid "Open error log"
+msgstr ""
 
-#. 5.8/lib/time_change_listener/time_change_listener.js:41
-#. 5.8/lib/commands_launcher/commands_launcher.js:33
-msgid "failed"
-msgstr "失败"
+#. _applet.js:7420
+msgid "Failed to change a setting"
+msgstr ""
 
-#. 5.8/lib/time_change_listener/time_change_listener.js:95
-msgid "the subprocess"
-msgstr "子进程"
+#. _applet.js:7510
+#, javascript-format
+msgid "Failed to run the command '%s'."
+msgstr ""
 
-#. 5.8/lib/time_change_listener/time_change_listener.js:95
-msgid "wrote on its error output"
-msgstr "在其错误输出中写入"
+#. _applet.js:7525
+#, javascript-format
+msgid "It exited with status %d."
+msgstr ""
 
-#. 5.8/lib/twilights_calculator/twilights_calculator.js:21
-msgid "unable to calculate twilight times, check coordinates format or range"
-msgstr "无法计算暮光时间，请检查坐标格式或范围"
+#. _applet.js:7530
+msgid "It exceeded its timeout and was terminated (SIGTERM)."
+msgstr ""
 
-#. 5.8/lib/commands_launcher/commands_launcher.js:33
-msgid "the command"
-msgstr "命令"
+#. _applet.js:7534
+#, javascript-format
+msgid ""
+"It exceeded its timeout and was killed (SIGKILL), as it was still running %d "
+"seconds after the termination request (SIGTERM)."
+msgstr ""
 
-#. 5.8/lib/commands_launcher/commands_launcher.js:35
-msgid "due to a wrong format"
-msgstr "由于格式错误"
+#. _applet.js:7539
+msgid "Its exit status is unknown."
+msgstr ""
 
-#. 5.8/lib/commands_launcher/commands_launcher.js:37
-#. 5.8/lib/commands_launcher/commands_launcher.js:44
-#. 5.8/lib/commands_launcher/commands_launcher.js:50
-msgid "Detail"
-msgstr "详细信息"
+#. _applet.js:7594
+msgid "Click to open the error log…"
+msgstr ""
 
-#. 5.8/lib/commands_launcher/commands_launcher.js:42
-msgid "due to time expiration"
-msgstr "由于时间到期"
+#. _applet.js:7602 _applet.js:8087
+msgid "Failed to react to a change"
+msgstr ""
 
-#. 5.8/lib/commands_launcher/commands_launcher.js:48
-msgid "due to an error"
-msgstr "由于错误"
+#. _applet.js:7611
+msgid "Failed to start the applet"
+msgstr ""
 
-#. 2.2/applet.js:20
-msgid "this applet is only supported by"
-msgstr "此小程序仅受以下版本支持"
+#. _applet.js:7667
+msgid ""
+"The themes preset was empty: set up the look you want in the system, it is "
+"saved automatically."
+msgstr ""
+
+#. settings-schema.json->open_location_system_settings->description
+#. settings-schema.json->open_themes_system_settings->description
+#. settings-schema.json->open_backgrounds_system_settings->description
+#. _applet.js:7671 _applet.js:7715 _applet.js:8257
+#, fuzzy
+msgid "Open system settings"
+msgstr "打开系统设置"
+
+#. _applet.js:7683
+msgid ""
+"Failed to apply the themes preset: it is empty. Set up the look you want in "
+"the system, then save it in the applet's settings."
+msgstr ""
+
+#. _applet.js:7687 _applet.js:7731
+#, fuzzy
+msgid "Open settings"
+msgstr "打开系统设置"
+
+#. _applet.js:7711
+msgid ""
+"The backgrounds preset was empty: set up the backgrounds you want in the "
+"system, they are saved automatically."
+msgstr ""
+
+#. _applet.js:7727
+msgid ""
+"Failed to apply the backgrounds preset: it is empty. Save it from the system "
+"in the applet's settings."
+msgstr ""
+
+#. _applet.js:8261
+#, fuzzy
+msgid "Open applet settings"
+msgstr "打开系统设置"
+
+#. _applet.js:8267
+msgid ""
+"Failed to compute the twilights: the system's timezone has no known "
+"location. Set the region and city in the system settings, or set the "
+"location manually in the applet settings."
+msgstr ""
+
+#. _applet.js:8276
+msgid ""
+"Failed to compute the twilights: none occurs within a year at the location. "
+"Set the location or the twilights manually in the applet settings."
+msgstr ""
+
+#. _applet.js:8282
+msgid ""
+"Failed to compute the twilights: the system's timezone is unknown. Set the "
+"region and city in the system settings."
+msgstr ""
+
+#. _applet.js:8312
+msgid "Click"
+msgstr ""
+
+#. _applet.js:8312
+#, fuzzy
+msgid "toggle light/dark appearance"
+msgstr "点击：切换深色/浅色模式"
+
+#. _applet.js:8313
+msgid "Middle-click"
+msgstr ""
+
+#. _applet.js:8313
+msgid "toggle auto mode"
+msgstr ""
+
+#. _applet.js:8320
+msgid "Auto mode overridden"
+msgstr ""
+
+#. settings-schema.json->is_appearance_auto->description
+#. _applet.js:8321
+msgid "Auto mode"
+msgstr ""
+
+#. _applet.js:8323
+msgid "Manual dark"
+msgstr ""
+
+#. _applet.js:8324
+msgid "Manual light"
+msgstr ""
+
+#. _applet.js:8356
+msgid "Failed to set the keyboard shortcut"
+msgstr ""
 
 #. metadata.json->name
-msgid "Automatic dark/light themes"
-msgstr "自动深色/浅色主题"
+#, fuzzy
+msgid "Automatic dark/light appearance"
+msgstr "点击：切换深色/浅色模式"
 
 #. metadata.json->description
-msgid "Automatically switch between dark and light themes at twilight times."
+#, fuzzy
+msgid "Automatically set the appearance to dark or light at twilight times."
 msgstr "在暮光时分自动切换深色和浅色主题。"
 
-#. 5.8->settings-schema.json->settings->title
-msgid "Settings"
-msgstr "设置"
-
-#. 5.8->settings-schema.json->settings_state->title
-msgid "State"
-msgstr "状态"
-
-#. 5.8->settings-schema.json->settings_control->title
+#. settings-schema.json->page_control->title
 msgid "Control"
-msgstr "控制"
+msgstr ""
 
-#. 5.8->settings-schema.json->settings_location->title
+#. settings-schema.json->section_appearance->title
+msgid "Appearance"
+msgstr ""
+
+#. settings-schema.json->section_twilights->title
+msgid "Twilights"
+msgstr ""
+
+#. settings-schema.json->section_location->title
 msgid "Location"
 msgstr "位置"
 
-#. 5.8->settings-schema.json->light-mode_themes->title
-#. 5.8->settings-schema.json->dark-mode_themes->title
+#. settings-schema.json->page_themes->title
 msgid "Themes"
 msgstr "主题"
 
-#. 5.8->settings-schema.json->light-mode_others->title
-#. 5.8->settings-schema.json->dark-mode_others->title
-msgid "Others"
-msgstr "其他"
+#. settings-schema.json->section_themes_common->title
+#. settings-schema.json->section_backgrounds_common->title
+#. settings-schema.json->section_commands_common->title
+#, fuzzy
+msgid "Common"
+msgstr "命令"
 
-#. 5.8->settings-schema.json->light-mode_background->title
-#. 5.8->settings-schema.json->dark-mode_background->title
-msgid "Desktop background"
+#. settings-schema.json->section_themes_light_preset->title
+#. settings-schema.json->section_backgrounds_light_preset->title
+#. settings-schema.json->section_commands_light_preset->title
+msgid "Light preset"
+msgstr ""
+
+#. settings-schema.json->section_themes_dark_preset->title
+#. settings-schema.json->section_backgrounds_dark_preset->title
+#. settings-schema.json->section_commands_dark_preset->title
+msgid "Dark preset"
+msgstr ""
+
+#. settings-schema.json->page_backgrounds->title
+#, fuzzy
+msgid "Backgrounds"
 msgstr "桌面背景"
 
-#. 5.8->settings-schema.json->light-mode_commands->title
-#. 5.8->settings-schema.json->dark-mode_commands->title
-msgid "Custom commands"
-msgstr "自定义命令"
+#. settings-schema.json->page_commands->title
+#, fuzzy
+msgid "Commands"
+msgstr "命令"
 
-#. 5.8->settings-schema.json->settings_control_switch_auto-mode->description
-msgid "Automatically switch modes"
-msgstr "自动切换模式"
-
-#. 5.8->settings-schema.json->settings_control_switch_auto-mode->tooltip
-msgid ""
-"Automatically switch between light and dark modes based on the location and "
-"time of day"
-msgstr "根据位置和一天中的时间自动在浅色和深色模式之间切换"
-
-#. 5.8->settings-schema.json->settings_state_switch_dark-mode->description
-msgid "Light/dark mode"
+#. settings-schema.json->is_appearance_dark->description
+#, fuzzy
+msgid "Light/dark"
 msgstr "浅色/深色模式"
 
-#. 5.8->settings-schema.json->settings_state_switch_dark-mode->tooltip
-msgid "Toggle light or dark mode manually"
-msgstr "手动切换浅色或深色模式"
+#. settings-schema.json->is_appearance_dark->tooltip
+msgid "Applies the light or dark settings presets when changed"
+msgstr ""
 
-#. 5.8->settings-schema.json->settings_location_switch_sync-from-
-#. timezone->description
-msgid "Sync from the system"
+#. settings-schema.json->appearance_keybinding->description
+msgid "Toggle shortcut"
+msgstr ""
+
+#. settings-schema.json->appearance_keybinding->tooltip
+msgid "Keyboard shortcut that alternates the appearance between light and dark"
+msgstr ""
+
+#. settings-schema.json->is_appearance_auto->tooltip
+msgid "Sets the appearance to light at sunrise and to dark at sunset"
+msgstr ""
+
+#. settings-schema.json->is_appearance_unsynced->description
+msgid "Unsynced with daylight"
+msgstr ""
+
+#. settings-schema.json->is_appearance_unsynced->tooltip
+msgid "Dark by day or light by night, will even out at next twilight"
+msgstr ""
+
+#. settings-schema.json->next_update->description
+msgid "Next update"
+msgstr ""
+
+#. settings-schema.json->next_update->tooltip
+msgid "Time of the next automatic refresh of the appearance"
+msgstr ""
+
+#. settings-schema.json->auto_twilights_level->options
+msgid "Half below horizon"
+msgstr ""
+
+#. settings-schema.json->auto_twilights_level->options
+msgid "Just below horizon"
+msgstr ""
+
+#. settings-schema.json->auto_twilights_level->options
+msgid "6° below horizon (civil)"
+msgstr ""
+
+#. settings-schema.json->auto_twilights_level->options
+msgid "12° below horizon (nautical)"
+msgstr ""
+
+#. settings-schema.json->auto_twilights_level->description
+msgid "Sun level"
+msgstr ""
+
+#. settings-schema.json->auto_twilights_level->tooltip
+msgid ""
+"Sun position that marks sunrise and sunset, for the twilight times computed "
+"from the location"
+msgstr ""
+
+#. settings-schema.json->is_sunrise_auto->description
+msgid "Sync sunrise from location"
+msgstr ""
+
+#. settings-schema.json->is_sunrise_auto->tooltip
+#. settings-schema.json->is_sunset_auto->tooltip
+msgid ""
+"Automatically computes the twilight time from the location and the chosen "
+"sun level"
+msgstr ""
+
+#. settings-schema.json->manual_sunrise->description
+msgid "Sunrise"
+msgstr ""
+
+#. settings-schema.json->manual_sunrise->tooltip
+#. settings-schema.json->manual_sunset->tooltip
+msgid "Same time every day"
+msgstr ""
+
+#. settings-schema.json->auto_sunrise->description
+msgid "Next sunrise"
+msgstr ""
+
+#. settings-schema.json->auto_sunrise->tooltip
+#. settings-schema.json->auto_sunset->tooltip
+msgid "Can be several days away in polar regions"
+msgstr ""
+
+#. settings-schema.json->is_sunset_auto->description
+msgid "Sync sunset from location"
+msgstr ""
+
+#. settings-schema.json->manual_sunset->description
+msgid "Sunset"
+msgstr ""
+
+#. settings-schema.json->auto_sunset->description
+msgid "Next sunset"
+msgstr ""
+
+#. settings-schema.json->is_location_auto->description
+#, fuzzy
+msgid "Sync from system"
 msgstr "从系统同步"
 
-#. 5.8->settings-schema.json->settings_location_switch_sync-from-
-#. timezone->tooltip
+#. settings-schema.json->is_location_auto->tooltip
+#, fuzzy
 msgid ""
-"Dynamically sync the location coordinates from the region and city defined "
-"in the system using a local database"
+"Automatically gets the coordinates from the system's region and city "
+"(timezone), using a local database"
 msgstr "使用本地数据库从系统中定义的区域和城市动态同步位置坐标"
 
-#. 5.8->settings-schema.json->settings_location_button_open-os-
-#. settings->description
-#. 5.8->settings-schema.json->light-mode_themes_button_open-os-
-#. settings->description
-#. 5.8->settings-schema.json->light-mode_background_button_open-os-
-#. settings->description
-#. 5.8->settings-schema.json->dark-mode_themes_button_open-os-
-#. settings->description
-#. 5.8->settings-schema.json->dark-mode_background_button_open-os-
-#. settings->description
-msgid "Open the system settings"
-msgstr "打开系统设置"
-
-#. 5.8->settings-schema.json->settings_location_button_open-os-
-#. settings->tooltip
-msgid ""
-"Open the system's settings window to select the region and city for the time "
-"zone"
-msgstr "打开系统设置窗口以选择时区的区域和城市"
-
-#. 5.8->settings-schema.json->settings_location_entry_latitude->description
+#. settings-schema.json->auto_latitude->description
+#. settings-schema.json->manual_latitude->description
 msgid "Latitude"
 msgstr "纬度"
 
-#. 5.8->settings-schema.json->settings_location_entry_latitude->tooltip
-msgid "Geographical latitude in decimal degrees"
+#. settings-schema.json->auto_latitude->tooltip
+#. settings-schema.json->manual_latitude->tooltip
+#, fuzzy
+msgid "Geographical latitude in decimal degrees (°N)"
 msgstr "以十进制度数表示的地理纬度"
 
-#. 5.8->settings-schema.json->settings_location_entry_longitude->description
+#. settings-schema.json->auto_longitude->description
+#. settings-schema.json->manual_longitude->description
 msgid "Longitude"
 msgstr "经度"
 
-#. 5.8->settings-schema.json->settings_location_entry_longitude->tooltip
-msgid "Geographical longitude in decimal degrees"
+#. settings-schema.json->auto_longitude->tooltip
+#. settings-schema.json->manual_longitude->tooltip
+#, fuzzy
+msgid "Geographical longitude in decimal degrees (°E)"
 msgstr "以十进制度数表示的地理经度"
 
-#. 5.8->settings-schema.json->settings_location_button_show-twilight-
-#. times->description
-msgid "Show switch times in a notification"
-msgstr "在通知中显示切换时间"
+#. settings-schema.json->are_themes_applied_on_change->description
+#. settings-schema.json->are_backgrounds_applied_on_change->description
+msgid "Apply on appearance change"
+msgstr ""
 
-#. 5.8->settings-schema.json->settings_location_button_show-twilight-
-#. times->tooltip
+#. settings-schema.json->are_themes_applied_on_change->tooltip
+#. settings-schema.json->are_backgrounds_applied_on_change->tooltip
+msgid "Automatically applies a preset each time the appearance changes"
+msgstr ""
+
+#. settings-schema.json->are_themes_saved_on_change->description
+#. settings-schema.json->are_backgrounds_saved_on_change->description
+#, fuzzy
+msgid "Save on system changes"
+msgstr "从系统同步"
+
+#. settings-schema.json->are_themes_saved_on_change->tooltip
+#. settings-schema.json->are_backgrounds_saved_on_change->tooltip
 msgid ""
-"Show today's switch times for light and dark modes based on the current "
-"location via a system notification message"
-msgstr "通过系统通知消息显示今天基于当前位置的浅色和深色模式的切换时间"
+"Automatically saves the current appearance's preset each time the system "
+"settings change"
+msgstr ""
 
-#. 5.8->settings-schema.json->light-mode_themes_button_open-os-
-#. settings->tooltip
-#. 5.8->settings-schema.json->dark-mode_themes_button_open-os-
-#. settings->tooltip
-msgid "Open the system's settings window to select the themes"
-msgstr "打开系统设置窗口以选择主题"
+#. settings-schema.json->save_light_themes_from_system->description
+#. settings-schema.json->save_dark_themes_from_system->description
+#. settings-schema.json->save_light_backgrounds_from_system->description
+#. settings-schema.json->save_dark_backgrounds_from_system->description
+#, fuzzy
+msgid "Save from system"
+msgstr "从系统同步"
 
-#. 5.8->settings-schema.json->light-mode_themes_button_detect->description
-#. 5.8->settings-schema.json->light-mode_background_button_detect->description
-#. 5.8->settings-schema.json->dark-mode_themes_button_detect->description
-#. 5.8->settings-schema.json->dark-mode_background_button_detect->description
-msgid "Detect from the system"
-msgstr "从系统检测"
+#. settings-schema.json->light_themes_last_save->description
+#. settings-schema.json->dark_themes_last_save->description
+#. settings-schema.json->light_backgrounds_last_save->description
+#. settings-schema.json->dark_backgrounds_last_save->description
+msgid "Last save"
+msgstr ""
 
-#. 5.8->settings-schema.json->light-mode_themes_button_detect->tooltip
-msgid ""
-"Detect the system's themes currently set and assign them to the light mode"
-msgstr "检测当前设置的系统主题并将它们分配给浅色模式"
+#. settings-schema.json->light_themes_last_save->tooltip
+#. settings-schema.json->dark_themes_last_save->tooltip
+#. settings-schema.json->light_backgrounds_last_save->tooltip
+#. settings-schema.json->dark_backgrounds_last_save->tooltip
+msgid "When the preset was last copied from the system settings"
+msgstr ""
 
-#. 5.8->settings-schema.json->light-mode_themes_entry_mouse-
-#. pointer->description
-#. 5.8->settings-schema.json->dark-mode_themes_entry_mouse-
-#. pointer->description
-msgid "Mouse pointer"
-msgstr "鼠标指针"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_mouse-pointer->tooltip
-#. 5.8->settings-schema.json->dark-mode_themes_entry_mouse-pointer->tooltip
-msgid "Name of the mouse pointer theme"
-msgstr "鼠标指针主题的名称"
-
-#. 5.8->settings-schema.json->light-
-#. mode_themes_entry_applications->description
-#. 5.8->settings-schema.json->dark-mode_themes_entry_applications->description
-msgid "Applications"
-msgstr "应用程序"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_applications->tooltip
-#. 5.8->settings-schema.json->dark-mode_themes_entry_applications->tooltip
-msgid "Name of the applications theme (GTK theme)"
-msgstr "应用程序主题的名称 (GTK 主题)"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_icons->description
-#. 5.8->settings-schema.json->dark-mode_themes_entry_icons->description
-msgid "Icons"
-msgstr "图标"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_icons->tooltip
-#. 5.8->settings-schema.json->dark-mode_themes_entry_icons->tooltip
-msgid "Name of the icons theme"
-msgstr "图标主题的名称"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_desktop->description
-#. 5.8->settings-schema.json->dark-mode_themes_entry_desktop->description
-msgid "Desktop"
-msgstr "桌面"
-
-#. 5.8->settings-schema.json->light-mode_themes_entry_desktop->tooltip
-#. 5.8->settings-schema.json->dark-mode_themes_entry_desktop->tooltip
-msgid "Name of the desktop theme (Cinnamon theme)"
-msgstr "桌面主题的名称 (Cinnamon 主题)"
-
-#. 5.8->settings-schema.json->light-mode_themes_button_apply->description
-#. 5.8->settings-schema.json->light-mode_background_button_apply->description
-#. 5.8->settings-schema.json->dark-mode_themes_button_apply->description
-#. 5.8->settings-schema.json->dark-mode_background_button_apply->description
-msgid "Test applying to the system"
+#. settings-schema.json->apply_light_themes->description
+#. settings-schema.json->apply_dark_themes->description
+#. settings-schema.json->apply_light_backgrounds->description
+#. settings-schema.json->apply_dark_backgrounds->description
+#, fuzzy
+msgid "Apply to system"
 msgstr "测试应用于系统"
 
-#. 5.8->settings-schema.json->light-mode_themes_button_apply->tooltip
-msgid "Apply the light mode themes to the system manually"
-msgstr "手动将浅色模式主题应用于系统"
+#. settings-schema.json->copy_light_themes_to_dark->description
+#. settings-schema.json->copy_light_backgrounds_to_dark->description
+msgid "Copy to dark preset"
+msgstr ""
 
-#. 5.8->settings-schema.json->both-modes_background_switch_enable->description
-msgid "Set desktop background"
-msgstr "设置桌面背景"
+#. settings-schema.json->copy_dark_themes_to_light->description
+#. settings-schema.json->copy_dark_backgrounds_to_light->description
+msgid "Copy to light preset"
+msgstr ""
 
-#. 5.8->settings-schema.json->both-modes_background_switch_enable->tooltip
+#. settings-schema.json->are_commands_run_on_change->description
+msgid "Run on appearance change"
+msgstr ""
+
+#. settings-schema.json->are_commands_run_on_change->tooltip
 msgid ""
-"Enable setting the desktop backgrounds for light and dark modes"
-msgstr "启用为浅色和深色模式设置桌面背景"
+"Automatically runs the commands presets each time the appearance changes"
+msgstr ""
 
-#. 5.8->settings-schema.json->light-mode_commands_switch_enable->description
-#. 5.8->settings-schema.json->dark-mode_commands_switch_enable->description
-msgid "Launch custom commands"
-msgstr "启动自定义命令"
-
-#. 5.8->settings-schema.json->light-mode_commands_switch_enable->tooltip
-msgid "Enable setting commands to be launched when switching to light mode"
-msgstr "启用设置在切换到浅色模式时要启动的命令"
-
-#. 5.8->settings-schema.json->light-mode_background_button_open-os-
-#. settings->tooltip
-#. 5.8->settings-schema.json->dark-mode_background_button_open-os-
-#. settings->tooltip
-msgid "Open the system's settings window to set the background settings"
-msgstr "打开系统设置窗口以设置背景设置"
-
-#. 5.8->settings-schema.json->light-mode_background_button_detect->tooltip
-msgid ""
-"Detect the system's background settings currently set and assign them to the "
-"light mode"
-msgstr "检测当前设置的系统背景设置并将它们分配给浅色模式"
-
-#. 5.8->settings-schema.json->light-
-#. mode_background_switch_slideshow->description
-#. 5.8->settings-schema.json->dark-
-#. mode_background_switch_slideshow->description
-msgid "Slideshow"
-msgstr "幻灯片"
-
-#. 5.8->settings-schema.json->light-mode_background_switch_slideshow->tooltip
-#. 5.8->settings-schema.json->dark-mode_background_switch_slideshow->tooltip
-msgid "Set the desktop background to be a slideshow"
-msgstr "将桌面背景设置为幻灯片"
-
-#. 5.8->settings-schema.json->light-
-#. mode_background_filechooser_file->description
-#. 5.8->settings-schema.json->dark-
-#. mode_background_filechooser_file->description
-msgid "Image file"
-msgstr "图像文件"
-
-#. 5.8->settings-schema.json->light-mode_background_filechooser_file->tooltip
-#. 5.8->settings-schema.json->dark-mode_background_filechooser_file->tooltip
-msgid "Image file to be set as the desktop background"
-msgstr "要设置为桌面背景的图像文件"
-
-#. 5.8->settings-schema.json->light-
-#. mode_background_filechooser_folder->description
-#. 5.8->settings-schema.json->dark-
-#. mode_background_filechooser_folder->description
-msgid "Images folder"
-msgstr "图片文件夹"
-
-#. 5.8->settings-schema.json->light-
-#. mode_background_filechooser_folder->tooltip
-#. 5.8->settings-schema.json->dark-mode_background_filechooser_folder->tooltip
-msgid ""
-"Folder containing images to be set for the desktop background slideshow"
-msgstr "包含要设置为桌面背景幻灯片的图像的文件夹"
-
-#. 5.8->settings-schema.json->light-mode_background_button_apply->tooltip
-msgid "Apply the light mode background settings to the system manually"
-msgstr "手动将浅色模式背景设置应用于系统"
-
-#. 5.8->settings-schema.json->light-mode_commands_list->columns->title
-#. 5.8->settings-schema.json->dark-mode_commands_list->columns->title
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
 msgid "Name"
 msgstr "名称"
 
-#. 5.8->settings-schema.json->light-mode_commands_list->columns->title
-#. 5.8->settings-schema.json->dark-mode_commands_list->columns->title
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
 msgid "Active"
 msgstr "活动"
 
-#. 5.8->settings-schema.json->light-mode_commands_list->columns->title
-#. 5.8->settings-schema.json->dark-mode_commands_list->columns->title
-msgid "Expiry (s)"
-msgstr "过期时间 (秒)"
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
+msgid "Timeout (s)"
+msgstr ""
 
-#. 5.8->settings-schema.json->light-mode_commands_list->columns->title
-#. 5.8->settings-schema.json->dark-mode_commands_list->columns->title
+#. settings-schema.json->light_commands->columns->title
+#. settings-schema.json->dark_commands->columns->title
 msgid "Command"
 msgstr "命令"
 
-#. 5.8->settings-schema.json->light-mode_commands_list->tooltip
+#. settings-schema.json->light_commands->tooltip
+#. settings-schema.json->dark_commands->tooltip
 msgid ""
-"List of commands to be executed when switching to this mode\n"
+"Shell commands (run by sh), all launched simultaneously\n"
 "\n"
 "Notes:\n"
-"- the name's purpose is for error messages\n"
-"- the expiry time terminates the command's process early\n"
-"- an expiry of 0 second means never\n"
-"- a process refusing to terminate 10 seconds after the expiry is killed\n"
-"- the path is in the user's home directory (~/)\n"
-"- the error messages are displayed in a notification and reports stderr"
+"- the working directory is the user's home directory (~/)\n"
+"- a command exiting with a non-zero status triggers a warning notification "
+"reporting its Name and stderr\n"
+"- if the Name is empty, warning notifications report the Command instead\n"
+"- the timeout terminates (SIGTERM) the command's process early\n"
+"- a process still running 10 seconds after the timeout is killed (SIGKILL)\n"
+"- a timed-out command triggers a warning notification reporting its Name\n"
+"- a Timeout of 0 seconds is infinite"
 msgstr ""
-"切换到此模式时要执行的命令列表\n"
-"\n"
-"注意：\n"
-"- 姓名的目的是为了错误消息\n"
-"- 过期时间会提前终止命令的进程\n"
-"- 0 秒的过期时间表示永不过期\n"
-"- 进程拒绝在过期后 10 秒内终止将被杀死\n"
-"- 路径在用户的主目录 (~/) 中\n"
-"- 错误消息显示在通知中并报告 stderr"
 
-#. 5.8->settings-schema.json->light-mode_commands_button_launch->description
-#. 5.8->settings-schema.json->dark-mode_commands_button_launch->description
-msgid "Test commands launch"
-msgstr "测试命令启动"
-
-#. 5.8->settings-schema.json->light-mode_commands_button_launch->tooltip
-msgid "Test launching the commands set for the light mode"
-msgstr "测试启动为浅色模式设置的命令"
-
-#. 5.8->settings-schema.json->dark-mode_themes_button_detect->tooltip
-msgid ""
-"Detect the system's themes currently set and assign them to the dark mode"
-msgstr "检测当前设置的系统主题并将它们分配给深色模式"
-
-#. 5.8->settings-schema.json->dark-mode_themes_button_apply->tooltip
-msgid "Apply the dark mode themes to the system manually"
-msgstr "手动将深色模式主题应用于系统"
-
-#. 5.8->settings-schema.json->dark-mode_commands_switch_enable->tooltip
-msgid "Enable setting commands to be launched when switching to dark mode"
-msgstr "启用设置在切换到深色模式时要启动的命令"
-
-#. 5.8->settings-schema.json->dark-mode_background_button_detect->tooltip
-msgid ""
-"Detect the system's background settings currently set and assign them to the "
-"dark mode"
-msgstr "检测当前设置的系统背景设置并将它们分配给深色模式"
-
-#. 5.8->settings-schema.json->dark-mode_background_button_apply->tooltip
-msgid "Apply the dark mode background settings to the system manually"
-msgstr "手动将深色模式背景设置应用于系统"
-
-#. 5.8->settings-schema.json->dark-mode_commands_list->tooltip
-msgid ""
-"List of commands to be executed when switching to this mode\n"
-"\n"
-"Notes:\n"
-"- the name's purpose is for error messages\n"
-"- the expiry time kills the command's process\n"
-"- an expiry of 0 seconds means never\n"
-"- any child process won't be able to expire\n"
-"- the path is in the ~ directory\n"
-"- the error messages reports stderr when the return status is not 0 and will "
-"appear in a notification"
+#. settings-schema.json->run_light_commands->description
+#. settings-schema.json->run_dark_commands->description
+msgid "Run now"
 msgstr ""
-"切换到此模式时要执行的命令列表\n"
-"\n"
-"注意：\n"
-"- 姓名的目的是为了错误消息\n"
-"- 过期时间会终止命令的进程\n"
-"- 0 秒的过期时间表示永不过期\n"
-"- 任何子进程都无法过期\n"
-"- 路径在 ~ 目录中\n"
-"- 当返回状态不为 0 时，错误消息会报告 stderr，并将显示在通知中"
-
-#. 5.8->settings-schema.json->dark-mode_commands_button_launch->tooltip
-msgid "Test launching the commands set for the dark mode"
-msgstr "测试启动为深色模式设置的命令"

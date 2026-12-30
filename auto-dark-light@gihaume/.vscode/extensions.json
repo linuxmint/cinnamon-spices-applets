@@ -1,0 +1,11 @@
+{
+    "recommendations": [
+        "EditorConfig.EditorConfig",
+        "esbenp.prettier-vscode",
+        "fill-labs.dependi",
+        "ms-python.python",
+        "pkief.material-icon-theme",
+        "takumii.markdown-toc-num",
+        "vitest.explorer",
+    ]
+}

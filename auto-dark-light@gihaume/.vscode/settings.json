@@ -1,0 +1,26 @@
+{
+    "editor.rulers": [80],
+
+    "[typescript][javascript][json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+    },
+
+    "js/ts.tsdk.path": "node_modules/typescript/lib",
+    "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+
+    "vitest.nodeExecutable": "./node_modules/.bin/node",
+
+    "python.analysis.extraPaths": ["/usr/share/cinnamon/cinnamon-settings/bin"],
+    "python.analysis.typeCheckingMode": "standard",
+
+    "dependi.npm.informPatchUpdates": true,
+
+    "workbench.iconTheme": "material-icon-theme",
+    "material-icon-theme.hidesExplorerArrows": true,
+    "explorer.compactFolders": false,
+
+    "files.exclude": {
+        "**/__pycache__": true
+    },
+}

@@ -1,0 +1,16 @@
+{
+    "extends": "./tsconfig.json",
+    "references": [{ "path": "./tsconfig.cjs.json" }],
+    "compilerOptions": {
+        "target": "es2024", // Node 26
+        "noEmit": true,
+        // "paths": { "@src/*": ["./src/*"] },
+    },
+    "include": [
+        "src/**/*.test.ts",
+        "src/**/*.node.ts",
+        "src/globals.d.ts",
+        "rollup.config.ts",
+        "vitest.config.ts",
+    ],
+}
