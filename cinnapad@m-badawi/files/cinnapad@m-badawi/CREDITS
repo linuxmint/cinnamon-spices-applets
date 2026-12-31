@@ -1,0 +1,7 @@
+CinnaPad is a new applet, but these parts are adapted from Cinnamenu (Cinnamenu@json):
+
+- loading the installed apps from the menu tree (model.js)
+- the right-click actions for an app (menu.js)
+
+Cinnamenu is by fredcw, continues the work of Jason Hicks, and includes work by many others, listed in its own CREDITS file:
+https://github.com/linuxmint/cinnamon-spices-applets/tree/master/Cinnamenu@json
