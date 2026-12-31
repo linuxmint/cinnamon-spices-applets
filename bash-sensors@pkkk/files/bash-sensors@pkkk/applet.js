@@ -57,6 +57,8 @@ MyApplet.prototype = {
 
             this.menu.addMenuItem(section);
             this.menuManager.addMenu(this.menu);
+
+            this.initialized = true;
         }
         catch (e) {
             global.logError(e);
@@ -159,6 +161,7 @@ MyApplet.prototype = {
             global.logError("[bash-sensors@pkkk]: update_started: command failed with error:\n" + cmd_error);
         }
         this.wait_for_startup_cmd = false;
+        this.update();
     },
 
     update: function () {
@@ -210,13 +213,20 @@ MyApplet.prototype = {
 
     on_applet_removed_from_panel: function () {
         Util.clearInterval(this.interval);
+        this.settings.finalize();
     },
 
-    reload: function () {
-        Util.clearInterval(this.interval);
-        this.interval = null;
+    refresh_settings: function () {
+        for (let setting of Object.keys(this).filter(x => x.startsWith("_setting_"))) {
+            this[setting.substring(9)] = this[setting];
+        }
 
-        this.autoupdate();
+        if (this.initialized) {
+            Util.clearInterval(this.interval);
+            this.interval = null;
+
+            this.autoupdate();
+        }
     },
 
     bind_settings: function () {
@@ -226,8 +236,10 @@ MyApplet.prototype = {
                          "dynamicTooltip", "tooltipScript",
                          "menuScript", "menuScriptDisplay",
                          "startupScript"]) {
-            this.settings.bind(str, str, this.reload, null);
+            this.settings.bind(str, `_setting_${str}`, null, null);
         }
+
+        this.refresh_settings();
     }
 };
 
