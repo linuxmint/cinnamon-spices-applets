@@ -212,6 +212,13 @@ MyApplet.prototype = {
         Util.clearInterval(this.interval);
     },
 
+    reload: function () {
+        Util.clearInterval(this.interval);
+        this.interval = null;
+
+        this.autoupdate();
+    },
+
     bind_settings: function () {
         for (let str of ["title", "refreshInterval", "shell",
                          "script1", "enableScript2", "script2",
@@ -219,11 +226,7 @@ MyApplet.prototype = {
                          "dynamicTooltip", "tooltipScript",
                          "menuScript", "menuScriptDisplay",
                          "startupScript"]) {
-            this.settings.bindProperty(Settings.BindingDirection.IN,
-                str,
-                str,
-                null,
-                null);
+            this.settings.bind(str, str, this.reload, null);
         }
     }
 };
