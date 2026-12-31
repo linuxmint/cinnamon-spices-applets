@@ -387,11 +387,6 @@ DownloadAndUploadSpeed.prototype = {
         this._init_gui();
     },
 
-    // Override
-    on_applet_removed_from_panel: function() {
-        this.is_running = false;
-    },
-
     _init_network_properties: function () {
         this.network_interfaces = this._init_network_interfaces();
         this.checked_interfaces = this._init_checked_interfaces();
@@ -704,6 +699,9 @@ DownloadAndUploadSpeed.prototype = {
     },
 
     _init_gui: function () {
+        if (this.gui_speed) {
+            this.gui_speed.cleanup();
+        }
         this.gui_speed = new AppletGui.GuiSpeed(this._panelHeight, this.gui_speed_type, this.gui_value_order, this.decimal_places, this.is_binary);
         this.gui_data_limit = new AppletGui.GuiDataLimit(this._panelHeight, this.gui_data_limit_type);
         this.actor.destroy_all_children();
@@ -943,8 +941,13 @@ DownloadAndUploadSpeed.prototype = {
         }
     },
 
+    // Override
     on_applet_removed_from_panel: function () {
-        remove_all_sources()
+        this.is_running = false;
+        if (this.gui_speed) {
+            this.gui_speed.cleanup();
+        }
+        remove_all_sources();
     },
 
 };

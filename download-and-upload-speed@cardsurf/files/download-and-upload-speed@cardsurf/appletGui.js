@@ -44,15 +44,39 @@ function IconLabel() {
 
 IconLabel.prototype = {
     _init: function() {
+        this._destroyed = false;
+        this._fixed_width_timeout_id = 0;
+
         this.actor = new St.BoxLayout();
         this.icon = new St.Icon();
         this.label = new St.Label();
+
+        this.label.connect('destroy', () => {
+            this.cleanup();
+        });
 
         this.actor.add(this.icon);
         this.actor.add(this.label);
     },
 
+    _clear_fixed_width_timeout: function() {
+        if (this._fixed_width_timeout_id) {
+            source_remove(this._fixed_width_timeout_id);
+            this._fixed_width_timeout_id = 0;
+        }
+    },
+
+    cleanup: function() {
+        this._destroyed = true;
+        this._clear_fixed_width_timeout();
+        this.label = null;
+        this.icon = null;
+    },
+
     set_icon_visible: function (visible) {
+        if (this._destroyed || !this.icon) {
+            return;
+        }
         if (visible) {
             this.icon.show();
         }
@@ -62,22 +86,37 @@ IconLabel.prototype = {
     },
 
     set_gicon: function(file_icon) {
+        if (this._destroyed || !this.icon) {
+            return;
+        }
         this.icon.set_gicon(file_icon);
     },
 
     set_icon_size: function(size) {
+        if (this._destroyed || !this.icon) {
+            return;
+        }
         this.icon.set_icon_size(size);
     },
 
     set_label_style: function(css_style) {
+        if (this._destroyed || !this.label) {
+            return;
+        }
         this.label.set_style(css_style);
     },
 
     set_label_width: function(width) {
+        if (this._destroyed || !this.label) {
+            return;
+        }
         this.label.set_width(width);
     },
 
     set_label_text: function(text) {
+        if (this._destroyed || !this.label) {
+            return;
+        }
         this.label.set_text(text);
     },
 
@@ -86,7 +125,13 @@ IconLabel.prototype = {
     },
 
     set_label_fixed_width: function(fixed_width_text) {
-        timeout_add_seconds(1, () => {
+        this._clear_fixed_width_timeout();
+        this._fixed_width_timeout_id = timeout_add_seconds(1, () => {
+            this._fixed_width_timeout_id = 0;
+            if (this._destroyed || !this.label || !this.label.get_stage()) {
+                return false;
+            }
+
             this.set_label_to_preferred_width();
             this.set_label_text(fixed_width_text);
 
@@ -135,6 +180,15 @@ GuiSpeed.prototype = {
         this.css_styler = new CssStylization.CssStringStyler();
 
         this._init_actor();
+    },
+
+    cleanup: function() {
+        if (this.iconlabel_received) {
+            this.iconlabel_received.cleanup();
+        }
+        if (this.iconlabel_sent) {
+            this.iconlabel_sent.cleanup();
+        }
     },
 
     _init_actor: function() {
@@ -724,6 +778,15 @@ PercentageCircle.prototype = {
 
         this.actor = new St.DrawingArea();
         this._init_actor();
+    },
+
+    cleanup: function() {
+        if (this.iconlabel_received) {
+            this.iconlabel_received.cleanup();
+        }
+        if (this.iconlabel_sent) {
+            this.iconlabel_sent.cleanup();
+        }
     },
 
     _init_actor: function() {
