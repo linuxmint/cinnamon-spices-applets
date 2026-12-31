@@ -1,0 +1,181 @@
+# Russian translation for gemmifera@SirafimsBrain.
+# This file is put in the public domain.
+# SirafimsBrain, 2026
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gemmifera@SirafimsBrain 1.1.10\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-27 18:31+0000\n"
+"PO-Revision-Date: 2026-12-27 18:31+0000\n"
+"Last-Translator: SirafimsBrain\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "Clipboard history"
+msgstr "История буфера обмена"
+
+msgid "Clipboard history is empty"
+msgstr "История буфера обмена пуста"
+
+msgid "Secrets marked by password managers are skipped"
+msgstr "Секреты, помеченные менеджерами паролей, пропускаются"
+
+#, javascript-format
+msgid "%d files: %s"
+msgstr "%d файл(ов): %s"
+
+#, javascript-format
+msgid "%s — %s"
+msgstr "%s — %s"
+
+#, javascript-format
+msgid "%s %d x %d"
+msgstr "%s %d x %d"
+
+msgid "Unpin"
+msgstr "Открепить"
+
+msgid "Pin"
+msgstr "Закрепить"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "No free slots left for pinned entries"
+msgstr "Нет свободных мест для закреплённых записей"
+
+msgid "Pinned entry removed: memory limit reached"
+msgstr "Закреплённая запись удалена: достигнут предел памяти"
+
+msgid "Pinned entry removed: history is full"
+msgstr "Закреплённая запись удалена: история заполнена"
+
+msgid "Are you sure you want to clear the history? Pinned entries are removed too."
+msgstr "Вы уверены, что хотите очистить историю? Закреплённые записи также будут удалены."
+
+msgid "Could not restore clipboard entry"
+msgstr "Не удалось восстановить запись буфера обмена"
+
+#, javascript-format
+msgid "%d files are no longer available"
+msgstr "%d файл(ов) больше недоступно"
+
+msgid "Gemmifera"
+msgstr "Gemmifera"
+
+msgid "Clipboard history manager with text, image and file previews."
+msgstr "Менеджер истории буфера обмена с предпросмотром текста, изображений и файлов."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Display"
+msgstr "Отображение"
+
+msgid "About"
+msgstr "О программе"
+
+msgid "History"
+msgstr "История"
+
+msgid "Thumbnails"
+msgstr "Миниатюры"
+
+msgid "Shortcuts"
+msgstr "Сочетания клавиш"
+
+msgid "Counts on the panel icon"
+msgstr "Счётчики на иконке панели"
+
+msgid "Transformation"
+msgstr "Преобразование"
+
+msgid "items"
+msgstr "элементов"
+
+msgid "History size"
+msgstr "Размер истории"
+
+msgid "Maximum number of entries kept in the clipboard history."
+msgstr "Максимальное количество записей, хранимых в истории буфера обмена."
+
+msgid "Exclude secrets from history"
+msgstr "Исключить секреты из истории"
+
+msgid "Ignore clipboard content that password managers mark as secret, for example copied passwords."
+msgstr "Не сохранять содержимое буфера обмена, которое менеджеры паролей помечают как секретное, например скопированные пароли."
+
+msgid "Capture text"
+msgstr "Захватывать текст"
+
+msgid "Capture images"
+msgstr "Захватывать изображения"
+
+msgid "Capture copied files and links"
+msgstr "Захватывать скопированные файлы и ссылки"
+
+msgid "Capture other formats (HTML, SVG, JSON, CSV)"
+msgstr "Захватывать другие форматы (HTML, SVG, JSON, CSV)"
+
+msgid "Keep history only in memory"
+msgstr "Хранить историю только в памяти"
+
+msgid "Do not write the clipboard history to disk. Entries are kept in RAM only and are lost when Cinnamon closes. Switching this option clears the clipboard history, including pinned entries."
+msgstr "Не записывать историю буфера обмена на диск. Записи хранятся только в оперативной памяти и теряются при закрытии Cinnamon. Переключение этого параметра очищает историю буфера обмена, включая закреплённые записи."
+
+msgid "Clear history"
+msgstr "Очистить историю"
+
+msgid "Remove all clipboard history entries, including pinned entries, stored originals and thumbnails."
+msgstr "Удалить все записи истории буфера обмена, включая закреплённые записи, сохранённые оригиналы и миниатюры."
+
+msgid "pixels"
+msgstr "пикс."
+
+msgid "Thumbnail height"
+msgstr "Высота миниатюр"
+
+msgid "Height of image thumbnails in the clipboard history, in pixels. Width follows the 16:9 aspect ratio and the image is fitted inside."
+msgstr "Высота миниатюр изображений в истории буфера обмена в пикселях. Ширина определяется соотношением сторон 16:9, изображение вписывается внутрь."
+
+msgid "Open clipboard history"
+msgstr "Открыть историю буфера обмена"
+
+msgid "Key combination that opens or closes the clipboard history menu."
+msgstr "Сочетание клавиш для открытия или закрытия меню истории буфера обмена."
+
+msgid "Show item counts on the icon"
+msgstr "Показывать количество записей на иконке"
+
+msgid "Show the number of text-like and image entries over the panel icon."
+msgstr "Показывать количество текстовых записей и изображений на иконке панели."
+
+msgid "Text count color"
+msgstr "Цвет числа текстовых записей"
+
+msgid "Color of the number of text entries shown at the top left of the panel icon."
+msgstr "Цвет числа текстовых записей, отображаемого в левом верхнем углу иконки панели."
+
+msgid "Image count color"
+msgstr "Цвет числа изображений"
+
+msgid "Color of the number of image entries shown at the top right of the panel icon."
+msgstr "Цвет числа изображений, отображаемого в правом верхнем углу иконки панели."
+
+msgid "Convert \\uXXXX Unicode escapes"
+msgstr "Преобразовывать последовательности \\uXXXX"
+
+msgid "When enabled, literal \\uXXXX sequences are shown in the history menu and restored to the clipboard as the characters they denote. Stored entries are not changed; when disabled, the original text is shown and restored."
+msgstr "Если включено, буквальные последовательности \\uXXXX показываются в меню истории, а при восстановлении помещаются в буфер обмена как обозначаемые ими символы. Сохранённые записи не изменяются; если выключено, показывается и восстанавливается исходный текст."
+
+msgid "Gemmifera icon"
+msgstr "Иконка Gemmifera"
+
+msgid "Gemmifera is a clipboard history applet for the Cinnamon desktop. It keeps copied text, images, files and links in a history (persistent on disk by default, or in memory only when that option is enabled), shows image thumbnails and hover previews, restores a chosen entry to the clipboard and optionally displays the number of text and image entries on the panel icon."
+msgstr "Gemmifera — апплет истории буфера обмена для рабочего стола Cinnamon. Он хранит скопированный текст, изображения, файлы и ссылки в истории (по умолчанию на диске, либо только в памяти, если включён этот параметр), показывает миниатюры изображений и предпросмотр при наведении, восстанавливает выбранную запись в буфере обмена и при желании отображает количество текстовых записей и изображений на значке панели."
+

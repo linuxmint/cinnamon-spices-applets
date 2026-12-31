@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <defs>
+    <mask id="slash-gap">
+      <rect width="16" height="16" fill="#ffffff"/>
+      <path d="M1.5 1.5 14.5 14.5" fill="none" stroke="#000000" stroke-width="3.4" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <path fill="#bebebe" mask="url(#slash-gap)" d="M4 1h8v2h-1v2l1 2v2H9l-.7 6H7.7L7 9H4V7l1-2V3H4z"/>
+  <path d="M1.5 1.5 14.5 14.5" fill="none" stroke="#bebebe" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
