@@ -52,6 +52,7 @@ const {
 } = _require("./lib/mainloopTools");
 
 const ICON_SIZE = Math.trunc(28 * global.ui_scale);
+const COVER_SIZE = 300;
 const superRND = (2**31-1)**2;
 
 const MEDIA_PLAYER_2_PATH = "/org/mpris/MediaPlayer2";
@@ -129,7 +130,6 @@ var StreamMenuSection = class StreamMenuSection extends PopupMenu.PopupMenuSecti
 
         // Trim stream name
         name = formatTextWrap(name, 20);
-        //~ logDebug("StreamMenuSection: name:"+name);
 
         // Special cases
         if (name === "Banshee") {
@@ -252,6 +252,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         this._trackCover = new St.Bin({
             x_align: St.Align.MIDDLE
         });
+        this._artUrl = null;
         this._trackCoverFile = (this._trackCoverFileTmp == null || this._trackCoverFileTmp == false);
         this._oldTrackCoverFile = false;
         this.coverBox = new Clutter.Box();
@@ -596,10 +597,11 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         return ret
     }
 
-    async _setMetadata(metadata) {
+    _setMetadata(metadata) {
         if (!metadata || (this._applet.actor.get_stage() == null))
             return;
 
+        var artUrl;
         var trackid = ""; // D-Bus path: A unique identity for this track
         if (metadata["mpris:trackid"]) {
             trackid = metadata["mpris:trackid"].unpack();
@@ -733,7 +735,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         var change = false;
         if (metadata["mpris:artUrl"]) {
             if (this._oldTitle != this._title) {
-                var artUrl = metadata["mpris:artUrl"].unpack();
+                artUrl = metadata["mpris:artUrl"].unpack();
                 if (this._trackCoverFile != artUrl) {
                     this._trackCoverFile = artUrl;
                     change = true;
@@ -744,7 +746,9 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
                     Util.spawnCommandLine("/usr/bin/env bash -c %s/get_album_art.sh".format(PATH2SCRIPTS));
             }
         } else if (metadata["xesam:url"]) {
-            if (this._oldTitle != this._title) {
+            var artKey = this._title + "|" + this._applet._albumArtSongKey();
+            if (this._oldTitle != this._title && this._artKey != artKey) {
+                this._artKey = artKey;
                 Util.spawnCommandLineAsyncIO("/usr/bin/env bash -c %s/get_album_art.sh".format(PATH2SCRIPTS), (stdout, stderr, exitCode) => {
                     if (exitCode === 0) {
                         this._trackCoverFile = "file://" + stdout;
@@ -840,6 +844,7 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
                 this._showCover(null); //false
             }
         }
+
         this._applet.setAppletTextIcon(this, true);
     }
 
@@ -931,7 +936,6 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
             this._applet.setAppletTextIcon(this, null);
         } else {
             baseName = (typeof(cover_path) === "string") ? cover_path.split("/").pop() : "";
-            //~ var dir = Gio.file_new_for_path(ALBUMART_PICS_DIR);
             var dir = Gio.file_new_for_path(ARTS_DIR);
             var dir_children = dir.enumerate_children("standard::name,standard::type,standard::icon,time::modified", Gio.FileQueryInfoFlags.NONE, null);
             if ((dir_children.next_file(null)) == null) { // dir does not contain any file.
@@ -953,7 +957,6 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
                     this._cover_path = null;
                 }
             } else if (!GLib.file_test(MPV_RADIO_PID, GLib.FileTest.EXISTS)) { // Radio3.0 is not running.
-                //~ del_song_arts(); //FIXME: is it useless???
                 if (GLib.file_test(cover_path, GLib.FileTest.EXISTS)) {
                     if (! baseName.startsWith("R3SongArt")) {
                         rnd = randomIntegerInInterval(0, superRND).toString();
@@ -992,6 +995,24 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
         this._oldTitle = this._title; // Here??? FIXME!!!
     }
 
+    _setCover(actor, path) {
+        this.coverBox.remove_actor(this.cover);
+
+        if (actor) {
+            // Make sure any oddly-shaped album art doesn't affect the height of the applet popup
+            // (and move the player controls as a result).
+            actor.margin_bottom = (COVER_SIZE * global.ui_scale) - actor.height;
+            this.cover = actor;
+        } else {
+            this.cover = new St.Icon({style_class: 'sound-player-generic-coverart', important: true, icon_name: "media-optical", icon_size: COVER_SIZE, icon_type: St.IconType.FULLCOLOR});
+        }
+
+        this._cover_path = path;
+        this.coverBox.add_actor(this.cover);
+        this.coverBox.set_child_below_sibling(this.cover, this.trackInfo);
+        this._applet.setAppletTextIcon(this, path);
+    }
+
     _setCoverActor(actor) {
         if (this.coverBox != null && this.cover != null) {
             var coverBoxChildren = this.coverBox.get_children();
@@ -1028,8 +1049,6 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
 
         // Make sure any oddly-shaped album art doesn't affect the height of the applet popup
         // (and move the player controls as a result).
-        //~ log("actor size (wxh): "+actor.width+"x"+actor.height);
-        //~ actor.set_margin_bottom(Math.max(0, Math.trunc(300 * global.ui_scale - actor.height)));
         var mb = 55;
         if (this._applet.viewFullAlbumArt) {
             switch (this._applet.real_ui_scale) {
@@ -1067,9 +1086,6 @@ var Player = class Player extends PopupMenu.PopupMenuSection {
     }
 
     destroy() {
-        //~ logDebug('Player.destroy()');
-        //~ if (this._seeker)
-        //~ this._seeker.destroy();
         if (this._prop && this._propChangedId)
             try { this._prop.disconnectSignal(this._propChangedId) } catch(e) {};
 
@@ -1099,8 +1115,6 @@ var Seeker = class Seeker extends Slider.Slider {
         this._applet = applet;
 
         this.actor.set_direction(St.TextDirection.LTR); // Do not invert on RTL layout
-        //~ this.actor.expand = true;
-        //~ this.actor.set_draw_value(true);
         this.tooltipText = "00:00:00";
         this.tooltip = new Tooltips.Tooltip(this.actor, this.tooltipText);
 
@@ -1143,19 +1157,11 @@ var Seeker = class Seeker extends Slider.Slider {
             style: "font-family: 'Digital Numbers',monospace; "
         });
         this.posLabel.x_align = St.Align.START;
-        //~ logDebug("this.posLabel: "+this.posLabel);
-        //~ this.posLabel.clutterText.line_wrap = false;
-        //~ this.posLabel.clutterText.line_wrap_mode = Pango.WrapMode.WORD_CHAR;
-        //~ this.posLabel.clutterText.ellipsize = Pango.EllipsizeMode.NONE;
         this.durLabel = new St.Label({
             text: " 00:00:00 ",
             style: "font-family: 'Digital Numbers',monospace; "
         });
         this.durLabel.x_align = St.Align.END;
-        //~ logDebug("this.durLabel: "+this.durLabel);
-        //~ this.durLabel.clutterText.line_wrap = false;
-        //~ this.durLabel.clutterText.line_wrap_mode = Pango.WrapMode.WORD_CHAR;
-        //~ this.durLabel.clutterText.ellipsize = Pango.EllipsizeMode.NONE;
 
         this.actor.x_align = St.Align.MIDDLE;
         this.seekerBox.add_actor(this.posLabel);
@@ -1174,12 +1180,6 @@ var Seeker = class Seeker extends Slider.Slider {
 
         this.actor.connect("enter-event", (event) => {
             this.show_target_time()
-            //~ // var [x,y] = event.get_position();
-            //~ var [x,y] = this.tooltip.mousePosition;
-            //~ logDebug("enter-event - x: "+x);
-            //~ this.tooltipText = ""+x;
-            //~ this.tooltip.set_text(this.tooltipText);
-            //~ this.tooltip.show();
         });
 
         this.actor.connect("motion-event", (event) => {
@@ -1196,7 +1196,6 @@ var Seeker = class Seeker extends Slider.Slider {
             }, 100);
         });
 
-        //~ this._seekChangedId = this._mediaServerPlayer.connectSignal("Seeked", (id, sender, value) => {
         this._seekChangedId = mediaServerPlayer.connectSignal("Seeked", (id, sender, value) => {
             if (this.destroyed) return;
             // Seek value sent by the player
@@ -1224,7 +1223,6 @@ var Seeker = class Seeker extends Slider.Slider {
         if (this._applet.actor.get_stage() == null || this.destroyed) return;
         const [sliderX, sliderY] = this.actor.get_transformed_position();
         const width = this.actor.width;
-        //~ this.actor.width = width * this._applet.real_ui_scale; // ADDED
         var [x, y] = this.tooltip.mousePosition;
         if (this.tooltip) {
             this.tooltip.hide();
@@ -1369,7 +1367,6 @@ var Seeker = class Seeker extends Slider.Slider {
 
     _updateValue() {
         if (this.destroyed) return;
-        //~ this._currentTime = (Date.now() - this.startingDate) / 1000;
 
         if (this.canSeek) {
             this.showAll();
@@ -1443,8 +1440,6 @@ var Seeker = class Seeker extends Slider.Slider {
     }
 
     _updateTimer() {
-        //~ if (this.destroyed) return GLib.SOURCE_REMOVE;
-
         this._removePositionTimers();
 
         if (!this._canPollPosition())
@@ -1483,8 +1478,6 @@ var Seeker = class Seeker extends Slider.Slider {
         }
 
         this._prop.GetRemote(MEDIA_PLAYER_2_PLAYER_NAME, "CanSeek", (position, error) => {
-            //~ logDebug("Dbus CanSeek: "+position[0].get_boolean());
-            //~ logDebug("Dbus !error: "+!error);
             if (!error && position[0])
                 this._setCanSeek(position[0].get_boolean());
             else
@@ -1494,7 +1487,6 @@ var Seeker = class Seeker extends Slider.Slider {
 
     _cantSeek() {
         this.canSeek = false;
-        //~ if (this.destroyed) return;
         if (this._length > 0) {
             this.showAll();
             if (this._canPollPosition()) {
@@ -1523,7 +1515,6 @@ var Seeker = class Seeker extends Slider.Slider {
         } else {
             this._cantSeek();
         }
-        //~ logDebug("this.canSeek: "+this.canSeek);
     }
 
     _setPosition(value) {
@@ -1546,9 +1537,7 @@ var Seeker = class Seeker extends Slider.Slider {
         this._prop.GetRemote(MEDIA_PLAYER_2_PLAYER_NAME, "Position", (position, error) => {
             this._positionQueryPending = false;
             if (!this._canPollPosition()) return;
-            //~ logDebug("_getPosition dbus !error: "+!error);
             if (!error && position[0]) {
-                //~ logDebug("_getPosition position: "+position[0].get_int64());
                 this._setPosition(position[0].get_int64());
             } else {
                 var pos;
@@ -1556,15 +1545,11 @@ var Seeker = class Seeker extends Slider.Slider {
                     pos = position[0].get_int64();
                 } catch (e) {
                     pos = "NaN";
-                    //~ global.logError("pos error: "+e);
                 }
                 if (isNaN(pos)) {
-                    //~ logDebug("pos is NaN!!!");
                     this._currentTime = (Date.now() - this.startingDate) / 1000;
-                    //~ logDebug("this._currentTime: "+this._currentTime);
                     this._setPosition(this._currentTime * 1000000);
                 } else {
-                    //~ logDebug("pos is Valid!!! pos:" + pos);
                     this._setPosition(pos);
                 }
             }
@@ -1572,7 +1557,6 @@ var Seeker = class Seeker extends Slider.Slider {
     }
 
     destroy() {
-        //~ logDebug("Seeker.destroy()");
         if (this.destroyed) return;
         this.status = "Stopped";
         this.destroyed = true;

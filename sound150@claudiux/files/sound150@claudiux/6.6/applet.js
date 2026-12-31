@@ -234,7 +234,6 @@ class Sound150Applet extends Applet.TextIconApplet {
         Util.spawnCommandLine("/usr/bin/env bash -C '" + PATH2SCRIPTS + "/rm_tmp_files.sh'");
 
         this.orientation = orientation;
-        this.isHorizontal = !(this.orientation == St.Side.LEFT || this.orientation == St.Side.RIGHT);
         this.setAllowedLayout(Applet.AllowedLayout.BOTH);
 
         this.metadata = metadata;
@@ -351,7 +350,6 @@ class Sound150Applet extends Applet.TextIconApplet {
             this._on_reload_this_applet_pressed();
         });
         this.settings.bind("doNotUsePlayerctld", "doNotUsePlayerctld", () => {
-            //~ this._showFixedElements.bind(this);
             this._on_reload_this_applet_pressed();
         });
         if (this._playerctl)
@@ -698,6 +696,9 @@ class Sound150Applet extends Applet.TextIconApplet {
         this._icon_name = '';
         this._icon_path = null;
         this._iconTimeoutId = null;
+        this._artDirChangedId = null;
+        this._loopArtFetchedForTitle = null;
+        this._loopArtSongArtKey = null;
         this._iconLooping = true;
 
         this.scrollEventId = this.actor.connect("scroll-event", (...args) => this._onScrollEvent(...args));
@@ -859,6 +860,11 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
      unmonitor_art_dir() {
+        if (this._artDirChangedId != null) {
+            clearTimeout(this._artDirChangedId);
+            this._artDirChangedId = null;
+        }
+
         if (this.artsMonitor == null || this.artsMonitorId == null || this.artsMonitor.is_cancelled()) return;
 
         this.artsMonitor.disconnect(this.artsMonitorId);
@@ -904,6 +910,15 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
     on_art_dir_changed() {
+        if (this._artDirChangedId != null)
+            clearTimeout(this._artDirChangedId);
+        this._artDirChangedId = setTimeout(() => {
+            this._artDirChangedId = null;
+            this._on_art_dir_changed_real();
+        }, 500);
+    }
+
+    _on_art_dir_changed_real() {
         const icon_dir = Gio.file_new_for_path(ICONDIR);
         const art_dir = Gio.file_new_for_path(ARTDIR);
         const make_icon_script = `${PATH2SCRIPTS}/make_icon.sh`;
@@ -934,6 +949,12 @@ class Sound150Applet extends Applet.TextIconApplet {
     on_enter_event(actor, event) {
         this.isActorEntered = true;
         this.highlight(false);
+
+        if (this._activePlayer && this._players[this._activePlayer])
+            this.setAppletTextIcon(this._players[this._activePlayer], true);
+        else
+            this.setAppletTextIcon();
+
         if (IS_OSD150_ENABLED() && GLib.file_test(USER_DATA_DIR + "/cinnamon/extensions/OSD150@claudiux/settings-schema.json", GLib.FileTest.EXISTS)) {
             if (!this.showOSD150SettingsBtn)
                 this.showOSD150SettingsBtn = true;
@@ -1118,7 +1139,6 @@ class Sound150Applet extends Applet.TextIconApplet {
                     `notify-send -u critical --icon="audio-volume-overamplified-symbolic" --action="opt1=${Button1}" --action="opt2=${Button2}" "${summary}" "${body}"`,
                     (stdout, stderr, exitCode) => {
                         if (exitCode === 0) {
-                            //~ logDebug("stdout: " + stdout + " " + typeof stdout);
                             if (stdout.startsWith("opt1")) {
                                 Util.spawnCommandLineAsync("cinnamon-settings extensions -t 1");
                             } else {
@@ -1432,7 +1452,6 @@ class Sound150Applet extends Applet.TextIconApplet {
 
     on_orientation_changed() {
         this.orientation = orientation;
-        this.isHorizontal = !(this.orientation == St.Side.LEFT || this.orientation == St.Side.RIGHT);
     }
 
     on_panel_height_changed() {
@@ -1458,6 +1477,7 @@ class Sound150Applet extends Applet.TextIconApplet {
     on_LabelFontSize_changed() {
         this._applet_label.set_style(`font-size: ${this.appletLabelFontSize}; `);
         this._applet_label.set_important(true);
+        this.volume_near_icon();
     }
 
     on_settings_changed() {
@@ -1524,6 +1544,8 @@ class Sound150Applet extends Applet.TextIconApplet {
                 this._on_sound_settings_change();
 
                 this._loopArtId = null;
+                this._loopArtFetchedForTitle = null;
+                this._loopArtSongArtKey = null;
                 this._artLooping = this.showalbum;
                 this._loopArtId = timeout_add_seconds(10, () => {
                     this.loopArt();
@@ -1552,14 +1574,12 @@ class Sound150Applet extends Applet.TextIconApplet {
                 if (_to2 && source_exists(_to2))
                     clearTimeout(_to2);
                 this.startingUp = false;
+                this._on_art_dir_changed_real();
+                this.setIcon();
             },
             (this.actor.get_stage() != null) ? 2100 : 20000
         );
     }
-
-    //~ on_applet_reloaded(deleteConfig) {
-        //~ this.on_settings_changed();
-    //~ }
 
     on_applet_removed_from_panel(deleteConfig) {
         this.unmonitor_icon_dir();
@@ -1567,6 +1587,10 @@ class Sound150Applet extends Applet.TextIconApplet {
         this._iconLooping = false;
         this._artLooping = false;
         this._loopArtId = null;
+        if (this._artDirChangedId != null) {
+            clearTimeout(this._artDirChangedId);
+            this._artDirChangedId = null;
+        }
         this.startingUp = true;
         if (this.actor && (this.actor.get_stage() != null) && this._control && (this._control.get_state() != Cvc.MixerControlState.CLOSED)) {
             try {
@@ -1709,12 +1733,10 @@ class Sound150Applet extends Applet.TextIconApplet {
             else if (this.showMicUnmutedOnIcon && (this.mute_in_switch && !this.mute_in_switch.state)) iconName += "-with-mic-enabled";
 
             iconName += "-symbolic";
-            //~ global.log("iconName: " + iconName);
             this._outputIcon = iconName;
 
             if (this.showMediaKeysOSD && !this.is_fullscreen()) {
                 icon_file = APPLET_ICONS_DIR + "/" + this._outputIcon + ".svg";
-                //~ global.log("_toggle_out_mute() - icon_file: " + icon_file);
                 icon = Gio.Icon.new_for_string(icon_file);
                 _bar_level = null;
                 _volume_str = "";
@@ -1744,7 +1766,6 @@ class Sound150Applet extends Applet.TextIconApplet {
                 this.set_applet_icon_symbolic_name(this._outputIcon);
             if (this.showMediaKeysOSD && !this.is_fullscreen()) {
                 icon_file = APPLET_ICONS_DIR + "/" + this._outputIcon + ".svg";
-                //~ global.log("_toggle_out_mute() - icon_file: " + icon_file);
                 icon = Gio.Icon.new_for_string(icon_file);
                 if (typeof(this.volume) == "string") {
                     if (this.volume.endsWith("%"))
@@ -1821,7 +1842,6 @@ class Sound150Applet extends Applet.TextIconApplet {
 
     _volumeChange(direction) {
         if (this._output == null) return;
-        //~ logDebug("_volumeChange(" + direction + ")");
         if (SYSTEM_SOUND_SETTINGS) {
             this.volumeSoundEnabled = SYSTEM_SOUND_SETTINGS.get_boolean(VOLUME_SOUND_ENABLED_KEY);
             this.volumeSoundFile = SYSTEM_SOUND_SETTINGS.get_string(VOLUME_SOUND_FILE_KEY);
@@ -1908,7 +1928,6 @@ class Sound150Applet extends Applet.TextIconApplet {
             icon_name += "-symbolic";
             this._outputIcon = icon_name;
             icon_file = APPLET_ICONS_DIR + "/" + this._outputIcon + ".svg";
-            //~ global.log("_volumeChange() - icon_file: " + icon_file);
             var icon = Gio.Icon.new_for_string(icon_file);
             if (! this.keepAlbumArtIcon) // Is it enough????
                 this.set_applet_icon_symbolic_name(icon_name);
@@ -2015,6 +2034,11 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
     setIcon(icon, source, force=false) {
+        if (this._iconTimeoutId) {
+            source_remove(this._iconTimeoutId);
+            this._iconTimeoutId = null;
+        }
+
         // save the icon
         if (source) {
             if (source === "output")
@@ -2036,10 +2060,9 @@ class Sound150Applet extends Applet.TextIconApplet {
                         this.set_applet_icon_symbolic_name(this._outputIcon);
                     }
                     if (this._output && !this._output.is_muted) {
-                        if (this._iconTimeoutId != null) source_remove(this._iconTimeoutId);
-                        this._iconTimeoutId = timeout_add_seconds(0, () => {
+                        this._iconTimeoutId = timeout_add_seconds(3, () => {
                             this.setIcon();
-                            return false;
+                            return true;
                         });
                     }
                 } else {
@@ -2053,20 +2076,20 @@ class Sound150Applet extends Applet.TextIconApplet {
                         //CHANGE the icon!
                         this.set_applet_icon_path(this._playerIcon[0]);
                         this.oldPlayerIcon0 = this._playerIcon[0];
-                        //~ logDebug("this.oldPlayerIcon0: " + this.oldPlayerIcon0);
 
                         // Copy the icon to the correct location to prevent it from disappearing when changing the volume:
                         const baseName = this.oldPlayerIcon0.split("/").pop();
                         if (! baseName.startsWith("R3SongArt")) {
                             const source = Gio.File.new_for_path(this.oldPlayerIcon0);
                             const target = Gio.File.new_for_path(ICONDIR + "/R3SongArt" + baseName);
-                            //~ const target2 = Gio.File.new_for_path(ALBUMART_PICS_DIR + "/R3SongArt" + baseName);
                             const target2 = Gio.File.new_for_path(ARTDIR + "/R3SongArt" + baseName);
                             if (!target.query_exists(null)) {
-                                try { source.copy(target, Gio.FileCopyFlags.NONE, null, null); } catch(e) { /* copy may fail if source is gone or dir full; icon is non-critical */ }
+                                try { source.copy(target, Gio.FileCopyFlags.NONE, null, null); }
+                                catch(e) { /* copy may fail if source is gone or dir full; icon is non-critical */ }
                             }
                             if (!target2.query_exists(null)) {
-                                try { source.copy(target2, Gio.FileCopyFlags.NONE, null, null); } catch(e) { /* copy may fail if source is gone or dir full; icon is non-critical */ }
+                                try { source.copy(target2, Gio.FileCopyFlags.NONE, null, null); }
+                                catch(e) { /* copy may fail if source is gone or dir full; icon is non-critical */ }
                             }
                         }
                     }
@@ -2086,21 +2109,19 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
     set_applet_icon_path(icon_path) {
-        //~ this._ensureIcon();
         try {
-            //~ var icon_path2 = icon_path.replace("AlbumArt/song-art", "sound150/icons");
             var icon_path2 = icon_path.replace("AlbumArt/song-art", "sound150/arts");
             var file;
-            if (GLib.file_test(icon_path2, GLib.FileTest.EXISTS))
+            if (GLib.file_test(icon_path2, GLib.FileTest.EXISTS)) {
                 file = Gio.file_new_for_path(icon_path2);
-            else
+            } else {
                 file = Gio.file_new_for_path(icon_path);
+            }
             this._applet_icon.set_gicon(new Gio.FileIcon({
                 file: file
             }));
-            this._applet_icon.set_icon_type(St.IconType.SYMBOLIC);
+            this._applet_icon.set_icon_type(St.IconType.FULLCOLOR);
             this._setStyle();
-            this._applet_icon.actor.style = "object-fit: fill; ";
         } catch (e) {
             // global.log(e);
         }
@@ -2114,13 +2135,51 @@ class Sound150Applet extends Applet.TextIconApplet {
         return (file == null);
     }
 
+    _albumArtSongKey() {
+        if (!GLib.file_test(ALBUMART_PICS_DIR, GLib.FileTest.IS_DIR))
+            return null;
+
+        let dir = Gio.file_new_for_path(ALBUMART_PICS_DIR);
+        let children = dir.enumerate_children("standard::name,standard::size,time::modified", Gio.FileQueryInfoFlags.NONE, null);
+        let parts = [];
+        let file = children.next_file(null);
+        while (file != null) {
+            let modified = file.get_modification_date_time();
+            let stamp = modified != null ? modified.to_unix() : 0;
+            if (file.get_size() > 0) // An empty file is still being downloaded.
+                parts.push(file.get_name() + ":" + stamp);
+            file = children.next_file(null);
+        }
+        children.close(null);
+        if (parts.length == 0)
+            return null;
+        parts.sort();
+        return parts.join("|");
+    }
+
+
     loopArt() {
         if (this._loopArtId != null) source_remove(this._loopArtId);
         this._loopArtId = null;
         if (!this._artLooping) return;
 
-        //~ if (this._playerctl && this._imagemagick && this.is_empty(ALBUMART_PICS_DIR)) {
-        if (this._playerctl && this._imagemagick && this.is_empty(ARTDIR)) {
+        // Fetch a missing cover once per title. setAppletText() updates
+        // title_text_old before this loop runs, so the title-change spawn
+        // below is usually skipped. Radio3.0 can drop a cover into
+        // AlbumArt/song-art after that first fetch, so fetch again when that
+        // directory's contents change. Retrying whenever song-art stays
+        // non-empty would respawn get_album_art.sh every 10 seconds if the
+        // copy into ARTDIR fails.
+        let currentTitle = "";
+        if (this._activePlayer && this._players && this._players[this._activePlayer])
+            currentTitle = this._players[this._activePlayer]._title || "";
+        let songArtKey = this._albumArtSongKey();
+        let titleChanged = this._loopArtFetchedForTitle !== currentTitle;
+        let lateCover = songArtKey != null && songArtKey !== this._loopArtSongArtKey;
+        if (this._playerctl && this._imagemagick && this.is_empty(ARTDIR) &&
+             (titleChanged || lateCover)) {
+            this._loopArtFetchedForTitle = currentTitle;
+            this._loopArtSongArtKey = songArtKey;
             if (this.runAsync) {
                 Util.spawnCommandLineAsync("/usr/bin/env bash -c %s/get_album_art.sh".format(PATH2SCRIPTS));
             } else {
@@ -2204,32 +2263,12 @@ class Sound150Applet extends Applet.TextIconApplet {
                 return;
         this.old_player = player;
         this.old_path = path;
-        //~ logDebug("setAppletIcon(" + player + ", " + path +")");
 
         if (!this.allowChangeArt) return;
 
         if (player && (player === true || player._playerStatus == 'Playing') && this.showalbum && path) {
+            // Something is playing
             this.setIcon(path, "player-path");
-            //~ // Something is playing
-            //~ if (this.showalbum) {
-                //~ if (path) {
-                    //~ this.setIcon(path, "player-path");
-                //~ } else {
-                    //~ if (this.showMicMutedOnIcon && (!this.mute_in_switch || this.mute_in_switch.state))
-                        //~ this.setIcon("media-optical-cd-audio-with-mic-disabled", "player-name");
-                    //~ else if (this.showMicUnmutedOnIcon && (this.mute_in_switch && !this.mute_in_switch.state))
-                        //~ this.setIcon("media-optical-cd-audio-with-mic-enabled", "player-name");
-                    //~ else
-                        //~ this.setIcon("media-optical-cd-audio", "player-name");
-                //~ }
-            //~ } else {
-                //~ if (this.showMicMutedOnIcon && (!this.mute_in_switch || this.mute_in_switch.state))
-                    //~ this.setIcon("audio-x-generic-with-mic-disabled", "player-name");
-                //~ else if (this.showMicUnmutedOnIcon && (this.mute_in_switch && !this.mute_in_switch.state))
-                    //~ this.setIcon("audio-x-generic-with-mic-enabled", "player-name");
-                //~ else
-                    //~ this.setIcon("audio-x-generic", "player-name");
-            //~ }
         } else {
             // Nothing is playing - clear player icon and show volume icon
             this._playerIcon = [null, false];
@@ -2238,8 +2277,6 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
     setAppletText(player) {
-        //~ if (player)
-            //~ logDebug("setAppletText(player):" + "\n_playerStatus: " + player._playerStatus);
         this.title_text = "";
         if (this.isHorizontal && this.showtrack && player && player._playerStatus && player._playerStatus != "Stopped") {
             var _playerName = "";
@@ -2301,7 +2338,6 @@ class Sound150Applet extends Applet.TextIconApplet {
                     if (adv.length > 0)
                         advList.push(adv);
                 }
-                //~ logDebug("advList: " + advList);
                 var wasAdv = false;
                 var isAdv = false;
                 for (let a of advList) {
@@ -2360,8 +2396,6 @@ class Sound150Applet extends Applet.TextIconApplet {
             tooltips.push(_("The 'cava' package is required!"));
             tooltips.push(_("Please select 'Install cava' in this menu"));
         }
-
-        //~ this._applet_tooltip.preventShow = false;
 
         this.volume_near_icon("setAppletTooltip()");
         this.set_applet_tooltip(this._clean_str(tooltips.join("\n")), true);
@@ -2559,8 +2593,6 @@ class Sound150Applet extends Applet.TextIconApplet {
         position += 1;
         this.menu.addMenuItem(this._inputVolumeSection, position);
 
-        //~ this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-
         position += 1;
         if (this.showBalanceBar) {
             if (this._balanceSection == null) {
@@ -2740,14 +2772,11 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _theme_set() {
-        //~ logDebug("_theme_set()");
         var color = this.color0_100;
         try {
             if (!this.themeNode && this.actor.get_stage() != null && this.actor.get_theme_node != null) {
-                //~ logDebug("this.themeNode was not defined.");
                 this.themeNode = this.actor.get_theme_node();
                 var defaultColor = this.themeNode.get_foreground_color();
-                //~ logDebug("defaultColor: "+defaultColor.to_string());
                 color = defaultColor.to_string();
             }
         } catch(e) {
@@ -2755,12 +2784,14 @@ class Sound150Applet extends Applet.TextIconApplet {
         }
         this.color0_100 = color;
         var _style = `color: ${color};`;
-        //~ logDebug("_style: "+_style);
 
-        //~ this.actor.style = _style;
-        this.actor.style = null;
+        if (this.actor.style != undefined) {
+            this.actor.style = null;
+            this.actor.style = _style;
+        }
         this._setStyle();
-        this._applet_icon.actor.style = "object-fit: fill; ";
+        if (this._applet_icon && this._applet_icon.actor && this._applet_icon.actor.style != undefined)
+            this._applet_icon.actor.style = "object-fit: contain; ";
     }
 
     _outputValuesChanged(actor, iconName, percentage) {
@@ -2880,7 +2911,6 @@ class Sound150Applet extends Applet.TextIconApplet {
 
     _onDeviceAdded(control, id, type) {
         var device = this._control["lookup_" + type + "_id"](id);
-        //~ logDebug("_onDeviceAdded: " + device.description);
         var isUnwanted = false;
         var ignoredDevices;
         if (type === "output") {
@@ -3115,7 +3145,6 @@ class Sound150Applet extends Applet.TextIconApplet {
 
         var icon_file;
 
-        //~ logDebug("volume_near_icon(comesFrom="+ comesFrom +")");
         if (this.showMediaKeysOSD && !this.is_fullscreen() &&
             this.alreadyCalledBysetAppletTooltip &&
             comesFrom === "setAppletTooltip()" &&
@@ -3144,7 +3173,6 @@ class Sound150Applet extends Applet.TextIconApplet {
                 iconName += "-symbolic";
                 this._outputIcon = iconName;
                 icon_file = APPLET_ICONS_DIR + "/" + this._outputIcon + ".svg";
-                //~ global.log("volume_near_icon() - icon_file: " + icon_file);
                 icon = Gio.Icon.new_for_string(icon_file);
                 _bar_level = null;
                 _volume_str = "";
@@ -3157,9 +3185,7 @@ class Sound150Applet extends Applet.TextIconApplet {
                     Main.osdWindowManager.show(-1, icon, _volume_str, _bar_level, _maxLevel, this.OSDhorizontal);
                 else
                     Main.osdWindowManager.show(-1, icon, _volume_str, _bar_level);
-                this.setIcon(); //???
-            //~ logDebug("this.volume: " + this.volume);
-            //~ logDebug("this.old_volume: " + this.old_volume);
+                // this.setIcon(); //???
         }
         this.alreadyCalledBysetAppletTooltip = comesFrom == "setAppletTooltip()";
         var label = "";
@@ -3192,10 +3218,10 @@ class Sound150Applet extends Applet.TextIconApplet {
     }
 
     _reset_colors() {
-        this.color0_100 = "#ebebeb" // "#e4e4e4";
-        this.color101_115 = "yellow";
-        this.color116_130 = "orange";
-        this.color131_150 = "red";
+        this.color0_100 = "rgba(228,228,228,255)"; //"#e4e4e4";
+        this.color101_115 = "rgba(255,255,0,255)"; //"yellow";
+        this.color116_130 = "rgba(255,170,0,255)"; //"orange";
+        this.color131_150 = "rgba(255,0,0,255)";   //"red";
         this._on_sound_settings_change()
     }
 
@@ -3307,6 +3333,10 @@ class Sound150Applet extends Applet.TextIconApplet {
         return this.cava_path != null;
     }
 
+    get isHorizontal() {
+        return !(this.orientation == St.Side.LEFT || this.orientation == St.Side.RIGHT);
+    }
+
     get showOSD() {
         if (!this.showMediaKeysOSD) {
             return false;
@@ -3350,7 +3380,7 @@ var populate_Paths = async function() {
 function main(metadata, orientation, panel_height, instanceId) {
     populate_Paths()
     .then( () => {
-        //~ global.log("Paths:" + JSON.stringify(Paths, null, 2))
+        // global.log("Paths:" + JSON.stringify(Paths, null, 2))
     } )
     .catch( e => {global.log("populate_Paths() error: " + e)} );
 

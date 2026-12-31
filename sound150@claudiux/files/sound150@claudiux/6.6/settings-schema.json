@@ -821,7 +821,7 @@
   },
   "color0_100": {
     "type": "generic",
-    "default": "rgba(225,225,225,255)"
+    "default": "rgba(228,228,228,255)"
   },
   "color101_115": {
     "type": "colorchooser",
