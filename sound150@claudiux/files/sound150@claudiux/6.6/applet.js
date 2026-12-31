@@ -700,6 +700,7 @@ class Sound150Applet extends Applet.TextIconApplet {
         this._iconTimeoutId = null;
         this._artDirChangedId = null;
         this._loopArtFetchedForTitle = null;
+        this._loopArtSongArtKey = null;
         this._iconLooping = true;
 
         this.scrollEventId = this.actor.connect("scroll-event", (...args) => this._onScrollEvent(...args));
@@ -1541,6 +1542,7 @@ class Sound150Applet extends Applet.TextIconApplet {
 
                 this._loopArtId = null;
                 this._loopArtFetchedForTitle = null;
+                this._loopArtSongArtKey = null;
                 this._artLooping = this.showalbum;
                 this._loopArtId = timeout_add_seconds(10, () => {
                     this.loopArt();
@@ -2135,6 +2137,27 @@ class Sound150Applet extends Applet.TextIconApplet {
         return (file == null);
     }
 
+    _albumArtSongKey() {
+        if (!GLib.file_test(ALBUMART_PICS_DIR, GLib.FileTest.IS_DIR))
+            return null;
+
+        let dir = Gio.file_new_for_path(ALBUMART_PICS_DIR);
+        let children = dir.enumerate_children("standard::name,time::modified", Gio.FileQueryInfoFlags.NONE, null);
+        let parts = [];
+        let file = children.next_file(null);
+        while (file != null) {
+            let modified = file.get_modification_date_time();
+            let stamp = modified != null ? modified.to_unix() : 0;
+            parts.push(file.get_name() + ":" + stamp);
+            file = children.next_file(null);
+        }
+        children.close(null);
+        if (parts.length == 0)
+            return null;
+        parts.sort();
+        return parts.join("|");
+    }
+
     loopArt() {
         if (this._loopArtId != null) source_remove(this._loopArtId);
         this._loopArtId = null;
@@ -2143,14 +2166,21 @@ class Sound150Applet extends Applet.TextIconApplet {
         //~ if (this._playerctl && this._imagemagick && this.is_empty(ALBUMART_PICS_DIR)) {
         // Fetch a missing cover once per title. setAppletText() updates
         // title_text_old before this loop runs, so the title-change spawn
-        // below is usually skipped; retrying whenever ARTDIR is empty would
-        // otherwise respawn get_album_art.sh every 10 seconds.
+        // below is usually skipped. Radio3.0 can drop a cover into
+        // AlbumArt/song-art after that first fetch, so fetch again when that
+        // directory's contents change. Retrying whenever song-art stays
+        // non-empty would respawn get_album_art.sh every 10 seconds if the
+        // copy into ARTDIR fails.
         let currentTitle = "";
         if (this._activePlayer && this._players && this._players[this._activePlayer])
             currentTitle = this._players[this._activePlayer]._title || "";
+        let songArtKey = this._albumArtSongKey();
+        let titleChanged = this._loopArtFetchedForTitle !== currentTitle;
+        let lateCover = songArtKey != null && songArtKey !== this._loopArtSongArtKey;
         if (this._playerctl && this._imagemagick && this.is_empty(ARTDIR) &&
-            this._loopArtFetchedForTitle !== currentTitle) {
+            (titleChanged || lateCover)) {
             this._loopArtFetchedForTitle = currentTitle;
+            this._loopArtSongArtKey = songArtKey;
             if (this.runAsync) {
                 Util.spawnCommandLineAsync("/usr/bin/env bash -c %s/get_album_art.sh".format(PATH2SCRIPTS));
             } else {
