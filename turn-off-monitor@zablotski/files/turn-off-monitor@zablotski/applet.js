@@ -1,4 +1,6 @@
 const Applet = imports.ui.applet;
+const Gio = imports.gi.Gio;
+const Meta = imports.gi.Meta;
 const Util = imports.misc.util;
 const GLib = imports.gi.GLib;
 const Mainloop = imports.mainloop;
@@ -86,11 +88,86 @@ MyApplet.prototype = {
         this.on_icon_settings_changed();
     },
 
+    _turnOffMonitorWayland: function () {
+        if (this.screenlock) {
+            Util.spawnCommandLine('cinnamon-screensaver-command --lock');
+        }
+
+        Mainloop.timeout_add(500, () => {
+            let bus = Gio.DBus.session;
+            this._setWaylandPowerSaveMode(bus, 1);
+            bus.call(
+                "org.cinnamon.Muffin.IdleMonitor",
+                "/org/cinnamon/Muffin/IdleMonitor/Core",
+                "org.cinnamon.Muffin.IdleMonitor",
+                "AddUserActiveWatch",
+                null,
+                new GLib.VariantType("(u)"),
+                Gio.DBusCallFlags.NONE,
+                -1,
+                null,
+                (connection, result) => {
+                    try {
+                        let [watchId] = connection.call_finish(result).deep_unpack();
+                        let subscriptionId = bus.signal_subscribe(
+                            "org.cinnamon.Muffin.IdleMonitor",
+                            "org.cinnamon.Muffin.IdleMonitor",
+                            "WatchFired",
+                            "/org/cinnamon/Muffin/IdleMonitor/Core",
+                            null,
+                            Gio.DBusSignalFlags.NONE,
+                            (conn, sender, path, iface, signal, parameters) => {
+                                let [firedId] = parameters.deep_unpack();
+                                if (firedId === watchId) {
+                                    bus.signal_unsubscribe(subscriptionId);
+                                    this._setWaylandPowerSaveMode(bus, 0);
+                                }
+                            }
+                        );
+                    } catch (e) {
+                        global.logError(e);
+                        this._setWaylandPowerSaveMode(bus, 0);
+                    }
+                }
+            );
+            return false;
+        });
+    },
+
+    _setWaylandPowerSaveMode: function (bus, mode) {
+        bus.call(
+            "org.cinnamon.Muffin.DisplayConfig",
+            "/org/cinnamon/Muffin/DisplayConfig",
+            "org.freedesktop.DBus.Properties",
+            "Set",
+            new GLib.Variant("(ssv)", [
+                "org.cinnamon.Muffin.DisplayConfig",
+                "PowerSaveMode",
+                new GLib.Variant("i", mode)
+            ]),
+            null,
+            Gio.DBusCallFlags.NONE,
+            -1,
+            null,
+            (connection, result) => {
+                try {
+                    connection.call_finish(result);
+                } catch (e) {
+                    global.logError(e);
+                }
+            }
+        );
+    },
+
     /**
      * Turn off the monitor(s) and disable the mouse for a few seconds
      * to prevent the monitor from waking up when moving the mouse.
      */
     on_applet_clicked: function () {
+        if (Meta.is_wayland_compositor && Meta.is_wayland_compositor()) {
+            this._turnOffMonitorWayland();
+            return;
+        }
         let duration = Math.trunc(this.mouseDeactivationDuration);
         Util.spawn_async(
             ['/bin/bash', '-c',
@@ -131,6 +208,10 @@ MyApplet.prototype = {
      * to prevent the monitor(s) from waking up when the keys are released.
      */
     on_shortcut_used: function () {
+        if (Meta.is_wayland_compositor && Meta.is_wayland_compositor()) {
+            this._turnOffMonitorWayland();
+            return;
+        }
         Util.spawn_async(
             ['/bin/bash', '-c',
             'for m in $(xinput | grep -i "keyboard" | grep -iv "virtual" | grep -iv "power" | grep -iv "video" | tr -d " " | tr "\t" " " | cut -d" " -f2 | cut -d"=" -f2); do \
