@@ -22,6 +22,8 @@ var MetricsManager = class MetricsManager {
     this._prevCpuStat     = null;
     this._prevProcStats   = null;
     this._prevProcCpuStat = null;
+    this._procScanner     = new ProcessMetric.ProcessScanner(fileutil);
+    this._procIdleId      = 0;
     this._prevNetIfaces  = null;
     this._prevDiskstats  = null;
     this._prevTimestamp  = null;
@@ -43,7 +45,10 @@ var MetricsManager = class MetricsManager {
     };
 
     this._data = {};
-    this._sub  = { df: null, nvtop: null, nvidia: null };
+    this._sub  = { df: null, nvidia: null };
+    this._batTargets  = {};   // battery key -> {path, tempHwmon}
+    this._batInFlight = {};   // battery key -> true while an async read is pending
+    this._batResults  = {};   // battery key -> newest unconsumed reading
 
     this._batLogPath      = GLib.get_user_data_dir() + '/yasm/battery-log.jsonl';
     this._lastBatLogSec   = 0;
@@ -54,6 +59,7 @@ var MetricsManager = class MetricsManager {
     this._lastFanReadSec  = 0;
     this._lastDfSec       = 0;
     this._lastNvidiaSec   = 0;
+    this._prevGpuEnergy   = {};   // cardPath -> {uj, t} for energy-counter → watts
     this._prevRaplEnergyUj = null;
     this._prevRaplTimeSec  = null;
     BatteryLog.pruneOld(fileutil, this._batLogPath);
@@ -73,7 +79,15 @@ var MetricsManager = class MetricsManager {
     // Pre-seed net interfaces so first collect() can compute delta rates immediately
     this._prevNetIfaces = NetworkMetric.read(fileutil);
 
-    this._fetchAsync();
+    if (!applet._pollingPaused) this._fetchAsync();
+  }
+
+  // Is this tile enabled in settings? Read live, so toggling needs no restart.
+  // Only expensive work (subprocesses, EC reads, /proc scans) is gated on it;
+  // cheap /proc and /sys reads always run. Disabling a tile leaves a gap in
+  // its history.
+  _tileOn(key) {
+    return !!this._applet[`_${key}Enabled`];
   }
 
   _resolveFanPaths() {
@@ -144,9 +158,39 @@ var MetricsManager = class MetricsManager {
     return primary ? primary.device : 'auto';
   }
 
+  // Devices to read: every enabled battery, or 'auto' when none is configured.
+  _batteryKeys() {
+    const devs = parseList(this._applet._batteryList).filter(b => b.enabled).map(b => b.device);
+    return devs.length > 0 ? devs : ['auto'];
+  }
+
+  // Battery attributes come from the embedded controller; the first read
+  // after the kernel cache expires costs 10-35 ms, so they are read off the
+  // main loop. collect() consumes the result of the previous poll.
+  _fetchBattery() {
+    for (const key of this._batteryKeys()) {
+      if (this._batInFlight[key]) continue;
+      if (!this._batTargets[key]) this._batTargets[key] = BatteryMetric.resolveTarget(fileutil, key);
+      const target = this._batTargets[key];
+      if (!target) continue; // no battery (desktop); retried next poll
+      this._batInFlight[key] = true;
+      BatteryMetric.readAsync(fileutil, target, data => {
+        this._batInFlight[key] = false;
+        if (this._destroyed) return;
+        if (data) this._batResults[key] = data;
+        else delete this._batTargets[key]; // vanished: re-resolve next poll
+      });
+    }
+  }
+
   _fetchAsync() {
+    if (this._tileOn('battery')) this._fetchBattery();
+    else this._batResults = {};
     const nowSec = Math.floor(Date.now() / 1000);
-    if (nowSec - this._lastDfSec >= 60) {
+    if (!this._tileOn('disk')) {
+      this._sub.df = null;
+      this._lastDfSec = 0;   // refresh immediately when re-enabled
+    } else if (nowSec - this._lastDfSec >= 60) {
       this._lastDfSec = nowSec;
       fileutil.spawnAsync(
         ['df', '-BG', '--output=source,size,avail,pcent,target'],
@@ -154,23 +198,30 @@ var MetricsManager = class MetricsManager {
       );
     }
     const gpuInterval = this._applet._refreshInterval || DEFAULT_INTERVAL_SEC;
-    if (this._cachedGpus.length > 0 && nowSec - this._lastNvidiaSec >= gpuInterval) {
+    // nvidia-smi only while an NVIDIA GPU is awake: querying a runtime-suspended
+    // dGPU would wake it. Suspended GPUs are reported from sysfs alone.
+    const awake = this._cachedGpus.some(g => g.type === 'nvidia' && GpuMetric.isActive(fileutil, g.cardPath));
+    if (!this._tileOn('gpu')) {
+      this._sub.nvidia = null;
+      this._lastNvidiaSec = 0;
+    } else if (awake && nowSec - this._lastNvidiaSec >= gpuInterval) {
       this._lastNvidiaSec = nowSec;
-      GpuMetric.readNvtopAsync(fileutil, result => {
-        if (result) {
-          this._sub.nvtop   = result;
-        } else {
-          // nvtop unavailable — fall back to nvidia-smi for NVIDIA GPUs
-          const nv = this._cachedGpus.find(g => g.type === 'nvidia');
-          if (nv && GpuMetric.isActive(fileutil, nv.cardPath)) {
-            GpuMetric.readNvidiaAsync(fileutil, r => { this._sub.nvidia = r; });
-          }
-        }
-      });
+      GpuMetric.readNvidiaAsync(fileutil, rows => { this._sub.nvidia = rows; });
     }
   }
 
+  // Cumulative energy counter (µJ) → average watts since the previous poll.
+  // null when the counter is missing, first sample, or it went backwards.
+  _energyToWatts(key, uj, nowT) {
+    if (uj == null) return null;
+    const prev = this._prevGpuEnergy[key];
+    this._prevGpuEnergy[key] = { uj, t: nowT };
+    if (!prev || nowT <= prev.t || uj < prev.uj) return null;
+    return Math.round((uj - prev.uj) / (nowT - prev.t) / 1e6);
+  }
+
   collect() {
+    if (this._destroyed) return;
     const now     = Date.now() / 1000;
     const elapsed = this._prevTimestamp
       ? (now - this._prevTimestamp)
@@ -180,33 +231,39 @@ var MetricsManager = class MetricsManager {
     this._data.uptime = UptimeMetric.read(fileutil);
     if (this._data.uptime) this._history.loadAvg.push(this._data.uptime.load.avg1);
 
-    const enabledBats = parseList(this._applet._batteryList).filter(b => b.enabled);
-    if (enabledBats.length > 1) {
-      const results = enabledBats.map(b => BatteryMetric.read(fileutil, b.device));
-      const valid   = results.filter(Boolean);
+    // Newest battery reading(s) from the async fetch; none → keep last data.
+    const batKeys = this._batteryKeys();
+    if (!this._tileOn('battery')) {
+      delete this._data.battery;
+    } else if (!batKeys.some(k => this._batInFlight[k])) {
+      const valid = batKeys.map(k => this._batResults[k]).filter(Boolean);
+      for (const k of batKeys) delete this._batResults[k];
       if (valid.length > 0) {
-        const combined = Object.assign({}, valid[0]);
-        combined.energyWh     = valid.reduce((s, d) => s + d.energyWh, 0);
-        combined.energyFullWh = valid.reduce((s, d) => s + d.energyFullWh, 0);
-        combined.capacityPct  = Math.round(valid.reduce((s, d) => s + d.capacityPct, 0) / valid.length);
-        this._data.battery = combined;
-      }
-    } else {
-      this._data.battery = BatteryMetric.read(fileutil, enabledBats[0] ? enabledBats[0].device : 'auto');
-    }
-    if (this._data.battery) {
-      this._history.batteryPct.push(this._data.battery.capacityPct);
-      this._history.batteryW.push(this._data.battery.powerW);
-      this._history.batteryDraw.push(  this._data.battery.isCharging ? 0 : this._data.battery.powerW);
-      this._history.batteryCharge.push(this._data.battery.isCharging ? this._data.battery.powerW : 0);
-      const nowSec = Math.floor(Date.now() / 1000);
-      if (nowSec - this._lastBatLogSec >= 15) {
-        BatteryLog.appendEntry(fileutil, this._batLogPath, nowSec, this._data.battery.capacityPct, this._data.battery.powerW, this._data.battery.isCharging);
-        this._lastBatLogSec = nowSec;
+        if (valid.length > 1) {
+          const combined = Object.assign({}, valid[0]);
+          combined.energyWh     = valid.reduce((s, d) => s + d.energyWh, 0);
+          combined.energyFullWh = valid.reduce((s, d) => s + d.energyFullWh, 0);
+          combined.capacityPct  = Math.round(valid.reduce((s, d) => s + d.capacityPct, 0) / valid.length);
+          this._data.battery = combined;
+        } else {
+          this._data.battery = valid[0];
+        }
+        this._history.batteryPct.push(this._data.battery.capacityPct);
+        this._history.batteryW.push(this._data.battery.powerW);
+        this._history.batteryDraw.push(  this._data.battery.isCharging ? 0 : this._data.battery.powerW);
+        this._history.batteryCharge.push(this._data.battery.isCharging ? this._data.battery.powerW : 0);
+        const nowSec = Math.floor(Date.now() / 1000);
+        if (nowSec - this._lastBatLogSec >= 15) {
+          BatteryLog.appendEntry(fileutil, this._batLogPath, nowSec, this._data.battery.capacityPct, this._data.battery.powerW, this._data.battery.isCharging);
+          this._lastBatLogSec = nowSec;
+        }
       }
     }
 
-    const hwmonPaths = this._cachedHwmonPaths;
+    // CPU temps (hwmon) only feed the CPU tile; /proc/stat stays (cheap, and
+    // the battery usage estimate needs cpuResult for RAPL watts).
+    const cpuOn      = this._tileOn('cpu');
+    const hwmonPaths = cpuOn ? this._cachedHwmonPaths : [];
     const cpuResult  = CpuMetric.read(fileutil, this._prevCpuStat, hwmonPaths[0] || null);
     if (cpuResult) {
       if (hwmonPaths.length > 1) {
@@ -222,17 +279,36 @@ var MetricsManager = class MetricsManager {
         this._prevProcStats   = null;
         this._prevProcCpuStat = null;
       }
-      if (procNow - this._lastProcSec >= 5) {
-        const procResult = ProcessMetric.read(fileutil, this._prevProcStats, this._prevProcCpuStat, cpuResult.stat, cpuResult.numCores);
-        this._prevProcStats   = procResult.currStats;
-        this._prevProcCpuStat = cpuResult.stat;
-        this._data.processes  = procResult.topProcs;
-        this._lastProcSec     = procNow;
+      if (!this._tileOn('cpu')) {
+        // Process list only feeds the CPU tooltip
+        this._procScanner.cancel();
+        delete this._data.processes;
+        this._prevProcStats = null;
+        this._prevProcCpuStat = null;
+      } else if (procNow - this._lastProcSec >= 5 && !this._procScanner.running) {
+        // Sliced scan on idle callbacks; result lands in _data.processes
+        // and shows from the next poll on.
+        const ctx = { prevProcStats: this._prevProcStats, prevCpuStat: this._prevProcCpuStat,
+                      currCpuStat: cpuResult.stat, numCores: cpuResult.numCores };
+        const cpuStat = cpuResult.stat;
+        this._lastProcSec = procNow;
+        if (this._procScanner.start(ctx, res => {
+          if (this._destroyed) return;
+          this._prevProcStats   = res.currStats;
+          this._prevProcCpuStat = cpuStat;
+          this._data.processes  = res.topProcs;
+        })) {
+          this._procIdleId = GLib.idle_add(GLib.PRIORITY_LOW, () => {
+            if (this._procScanner.step()) return GLib.SOURCE_CONTINUE;
+            this._procIdleId = 0;
+            return GLib.SOURCE_REMOVE;
+          });
+        }
       }
       this._prevCpuStat = cpuResult.stat;
       this._numCores    = cpuResult.numCores;
       this._history.cpuPct.push(cpuResult.cpuPct);
-      this._history.cpuPackageC.push(cpuResult.packageC);
+      if (cpuOn) this._history.cpuPackageC.push(cpuResult.packageC);
       cpuResult.pkgWatt = this._readRaplWatts(Math.floor(Date.now() / 1000));
       this._data.cpu = cpuResult;
     }
@@ -288,53 +364,36 @@ var MetricsManager = class MetricsManager {
     this._prevNetIfaces = netIfaces;
 
     const nowSecF = Math.floor(Date.now() / 1000);
-    if (nowSecF - this._lastFanReadSec >= 15) {
+    if (!this._tileOn('fan')) {
+      delete this._data.fan;
+      this._lastFanReadSec = 0;
+    } else if (nowSecF - this._lastFanReadSec >= 15) {
       this._data.fan = FanMetric.read(fileutil, this._cachedFanPaths);
       this._lastFanReadSec = nowSecF;
     }
 
-    if (this._cachedGpus.length > 0) {
-      let results;
-      if (this._sub.nvtop) {
-        // nvtop covers all GPU types — enrich with isActive() from sysfs
-        const typeIdx = {};
-        results = this._sub.nvtop.map(entry => {
-          const t   = entry.type;
-          const idx = typeIdx[t] || 0;
-          typeIdx[t] = idx + 1;
-          const gpu = this._cachedGpus.filter(g => g.type === t)[idx];
-          return { ...entry, active: gpu ? GpuMetric.isActive(fileutil, gpu.cardPath) : true };
-        });
-        // Supplement with cached GPUs absent from nvtop (e.g., NVIDIA suspended in PRIME/on-demand mode)
-        const nvtopCount = {};
-        for (const r of this._sub.nvtop) nvtopCount[r.type] = (nvtopCount[r.type] || 0) + 1;
-        const seenCount = {};
-        for (const gpu of this._cachedGpus) {
-          const t   = gpu.type;
-          const seq = (seenCount[t] = (seenCount[t] || 0) + 1);
-          if (seq <= (nvtopCount[t] || 0)) continue; // already represented in nvtop output
-          if (t === 'nvidia') {
-            const sync = GpuMetric.readNvidiaSync(fileutil, gpu);
-            results.push(sync.active && this._sub.nvidia ? { ...sync, ...this._sub.nvidia } : sync);
-          } else if (t === 'amd') {
-            results.push(GpuMetric.readAmd(fileutil, gpu));
-          } else if (t === 'intel') {
-            results.push(GpuMetric.readIntel(fileutil, gpu));
-          }
+    if (!this._tileOn('gpu')) {
+      // All GPU reads (sysfs, hwmon name scan, nvidia-smi) only feed the GPU tile
+      delete this._data.gpu;
+      this._prevGpuEnergy = {};
+    } else if (this._cachedGpus.length > 0) {
+      let nvIdx = 0;
+      const nowT = Date.now() / 1000;
+      const results = this._cachedGpus.map(gpu => {
+        if (gpu.type === 'amd') return GpuMetric.readAmd(fileutil, gpu);
+        if (gpu.type === 'intel') {
+          const r = GpuMetric.readIntel(fileutil, gpu);
+          r.powerW = this._energyToWatts(gpu.cardPath, r.energyUj, nowT);
+          return r;
         }
-      } else {
-        // Fallback: sync sysfs reads (no Intel busyPct; NVIDIA merges nvidia-smi result)
-        results = this._cachedGpus.map(gpu => {
-          if (gpu.type === 'amd')    return GpuMetric.readAmd(fileutil, gpu);
-          if (gpu.type === 'intel')  return GpuMetric.readIntel(fileutil, gpu);
-          if (gpu.type === 'nvidia') {
-            const sync = GpuMetric.readNvidiaSync(fileutil, gpu);
-            return sync.active && this._sub.nvidia
-              ? { ...sync, ...this._sub.nvidia } : sync;
-          }
-          return null;
-        }).filter(Boolean);
-      }
+        if (gpu.type === 'nvidia') {
+          const sync = GpuMetric.readNvidiaSync(fileutil, gpu);
+          const row  = this._sub.nvidia ? this._sub.nvidia[nvIdx] : null;
+          nvIdx++;
+          return sync.active && row ? { ...sync, ...row, tempC: row.tempC != null ? row.tempC : sync.tempC } : sync;
+        }
+        return null;
+      }).filter(Boolean);
       this._data.gpu = results;
       const discrete = results.find(g => g.type !== 'intel' && g.busyPct != null);
       if (discrete) {
@@ -356,7 +415,7 @@ var MetricsManager = class MetricsManager {
       const display = this._hasDisplay ? 5 : 0;
       if (pkgWatt !== null) {
         this._data.battery.usageW      = pkgWatt + (gpuWatt || 0) + dram + display;
-        this._data.battery.usageDetail = { pkgWatt, gpuWatt, dram, display };
+        this._data.battery.usageDetail = { pkgWatt, gpuWatt, dram, display, gpuOff: !this._tileOn('gpu') };
       } else {
         this._data.battery.usageW      = null;
         this._data.battery.usageDetail = null;
@@ -367,6 +426,39 @@ var MetricsManager = class MetricsManager {
     if (this._onUpdate) this._onUpdate(this._data, this._history);
 
     this._fetchAsync();
+  }
+
+  // Pause: stop work that outlives a poll. Timers live in the applet.
+  pause() {
+    if (this._procIdleId) { GLib.source_remove(this._procIdleId); this._procIdleId = 0; }
+    this._procScanner.cancel();
+  }
+
+  // Resume: drop delta baselines so the first sample after a pause is not
+  // averaged over the whole gap.
+  resume() {
+    this._prevCpuStat = this._prevProcStats = this._prevProcCpuStat = null;
+    this._prevDiskstats = null;
+    this._prevTimestamp = null;
+    this._prevNetIfaces = NetworkMetric.read(fileutil);
+    this._prevRaplEnergyUj = this._prevRaplTimeSec = null;
+    this._prevGpuEnergy = {};
+    this._lastProcSec = 0;
+    this._fetchAsync();
+  }
+
+  // Mark the manager as abandoned. In-flight subprocess callbacks (df,
+  // nvidia-smi) still fire against this instance's _sub dict,
+  // but their results will no longer reach the UI because collect() and
+  // the onUpdate callback both short-circuit on _destroyed. The orphan
+  // is GC'd once all pending async callbacks have completed (a few
+  // seconds at most). Call this before replacing a manager — see
+  // applet.js _restartManager.
+  finalize() {
+    this._destroyed = true;
+    this._onUpdate  = null;
+    if (this._procIdleId) { GLib.source_remove(this._procIdleId); this._procIdleId = 0; }
+    this._procScanner.cancel();
   }
 
   getNumCores() { return this._numCores || 1; }
