@@ -1,0 +1,8 @@
+{
+    "uuid": "shortcut-menu@sododuc",
+    "name": "Shortcut Menu",
+    "description": "Shows a folder of shortcuts as a menu with app icons and names (personal fork of Directory Menu by torchipeppo)",
+    "version": "1.0.0",
+    "author": "torchipeppo",
+    "max-instances": "-1"
+}

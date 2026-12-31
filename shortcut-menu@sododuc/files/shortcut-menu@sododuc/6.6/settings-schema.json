@@ -1,0 +1,119 @@
+{
+    "starting-uri": {
+        "type": "filechooser",
+        "default": "~/local/shortcut",
+        "description": "Shortcut folder",
+        "select-dir": true
+    },
+    "appearance-section": {
+        "type": "section",
+        "description": "Appearance"
+    },
+    "menu-type": {
+        "type": "combobox",
+        "default": "classic",
+        "options": {
+            "Cascading (Classic)": "classic",
+            "Native": "native"
+        },
+        "description": "Menu type",
+        "tooltip": "Cascading: folders open to the side and apps show their icon and name.\nNative: looks like a Cinnamon menu; clicking a folder replaces the content."
+    },
+    "prefer-native-wayland": {
+        "type": "switch",
+        "default": false,
+        "description": "Use the native menu on Wayland",
+        "tooltip": "When on, Wayland uses the native menu instead of the cascading one. Turn off to cascade.",
+        "dependency": "menu-type=classic"
+    },
+    "icon-name": {
+        "type": "iconfilechooser",
+        "default": "xsi-folder-symbolic",
+        "description": "Panel icon (hover for details)",
+        "tooltip": "Enter an icon name, not a path. Symbolic (monochrome) icons work best."
+    },
+    "tooltip": {
+        "type": "entry",
+        "default": "",
+        "description": "Tooltip"
+    },
+    "label": {
+        "type": "entry",
+        "default": "",
+        "description": "Panel label"
+    },
+    "visibility-section": {
+        "type": "section",
+        "description": "Display"
+    },
+    "show-header": {
+        "type": "switch",
+        "default": false,
+        "description": "Add \"Open Folder\" and \"Open in Terminal\" items"
+    },
+    "show-hidden": {
+        "type": "switch",
+        "default": false,
+        "description": "Show hidden files"
+    },
+    "allow-edit": {
+        "type": "switch",
+        "default": true,
+        "description": "Right-click editing",
+        "tooltip": "Right-click an item to rename, create a folder, move, copy or delete."
+    },
+    "limit-characters": {
+        "type": "switch",
+        "default": true,
+        "description": "Limit item name length"
+    },
+    "character-limit": {
+        "type": "spinbutton",
+        "default": 50,
+        "min": 10,
+        "max": 255,
+        "step": 5,
+        "description": "Maximum characters",
+        "tooltip": "Roughly limits the length of item names.\nUse it when the menu is too wide.",
+        "dependency": "limit-characters"
+    },
+    "ordering-section": {
+        "type": "section",
+        "description": "Sorting"
+    },
+    "order-by": {
+        "type": "combobox",
+        "default": 0,
+        "options": {
+            "Name": 0,
+            "Date modified": 1
+        },
+        "description": "Sort by"
+    },
+    "reverse-order": {
+        "type": "switch",
+        "default": false,
+        "description": "Reverse order (first item at the bottom)",
+        "tooltip": "With a bottom panel, the first items and folders end up next to the button."
+    },
+    "favorites-first": {
+        "type": "switch",
+        "default": false,
+        "description": "Show favorites first"
+    },
+    "pinned-first": {
+        "type": "switch",
+        "default": false,
+        "description": "Show pinned items first"
+    },
+    "keybindings-section": {
+        "type": "section",
+        "description": "Keyboard shortcut"
+    },
+    "show-menu": {
+        "type": "keybinding",
+        "description": "Open the menu",
+        "default": "",
+        "tooltip": "Set a key to open the menu."
+    }
+}

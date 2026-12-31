@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: shortcut-menu@sododuc\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-12-28 00:00+0900\n"
+"Last-Translator: sododuc\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+
+msgid "Shortcut folder"
+msgstr "바로가기 폴더"
+
+msgid "Appearance"
+msgstr "모양"
+
+msgid "Menu type"
+msgstr "메뉴 방식"
+
+msgid "Cascading: folders open to the side and apps show their icon and name.\nNative: looks like a Cinnamon menu; clicking a folder replaces the content."
+msgstr "옆으로 펼치기: 폴더가 옆으로 열리고 앱 아이콘과 이름이 보입니다.\n기본(Native): Cinnamon 메뉴 모양이며 폴더를 누르면 내용이 바뀝니다."
+
+msgid "Cascading (Classic)"
+msgstr "옆으로 펼치기 (Classic)"
+
+msgid "Native"
+msgstr "기본 (Native)"
+
+msgid "Use the native menu on Wayland"
+msgstr "Wayland에서는 기본(Native) 메뉴 사용"
+
+msgid "When on, Wayland uses the native menu instead of the cascading one. Turn off to cascade."
+msgstr "켜면 Wayland에서 옆으로 펼치기 대신 기본(Native) 메뉴를 씁니다. 옆으로 펼치려면 끄세요."
+
+msgid "Panel icon (hover for details)"
+msgstr "패널 아이콘 (설명은 마우스를 올리세요)"
+
+msgid "Enter an icon name, not a path. Symbolic (monochrome) icons work best."
+msgstr "경로가 아닌 아이콘 이름을 넣어야 하며, 심볼릭(단색) 아이콘이 좋습니다."
+
+msgid "Tooltip"
+msgstr "마우스를 올렸을 때 설명"
+
+msgid "Panel label"
+msgstr "패널에 표시할 글자"
+
+msgid "Display"
+msgstr "표시"
+
+msgid "Add \"Open Folder\" and \"Open in Terminal\" items"
+msgstr "\"폴더 열기\"와 \"터미널에서 열기\" 항목 넣기"
+
+msgid "Show hidden files"
+msgstr "숨김 파일 보기"
+
+msgid "Right-click editing"
+msgstr "오른쪽 클릭 편집"
+
+msgid "Right-click an item to rename, create a folder, move, copy or delete."
+msgstr "항목을 오른쪽 클릭해 이름 바꾸기, 새 폴더, 이동, 복사, 삭제를 합니다."
+
+msgid "Limit item name length"
+msgstr "항목 이름의 글자 수 제한"
+
+msgid "Maximum characters"
+msgstr "최대 글자 수"
+
+msgid "Roughly limits the length of item names.\nUse it when the menu is too wide."
+msgstr "항목 이름의 글자 수를 대략 제한합니다.\n메뉴가 너무 넓을 때 쓰세요."
+
+msgid "Sorting"
+msgstr "정렬"
+
+msgid "Sort by"
+msgstr "정렬 기준"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Date modified"
+msgstr "수정한 날짜"
+
+msgid "Reverse order (first item at the bottom)"
+msgstr "순서 뒤집기 (첫 항목을 아래에)"
+
+msgid "With a bottom panel, the first items and folders end up next to the button."
+msgstr "아래 패널에서 열 때, 앞 순서의 항목과 폴더가 버튼 가까이에 옵니다."
+
+msgid "Show favorites first"
+msgstr "즐겨찾기 항목을 먼저 표시"
+
+msgid "Show pinned items first"
+msgstr "상단 고정 항목을 먼저 표시"
+
+msgid "Panel position"
+msgstr "패널 위치"
+
+msgid "Next to the Mint menu"
+msgstr "Mint 메뉴 옆으로"
+
+msgid "◀ Move left"
+msgstr "◀ 왼쪽으로 한 칸"
+
+msgid "Move right ▶"
+msgstr "오른쪽으로 한 칸 ▶"
+
+msgid "Keyboard shortcut"
+msgstr "단축키"
+
+msgid "Open the menu"
+msgstr "메뉴 열기"
+
+msgid "Set a key to open the menu."
+msgstr "메뉴를 여는 단축키를 지정합니다."
+
+msgid "Shortcut Menu"
+msgstr "바로가기 메뉴"
+
+msgid "Shows a folder of shortcuts as a menu with app icons and names (personal fork of Directory Menu by torchipeppo)"
+msgstr "바로가기 폴더를 앱 아이콘과 이름으로 보여주는 메뉴 (Directory Menu by torchipeppo 개인 수정판)"
+
+msgid "Shortcuts"
+msgstr "바로가기"
+
+msgid "Open Folder"
+msgstr "폴더 열기"
+
+msgid "Open in Terminal"
+msgstr "터미널에서 열기"
+
+msgid "Empty"
+msgstr "비어 있음"
+
+msgid "Empty or Access Denied"
+msgstr "비어 있거나 접근할 수 없음"
+
+msgid "Rename…"
+msgstr "이름 바꾸기…"
+
+msgid "New folder…"
+msgstr "새 폴더…"
+
+msgid "New folder inside this folder…"
+msgstr "이 폴더 안에 새 폴더…"
+
+msgid "Move"
+msgstr "이동"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Delete (Trash)"
+msgstr "삭제 (휴지통)"
+
+msgid "Top"
+msgstr "맨 위"
+
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+msgid "New folder"
+msgstr "새 폴더"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "OK"
+msgstr "확인"
+
+msgid "Invalid name. It cannot be empty or contain '/'."
+msgstr "쓸 수 없는 이름입니다. 빈 이름이나 '/'는 안 됩니다."
+
+msgid "No such folder: {path}"
+msgstr "폴더가 없습니다: {path}"
+
+msgid "A folder cannot be moved or copied into itself."
+msgstr "폴더를 자기 안으로 옮기거나 복사할 수 없습니다."
+
+msgid "The name is empty."
+msgstr "이름이 비어 있습니다."
+
+msgid "Move the folder '{name}' and its {count} items to the Trash?"
+msgstr "'{name}' 폴더와 그 안의 {count}개 항목을 휴지통으로 보낼까요?"
+
+msgid "{name} — added to shortcuts"
+msgstr "{name} — 바로가기에 추가했습니다"
+
+msgid "{name} — already there"
+msgstr "{name} — 이미 있습니다"
+
+msgid "{name} — could not be added: {error}"
+msgstr "{name} — 추가하지 못했습니다: {error}"
