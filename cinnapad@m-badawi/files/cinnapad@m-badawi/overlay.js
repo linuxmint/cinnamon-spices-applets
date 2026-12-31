@@ -4,6 +4,7 @@ const Gio = imports.gi.Gio;
 const Clutter = imports.gi.Clutter;
 const St = imports.gi.St;
 const Cinnamon = imports.gi.Cinnamon;
+const Meta = imports.gi.Meta;
 const Main = imports.ui.main;
 
 const {getCurrentExtension} = imports.ui.extension; // Cinnamon 6.8 and newer; before that, require()
@@ -35,6 +36,8 @@ const SETTLE_DELAY = 130;      // ms without touchpad movement before it stops a
 
 // volume and the like, and switching the keyboard layout
 const ALLOWED_SHORTCUTS = /^(media-keys|switch-input-source)/;
+
+const SUPER = Clutter.ModifierType.SUPER_MASK | Clutter.ModifierType.MOD4_MASK;
 
 const IS_MODIFIER = new Set([Clutter.KEY_Control_L, Clutter.KEY_Control_R, Clutter.KEY_Shift_L,
     Clutter.KEY_Shift_R, Clutter.KEY_Alt_L, Clutter.KEY_Alt_R]);
@@ -72,6 +75,9 @@ var Overlay = class Overlay {
         this._closedAt = 0;
         this._ignoreToggle = 0;
         this._filterId = 0;
+        this._shared = false;      // see _takeInput()
+        this._hasKeyboard = false; // only used while shared
+        this._inputSignals = [];
     }
 
     duration(ms) {
@@ -168,7 +174,7 @@ var Overlay = class Overlay {
         this.root.destroy_all_children();
         this.root.set_position(monitor.x, monitor.y);
         this.root.set_size(monitor.width, monitor.height);
-        this._screen = {x: monitor.x, y: monitor.y, width: monitor.width, height: monitor.height};
+        this._screen = {index: monitor.index, x: monitor.x, y: monitor.y, width: monitor.width, height: monitor.height};
 
         this._searching = false;
         this.vertical = this.config.scrollDirection === 'vertical';
@@ -329,11 +335,14 @@ var Overlay = class Overlay {
 
     // ---- opening and closing ----
 
-    toggle() {
-        if (this.isOpen)
+    toggle(byShortcut) {
+        if (this.isOpen) {
             this.close();
-        else if (GLib.get_monotonic_time() / 1000 > this._ignoreToggle)
+        } else if (GLib.get_monotonic_time() / 1000 > this._ignoreToggle) {
             this.open();
+            // letting go of the Super of the shortcut must not close it again, see _isSuperTap()
+            this._superUsed = !!byShortcut && /super|mod4/i.test(String(this.config.toggleKey));
+        }
     }
 
     open() {
@@ -348,7 +357,7 @@ var Overlay = class Overlay {
         }
         this._stack();
         this.root.translation_y = 0;
-        if (!Main.pushModal(this.root)) {
+        if (!this._takeInput()) {
             this._unstack();
             this._park();
             return;
@@ -371,6 +380,132 @@ var Overlay = class Overlay {
         this.content.ease({scale_x: 1, scale_y: 1, duration: this.duration(340), mode: EASE_OUT_CUBIC,
                            onComplete: () => this._flatten(false)});
         this.actions.opened();
+    }
+
+    // ---- mouse and keyboard ----
+
+    // With one screen, everything goes to the grid. With more screens that would block the windows on
+    // the others, so there the grid only takes the mouse on its own screen, and the keyboard until
+    // another window is clicked. X11 can't do this without an input region, so it isn't used there.
+    _takeInput() {
+        this._shared = Meta.is_wayland_compositor() && Main.layoutManager.monitors.length > 1;
+        if (Main.modalCount > 0) // such as an open menu, which has the keyboard
+            this._shared = false;
+        if (!this._shared)
+            return Main.pushModal(this.root);
+        Meta.disable_unredirect_for_display(global.display);
+        this._focusBefore = global.display.get_focus_window();
+        const listen = (object, signal, callback) =>
+            this._inputSignals.push([object, object.connect(signal, callback)]);
+        listen(global.display, 'notify::focus-window', () => this._syncKeyboard());
+        // the focus also moves when a dialog or menu that was on top closes, which isn't finished yet then
+        listen(global.stage, 'notify::key-focus', () => {
+            this._cancelTimer(this._syncTimer);
+            this._syncTimer = this._after(0, () => this._syncKeyboard());
+        });
+        listen(this.root, 'captured-event', (a, event) => {
+            if (event.type() === Clutter.EventType.BUTTON_PRESS) {
+                this._emptyPress = false; // the last release may have been on another screen
+                if (!this._hasKeyboard)
+                    this._takeKeyboard();
+            }
+            return Clutter.EVENT_PROPAGATE;
+        });
+        this._superUsed = false;
+        this._covered = false;
+        this._takeKeyboard();
+        return true;
+    }
+
+    _releaseInput() {
+        if (!this._shared) {
+            Main.popModal(this.root);
+            return;
+        }
+        this._inputSignals.forEach(([object, id]) => object.disconnect(id));
+        this._inputSignals = [];
+        this._cancelTimer(this._syncTimer);
+        this._syncTimer = 0;
+        Meta.enable_unredirect_for_display(global.display);
+        const before = this._focusBefore;
+        this._focusBefore = null;
+        if (!this._hasKeyboard)
+            return;
+        this._dropKeyboard();
+        if (Main.modalCount > 0 || global.display.get_focus_window())
+            return;
+        const time = global.get_current_time();
+        if (before && global.get_window_actors().some(actor => actor.get_meta_window() === before) &&
+                !before.minimized && before.located_on_workspace(global.workspace_manager.get_active_workspace()))
+            before.focus(time);
+        else
+            global.display.focus_default_window(time);
+    }
+
+    _takeKeyboard() {
+        if (Main.modalCount > 0)
+            return;
+        this._hasKeyboard = true;
+        if (global.display.get_focus_window())
+            global.display.unset_input_focus(global.get_current_time());
+        // keeps Cinnamon from running the global shortcuts itself, see _watchKeys()
+        if (Cinnamon.ActionMode)
+            Main.actionMode = Cinnamon.ActionMode.SYSTEM_MODAL;
+        const focus = global.stage.get_key_focus();
+        if (this.search && !(focus && this.root.contains(focus)))
+            this.search.grab_key_focus();
+    }
+
+    _dropKeyboard() {
+        this._hasKeyboard = false;
+        if (Main.modalCount > 0) // whatever is on top has it, and restores this when it closes
+            return;
+        global.stage.set_key_focus(null);
+        if (Cinnamon.ActionMode)
+            Main.actionMode = Cinnamon.ActionMode.NORMAL;
+    }
+
+    // Follows the keyboard to the window that got it, or takes it back from a dialog that closed.
+    _syncKeyboard() {
+        if (!this.isOpen || !this._shared)
+            return;
+        if (Main.modalCount > 0) {
+            this._covered = this._hasKeyboard; // by a dialog or menu
+            return;
+        }
+        if (this._covered) { // closing that gives the keyboard to a window
+            this._covered = false;
+            this._takeKeyboard();
+            return;
+        }
+        const window = global.display.get_focus_window();
+        if (!window) {
+            if (this._hasKeyboard)
+                this._takeKeyboard();
+        } else if (window.get_monitor() === this._screen.index) {
+            this.close(); // it is behind the grid
+        } else if (this._hasKeyboard) {
+            if (this.menu)
+                this.menu.close();
+            this._commitTitle();
+            this._endRename(true);
+            this._dropKeyboard();
+        }
+    }
+
+    // While the grid is shared, Cinnamon keeps the press of Super to itself, and its release can come twice.
+    _isSuperTap(time) {
+        if (time === this._superTime)
+            return false;
+        this._superTime = time;
+        const isTap = !this._superUsed;
+        this._superUsed = false;
+        return isTap;
+    }
+
+    _isOnScreen(x, y) {
+        const s = this._screen;
+        return x >= s.x && y >= s.y && x < s.x + s.width && y < s.y + s.height;
     }
 
     // Whether to open at the page it was closed at.
@@ -398,7 +533,8 @@ var Overlay = class Overlay {
         holdOut(this._heldPanels, true);
         // a click on a panel closes the launcher, and then does what it always does
         this._panelClickId = global.stage.connect('captured-event', (a, event) => {
-            if (event.type() === Clutter.EventType.BUTTON_PRESS && !this.root.contains(event.get_source())) {
+            if (event.type() === Clutter.EventType.BUTTON_PRESS && !this.root.contains(event.get_source()) &&
+                    (!this._shared || this._isOnScreen(...event.get_coords()))) {
                 this._ignoreToggle = GLib.get_monotonic_time() / 1000 + CLICK_THROUGH;
                 this.close();
             }
@@ -450,7 +586,7 @@ var Overlay = class Overlay {
             this.menu.close();
         this._commitTitle();
         this._endRename(true);
-        Main.popModal(this.root);
+        this._releaseInput();
         this.root.reactive = false;
 
         const done = () => {
@@ -531,19 +667,22 @@ var Overlay = class Overlay {
     _filterKey(event) {
         const type = event.type();
         if ((type !== Clutter.EventType.KEY_PRESS && type !== Clutter.EventType.KEY_RELEASE) ||
-                !this.isOpen || Main.modalCount > 1 || // something else, such as a password dialog, is on top
+                !this.isOpen || (this._shared && !this._hasKeyboard) ||
+                Main.modalCount > (this._shared ? 0 : 1) || // something else, such as a password dialog, is on top
                 event.get_flags() & Clutter.EventFlags.FLAG_INPUT_METHOD)
             return Clutter.EVENT_PROPAGATE;
 
         const symbol = event.get_key_symbol();
         const isSuper = symbol === Clutter.KEY_Super_L || symbol === Clutter.KEY_Super_R;
         if (type === Clutter.EventType.KEY_RELEASE) {
-            if (isSuper && this._superDown)
+            if (isSuper && (this._shared ? this._isSuperTap(event.get_time()) : this._superDown))
                 this.close(); // Super on its own
             this._superDown = false;
             return Clutter.EVENT_PROPAGATE;
         }
         this._superDown = isSuper;
+        if (!isSuper && Cinnamon.get_event_state(event) & SUPER)
+            this._superUsed = true;
         const action = global.display.get_keybinding_action(event.get_key_code(), Cinnamon.get_event_state(event));
         const binding = Main.keybindingManager.bindings.get(action);
         if (!binding || ALLOWED_SHORTCUTS.test(binding.name))

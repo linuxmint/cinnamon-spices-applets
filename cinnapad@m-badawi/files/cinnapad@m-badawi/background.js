@@ -10,6 +10,49 @@ const Main = imports.ui.main;
 
 const FULL_BLUR = 30; // the strength at which a picture 320 pixels wide is blurred by 7 pixels
 
+const HELPER = `${imports.ui.appletManager.appletMeta['cinnapad@m-badawi'].path}/image.py`;
+const HELPER_SECONDS = 20;
+
+// Runs image.py, which decodes and encodes pictures outside Cinnamon: the library for that can hang for good,
+// and here it would freeze the whole desktop. callback(bytes, error); stopped when cancelled or after a while.
+function runHelper(args, input, cancel, callback) {
+    let proc;
+    try {
+        proc = Gio.Subprocess.new(['python3', '-I', HELPER, ...args], Gio.SubprocessFlags.STDOUT_PIPE |
+            Gio.SubprocessFlags.STDERR_PIPE | (input ? Gio.SubprocessFlags.STDIN_PIPE : 0));
+    } catch (e) {
+        callback(null, e);
+        return;
+    }
+    let late = false, done = false;
+    // looks every 100 ms whether it was cancelled
+    let left = HELPER_SECONDS * 10;
+    GLib.timeout_add(GLib.PRIORITY_DEFAULT, 100, () => {
+        if (done)
+            return GLib.SOURCE_REMOVE;
+        late = --left <= 0;
+        if (!late && !cancel.is_cancelled())
+            return GLib.SOURCE_CONTINUE;
+        proc.force_exit();
+        return GLib.SOURCE_REMOVE;
+    });
+    proc.communicate_async(input, null, (p, res) => {
+        done = true;
+        let out = null, error = null;
+        try {
+            const [, stdout, stderr] = proc.communicate_finish(res);
+            if (late)
+                throw new Error('it took too long');
+            if (!proc.get_successful())
+                throw new Error(imports.byteArray.toString(stderr.toArray()).trim().split('\n').pop() || 'the helper failed');
+            out = stdout;
+        } catch (e) {
+            error = e;
+        }
+        callback(out, error);
+    });
+}
+
 var BlurredWallpaper = class BlurredWallpaper {
     constructor() {
         this._dim = 0;
@@ -173,18 +216,16 @@ var BlurredWallpaper = class BlurredWallpaper {
         // a part of a bigger picture needs that much more of it
         const share = Math.max(1, source.area.width / source.part.width);
         const width = Math.round((this._width > 640 ? this._width : this._width * 2) * share);
-        Gio.File.new_for_uri(source.uri).read_async(0, cancel, (file, res) => {
+        runHelper(['load', source.uri, String(width)], null, cancel, (bytes, error) => {
+            if (cancel.is_cancelled())
+                return;
             try {
-                const stream = file.read_finish(res);
-                GdkPixbuf.Pixbuf.new_from_stream_at_scale_async(stream, width, -1, true, cancel,
-                    (source, result) => {
-                        try {
-                            this._blur(GdkPixbuf.Pixbuf.new_from_stream_finish(result));
-                        } catch (e) {
-                            this._failed(e, cancel);
-                        }
-                        stream.close_async(0, null, null);
-                    });
+                if (error)
+                    throw error;
+                const data = bytes.toArray();
+                const [w, h, channels, stride] = new Uint32Array(data.slice(0, 16).buffer);
+                this._blur(GdkPixbuf.Pixbuf.new_from_bytes(new GLib.Bytes(data.subarray(16)), GdkPixbuf.Colorspace.RGB,
+                    channels === 4, 8, w, h, stride));
             } catch (e) {
                 this._failed(e, cancel);
             }
@@ -218,24 +259,29 @@ var BlurredWallpaper = class BlurredWallpaper {
         const dir = GLib.build_filenamev([GLib.get_user_cache_dir(), 'cinnapad']);
         // a new name each time, because Cinnamon caches pictures by name
         const file = `${dir}/backdrop-${GLib.get_monotonic_time()}.png`;
-        try {
-            GLib.mkdir_with_parents(dir, 0o755);
-            this._deleteFiles(dir);
-            pixbuf.savev(file, 'png', [], []);
-            this.file = file;
-        } catch (e) {
-            global.logWarning('CinnaPad: cannot save the backdrop: ' + e.message);
-            this.file = null;
-        }
-        if (this.onChanged)
-            this.onChanged();
+        const cancel = this._cancel;
+        GLib.mkdir_with_parents(dir, 0o755);
+        runHelper(['save', file, ...[pixbuf.width, pixbuf.height, pixbuf.n_channels, pixbuf.rowstride].map(String)],
+            new GLib.Bytes(pixbuf.get_pixels()), cancel, (bytes, error) => {
+                if (cancel.is_cancelled()) { // a newer picture is on its way
+                    GLib.unlink(file);
+                    return;
+                }
+                if (error)
+                    global.logWarning('CinnaPad: cannot save the backdrop: ' + error.message);
+                else
+                    this._deleteFiles(dir, file);
+                this.file = error ? null : file;
+                if (this.onChanged)
+                    this.onChanged();
+            });
     }
 
-    _deleteFiles(dir) {
+    _deleteFiles(dir, keep) {
         const list = Gio.File.new_for_path(dir).enumerate_children('standard::name', 0, null);
         let info;
         while ((info = list.next_file(null))) {
-            if (info.get_name().startsWith('backdrop-'))
+            if (info.get_name().startsWith('backdrop-') && `${dir}/${info.get_name()}` !== keep)
                 GLib.unlink(`${dir}/${info.get_name()}`);
         }
         list.close(null);

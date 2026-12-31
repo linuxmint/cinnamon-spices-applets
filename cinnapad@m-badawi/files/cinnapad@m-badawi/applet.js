@@ -121,7 +121,7 @@ class CinnaPadApplet extends Applet.IconApplet {
     _bindKey() {
         const name = this._toggleName;
         Main.keybindingManager.removeHotKey(name); // adding does nothing if the new shortcut is empty
-        Main.keybindingManager.addHotKey(name, this.config.toggleKey, () => this.overlay.toggle());
+        Main.keybindingManager.addHotKey(name, this.config.toggleKey, () => this.overlay.toggle(true));
     }
 
     _applyPanelIcon() {
