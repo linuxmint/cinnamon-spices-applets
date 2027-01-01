@@ -1,0 +1,322 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "panel-page",
+            "popup-page",
+            "inference-page",
+            "updates-page"
+        ],
+        "panel-page": {
+            "type": "page",
+            "title": "Panel",
+            "sections": [
+                "appearance",
+                "hardware",
+                "panel-order"
+            ]
+        },
+        "updates-page": {
+            "type": "page",
+            "title": "Updates",
+            "sections": [
+                "sampling",
+                "preview"
+            ]
+        },
+        "inference-page": {
+            "type": "page",
+            "title": "Inference",
+            "sections": [
+                "inference-panel",
+                "discovery",
+                "authentication"
+            ]
+        },
+        "appearance": {
+            "type": "section",
+            "title": "Appearance",
+            "keys": [
+                "panel-icon"
+            ]
+        },
+        "hardware": {
+            "type": "section",
+            "title": "Panel readings",
+            "keys": [
+                "panel-cpu",
+                "panel-cpu-power",
+                "panel-gpu",
+                "panel-gpu-power",
+                "panel-memory",
+                "panel-disk",
+                "panel-network",
+                "panel-inference"
+            ]
+        },
+        "panel-order": {
+            "type": "section",
+            "title": "Reading order",
+            "keys": [
+                "panel-reading-order"
+            ]
+        },
+        "sampling": {
+            "type": "section",
+            "title": "Live readings",
+            "keys": [
+                "refresh-interval",
+                "history-window"
+            ]
+        },
+        "preview": {
+            "type": "section",
+            "title": "Preview",
+            "keys": [
+                "demo"
+            ]
+        },
+        "discovery": {
+            "type": "section",
+            "title": "Local inference servers",
+            "keys": [
+                "inference-mode",
+                "manual-port"
+            ]
+        },
+        "inference-panel": {
+            "type": "section",
+            "title": "Panel reading",
+            "keys": [
+                "panel-inference"
+            ]
+        },
+        "authentication": {
+            "type": "section",
+            "title": "Authentication",
+            "keys": [
+                "inference-authentication"
+            ]
+        },
+        "popup-sections": {
+            "type": "section",
+            "title": "Visible sections",
+            "keys": [
+                "popup-cpu",
+                "popup-gpu",
+                "popup-memory",
+                "popup-memory-pressure",
+                "popup-disks",
+                "popup-network",
+                "popup-inference",
+                "popup-cooling",
+                "popup-pcie",
+                "popup-health"
+            ]
+        },
+        "popup-page": {
+            "type": "page",
+            "title": "Popup",
+            "sections": [
+                "popup-sections",
+                "popup-charts"
+            ]
+        },
+        "popup-charts": {
+            "type": "section",
+            "title": "Charts",
+            "keys": [
+                "popup-latest-value"
+            ]
+        }
+    },
+    "panel-icon": {
+        "type": "switch",
+        "default": false,
+        "description": "Show the applet icon"
+    },
+    "panel-reading-order": {
+        "type": "list",
+        "description": "Panel reading order",
+        "tooltip": "Select a reading group and use the arrows to move it. The top group appears first on the panel.",
+        "height": 165,
+        "hidden-buttons": ["+", "-", "edit"],
+        "columns": [
+            {
+                "id": "group",
+                "title": "Reading group",
+                "type": "string",
+                "options": {
+                    "CPU": "cpu",
+                    "GPU": "gpu",
+                    "RAM": "memory",
+                    "Disk": "disk",
+                    "Network": "network",
+                    "Inference": "inference"
+                }
+            }
+        ],
+        "default": [
+            { "group": "cpu" },
+            { "group": "gpu" },
+            { "group": "memory" },
+            { "group": "disk" },
+            { "group": "network" },
+            { "group": "inference" }
+        ]
+    },
+    "panel-cpu": {
+        "type": "switch",
+        "default": true,
+        "description": "CPU utilisation"
+    },
+    "panel-cpu-power": {
+        "type": "switch",
+        "default": true,
+        "description": "CPU power"
+    },
+    "panel-gpu": {
+        "type": "switch",
+        "default": true,
+        "description": "GPU utilisation"
+    },
+    "panel-gpu-power": {
+        "type": "switch",
+        "default": true,
+        "description": "GPU power"
+    },
+    "panel-disk": {
+        "type": "switch",
+        "default": true,
+        "description": "Disk activity",
+        "tooltip": "Combined read and write rates across drives"
+    },
+    "panel-inference": {
+        "type": "switch",
+        "default": true,
+        "description": "Inference speed",
+        "tooltip": "Tokens per second in the desktop panel"
+    },
+    "demo": {
+        "type": "switch",
+        "default": false,
+        "description": "Use simulated readings"
+    },
+    "inference-port": {
+        "type": "generic",
+        "default": 0
+    },
+    "refresh-interval": {
+        "type": "spinbutton",
+        "default": 1,
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "units": "seconds",
+        "description": "Refresh interval"
+    },
+    "history-window": {
+        "type": "combobox",
+        "default": 60,
+        "description": "Chart history",
+        "options": {
+            "30 seconds": 30,
+            "1 minute": 60,
+            "2 minutes": 120
+        }
+    },
+    "inference-mode": {
+        "type": "combobox",
+        "default": "automatic",
+        "description": "Discovery mode",
+        "options": {
+            "Automatic": "automatic",
+            "Manual port": "manual",
+            "Off": "off"
+        }
+    },
+    "manual-port": {
+        "type": "spinbutton",
+        "default": 8080,
+        "min": 1,
+        "max": 65535,
+        "step": 1,
+        "units": "",
+        "description": "Local port",
+        "dependency": "inference-mode=manual"
+    },
+    "inference-authentication": {
+        "type": "custom",
+        "file": "InferenceSettings.py",
+        "widget": "AuthenticationWidget",
+        "description": "Protected inference servers",
+        "default": ""
+    },
+    "panel-network": {
+        "type": "switch",
+        "default": true,
+        "description": "Network activity",
+        "tooltip": "Combined receive and transmit rates across connected interfaces"
+    },
+    "panel-memory": {
+        "type": "switch",
+        "default": true,
+        "description": "Memory usage",
+        "tooltip": "Share of system RAM currently in use"
+    },
+    "popup-network": {
+        "type": "switch",
+        "default": true,
+        "description": "Network interfaces"
+    },
+    "popup-memory": {
+        "type": "switch",
+        "default": true,
+        "description": "Memory usage"
+    },
+    "popup-cooling": {
+        "type": "switch",
+        "default": true,
+        "description": "Cooling sensors"
+    },
+    "popup-pcie": {
+        "type": "switch",
+        "default": true,
+        "description": "PCIe links"
+    },
+    "popup-health": {
+        "type": "switch",
+        "default": true,
+        "description": "ECC errors and I/O pressure"
+    },
+    "popup-cpu": {
+        "type": "switch",
+        "default": true,
+        "description": "CPU"
+    },
+    "popup-gpu": {
+        "type": "switch",
+        "default": true,
+        "description": "GPU"
+    },
+    "popup-disks": {
+        "type": "switch",
+        "default": true,
+        "description": "Disks"
+    },
+    "popup-inference": {
+        "type": "switch",
+        "default": true,
+        "description": "Inference"
+    },
+    "popup-memory-pressure": {
+        "type": "switch",
+        "default": true,
+        "description": "Memory pressure"
+    },
+    "popup-latest-value": {
+        "type": "switch",
+        "default": false,
+        "description": "Show latest value on charts"
+    }
+}
