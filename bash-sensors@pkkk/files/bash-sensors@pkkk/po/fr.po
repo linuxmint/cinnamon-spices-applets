@@ -5,18 +5,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
-"issues\n"
+"Project-Id-Version: bash-sensors@pkkk 1.3\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
 "POT-Creation-Date: 2026-12-31 22:44-0500\n"
-"PO-Revision-Date: 2021-03-06 15:26+0100\n"
-"Last-Translator: \n"
+"PO-Revision-Date: 2027-01-01 12:46+0100\n"
+"Last-Translator: FabRCT\n"
 "Language-Team: \n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.3\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. applet.js:82
@@ -65,7 +63,7 @@ msgstr "Shell à utiliser ( '-c' va être utilisé pour appeler les commandes )"
 
 #. settings-schema.json->apply->description
 msgid "Save & Apply Settings"
-msgstr ""
+msgstr "Enregistrer et appliquer les paramètres"
 
 #. settings-schema.json->head1->description
 msgid "Commands"
@@ -94,16 +92,15 @@ msgstr "deuxième ligne d'affichage de sortie ( optionnelle )"
 
 #. settings-schema.json->monospace->description
 msgid "Use monospace font"
-msgstr ""
+msgstr "Utiliser une police à chasse fixe"
 
 #. settings-schema.json->head2->description
 msgid "Icon"
-msgstr "Icon"
+msgstr "Icône"
 
 #. settings-schema.json->dynamicIcon->description
 msgid "Dynamic icon (use output of icon command as icon)"
-msgstr ""
-"Icône dynamique ( utilisez le sortie de la commande icône comme icône )"
+msgstr "Icône dynamique ( utilisez la sortie de la commande comme icône )"
 
 #. settings-schema.json->iconScript->description
 msgid "Static icon or command returning the full path to an icon"
@@ -121,7 +118,7 @@ msgstr "Info-bulle"
 msgid "Dynamic tooltip (use output of tooltip command as tooltip)"
 msgstr ""
 "Info-bulle dynamique ( utilisez la sortie de la commande info-bulle comme "
-"info-bulle)"
+"info-bulle )"
 
 #. settings-schema.json->tooltipScript->description
 msgid "Tooltip command or static tooltip text"
@@ -133,50 +130,51 @@ msgstr "commande Info-bulle ( statique ou dynamique )"
 
 #. settings-schema.json->head4->description
 msgid "Colors"
-msgstr ""
+msgstr "Couleurs"
 
 #. settings-schema.json->customColors->description
 msgid "Custom colors"
-msgstr ""
+msgstr "Couleurs personnalisées"
 
 #. settings-schema.json->dynamicTextColor->description
-#, fuzzy
 msgid "Dynamic text color (use output of command as text color)"
 msgstr ""
-"Icône dynamique ( utilisez le sortie de la commande icône comme icône )"
+"Couleur de texte dynamique ( utiliser le résultat de la commande "
+"comme couleur de texte )"
 
 #. settings-schema.json->textColorScript->description
-#, fuzzy
 msgid "Text color command or static color string"
-msgstr "Commande info-bulle ou texte statique comme info-bulle"
+msgstr ""
+"Commande de couleur de texte ou chaîne de caractères définissant "
+"une couleur fixe"
 
 #. settings-schema.json->textColorScript->tooltip
 #. settings-schema.json->iconColorScript->tooltip
 #. settings-schema.json->backgroundColorScript->tooltip
 msgid "static (e.g. #ffffff) or dynamic (e.g. echo white)"
-msgstr ""
+msgstr "statique ( ex. #ffffff ) ou dynamique ( ex. echo white )"
 
 #. settings-schema.json->dynamicIconColor->description
-#, fuzzy
 msgid "Dynamic icon color (use output of command as icon color)"
 msgstr ""
-"Icône dynamique ( utilisez le sortie de la commande icône comme icône )"
+"Couleur d'icône dynamique ( utilisez la sortie de "
+"la commande comme couleur d'icône )"
 
 #. settings-schema.json->iconColorScript->description
-#, fuzzy
 msgid "Icon color command or static color string"
-msgstr "Commande info-bulle ou texte statique comme info-bulle"
+msgstr "Commande de couleur d’icône ou texte définissant une couleur fixe"
 
 #. settings-schema.json->dynamicBackgroundColor->description
-#, fuzzy
 msgid "Dynamic background color (use output of command as background color)"
 msgstr ""
-"Icône dynamique ( utilisez le sortie de la commande icône comme icône )"
+"Couleur d'arrière-plan dynamique ( utiliser la sortie d'une commande "
+"comme couleur d'arrière-plan )"
 
 #. settings-schema.json->backgroundColorScript->description
-#, fuzzy
 msgid "Background color command or static color string"
-msgstr "Commande info-bulle ou texte statique comme info-bulle"
+msgstr ""
+"Commande de couleur d'arrière-plan ou "
+"texte définissant une couleur fixe"
 
 #. settings-schema.json->head5->description
 msgid "Command on applet click"
