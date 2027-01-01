@@ -15,6 +15,7 @@ import { ClimacellV4 } from "./providers/tomorrow_io/provider";
 import { USWeather } from "./providers/us_weather/provider";
 import { VisualCrossing } from "./providers/visualcrossing/provider";
 import { DanishMI } from "./providers/danishMI";
+import { SMHI } from "./providers/smhi";
 import { AccuWeather } from "./providers/accuWeather";
 import { DeutscherWetterdienst } from "./providers/deutscherWetterdienst/provider";
 import { WeatherUnderground } from "./providers/weatherUnderground";
@@ -74,7 +75,8 @@ export enum Services {
 	PirateWeather = "PirateWeather",
 	OpenMeteo = "OpenMeteo",
 	OpenWeatherMap_OneCall = "OpenWeatherMap_OneCall",
-	SwissMeteo = "Swiss Meteo"
+	SwissMeteo = "Swiss Meteo",
+	SMHI = "SMHI"
 }
 
 export enum LocationProvider {
@@ -101,6 +103,7 @@ export const ServiceClassMapping = {
 	[Services.PirateWeather]: () => new PirateWeather(),
 	[Services.OpenMeteo]: () => new OpenMeteo(),
 	[Services.SwissMeteo]: () => new SwissMeteo(),
+	[Services.SMHI]: () => new SMHI(),
 } satisfies ServiceClassMappingType;
 
 type ServiceImplementation<T extends Services> = ReturnType<typeof ServiceClassMapping[T]>;
@@ -454,6 +457,7 @@ export class Config {
 			case Services.SwissMeteo:
 			case Services.USWeather:
 			case Services.DanishMI:
+			case Services.SMHI:
 				return null as ServiceOption<T>;
 		}
 	}

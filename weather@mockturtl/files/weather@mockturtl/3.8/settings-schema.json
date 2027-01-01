@@ -89,6 +89,7 @@
 				"openweathermap_label",
 				"metnorway_label",
 				"dmidenmark_label",
+				"smhi_label",
 				"deutscherwetterdienst_label",
 				"usweather_label",
 				"swissmeteo_label",
@@ -227,6 +228,7 @@
 			"OpenWeatherMap": "OpenWeatherMap_Open",
 			"MET Norway": "MetNorway",
 			"DMI Denmark": "DanishMI",
+			"SMHI Sweden (Northern Europe only)": "SMHI",
 			"Deutscher Wetterdienst (Germany only)": "DeutscherWetterdienst",
 			"US National Weather (US only)": "US Weather",
 			"Swiss Météo (Switzerland only)": "Swiss Meteo",
@@ -259,6 +261,11 @@
 		"type": "label",
 		"description": "The Danish Meteorological Institute formed in 1872 and makes weather forecasts and observations for Denmark, Greenland, and the Faroe Islands. Read more about the institute at www.dmi.dk.",
 		"dependency": "dataService=DanishMI"
+	},
+	"smhi_label": {
+		"type": "label",
+		"description": "Swedish Meteorological and Hydrological Institute. Read more about the institute at www.smhi.se.\n\n - Covers Sweden and surrounding parts of Northern Europe\n - Alerts are not supported",
+		"dependency": "dataService=SMHI"
 	},
 	"deutscherwetterdienst_label": {
 		"type": "label",
