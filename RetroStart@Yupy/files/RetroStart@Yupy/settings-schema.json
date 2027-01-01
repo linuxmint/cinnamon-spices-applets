@@ -1,0 +1,678 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "look-page",
+      "size-page",
+      "menu-page",
+      "links-page",
+      "power-page",
+      "button-page"
+    ],
+    "look-page": {
+      "type": "page",
+      "title": "Look",
+      "sections": [
+        "look-page-0",
+        "look-page-1",
+        "look-page-2"
+      ]
+    },
+    "look-page-0": {
+      "type": "section",
+      "title": "Colors",
+      "keys": [
+        "look",
+        "highlight",
+        "opacity",
+        "shade-links"
+      ]
+    },
+    "look-page-1": {
+      "type": "section",
+      "title": "My own colors",
+      "keys": [
+        "own-background",
+        "own-text",
+        "own-highlight"
+      ],
+      "dependency": "look=own"
+    },
+    "look-page-2": {
+      "type": "section",
+      "title": "Text and lines",
+      "keys": [
+        "text-size",
+        "row-spacing"
+      ]
+    },
+    "size-page": {
+      "type": "page",
+      "title": "Size",
+      "sections": [
+        "size-page-0",
+        "size-page-1"
+      ]
+    },
+    "size-page-0": {
+      "type": "section",
+      "title": "Menu",
+      "keys": [
+        "drag-resize",
+        "menu-width",
+        "links-width",
+        "auto-height",
+        "menu-height",
+        "reset-size"
+      ]
+    },
+    "size-page-1": {
+      "type": "section",
+      "title": "Icons",
+      "keys": [
+        "icon-size",
+        "small-icon-size",
+        "link-icon-size"
+      ]
+    },
+    "menu-page": {
+      "type": "page",
+      "title": "Menu",
+      "sections": [
+        "menu-page-0",
+        "menu-page-1",
+        "menu-page-2"
+      ]
+    },
+    "menu-page-0": {
+      "type": "section",
+      "title": "Arrangement",
+      "keys": [
+        "open-view",
+        "programs-view",
+        "search-top",
+        "show-links",
+        "links-left"
+      ]
+    },
+    "menu-page-1": {
+      "type": "section",
+      "title": "Programs",
+      "keys": [
+        "show-pinned",
+        "bold-pinned",
+        "show-internet",
+        "show-email",
+        "show-descriptions",
+        "recent-count",
+        "forget",
+        "edit-programs"
+      ]
+    },
+    "menu-page-2": {
+      "type": "section",
+      "title": "Search",
+      "keys": [
+        "search-files",
+        "web-search"
+      ]
+    },
+    "links-page": {
+      "type": "page",
+      "title": "Links",
+      "sections": [
+        "links-page-0",
+        "links-page-1",
+        "links-page-2"
+      ]
+    },
+    "links-page-0": {
+      "type": "section",
+      "title": "Show",
+      "keys": [
+        "link-user",
+        "link-documents",
+        "link-pictures",
+        "link-music",
+        "link-videos",
+        "link-downloads",
+        "link-games",
+        "link-recent",
+        "link-computer",
+        "link-network",
+        "link-control",
+        "link-defaults",
+        "link-help"
+      ],
+      "dependency": "show-links"
+    },
+    "links-page-1": {
+      "type": "section",
+      "title": "My own links",
+      "keys": [
+        "my-links"
+      ],
+      "dependency": "show-links"
+    },
+    "links-page-2": {
+      "type": "section",
+      "title": "Picture",
+      "keys": [
+        "show-picture",
+        "picture-size",
+        "picture-floats",
+        "picture-changes"
+      ],
+      "dependency": "show-links"
+    },
+    "power-page": {
+      "type": "page",
+      "title": "Power",
+      "sections": [
+        "power-page-0"
+      ]
+    },
+    "power-page-0": {
+      "type": "section",
+      "title": "Buttons",
+      "keys": [
+        "show-power",
+        "power-action",
+        "red-power",
+        "show-lock",
+        "show-more"
+      ]
+    },
+    "button-page": {
+      "type": "page",
+      "title": "Panel button",
+      "sections": [
+        "button-page-0",
+        "button-page-1"
+      ]
+    },
+    "button-page-0": {
+      "type": "section",
+      "title": "Button",
+      "keys": [
+        "button-style",
+        "orb-scale",
+        "button-icon",
+        "button-icon-size",
+        "custom-orb",
+        "button-label"
+      ]
+    },
+    "button-page-1": {
+      "type": "section",
+      "title": "Opening",
+      "keys": [
+        "overlay-key",
+        "hover-open",
+        "hover-delay",
+        "animate"
+      ]
+    }
+  },
+  "look": {
+    "type": "combobox",
+    "default": "theme",
+    "description": "Look",
+    "options": {
+      "Follow my desktop theme": "theme",
+      "My own colors": "own",
+      "Vista glass": "glass"
+    }
+  },
+  "highlight": {
+    "type": "combobox",
+    "default": "theme",
+    "description": "Highlight",
+    "options": {
+      "As the theme does it": "theme",
+      "The theme's main color": "strong"
+    },
+    "dependency": "look=theme"
+  },
+  "opacity": {
+    "type": "spinbutton",
+    "default": 100,
+    "min": 40,
+    "max": 100,
+    "step": 5,
+    "units": "%",
+    "description": "Background strength",
+    "dependency": "look!=glass",
+    "tooltip": "Below 100 the desktop shines through"
+  },
+  "shade-links": {
+    "type": "switch",
+    "default": true,
+    "description": "Shade the links side",
+    "dependency": "look!=glass"
+  },
+  "own-background": {
+    "type": "colorchooser",
+    "default": "rgb(35,38,46)",
+    "description": "Background"
+  },
+  "own-text": {
+    "type": "colorchooser",
+    "default": "rgb(240,240,240)",
+    "description": "Text"
+  },
+  "own-highlight": {
+    "type": "colorchooser",
+    "default": "rgb(53,132,228)",
+    "description": "Highlight"
+  },
+  "text-size": {
+    "type": "spinbutton",
+    "default": 100,
+    "min": 70,
+    "max": 170,
+    "step": 5,
+    "units": "%",
+    "description": "Text size"
+  },
+  "row-spacing": {
+    "type": "spinbutton",
+    "default": 3,
+    "min": 0,
+    "max": 14,
+    "step": 1,
+    "units": "px",
+    "description": "Space around each line"
+  },
+  "drag-resize": {
+    "type": "switch",
+    "default": true,
+    "description": "Pull the edges of the menu with the mouse to resize it"
+  },
+  "menu-width": {
+    "type": "spinbutton",
+    "default": 270,
+    "min": 160,
+    "max": 900,
+    "step": 10,
+    "units": "px",
+    "description": "Width of the programs side"
+  },
+  "links-width": {
+    "type": "spinbutton",
+    "default": 170,
+    "min": 110,
+    "max": 400,
+    "step": 5,
+    "units": "px",
+    "description": "Width of the links side",
+    "dependency": "show-links"
+  },
+  "auto-height": {
+    "type": "switch",
+    "default": true,
+    "description": "Choose the height automatically"
+  },
+  "menu-height": {
+    "type": "spinbutton",
+    "default": 480,
+    "min": 260,
+    "max": 1600,
+    "step": 10,
+    "units": "px",
+    "description": "Height",
+    "dependency": "!auto-height"
+  },
+  "reset-size": {
+    "type": "button",
+    "callback": "resetSize",
+    "description": "Reset the menu size"
+  },
+  "icon-size": {
+    "type": "spinbutton",
+    "default": 32,
+    "min": 16,
+    "max": 64,
+    "step": 2,
+    "units": "px",
+    "description": "Pinned and frequent programs"
+  },
+  "small-icon-size": {
+    "type": "spinbutton",
+    "default": 16,
+    "min": 16,
+    "max": 48,
+    "step": 2,
+    "units": "px",
+    "description": "All Programs and search results"
+  },
+  "link-icon-size": {
+    "type": "combobox",
+    "default": 0,
+    "description": "Icons next to the links",
+    "options": {
+      "None, as in Vista": 0,
+      "Small": 16,
+      "Medium": 22,
+      "Large": 32
+    },
+    "dependency": "show-links"
+  },
+  "open-view": {
+    "type": "combobox",
+    "default": "home",
+    "description": "Open with",
+    "options": {
+      "Pinned and frequent programs": "home",
+      "All Programs": "all"
+    }
+  },
+  "programs-view": {
+    "type": "combobox",
+    "default": "folders",
+    "description": "All Programs as",
+    "options": {
+      "Folders": "folders",
+      "Categories with their own icons": "categories",
+      "One list from A to Z": "list"
+    }
+  },
+  "search-top": {
+    "type": "switch",
+    "default": false,
+    "description": "Search box at the top"
+  },
+  "show-links": {
+    "type": "switch",
+    "default": true,
+    "description": "Show the links side"
+  },
+  "links-left": {
+    "type": "switch",
+    "default": false,
+    "description": "Links on the left",
+    "dependency": "show-links"
+  },
+  "show-pinned": {
+    "type": "switch",
+    "default": true,
+    "description": "Show pinned programs"
+  },
+  "bold-pinned": {
+    "type": "switch",
+    "default": true,
+    "description": "Pinned programs in bold"
+  },
+  "show-internet": {
+    "type": "switch",
+    "default": true,
+    "description": "Show Internet (your default browser)"
+  },
+  "show-email": {
+    "type": "switch",
+    "default": true,
+    "description": "Show E-mail (your default mail program)"
+  },
+  "show-descriptions": {
+    "type": "switch",
+    "default": false,
+    "description": "Show a description under each program"
+  },
+  "recent-count": {
+    "type": "spinbutton",
+    "default": 8,
+    "min": 0,
+    "max": 25,
+    "step": 1,
+    "units": "at most",
+    "description": "Frequently used programs"
+  },
+  "forget": {
+    "type": "button",
+    "callback": "forgetUsage",
+    "description": "Clear the frequently used programs"
+  },
+  "edit-programs": {
+    "type": "button",
+    "callback": "editPrograms",
+    "description": "Edit programs and categories"
+  },
+  "search-files": {
+    "type": "switch",
+    "default": true,
+    "description": "Include files in my home folders"
+  },
+  "web-search": {
+    "type": "entry",
+    "default": "https://duckduckgo.com/?q=",
+    "description": "Address for \"Search the Internet\" (empty: off)"
+  },
+  "link-user": {
+    "type": "switch",
+    "default": true,
+    "description": "My home folder"
+  },
+  "link-documents": {
+    "type": "switch",
+    "default": true,
+    "description": "Documents"
+  },
+  "link-pictures": {
+    "type": "switch",
+    "default": true,
+    "description": "Pictures"
+  },
+  "link-music": {
+    "type": "switch",
+    "default": true,
+    "description": "Music"
+  },
+  "link-videos": {
+    "type": "switch",
+    "default": false,
+    "description": "Videos"
+  },
+  "link-downloads": {
+    "type": "switch",
+    "default": true,
+    "description": "Downloads"
+  },
+  "link-games": {
+    "type": "switch",
+    "default": false,
+    "description": "Games"
+  },
+  "link-recent": {
+    "type": "switch",
+    "default": true,
+    "description": "Recent Items"
+  },
+  "link-computer": {
+    "type": "switch",
+    "default": true,
+    "description": "Computer"
+  },
+  "link-network": {
+    "type": "switch",
+    "default": true,
+    "description": "Network"
+  },
+  "link-control": {
+    "type": "switch",
+    "default": true,
+    "description": "Control Panel"
+  },
+  "link-defaults": {
+    "type": "switch",
+    "default": true,
+    "description": "Default Programs"
+  },
+  "link-help": {
+    "type": "switch",
+    "default": true,
+    "description": "Help and Support"
+  },
+  "my-links": {
+    "type": "list",
+    "description": "A folder, a file, a web address or a command",
+    "height": 160,
+    "default": [],
+    "columns": [
+      {
+        "id": "title",
+        "title": "Name",
+        "type": "string"
+      },
+      {
+        "id": "target",
+        "title": "Opens",
+        "type": "string"
+      },
+      {
+        "id": "icon",
+        "title": "Icon",
+        "type": "icon"
+      }
+    ]
+  },
+  "show-picture": {
+    "type": "switch",
+    "default": true,
+    "description": "Show my picture"
+  },
+  "picture-size": {
+    "type": "spinbutton",
+    "default": 64,
+    "min": 32,
+    "max": 128,
+    "step": 4,
+    "units": "px",
+    "description": "Size",
+    "dependency": "show-picture"
+  },
+  "picture-floats": {
+    "type": "switch",
+    "default": true,
+    "description": "Stand out above the menu, as in Vista",
+    "dependency": "show-picture"
+  },
+  "picture-changes": {
+    "type": "switch",
+    "default": true,
+    "description": "Turn into the icon of the program under the pointer",
+    "dependency": "show-picture"
+  },
+  "show-power": {
+    "type": "switch",
+    "default": true,
+    "description": "Power button"
+  },
+  "power-action": {
+    "type": "combobox",
+    "default": "shutdown",
+    "description": "The power button",
+    "options": {
+      "Shuts down": "shutdown",
+      "Restarts": "restart",
+      "Puts the computer to sleep": "suspend",
+      "Logs out": "logout"
+    },
+    "dependency": "show-power"
+  },
+  "red-power": {
+    "type": "switch",
+    "default": true,
+    "description": "Make it red",
+    "dependency": "look!=glass"
+  },
+  "show-lock": {
+    "type": "switch",
+    "default": true,
+    "description": "Lock button"
+  },
+  "show-more": {
+    "type": "switch",
+    "default": true,
+    "description": "Arrow with more choices"
+  },
+  "button-style": {
+    "type": "combobox",
+    "default": "orb",
+    "description": "Button",
+    "options": {
+      "Round button in the theme's color": "orb",
+      "Round button in Mint green": "mint",
+      "Round button in Vista blue": "blue",
+      "An icon": "icon",
+      "My own picture": "picture"
+    }
+  },
+  "orb-scale": {
+    "type": "spinbutton",
+    "default": 94,
+    "min": 50,
+    "max": 150,
+    "step": 2,
+    "units": "% of the panel height",
+    "description": "Size",
+    "dependency": "button-style!=icon",
+    "tooltip": "Above 100 the button stands out over the panel. That needs a theme whose panel has a shadow, with others the top is cut off"
+  },
+  "button-icon": {
+    "type": "iconfilechooser",
+    "default": "start-here",
+    "description": "Icon",
+    "dependency": "button-style=icon"
+  },
+  "button-icon-size": {
+    "type": "spinbutton",
+    "default": 24,
+    "min": 12,
+    "max": 64,
+    "step": 1,
+    "units": "px",
+    "description": "Icon size",
+    "dependency": "button-style=icon"
+  },
+  "custom-orb": {
+    "type": "filechooser",
+    "default": "",
+    "description": "Picture",
+    "allow-none": true,
+    "dependency": "button-style=picture"
+  },
+  "button-label": {
+    "type": "entry",
+    "default": "",
+    "description": "Text next to it"
+  },
+  "overlay-key": {
+    "type": "keybinding",
+    "default": "Super_L::Super_R",
+    "description": "Keyboard shortcut"
+  },
+  "hover-open": {
+    "type": "switch",
+    "default": false,
+    "description": "Open when the pointer rests on the button"
+  },
+  "hover-delay": {
+    "type": "spinbutton",
+    "default": 250,
+    "min": 0,
+    "max": 1500,
+    "step": 50,
+    "units": "ms",
+    "description": "After",
+    "dependency": "hover-open"
+  },
+  "animate": {
+    "type": "switch",
+    "default": true,
+    "description": "Fade in"
+  },
+  "usage": {
+    "type": "generic",
+    "default": {}
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "uuid": "RetroStart@Yupy",
+  "name": "Retro Start",
+  "description": "A two-pane start menu for the Cinnamon desktop environment similar to the Windows Vista menu that takes on the look of whatever desktop theme you use: Mint-L ('legacy'), Mint-Y, Mint-X, their dark and colored versions, and other themes",
+  "version": "1.6",
+  "max-instances": -1,
+  "cinnamon-version": ["6.0", "6.2", "6.4", "6.6", "6.8"]
+}

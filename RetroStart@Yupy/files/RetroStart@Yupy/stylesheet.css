@@ -1,0 +1,34 @@
+/* Colors come from the desktop theme */
+.vm-start-menu .popup-menu-content { padding: 0px; margin: 0px; }
+.menu.vm-start-menu { padding: 0px; min-width: 0px; }
+.vm-start-button { padding: 0px; margin: 0px; spacing: 0px; }
+.vm-left-side { spacing: 8px; }
+.vm-scroll { padding: 0px; } .vm-list { padding: 1px 1px 3px 1px; spacing: 0px; }
+.vm-note { font-size: 0.89em; font-weight: normal; }
+.vm-heading { padding: 5px 6px 2px 6px; }
+.vm-rule { height: 1px; margin: 5px 6px; }
+.vm-search-hint { font-style: italic; }
+.vm-links { spacing: 0px; padding-top: 4px; }
+.vm-themed .vm-power-row { padding: 0px; spacing: 4px; }
+.vm-flyout { min-width: 120px; }
+
+/* Vista glass, own colors, see-through */
+.menu.vm-clear { background-color: rgba(0,0,0,0); background-gradient-direction: none; border: 0px; border-radius: 0px; border-image: none; box-shadow: none; padding: 0px; margin: 0px; min-width: 0px; }
+.vm-clear .popup-menu-content { background-color: rgba(0,0,0,0); padding: 0px; margin: 0px; border: 0px; box-shadow: none; }
+
+/* Vista glass look */
+.vm-glass .vm-frame { border-image: url("assets/frame.svg") 12; padding: 8px; spacing: 2px; color: #ffffff; font-weight: normal; }
+.vm-glass .vm-frame.on-glass { border-image: url("assets/frame-glass.svg") 12; }
+.vm-glass .vm-pane { border-image: url("assets/pane.svg") 5; padding: 3px; }
+.vm-glass .vm-item { color: #10181f; text-shadow: none; }
+.vm-glass .vm-item:hover { border-image: url("assets/item.svg") 4; color: #000000; }
+.vm-glass .vm-heading { color: #1e4e9a; text-shadow: none; }
+.vm-glass .vm-line { height: 1px; margin: 4px 8px; background-color: #d6e3ee; }
+.vm-glass .vm-search, .vm-glass .vm-search:focus, .vm-glass .vm-search:hover { border: 0px; border-radius: 0px; background-color: transparent; background-gradient-direction: none; border-image: url("assets/search.svg") 4; color: #000000; caret-color: #000000; selection-background-color: #3399ff; selected-color: #ffffff; padding: 5px 8px; margin: 0px 0px 1px 0px; font-size: 1em; font-weight: normal; font-style: normal; box-shadow: none; width: 60px; }
+.vm-glass .vm-search-hint { color: #6a7680; margin-left: 9px; text-shadow: none; } .vm-glass .vm-search-icon { color: #2a6a9c; }
+.vm-glass .vm-right-side { padding: 0px 0px 0px 7px; spacing: 3px; } .vm-glass .vm-links { padding-top: 2px; }
+.vm-glass .vm-picture-frame { background-image: url("assets/picture-frame.svg"); background-size: contain; }
+.vm-glass .vm-link { color: #ffffff; font-size: 1.1em; text-shadow: 0px 1px 2px rgba(0,0,0,0.85); } .vm-glass .vm-link:hover { border-image: url("assets/link.svg") 4; }
+.vm-glass .vm-link-line { height: 1px; margin: 3px 9px; background-color: rgba(255,255,255,0.28); }
+.vm-glass .vm-power-row { padding: 2px 0px 1px 2px; spacing: 0px; } .vm-glass .vm-power { padding: 5px 0px; border: 0px; } .vm-glass .vm-power-main { width: 56px; border-image: url("assets/power.svg") 5; } .vm-glass .vm-power-main:hover { border-image: url("assets/power-hover.svg") 5; } .vm-glass .vm-power-lock { width: 50px; border-image: url("assets/lock.svg") 5; } .vm-glass .vm-power-lock:hover { border-image: url("assets/lock-hover.svg") 5; } .vm-glass .vm-power-arrow { width: 24px; border-image: url("assets/more.svg") 5; } .vm-glass .vm-power-arrow:hover { border-image: url("assets/more-hover.svg") 5; }
+.vm-glass .vm-flyout { padding: 3px; background-color: #f8fafc; border: 1px solid #7c8b99; box-shadow: 1px 2px 6px 0px rgba(0,0,0,0.5); }

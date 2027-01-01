@@ -1,0 +1,554 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Retro Start 1.6\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# menu, settings window
+msgid "Menu"
+msgstr ""
+
+# menu
+msgid "Edit programs"
+msgstr ""
+
+# menu, settings window
+msgid "Reset the menu size"
+msgstr ""
+
+# menu, settings window
+msgid "All Programs"
+msgstr ""
+
+# menu
+msgid "Start Search"
+msgstr ""
+
+# menu
+msgid "Shut Down"
+msgstr ""
+
+# menu
+msgid "Lock"
+msgstr ""
+
+# menu
+msgid "More"
+msgstr ""
+
+# menu
+msgid "Switch User"
+msgstr ""
+
+# menu
+msgid "Log Out"
+msgstr ""
+
+# menu
+msgid "Restart"
+msgstr ""
+
+# menu
+msgid "Suspend"
+msgstr ""
+
+# menu
+msgid "Favorites"
+msgstr ""
+
+# menu
+msgid "Back"
+msgstr ""
+
+# menu
+msgid "Internet"
+msgstr ""
+
+# menu
+msgid "E-mail"
+msgstr ""
+
+# menu
+msgid "Start"
+msgstr ""
+
+# menu, settings window
+msgid "Recent Items"
+msgstr ""
+
+# menu
+msgid "Nothing here yet"
+msgstr ""
+
+# menu, settings window
+msgid "Programs"
+msgstr ""
+
+# menu
+msgid "Files"
+msgstr ""
+
+# menu
+msgid "Open"
+msgstr ""
+
+# menu
+msgid "Run"
+msgstr ""
+
+# menu
+msgid "Search the Internet"
+msgstr ""
+
+# menu
+msgid "No items match your search"
+msgstr ""
+
+# menu, settings window
+msgid "Documents"
+msgstr ""
+
+# menu, settings window
+msgid "Pictures"
+msgstr ""
+
+# menu, settings window
+msgid "Music"
+msgstr ""
+
+# menu, settings window
+msgid "Videos"
+msgstr ""
+
+# menu, settings window
+msgid "Downloads"
+msgstr ""
+
+# menu, settings window
+msgid "Games"
+msgstr ""
+
+# menu, settings window
+msgid "Computer"
+msgstr ""
+
+# menu, settings window
+msgid "Network"
+msgstr ""
+
+# menu, settings window
+msgid "Control Panel"
+msgstr ""
+
+# menu, settings window
+msgid "Default Programs"
+msgstr ""
+
+# menu, settings window
+msgid "Help and Support"
+msgstr ""
+
+# menu
+msgid "Unpin from Start Menu"
+msgstr ""
+
+# menu
+msgid "Pin to Start Menu"
+msgstr ""
+
+# menu
+msgid "Add to panel"
+msgstr ""
+
+# menu
+msgid "Add to desktop"
+msgstr ""
+
+# menu
+msgid "Remove from this list"
+msgstr ""
+
+# menu
+msgid "Uninstall"
+msgstr ""
+
+# name
+msgid "Retro Start"
+msgstr ""
+
+# description
+msgid "A two-pane start menu for the Cinnamon desktop environment similar to the Windows Vista menu that takes on the look of whatever desktop theme you use: Mint-L ('legacy'), Mint-Y, Mint-X, their dark and colored versions, and other themes"
+msgstr ""
+
+# settings window
+msgid "Look"
+msgstr ""
+
+# settings window
+msgid "Colors"
+msgstr ""
+
+# settings window
+msgid "My own colors"
+msgstr ""
+
+# settings window
+msgid "Text and lines"
+msgstr ""
+
+# settings window
+msgid "Size"
+msgstr ""
+
+# settings window
+msgid "Icons"
+msgstr ""
+
+# settings window
+msgid "Arrangement"
+msgstr ""
+
+# settings window
+msgid "Search"
+msgstr ""
+
+# settings window
+msgid "Links"
+msgstr ""
+
+# settings window
+msgid "Show"
+msgstr ""
+
+# settings window
+msgid "My own links"
+msgstr ""
+
+# settings window
+msgid "Picture"
+msgstr ""
+
+# settings window
+msgid "Power"
+msgstr ""
+
+# settings window
+msgid "Buttons"
+msgstr ""
+
+# settings window
+msgid "Panel button"
+msgstr ""
+
+# settings window
+msgid "Button"
+msgstr ""
+
+# settings window
+msgid "Opening"
+msgstr ""
+
+# settings window
+msgid "Follow my desktop theme"
+msgstr ""
+
+# settings window
+msgid "Vista glass"
+msgstr ""
+
+# settings window
+msgid "Highlight"
+msgstr ""
+
+# settings window
+msgid "As the theme does it"
+msgstr ""
+
+# settings window
+msgid "The theme's main color"
+msgstr ""
+
+# settings window
+msgid "%"
+msgstr ""
+
+# settings window
+msgid "Background strength"
+msgstr ""
+
+# settings window
+msgid "Below 100 the desktop shines through"
+msgstr ""
+
+# settings window
+msgid "Shade the links side"
+msgstr ""
+
+# settings window
+msgid "Background"
+msgstr ""
+
+# settings window
+msgid "Text"
+msgstr ""
+
+# settings window
+msgid "Text size"
+msgstr ""
+
+# settings window
+msgid "px"
+msgstr ""
+
+# settings window
+msgid "Space around each line"
+msgstr ""
+
+# settings window
+msgid "Pull the edges of the menu with the mouse to resize it"
+msgstr ""
+
+# settings window
+msgid "Width of the programs side"
+msgstr ""
+
+# settings window
+msgid "Width of the links side"
+msgstr ""
+
+# settings window
+msgid "Choose the height automatically"
+msgstr ""
+
+# settings window
+msgid "Height"
+msgstr ""
+
+# settings window
+msgid "Pinned and frequent programs"
+msgstr ""
+
+# settings window
+msgid "All Programs and search results"
+msgstr ""
+
+# settings window
+msgid "Icons next to the links"
+msgstr ""
+
+# settings window
+msgid "None, as in Vista"
+msgstr ""
+
+# settings window
+msgid "Small"
+msgstr ""
+
+# settings window
+msgid "Medium"
+msgstr ""
+
+# settings window
+msgid "Large"
+msgstr ""
+
+# settings window
+msgid "Open with"
+msgstr ""
+
+# settings window
+msgid "All Programs as"
+msgstr ""
+
+# settings window
+msgid "Folders"
+msgstr ""
+
+# settings window
+msgid "Categories with their own icons"
+msgstr ""
+
+# settings window
+msgid "One list from A to Z"
+msgstr ""
+
+# settings window
+msgid "Search box at the top"
+msgstr ""
+
+# settings window
+msgid "Show the links side"
+msgstr ""
+
+# settings window
+msgid "Links on the left"
+msgstr ""
+
+# settings window
+msgid "Show pinned programs"
+msgstr ""
+
+# settings window
+msgid "Pinned programs in bold"
+msgstr ""
+
+# settings window
+msgid "Show Internet (your default browser)"
+msgstr ""
+
+# settings window
+msgid "Show E-mail (your default mail program)"
+msgstr ""
+
+# settings window
+msgid "Show a description under each program"
+msgstr ""
+
+# settings window
+msgid "at most"
+msgstr ""
+
+# settings window
+msgid "Frequently used programs"
+msgstr ""
+
+# settings window
+msgid "Clear the frequently used programs"
+msgstr ""
+
+# settings window
+msgid "Edit programs and categories"
+msgstr ""
+
+# settings window
+msgid "Include files in my home folders"
+msgstr ""
+
+# settings window
+msgid "Address for \"Search the Internet\" (empty: off)"
+msgstr ""
+
+# settings window
+msgid "My home folder"
+msgstr ""
+
+# settings window
+msgid "A folder, a file, a web address or a command"
+msgstr ""
+
+# settings window
+msgid "Name"
+msgstr ""
+
+# settings window
+msgid "Opens"
+msgstr ""
+
+# settings window
+msgid "Icon"
+msgstr ""
+
+# settings window
+msgid "Show my picture"
+msgstr ""
+
+# settings window
+msgid "Stand out above the menu, as in Vista"
+msgstr ""
+
+# settings window
+msgid "Turn into the icon of the program under the pointer"
+msgstr ""
+
+# settings window
+msgid "Power button"
+msgstr ""
+
+# settings window
+msgid "The power button"
+msgstr ""
+
+# settings window
+msgid "Shuts down"
+msgstr ""
+
+# settings window
+msgid "Restarts"
+msgstr ""
+
+# settings window
+msgid "Puts the computer to sleep"
+msgstr ""
+
+# settings window
+msgid "Logs out"
+msgstr ""
+
+# settings window
+msgid "Make it red"
+msgstr ""
+
+# settings window
+msgid "Lock button"
+msgstr ""
+
+# settings window
+msgid "Arrow with more choices"
+msgstr ""
+
+# settings window
+msgid "Round button in the theme's color"
+msgstr ""
+
+# settings window
+msgid "Round button in Mint green"
+msgstr ""
+
+# settings window
+msgid "Round button in Vista blue"
+msgstr ""
+
+# settings window
+msgid "An icon"
+msgstr ""
+
+# settings window
+msgid "My own picture"
+msgstr ""
+
+# settings window
+msgid "% of the panel height"
+msgstr ""
+
+# settings window
+msgid "Above 100 the button stands out over the panel. That needs a theme whose panel has a shadow, with others the top is cut off"
+msgstr ""
+
+# settings window
+msgid "Icon size"
+msgstr ""
+
+# settings window
+msgid "Text next to it"
+msgstr ""
+
+# settings window
+msgid "Keyboard shortcut"
+msgstr ""
+
+# settings window
+msgid "Open when the pointer rests on the button"
+msgstr ""
+
+# settings window
+msgid "ms"
+msgstr ""
+
+# settings window
+msgid "After"
+msgstr ""
+
+# settings window
+msgid "Fade in"
+msgstr ""
