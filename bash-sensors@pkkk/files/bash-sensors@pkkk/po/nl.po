@@ -1,13 +1,14 @@
-# SOME DESCRIPTIVE TITLE.
+# BASH SENSORS
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# pkkk, 2016
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-02-16 20:27+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-31 22:44-0500\n"
 "PO-Revision-Date: 2024-04-20 15:39+0200\n"
 "Last-Translator: qadzek\n"
 "Language-Team: \n"
@@ -16,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: applet.js:79
+#. applet.js:82
 msgid "Error: Still waiting for command to finish!"
 msgstr "Fout: Nog steeds wachtend op commando om te voltooien!"
 
@@ -36,11 +37,11 @@ msgstr ""
 msgid "Settings - Bash Sensors (write commands in Bash!)"
 msgstr "Instellingen - Bash-sensoren (schrijf commando's in Bash!)"
 
-#. settings-schema.json->title1->description
+#. settings-schema.json->title->description
 msgid "Title"
 msgstr "Titel"
 
-#. settings-schema.json->title1->tooltip
+#. settings-schema.json->title->tooltip
 msgid "Title used when displaying notifications"
 msgstr "Titel gebruikt bij het weergeven van meldingen"
 
@@ -61,6 +62,10 @@ msgid "Shell to be used ('-c' will be used to call commands)"
 msgstr ""
 "Shell die moet worden gebruikt ('-c' zal worden gebruikt om commando's aan "
 "te roepen)"
+
+#. settings-schema.json->apply->description
+msgid "Save & Apply Settings"
+msgstr ""
 
 #. settings-schema.json->head1->description
 msgid "Commands"
@@ -85,6 +90,10 @@ msgstr "Commando 2"
 #. settings-schema.json->script2->tooltip
 msgid "second line of output (optional)"
 msgstr "tweede regel van uitvoer (optioneel)"
+
+#. settings-schema.json->monospace->description
+msgid "Use monospace font"
+msgstr ""
 
 #. settings-schema.json->head2->description
 msgid "Icon"
@@ -125,6 +134,53 @@ msgid "tooltip (static or dynamic)"
 msgstr "tekstballon (statisch of dynamisch)"
 
 #. settings-schema.json->head4->description
+msgid "Colors"
+msgstr ""
+
+#. settings-schema.json->customColors->description
+msgid "Custom colors"
+msgstr ""
+
+#. settings-schema.json->dynamicTextColor->description
+#, fuzzy
+msgid "Dynamic text color (use output of command as text color)"
+msgstr ""
+"Dynamisch pictogram (gebruik uitvoer van pictogramcommando als pictogram)"
+
+#. settings-schema.json->textColorScript->description
+#, fuzzy
+msgid "Text color command or static color string"
+msgstr "Tekstballon-commando of statische tekstballon-tekst"
+
+#. settings-schema.json->textColorScript->tooltip
+#. settings-schema.json->iconColorScript->tooltip
+#. settings-schema.json->backgroundColorScript->tooltip
+msgid "static (e.g. #ffffff) or dynamic (e.g. echo white)"
+msgstr ""
+
+#. settings-schema.json->dynamicIconColor->description
+#, fuzzy
+msgid "Dynamic icon color (use output of command as icon color)"
+msgstr ""
+"Dynamisch pictogram (gebruik uitvoer van pictogramcommando als pictogram)"
+
+#. settings-schema.json->iconColorScript->description
+#, fuzzy
+msgid "Icon color command or static color string"
+msgstr "Tekstballon-commando of statische tekstballon-tekst"
+
+#. settings-schema.json->dynamicBackgroundColor->description
+#, fuzzy
+msgid "Dynamic background color (use output of command as background color)"
+msgstr ""
+"Dynamisch pictogram (gebruik uitvoer van pictogramcommando als pictogram)"
+
+#. settings-schema.json->backgroundColorScript->description
+#, fuzzy
+msgid "Background color command or static color string"
+msgstr "Tekstballon-commando of statische tekstballon-tekst"
+
+#. settings-schema.json->head5->description
 msgid "Command on applet click"
 msgstr "Commando bij klikken op applet"
 
@@ -140,7 +196,7 @@ msgstr "maakt het mogelijk om veel informatie weer te geven in het pop-upmenu"
 msgid "Display output of menu command"
 msgstr "Toon uitvoer van menucommando"
 
-#. settings-schema.json->head5->description
+#. settings-schema.json->head6->description
 msgid "Command on start-up"
 msgstr "Commando bij opstarten"
 
