@@ -157,6 +157,46 @@ MyApplet.prototype = {
         this.wait_for_tooltip_cmd = false;
     },
 
+    update_text_color: function (cmd_output, cmd_error, cmd_exit_code) {
+        if(cmd_exit_code != 0) {
+            global.logError("[bash-sensors@pkkk]: update_text_color: command failed with error:\n" + cmd_error);
+            this.textColor = "white";
+        } else {
+            this.textColor = cmd_output.toString().trim();
+        }
+        this.apply_colors();
+    },
+
+    update_icon_color: function (cmd_output, cmd_error, cmd_exit_code) {
+        if(cmd_exit_code != 0) {
+            global.logError("[bash-sensors@pkkk]: update_icon_color: command failed with error:\n" + cmd_error);
+            this.iconColor = "white";
+        } else {
+            this.iconColor = cmd_output.toString().trim();
+        }
+        this.apply_colors();
+    },
+
+    update_background_color: function (cmd_output, cmd_error, cmd_exit_code) {
+        if(cmd_exit_code != 0) {
+            global.logError("[bash-sensors@pkkk]: update_background_color: command failed with error:\n" + cmd_error);
+            this.backgroundColor = "transparent";
+        } else {
+            this.backgroundColor = cmd_output.toString().trim();
+        }
+        this.apply_colors();
+    },
+
+    apply_colors: function () {
+        this.asyncColorUpdates--;
+        if (this.asyncColorUpdates) return;
+
+        let backgroundColorString = this.backgroundColor ? `background-color: ${this.backgroundColor};` : '';
+
+        this.actor.set_style(`color: ${this.iconColor || "white"}; ${backgroundColorString}`);
+        this.actor.get_label_actor().set_style(`color: ${this.textColor || "white"};`);
+    },
+
     update_started: function (cmd_output, cmd_error, cmd_exit_code) {
         if(cmd_exit_code != 0) {
             global.logError("[bash-sensors@pkkk]: update_started: command failed with error:\n" + cmd_error);
@@ -166,6 +206,29 @@ MyApplet.prototype = {
     },
 
     update: function () {
+        if (this.customColors) {
+            this.asyncColorUpdates = 3;
+
+            if (this.dynamicTextColor) {
+                Util.spawnCommandLineAsyncIO('', this.update_text_color.bind(this), { argv:  [this.shell, '-c', this.textColorScript] });
+            } else {
+                this.update_text_color(this.textColorScript, null, 0);
+            }
+            if (this.dynamicIconColor) {
+                Util.spawnCommandLineAsyncIO('', this.update_icon_color.bind(this), { argv:  [this.shell, '-c', this.iconColorScript] });
+            } else {
+                this.update_icon_color(this.iconColorScript, null, 0);
+            }
+            if (this.dynamicBackgroundColor) {
+                Util.spawnCommandLineAsyncIO('', this.update_background_color.bind(this), { argv:  [this.shell, '-c', this.backgroundColorScript] });
+            } else {
+                this.update_background_color(this.backgroundColorScript, null, 0);
+            }
+        } else {
+            this.actor.set_style("");
+            this.actor.get_label_actor().set_style("");
+        }
+
         if (this.dynamicTooltip) {
             if (!this.wait_for_tooltip_cmd) {
                 this.wait_for_tooltip_cmd = true;
@@ -243,6 +306,10 @@ MyApplet.prototype = {
                          "monospace",
                          "dynamicIcon", "iconScript",
                          "dynamicTooltip", "tooltipScript",
+                         "customColors",
+                         "dynamicTextColor", "textColorScript",
+                         "dynamicIconColor", "iconColorScript",
+                         "dynamicBackgroundColor", "backgroundColorScript",
                          "menuScript", "menuScriptDisplay",
                          "startupScript"]) {
             this.settings.bind(str, `_setting_${str}`, null, null);

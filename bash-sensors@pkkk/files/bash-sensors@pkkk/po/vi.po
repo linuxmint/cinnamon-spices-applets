@@ -1,7 +1,7 @@
-# SOME DESCRIPTIVE TITLE.
+# BASH SENSORS
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# pkkk, 2016
 #
 #, fuzzy
 msgid ""
@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: bash-sensors@pkkk 1.2\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2021-02-16 20:27+0100\n"
+"POT-Creation-Date: 2026-12-31 22:44-0500\n"
 "PO-Revision-Date: 2025-10-08 20:40+0700\n"
 "Last-Translator: loccun <huynhloc.contact@gmail.com>\n"
 "Language-Team: \n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: applet.js:79
+#. applet.js:82
 msgid "Error: Still waiting for command to finish!"
 msgstr "Lỗi: Vẫn đang chờ lệnh hoàn tất!"
 
@@ -32,18 +32,18 @@ msgid ""
 "Write your Bash commands to specify applet output (temperature sensors and "
 "not only!)"
 msgstr ""
-"Viết lệnh Bash để chỉ định đầu ra của applet (cảm biến nhiệt độ và không "
-"chỉ vậy!)"
+"Viết lệnh Bash để chỉ định đầu ra của applet (cảm biến nhiệt độ và không chỉ "
+"vậy!)"
 
 #. settings-schema.json->head->description
 msgid "Settings - Bash Sensors (write commands in Bash!)"
 msgstr "Cài đặt - Cảm biến Bash (viết lệnh trong Bash!)"
 
-#. settings-schema.json->title1->description
+#. settings-schema.json->title->description
 msgid "Title"
 msgstr "TIêu đề"
 
-#. settings-schema.json->title1->tooltip
+#. settings-schema.json->title->tooltip
 msgid "Title used when displaying notifications"
 msgstr "Tiêu đề được sử dụng khi hiển thị thông báo"
 
@@ -62,6 +62,10 @@ msgstr "Shell"
 #. settings-schema.json->shell->tooltip
 msgid "Shell to be used ('-c' will be used to call commands)"
 msgstr "Shell được sử dụng ('-c' sẽ được sử dụng để gọi lệnh)"
+
+#. settings-schema.json->apply->description
+msgid "Save & Apply Settings"
+msgstr ""
 
 #. settings-schema.json->head1->description
 msgid "Commands"
@@ -87,6 +91,10 @@ msgstr "Lệnh 2"
 msgid "second line of output (optional)"
 msgstr "dòng đầu ra thứ hai (tùy chọn)"
 
+#. settings-schema.json->monospace->description
+msgid "Use monospace font"
+msgstr ""
+
 #. settings-schema.json->head2->description
 msgid "Icon"
 msgstr "Biểu tượng"
@@ -110,8 +118,8 @@ msgstr "Chú giải công cụ"
 #. settings-schema.json->dynamicTooltip->description
 msgid "Dynamic tooltip (use output of tooltip command as tooltip)"
 msgstr ""
-"Chú giải công cụ động (sử dụng đầu ra của lệnh chú giải công cụ làm chú "
-"giải công cụ)"
+"Chú giải công cụ động (sử dụng đầu ra của lệnh chú giải công cụ làm chú giải "
+"công cụ)"
 
 #. settings-schema.json->tooltipScript->description
 msgid "Tooltip command or static tooltip text"
@@ -122,6 +130,50 @@ msgid "tooltip (static or dynamic)"
 msgstr "chú giải công cụ (tĩnh hoặc động)"
 
 #. settings-schema.json->head4->description
+msgid "Colors"
+msgstr ""
+
+#. settings-schema.json->customColors->description
+msgid "Custom colors"
+msgstr ""
+
+#. settings-schema.json->dynamicTextColor->description
+#, fuzzy
+msgid "Dynamic text color (use output of command as text color)"
+msgstr "Biểu tượng động (sử dụng đầu ra của lệnh biểu tượng làm biểu tượng)"
+
+#. settings-schema.json->textColorScript->description
+#, fuzzy
+msgid "Text color command or static color string"
+msgstr "Lệnh chú giải công cụ hoặc văn bản chú giải công cụ tĩnh"
+
+#. settings-schema.json->textColorScript->tooltip
+#. settings-schema.json->iconColorScript->tooltip
+#. settings-schema.json->backgroundColorScript->tooltip
+msgid "static (e.g. #ffffff) or dynamic (e.g. echo white)"
+msgstr ""
+
+#. settings-schema.json->dynamicIconColor->description
+#, fuzzy
+msgid "Dynamic icon color (use output of command as icon color)"
+msgstr "Biểu tượng động (sử dụng đầu ra của lệnh biểu tượng làm biểu tượng)"
+
+#. settings-schema.json->iconColorScript->description
+#, fuzzy
+msgid "Icon color command or static color string"
+msgstr "Lệnh chú giải công cụ hoặc văn bản chú giải công cụ tĩnh"
+
+#. settings-schema.json->dynamicBackgroundColor->description
+#, fuzzy
+msgid "Dynamic background color (use output of command as background color)"
+msgstr "Biểu tượng động (sử dụng đầu ra của lệnh biểu tượng làm biểu tượng)"
+
+#. settings-schema.json->backgroundColorScript->description
+#, fuzzy
+msgid "Background color command or static color string"
+msgstr "Lệnh chú giải công cụ hoặc văn bản chú giải công cụ tĩnh"
+
+#. settings-schema.json->head5->description
 msgid "Command on applet click"
 msgstr "Lệnh khi nhấp vào applet"
 
@@ -137,7 +189,7 @@ msgstr "cho phép hiển thị nhiều thông tin trong menu bật lên"
 msgid "Display output of menu command"
 msgstr "Hiển thị đầu ra của lệnh menu"
 
-#. settings-schema.json->head5->description
+#. settings-schema.json->head6->description
 msgid "Command on start-up"
 msgstr "Lệnh khi khởi động"
 

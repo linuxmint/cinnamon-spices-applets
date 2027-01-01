@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-02-16 20:27+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-31 22:44-0500\n"
 "PO-Revision-Date: 2024-11-23 20:01+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,7 +14,7 @@ msgstr ""
 "X-Generator: Poedit 3.4.2\n"
 "X-Poedit-Basepath: .\n"
 
-#: applet.js:79
+#. applet.js:82
 msgid "Error: Still waiting for command to finish!"
 msgstr "Virhe: Odotetaan edelleen komennon päättymistä!"
 
@@ -33,11 +34,11 @@ msgstr ""
 msgid "Settings - Bash Sensors (write commands in Bash!)"
 msgstr "Asetukset - Bash-sensorit (kirjoita komennot Bashissa!)"
 
-#. settings-schema.json->title1->description
+#. settings-schema.json->title->description
 msgid "Title"
 msgstr "Otsikko"
 
-#. settings-schema.json->title1->tooltip
+#. settings-schema.json->title->tooltip
 msgid "Title used when displaying notifications"
 msgstr "Ilmoitusten näyttämiseen käytetty otsikko"
 
@@ -55,8 +56,11 @@ msgstr "Shell"
 
 #. settings-schema.json->shell->tooltip
 msgid "Shell to be used ('-c' will be used to call commands)"
+msgstr "Käytettävä komentotulkki (\"-c\":tä käytetään komentojen kutsumiseen)"
+
+#. settings-schema.json->apply->description
+msgid "Save & Apply Settings"
 msgstr ""
-"Käytettävä komentotulkki (\"-c\":tä käytetään komentojen kutsumiseen)"
 
 #. settings-schema.json->head1->description
 msgid "Commands"
@@ -82,6 +86,10 @@ msgstr "Komento 2"
 msgid "second line of output (optional)"
 msgstr "toinen tulosterivi (valinnainen)"
 
+#. settings-schema.json->monospace->description
+msgid "Use monospace font"
+msgstr ""
+
 #. settings-schema.json->head2->description
 msgid "Icon"
 msgstr "Kuvake"
@@ -106,8 +114,7 @@ msgstr "Työkaluvinkki"
 #. settings-schema.json->dynamicTooltip->description
 msgid "Dynamic tooltip (use output of tooltip command as tooltip)"
 msgstr ""
-"Dynaaminen työkaluvihje (käytä työkaluvihje komennon tulosta "
-"työkaluvihjeenä)"
+"Dynaaminen työkaluvihje (käytä työkaluvihje komennon tulosta työkaluvihjeenä)"
 
 #. settings-schema.json->tooltipScript->description
 msgid "Tooltip command or static tooltip text"
@@ -118,6 +125,50 @@ msgid "tooltip (static or dynamic)"
 msgstr "työkaluvihje (staattinen tai dynaaminen)"
 
 #. settings-schema.json->head4->description
+msgid "Colors"
+msgstr ""
+
+#. settings-schema.json->customColors->description
+msgid "Custom colors"
+msgstr ""
+
+#. settings-schema.json->dynamicTextColor->description
+#, fuzzy
+msgid "Dynamic text color (use output of command as text color)"
+msgstr "Dynaaminen kuvake (käytä kuvakekomennon tulosta kuvakkeena)"
+
+#. settings-schema.json->textColorScript->description
+#, fuzzy
+msgid "Text color command or static color string"
+msgstr "Työkaluvihje komento tai staattinen työkaluvihjeteksti"
+
+#. settings-schema.json->textColorScript->tooltip
+#. settings-schema.json->iconColorScript->tooltip
+#. settings-schema.json->backgroundColorScript->tooltip
+msgid "static (e.g. #ffffff) or dynamic (e.g. echo white)"
+msgstr ""
+
+#. settings-schema.json->dynamicIconColor->description
+#, fuzzy
+msgid "Dynamic icon color (use output of command as icon color)"
+msgstr "Dynaaminen kuvake (käytä kuvakekomennon tulosta kuvakkeena)"
+
+#. settings-schema.json->iconColorScript->description
+#, fuzzy
+msgid "Icon color command or static color string"
+msgstr "Työkaluvihje komento tai staattinen työkaluvihjeteksti"
+
+#. settings-schema.json->dynamicBackgroundColor->description
+#, fuzzy
+msgid "Dynamic background color (use output of command as background color)"
+msgstr "Dynaaminen kuvake (käytä kuvakekomennon tulosta kuvakkeena)"
+
+#. settings-schema.json->backgroundColorScript->description
+#, fuzzy
+msgid "Background color command or static color string"
+msgstr "Työkaluvihje komento tai staattinen työkaluvihjeteksti"
+
+#. settings-schema.json->head5->description
 msgid "Command on applet click"
 msgstr "Komento sovelman napsautuksella"
 
@@ -133,7 +184,7 @@ msgstr "antaa mahdollisuuden näyttää paljon tietoa ponnahdusvalikossa"
 msgid "Display output of menu command"
 msgstr "Näytä valikkokomennon tulos"
 
-#. settings-schema.json->head5->description
+#. settings-schema.json->head6->description
 msgid "Command on start-up"
 msgstr "Komento käynnistyksen yhteydessä"
 

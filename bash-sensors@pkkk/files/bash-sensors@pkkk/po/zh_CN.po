@@ -1,13 +1,14 @@
-# SOME DESCRIPTIVE TITLE.
+# BASH SENSORS
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# pkkk, 2016
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-02-16 20:27+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-31 22:44-0500\n"
 "PO-Revision-Date: 2023-02-09 22:07+0800\n"
 "Last-Translator: Slinet6056 <slinet6056@gmail.com>\n"
 "Language-Team: \n"
@@ -18,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.2.2\n"
 
-#: applet.js:79
+#. applet.js:82
 msgid "Error: Still waiting for command to finish!"
 msgstr "错误：仍在等待命令完成！"
 
@@ -36,11 +37,11 @@ msgstr "编写您的 Bash 命令以指定小程序输出 (不仅限于温度传�
 msgid "Settings - Bash Sensors (write commands in Bash!)"
 msgstr "设置 - Bash 传感器 (在 Bash 中编写命令！)"
 
-#. settings-schema.json->title1->description
+#. settings-schema.json->title->description
 msgid "Title"
 msgstr "标题"
 
-#. settings-schema.json->title1->tooltip
+#. settings-schema.json->title->tooltip
 msgid "Title used when displaying notifications"
 msgstr "显示通知时使用的标题"
 
@@ -59,6 +60,10 @@ msgstr "Shell"
 #. settings-schema.json->shell->tooltip
 msgid "Shell to be used ('-c' will be used to call commands)"
 msgstr "要使用的 Shell (使用 “-c” 调用命令)"
+
+#. settings-schema.json->apply->description
+msgid "Save & Apply Settings"
+msgstr ""
 
 #. settings-schema.json->head1->description
 msgid "Commands"
@@ -83,6 +88,10 @@ msgstr "命令 2"
 #. settings-schema.json->script2->tooltip
 msgid "second line of output (optional)"
 msgstr "输出的第二行 (可选)"
+
+#. settings-schema.json->monospace->description
+msgid "Use monospace font"
+msgstr ""
 
 #. settings-schema.json->head2->description
 msgid "Icon"
@@ -117,6 +126,50 @@ msgid "tooltip (static or dynamic)"
 msgstr "提示框 (静态或动态)"
 
 #. settings-schema.json->head4->description
+msgid "Colors"
+msgstr ""
+
+#. settings-schema.json->customColors->description
+msgid "Custom colors"
+msgstr ""
+
+#. settings-schema.json->dynamicTextColor->description
+#, fuzzy
+msgid "Dynamic text color (use output of command as text color)"
+msgstr "动态图标 (使用图标命令的输出作为图标)"
+
+#. settings-schema.json->textColorScript->description
+#, fuzzy
+msgid "Text color command or static color string"
+msgstr "提示框命令或静态提示文本"
+
+#. settings-schema.json->textColorScript->tooltip
+#. settings-schema.json->iconColorScript->tooltip
+#. settings-schema.json->backgroundColorScript->tooltip
+msgid "static (e.g. #ffffff) or dynamic (e.g. echo white)"
+msgstr ""
+
+#. settings-schema.json->dynamicIconColor->description
+#, fuzzy
+msgid "Dynamic icon color (use output of command as icon color)"
+msgstr "动态图标 (使用图标命令的输出作为图标)"
+
+#. settings-schema.json->iconColorScript->description
+#, fuzzy
+msgid "Icon color command or static color string"
+msgstr "提示框命令或静态提示文本"
+
+#. settings-schema.json->dynamicBackgroundColor->description
+#, fuzzy
+msgid "Dynamic background color (use output of command as background color)"
+msgstr "动态图标 (使用图标命令的输出作为图标)"
+
+#. settings-schema.json->backgroundColorScript->description
+#, fuzzy
+msgid "Background color command or static color string"
+msgstr "提示框命令或静态提示文本"
+
+#. settings-schema.json->head5->description
 msgid "Command on applet click"
 msgstr "单击小程序时的命令"
 
@@ -132,16 +185,10 @@ msgstr "总是在弹出的菜单中显示详细信息"
 msgid "Display output of menu command"
 msgstr "显示菜单命令的输出"
 
-#. settings-schema.json->head5->description
+#. settings-schema.json->head6->description
 msgid "Command on start-up"
 msgstr "启动时的命令"
 
 #. settings-schema.json->startupScript->description
 msgid "Command run at start-up"
 msgstr "开机时运行的命令"
-
-#~ msgid "Bash Sensors!"
-#~ msgstr "Bash传感器！"
-
-#~ msgid "script error"
-#~ msgstr "脚本错误"
