@@ -20,24 +20,69 @@ try {
     GSound = null;
 }
 
-// GStreamer powers the gapless ambient loop (see AmbientLoop). Lazy-initialised;
-// null means unavailable, in which case AmbientLoop falls back to SoundEffect.
-let _gstChecked = false;
-let _gst = null;
-function _getGst() {
-    if (_gstChecked) {
-        return _gst;
+// GStreamer powers the gapless ambient loop (see AmbientLoop).
+//
+// Gst.init() scans plugins when its registry cache is missing or out of date,
+// and does not return until the scan is done. Some plugins (Vulkan and VA-API,
+// for example) open an X11 connection while being scanned. In a Wayland session
+// that connection is not served until Cinnamon's main loop runs, so scanning
+// from inside Cinnamon deadlocks the whole session. A separate process
+// therefore refreshes the cache first; after that Gst.init() only has to read it.
+const GST_INIT_SCRIPT = "imports.gi.versions.Gst = '1.0'; imports.gi.Gst.init(null);";
+const GST_INIT_TIMEOUT_S = 20;
+
+let _gst;                // undefined = not ready yet, null = unavailable
+let _gstWaiting = null;  // callbacks to run once _gst is known
+
+function _finishGst(cacheReady) {
+    _gst = null;
+    if (cacheReady) {
+        try {
+            imports.gi.versions.Gst = '1.0';
+            const G = imports.gi.Gst;
+            G.init(null);
+            _gst = G;
+        } catch (e) {
+            _gst = null;
+        }
     }
-    _gstChecked = true;
+    let waiting = _gstWaiting;
+    _gstWaiting = null;
+    waiting.forEach(callback => callback());
+}
+
+// Runs the callback once GStreamer is ready to use, or known to be unavailable.
+function _prepareGst(callback) {
+    if (_gstWaiting) {
+        _gstWaiting.push(callback);
+        return;
+    }
+    _gstWaiting = [callback];
     try {
-        imports.gi.versions.Gst = '1.0';
-        const G = imports.gi.Gst;
-        G.init(null);
-        _gst = G;
+        let proc = Gio.Subprocess.new(['cjs', '-c', GST_INIT_SCRIPT],
+            Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE);
+        let timeoutId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, GST_INIT_TIMEOUT_S, () => {
+            timeoutId = 0;
+            proc.force_exit();
+            return GLib.SOURCE_REMOVE;
+        });
+        proc.wait_check_async(null, (p, res) => {
+            if (timeoutId) {
+                GLib.source_remove(timeoutId);
+                timeoutId = 0;
+            }
+            let ok = false;
+            try {
+                ok = p.wait_check_finish(res);
+            } catch (e) {
+                global.logWarning("Zen Pomodoro: GStreamer unavailable, ambient sound will use a fallback player: " + e.message);
+            }
+            _finishGst(ok);
+        });
     } catch (e) {
-        _gst = null;
+        global.logError("Zen Pomodoro: could not prepare GStreamer: " + e.message);
+        _finishGst(false);
     }
-    return _gst;
 }
 
 const PREVIEW_MS = 2000;
@@ -106,9 +151,10 @@ function addPathIfRelative(soundPath, basePath) {
     return fullPath;
 }
 
-// True if any backend (GStreamer, GSound or a fallback player) is available.
+// True if a backend (GSound or a fallback player) is available. GStreamer is
+// left out on purpose: this runs while Cinnamon starts, see _prepareGst().
 function isPlayable() {
-    return _getGst() !== null || _getGSoundContext() !== null || _getPlayer() !== null;
+    return _getGSoundContext() !== null || _getPlayer() !== null;
 }
 
 var SoundEffect = class SoundEffect {
@@ -291,6 +337,7 @@ var AmbientLoop = class AmbientLoop {
         this._loopArmed = false;
         this._dur = -1;
         this._fallback = null;   // SoundEffect, used only without GStreamer
+        this._pending = null;    // what to start once GStreamer is ready
         this._previewHoldId = 0;
         this._fadeId = 0;
         this.setSoundPath(soundPath);
@@ -304,14 +351,27 @@ var AmbientLoop = class AmbientLoop {
         }
         this._soundPath = soundPath;
         this._uri = null;
-        if (exists && _getGst()) {
+        if (exists) {
             try { this._uri = GLib.filename_to_uri(soundPath, null); } catch (e) { this._uri = null; }
         }
-        if (!this._uri) {
-            // No GStreamer (or a bad path): use the one-shot looper instead.
-            if (this._fallback) { this._fallback.setSoundPath(soundPath); }
-            else { this._fallback = new SoundEffect(soundPath); }
-        }
+        if (this._fallback) { this._fallback.setSoundPath(soundPath); }
+    }
+
+    // Runs the action once GStreamer has been set up. A later action replaces an
+    // earlier one, and stop() drops it.
+    _whenGstReady(action) {
+        this._pending = action;
+        _prepareGst(() => {
+            let pending = this._pending;
+            this._pending = null;
+            if (pending) { pending(); }
+        });
+    }
+
+    // No GStreamer (or a bad path): use the one-shot looper instead.
+    _playFallback(volume) {
+        if (!this._fallback) { this._fallback = new SoundEffect(this._soundPath); }
+        return this._fallback.play({ loop: true, volume: volume });
     }
 
     getSoundPath() {
@@ -319,7 +379,7 @@ var AmbientLoop = class AmbientLoop {
     }
 
     isPlaying() {
-        if (this._playbin !== null) {
+        if (this._playbin !== null || this._pending !== null) {
             return true;
         }
         return this._fallback ? this._fallback.isPlaying() : false;
@@ -330,9 +390,14 @@ var AmbientLoop = class AmbientLoop {
         let volume = (typeof params.volume === "number") ? params.volume : 1;
         volume = Math.max(0, Math.min(1, volume));
 
-        let G = _getGst();
+        if (_gst === undefined) {
+            this._whenGstReady(() => this.play({ volume: volume }));
+            return true;
+        }
+
+        let G = _gst;
         if (!G || !this._uri) {
-            return this._fallback ? this._fallback.play({ loop: true, volume: volume }) : false;
+            return this._playFallback(volume);
         }
 
         // Already looping this clip — just adjust the volume live (gapless).
@@ -379,8 +444,7 @@ var AmbientLoop = class AmbientLoop {
             let hErr = bus.connect('message::error', (b, msg) => {
                 try { let info = msg.parse_error(); global.logError("Zen Pomodoro: ambient playback error: " + (info && info[0] && info[0].message)); } catch (e) {}
                 this._stopPlaybin();
-                if (!this._fallback) { this._fallback = new SoundEffect(this._soundPath); }
-                this._fallback.play({ loop: true, volume: volume });
+                this._playFallback(volume);
             });
 
             this._bus = bus;
@@ -391,14 +455,13 @@ var AmbientLoop = class AmbientLoop {
         } catch (e) {
             global.logError("Zen Pomodoro: GStreamer ambient loop failed: " + e.message);
             this._stopPlaybin();
-            if (!this._fallback) { this._fallback = new SoundEffect(this._soundPath); }
-            return this._fallback.play({ loop: true, volume: volume });
+            return this._playFallback(volume);
         }
     }
 
     _stopPlaybin() {
         if (this._playbin) {
-            let G = _getGst();
+            let G = _gst;
             if (this._bus) {
                 try { for (let id of (this._busHandlers || [])) { this._bus.disconnect(id); } } catch (e) {}
                 try { this._bus.remove_signal_watch(); } catch (e) {}
@@ -412,6 +475,7 @@ var AmbientLoop = class AmbientLoop {
     }
 
     stop() {
+        this._pending = null;
         this._cancelPreviewTimers();
         this._stopPlaybin();
         if (this._fallback) { this._fallback.stop(); }
@@ -424,6 +488,10 @@ var AmbientLoop = class AmbientLoop {
         volume = Math.max(0, Math.min(1, (typeof volume === "number") ? volume : 1));
         durationMs = (typeof durationMs === "number" && durationMs > 0) ? durationMs : 6000;
         fadeMs = Math.min((typeof fadeMs === "number" && fadeMs > 0) ? fadeMs : 600, durationMs);
+        if (_gst === undefined) {
+            this._whenGstReady(() => this.previewFor(volume, durationMs, fadeMs));
+            return true;
+        }
         if (!this.play({ volume: volume })) { return false; }
         this._cancelPreviewTimers();
         if (this._playbin) {

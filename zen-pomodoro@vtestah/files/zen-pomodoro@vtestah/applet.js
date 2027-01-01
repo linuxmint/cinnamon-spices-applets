@@ -2376,6 +2376,10 @@ class PomodoroApplet extends Applet.TextIconApplet {
         // On a light panel the warm/light ring colours wash out. Detect the
         // panel brightness from the applet's foreground (text) colour: light
         // text implies a dark panel, dark text implies a light panel.
+        if (!this.actor.get_stage()) {
+            // Not on the panel yet, so there is no theme to read.
+            return true;
+        }
         try {
             let c = this.actor.get_theme_node().get_foreground_color();
             let lum = (0.2126 * c.red + 0.7152 * c.green + 0.0722 * c.blue) / 255;

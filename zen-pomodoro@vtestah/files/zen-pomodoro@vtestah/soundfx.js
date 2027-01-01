@@ -127,5 +127,8 @@ function install(proto) {
             }
         }
         this._stopAmbientSound();
+        if (this._ambientPreview) {
+            this._ambientPreview.stop();
+        }
     };
 }
