@@ -50,6 +50,7 @@ MyApplet.prototype = {
                 this.wait_for_startup_cmd = true;
                 Util.spawnCommandLineAsyncIO('', this.update_started.bind(this), { argv:  [this.shell, '-c', this.startupScript] });
             }
+
             this.autoupdate();
 
             item.addActor(this.menuLabel);
@@ -97,7 +98,7 @@ MyApplet.prototype = {
 
     update_cmd1: function (cmd_output, cmd_error, cmd_exit_code) {
         if(cmd_exit_code != 0) {
-            global.logError("[bash-sensors@pkkk]: update_cmd1: command failed with error:\n" + cmd_error);            
+            global.logError("[bash-sensors@pkkk]: update_cmd1: command failed with error:\n" + cmd_error);
             this.labels[0] = "Error!";
         } else {
             this.labels[0] = cmd_output.toString().replace(/\n/g, "").substring(0, 50).trimRight();
@@ -172,10 +173,17 @@ MyApplet.prototype = {
             this.set_applet_tooltip(this.tooltipScript.trim());
         }
 
+        if (this.monospace && !this.actor.has_style_class_name('monospace')) {
+          this.actor.add_style_class_name('monospace');
+        } else if (!this.monospace && this.actor.has_style_class_name('monospace')) {
+          this.actor.remove_style_class_name('monospace');
+        }
+
         if (this.script1 && this.script1.trim() && !this.wait_for_label_cmd[0]) {
             this.wait_for_label_cmd[0] = true;
             Util.spawnCommandLineAsyncIO('', this.update_cmd1.bind(this), { argv:  [this.shell, '-c', this.script1] });
-            }
+        }
+
         if (this.script2 && this.script2.trim() && this.enableScript2 && !this.wait_for_label_cmd[1]) {
             this.wait_for_label_cmd[1] = true;
             Util.spawnCommandLineAsyncIO('', this.update_cmd2.bind(this), { argv:  [this.shell, '-c', this.script2] });
@@ -209,6 +217,7 @@ MyApplet.prototype = {
     bind_settings: function () {
         for (let str of ["title", "refreshInterval", "shell",
                          "script1", "enableScript2", "script2",
+                         "monospace",
                          "dynamicIcon", "iconScript",
                          "dynamicTooltip", "tooltipScript",
                          "menuScript", "menuScriptDisplay",
