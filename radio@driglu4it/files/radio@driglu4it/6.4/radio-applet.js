@@ -2568,9 +2568,7 @@ const createConfig = () => {
     appletSettings.bind('initial-volume', 'customInitVolume');
     appletSettings.bind('last-volume', 'lastVolume');
     const handleUserStationsChanged = (newVal) => {
-        // temporariy solution to fix typo in settings-schema
-        // @ts-ignore
-        const trimmedStations = newVal.map(val => { var _a; return Object.assign(Object.assign({}, val), { url: ((_a = val.url) === null || _a === void 0 ? void 0 : _a.trim()) || val.ur.trim() }); });
+        const trimmedStations = newVal.map(val => { var _a, _b; return Object.assign(Object.assign({}, val), { url: (_b = (_a = val.url) === null || _a === void 0 ? void 0 : _a.trim()) !== null && _b !== void 0 ? _b : '' }); });
         if (lodash_es_isEqual(previousUserStations, trimmedStations))
             return;
         stationsHandler.forEach(changeHandler => changeHandler(trimmedStations));
