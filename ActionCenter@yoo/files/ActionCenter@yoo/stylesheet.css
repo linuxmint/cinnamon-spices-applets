@@ -1,0 +1,241 @@
+/* ============================================================
+    ActionCenter Applet 样式
+   所有类名均带 qs-/quick-settings- 前缀，不影响全局
+   ============================================================ */
+
+/* 顶部电池胶囊 */
+/* 右上角四个按钮 */
+.quick-settings-icon-button {
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    /* St 是 content-box：主题默认 button 样式带的 padding 会额外撑宽按钮
+       （每个 +8px），8 个按钮时整行 380px 超出菜单内容宽 356px，最后一个被裁掉。
+       这里归零，按钮就严格是 32px，8 个也能排下。 */
+    padding: 0;
+    background-color: rgba(255, 255, 255, 0.12);
+    transition-duration: 150ms;
+    /* 左右各 2px（合计 4px）：top_buttons.js 的收窄计算按每按钮 4px 边距扣，
+       首尾按钮到菜单边框的距离才会对称（曾只设 margin-left，右贴边左缩 4px） */
+    margin: 0 2px;
+}
+.quick-settings-icon-button:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+.quick-settings-icon-button:active {
+    background-color: rgba(255, 255, 255, 0.32);
+}
+/* 电池按钮：图标+百分比同行，32px 定宽放不下，只给它加宽 */
+.quick-settings-icon-button.ac-batt-btn {
+    width: auto;
+    min-width: 64px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+/* 资源版块标题行右侧"打开窗口"小按钮：顶栏 32×32 缩小到 22×22，适配版块密度 */
+.quick-settings-icon-button.ac-res-detail-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    padding: 0;
+}
+
+/* 音量 / 亮度主行 */
+.quick-settings-slider-item {
+    padding: 0;
+    margin: 2px auto !important;
+}
+/* 紧凑模式（关闭「显示滑块背景」）：去掉背景后的行间留白也一并压掉 */
+.quick-settings-slider-item.ac-slider-compact {
+    margin: 0 auto !important;
+}
+/* Slider 内部高度：导轨与手柄等粗 */
+.quick-settings-slider-item .slider,
+.brightness-submenu .slider {
+    -slider-height: 14px;
+    -slider-handle-radius: 7px;
+    -slider-border-width: 0;
+}
+/* 滑块颜色兜底：部分主题（如 Mint-X）只在 .popup-slider-menu-item 下定义
+   -slider-* 颜色，本面板用的是独立 Slider（只有 .slider 类），取不到颜色，
+   导轨与已选段会整个不可见。要求两项颜色齐全才用主题色，缺任一项则整套
+   改挂 .ac-slider-fallback 使用保底配色（见 applet._sliderThemeHasColors） */
+.quick-settings-slider-item .slider.ac-slider-fallback,
+.brightness-submenu .slider.ac-slider-fallback,
+.ac-player .slider.ac-slider-fallback {
+    -slider-background-color: rgba(255, 255, 255, 0.22);
+    -slider-active-background-color: #3584e4;
+    -slider-border-color: transparent;
+    -slider-active-border-color: transparent;
+}
+/* 播放进度条：固定细条形态，与颜色无关 */
+.ac-player .slider {
+    -slider-height: 4px;
+    -slider-handle-radius: 0;
+    -slider-border-width: 0;
+    /* St 是 content-box：主题给 .slider 的 border-left/right（Borderless 系为 5px/1px，
+       共 6px）会叠加在 min/max-width 之外，进度条总宽比卡片内容宽多 6px、往右溢出，
+       右侧只剩 2px 贴边（左侧 8px）。这里逐个归零（St 不支持 border 简写），左右留白才对称。 */
+    border-left-width: 0;
+    border-right-width: 0;
+}
+.actioncenter-light .quick-settings-slider-item .slider.ac-slider-fallback,
+.actioncenter-light .brightness-submenu .slider.ac-slider-fallback,
+.actioncenter-light .ac-player .slider.ac-slider-fallback {
+    -slider-background-color: rgba(0, 0, 0, 0.16);
+}
+
+.quick-settings-icon-inline-btn {
+    border-radius: 6px;
+    padding: 4px;
+    background-color: transparent;
+    transition-duration: 150ms;
+}
+.quick-settings-icon-inline-btn:hover {
+    background-color: rgba(255, 255, 255, 0.20);
+}
+.quick-settings-icon-inline-btn:active {
+    background-color: rgba(255, 255, 255, 0.30);
+}
+
+/* 快捷开关（网络 / 蓝牙 / 常规） */
+.quick-settings-toggle {
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.10);
+    transition-duration: 150ms;
+    padding: 0;
+}
+.quick-settings-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+.quick-settings-toggle.active {
+    background-color: #3584e4;
+}
+.quick-settings-toggle.active .quick-settings-toggle-label,
+.quick-settings-toggle.active .quick-settings-toggle-status {
+    color: #ffffff;
+}
+
+/* 图标按钮（图标按钮模式）：宽度由行内均分（长方形），基础配色复用
+   .quick-settings-toggle，这里只调圆角与点击反馈——整块是按钮 */
+.quick-settings-toggle-sq {
+    border-radius: 12px;
+}
+.quick-settings-toggle-sq:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+.quick-settings-toggle-sq:active {
+    background-color: rgba(255, 255, 255, 0.28);
+}
+.actioncenter-light .quick-settings-toggle-sq:hover {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+.actioncenter-light .quick-settings-toggle-sq:active {
+    background-color: rgba(0, 0, 0, 0.20);
+}
+
+.quick-settings-toggle-main {
+    background-color: transparent;
+    border-radius: 10px 0 0 10px;
+    padding: 0;
+}
+.quick-settings-toggle-main:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+.quick-settings-toggle-main:active {
+    background-color: rgba(255, 255, 255, 0.20);
+}
+
+.quick-settings-arrow-btn {
+    background-color: transparent;
+    border-radius: 0 10px 10px 0;
+    padding: 0;
+    margin: 0;
+    min-width: 28px;
+    max-width: 28px;
+    min-height: 100%;
+}
+.quick-settings-arrow-btn:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+.quick-settings-arrow-btn:active {
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* 文字 */
+.quick-settings-toggle-label {
+    font-size: 12px;
+    color: #ffffff;
+}
+.quick-settings-toggle-status {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ============================================================
+   主菜单通用色板：深色为默认，浅色主题时菜单 actor 自带
+   .actioncenter-light 类，以下覆盖自动生效（JS 里不再写死颜色，
+   日历等官方 applet 同理：颜色全部跟主题走）。
+   ============================================================ */
+.ac-text { color: #ffffff; }
+.ac-icon { color: #ffffff; }
+.ac-subtle { color: rgba(255, 255, 255, 0.7); }
+.ac-faint { color: rgba(255, 255, 255, 0.55); }
+.ac-box { background-color: rgba(255, 255, 255, 0.07); border-radius: 12px; }
+.ac-box2 { background-color: rgba(255, 255, 255, 0.08); border-radius: 12px; }
+.ac-player { background-color: rgba(255, 255, 255, 0.06); border-radius: 12px; }
+.ac-cover { background-color: rgba(255, 255, 255, 0.08); }
+.ac-btn { background-color: rgba(255, 255, 255, 0.12); }
+.ac-btn:hover { background-color: rgba(255, 255, 255, 0.28); }
+.ac-sep { background-color: rgba(255, 255, 255, 0.12); }
+.ac-opt-active { background-color: rgba(255, 255, 255, 0.12); }
+.ac-dot-active { color: #4a9eff; }
+/* 资源概览版块进度条：track=底（半透），fill=前景（强调色） */
+.ac-res-bar-track { background-color: rgba(255, 255, 255, 0.12); }
+.ac-res-bar-fill { background-color: rgba(255, 255, 255, 0.55); }
+
+.actioncenter-light .quick-settings-toggle { background-color: rgba(0, 0, 0, 0.07); }
+.actioncenter-light .quick-settings-toggle:hover { background-color: rgba(0, 0, 0, 0.12); }
+.actioncenter-light .quick-settings-toggle-main:hover { background-color: rgba(0, 0, 0, 0.06); }
+.actioncenter-light .quick-settings-toggle-main:active,
+.actioncenter-light .quick-settings-icon-inline-btn:active,
+.actioncenter-light .quick-settings-arrow-btn:active { background-color: rgba(0, 0, 0, 0.16); }
+.actioncenter-light .quick-settings-icon-button { background-color: rgba(0, 0, 0, 0.07); }
+.actioncenter-light .quick-settings-icon-button:hover { background-color: rgba(0, 0, 0, 0.13); }
+.actioncenter-light .quick-settings-icon-inline-btn:hover,
+.actioncenter-light .quick-settings-arrow-btn:hover { background-color: rgba(0, 0, 0, 0.10); }
+.actioncenter-light .quick-settings-toggle-label,
+.actioncenter-light .ac-text,
+.actioncenter-light .ac-icon { color: #2e2e2e; }
+.actioncenter-light .quick-settings-toggle-status { color: rgba(0, 0, 0, 0.6); }
+.actioncenter-light .ac-subtle { color: rgba(0, 0, 0, 0.6); }
+.actioncenter-light .ac-faint { color: rgba(0, 0, 0, 0.45); }
+.actioncenter-light .ac-box { background-color: rgba(0, 0, 0, 0.05); border-radius: 12px; }
+.actioncenter-light .ac-box2,
+.actioncenter-light .ac-player,
+.actioncenter-light .ac-cover { background-color: rgba(0, 0, 0, 0.06); border-radius: 12px; }
+.actioncenter-light .ac-btn { background-color: rgba(0, 0, 0, 0.07); }
+.actioncenter-light .ac-btn:hover { background-color: rgba(0, 0, 0, 0.14); }
+.actioncenter-light .ac-sep { background-color: rgba(0, 0, 0, 0.12); }
+.actioncenter-light .ac-opt-active { background-color: rgba(0, 0, 0, 0.09); }
+.actioncenter-light .ac-res-bar-track { background-color: rgba(0, 0, 0, 0.10); }
+.actioncenter-light .ac-res-bar-fill { background-color: rgba(0, 0, 0, 0.45); }
+/* 激活态文字只跟深浅主题：深色白字，浅色深灰（不看强调色亮度） */
+.actioncenter-light .quick-settings-toggle.active .quick-settings-toggle-label,
+.actioncenter-light .quick-settings-toggle.active .quick-settings-toggle-status { color: #2e2e2e; }
+/* 浅色激活态回退蓝（JS 会按主题强调色写 inline 覆盖它）。
+   选择器已是 (0,3,0)，对普通态 (0,2,0) 是优先级碾压，与声明顺序无关。 */
+.actioncenter-light .quick-settings-toggle.active { background-color: #3584e4; }
+
+/* 通知中心手机式卡片：独立圆角底，与子菜单无底行区分。
+   行悬浮时 JS 写 inline 背景覆盖它，离开恢复（inline 无背景，class 透出）。 */
+.ac-notif-card { background-color: rgba(255, 255, 255, 0.09); border-radius: 12px; }
+.actioncenter-light .ac-notif-card { background-color: rgba(255, 255, 255, 0.85); }
+/* 通知中心底部圆形清除叉（手机通知中心同款） */
+.ac-notif-clear { width: 30px; height: 30px; border-radius: 999px; padding: 0;
+    background-color: rgba(255, 255, 255, 0.12); }
+.ac-notif-clear:hover { background-color: rgba(255, 255, 255, 0.25); }
+.actioncenter-light .ac-notif-clear { background-color: rgba(0, 0, 0, 0.08); }
+.actioncenter-light .ac-notif-clear:hover { background-color: rgba(0, 0, 0, 0.16); }
+/* 子菜单滚动条：平时隐藏，鼠标进滚动区才淡入（拖动时指针必在区内，不断显） */
+.ac-autoscroll StScrollBar { min-width: 8px; min-height: 8px; }

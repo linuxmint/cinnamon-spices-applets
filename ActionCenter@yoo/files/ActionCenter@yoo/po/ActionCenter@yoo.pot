@@ -1,0 +1,373 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the ActionCenter@yoo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ActionCenter@yoo 1.3.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-23 18:42+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applet.js:67
+msgid "ActionCenter"
+msgstr ""
+
+#: applet.js:739 applet.js:742 system_state.js:437 system_state.js:441
+#: system_state.js:532
+msgid "No tool"
+msgstr ""
+
+#: brightness_controller.js:147 brightness_controller.js:160
+msgid "Built-in Display"
+msgstr ""
+
+#: context_menu.js:28
+msgid "Mute output"
+msgstr ""
+
+#: applet.js
+msgid "Mute"
+msgstr ""
+
+#: applet.js
+msgid "Unmute"
+msgstr ""
+
+#: brightness_controller.js
+msgid "Show All Display Brightness"
+msgstr ""
+
+#: brightness_controller.js
+msgid "Hide All Display Brightness"
+msgstr ""
+
+#: context_menu.js:35
+msgid "Mute input"
+msgstr ""
+
+#: context_menu.js:42
+msgid "Output Device"
+msgstr ""
+
+#: context_menu.js:46
+msgid "Sound Settings"
+msgstr ""
+
+#: context_menu.js:58 system_state.js:448
+msgid "Wired"
+msgstr ""
+
+#: context_menu.js:64
+msgid "Wireless"
+msgstr ""
+
+#: context_menu.js:74
+msgid "Mobile broadband"
+msgstr ""
+
+#: context_menu.js:83
+msgid "Network Settings"
+msgstr ""
+
+#: context_menu.js:90
+msgid "Network Connections"
+msgstr ""
+
+#: context_menu.js:101
+msgid "Printer Settings"
+msgstr ""
+
+#: context_menu.js:113 top_buttons.js:855
+msgid "Notification Settings"
+msgstr ""
+
+#: context_menu.js:303
+msgid "Muted"
+msgstr ""
+
+#: context_menu.js:378 context_menu.js:464
+msgid "Scanning…"
+msgstr ""
+
+#: context_menu.js:378 context_menu.js:454
+msgid "Wi-Fi is off"
+msgstr ""
+
+#: context_menu.js:455 context_menu.js:512
+msgid "No Wi-Fi adapter"
+msgstr ""
+
+#: context_menu.js:573
+msgid "No Wi-Fi networks found"
+msgstr ""
+
+#: context_menu.js:588 system_state.js:449 system_state.js:460
+#: system_state.js:463 system_state.js:552
+msgid "Connected"
+msgstr ""
+
+#: mpris_controller.js:283 mpris_controller.js:541
+msgid "No media"
+msgstr ""
+
+#: power_menu.js:24 power_menu.js:30 power_menu.js:46
+msgid "Power Off"
+msgstr ""
+
+#: power_menu.js:34 power_menu.js:50
+msgid "Log Out"
+msgstr ""
+
+#: power_menu.js:37 top_buttons.js:184
+msgid "Lock Screen"
+msgstr ""
+
+#: power_menu.js:44
+msgid "Suspend"
+msgstr ""
+
+#: power_menu.js:45
+msgid "Reboot"
+msgstr ""
+
+#: power_menu.js:51
+msgid "Switch User"
+msgstr ""
+
+#: system_state.js:247 system_state.js:252 system_state.js:257
+#: system_state.js:299 system_state.js:313
+msgid "No Battery"
+msgstr ""
+
+#: system_state.js:435 system_state.js:472 toggle_manager.js:31
+msgid "Network"
+msgstr ""
+
+#: system_state.js:452 system_state.js:467
+msgid "Wi-Fi"
+msgstr ""
+
+#: system_state.js:460
+msgid "No signal"
+msgstr ""
+
+#: system_state.js:468 system_state.js:555
+msgid "Not connected"
+msgstr ""
+
+#: system_state.js:473 system_state.js:549
+msgid "Off"
+msgstr ""
+
+#: system_state.js:530 system_state.js:538 system_state.js:546
+#: toggle_manager.js:38
+msgid "Bluetooth"
+msgstr ""
+
+#: system_state.js:540
+msgid "No adapter"
+msgstr ""
+
+#: theme_switcher.js:304
+msgid "No device"
+msgstr ""
+
+#: toggle_manager.js:46
+msgid "Power Mode"
+msgstr ""
+
+#: toggle_manager.js:48
+msgid "Night Light"
+msgstr ""
+
+#: toggle_manager.js:50
+msgid "Dark Mode"
+msgstr ""
+
+#: toggle_manager.js:52
+msgid "Airplane Mode"
+msgstr ""
+
+#: top_buttons.js:168
+msgid "Battery"
+msgstr ""
+
+#: top_buttons.js:174 top_buttons.js:837
+msgid "Notifications"
+msgstr ""
+
+#: top_buttons.js:222 update_manager.js:96
+msgid "Update Manager"
+msgstr ""
+
+#: update_manager.js:99
+msgid "%d update available"
+msgid_plural "%d updates available"
+msgstr[0] ""
+msgstr[1] ""
+
+#: top_buttons.js:176 top_buttons.js:1082
+msgid "Removable Drives"
+msgstr ""
+
+#: top_buttons.js:178 top_buttons.js:1171
+msgid "Favorites"
+msgstr ""
+
+#: top_buttons.js:180
+msgid "Screenshot"
+msgstr ""
+
+#: top_buttons.js:182
+msgid "Settings"
+msgstr ""
+
+#: top_buttons.js:186
+msgid "Power"
+msgstr ""
+
+#: top_buttons.js:188
+msgid "Color Picker"
+msgstr ""
+
+#: top_buttons.js:470
+msgid "Just now"
+msgstr ""
+
+#: top_buttons.js:471
+#, javascript-format
+msgid "%d minutes ago"
+msgstr ""
+
+#: top_buttons.js:473
+#, javascript-format
+msgid "%d hours ago"
+msgstr ""
+
+#: top_buttons.js:474
+#, javascript-format
+msgid "%d days ago"
+msgstr ""
+
+#: top_buttons.js:503
+msgid "Notification"
+msgstr ""
+
+#: top_buttons.js:837
+msgid "No notifications"
+msgstr ""
+
+#: top_buttons.js:848
+msgid "Clear notifications"
+msgstr ""
+
+#: top_buttons.js:919
+msgid "Click anywhere to pick a color  ·  Esc to cancel"
+msgstr ""
+
+#: top_buttons.js:935
+msgid "Another app is holding the mouse"
+msgstr ""
+
+#: top_buttons.js:1086
+msgid "No removable drives"
+msgstr ""
+
+#: top_buttons.js:1120
+msgid "Open file manager"
+msgstr ""
+
+#: top_buttons.js:1178
+msgid "No favorites yet"
+msgstr ""
+
+msgid "Arrange top bar buttons"
+msgstr ""
+
+msgid "Internal: battery detected (do not edit)"
+msgstr ""
+
+msgid "Show Battery Button"
+msgstr ""
+
+msgid "Show Flexible Space"
+msgstr ""
+
+msgid "Documentation"
+msgstr ""
+
+msgid "Open the formatted project documentation (README) in your web browser"
+msgstr ""
+
+msgid "Open README in Browser"
+msgstr ""
+
+msgid "Renders README.md to HTML and opens the default browser"
+msgstr ""
+
+msgid "Submenu Position"
+msgstr ""
+
+msgid "Whether inline submenus open below or above the top bar buttons"
+msgstr ""
+
+msgid "Below buttons"
+msgstr ""
+
+msgid "Above buttons"
+msgstr ""
+
+msgid "Show Resource Overview"
+msgstr ""
+
+msgid "CPU, RAM, Disk usage and network rates"
+msgstr ""
+
+
+msgid "Icon Button Style"
+msgstr ""
+
+msgid "Show Power Mode, Night Light, Dark Mode, Airplane Mode (plus Do Not Disturb and High Refresh when available) as icon-only buttons stretched evenly across the full row width. Network and Bluetooth keep their wide rows."
+msgstr ""
+
+msgid "Do Not Disturb"
+msgstr ""
+
+msgid "Switch Settings"
+msgstr ""
+
+msgid "Refresh Rate"
+msgstr ""
+
+msgid "Show Do Not Disturb Toggle"
+msgstr ""
+
+msgid "While enabled, notifications no longer pop up banners or play sounds, but are still collected into the notification list."
+msgstr ""
+
+msgid "Show High Refresh Mode Toggle"
+msgstr ""
+
+msgid "Switches the active output between the two rates below. X11 only (xrandr); hidden on Wayland."
+msgstr ""
+
+msgid "Normal Mode"
+msgstr ""
+
+msgid "High Refresh Mode"
+msgstr ""
+
+msgid "Target rate for the normal state; the nearest rate actually supported by the current resolution is used"
+msgstr ""
+
+msgid "Target rate for the high-refresh state; the nearest rate actually supported by the current resolution is used"
+msgstr ""
