@@ -14547,6 +14547,287 @@ class DanishMI {
     }
 }
 
+;// CONCATENATED MODULE: ./src/3_8/providers/smhi.ts
+
+
+
+
+
+
+
+class SMHI {
+    constructor() {
+        this.needsApiKey = false;
+        this.prettyName = _("SMHI Sweden");
+        this.name = Services.SMHI;
+        this.maxForecastSupport = 10;
+        this.maxHourlyForecastSupport = 48;
+        this.website = "https://www.smhi.se/";
+        this.remainingCalls = null;
+        this.supportHourlyPrecipChance = true;
+        this.supportHourlyPrecipVolume = true;
+        this.locationType = "coordinates";
+        this.baseUrl = "https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point";
+        this.HandleError = (message) => {
+            if (message.ErrorData.code == 400 || message.ErrorData.code == 404) {
+                ErrorHandler.Instance.PostError({
+                    detail: "location not covered",
+                    message: _("Please select a different provider or location"),
+                    userError: true,
+                    type: "hard"
+                });
+                return false;
+            }
+            return true;
+        };
+    }
+    async GetWeather(loc, cancellable) {
+        const payload = await HttpLib.Instance.LoadJsonSimple({
+            url: `${this.baseUrl}/lon/${loc.lon.toFixed(6)}/lat/${loc.lat.toFixed(6)}/data.json`,
+            cancellable,
+            HandleError: this.HandleError
+        });
+        if (payload == null)
+            return null;
+        return this.ParseWeather(payload, loc);
+    }
+    ValidConfiguration() {
+        return ProviderErrorCode.OK;
+    }
+    ParseWeather(payload, loc) {
+        const currentHour = DateTime.now().setZone(loc.timeZone).startOf("hour");
+        const steps = payload.timeSeries
+            .map(x => (Object.assign(Object.assign({}, x.data), { date: DateTime.fromISO(x.time, { zone: loc.timeZone }), start: DateTime.fromISO(x.intervalParametersStartTime, { zone: loc.timeZone }) })))
+            .filter(x => x.date >= currentHour);
+        if (steps.length == 0)
+            return null;
+        const current = steps[0];
+        const sunTimes = (0,suncalc.getTimes)(new Date(), loc.lat, loc.lon);
+        const sunrise = DateTime.fromJSDate(sunTimes.sunrise, { zone: loc.timeZone });
+        const sunset = DateTime.fromJSDate(sunTimes.sunset, { zone: loc.timeZone });
+        return {
+            date: DateTime.fromISO(payload.createdTime, { zone: loc.timeZone }),
+            coord: {
+                lat: loc.lat,
+                lon: loc.lon
+            },
+            location: {
+                city: loc.city,
+                country: loc.country,
+                timeZone: loc.timeZone
+            },
+            sunrise: sunrise.isValid ? sunrise : null,
+            sunset: sunset.isValid ? sunset : null,
+            wind: {
+                speed: ValueOrNull(current.wind_speed),
+                degree: ValueOrNull(current.wind_from_direction)
+            },
+            temperature: CelsiusToKelvin(ValueOrNull(current.air_temperature)),
+            pressure: ValueOrNull(current.air_pressure_at_mean_sea_level),
+            humidity: ValueOrNull(current.relative_humidity),
+            dewPoint: null,
+            uvIndex: null,
+            condition: this.ResolveCondition(current.symbol_code, IsDark(current.date, loc)),
+            forecasts: this.ParseForecasts(steps),
+            hourlyForecasts: this.ParseHourlyForecasts(steps, loc)
+        };
+    }
+    ParseForecasts(steps) {
+        var _a;
+        const days = new Map();
+        for (const step of steps) {
+            const key = step.date.toISODate();
+            days.set(key, [...((_a = days.get(key)) !== null && _a !== void 0 ? _a : []), step]);
+        }
+        return [...days.values()].map(day => {
+            const temps = day.map(x => x.air_temperature).filter(x => ValueOrNull(x) != null);
+            const symbols = day.map(x => x.symbol_code);
+            const wetSymbols = symbols.filter(x => x >= 8 && x != MISSING_VALUE);
+            return {
+                date: day[0].date.set({ hour: 12 }),
+                temp_min: temps.length > 0 ? CelsiusToKelvin(Math.min(...temps)) : null,
+                temp_max: temps.length > 0 ? CelsiusToKelvin(Math.max(...temps)) : null,
+                condition: this.ResolveCondition(mode(wetSymbols.length > 0 ? wetSymbols : symbols), false)
+            };
+        });
+    }
+    ParseHourlyForecasts(steps, loc) {
+        return steps
+            .filter(x => x.date.diff(x.start).as("hours") == 1)
+            .map(x => {
+            var _a, _b;
+            const type = this.ResolvePrecipitationType(x.predominant_precipitation_type_at_surface);
+            return {
+                date: x.date,
+                temp: CelsiusToKelvin(ValueOrNull(x.air_temperature)),
+                condition: this.ResolveCondition(x.symbol_code, IsDark(x.date, loc)),
+                precipitation: type == "none" ? undefined : {
+                    type,
+                    volume: (_a = ValueOrNull(x.precipitation_amount_median)) !== null && _a !== void 0 ? _a : undefined,
+                    chance: (_b = ValueOrNull(x.probability_of_precipitation)) !== null && _b !== void 0 ? _b : undefined
+                }
+            };
+        });
+    }
+    ResolvePrecipitationType(type) {
+        switch (type) {
+            case 1:
+            case 2:
+            case 11:
+                return "rain";
+            case 3:
+            case 12:
+                return "freezing rain";
+            case 5:
+            case 6:
+                return "snow";
+            case 4:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+                return "ice pellets";
+            default:
+                return "none";
+        }
+    }
+    ResolveCondition(symbol, isNight) {
+        const rainShowers = {
+            main: _("Rain showers"),
+            customIcon: isNight ? "night-alt-showers-symbolic" : "day-showers-symbolic",
+            icons: isNight ? ["weather-showers-night", "weather-showers", "weather-rain"] : ["weather-showers-day", "weather-showers", "weather-rain"]
+        };
+        const sleetShowers = {
+            main: _("Sleet showers"),
+            customIcon: isNight ? "night-alt-sleet-symbolic" : "day-sleet-symbolic",
+            icons: ["weather-snow-rain", "weather-freezing-rain", "weather-snow"]
+        };
+        const snowShowers = {
+            main: _("Snow showers"),
+            customIcon: isNight ? "night-alt-snow-symbolic" : "day-snow-symbolic",
+            icons: isNight ? ["weather-snow-night", "weather-snow"] : ["weather-snow-day", "weather-snow"]
+        };
+        const rain = {
+            main: _("Rain"),
+            customIcon: "rain-symbolic",
+            icons: ["weather-rain", "weather-showers", "weather-freezing-rain"]
+        };
+        const sleet = {
+            main: _("Sleet"),
+            customIcon: "sleet-symbolic",
+            icons: ["weather-snow-rain", "weather-freezing-rain", "weather-snow"]
+        };
+        const snow = {
+            main: _("Snow"),
+            customIcon: "snow-symbolic",
+            icons: ["weather-snow"]
+        };
+        switch (symbol) {
+            case 1:
+                return {
+                    main: _("Clear"),
+                    description: _("Clear"),
+                    customIcon: isNight ? "night-clear-symbolic" : "day-sunny-symbolic",
+                    icons: isNight ? ["weather-clear-night"] : ["weather-clear"]
+                };
+            case 2:
+                return {
+                    main: _("Mostly clear"),
+                    description: _("Mostly clear"),
+                    customIcon: isNight ? "night-alt-partly-cloudy-symbolic" : "day-cloudy-symbolic",
+                    icons: isNight ? ["weather-few-clouds-night", "weather-clear-night"] : ["weather-few-clouds", "weather-clear"]
+                };
+            case 3:
+            case 4:
+                return {
+                    main: _("Partly cloudy"),
+                    description: _("Partly cloudy"),
+                    customIcon: isNight ? "night-alt-cloudy-symbolic" : "day-cloudy-symbolic",
+                    icons: isNight ? ["weather-clouds-night", "weather-few-clouds-night"] : ["weather-clouds", "weather-few-clouds"]
+                };
+            case 5:
+                return {
+                    main: _("Cloudy"),
+                    description: _("Cloudy"),
+                    customIcon: "cloudy-symbolic",
+                    icons: ["weather-many-clouds", "weather-overcast", "weather-clouds"]
+                };
+            case 6:
+                return {
+                    main: _("Overcast"),
+                    description: _("Overcast"),
+                    customIcon: "cloudy-symbolic",
+                    icons: ["weather-overcast", "weather-many-clouds", "weather-clouds"]
+                };
+            case 7:
+                return {
+                    main: _("Fog"),
+                    description: _("Fog"),
+                    customIcon: "fog-symbolic",
+                    icons: ["weather-fog"]
+                };
+            case 8:
+                return Object.assign(Object.assign({}, rainShowers), { description: _("Light rain showers") });
+            case 9:
+                return Object.assign(Object.assign({}, rainShowers), { description: _("Moderate rain showers") });
+            case 10:
+                return Object.assign(Object.assign({}, rainShowers), { description: _("Heavy rain showers") });
+            case 11:
+            case 21:
+                return {
+                    main: _("Thunderstorm"),
+                    description: _("Thunderstorm"),
+                    customIcon: "thunderstorm-symbolic",
+                    icons: ["weather-storm"]
+                };
+            case 12:
+                return Object.assign(Object.assign({}, sleetShowers), { description: _("Light sleet showers") });
+            case 13:
+                return Object.assign(Object.assign({}, sleetShowers), { description: _("Sleet showers") });
+            case 14:
+                return Object.assign(Object.assign({}, sleetShowers), { description: _("Heavy sleet showers") });
+            case 15:
+                return Object.assign(Object.assign({}, snowShowers), { description: _("Light snow showers") });
+            case 16:
+                return Object.assign(Object.assign({}, snowShowers), { description: _("Snow showers") });
+            case 17:
+                return Object.assign(Object.assign({}, snowShowers), { description: _("Heavy snow showers") });
+            case 18:
+                return Object.assign(Object.assign({}, rain), { description: _("Light rain") });
+            case 19:
+                return Object.assign(Object.assign({}, rain), { description: _("Moderate rain") });
+            case 20:
+                return Object.assign(Object.assign({}, rain), { description: _("Heavy rain") });
+            case 22:
+                return Object.assign(Object.assign({}, sleet), { description: _("Light sleet") });
+            case 23:
+                return Object.assign(Object.assign({}, sleet), { description: _("Sleet") });
+            case 24:
+                return Object.assign(Object.assign({}, sleet), { description: _("Heavy sleet") });
+            case 25:
+                return Object.assign(Object.assign({}, snow), { description: _("Light snow") });
+            case 26:
+                return Object.assign(Object.assign({}, snow), { description: _("Moderate snow") });
+            case 27:
+                return Object.assign(Object.assign({}, snow), { description: _("Heavy snow") });
+            default:
+                return {
+                    main: _("Unknown"),
+                    description: _("Unknown"),
+                    customIcon: "cloud-refresh-symbolic",
+                    icons: ["weather-severe-alert"]
+                };
+        }
+    }
+}
+const MISSING_VALUE = 9999;
+function ValueOrNull(value) {
+    return value == null || value == MISSING_VALUE ? null : value;
+}
+function IsDark(date, loc) {
+    return (0,suncalc.getPosition)(date.toJSDate(), loc.lat, loc.lon).altitude < -0.833 * Math.PI / 180;
+}
+
 ;// CONCATENATED MODULE: ./src/3_8/providers/accuWeather.ts
 
 
@@ -18326,6 +18607,7 @@ class GeoIPLookupIO {
 
 
 
+
 const { get_home_dir: config_get_home_dir, get_user_config_dir } = imports.gi.GLib;
 const { File: config_File } = imports.gi.Gio;
 const { AppletSettings, BindingDirection } = imports.ui.settings;
@@ -18349,6 +18631,7 @@ var Services;
     Services["OpenMeteo"] = "OpenMeteo";
     Services["OpenWeatherMap_OneCall"] = "OpenWeatherMap_OneCall";
     Services["SwissMeteo"] = "Swiss Meteo";
+    Services["SMHI"] = "SMHI";
 })(Services || (Services = {}));
 var LocationProvider;
 (function (LocationProvider) {
@@ -18374,6 +18657,7 @@ const ServiceClassMapping = {
     [Services.PirateWeather]: () => new PirateWeather(),
     [Services.OpenMeteo]: () => new OpenMeteo(),
     [Services.SwissMeteo]: () => new SwissMeteo(),
+    [Services.SMHI]: () => new SMHI(),
 };
 class Config {
     get UserTimezone() {
@@ -18623,6 +18907,7 @@ class Config {
             case Services.SwissMeteo:
             case Services.USWeather:
             case Services.DanishMI:
+            case Services.SMHI:
                 return null;
         }
     }

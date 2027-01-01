@@ -34,6 +34,7 @@ You can also save locations what you entered manually and switch between them in
 | **OpenWeatherMap**         | No            | 7                     | 0                      | No                 | No      | --                            |
 | **MET Norway**             | No            | 10                    | 48                     | Depends            | Depends | --                            |
 | **DMI Denmark**            | No            | 10                    | 48                     | No                 | No      | --                            |
+| **SMHI Sweden**            | No            | 10                    | 48                     | No                 | No      | --                            |
 | **Deutscher Wetterdienst** | No            | 10                    | 240                    | No                 | Yes     | --                            |
 | **Met Office UK**          | Yes           | 6                     | 48                     | No                 | No      | --                            |
 | **US National Weather**    | No            | 7                     | 156                    | No                 | Yes     | --                            |
@@ -70,6 +71,12 @@ Free meteorological data and forecasts from the Norwegian Meteorological Institu
 The Danish Meteorological Institute formed in 1872 and makes weather forecasts and observations for Denmark, Greenland, and the Faroe Islands. [DMI Denmark Website](https://www.dmi.dk) Read more about the institute [here](https://en.wikipedia.org/wiki/Danish_Meteorological_Institute).
 
 - The service is global with open weather data.
+
+#### SMHI Sweden
+
+The Swedish Meteorological and Hydrological Institute. [SMHI Website](https://www.smhi.se/). Forecasts come from [SMHI Open Data](https://opendata.smhi.se/). Read more about the institute [here](https://en.wikipedia.org/wiki/Swedish_Meteorological_and_Hydrological_Institute).
+
+- **Only covers Sweden and surrounding parts of Northern Europe**.
 
 #### Deutscher Wetterdienst
 
