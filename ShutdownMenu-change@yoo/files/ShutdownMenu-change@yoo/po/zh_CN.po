@@ -1,0 +1,587 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-03 10:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. metadata.json->name
+msgid "ShutdownMenu-change"
+msgstr "关机菜单（修改版）"
+
+#. metadata.json->description
+msgid "Offers a shutdown menu with scroll workspace switching, middle-click actions, custom menu items, grid layout, and scene presets — unlocking more ways to play."
+msgstr "提供关机菜单，支持滚轮切换工作区、中键快捷操作、自定义菜单项、网格布局和场景预设，解锁更多玩法。"
+
+#: ../applet.js:66
+msgid "Shutdown Menu"
+msgstr "关机菜单"
+
+#: ../applet.js:84
+msgid "Quit"
+msgstr "退出"
+
+#: ../applet.js:89
+msgid "Log out"
+msgstr "注销"
+
+#: ../applet.js:92
+msgid "Screen Lock"
+msgstr "锁屏"
+
+#: applet.js settings-schema.json
+msgid "Scenes"
+msgstr "场景"
+
+#: applet.js
+msgid "No scenes saved"
+msgstr "暂无保存的场景"
+
+# ========== settings-schema.json 翻译 ==========
+
+#: .settings:panel_label/description
+msgid "Settings"
+msgstr "设置"
+
+#: .settings:icon_size/description
+msgid "System"
+msgstr "系统"
+
+#: settings-schema.json
+msgid "Custom"
+msgstr "自定义"
+
+#: .settings:panel_label/description
+msgid "Panel Icon"
+msgstr "面板图标"
+
+#: settings-schema.json
+msgid "Panel icon size (0 = follow panel size)"
+msgstr "面板图标大小（0为跟随面板设置）"
+
+#: .settings:icon_size/description
+msgid "Interaction"
+msgstr "交互行为"
+
+#: settings-schema.json
+msgid "Switch workspace with mouse scroll"
+msgstr "使用鼠标滚轮切换工作区"
+
+#: settings-schema.json
+msgid "Middle click action"
+msgstr "鼠标中键单击动作"
+
+#: settings-schema.json
+msgid "Nothing"
+msgstr "无"
+
+#: settings-schema.json
+msgid "Show workspace selector (Expo)"
+msgstr "显示工作区选择器 (Expo)"
+
+#: settings-schema.json
+msgid "Show window selector (Scale)"
+msgstr "显示窗口选择器 (Scale)"
+
+#: settings-schema.json
+msgid "Toggle desktop icons visibility"
+msgstr "显示/隐藏桌面图标"
+
+#: settings-schema.json
+msgid "Show desktop"
+msgstr "显示桌面"
+
+#: settings-schema.json
+msgid "Note: When using live wallpapers, switching between showing and hiding desktop icons may not work."
+msgstr "提示：使用动态壁纸时，切换桌面图标显示/隐藏可能会失效。"
+
+#: settings-schema.json
+msgid "Global Settings"
+msgstr "全局设置"
+
+#: settings-schema.json
+msgid "Menu item text size (0 = default)"
+msgstr "菜单项文字大小（0为默认）"
+
+#: settings-schema.json
+msgid "Menu item icon size"
+msgstr "菜单项图标大小"
+
+#: settings-schema.json
+msgid "Built-in Menu Items"
+msgstr "内置菜单项"
+
+#: settings-schema.json
+msgid "Hide built-in menu items"
+msgstr "隐藏内置菜单项"
+
+#: .settings:quit_label/description
+msgid "Shutdown"
+msgstr "关机"
+
+#: .settings:quit/description
+msgid "Add quit to the menu"
+msgstr "在菜单中添加退出"
+
+#: .settings:show_separator/description
+msgid "Show separator"
+msgstr "显示分隔线"
+
+#: .settings:log_out_label/description
+msgid "Logout"
+msgstr "注销"
+
+#: .settings:log_out/description
+msgid "Add log out to the menu"
+msgstr "在菜单中添加注销"
+
+#: .settings:screen_lock_label/description
+msgid "Screen lock"
+msgstr "锁屏"
+
+#: .settings:screen_lock/description
+msgid "Add screen lock to the menu"
+msgstr "在菜单中添加锁屏"
+
+#: settings-schema.json
+msgid "Custom Menu Items"
+msgstr "自定义菜单项"
+
+#: settings-schema.json
+msgid "Name"
+msgstr "名称"
+
+#: settings-schema.json
+msgid "Icon"
+msgstr "图标"
+
+#: .settings:quit_icon/description
+msgid "Icon (name or path)"
+msgstr "图标（名称或路径）"
+
+#: settings-schema.json
+msgid "Command"
+msgstr "命令"
+
+#: settings-schema.json
+msgid "Custom items position"
+msgstr "自定义菜单项位置"
+
+#: settings-schema.json
+msgid "Above built-in items"
+msgstr "内置菜单项上方"
+
+#: settings-schema.json
+msgid "Below built-in items"
+msgstr "内置菜单项下方"
+
+#: settings-schema.json
+msgid "Tip: In list mode, set Name to \"-\" with an empty Command to insert a separator. Grid mode ignores separators."
+msgstr "提示：列表模式下，将“名称”填为“-”且“命令”为空即可插入分隔线；网格模式会忽略分隔线。"
+
+#: settings-schema.json
+msgid "Grid Layout"
+msgstr "网格布局"
+
+#: settings-schema.json
+msgid "Use grid layout for custom items"
+msgstr "自定义菜单项使用网格布局"
+
+#: settings-schema.json
+msgid "Grid columns"
+msgstr "网格列数"
+
+#: settings-schema.json
+msgid "Show labels in grid mode"
+msgstr "网格模式下显示文字标签"
+
+#: settings-schema.json
+msgid "Grid icon size"
+msgstr "网格图标大小"
+
+#: settings-schema.json
+msgid "Grid label spacing"
+msgstr "网格文字间距"
+
+#: settings-schema.json
+msgid "Grid cell width (0 = auto)"
+msgstr "网格宽度（0为自适应）"
+
+#: settings-schema.json
+msgid "Grid cell height (0 = auto)"
+msgstr "网格高度（0为自适应）"
+
+#: settings-schema.json
+msgid "Scene Presets"
+msgstr "场景预设"
+
+#: settings-schema.json
+msgid "Scene presets"
+msgstr "场景预设"
+
+#: settings-schema.json
+msgid "Show default scene in context menu"
+msgstr "在右键菜单中显示默认场景"
+
+#: settings-schema.json
+msgid "Scene quick-switch capsule (0 = hidden)"
+msgstr "场景快速切换胶囊（0为隐藏）"
+
+#: settings-schema.json
+msgid "Internal flag (do not edit)"
+msgstr "内部标志（请勿修改）"
+
+#: widgets.py
+msgid "Choose icon file"
+msgstr "选择图标文件"
+
+#: widgets.py
+msgid "Image files"
+msgstr "图片文件"
+
+#: widgets.py
+msgid "All files"
+msgstr "所有文件"
+
+#: widgets.py
+msgid "Cancel"
+msgstr "取消"
+
+#: widgets.py
+msgid "Open"
+msgstr "打开"
+
+#: widgets.py
+msgid "Edit item"
+msgstr "编辑项目"
+
+#: widgets.py
+msgid "Add application (.desktop or AppImage)"
+msgstr "添加应用（.desktop 或 AppImage）"
+
+#: widgets.py
+msgid "AppImage files (*.AppImage)"
+msgstr "AppImage 文件（*.AppImage）"
+
+#: widgets.py
+msgid "Program files (*.desktop, *.AppImage)"
+msgstr "程序文件（*.desktop、*.AppImage）"
+
+#: widgets.py
+msgid "Some AppImage files are not executable. Add execute permission for all of them?"
+msgstr "部分 AppImage 文件没有执行权限，是否为它们统一添加？"
+
+#: widgets.py
+msgid "Add complete"
+msgstr "添加完成"
+
+#: widgets.py
+msgid "Added: %d"
+msgstr "已添加：%d"
+
+#: widgets.py
+msgid "Skipped: %d"
+msgstr "已跳过：%d"
+
+#: widgets.py
+msgid "This AppImage is not executable. Add execute permission?"
+msgstr "该 AppImage 没有执行权限，是否添加？"
+
+#: widgets.py
+msgid "Failed to add execute permission"
+msgstr "添加执行权限失败"
+
+#: widgets.py
+msgid "Add custom command"
+msgstr "添加自定义命令"
+
+#: widgets.py
+msgid "Edit selected"
+msgstr "编辑选中项"
+
+#: widgets.py
+msgid "Remove selected"
+msgstr "删除选中项"
+
+#: widgets.py
+msgid "Move up"
+msgstr "上移"
+
+#: widgets.py
+msgid "Move down"
+msgstr "下移"
+
+#: widgets.py
+msgid "Select application"
+msgstr "选择应用"
+
+#: widgets.py
+msgid "Desktop files (*.desktop)"
+msgstr "桌面文件 (*.desktop)"
+
+#: widgets.py
+msgid "Invalid .desktop file"
+msgstr "无效的 .desktop 文件"
+
+#: widgets.py
+msgid "OK"
+msgstr "确定"
+
+#: widgets.py
+msgid "Apply"
+msgstr "应用"
+
+#: widgets.py
+msgid "Scene name"
+msgstr "场景名称"
+
+#: widgets.py
+msgid "Apply selected scene"
+msgstr "应用选中的场景"
+
+#: widgets.py
+msgid "Save as new"
+msgstr "保存为新场景"
+
+#: widgets.py
+msgid "Default"
+msgstr "默认"
+
+#: widgets.py
+msgid "Save current scene"
+msgstr "保存当前场景"
+
+#: widgets.py
+msgid "Duplicate"
+msgstr "复制"
+
+#: widgets.py
+msgid "Scene"
+msgstr "场景"
+
+#: widgets.py
+msgid "Rename"
+msgstr "重命名"
+
+#: widgets.py
+msgid "Rename scene"
+msgstr "重命名场景"
+
+#: widgets.py
+msgid "Delete"
+msgstr "删除"
+
+#: widgets.py
+msgid "Save the current settings as a scene, or apply a saved scene. Scenes include the panel icon, built-in items, custom items, and grid options."
+msgstr "将当前设置保存为场景，或应用已保存的场景。场景包含面板图标、内置菜单项、自定义菜单项和网格选项。"
+
+#: widgets.py
+msgid "An item with this name already exists"
+msgstr "已存在同名的菜单项"
+
+#: widgets.py
+msgid "Error"
+msgstr "错误"
+
+#: widgets.py
+msgid "Duplicate item"
+msgstr "重复的项目"
+
+#: settings-schema.json
+msgid "Enable scrolling when custom items overflow"
+msgstr "自定义项过多时启用滚动"
+
+#: settings-schema.json
+msgid "Custom items max height (pixels)"
+msgstr "自定义项最大高度（像素）"
+
+#: widgets.py
+msgid "Import all applications from the start menu"
+msgstr "导入开始菜单中的所有应用"
+
+#: widgets.py
+msgid "Import all applications from the start menu?"
+msgstr "导入开始菜单中的所有应用？"
+
+#: widgets.py
+msgid "Applications already in the list will be skipped."
+msgstr "列表中已存在的应用会被跳过。"
+
+#: widgets.py
+msgid "Import complete"
+msgstr "导入完成"
+
+#: widgets.py
+msgid "Imported: %d"
+msgstr "已导入：%d"
+
+#: widgets.py
+msgid "Skipped (already exists): %d"
+msgstr "已跳过（同名已存在）：%d"
+
+#: settings-schema.json
+msgid "List item label max chars"
+msgstr "列表名称最大长度"
+
+#: settings-schema.json
+msgid "Grid label max chars"
+msgstr "网格名称最大长度"
+
+#: widgets.py
+msgid "Select All"
+msgstr "全选"
+
+#: widgets.py
+msgid "Deselect All"
+msgstr "取消全选"
+
+#: widgets.py
+msgid "Invert Selection"
+msgstr "反选"
+
+#: widgets.py
+msgid "Pin to Top"
+msgstr "置顶选中项"
+
+#: widgets.py
+msgid "Refresh List"
+msgstr "刷新列表"
+
+#: widgets.py
+msgid "Delete Unchecked"
+msgstr "删除未勾选项"
+
+#: widgets.py
+msgid "Clear List"
+msgstr "清空列表"
+
+#: widgets.py
+msgid "Delete all unchecked items?"
+msgstr "删除所有未勾选项？"
+
+#: widgets.py
+msgid "Clear all custom items?"
+msgstr "清空所有自定义项？"
+
+#: widgets.py
+msgid "This cannot be undone."
+msgstr "此操作不可撤销。"
+
+#: widgets.py
+msgid "Search..."
+msgstr "搜索..."
+
+#: settings-schema.json
+msgid "Show"
+msgstr "显示"
+
+#: applet.js settings_widgets/scene_manager.py
+msgid "Current settings have unsaved changes."
+msgstr "当前设置有未保存的修改。"
+
+#: applet.js settings_widgets/scene_manager.py
+msgid "Switching scenes will discard them."
+msgstr "切换场景将丢弃这些修改。"
+
+#: applet.js settings_widgets/scene_manager.py
+msgid "Save and switch"
+msgstr "保存并切换"
+
+#: applet.js settings_widgets/scene_manager.py
+msgid "Discard and switch"
+msgstr "放弃修改并切换"
+
+#: settings-schema.json
+msgid "Help"
+msgstr "帮助"
+
+#: settings-schema.json
+msgid "Basic Usage"
+msgstr "基本使用"
+
+#: settings-schema.json
+msgid "Documentation"
+msgstr "文档"
+
+#: settings-schema.json
+msgid ""
+"Left-click the panel icon to open the menu. Right-click it to switch scenes "
+"(Scenes submenu) or open this settings window. Changes take effect "
+"immediately - no restart needed."
+msgstr ""
+"左键点击面板图标打开菜单；右键点击可切换场景（Scenes 子菜单）或打开本设置窗"
+"口。所有更改即时生效，无需重启。"
+
+#: settings-schema.json
+msgid ""
+"After installing or updating the applet code, press Alt+F2, type r and "
+"press Enter to reload Cinnamon."
+msgstr "安装或更新小程序代码后，请按 Alt+F2，输入 r 并回车以重载 Cinnamon。"
+
+#: settings-schema.json
+msgid ""
+"Scenes save the whole configuration (panel icon, built-in items, custom "
+"items, grid options). Scroll/middle-click behavior is global and not part "
+"of scenes. Switch scenes from the capsule bar, the right-click Scenes "
+"submenu, or the Apply button on the Scenes page."
+msgstr ""
+"场景保存整套配置（面板图标、内置项、自定义项、网格选项）；滚轮/中键行为是全"
+"局设置，不属于场景。可通过胶囊导航栏、右键 Scenes 子菜单或 Scenes 页的「应用"
+"选中场景」按钮切换场景。"
+
+#: settings-schema.json
+msgid ""
+"Unsaved changes are detected before switching: choose Save and switch to "
+"write them into the active scene, Discard and switch to abandon them, or "
+"Cancel. On the virtual Default scene there is nothing to save into."
+msgstr ""
+"切换前会检测未保存的修改：选择「保存并切换」把修改写回当前激活场景，「放弃修"
+"改并切换」丢弃修改，或「取消」。虚拟的 Default 场景没有可写回的目标。"
+
+#: settings-schema.json
+msgid ""
+"Scenes are stored in ~/.local/share/ShutdownMenu-change@yoo/scenes.json "
+"(mode 0600). Copy this file to back up or migrate all scenes."
+msgstr ""
+"场景保存在 ~/.local/share/ShutdownMenu-change@yoo/scenes.json（权限 "
+"0600）。备份或迁移场景时直接复制该文件即可。"
+
+#: settings-schema.json
+msgid ""
+"Click the button below to open the full README (rendered) in your default "
+"web browser. The Chinese and English pages are cross-linked inside the "
+"rendered documents."
+msgstr ""
+"点击下方按钮，用默认网页浏览器打开排版后的完整 README。渲染后的页面内可互相"
+"切换中英文版本。"
+
+#: settings_widgets/readme_button.py
+msgid "Open README"
+msgstr "打开 README"
+
+#: settings_widgets/readme_button.py
+msgid "Cannot read README: %s"
+msgstr "无法读取 README：%s"
+
+#: settings_widgets/readme_button.py
+msgid "Cannot write README: %s"
+msgstr "无法写入 README：%s"
+
+#: settings_widgets/readme_button.py
+msgid "Failed to open README"
+msgstr "打开 README 失败"
+
+#: settings_widgets/readme_button.py
+msgid "Failed to launch browser. Rendered file: %s"
+msgstr "浏览器启动失败。渲染文件位于：%s"
