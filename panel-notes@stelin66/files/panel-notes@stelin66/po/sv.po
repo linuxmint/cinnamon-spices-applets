@@ -1,0 +1,124 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: panel-notes@stelin66 0.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: stelin66\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Choose"
+msgstr "Välj"
+
+msgid "Choose Gnote folder"
+msgstr "Välj Gnote-mapp"
+
+msgid "Choose another folder…"
+msgstr "Välj annan mapp …"
+
+msgid "Copy existing Gnote notes. Originals are unchanged. Formatting is imported as plain text."
+msgstr "Kopiera gamla Gnote-anteckningar. Originalen ändras inte. Formatering importeras som vanlig text."
+
+#, python-format
+msgid "Could not move note: %s"
+msgstr "Kunde inte flytta anteckningen: %s"
+
+msgid "Could not read notes"
+msgstr "Kunde inte läsa anteckningarna"
+
+#, python-format
+msgid "Could not save. Your text remains in the window: %s"
+msgstr "Kunde inte spara. Texten är kvar i fönstret: %s"
+
+msgid "File exceeds 32 MB"
+msgstr "Filen är större än 32 MB"
+
+msgid "Folder does not exist"
+msgstr "Mappen finns inte"
+
+msgid "GTK4 and PyGObject are required. Install python3-gi and gir1.2-gtk-4.0 using your package manager."
+msgstr "GTK4 och PyGObject behövs. Installera python3-gi och gir1.2-gtk-4.0 med pakethanteraren."
+
+msgid "Import"
+msgstr "Importera"
+
+msgid "Import Gnote"
+msgstr "Importera Gnote"
+
+msgid "Import Gnote notes…"
+msgstr "Importera Gnote-anteckningar…"
+
+#, python-format
+msgid "Imported: %d • Already imported: %d • Errors: %d"
+msgstr "Importerade: %d • Redan importerade: %d • Fel: %d"
+
+msgid "Invalid note ID"
+msgstr "Ogiltigt antecknings-ID"
+
+msgid "Invalid note file"
+msgstr "Ogiltig anteckningsfil"
+
+msgid "Local notes with instant search and automatic saving in a GTK4 editor."
+msgstr "Lokala anteckningar med direkt sökning och automatisk sparning i en GTK4-redigerare."
+
+msgid "Missing note-content"
+msgstr "Saknar note-content"
+
+msgid "Move"
+msgstr "Flytta"
+
+msgid "Move this note to trash?"
+msgstr "Flytta anteckningen till papperskorgen?"
+
+msgid "Move to trash"
+msgstr "Flytta till papperskorgen"
+
+msgid "New note"
+msgstr "Ny anteckning"
+
+msgid "Next ›"
+msgstr "Nästa ›"
+
+msgid "No notes yet"
+msgstr "Inga anteckningar ännu"
+
+msgid "No results"
+msgstr "Inga träffar"
+
+msgid "Not a Gnote note"
+msgstr "Inte en Gnote-anteckning"
+
+msgid "Notes – error"
+msgstr "Anteckningar – fel"
+
+msgid "Panel Notes"
+msgstr "Panelanteckningar"
+
+msgid "Saved automatically"
+msgstr "Sparad automatiskt"
+
+msgid "Saving…"
+msgstr "Sparar …"
+
+msgid "Search notes…"
+msgstr "Skriv vad du söker…"
+
+msgid "Some files could not be read – show errors"
+msgstr "Vissa filer kunde inte läsas – visa fel"
+
+msgid "The note remains as a file in the application's trash folder."
+msgstr "Anteckningen ligger kvar som en fil i programmets trash-mapp."
+
+msgid "Use new, open ID or import"
+msgstr "Använd new, open ID eller import"
+
+msgid "‹ Previous"
+msgstr "‹ Föregående"

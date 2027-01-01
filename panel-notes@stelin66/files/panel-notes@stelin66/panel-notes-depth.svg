@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#fffbe3"/>
+      <stop offset="0.55" stop-color="#fff0b5"/>
+      <stop offset="1" stop-color="#d8c279"/>
+    </linearGradient>
+    <linearGradient id="pencil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fafcff"/>
+      <stop offset="0.42" stop-color="#c3d0d8"/>
+      <stop offset="0.62" stop-color="#8f9da8"/>
+      <stop offset="1" stop-color="#586672"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="6" width="16.5" height="16" rx="1.5" fill="#141b20" opacity=".58"/>
+  <rect x="2.5" y="4.5" width="16" height="16" rx="1.2" fill="url(#paper)" stroke="#a3935a" stroke-width="1"/>
+  <path d="M4.5 19V6.4h12" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(8 17.5) rotate(-45)">
+    <path d="M-.8 0 3-2.5h15a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3Z" fill="#141b20" opacity=".45" transform="translate(0 .7)"/>
+    <path d="M-.8 0 3-2.5h15a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3Z" fill="url(#pencil)" stroke="#485762" stroke-width=".8" stroke-linejoin="round"/>
+    <path d="M-.8 0 3-2.5V2.5Z" fill="#dbe2e7" stroke="#697983" stroke-width=".6"/>
+    <path d="M-.8 0 1-.9v1.8Z" fill="#394650"/>
+    <path d="M4-1.6h13" stroke="#fff" stroke-opacity=".8" stroke-width=".75" stroke-linecap="round"/>
+  </g>
+</svg>
