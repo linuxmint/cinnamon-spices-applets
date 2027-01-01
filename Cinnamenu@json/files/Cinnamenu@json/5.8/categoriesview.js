@@ -5,8 +5,18 @@ const XApp = imports.gi.XApp;
 const St = imports.gi.St;
 const {SignalManager} = imports.misc.signalManager;
 const {DragMotionResult, makeDraggable} = imports.ui.dnd;
+const Extension = imports.ui.extension;
 
-const {_, scrollToButton} = require('./utils');
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
+
+const {_, scrollToButton} = _require('./utils');
 
 let buttonTimeoutId = null;
 function clearButtonTimeout() {
@@ -263,7 +273,7 @@ class CategoryButton {
 
 /* Creates the categories box and array of CategoryButtons (this.buttons[]). Updates the categories and
  * populates the categoriesBox. */
-class CategoriesView {
+var CategoriesView = class CategoriesView {
     constructor(applet) {
         this.applet = applet;
         this.buttons = [];
@@ -451,4 +461,4 @@ class CategoriesView {
     }
 }
 
-module.exports = {CategoriesView};
+if (!Extension.getCurrentExtension) module.exports = {CategoriesView};

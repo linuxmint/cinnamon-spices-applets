@@ -1,10 +1,21 @@
-const {_} = require('./utils');
+const Extension = imports.ui.extension;
+
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
+
+const {_} = _require('./utils');
 //This list is taken from https://unicode.org/emoji/charts/emoji-list.html
 //Emoji List, v16.0
 
 //Additional keywords are from emojilib (https://github.com/muan/emojilib) License: MIT
 
-const EMOJI = [
+var EMOJI = [
 [ null, _('Smileys & Emotion') ],
 [
 '😀',
@@ -7684,7 +7695,7 @@ const EMOJI = [
 //this list is taken from https://unicode.org/emoji/charts/full-emoji-modifiers.html
 //Full Emoji Modifier Sequences, v15.1
 
-const MODED = [
+var MODED = [
 '👋🏻',
 '🤚🏻',
 '🖐🏻',
@@ -8011,7 +8022,7 @@ const MODED = [
 
 ];
 
-const EMOJI_CATEGORIES = [];
+var EMOJI_CATEGORIES = [];
 
 let i = 0;
 while (i < EMOJI.length) {
@@ -8036,9 +8047,9 @@ for (let i = 0; i < EMOJI_CATEGORIES.length; i++) {
 
 // MODED is the emojis with the skin tone modifier \u{1F3FB} included
 // create MODABLE[], the same emoji but with the skin tone modifiers removed.
-const MODABLE = [];
+var MODABLE = [];
 for (let i = 0; i < MODED.length; i++) {
     MODABLE[i] = MODED[i].replace(/\u{1F3FB}/ug, '');
 }
 
-module.exports = {EMOJI, MODED, MODABLE, EMOJI_CATEGORIES};
+if (!Extension.getCurrentExtension) module.exports = {EMOJI, MODED, MODABLE, EMOJI_CATEGORIES};

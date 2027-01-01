@@ -26,7 +26,18 @@ const GLib = imports.gi.GLib;
 const ByteArray = imports.byteArray;
 const Cinnamon = imports.gi.Cinnamon;
 const Util = imports.misc.util;
-const {getChromiumProfileDirs} = require('./utils');
+const Extension = imports.ui.extension;
+
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
+
+const {getChromiumProfileDirs} = _require('./utils');
 
 let Gda = null;
 try {
@@ -130,7 +141,7 @@ function readFirefoxProfiles(browser) {
     } else { //librewolf
         firefoxDir = GLib.build_filenamev([GLib.get_home_dir(), '.librewolf']);
     }
-    
+
     profilesFile = Gio.File.new_for_path(GLib.build_filenamev([firefoxDir, 'profiles.ini']));
 
     if (!profilesFile.query_exists(null)) {
@@ -264,7 +275,7 @@ const readChromiumBookmarksFile = function(path, appInfo, thisAppletPath) {
 
 let bookmarks = null;
 
-const getWebBookmarksAsync = function(thisAppletPath) {
+var getWebBookmarksAsync = function(thisAppletPath) {
     return new Promise(function(resolve, reject) {
         if (bookmarks) {
             resolve(bookmarks);
@@ -278,7 +289,7 @@ const getWebBookmarksAsync = function(thisAppletPath) {
 
             promises.push(readChromiumBookmarksFile(path, appInfo, thisAppletPath));
         });
-        
+
         Promise.all(promises).then((results) => {
             bookmarks = [];
             results.forEach( result => bookmarks = bookmarks.concat(result));
@@ -316,4 +327,4 @@ const getWebBookmarksAsync = function(thisAppletPath) {
     });
 };
 
-module.exports = {getWebBookmarksAsync};
+if (!Extension.getCurrentExtension) module.exports = {getWebBookmarksAsync};

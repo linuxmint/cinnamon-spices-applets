@@ -18,13 +18,23 @@ const {SignalManager} = imports.misc.signalManager;
 const {launch_all} = imports.ui.searchProviderManager;
 const {AppletSettings} = imports.ui.settings;
 const Mainloop = imports.mainloop;
+const Extension = imports.ui.extension;
 
-const {_, graphemeBaseChars, searchStr} = require('./utils');
-const {Display} = require('./display');
-const {getWebBookmarksAsync} = require('./browserBookmarks');
-const {searchBrowserHistory} = require('./browserHistory');
-const {EMOJI, EMOJI_CATEGORIES} = require('./emoji');
-const {searchSuggestions} = require('./suggestions');
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
+
+const {_, graphemeBaseChars, searchStr} = _require('./utils');
+const {Display} = _require('./display');
+const {getWebBookmarksAsync} = _require('./browserBookmarks');
+const {searchBrowserHistory} = _require('./browserHistory');
+const {EMOJI, EMOJI_CATEGORIES} = _require('./emoji');
+const {searchSuggestions} = _require('./suggestions');
 const EMOJI_CODE = 0, EMOJI_NAME = 1, EMOJI_KEYWORDS = 2;
 const ApplicationsViewMode = Object.freeze({LIST: 0, GRID: 1});
 const REMEMBER_RECENT_KEY = 'remember-recent-files';

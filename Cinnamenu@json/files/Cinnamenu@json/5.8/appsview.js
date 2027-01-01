@@ -9,6 +9,16 @@ const Util = imports.misc.util;
 const {SignalManager} = imports.misc.signalManager;
 const {EllipsizeMode} = imports.gi.Pango;
 const {DragMotionResult, makeDraggable} = imports.ui.dnd;
+const Extension = imports.ui.extension;
+
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
 
 const {
     _,
@@ -17,7 +27,7 @@ const {
     showTooltip,
     hideTooltipIfVisible,
     scrollToButton
-} = require('./utils');
+} = _require('./utils');
 const ApplicationsViewMode = Object.freeze({LIST: 0, GRID: 1});
 const DescriptionPlacement = Object.freeze({TOOLTIP: 0, UNDER: 1, NONE: 2});
 
@@ -476,7 +486,7 @@ class Subheading {
  * in this.buttonStore[] array for later reuse otherwise new AppButton's would need to be created
  * each time a category is clicked on. Only the .actor property of the AppButton is used to populate
  * the actual GridLayout*/
-class AppsView {
+var AppsView = class AppsView {
     constructor(applet) {
         this.applet = applet;
         this.buttonStore = [];
@@ -742,4 +752,4 @@ class AppsView {
     }
 }
 
-module.exports = {AppsView};
+if (!Extension.getCurrentExtension) module.exports = {AppsView};

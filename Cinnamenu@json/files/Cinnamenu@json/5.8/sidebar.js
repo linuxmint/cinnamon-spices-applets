@@ -9,6 +9,16 @@ const XApp = imports.gi.XApp;
 const Main = imports.ui.main;
 const {SignalManager} = imports.misc.signalManager;
 const {DragMotionResult, makeDraggable} = imports.ui.dnd;
+const Extension = imports.ui.extension;
+
+function _require(relPath) {
+    if (Extension.getCurrentExtension) {
+        var Me = Extension.getCurrentExtension();
+        return Me.imports[relPath];
+    } else {
+        return require(relPath);
+    }
+}
 
 const {
     _,
@@ -17,7 +27,7 @@ const {
     showTooltip,
     hideTooltipIfVisible,
     scrollToButton
-} = require('./utils');
+} = _require('./utils');
 const SidebarPlacement = Object.freeze({ TOP: 0, BOTTOM: 1, LEFT: 2, RIGHT: 3});
 const DescriptionPlacement = Object.freeze({TOOLTIP: 0, UNDER: 1, NONE: 2});
 
@@ -216,7 +226,7 @@ class Separator { // creates a faint line (St.BoxLayout) used to separate items 
 }
 
 //Creates the sidebar. Creates SidebarButtons and populates the sidebar.
-class Sidebar {
+var Sidebar = class Sidebar {
     constructor (applet) {
         this.applet = applet;
         this.items = [];
@@ -426,4 +436,4 @@ class Sidebar {
     }
 }
 
-module.exports = {Sidebar};
+if (!Extension.getCurrentExtension) module.exports = {Sidebar};
