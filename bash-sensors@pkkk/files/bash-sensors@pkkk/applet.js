@@ -58,6 +58,8 @@ MyApplet.prototype = {
 
             this.menu.addMenuItem(section);
             this.menuManager.addMenu(this.menu);
+
+            this.initialized = true;
         }
         catch (e) {
             global.logError(e);
@@ -160,6 +162,7 @@ MyApplet.prototype = {
             global.logError("[bash-sensors@pkkk]: update_started: command failed with error:\n" + cmd_error);
         }
         this.wait_for_startup_cmd = false;
+        this.update();
     },
 
     update: function () {
@@ -206,11 +209,31 @@ MyApplet.prototype = {
     autoupdate: function () {
         // Wait for startup command to finish
         if (!this.wait_for_startup_cmd) {
-        this.update();
+            this.update();
         }
 
-        if (this.refreshInterval) {
-            Mainloop.timeout_add_seconds(this.refreshInterval, Lang.bind(this, this.autoupdate));
+        if (this.refreshInterval && !this.interval) {
+            this.interval = Util.setInterval(() => {
+                this.autoupdate();
+            }, this.refreshInterval * 1000);
+        }
+    },
+
+    on_applet_removed_from_panel: function () {
+        Util.clearInterval(this.interval);
+        this.settings.finalize();
+    },
+
+    refresh_settings: function () {
+        for (let setting of Object.keys(this).filter(x => x.startsWith("_setting_"))) {
+            this[setting.substring(9)] = this[setting];
+        }
+
+        if (this.initialized) {
+            Util.clearInterval(this.interval);
+            this.interval = null;
+
+            this.autoupdate();
         }
     },
 
@@ -222,12 +245,10 @@ MyApplet.prototype = {
                          "dynamicTooltip", "tooltipScript",
                          "menuScript", "menuScriptDisplay",
                          "startupScript"]) {
-            this.settings.bindProperty(Settings.BindingDirection.IN,
-                str,
-                str,
-                null,
-                null);
+            this.settings.bind(str, `_setting_${str}`, null, null);
         }
+
+        this.refresh_settings();
     }
 };
 

@@ -24,6 +24,11 @@
 		"description": "Shell",
 		"tooltip": "Shell to be used ('-c' will be used to call commands)"
 	},
+	"apply": {
+	  "type": "button",
+	  "description": "Save & Apply Settings",
+	  "callback": "refresh_settings"
+	},
 	"head1": {
 		"type": "header",
 		"description": "Commands"
