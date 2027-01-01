@@ -43,7 +43,6 @@ app-launcher@mchilli/**                            @mchilli
 asl@santiago/**                                    @SamBurgos
 auto-dark-light@gihaume/**                         @guillaume-mueller
 backgroundroll@Sokawaii25/**                       @Sokawaii25
-bash-sensors@pkkk/**                               @programmer2514
 battery-view@ccarnivore/**                         @ccarnivore
 batterymonitor@pdcurtis/**                         @pdcurtis
 batterypower@joka42/**                             @joka42
@@ -244,6 +243,7 @@ zen-pomodoro@vtestah/**                            @vtestah
 # SettingsPlus@lusito.info
 # ThemeRefresh@JosephM
 # azan@fahri.nurul.id
+# bash-sensors@pkkk
 # bettersettings@bownz
 # binaryclock@entelechy
 # cinnamon-multi-line-taskbar-applet
