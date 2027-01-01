@@ -1,3 +1,8 @@
+### v2.5.0~20270101
+  * Fix the backup and restore of system values.
+  * Thanks to [galexis-zz](https://github.com/galexis-zz) for the changes.
+  * Fixes [#9623](https://github.com/linuxmint/cinnamon-spices-applets/issues/9623).
+
 ### v2.4.0~20261209
   * Change findProgramInPath script.
   * Refactor icons.

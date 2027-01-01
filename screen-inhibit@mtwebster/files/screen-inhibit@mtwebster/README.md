@@ -20,3 +20,12 @@ This applet works out of the box; so you can ignore the settings. But there are 
 
 Thanks to all the translators!
 
+### Contributors
+
+[Michael Webster](https://github.com/mtwebster): original author.
+
+[claudiux](https://github.com/claudiux): maintainer from v2.0.0.
+
+[galexis-zz](https://github.com/galexis-zz): fix the backup and restore of system values.
+
+

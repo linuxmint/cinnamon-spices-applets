@@ -20,20 +20,6 @@ function _require(relPath) {
 var {find_program_in_path} = _require("./lib/findProgramInPath");
 var Paths = {"cinnamon-screensaver-command": null};
 
-var populate_Paths = async function() {
-  for (let program of Object.keys(Paths)) {
-    await find_program_in_path(`${program}`)
-    .then((result) => {Paths[`${program}`] = result})
-    .catch(e => {global.log("find_program_in_path() error: " + e)});
-  }
-}
-
-populate_Paths()
-.then( () => {
-  //~ global.log("Paths:" + JSON.stringify(Paths, null, 2));
-} )
-.catch( e => {global.log("populate_Paths() error: " + e)} );
-
 var {
   timeout_add_seconds,
   setInterval,
@@ -198,17 +184,23 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
 
             this._inhibit = undefined;
             this.inhibited = false;
+            this._inhibitPending = false;
+            this._removed = false;
+            // Keep a recovery journal separate from the applet preferences.
+            this._recoveryPath = GLib.build_filenamev([
+                GLib.get_user_config_dir(), "cinnamon", "spices", UUID, UUID + "-restore.json"
+            ]);
 
             //~ SessionManager(Lang.bind(this, function(obj, err) {
                 //~ this._sessionProxy = obj;
             //~ }));
             SessionManager((obj, err) => {
+                if (err) {
+                    global.logError(err);
+                    return;
+                }
                 this._sessionProxy = obj;
             });
-
-            this._onInhibit = function(cookie) {
-                this._inhibit = cookie;
-            };
         } catch (e) {
             global.logError(e);
         }
@@ -315,44 +307,146 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
         Util.spawn(['cinnamon-settings', 'power']);
     }
 
-    on_applet_clicked(event) {
-        if (this._inhibit) {
-            this.sleep_display_ac = this.old_sleep_display_ac;
-            this.sleep_inactive_ac_timeout = this.old_sleep_inactive_ac_timeout;
-            this.idle_delay = this.old_idle_delay;
-            this._sessionProxy.UninhibitRemote(this._inhibit);
-            if (SCREENSAVER_COMMAND() != null)
-                Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -a; "+SCREENSAVER_COMMAND()+" -d");
-            this._inhibit = undefined;
-            this.set_applet_tooltip(ALLOW_TT);
-            this.inhibited = false;
-        } else {
-            if (this.sleep_display_ac != 0)
-                this.old_sleep_display_ac = this.sleep_display_ac;
-            if (this.sleep_inactive_ac_timeout != 0)
-                this.old_sleep_inactive_ac_timeout = this.sleep_inactive_ac_timeout;
-            if (this.idle_delay != 0)
-                this.old_idle_delay = this.idle_delay;
-            this.sleep_display_ac = 0;
-            this.sleep_inactive_ac_timeout = 0;
-            this.idle_delay = 0;
-            try {
-                this._sessionProxy.InhibitRemote(
-                    "inhibitor-screen-inhibit@mtwebster",
-                    0,
-                    "inhibit mode",
-                    9,
-                    Lang.bind(this, this._onInhibit)
-                );
-                if (SCREENSAVER_COMMAND() != null)
-                    Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -e");
-                this.set_applet_tooltip(INHIBIT_TT);
-                this.inhibited = true;
-            } catch(e) {
-                global.log("Unable to inhibit screensaver: "+e);
+    _saveRecovery() {
+        // Preserve zero as well: it may be the user's actual preference.
+        const snapshot = {
+            sleep_display_ac: this.sleep_display_ac,
+            sleep_inactive_ac_timeout: this.sleep_inactive_ac_timeout,
+            idle_delay: this.idle_delay
+        };
+        if (GLib.file_test(this._recoveryPath, GLib.FileTest.EXISTS))
+            throw new Error("An inhibition recovery journal already exists");
+        if (!GLib.file_set_contents(this._recoveryPath, JSON.stringify(snapshot)))
+            throw new Error("Unable to save inhibition recovery journal");
+    }
+
+    _restoreRecovery() {
+        if (!GLib.file_test(this._recoveryPath, GLib.FileTest.EXISTS))
+            return true;
+        try {
+            const [ok, bytes] = GLib.file_get_contents(this._recoveryPath);
+            if (!ok)
+                throw new Error("Unable to read inhibition recovery journal");
+            const snapshot = JSON.parse(imports.byteArray.toString(bytes));
+            const keys = ["sleep_display_ac", "sleep_inactive_ac_timeout", "idle_delay"];
+            // Validate the entire journal before changing any setting.
+            for (const key of keys) {
+                if (!Number.isInteger(snapshot[key]) || snapshot[key] < 0 ||
+                    snapshot[key] > 2147483647)
+                    throw new Error("Invalid inhibition recovery journal");
             }
+            for (const key of keys) {
+                // Do not overwrite a nonzero value changed by the user meanwhile.
+                if (this[key] === 0) {
+                    this[key] = snapshot[key];
+                    if (this[key] !== snapshot[key])
+                        throw new Error("Unable to restore " + key);
+                }
+            }
+            // Flush persistent GSettings writes before deleting the journal.
+            Gio.Settings.sync();
+            if (!Gio.file_new_for_path(this._recoveryPath).delete(null))
+                throw new Error("Unable to delete inhibition recovery journal");
+            return true;
+        } catch (e) {
+            global.logError(e);
+            return false;
         }
+    }
+
+    _releaseCookie(cookie) {
+        try {
+            this._sessionProxy.UninhibitRemote(cookie, (result, error) => {
+                if (error)
+                    global.logError(error);
+            });
+        } catch (e) {
+            global.logError(e);
+        }
+    }
+
+    _startInhibit() {
+        if (this._removed || this.inhibited || this._inhibitPending ||
+            !this._sessionProxy)
+            return;
+        if (!this._restoreRecovery())
+            return;
+
+        this._inhibitPending = true;
+        try {
+            this._sessionProxy.InhibitRemote(
+                "inhibitor-screen-inhibit@mtwebster",
+                0,
+                "inhibit mode",
+                9,
+                (result, error) => {
+                    this._inhibitPending = false;
+                    if (error || !result || !Number.isInteger(result[0])) {
+                        global.logError(error || new Error("Invalid inhibition cookie"));
+                        return;
+                    }
+                    const cookie = result[0];
+                    // Removal may have occurred while the D-Bus request was pending.
+                    if (this._removed) {
+                        this._releaseCookie(cookie);
+                        return;
+                    }
+                    let saved = false;
+                    try {
+                        this._saveRecovery();
+                        saved = true;
+
+                        this.sleep_display_ac = 0;
+                        this.sleep_inactive_ac_timeout = 0;
+                        this.idle_delay = 0;
+                        if (this.sleep_display_ac !== 0 ||
+                            this.sleep_inactive_ac_timeout !== 0 ||
+                            this.idle_delay !== 0)
+                            throw new Error("Unable to disable all idle settings");
+                        Gio.Settings.sync();
+                    } catch (e) {
+                        global.logError(e);
+                        if (saved)
+                            this._restoreRecovery();
+                        this._releaseCookie(cookie);
+                        return;
+                    }
+                    this._inhibit = cookie;
+                    this.inhibited = true;
+                    this.set_applet_tooltip(INHIBIT_TT);
+                    this.update_icon();
+                    if (SCREENSAVER_COMMAND() != null)
+                        Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -e");
+                }
+            );
+        } catch (e) {
+            this._inhibitPending = false;
+            global.logError(e);
+        }
+    }
+
+    _stopInhibit() {
+        // If a setting cannot be restored, keep the journal for a retry.
+        if (!this._restoreRecovery())
+            return false;
+        if (this._inhibit !== undefined)
+            this._releaseCookie(this._inhibit);
+        this._inhibit = undefined;
+        this.inhibited = false;
+        this.set_applet_tooltip(ALLOW_TT);
         this.update_icon();
+        if (SCREENSAVER_COMMAND() != null)
+            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -a; "+SCREENSAVER_COMMAND()+" -d");
+        return true;
+    }
+
+    on_applet_clicked(event) {
+        if (this._removed || this._inhibitPending)
+            return;
+        if (this.inhibited)
+            this._stopInhibit();
+        else
+            this._startInhibit();
     }
 
     update_icon() {
@@ -378,35 +472,14 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
     }
 
     inhibit_screensaver() {
-        if (this._inhibit != undefined) return;
-
-        this._sessionProxy.InhibitRemote(
-          "inhibitor-screen-inhibit@mtwebster",
-          0,
-          "inhibit mode",
-          9,
-          Lang.bind(this, this._onInhibit)
-        );
-
-        if (SCREENSAVER_COMMAND() != null)
-            Util.spawnCommandLineAsync(SCREENSAVER_COMMAND()+" -e");
-
-        this.inhibited = true;
-        this.sleep_display_ac = 0;
-        this.sleep_inactive_ac_timeout = 0;
-
-        this.update_icon();
+        this._startInhibit();
     }
 
     on_applet_added_to_panel() {
-        if (this.sleep_display_ac != 0 && this.sleep_display_ac != this.old_sleep_display_ac)
-            this.old_sleep_display_ac = this.sleep_display_ac;
-
-        if (this.sleep_inactive_ac_timeout != 0 && this.sleep_inactive_ac_timeout != this.old_sleep_inactive_ac_timeout)
-            this.old_sleep_inactive_ac_timeout = this.sleep_inactive_ac_timeout;
-
-        if (this.idle_delay != 0 && this.idle_delay != this.old_idle_delay)
-            this.old_idle_delay = this.idle_delay;
+        // A previous session may have ended while inhibition was active.
+        // Recover first, even when automatic inhibition is enabled.
+        if (!this._restoreRecovery())
+            return;
 
         if (this.inhibit_at_startup && !this.inhibited) {
             let id = setInterval ( () => {
@@ -420,9 +493,12 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
     }
 
     on_applet_removed_from_panel() {
-        this.sleep_display_ac = this.old_sleep_display_ac;
-        this.sleep_inactive_ac_timeout = this.old_sleep_inactive_ac_timeout;
-        this.idle_delay = this.old_idle_delay;
+        this._removed = true;
+        if (this.inhibited && !this._stopInhibit()) {
+            // The recovery journal remains available on the next startup.
+            if (this._inhibit !== undefined)
+                this._releaseCookie(this._inhibit);
+        }
         if (source_exists(this.loopId)) {
             //~ Mainloop.source_remove(this.loopId);
             source_remove(this.loopId);
@@ -484,6 +560,19 @@ class ScreenSaverInhibitor extends Applet.IconApplet {
     }
 };
 
+var populate_Paths = async function() {
+  for (let program of Object.keys(Paths)) {
+    await find_program_in_path(`${program}`)
+    .then((result) => {Paths[`${program}`] = result})
+    .catch(e => {global.log("find_program_in_path() error: " + e)});
+  }
+};
+
 function main(metadata, orientation, panel_height, instance_id) {
+    populate_Paths()
+    .then( () => {
+      //~ global.log("Paths:" + JSON.stringify(Paths, null, 2));
+    } )
+    .catch( e => {global.log("populate_Paths() error: " + e)} );
     return new ScreenSaverInhibitor(metadata, orientation, panel_height, instance_id);
 }
