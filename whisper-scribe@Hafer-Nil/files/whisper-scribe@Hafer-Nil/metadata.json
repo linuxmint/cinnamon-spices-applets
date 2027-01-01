@@ -1,0 +1,7 @@
+{
+    "uuid": "whisper-scribe@Hafer-Nil",
+    "name": "Whisper Scribe",
+    "description": "Dictate into any window with Whisper, locally and offline with whisper.cpp.",
+    "version": "1.0.0",
+    "max-instances": 1
+}

@@ -1,0 +1,297 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "page-dictation",
+            "page-input",
+            "page-keys"
+        ],
+        "page-dictation": {
+            "type": "page",
+            "title": "Dictation",
+            "sections": [
+                "sec-engine",
+                "sec-setup",
+                "sec-vocabulary"
+            ]
+        },
+        "page-input": {
+            "type": "page",
+            "title": "Microphone and text",
+            "sections": [
+                "sec-mic",
+                "sec-panel",
+                "sec-insert"
+            ]
+        },
+        "page-keys": {
+            "type": "page",
+            "title": "Keyboard shortcuts",
+            "sections": [
+                "sec-keys"
+            ]
+        },
+        "sec-engine": {
+            "type": "section",
+            "title": "Model settings",
+            "keys": [
+                "model",
+                "language",
+                "keep-model",
+                "threads",
+                "accuracy",
+                "use-gpu"
+            ]
+        },
+        "sec-setup": {
+            "type": "section",
+            "title": "Status",
+            "keys": [
+                "setup-status"
+            ]
+        },
+        "sec-vocabulary": {
+            "type": "section",
+            "title": "Names and terms",
+            "keys": [
+                "terms"
+            ]
+        },
+        "sec-mic": {
+            "type": "section",
+            "title": "Microphone",
+            "keys": [
+                "sound-settings",
+                "max-seconds"
+            ]
+        },
+        "sec-insert": {
+            "type": "section",
+            "title": "Inserting the text",
+            "keys": [
+                "insert-mode",
+                "space-before",
+                "restore-clipboard",
+                "notify-text"
+            ]
+        },
+        "sec-panel": {
+            "type": "section",
+            "title": "Panel and sound",
+            "keys": [
+                "show-timer",
+                "play-sounds",
+                "sound-volume",
+                "sound-volume-settings"
+            ]
+        },
+        "sec-keys": {
+            "type": "section",
+            "title": "Keyboard shortcuts",
+            "keys": [
+                "kb-dictate",
+                "kb-dictate-enter",
+                "kb-cancel"
+            ]
+        }
+    },
+    "model": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "AlignedComboBox",
+        "default": "base-q5_1",
+        "description": "Model",
+        "options": {
+            "Tiny · 32 MB": "tiny-q5_1",
+            "Base · 60 MB": "base-q5_1",
+            "Small · 190 MB": "small-q5_1",
+            "Medium · 539 MB": "medium-q5_0",
+            "Large Turbo · 574 MB": "large-v3-turbo-q5_0"
+        },
+        "tooltip": "Smaller models answer faster, larger ones recognize speech more reliably but need more processor time and memory."
+    },
+    "accuracy": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "AlignedComboBox",
+        "default": 3,
+        "description": "Accuracy",
+        "options": {
+            "Fast": -1,
+            "Balanced": 3,
+            "Precise": 5
+        },
+        "tooltip": "Higher accuracy makes the model weigh several candidate texts before it decides, which can improve punctuation and word choice but makes transcribing slower."
+    },
+    "use-gpu": {
+        "type": "switch",
+        "default": false,
+        "description": "Use the GPU",
+        "tooltip": "Transcribes on the graphics card instead of the processor, which is much faster. Shown only because the installed whisper.cpp can use one.",
+        "dependency": "gpu-available"
+    },
+    "server-available": {
+        "type": "generic",
+        "default": false
+    },
+    "gpu-available": {
+        "type": "generic",
+        "default": false
+    },
+    "setup-status": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "SetupStatus"
+    },
+    "threads": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "AlignedComboBox",
+        "default": 0,
+        "description": "Processor threads",
+        "options": {
+            "Automatic": 0,
+            "1": 1,
+            "2": 2,
+            "4": 4,
+            "6": 6,
+            "8": 8,
+            "12": 12,
+            "16": 16
+        },
+        "tooltip": "Automatic uses about 80 % of the processor cores. Choose fewer threads if dictating slows down other programs too much."
+    },
+    "keep-model": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "AlignedComboBox",
+        "default": 15,
+        "description": "Keep the model loaded",
+        "dependency": "server-available",
+        "options": {
+            "Never": 0,
+            "For 5 minutes": 5,
+            "For 15 minutes": 15,
+            "For 30 minutes": 30,
+            "For 1 hour": 60,
+            "For 4 hours": 240,
+            "Always": -1
+        },
+        "tooltip": "Keeps the model in memory so that dictating starts at once. Choose a short time or Never if memory is tight, or Always if you dictate often."
+    },
+    "language": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "LanguageComboBox",
+        "default": "auto",
+        "description": "Dictation language",
+        "tooltip": "Automatic detects the spoken language. Choosing it makes recognition faster and more reliable."
+    },
+    "language-options": {
+        "type": "generic",
+        "default": []
+    },
+    "terms": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "SideLabelTextView",
+        "default": "",
+        "height": 90,
+        "description": "Comma-separated list of words to spell correctly",
+        "tooltip": "Whisper often misspells names and technical terms. Enter them here as they should be written, for example: Linux Mint, Cinnamon, Kubernetes. Whisper then spells them this way more often, but it cannot be forced."
+    },
+    "recent-languages": {
+        "type": "generic",
+        "default": []
+    },
+    "sound-settings": {
+        "type": "button",
+        "description": "Microphone settings…",
+        "callback": "onSoundSettingsClicked",
+        "tooltip": "Dictation uses the system's microphone. This opens the Input page of the Cinnamon sound settings, where you choose the microphone and set its volume. Speak as you would when dictating: the input level should move well into its right half."
+    },
+    "max-seconds": {
+        "type": "spinbutton",
+        "default": 120,
+        "min": 5,
+        "max": 900,
+        "step": 5,
+        "units": "seconds",
+        "description": "Maximum recording length"
+    },
+    "insert-mode": {
+        "type": "combobox",
+        "default": "paste",
+        "description": "Insert the text by",
+        "options": {
+            "Pasting (recommended)": "paste",
+            "Typing it (xdotool or wtype)": "type",
+            "Only copying it to the clipboard": "clipboard"
+        },
+        "tooltip": "The text goes to the window that has the focus when the transcription is ready. Pasting works in most terminals as well."
+    },
+    "space-before": {
+        "type": "switch",
+        "default": false,
+        "description": "Add a space before the text"
+    },
+    "restore-clipboard": {
+        "type": "switch",
+        "default": true,
+        "description": "Restore the clipboard after pasting"
+    },
+    "notify-text": {
+        "type": "switch",
+        "default": false,
+        "description": "Show the dictated text in a notification"
+    },
+    "show-timer": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the recording time in the panel"
+    },
+    "play-sounds": {
+        "type": "switch",
+        "default": true,
+        "description": "Play a short sound when recording starts and stops",
+        "tooltip": "Start speaking after the first sound: it plays just before the microphone opens, so it is not recorded."
+    },
+    "sound-volume": {
+        "type": "custom",
+        "file": "settings_widgets.py",
+        "widget": "SoundVolumeScale",
+        "default": 100,
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "show-value": true,
+        "description": "Volume of these sounds",
+        "tooltip": "Sets how loud the start and stop sounds are, relative to the system volume of system sounds.",
+        "dependency": "play-sounds"
+    },
+    "sound-volume-settings": {
+        "type": "button",
+        "description": "System sound volume…",
+        "callback": "onSoundVolumeClicked",
+        "tooltip": "Opens the Sounds page of the Cinnamon sound settings. Its Sounds Volume sets the volume of all system sounds, which the start and stop sounds are part of.",
+        "dependency": "play-sounds"
+    },
+    "kb-dictate": {
+        "type": "keybinding",
+        "default": "<Super>h",
+        "description": "Start or stop dictation",
+        "tooltip": "The second field takes an optional alternative shortcut."
+    },
+    "kb-dictate-enter": {
+        "type": "keybinding",
+        "default": "",
+        "description": "Stop dictation, insert and press Enter",
+        "tooltip": "The second field takes an optional alternative shortcut."
+    },
+    "kb-cancel": {
+        "type": "keybinding",
+        "default": "",
+        "description": "Cancel dictation",
+        "tooltip": "The second field takes an optional alternative shortcut."
+    }
+}

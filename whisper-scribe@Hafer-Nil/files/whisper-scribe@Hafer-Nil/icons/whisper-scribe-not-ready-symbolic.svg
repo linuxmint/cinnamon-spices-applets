@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- The microphone, drawn in the panel's text colour. -->
+  <rect x="3.5" y="1" width="5" height="8" rx="2.5"/>
+  <path d="M1.5 6h1v1.5a3.5 3.5 0 0 0 7 0V6h1v1.5a4.5 4.5 0 0 1-9 0z"/>
+  <rect x="5.5" y="12" width="1" height="1.5"/>
+  <rect x="3.5" y="13.5" width="5" height="1.5"/>
+  <!-- A small cross in the theme's error colour: the setup is not complete. -->
+  <path class="error" fill="#e01b24" d="M10.4 9.2 12.5 11.3 14.6 9.2 15.8 10.4 13.7 12.5 15.8 14.6 14.6 15.8 12.5 13.7 10.4 15.8 9.2 14.6 11.3 12.5 9.2 10.4z"/>
+</svg>
