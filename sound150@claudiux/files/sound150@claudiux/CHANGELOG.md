@@ -1,3 +1,12 @@
+### v17.3.0~20261230
+  * Stop respawning album art scripts. Many thanks to [Ahsan Shiekh](https://github.com/ahsansheikh94) and [nicolas sigounis](https://github.com/Skoulikas944)!
+  * Bug fixes.
+  * Fixes [#9590](https://github.com/linuxmint/cinnamon-spices-applets/issues/9590).
+  * Closes [#9591](https://github.com/linuxmint/cinnamon-spices-applets/pull/9591).
+
+### v17.2.1~20261229
+  *  Fixes a minor bug about style.
+
 ### v17.2.0~20261226
   * Better know which packages are needed.
   * Always show an icon in the OSD when muted/unmuted using key.
