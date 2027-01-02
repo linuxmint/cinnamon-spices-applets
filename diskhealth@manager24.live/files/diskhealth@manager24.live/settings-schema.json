@@ -1,0 +1,110 @@
+{
+    "head-panel": { "type": "header", "description": "Panel" },
+    "panel-label": {
+        "type": "combobox",
+        "default": "none",
+        "description": "Text next to the icon",
+        "options": { "None": "none", "Highest temperature": "temperature" }
+    },
+    "panel-test": { "type": "switch", "default": true, "description": "Show the progress of self-tests in the panel" },
+    "head-tests": { "type": "header", "description": "Automatic self-tests" },
+    "auto-short": {
+        "type": "switch", "default": false,
+        "description": "Run short self-tests regularly",
+        "tooltip": "Takes a few minutes per drive. You can keep working."
+    },
+    "auto-short-days": {
+        "type": "spinbutton", "default": 7, "min": 1, "max": 90, "step": 1, "units": "days",
+        "description": "Short self-test every", "dependency": "auto-short"
+    },
+    "auto-long": {
+        "type": "switch", "default": false,
+        "description": "Run long self-tests regularly",
+        "tooltip": "Reads the whole drive, which takes hours. It has to run through in one go."
+    },
+    "auto-long-days": {
+        "type": "spinbutton", "default": 60, "min": 30, "max": 365, "step": 5, "units": "days",
+        "description": "Long self-test of hard disks every", "dependency": "auto-long"
+    },
+    "auto-long-days-ssd": {
+        "type": "spinbutton", "default": 90, "min": 30, "max": 365, "step": 5, "units": "days",
+        "description": "Long self-test of SSDs every", "dependency": "auto-long"
+    },
+    "permission-button": {
+        "type": "button",
+        "description": "Allow or forbid self-tests without the password…",
+        "callback": "onPermissionButton",
+        "tooltip": "This also concerns USB drives that can only be read with smartctl. The password is only entered in the dialog of your system."
+    },
+    "keep-awake": {
+        "type": "switch", "default": true,
+        "description": "Keep the computer awake while a self-test is running",
+        "tooltip": "Otherwise the test stops when the computer suspends by itself. The screen can still turn off."
+    },
+    "head-drives": { "type": "header", "description": "Drives" },
+    "interval": {
+        "type": "spinbutton", "default": 30, "min": 5, "max": 720, "step": 5, "units": "minutes",
+        "description": "Check every",
+        "tooltip": "Sleeping hard disks are not woken up for a check."
+    },
+    "show-without-smart": {
+        "type": "switch", "default": true,
+        "description": "Also list drives without SMART data"
+    },
+    "show-serial": { "type": "switch", "default": true, "description": "Show serial numbers" },
+    "head-reports": { "type": "header", "description": "smartctl reports" },
+    "report-location": {
+        "type": "combobox",
+        "default": "temporary",
+        "description": "Save reports in",
+        "options": { "Temporary folder": "temporary", "My own folder": "folder" },
+        "tooltip": "The temporary folder is emptied when the computer restarts."
+    },
+    "report-folder": {
+        "type": "filechooser",
+        "select-dir": true,
+        "default": "",
+        "description": "Folder for reports",
+        "dependency": "report-location=folder"
+    },
+    "head-warnings": { "type": "header", "description": "Warnings" },
+    "notify-problems": { "type": "switch", "default": true, "description": "Notify me about drive problems" },
+    "notify-tests": { "type": "switch", "default": true, "description": "Notify me when a self-test has finished" },
+    "temperature-unit": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Temperature unit",
+        "options": { "Automatic (by region)": "auto", "Celsius (°C)": "celsius", "Fahrenheit (°F)": "fahrenheit" }
+    },
+    "uses-fahrenheit": { "type": "generic", "default": false },
+    "life-limit": {
+        "type": "spinbutton", "default": 10, "min": 1, "max": 50, "step": 1, "units": "%",
+        "description": "Warn when an SSD has this much life left"
+    },
+    "temp-hdd": {
+        "type": "spinbutton", "default": 55, "min": 35, "max": 80, "step": 1, "units": "°C",
+        "description": "Hard disk temperature limit", "dependency": "!uses-fahrenheit"
+    },
+    "temp-hdd-f": {
+        "type": "spinbutton", "default": 131, "min": 95, "max": 176, "step": 1, "units": "°F",
+        "description": "Hard disk temperature limit", "dependency": "uses-fahrenheit"
+    },
+    "temp-ssd": {
+        "type": "spinbutton", "default": 70, "min": 40, "max": 90, "step": 1, "units": "°C",
+        "description": "SATA SSD temperature limit", "dependency": "!uses-fahrenheit"
+    },
+    "temp-ssd-f": {
+        "type": "spinbutton", "default": 158, "min": 104, "max": 194, "step": 1, "units": "°F",
+        "description": "SATA SSD temperature limit", "dependency": "uses-fahrenheit"
+    },
+    "temp-nvme": {
+        "type": "spinbutton", "default": 80, "min": 50, "max": 100, "step": 1, "units": "°C",
+        "description": "NVMe SSD temperature limit", "dependency": "!uses-fahrenheit",
+        "tooltip": "If the drive reports its own warning temperature, that one is used instead."
+    },
+    "temp-nvme-f": {
+        "type": "spinbutton", "default": 176, "min": 122, "max": 212, "step": 1, "units": "°F",
+        "description": "NVMe SSD temperature limit", "dependency": "uses-fahrenheit",
+        "tooltip": "If the drive reports its own warning temperature, that one is used instead."
+    }
+}

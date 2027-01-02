@@ -1,0 +1,39 @@
+.diskhealth-good { color: #4db36a; }
+.diskhealth-caution { color: #e8a52e; }
+.diskhealth-bad { color: #f2746b; }
+.diskhealth-active { color: #62a8ea; }
+/* The applet adds this class to the menu or the panel icon if the theme has a light background there */
+.diskhealth-light .diskhealth-good { color: #23713a; }
+.diskhealth-light .diskhealth-caution { color: #8f5200; }
+.diskhealth-light .diskhealth-bad { color: #b8261c; }
+.diskhealth-light .diskhealth-active { color: #1a62a8; }
+.diskhealth-dim { font-size: 0.9em; }
+.diskhealth-title { font-size: 1.2em; font-weight: bold; }
+.diskhealth-name { font-weight: bold; }
+.diskhealth-names { width: 39em; }
+.diskhealth-status { width: 8em; }
+.diskhealth-life { width: 6em; }
+.diskhealth-temperature { width: 7em; }
+.diskhealth-problem { width: 38em; }
+.diskhealth-head { font-weight: bold; }
+.diskhealth-label { width: 11em; padding-bottom: 3px; }
+.diskhealth-value { width: 17em; padding-bottom: 3px; }
+.diskhealth-overview { spacing: 18px; }
+.diskhealth-table { font-size: 0.9em; }
+.diskhealth-buttons { spacing: 8px; }
+.diskhealth-button {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background-color: rgba(128, 128, 128, 0.25);
+}
+.diskhealth-button:hover, .diskhealth-button:focus { background-color: rgba(128, 128, 128, 0.5); }
+.diskhealth-button:active { background-color: rgba(128, 128, 128, 0.7); }
+.diskhealth-button-box { spacing: 6px; }
+.diskhealth-progress {
+    height: 5px;
+    margin-top: 3px;
+    border-radius: 3px;
+    background-color: rgba(128, 128, 128, 0.35);
+}
+.diskhealth-progress-bar { height: 5px; border-radius: 3px; background-color: #3d8fd9; }
+.diskhealth-light .diskhealth-progress-bar { background-color: #1a62a8; }
