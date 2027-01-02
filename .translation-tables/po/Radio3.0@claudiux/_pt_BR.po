@@ -1,0 +1,28 @@
+# RADIO3.0
+# This file is put in the public domain.
+# claudiux, 2022
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Radio3.0@claudiux 3.14.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 00:24+0100\n"
+"PO-Revision-Date: 2026-12-22 15:25-0300\n"
+"Last-Translator: Flatux <>\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. settings-schema.json->switch-restore-previous-state->description
+#. applet.js:5250
+msgid "Restore previous state (ON/OFF) at start-up"
+msgstr ""
+
+#. settings-schema.json->switch-restore-previous-state->tooltip
+msgid ""
+"When you log in, or when you restart this applet, you'll have the same state "
+"as before (radio station ON or OFF)."
+msgstr ""

@@ -1,0 +1,201 @@
+# BASH SENSORS
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# pkkk, 2016
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bash-sensors@pkkk 1.3\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2026-12-31 22:44-0500\n"
+"PO-Revision-Date: 2027-01-01 12:46+0100\n"
+"Last-Translator: FabRCT\n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. applet.js:82
+msgid "Error: Still waiting for command to finish!"
+msgstr "Erreur: En attente de la fin de la commande !"
+
+#. metadata.json->name
+msgid "Bash Sensors"
+msgstr "Capteurs Bash"
+
+#. metadata.json->description
+msgid ""
+"Write your Bash commands to specify applet output (temperature sensors and "
+"not only!)"
+msgstr ""
+"Écrivez vos commandes Bash pour produire l'affichage désiré (  capteurs de "
+"températures mais pas que !  )"
+
+#. settings-schema.json->head->description
+msgid "Settings - Bash Sensors (write commands in Bash!)"
+msgstr "Paramètres - Bash Sensors ( écrivez vos commandes en Bash ! )"
+
+#. settings-schema.json->title->description
+msgid "Title"
+msgstr "Titre"
+
+#. settings-schema.json->title->tooltip
+msgid "Title used when displaying notifications"
+msgstr "TItre utilisé lors de l'affichage des notifications"
+
+#. settings-schema.json->refreshInterval->units
+msgid "seconds"
+msgstr "secondes"
+
+#. settings-schema.json->refreshInterval->description
+msgid "Refresh interval [0 for no refresh]"
+msgstr "Fréquence de rafraîchissement ( 0 pour ne pas rafraîchir )"
+
+#. settings-schema.json->shell->description
+msgid "Shell"
+msgstr "Shell"
+
+#. settings-schema.json->shell->tooltip
+msgid "Shell to be used ('-c' will be used to call commands)"
+msgstr "Shell à utiliser ( '-c' va être utilisé pour appeler les commandes )"
+
+#. settings-schema.json->apply->description
+msgid "Save & Apply Settings"
+msgstr "Enregistrer et appliquer les paramètres"
+
+#. settings-schema.json->head1->description
+msgid "Commands"
+msgstr "Commandes"
+
+#. settings-schema.json->script1->description
+msgid "Command 1"
+msgstr "Commande n°1"
+
+#. settings-schema.json->script1->tooltip
+msgid "first line of output (use \\f for more lines)"
+msgstr ""
+"première ligne d'affichage de sortie ( utilisez \\f pour plus de lignes )"
+
+#. settings-schema.json->enableScript2->description
+msgid "Two-line mode (command 2 enabled)"
+msgstr "Mode double commandes ( commande 2 activée )"
+
+#. settings-schema.json->script2->description
+msgid "Command 2"
+msgstr "Commande n°2"
+
+#. settings-schema.json->script2->tooltip
+msgid "second line of output (optional)"
+msgstr "deuxième ligne d'affichage de sortie ( optionnelle )"
+
+#. settings-schema.json->monospace->description
+msgid "Use monospace font"
+msgstr "Utiliser une police à chasse fixe"
+
+#. settings-schema.json->head2->description
+msgid "Icon"
+msgstr "Icône"
+
+#. settings-schema.json->dynamicIcon->description
+msgid "Dynamic icon (use output of icon command as icon)"
+msgstr "Icône dynamique ( utilisez la sortie de la commande comme icône )"
+
+#. settings-schema.json->iconScript->description
+msgid "Static icon or command returning the full path to an icon"
+msgstr "Icône statique ou commande retournant le chemin complet vers une icône"
+
+#. settings-schema.json->iconScript->tooltip
+msgid "command should return an icon (leave empty for no icon)"
+msgstr "commande qui doit retourner une icône ( vide pour pas d'icône )"
+
+#. settings-schema.json->head3->description
+msgid "Tooltip"
+msgstr "Info-bulle"
+
+#. settings-schema.json->dynamicTooltip->description
+msgid "Dynamic tooltip (use output of tooltip command as tooltip)"
+msgstr ""
+"Info-bulle dynamique ( utilisez la sortie de la commande info-bulle comme "
+"info-bulle )"
+
+#. settings-schema.json->tooltipScript->description
+msgid "Tooltip command or static tooltip text"
+msgstr "Commande info-bulle ou texte statique comme info-bulle"
+
+#. settings-schema.json->tooltipScript->tooltip
+msgid "tooltip (static or dynamic)"
+msgstr "commande Info-bulle ( statique ou dynamique )"
+
+#. settings-schema.json->head4->description
+msgid "Colors"
+msgstr "Couleurs"
+
+#. settings-schema.json->customColors->description
+msgid "Custom colors"
+msgstr "Couleurs personnalisées"
+
+#. settings-schema.json->dynamicTextColor->description
+msgid "Dynamic text color (use output of command as text color)"
+msgstr ""
+"Couleur de texte dynamique ( utiliser le résultat de la commande "
+"comme couleur de texte )"
+
+#. settings-schema.json->textColorScript->description
+msgid "Text color command or static color string"
+msgstr ""
+"Commande de couleur de texte ou chaîne de caractères définissant "
+"une couleur fixe"
+
+#. settings-schema.json->textColorScript->tooltip
+#. settings-schema.json->iconColorScript->tooltip
+#. settings-schema.json->backgroundColorScript->tooltip
+msgid "static (e.g. #ffffff) or dynamic (e.g. echo white)"
+msgstr "statique ( ex. #ffffff ) ou dynamique ( ex. echo white )"
+
+#. settings-schema.json->dynamicIconColor->description
+msgid "Dynamic icon color (use output of command as icon color)"
+msgstr ""
+"Couleur d'icône dynamique ( utilisez la sortie de "
+"la commande comme couleur d'icône )"
+
+#. settings-schema.json->iconColorScript->description
+msgid "Icon color command or static color string"
+msgstr "Commande de couleur d’icône ou texte définissant une couleur fixe"
+
+#. settings-schema.json->dynamicBackgroundColor->description
+msgid "Dynamic background color (use output of command as background color)"
+msgstr ""
+"Couleur d'arrière-plan dynamique ( utiliser la sortie d'une commande "
+"comme couleur d'arrière-plan )"
+
+#. settings-schema.json->backgroundColorScript->description
+msgid "Background color command or static color string"
+msgstr ""
+"Commande de couleur d'arrière-plan ou "
+"texte définissant une couleur fixe"
+
+#. settings-schema.json->head5->description
+msgid "Command on applet click"
+msgstr "Commande lors d'un clique sur l'applet"
+
+#. settings-schema.json->menuScript->description
+msgid "Menu command (on applet left-click)"
+msgstr "Commande de Menu ( lors d'un clique gauche sur l'applet )"
+
+#. settings-schema.json->menuScript->tooltip
+msgid "allows to display lots of information in popup menu"
+msgstr "permet d'afficher plus d'information dans le menu Popup"
+
+#. settings-schema.json->menuScriptDisplay->description
+msgid "Display output of menu command"
+msgstr "Affiche la sortie de la Commande de Menu"
+
+#. settings-schema.json->head6->description
+msgid "Command on start-up"
+msgstr "Commande au démarrage"
+
+#. settings-schema.json->startupScript->description
+msgid "Command run at start-up"
+msgstr "Commande à lancer au démarrage"

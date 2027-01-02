@@ -1,0 +1,66 @@
+# BASH SENSORS
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# pkkk, 2016
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-31 22:44-0500\n"
+"PO-Revision-Date: 2022-06-03 15:25+0200\n"
+"Last-Translator: Dragone2 <dragone2@risposteinformatiche.it>\n"
+"Language-Team: \n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.3\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. settings-schema.json->apply->description
+msgid "Save & Apply Settings"
+msgstr ""
+
+#. settings-schema.json->monospace->description
+msgid "Use monospace font"
+msgstr ""
+
+#. settings-schema.json->head4->description
+msgid "Colors"
+msgstr ""
+
+#. settings-schema.json->customColors->description
+msgid "Custom colors"
+msgstr ""
+
+#. settings-schema.json->dynamicTextColor->description
+msgid "Dynamic text color (use output of command as text color)"
+msgstr ""
+
+#. settings-schema.json->textColorScript->description
+msgid "Text color command or static color string"
+msgstr ""
+
+#. settings-schema.json->textColorScript->tooltip
+#. settings-schema.json->iconColorScript->tooltip
+#. settings-schema.json->backgroundColorScript->tooltip
+msgid "static (e.g. #ffffff) or dynamic (e.g. echo white)"
+msgstr ""
+
+#. settings-schema.json->dynamicIconColor->description
+msgid "Dynamic icon color (use output of command as icon color)"
+msgstr ""
+
+#. settings-schema.json->iconColorScript->description
+msgid "Icon color command or static color string"
+msgstr ""
+
+#. settings-schema.json->dynamicBackgroundColor->description
+msgid "Dynamic background color (use output of command as background color)"
+msgstr ""
+
+#. settings-schema.json->backgroundColorScript->description
+msgid "Background color command or static color string"
+msgstr ""

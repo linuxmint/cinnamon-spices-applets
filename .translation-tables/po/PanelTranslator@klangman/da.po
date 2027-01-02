@@ -1,0 +1,388 @@
+# PANEL TRANSLATOR
+# This file is put in the public domain.
+# klangman, 2024
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PanelTranslator@klangman 1.2.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2025-02-02 12:36-0500\n"
+"PO-Revision-Date: 2026-12-21 17:00+0100\n"
+"Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
+"Language-Team: \n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#. applet.js:201
+msgid "DeepL returned an unexpected response"
+msgstr "DeepL returnerede et uventet svar"
+
+#. applet.js:213
+msgid "Unable to connect to DeepL"
+msgstr "Kan ikke forbinde til DeepL"
+
+#. applet.js:215
+msgid ""
+"DeepL rejected the API key, please check it in the Panel Translator settings"
+msgstr ""
+"DeepL afviste API-nøglen. Tjek den i indstillingerne for Paneloversætter"
+
+#. applet.js:217
+msgid "The DeepL character allowance for this API key has been used up"
+msgstr "Antallet af tegn, som DeepL tillader for denne API-nøgle, er nået"
+
+#. applet.js:219
+msgid "Too many requests to DeepL, please wait a moment and try again"
+msgstr "For mange forespørgsler til DeepL. Prøv igen om et øjeblik"
+
+#. applet.js:221
+msgid "DeepL does not support translating to this language"
+msgstr "DeepL understøtter ikke oversættelse til dette sprog"
+
+#. applet.js:223
+msgid "DeepL does not support translating from this language"
+msgstr "DeepL understøtter ikke oversættelse af dette sprog"
+
+#. applet.js:225
+msgid "DeepL error"
+msgstr "DeepL-fejl"
+
+#. applet.js:239 applet.js:492 applet.js:494
+msgid "Translator"
+msgstr "Oversætter"
+
+#. applet.js:407
+msgid "Unable to query available languages from translate-shell"
+msgstr "Kan ikke forespørge tilgængelige sprog fra translate-shell"
+
+#. applet.js:418
+msgid "Required \"trans\" command not found, please install translate-shell"
+msgstr ""
+"Den nødvendige kommando “trans” blev ikke fundet; installér translate-shell"
+
+#. applet.js:422
+msgid "Error, the \"trans\" command returned an exit code of "
+msgstr "Fejl - kommandoen “trans” returnerede exit-koden "
+
+#. applet.js:489
+msgid "Auto-detect"
+msgstr "Automatisk registrering"
+
+#. applet.js:527
+msgid "Swap Languages"
+msgstr "Ombyt sprog"
+
+#. applet.js:555
+msgid "{auto}"
+msgstr "{auto}"
+
+#. applet.js:572
+msgid "edited"
+msgstr "redigeret"
+
+#. applet.js:573
+msgid "Revert to the original translation"
+msgstr "Vend tilbage til den oprindelige oversættelse"
+
+#. applet.js:586
+msgid "{Text to translate}"
+msgstr "{Tekst der skal oversættes}"
+
+#. applet.js:598
+msgid "{Translated text}"
+msgstr "{Oversat tekst}"
+
+#. applet.js:614
+msgid "Configure"
+msgstr "Konfigurér"
+
+#. applet.js:615
+msgid "Help"
+msgstr "Hjælp"
+
+#. applet.js:619
+msgid "Play"
+msgstr "Afspil"
+
+#. applet.js:623
+msgid "Paste"
+msgstr "Indsæt"
+
+#. applet.js:627
+msgid "Clear"
+msgstr "Ryd"
+
+#. applet.js:631
+msgid "Translate"
+msgstr "Oversæt"
+
+#. applet.js:636
+msgid "Copy"
+msgstr "Kopiér"
+
+#. applet.js:642
+msgid "Play Translation"
+msgstr "Afspil oversættelse"
+
+#. applet.js:659
+msgid "Font size: scroll to change, click to reset"
+msgstr "Skriftstørrelse: rul for at ændre, klik for at nulstille"
+
+#. applet.js:1207
+msgid ""
+"DeepL needs an API key, please enter it in the Panel Translator settings"
+msgstr ""
+"DeepL skal brugen en API-nøgle. Indtast den i indstillingerne for "
+"Paneloversætter"
+
+#. metadata.json->name
+msgid "Panel Translator"
+msgstr "Paneloversætter"
+
+#. metadata.json->description
+msgid ""
+"Translate text to other languages from the Cinnamon panel using Google, Bing "
+"and other translators"
+msgstr ""
+"Oversæt tekst til andre sprog fra Cinnamon-panelet ved hjælp af Google, Bing "
+"og andre oversættelsestjenester"
+
+#. settings-schema.json->general-page->title
+msgid "General"
+msgstr "Generelt"
+
+#. settings-schema.json->hotkey-page->title
+msgid "Hotkeys"
+msgstr "Genvejstaster"
+
+#. settings-schema.json->engine-settings->title
+msgid "Translation Engine"
+msgstr "Oversættelsestjeneste"
+
+#. settings-schema.json->appearance-settings->title
+msgid "Popup Appearance"
+msgstr "Udseende af pop op"
+
+#. settings-schema.json->action-settings->title
+msgid "Panel Button Actions"
+msgstr "Panelknappers handlinger"
+
+#. settings-schema.json->hotkey-settings->title
+msgid "Translation action hotkeys"
+msgstr "Genvejstast til oversættelseshandling"
+
+#. settings-schema.json->translate-engine->options
+msgid "Apertium"
+msgstr "Apertium"
+
+#. settings-schema.json->translate-engine->options
+msgid "Aspell"
+msgstr "Aspell"
+
+#. settings-schema.json->translate-engine->options
+msgid "Auto"
+msgstr "Auto"
+
+#. settings-schema.json->translate-engine->options
+msgid "Bing"
+msgstr "Bing"
+
+#. settings-schema.json->translate-engine->options
+msgid "DeepL"
+msgstr "DeepL"
+
+#. settings-schema.json->translate-engine->options
+msgid "Google"
+msgstr "Google"
+
+#. settings-schema.json->translate-engine->options
+msgid "Hunspell"
+msgstr "Hunspell"
+
+#. settings-schema.json->translate-engine->options
+msgid "Spell"
+msgstr "Spell"
+
+#. settings-schema.json->translate-engine->options
+msgid "Yandex"
+msgstr "Yandex"
+
+#. settings-schema.json->translate-engine->description
+msgid "Engine (Auto/Google recommended!)"
+msgstr "Tjeneste (Auto/Google anbefales!)"
+
+#. settings-schema.json->translate-engine->tooltip
+msgid ""
+"Most engines don't support play back and some don't even translate, others "
+"just report HTTP errors. So it's best to use \"Auto\" and let translate-"
+"shell decide what translator to use. DeepL needs your own API key, and play "
+"back still uses translate-shell."
+msgstr ""
+"De fleste tjenester understøtter ikke afspilning, og nogle oversætter slet "
+"ikke, mens andre blot viser HTTP-fejl. Derfor er det bedst at vælge “Auto” "
+"og lade translate-shell afgøre, hvilken oversætter der skal bruges. DeepL "
+"skal bruge din egen API-nøgle, og afspilning anvender stadig translate-shell."
+
+#. settings-schema.json->deepl-api-key->description
+msgid "DeepL API key"
+msgstr "API-nøgle til DeepL"
+
+#. settings-schema.json->deepl-api-key->tooltip
+msgid ""
+"DeepL offers a free API plan, get a key at https://www.deepl.com/pro-api "
+"(free plan keys end in \":fx\"). The key is stored as plain text in this "
+"applet's settings file."
+msgstr ""
+"DeepL tilbyder en gratis API-abonnementstype. Du kan hente en nøgle på "
+"https://www.deepl.com/pro-api (nøgler til den gratis abonnementstype slutter "
+"på “:fx”). Nøglen gemmes som almindelig tekst i panelprogrammets "
+"indstillingsfil."
+
+#. settings-schema.json->text-layout->options
+msgid "Horizontal (side by side)"
+msgstr "Vandret (side om side)"
+
+#. settings-schema.json->text-layout->options
+msgid "Vertical (stacked)"
+msgstr "Lodret (stablet)"
+
+#. settings-schema.json->text-layout->description
+msgid "Text box layout"
+msgstr "Layout af tekstfelt"
+
+#. settings-schema.json->text-layout->tooltip
+msgid ""
+"Show the text to translate and the translated text side by side, or one "
+"above the other"
+msgstr ""
+"Vis den tekst, der skal oversættes, og den oversatte tekst side om side "
+"eller den ene over den anden"
+
+#. settings-schema.json->text-font-size->units
+msgid "pt"
+msgstr "pkt"
+
+#. settings-schema.json->text-font-size->description
+msgid "Text box font size"
+msgstr "Skriftstørrelse for tekstfelt"
+
+#. settings-schema.json->text-font-size->tooltip
+msgid ""
+"The font size used in both text boxes. You can also scroll over the font "
+"size button or use Ctrl+scroll over a text box to change it."
+msgstr ""
+"Skriftstørrelsen der bruges i begge tekstfelter. Du kan også holde markøren "
+"over knappen til skriftstørrelse eller bruge Ctrl+rulle over et tekstfelt "
+"for at ændre den."
+
+#. settings-schema.json->left-auto-paste->options
+msgid "Disabled"
+msgstr "Deaktiveret"
+
+#. settings-schema.json->left-auto-paste->options
+msgid "Selection"
+msgstr "Markering"
+
+#. settings-schema.json->left-auto-paste->options
+msgid "Clipboard"
+msgstr "Udklipsholder"
+
+#. settings-schema.json->left-auto-paste->description
+msgid "Automatically translate on left click"
+msgstr "Oversæt automatisk ved venstreklik"
+
+#. settings-schema.json->left-auto-paste->tooltip
+msgid ""
+"Automatically translate the selection/clipboard contents when opening the "
+"Panel Translator popup window using a left click on the Panel Translator "
+"button"
+msgstr ""
+"Oversæt automatisk den markerede tekst eller indholdet af udklipsholderen, "
+"når du åbner pop op-vinduet “Paneloversætter” ved at venstreklikke på "
+"knappen “Paneloversætter”"
+
+#. settings-schema.json->left-auto-play->description
+msgid "Automatically play the translation on left click"
+msgstr "Afspil automatisk oversættelsen ved venstreklik"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+msgid "Do nothing"
+msgstr "Gør intet"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-selection->description
+msgid "Show popup dialog and translate Selection"
+msgstr "Vis pop op-dialog og oversæt markeringen"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-clipboard->description
+msgid "Show popup dialog and translate Clipboard"
+msgstr "Vis pop op-dialog og oversæt udklipsholderen"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-play-selection->description
+msgid "Show popup dialog, translate Selection and play"
+msgstr "Vis pop op-dialog, oversæt markeringen og afspil"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-play-clipboard->description
+msgid "Show popup dialog, translate Clipboard and play"
+msgstr "Vis pop op-dialog, oversæt udklipsholderen og afspil"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-play-selection->description
+msgid "Play translation of Selection"
+msgstr "Afspil oversættelse af markering"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-play-clipboard->description
+msgid "Play translation of Clipboard"
+msgstr "Afspil oversættelse af udklipsholder"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-copy-selection->description
+msgid "Translate Selection and copy the translation"
+msgstr "Oversæt markeringen og kopiér oversættelsen"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-copy-clipboard->description
+msgid "Translate Clipboard and copy the translation"
+msgstr "Oversæt udklipsholderen og kopiér oversættelsen"
+
+#. settings-schema.json->middle-button-action->description
+msgid "Middle button action"
+msgstr "Handling ved midterklik"
+
+#. settings-schema.json->middle-button-action->tooltip
+msgid ""
+"Select the action to take when using the middle mouse button to click on the "
+"translator panel button"
+msgstr ""
+"Vælg den handling, der skal udføres, når der klikkes på oversættelsesknappen "
+"i panelet med musens midterste knap"
+
+#. settings-schema.json->ctrl-middle-button-action->description
+msgid "Ctrl + Middle button action"
+msgstr "Handling ved Ctrl+midterklik"
+
+#. settings-schema.json->ctrl-middle-button-action->tooltip
+msgid ""
+"Select the action to take when holding the Ctrl key and using the middle "
+"mouse button to click on the translator panel button"
+msgstr ""
+"Vælg den handling, der skal udføres, når der klikkes på oversættelsesknappen "
+"i panelet med musens midterste knap, mens Ctrl-tasten holdes nede"

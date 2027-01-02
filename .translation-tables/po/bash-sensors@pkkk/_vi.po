@@ -1,0 +1,53 @@
+# BASH SENSORS
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# pkkk, 2016
+#
+msgid ""
+msgstr ""
+
+#. settings-schema.json->apply->description
+msgid "Save & Apply Settings"
+msgstr ""
+
+#. settings-schema.json->monospace->description
+msgid "Use monospace font"
+msgstr ""
+
+#. settings-schema.json->head4->description
+msgid "Colors"
+msgstr ""
+
+#. settings-schema.json->customColors->description
+msgid "Custom colors"
+msgstr ""
+
+#. settings-schema.json->dynamicTextColor->description
+msgid "Dynamic text color (use output of command as text color)"
+msgstr ""
+
+#. settings-schema.json->textColorScript->description
+msgid "Text color command or static color string"
+msgstr ""
+
+#. settings-schema.json->textColorScript->tooltip
+#. settings-schema.json->iconColorScript->tooltip
+#. settings-schema.json->backgroundColorScript->tooltip
+msgid "static (e.g. #ffffff) or dynamic (e.g. echo white)"
+msgstr ""
+
+#. settings-schema.json->dynamicIconColor->description
+msgid "Dynamic icon color (use output of command as icon color)"
+msgstr ""
+
+#. settings-schema.json->iconColorScript->description
+msgid "Icon color command or static color string"
+msgstr ""
+
+#. settings-schema.json->dynamicBackgroundColor->description
+msgid "Dynamic background color (use output of command as background color)"
+msgstr ""
+
+#. settings-schema.json->backgroundColorScript->description
+msgid "Background color command or static color string"
+msgstr ""

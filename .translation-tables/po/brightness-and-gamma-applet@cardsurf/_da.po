@@ -1,0 +1,89 @@
+# BRIGHTNESS AND GAMMA APPLET
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# cardsurf, 2017
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-29 18:50+0100\n"
+"PO-Revision-Date: 2026-12-03 08:36+0100\n"
+"Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
+"Language-Team: \n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#. 6.6/applet.js:78
+msgid "Theme"
+msgstr ""
+
+#. 6.6/applet.js:976
+msgid "No active output"
+msgstr ""
+
+#. 6.6/applet.js:1005 6.6/applet.js:1291 6.6/applet.js:1293
+msgid "Monitor"
+msgstr ""
+
+#. 6.6/applet.js:1124
+msgid "Configure Adjustable Themes"
+msgstr ""
+
+#. 6.6/applet.js:1291
+msgid "All (temperature)"
+msgstr ""
+
+#. 6.6->settings-schema.json->page_themes->title
+msgid "Themes"
+msgstr ""
+
+#. 6.6->settings-schema.json->section_themes->title
+msgid "Your favorite Day / Night themes"
+msgstr ""
+
+#. 6.6->settings-schema.json->theme_label->description
+msgid ""
+"You can choose a Day Theme and a Night Theme. Here's how:\n"
+"1. To give yourself some time, uncheck 'Make Theme Adjustable.'\n"
+"2. Click 'Open System Settings about Themes' to choose your day theme.\n"
+"3. Click 'Set the Current Theme as the Day Theme'\n"
+"4. In the 'Themes' window, choose your night theme.\n"
+"5. Click 'Set the Current Theme as the Night Theme'.\n"
+"6. Once you’ve made your selections, check 'Make Theme Adjustable.'\n"
+"7. Wait (less than a minute) or click on ‘Apply all changes’."
+msgstr ""
+
+#. 6.6->settings-schema.json->theme_adjustable->description
+msgid "Make Theme Adjustable (Day / Night)"
+msgstr ""
+
+#. 6.6->settings-schema.json->theme_day->description
+msgid "Day Theme"
+msgstr ""
+
+#. 6.6->settings-schema.json->theme_day_exists_label->description
+#. 6.6->settings-schema.json->theme_night_exists_label->description
+msgid "⚠️"
+msgstr ""
+
+#. 6.6->settings-schema.json->current_theme_as_day_button->description
+msgid "Set the Current Theme as the Day Theme"
+msgstr ""
+
+#. 6.6->settings-schema.json->theme_night->description
+msgid "Night Theme"
+msgstr ""
+
+#. 6.6->settings-schema.json->current_theme_as_night_button->description
+msgid "Set the Current Theme as the Night Theme"
+msgstr ""
+
+#. 6.6->settings-schema.json->open_system_settings_themes_button->description
+msgid "Open System Settings about Themes"
+msgstr ""

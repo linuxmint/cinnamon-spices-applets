@@ -1,0 +1,11 @@
+# VPN SENTINEL
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# claudiux, 2023
+#
+msgid ""
+msgstr ""
+
+#. scripts/watch-log2.sh:33
+msgid "-d"
+msgstr ""

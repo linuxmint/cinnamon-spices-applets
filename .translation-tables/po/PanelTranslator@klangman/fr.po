@@ -1,0 +1,399 @@
+# PANEL TRANSLATOR
+# This file is put in the public domain.
+# klangman, 2024
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PanelTranslator@klangman 1.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2025-02-02 12:36-0500\n"
+"PO-Revision-Date: 2026-12-20 12:14+0100\n"
+"Last-Translator: FabRCT\n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. applet.js:201
+msgid "DeepL returned an unexpected response"
+msgstr "DeepL a renvoyé une réponse inattendue"
+
+#. applet.js:213
+msgid "Unable to connect to DeepL"
+msgstr "Impossible de se connecter à DeepL"
+
+#. applet.js:215
+msgid ""
+"DeepL rejected the API key, please check it in the Panel Translator settings"
+msgstr ""
+"DeepL a rejeté la clé API, veuillez la vérifier dans les paramètres de Panel "
+"Translator."
+
+#. applet.js:217
+msgid "The DeepL character allowance for this API key has been used up"
+msgstr "Le quota de caractères DeepL pour cette clé API est épuisé."
+
+#. applet.js:219
+msgid "Too many requests to DeepL, please wait a moment and try again"
+msgstr ""
+"Trop de requêtes envoyées à DeepL, veuillez patienter un instant et réessayer."
+
+#. applet.js:221
+msgid "DeepL does not support translating to this language"
+msgstr "DeepL ne prend pas en charge la traduction vers cette langue."
+
+#. applet.js:223
+msgid "DeepL does not support translating from this language"
+msgstr "DeepL ne prend pas en charge la traduction depuis cette langue."
+
+#. applet.js:225
+msgid "DeepL error"
+msgstr "Erreur DeepL"
+
+#. applet.js:239 applet.js:492 applet.js:494
+msgid "Translator"
+msgstr "Traducteur"
+
+#. applet.js:407
+msgid "Unable to query available languages from translate-shell"
+msgstr ""
+"Impossible de demander quelles sont les langues disponibles à partir de "
+"translate-shell"
+
+#. applet.js:418
+msgid "Required \"trans\" command not found, please install translate-shell"
+msgstr ""
+"La commande \"trans\" requise n'a pas été trouvée, veuillez installer "
+"translate-shell"
+
+#. applet.js:422
+msgid "Error, the \"trans\" command returned an exit code of "
+msgstr "Erreur, la commande \"trans\" a renvoyé un code de sortie de "
+
+#. applet.js:489
+msgid "Auto-detect"
+msgstr "Détection automatique"
+
+#. applet.js:527
+msgid "Swap Languages"
+msgstr "Intervertir les langues"
+
+#. applet.js:555
+msgid "{auto}"
+msgstr "{auto}"
+
+#. applet.js:572
+msgid "edited"
+msgstr "édité"
+
+#. applet.js:573
+msgid "Revert to the original translation"
+msgstr "Revenir à la traduction originale"
+
+#. applet.js:586
+msgid "{Text to translate}"
+msgstr "{Texte à traduire}"
+
+#. applet.js:598
+msgid "{Translated text}"
+msgstr "{Texte traduit}"
+
+#. applet.js:614
+msgid "Configure"
+msgstr "Configurer"
+
+#. applet.js:615
+msgid "Help"
+msgstr "Aide"
+
+#. applet.js:619
+msgid "Play"
+msgstr "Écouter"
+
+#. applet.js:623
+msgid "Paste"
+msgstr "Coller"
+
+#. applet.js:627
+msgid "Clear"
+msgstr "Effacer"
+
+#. applet.js:631
+msgid "Translate"
+msgstr "Traduire"
+
+#. applet.js:636
+msgid "Copy"
+msgstr "Copier"
+
+#. applet.js:642
+msgid "Play Translation"
+msgstr "Écouter la traduction"
+
+#. applet.js:659
+msgid "Font size: scroll to change, click to reset"
+msgstr ""
+"Taille de la police : faites défiler pour modifier, cliquez pour réinitialiser"
+
+#. applet.js:1207
+msgid ""
+"DeepL needs an API key, please enter it in the Panel Translator settings"
+msgstr ""
+"DeepL nécessite une clé API veuillez la saisir dans les paramètres du "
+"panneau de traduction."
+
+#. metadata.json->name
+msgid "Panel Translator"
+msgstr "Traducteur sur panneau"
+
+#. metadata.json->description
+msgid ""
+"Translate text to other languages from the Cinnamon panel using Google, Bing "
+"and other translators"
+msgstr ""
+"Traduire un texte dans d'autres langues à partir d'un panneau Cinnamon en "
+"utilisant Google, Bing et d'autres traducteurs"
+
+#. settings-schema.json->general-page->title
+msgid "General"
+msgstr "Général"
+
+#. settings-schema.json->hotkey-page->title
+msgid "Hotkeys"
+msgstr "Raccourcis-clavier"
+
+#. settings-schema.json->engine-settings->title
+msgid "Translation Engine"
+msgstr "Moteur de traduction"
+
+#. settings-schema.json->appearance-settings->title
+msgid "Popup Appearance"
+msgstr "Apparence de la fenêtre contextuelle"
+
+#. settings-schema.json->action-settings->title
+msgid "Panel Button Actions"
+msgstr "Actions des boutons du panneau"
+
+#. settings-schema.json->hotkey-settings->title
+msgid "Translation action hotkeys"
+msgstr "Touches de raccourci pour la traduction"
+
+#. settings-schema.json->translate-engine->options
+msgid "Apertium"
+msgstr "Apertium"
+
+#. settings-schema.json->translate-engine->options
+msgid "Aspell"
+msgstr "Aspell"
+
+#. settings-schema.json->translate-engine->options
+msgid "Auto"
+msgstr "Auto"
+
+#. settings-schema.json->translate-engine->options
+msgid "Bing"
+msgstr "Bing"
+
+#. settings-schema.json->translate-engine->options
+msgid "DeepL"
+msgstr "DeepL"
+
+#. settings-schema.json->translate-engine->options
+msgid "Google"
+msgstr "Google"
+
+#. settings-schema.json->translate-engine->options
+msgid "Hunspell"
+msgstr "Hunspell"
+
+#. settings-schema.json->translate-engine->options
+msgid "Spell"
+msgstr "Spell"
+
+#. settings-schema.json->translate-engine->options
+msgid "Yandex"
+msgstr "Yandex"
+
+#. settings-schema.json->translate-engine->description
+msgid "Engine (Auto/Google recommended!)"
+msgstr "Moteur (Auto/Google recommandé !)"
+
+#. settings-schema.json->translate-engine->tooltip
+msgid ""
+"Most engines don't support play back and some don't even translate, others "
+"just report HTTP errors. So it's best to use \"Auto\" and let translate-"
+"shell decide what translator to use. DeepL needs your own API key, and play "
+"back still uses translate-shell."
+msgstr ""
+"La plupart des moteurs ne prennent pas en charge la lecture et certains "
+"ne traduisent même pas, d'autres se contentent de signaler des erreurs "
+"HTTP. Il est donc préférable d'utiliser \"Auto\" et de laisser "
+"translate-shell décider du traducteur à utiliser. DeepL nécessite votre "
+"propre clé API, et la fonction de lecture audio continue d’utiliser "
+"translate-shell."
+
+#. settings-schema.json->deepl-api-key->description
+msgid "DeepL API key"
+msgstr "Clé API DeepL"
+
+#. settings-schema.json->deepl-api-key->tooltip
+msgid ""
+"DeepL offers a free API plan, get a key at https://www.deepl.com/pro-api "
+"(free plan keys end in \":fx\"). The key is stored as plain text in this "
+"applet's settings file."
+msgstr ""
+"DeepL propose une offre API gratuite ; obtenez une clé sur "
+"https://www.deepl.com/pro-api (les clés de l'offre gratuite se terminent "
+"par « :fx »). La clé est stockée en texte clair dans le fichier de "
+"paramètres de cette applet."
+
+#. settings-schema.json->text-layout->options
+msgid "Horizontal (side by side)"
+msgstr "Horizontal (côte à côte)"
+
+#. settings-schema.json->text-layout->options
+msgid "Vertical (stacked)"
+msgstr "Vertical (empilé)"
+
+#. settings-schema.json->text-layout->description
+msgid "Text box layout"
+msgstr "Disposition de la zone de texte"
+
+#. settings-schema.json->text-layout->tooltip
+msgid ""
+"Show the text to translate and the translated text side by side, or one "
+"above the other"
+msgstr ""
+"Affichez le texte à traduire et le texte traduit côte à côte, "
+"ou l’un au-dessus de l’autre."
+
+#. settings-schema.json->text-font-size->units
+msgid "pt"
+msgstr "pt"
+
+#. settings-schema.json->text-font-size->description
+msgid "Text box font size"
+msgstr "Taille de la police de la zone de texte"
+
+#. settings-schema.json->text-font-size->tooltip
+msgid ""
+"The font size used in both text boxes. You can also scroll over the font "
+"size button or use Ctrl+scroll over a text box to change it."
+msgstr ""
+"La taille de police utilisée dans les deux zones de texte. Vous pouvez "
+"également faire défiler la molette de la souris sur le bouton de taille "
+"de police, ou utiliser la combinaison Ctrl + molette de la souris "
+"au-dessus d’une zone de texte, pour la modifier."
+
+#. settings-schema.json->left-auto-paste->options
+msgid "Disabled"
+msgstr "Désactivé"
+
+#. settings-schema.json->left-auto-paste->options
+msgid "Selection"
+msgstr "Sélection"
+
+#. settings-schema.json->left-auto-paste->options
+msgid "Clipboard"
+msgstr "Presse-papiers"
+
+#. settings-schema.json->left-auto-paste->description
+msgid "Automatically translate on left click"
+msgstr "Traduire automatiquement au clic gauche"
+
+#. settings-schema.json->left-auto-paste->tooltip
+msgid ""
+"Automatically translate the selection/clipboard contents when opening the "
+"Panel Translator popup window using a left click on the Panel Translator "
+"button"
+msgstr ""
+"Traduire automatiquement le contenu de la sélection/du tableau de bord lors "
+"de l'ouverture de la fenêtre contextuelle du traducteur de tableau de bord "
+"par un clic gauche sur le bouton Traducteur de tableau de bord"
+
+#. settings-schema.json->left-auto-play->description
+msgid "Automatically play the translation on left click"
+msgstr "Lecture automatique de la traduction lors d'un clic gauche"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+msgid "Do nothing"
+msgstr "Ne rien faire"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-selection->description
+msgid "Show popup dialog and translate Selection"
+msgstr "Afficher la boîte de dialogue et traduire la Sélection"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-clipboard->description
+msgid "Show popup dialog and translate Clipboard"
+msgstr ""
+"Afficher une boîte de dialogue et traduire le contenu du Presse-papiers"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-play-selection->description
+msgid "Show popup dialog, translate Selection and play"
+msgstr "Afficher la boîte de dialogue, traduire la sélection et l'écouter"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-play-clipboard->description
+msgid "Show popup dialog, translate Clipboard and play"
+msgstr ""
+"Afficher une boîte de dialogue, traduire le contenu du presse-papiers et "
+"l'écouter"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-play-selection->description
+msgid "Play translation of Selection"
+msgstr "Écouter la traduction de la Sélection"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-play-clipboard->description
+msgid "Play translation of Clipboard"
+msgstr "Écouter la traduction du contenu du Presse-papiers"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-copy-selection->description
+msgid "Translate Selection and copy the translation"
+msgstr "Traduire la Sélection et copier la traduction"
+
+#. settings-schema.json->middle-button-action->options
+#. settings-schema.json->ctrl-middle-button-action->options
+#. settings-schema.json->hotkey-trans-copy-clipboard->description
+msgid "Translate Clipboard and copy the translation"
+msgstr "Traduire le contenu du presse-papiers et copier la traduction"
+
+#. settings-schema.json->middle-button-action->description
+msgid "Middle button action"
+msgstr "Action du bouton du milieu"
+
+#. settings-schema.json->middle-button-action->tooltip
+msgid ""
+"Select the action to take when using the middle mouse button to click on the "
+"translator panel button"
+msgstr ""
+"Sélectionnez l'action à effectuer lorsque vous utilisez le bouton du milieu "
+"de la souris pour cliquer sur le bouton du panneau du traducteur"
+
+#. settings-schema.json->ctrl-middle-button-action->description
+msgid "Ctrl + Middle button action"
+msgstr "Action de Ctrl + bouton du milieu"
+
+#. settings-schema.json->ctrl-middle-button-action->tooltip
+msgid ""
+"Select the action to take when holding the Ctrl key and using the middle "
+"mouse button to click on the translator panel button"
+msgstr ""
+"Sélectionnez l'action à effectuer lorsque vous maintenez la touche Ctrl "
+"enfoncée et que vous cliquez sur le bouton du panneau du traducteur à l'aide "
+"du bouton du milieu de la souris"
