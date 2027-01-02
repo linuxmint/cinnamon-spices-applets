@@ -1,59 +1,55 @@
-# Audio Spectrum 2.0
-# Original translation and source credits: claudiux, CrazySwede87, 2026.
+# AUDIO SPECTRUM
 # This file is put in the public domain.
+# CrazySwede87, 2026
+#
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: audio-spectrum@CrazySwede87 2.0\n"
+"Project-Id-Version: audio-spectrum@CrazySwede87 1.4\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-29 10:36+0100\n"
-"PO-Revision-Date: 2026-12-25 15:40+0100\n"
-"Last-Translator: Audio Spectrum contributors\n"
-"Language-Team: fr\n"
+"POT-Creation-Date: 2027-01-02 10:27+0100\n"
+"PO-Revision-Date: \n"
+"Last-Translator: claudiux\n"
+"Language-Team: \n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
 
 #. applet.js:240
+#, fuzzy
 msgid "Restart Audio Spectrum"
-msgstr "Redémarrer Audio Spectrum"
+msgstr "Audio Spectrum"
 
 #. applet.js:256
 msgid "Could not restart Audio Spectrum."
-msgstr "Impossible de redémarrer Audio Spectrum."
+msgstr ""
 
 #. applet.js:311 applet.js:354
 msgid "Install CAVA"
-msgstr "Installer CAVA"
+msgstr ""
 
 #. applet.js:312
 msgid "CAVA is missing. Right-click Audio Spectrum and choose Install CAVA."
 msgstr ""
-"CAVA est absent. Faites un clic droit sur Audio Spectrum et choisissez "
-"« Installer CAVA »."
 
 #. applet.js:334
 msgid ""
 "Could not open the installer. Install the cava package using your system's "
 "package manager."
 msgstr ""
-"Impossible d’ouvrir le programme d’installation. Installez le paquet cava à "
-"l’aide du gestionnaire de paquets de votre système."
 
 #. applet.js:335
 msgid ""
 "Audio Spectrum needs CAVA to display the spectrum. Would you like to install "
 "it now?"
 msgstr ""
-"Audio Spectrum a besoin de CAVA pour afficher le spectre. Voulez-vous "
-"l’installer maintenant ?"
 
 #. applet.js:336
 msgid "You can also right-click the applet later and choose Install CAVA."
 msgstr ""
-"Vous pouvez aussi faire un clic droit sur l’applet plus tard et choisir "
-"« Installer CAVA »."
 
 #. applet.js:342 applet.js:762
 msgid "OK"
@@ -61,64 +57,58 @@ msgstr "OK"
 
 #. applet.js:342
 msgid "Later"
-msgstr "Plus tard"
+msgstr ""
 
 #. applet.js:634
 msgid "Check for CAVA updates"
-msgstr "Rechercher des mises à jour de CAVA"
+msgstr ""
 
 #. applet.js:658
 msgid ""
 "Could not verify an update for the active CAVA. Check your system's package "
 "manager."
 msgstr ""
-"Impossible de vérifier les mises à jour de la version active de CAVA. "
-"Consultez le gestionnaire de paquets de votre système."
 
 #. applet.js:660
 msgid ""
 "The active CAVA is outside the system package path. Updating the system "
 "package may not change it."
 msgstr ""
-"La version active de CAVA se trouve en dehors du chemin du paquet système. "
-"La mise à jour de ce paquet risque donc de ne pas la modifier."
 
 #. applet.js:683
 msgid "No newer version of CAVA is available in the local package list."
 msgstr ""
-"La liste locale des paquets ne contient aucune version plus récente de CAVA."
 
 #. applet.js:696
 msgid "The CAVA package is on hold."
-msgstr "Les mises à jour du paquet CAVA sont bloquées."
+msgstr ""
 
 #. applet.js:698
 #, javascript-format
 msgid "Available from your package manager: CAVA %s"
-msgstr "Version disponible dans le gestionnaire de paquets : CAVA %s"
+msgstr ""
 
 #. applet.js:710
 #, javascript-format
 msgid "Active CAVA: %s"
-msgstr "Version active de CAVA : %s"
+msgstr ""
 
 #. applet.js:712
+#, fuzzy
 msgid "Audio Spectrum — CAVA updates"
-msgstr "Audio Spectrum — Mises à jour de CAVA"
+msgstr "Audio Spectrum — Compatibilité avec CAVA"
 
 #. applet.js:715
 msgid "Close"
-msgstr "Fermer"
+msgstr ""
 
 #. applet.js:727
 msgid "Open Update Manager"
-msgstr "Ouvrir le gestionnaire de mises à jour"
+msgstr ""
 
 #. applet.js:733
 msgid "Open your system's package manager to review updates."
 msgstr ""
-"Ouvrez le gestionnaire de paquets de votre système pour consulter les mises "
-"à jour."
 
 #. applet.js:754
 msgid "Audio Spectrum — CAVA compatibility"
@@ -130,8 +120,6 @@ msgid ""
 "CAVA %s detected. Compatibility mode is active. Audio Spectrum has adjusted "
 "the frequency balance for this version."
 msgstr ""
-"CAVA %s détecté. Le mode de compatibilité est actif. Audio Spectrum a adapté "
-"l’équilibre des fréquences à cette version."
 
 #. applet.js:757
 msgid "Don't show this message again"
@@ -140,38 +128,38 @@ msgstr "Ne plus afficher ce message"
 #. applet.js:897 applet.js:916
 #, javascript-format
 msgid "Sensitivity: %s"
-msgstr "Sensibilité : %s"
+msgstr ""
 
 #. applet.js:908
 msgid "Unknown skin"
-msgstr "Style inconnu"
+msgstr ""
 
 #. applet.js:911
 msgid "CAVA (version unknown)"
-msgstr "CAVA (version inconnue)"
+msgstr ""
 
 #. applet.js:912
-#, javascript-format
+#, fuzzy, javascript-format
 msgid "%s bars"
-msgstr "%s barres"
+msgstr "Barres d'équaliseur"
 
 #. applet.js:914
 msgid "treble"
-msgstr "aigus"
+msgstr ""
 
 #. settings-schema.json->frequency_balance->options
 #. applet.js:919
 msgid "Original"
-msgstr "Original"
+msgstr ""
 
 #. applet.js:920
-#, javascript-format
+#, fuzzy, javascript-format
 msgid "%s FPS"
-msgstr "%s ips"
+msgstr "20 fps"
 
 #. applet.js:1302
 msgid "Restart CAVA"
-msgstr "Redémarrer CAVA"
+msgstr ""
 
 #. metadata.json->name
 msgid "Audio Spectrum"
@@ -184,7 +172,7 @@ msgstr ""
 
 #. metadata.json->contributors
 msgid "claudiux"
-msgstr "claudiux"
+msgstr ""
 
 #. settings-schema.json->appearance->title
 msgid "Audio Spectrum — Display"
@@ -268,51 +256,50 @@ msgstr "Plasma Pixel"
 
 #. settings-schema.json->skin_picker->options
 msgid "Wide Boys"
-msgstr "Wide Boys"
+msgstr ""
 
 #. settings-schema.json->skin_picker->options
 msgid "Pulse"
-msgstr "Pulse"
+msgstr ""
 
 #. settings-schema.json->bar_count->units
 msgid "EQ bars"
-msgstr "barres d’égaliseur"
+msgstr "Barres d'équaliseur"
 
 #. settings-schema.json->bar_count->description
 msgid "Visible spectrum bar count"
 msgstr "Nombre de barres visibles"
 
 #. settings-schema.json->channel_mode->description
+#, fuzzy
 msgid "Spectrum channel mode"
-msgstr "Mode des canaux du spectre"
+msgstr "Hauteur du graphique"
 
 #. settings-schema.json->channel_mode->options
 msgid "Combined"
-msgstr "Combiné"
+msgstr ""
 
 #. settings-schema.json->channel_mode->options
 msgid "Stereo – Treble center"
-msgstr "Stéréo – Aigus au centre"
+msgstr ""
 
 #. settings-schema.json->channel_mode->options
 msgid "Stereo – Bass center"
-msgstr "Stéréo – Graves au centre"
+msgstr ""
 
 #. settings-schema.json->channel_mode->tooltip
 msgid ""
 "Stereo requires at least 60 bars. Below 60, Combined is used until you raise "
 "the bar count again."
 msgstr ""
-"Le mode stéréo nécessite au moins 60 barres. En dessous de 60, le mode "
-"combiné est utilisé jusqu’à ce que vous augmentiez le nombre de barres."
 
 #. settings-schema.json->stereo_separator->description
 msgid "Stereo center separator"
-msgstr "Séparateur central stéréo"
+msgstr ""
 
 #. settings-schema.json->stereo_separator->tooltip
 msgid "Show a divider between the left and right channels in stereo mode."
-msgstr "Afficher une ligne entre les canaux gauche et droit en mode stéréo."
+msgstr ""
 
 #. settings-schema.json->sensitivity->units
 #. settings-schema.json->gravity->units
@@ -325,28 +312,25 @@ msgstr "Sensibilité d'entrée d'Audio Spectrum"
 
 #. settings-schema.json->wheel_sensitivity->description
 msgid "Adjust sensitivity with Ctrl + mouse wheel"
-msgstr "Régler la sensibilité avec Ctrl et la molette de la souris"
+msgstr ""
 
 #. settings-schema.json->wheel_sensitivity->tooltip
 msgid ""
 "Hold Ctrl and scroll up or down over the spectrum to change its sensitivity. "
 "A short readout shows the new value."
 msgstr ""
-"Placez le pointeur sur le spectre, maintenez Ctrl enfoncée et tournez la "
-"molette vers le haut ou le bas pour régler la sensibilité. La nouvelle "
-"valeur s’affiche brièvement."
 
 #. settings-schema.json->frequency_balance->description
 msgid "Spectrum frequency balance"
-msgstr "Équilibre des fréquences du spectre"
+msgstr ""
 
 #. settings-schema.json->frequency_balance->options
 msgid "Balanced EQ"
-msgstr "Égalisation équilibrée"
+msgstr ""
 
 #. settings-schema.json->frequency_balance->options
 msgid "Treble enhanced"
-msgstr "Aigus renforcés"
+msgstr ""
 
 #. settings-schema.json->frequency_balance->tooltip
 msgid ""
@@ -354,9 +338,6 @@ msgid ""
 "Treble enhanced gives high frequencies a stronger boost. Only the display "
 "changes."
 msgstr ""
-"Le mode « Original » conserve la réponse actuelle. Le mode « Égalisation "
-"équilibrée » renforce les médiums et les aigus. Le mode « Aigus renforcés » "
-"accentue davantage les aigus. Seul l’affichage change."
 
 #. settings-schema.json->bar_width->units
 #. settings-schema.json->height->units
@@ -382,7 +363,7 @@ msgstr "Hauteur personnalisée"
 
 #. settings-schema.json->height->description
 msgid "Custom spectrum height"
-msgstr "Hauteur personnalisée du spectre"
+msgstr "Hauteur de Spectrum personnalisée"
 
 #. settings-schema.json->vertical_alignment->description
 msgid "Spectrum vertical position"
@@ -431,16 +412,13 @@ msgstr "Panneau foncé"
 
 #. settings-schema.json->show_tooltip->description
 msgid "Show spectrum details on hover"
-msgstr "Afficher les détails du spectre au survol"
+msgstr ""
 
 #. settings-schema.json->show_tooltip->tooltip
 msgid ""
 "Show versions, skin, visible bars, sensitivity and FPS. Installation help "
 "stays available when CAVA is missing."
 msgstr ""
-"Affiche les versions, le style, le nombre de barres visibles, la sensibilité "
-"et la fréquence d’affichage. L’aide à l’installation reste disponible si "
-"CAVA est absent."
 
 #. settings-schema.json->animation->title
 msgid "Audio Spectrum — Motion"
@@ -452,29 +430,27 @@ msgstr "Mouvements dans Audio Spectrum"
 
 #. settings-schema.json->fps->description
 msgid "FPS"
-msgstr "Images par seconde"
+msgstr "Frames par seconde (fps)"
 
 #. settings-schema.json->fps->options
 msgid "20 FPS"
-msgstr "20 ips"
+msgstr "20 fps"
 
 #. settings-schema.json->fps->options
 msgid "25 FPS"
-msgstr "25 ips"
+msgstr "25 fps"
 
 #. settings-schema.json->fps->options
 msgid "30 FPS"
-msgstr "30 ips"
+msgstr "30 fps"
 
 #. settings-schema.json->fps->options
 msgid "60 FPS"
-msgstr "60 ips"
+msgstr "60 fps"
 
 #. settings-schema.json->gravity->description
 msgid "Spectrum fall speed (higher is faster)"
-msgstr ""
-"Vitesse de chute des barres (plus la valeur est élevée, plus la chute est "
-"rapide)"
+msgstr "Vitesse de chute du graphique"
 
 #. settings-schema.json->peak_hold->units
 msgid "ms"
