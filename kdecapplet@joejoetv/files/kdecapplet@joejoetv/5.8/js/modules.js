@@ -65,17 +65,25 @@ class BatteryUniversalProxy {
 
         BatteryUniversalProxy.LOGGER.debug("Creating new Object of proxy class");
 
+        const onReady = (proxy, error) => {
+            if (error !== null) {
+                BatteryUniversalProxy.LOGGER.error("Error while creating DBus proxy for the battery module", error);
+            } else if (this.proxy) {
+                this.refresh();
+            }
+        };
+
         try {
             switch (this.compatMode.versionLevel) {
                 case 0: // Version 1.3
                 case 1: // Version 1.4
-                    this.proxy = new DeviceOldBatteryProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${deviceID}`);
+                    this.proxy = Utils.createProxy(DeviceOldBatteryProxy, `/modules/kdeconnect/devices/${deviceID}`, onReady);
                     this._onChargeChanged = this.proxy.connectSignal("chargeChanged", this.onChargeChanged.bind(this));
                     this._onStateChanged = this.proxy.connectSignal("stateChanged", this.onStateChanged.bind(this));
                     break;
 
                 default: // Newer Versions
-                    this.proxy = new DeviceBatteryProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${deviceID}/battery`);
+                    this.proxy = Utils.createProxy(DeviceBatteryProxy, `/modules/kdeconnect/devices/${deviceID}/battery`, onReady);
                     this._onRefreshed = this.proxy.connectSignal("refreshed", this.onRefreshed.bind(this));
                     break;
             }
@@ -84,41 +92,59 @@ class BatteryUniversalProxy {
         }
     }
 
-    getCharge() {
+    /**
+     * Reads the current values and emits them with the 'refreshed' signal
+     */
+    refresh() {
         switch (this.compatMode.versionLevel) {
             case 0: // Version 1.3
             case 1: // Version 1.4
-                let charge = -1;
-
-                try {
-                    charge = this.proxy.chargeSync()[0];
-                } catch (error) {
-                    BatteryUniversalProxy.LOGGER.error("Error while getting charge from DBus service", error);
-                }
-
-                return charge;
+                this.getChargingState(isCharging => {
+                    this.getCharge(charge => this.emit("refreshed", isCharging, charge));
+                });
+                break;
 
             default: // Newer Versions
-                return this.proxy.charge;
+                if (this.proxy.charge !== null) {
+                    this.emit("refreshed", this.proxy.isCharging, this.proxy.charge);
+                }
+                break;
         }
     }
 
-    getChargingState() {
-        switch (this.compatMode.versionLevel) {
-            case 0: // Version 1.3
-            case 1: // Version 1.4
-                let isCharging = false;
+    /**
+     * Gets the charge using the old interface
+     * @param {function} callback - Called with the charge, -1 if it couldn't be read
+     */
+    getCharge(callback) {
+        try {
+            this.proxy.chargeRemote(([charge], error) => {
+                if (error !== null) {
+                    BatteryUniversalProxy.LOGGER.error("Error while getting charge from DBus service", error);
+                }
 
-                try {
-                    isCharging = this.proxy.isChargingSync()[0];
-                } catch (error) {
+                callback(error === null ? charge : -1);
+            });
+        } catch (error) {
+            BatteryUniversalProxy.LOGGER.error("Error while getting charge from DBus service", error);
+        }
+    }
+
+    /**
+     * Gets the charging state using the old interface
+     * @param {function} callback - Called with the charging state, false if it couldn't be read
+     */
+    getChargingState(callback) {
+        try {
+            this.proxy.isChargingRemote(([isCharging], error) => {
+                if (error !== null) {
                     BatteryUniversalProxy.LOGGER.error("Error while getting charging state from DBus service", error);
                 }
 
-                return isCharging;
-
-            default: // Newer Versions
-                return this.proxy.isCharging;
+                callback(error === null ? isCharging : false);
+            });
+        } catch (error) {
+            BatteryUniversalProxy.LOGGER.error("Error while getting charging state from DBus service", error);
         }
     }
 
@@ -127,15 +153,11 @@ class BatteryUniversalProxy {
      */
 
     onStateChanged(proxy, sender, [isCharging]) {
-        let charge = this.getCharge();
-
-        this.emit("refreshed", isCharging, charge);
+        this.getCharge(charge => this.emit("refreshed", isCharging, charge));
     }
 
     onChargeChanged(proxy, sender, [charge]) {
-        let isCharging = this.getChargingState();
-
-        this.emit("refreshed", isCharging, charge);
+        this.getChargingState(isCharging => this.emit("refreshed", isCharging, charge));
     }
 
     /**
@@ -340,21 +362,27 @@ class SMSUniversalProxy {
 
         this.compatMode = compatMode
 
+        const onReady = (proxy, error) => {
+            if (error !== null) {
+                SMSUniversalProxy.LOGGER.error("Error while creating DBus proxy for the SMS module", error);
+            }
+        };
+
         try {
             switch (this.compatMode.versionLevel) {
                 case 0: // Version 1.3
-                    this.proxy = new DeviceOldTelephonyProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${deviceID}/telephony`);
+                    this.proxy = Utils.createProxy(DeviceOldTelephonyProxy, `/modules/kdeconnect/devices/${deviceID}/telephony`, onReady);
                     break;
                 case 1: // Version 1.4
-                    this.proxy = new DeviceOldSMSProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${deviceID}/sms`);
+                    this.proxy = Utils.createProxy(DeviceOldSMSProxy, `/modules/kdeconnect/devices/${deviceID}/sms`, onReady);
                     break;
 
                 default: // Newer Versions
-                    this.proxy = new DeviceSMSProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${deviceID}/sms`);
+                    this.proxy = Utils.createProxy(DeviceSMSProxy, `/modules/kdeconnect/devices/${deviceID}/sms`, onReady);
                     break;
             }
         } catch (error) {
-            SMSUniversalProxy.LOGGER.error("Error while creating DBus proxy for the battery module", error);
+            SMSUniversalProxy.LOGGER.error("Error while creating DBus proxy for the SMS module", error);
         }
     }
 
@@ -375,7 +403,11 @@ class SMSUniversalProxy {
                     SMSUniversalProxy.LOGGER.warn("Tried launching the SMS app with a KDE Connect version, that doesn't support it!");
                     return false;
                 default: // Version 1.4 and up
-                    this.proxy.launchAppSync();
+                    this.proxy.launchAppRemote((result, error) => {
+                        if (error !== null) {
+                            SMSUniversalProxy.LOGGER.error("Error while launching KDE Connect SMS App", error);
+                        }
+                    });
                     return true;
             }
         } catch (error) {
@@ -384,23 +416,30 @@ class SMSUniversalProxy {
         }
     }
 
-    sendSMS(phoneNumber, message) {
+    sendSMS(phoneNumber, message, onSent) {
+        const onReply = (result, error) => {
+            if (error !== null) {
+                SMSUniversalProxy.LOGGER.error("Error while sending SMS", error);
+            } else {
+                onSent();
+            }
+        };
+
         try {
             switch (this.compatMode.versionLevel) {
                 case 0: // Version 1.3
                 case 1: // Version 1.4
-                    this.proxy.sendSmsSync(phoneNumber, message);
-                    return true;
+                    this.proxy.sendSmsRemote(phoneNumber, message, onReply);
+                    break;
 
                 default: // Newer versions
                     let addressVariant = new GLib.Variant('(s)', [phoneNumber]);
 
-                    this.proxy.sendSmsSync([addressVariant], message, []);
-                    return true;
+                    this.proxy.sendSmsRemote([addressVariant], message, [], onReply);
+                    break;
             }
         } catch (error) {
             SMSUniversalProxy.LOGGER.error("Error while sending SMS", error);
-            return false;
         }
     }
 
@@ -473,6 +512,8 @@ class KDECModule {
         this.menuItem = null;
         /// Proxy used to get data that the module needs(e.g. DBus proxy, wrapper proxy, etc.)
         this.proxy = null;
+        // Set by destroy(), so that late DBus replies are ignored
+        this._destroyed = false;
 
         // Get settings for module for convenience
         this.options = this.device.getApplet().getModuleOptions(this.id);
@@ -508,6 +549,40 @@ class KDECModule {
      */
     _createProxy() {
         // Placeholder for derivative classes
+    }
+
+    /**
+     * Creates a proxy for an object of the device's plugins without blocking
+     * @param {function} ProxyWrapper - Class returned by `Gio.DBusProxy.makeProxyWrapper`
+     * @param {string} plugin - Last element of the plugin's DBus object path
+     * @param {function} [onReady] - Called with the proxy, once it is initialized
+     * @returns The proxy object
+     */
+    _createDeviceProxy(ProxyWrapper, plugin, onReady = () => {}) {
+        return Utils.createProxy(ProxyWrapper, `/modules/kdeconnect/devices/${this.device.getID()}/${plugin}`, (proxy, error) => {
+            if (this._destroyed) {
+                return;
+            }
+
+            if (error !== null) {
+                this._logger.error("Error while connecting to the DBus interface, using default values", error);
+                return;
+            }
+
+            onReady(proxy);
+        });
+    }
+
+    /**
+     * @param {string} message - Message to log, if the call fails
+     * @returns A callback for a DBus method call without return value
+     */
+    _logDBusError(message) {
+        return (result, error) => {
+            if (error !== null) {
+                this._logger.error(message, error);
+            }
+        };
     }
 
     /**
@@ -566,6 +641,7 @@ class KDECModule {
         // Emit desctory signal to inform other classes
         this.emit("destroy");
 
+        this._destroyed = true;
         this._logger.debug("Destroy called!");
         this._signals.disconnectAllSignals();
 
@@ -603,17 +679,14 @@ class BatteryModule extends KDECModule {
     }
 
     _initValues() {
-        // Default values
-        this.charge = 0;
+        // Default values, shown as unknown until the DBus service replies
+        this.charge = -1;
         this.isCharging = false;
     }
 
     _createProxy() {
         try {
             this.proxy = new BatteryUniversalProxy(this.device.getID(), this.compatMode);
-
-            this.charge = this.proxy.getCharge();
-            this.isCharging = this.proxy.getChargingState();
 
             this._signals.connect(this.proxy, "refreshed", this._onRefreshed.bind(this));
         } catch (error) {
@@ -757,17 +830,18 @@ class ConnectivityModule extends KDECModule {
     }
 
     _initValues() {
-        // Default values
-        this.signalStrength = 0;
+        // Default values, shown as unknown until the DBus service replies
+        this.signalStrength = -1;
         this.networkType = "";
     }
 
     _createProxy() {
         try {
-            this.proxy = new DeviceConnectivityProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${this.device.getID()}/connectivity_report`);
-
-            this.signalStrength = this.proxy.cellularNetworkStrength;
-            this.networkType = this.proxy.cellularNetworkType;
+            this.proxy = this._createDeviceProxy(DeviceConnectivityProxy, "connectivity_report", proxy => {
+                if (proxy.cellularNetworkStrength !== null) {
+                    this.onRefreshed(proxy, null, [proxy.cellularNetworkType, proxy.cellularNetworkStrength]);
+                }
+            });
 
             this._onRefreshed = this.proxy.connectSignal("refreshed", this.onRefreshed.bind(this));
         } catch (error) {
@@ -874,7 +948,7 @@ class FindMyPhoneModule extends KDECModule {
 
     _createProxy() {
         try {
-            this.proxy = new DeviceFindMyPhoneProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${this.device.getID()}/findmyphone`);
+            this.proxy = this._createDeviceProxy(DeviceFindMyPhoneProxy, "findmyphone");
         } catch (error) {
             this._logger.error("Error while connecting to the DBus interface, using default values", error);
         }
@@ -882,7 +956,7 @@ class FindMyPhoneModule extends KDECModule {
 
     ringDevice() {
         try {
-            this.proxy.ringSync();
+            this.proxy.ringRemote(this._logDBusError("Error calling 'ring' DBus method"));
         } catch (error) {
             this._logger.error("Error calling 'ring' DBus method", error);
         }
@@ -914,7 +988,7 @@ class RequestPhotoModule extends KDECModule {
 
     _createProxy() {
         try {
-            this.proxy = new DeviceRequestPhotoProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${this.device.getID()}/photo`);
+            this.proxy = this._createDeviceProxy(DeviceRequestPhotoProxy, "photo");
 
             this._onPhotoReceived = this.proxy.connectSignal("photoReceived", this.onPhotoReceived.bind(this));
         } catch (error) {
@@ -935,7 +1009,7 @@ class RequestPhotoModule extends KDECModule {
 
             if (filepath !== null) {
                 try {
-                    this.proxy.requestPhotoSync(filepath);
+                    this.proxy.requestPhotoRemote(filepath, this._logDBusError("Error while calling 'requestPhoto' DBus method"));
                 } catch (error) {
                     this._logger.error("Error while calling 'requestPhoto' DBus method", error);
                 }
@@ -949,7 +1023,7 @@ class RequestPhotoModule extends KDECModule {
         switch (status) {
             case Dialogs.DialogStatus.SUCCESS:
                 try {
-                    this.proxy.requestPhotoSync(filename);
+                    this.proxy.requestPhotoRemote(filename, this._logDBusError("Error while calling 'requestPhoto' DBus method"));
                 } catch (error) {
                     this._logger.error("Error while calling 'requestPhoto' DBus method", error);
                 }
@@ -1016,7 +1090,7 @@ class PingModule extends KDECModule {
 
     _createProxy() {
         try {
-            this.proxy = new DevicePingProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${this.device.getID()}/ping`);
+            this.proxy = this._createDeviceProxy(DevicePingProxy, "ping");
         } catch (error) {
             this._logger.error("Error while connecting to the DBus interface, using default values", error);
         }
@@ -1025,13 +1099,13 @@ class PingModule extends KDECModule {
     ping() {
         if (this.options.useCustomMessage == true) {
             try {
-                this.proxy.sendPingSync(this.options.customMessage);
+                this.proxy.sendPingRemote(this.options.customMessage, this._logDBusError("Error while sending ping message"));
             } catch (error) {
                 this._logger.error("Error while sending ping message", error);
             }
         } else {
             try {
-                this.proxy.sendPingSync(_("Ping!"));
+                this.proxy.sendPingRemote(_("Ping!"), this._logDBusError("Error while sending ping message"));
             } catch (error) {
                 this._logger.error("Error while sending ping message", error);
             }
@@ -1069,7 +1143,7 @@ class ShareModule extends KDECModule {
 
     _createProxy() {
         try {
-            this.proxy = new DeviceShareProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${this.device.getID()}/share`);
+            this.proxy = this._createDeviceProxy(DeviceShareProxy, "share");
 
             this._onShareReceived = this.proxy.connectSignal("shareReceived", this.onShareReceived.bind(this));
         } catch (error) {
@@ -1081,7 +1155,7 @@ class ShareModule extends KDECModule {
         switch (status) {
             case Dialogs.DialogStatus.SUCCESS:
                 try {
-                    this.proxy.shareUrlSync(urlText);
+                    this.proxy.shareUrlRemote(urlText, this._logDBusError("Error while calling 'shareUrl' DBus method"));
                 } catch (error) {
                     this._logger.error("Error while calling 'shareUrl' DBus method", error);
                 }
@@ -1102,7 +1176,7 @@ class ShareModule extends KDECModule {
         switch (status) {
             case Dialogs.DialogStatus.SUCCESS:
                 try {
-                    this.proxy.shareTextSync(text);
+                    this.proxy.shareTextRemote(text, this._logDBusError("Error while calling 'shareText' DBus method"));
                 } catch (error) {
                     this._logger.error("Error while calling 'shareText' DBus method", error);
                 }
@@ -1127,7 +1201,7 @@ class ShareModule extends KDECModule {
                 });
 
                 try {
-                    this.proxy.shareUrlsSync(filenameArray);
+                    this.proxy.shareUrlsRemote(filenameArray, this._logDBusError("Error while calling 'shareUrls' DBus method"));
                 } catch (error) {
                     this._logger.error("Error while calling 'shareUrls' DBus method", error);
                 }
@@ -1251,26 +1325,22 @@ class SFTPModule extends KDECModule {
     _initValues() {
         // Default values
         this.mounted = false;
+        this._pathsLoaded = false;
         this.mountPoint = "";
         this.directories = []
     }
 
     _createProxy() {
         try {
-            this.proxy = new DeviceSFTPProxy(Gio.DBus.session, Utils.KDECONNECT_DBUS_NAME, `/modules/kdeconnect/devices/${this.device.getID()}/sftp`);
-
-            this.mounted = this.proxy.isMountedSync()[0];
-
-            if (this.mounted == true) {
-                this.mountPoint = this.proxy.mountPointSync()[0];
-                try {
-                    let dirs = this.proxy.getDirectoriesSync()[0];
-                    this.directories = Object.entries(dirs).map(([dir, v]) => [dir, v.get_string()[0]]);
-                } catch (error) {
-                    this._logger.warn("Available directiories could not be fetched! Falling back to mount point.");
-                    this.directories = []
-                }
-            }
+            this.proxy = this._createDeviceProxy(DeviceSFTPProxy, "sftp", proxy => {
+                proxy.isMountedRemote(([mounted], error) => {
+                    if (error !== null) {
+                        this._logger.error("Error while getting mount state", error);
+                    } else if (mounted && !this._destroyed) {
+                        this.onMounted();
+                    }
+                });
+            });
 
             this._onMounted = this.proxy.connectSignal("mounted", this.onMounted.bind(this));
             this._onUnmounted = this.proxy.connectSignal("unmounted", this.onUnmounted.bind(this));
@@ -1298,13 +1368,13 @@ class SFTPModule extends KDECModule {
     mountOrUnmount() {
         if (this.mounted == true) {
             try {
-                this.proxy.unmountSync();
+                this.proxy.unmountRemote(this._logDBusError("Error while calling 'unmount' DBus method"));
             } catch (error) {
                 this._logger.error("Error while calling 'unmount' DBus method", error);
             }
         } else {
             try {
-                this.proxy.mountSync();
+                this.proxy.mountRemote(this._logDBusError("Error while calling 'mount' DBus method"));
             } catch (error) {
                 this._logger.error("Error while calling 'mount' DBus method", error);
             }
@@ -1313,25 +1383,54 @@ class SFTPModule extends KDECModule {
 
     onMounted(proxy, sender) {
         this.mounted = true;
+        this._pathsLoaded = false;
 
         if (this.menuItem !== null) {
             this.menuItem.label = this._getLabelText();
             this.menuItem.setTooltipText(this._getItemTooltipText());
-            this.menuItem.button_enabled = true;
         }
 
-        try {
-            this.mountPoint = this.proxy.mountPointSync()[0];
-            try {
-                let dirs = this.proxy.getDirectoriesSync()[0];
-                this.directories = Object.entries(dirs).map(([dir, v]) => [dir, v.get_string()[0]]);
-            } catch (error) {
-                this._logger.warn("Available directiories could not be fetched! Falling back to mount point.");
-                this.directories = []
+        // Browsing is only enabled, once the paths are known
+        const enableBrowsing = () => {
+            this._pathsLoaded = true;
+
+            if (this.menuItem !== null) {
+                this.menuItem.button_enabled = this.mounted;
             }
-        } catch (error) {
-            this._logger.error("Error while getting mount point", error);
-        }
+        };
+
+        this.proxy.mountPointRemote(([mountPoint], mountPointError) => {
+            if (this._destroyed) {
+                return;
+            }
+
+            if (mountPointError !== null) {
+                this._logger.error("Error while getting mount point", mountPointError);
+                enableBrowsing();
+                return;
+            }
+
+            this.mountPoint = mountPoint;
+
+            this.proxy.getDirectoriesRemote((result, error) => {
+                if (this._destroyed) {
+                    return;
+                }
+
+                try {
+                    if (error !== null) {
+                        throw error;
+                    }
+
+                    this.directories = Object.entries(result[0]).map(([dir, v]) => [dir, v.get_string()[0]]);
+                } catch (directoriesError) {
+                    this._logger.warn("Available directiories could not be fetched! Falling back to mount point.");
+                    this.directories = []
+                }
+
+                enableBrowsing();
+            });
+        });
     }
 
     onUnmounted(proxy, sender) {
@@ -1343,15 +1442,13 @@ class SFTPModule extends KDECModule {
             this.menuItem.button_enabled = false;
         }
 
-        try {
-            let mountError = this.proxy.getMountErrorSync()[0];
-
-            if (mountError != "") {
+        this.proxy.getMountErrorRemote(([mountError], error) => {
+            if (error !== null) {
+                this._logger.error("Error while getting error information about mount", error);
+            } else if (mountError != "") {
                 this._logger.error(`Error while mounting: ${mountError}`);
             }
-        } catch (error) {
-            this._logger.error("Error while getting error information about mount", error);
-        }
+        });
     }
 
     startBrowsing() {
@@ -1427,7 +1524,7 @@ class SFTPModule extends KDECModule {
         )
 
         // Disable or enable button based upon read mounted state
-        this.menuItem.button_enabled = this.mounted;
+        this.menuItem.button_enabled = this.mounted && this._pathsLoaded;
 
         this.menuItem._signals.connect(this.menuItem, "activate", this._onMenuItemActivate.bind(this));
     }
@@ -1494,11 +1591,9 @@ class SMSModule extends KDECModule {
                 if (SMSObject["phone_number"] && SMSObject["message"]) {
                     let phoneNumber = SMSObject["phone_number"].replace(" ", "");
 
-                    let success = this.proxy.sendSMS(phoneNumber, SMSObject["message"]);
-
-                    if (success == true) {
+                    this.proxy.sendSMS(phoneNumber, SMSObject["message"], () => {
                         this._logger.debug(`Sent SMS to '${phoneNumber.toString()}' with message: ${SMSObject["message"].toString()}`);
-                    }
+                    });
                 } else {
                     this._logger.error("Got malformed response from dialog. Either 'phone_number' or 'message' is missing!");
                 }
