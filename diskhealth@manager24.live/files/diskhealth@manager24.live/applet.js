@@ -38,6 +38,7 @@ const IFACE_PARTITION = UDISKS + ".Partition";
 const USED_INTERFACES = [IFACE_DRIVE, IFACE_ATA, IFACE_NVME, IFACE_BLOCK, IFACE_FILESYSTEM, IFACE_PARTITION];
 
 const TEST_POLL_SECONDS = 20;
+const SMALLEST_USB_DRIVE = 100e9;
 // Several changes in a row lead to one update
 const EVALUATE_DELAY_MS = 300;
 const RESCAN_DELAY_MS = 500;
@@ -202,6 +203,15 @@ function isCancelledByUser(error) {
 
 function errorText(error) {
     return error.message.replace(/^GDBus\.Error:\S+:\s*/, "");
+}
+
+// USB sticks, memory cards, phones, cameras, navigation devices and the like. They have no health data.
+// Most of them have removable media. UDisks2 knows some sticks by their name and calls them "thumb",
+// and the rest is recognized by its size, which is too small for a hard disk or an SSD of today.
+function isPortableStorage(drive) {
+    return prop(drive, "MediaRemovable", false) ||
+        prop(drive, "MediaCompatibility", []).includes("thumb") ||
+        (prop(drive, "ConnectionBus", "") === "usb" && prop(drive, "Size", 0) < SMALLEST_USB_DRIVE);
 }
 
 // "Optical" is only set while a disc is inserted
@@ -970,9 +980,7 @@ class DiskHealthApplet extends Applet.TextIconApplet {
                 continue;
             const ata = object.get_interface(IFACE_ATA);
             const nvme = object.get_interface(IFACE_NVME);
-            // USB sticks, memory cards and floppy disks have removable media
-            const isStick = prop(drive, "MediaRemovable", false);
-            if (!nvme && !prop(ata, "SmartSupported", false) && (isStick || !this.showWithoutSmart))
+            if (!nvme && !prop(ata, "SmartSupported", false) && (isPortableStorage(drive) || !this.showWithoutSmart))
                 continue;
             const path = object.get_object_path();
             const disk = this._disks.get(path) || { path, attributes: null, asleep: false, failed: false, checking: false };
