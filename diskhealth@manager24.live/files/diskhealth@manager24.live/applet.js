@@ -107,6 +107,17 @@ function dateText(seconds) {
     return GLib.DateTime.new_from_unix_local(seconds).format("%x");
 }
 
+// How many days ago something was, by the calendar
+function ageText(seconds) {
+    const midnight = time => time.add_seconds(-(time.get_hour() * 3600 + time.get_minute() * 60 + time.get_seconds()));
+    const span = midnight(GLib.DateTime.new_now_local()).difference(midnight(GLib.DateTime.new_from_unix_local(seconds)));
+    // Rounded, because a day with a change to or from daylight saving time has 23 or 25 hours
+    const days = Math.round(span / GLib.TIME_SPAN_DAY);
+    if (days <= 0)
+        return _("today");
+    return days === 1 ? _("yesterday") : ngettext("%d day ago", "%d days ago", days).format(days);
+}
+
 // The time as the clock in the panel shows it
 function timeText(seconds) {
     const format = DESKTOP_SETTINGS.get_boolean("clock-use-24h") ? "%H:%M" : "%-l:%M %p";
@@ -133,6 +144,13 @@ function call(proxy, method, parameters, flags = Gio.DBusCallFlags.NONE, timeout
             }
         });
     });
+}
+
+// With INHERIT_FDS, GLib can use posix_spawn(). Otherwise it copies the page tables of the whole desktop
+// with fork(), and nothing moves on the screen in the meantime. No files are passed on by this, because
+// Cinnamon opens them with "close on exec", and pkexec closes all others.
+function startProcess(argv, flags) {
+    return Gio.Subprocess.new(argv, flags | Gio.SubprocessFlags.INHERIT_FDS);
 }
 
 // Returns the type of a file, or null if it does not exist
@@ -455,6 +473,13 @@ class DriveMenuItem extends PopupMenu.PopupSubMenuMenuItem {
         return grid;
     }
 
+    updateStatus() {
+        const checking = this._applet.showsChecking(this._disk);
+        const status = this._disk.health.status;
+        this._status.set_text(checking ? _("Checking…") : Health.statusText(status));
+        this._status.style_class = "diskhealth-status " + (checking ? "diskhealth-active" : "diskhealth-" + status);
+    }
+
     update(disk) {
         this._disk = disk;
         const health = disk.health;
@@ -473,9 +498,7 @@ class DriveMenuItem extends PopupMenu.PopupSubMenuMenuItem {
             this._progressBar.set_width(Math.round(PROGRESS_WIDTH * global.ui_scale * Math.max(2, progress.percent || 0) / 100));
         }
 
-        const checking = this._applet.showsChecking(disk);
-        this._status.set_text(checking ? _("Checking…") : Health.statusText(health.status));
-        this._status.style_class = "diskhealth-status " + (checking ? "diskhealth-active" : "diskhealth-" + health.status);
+        this.updateStatus();
         this._life.set_text(health.life === null ? "" : _("%s%%").format(Health.num(health.life)));
         this._temperature.set_text(health.temp === null ? "" : Health.celsius(health.temp));
 
@@ -553,7 +576,10 @@ class DriveMenuItem extends PopupMenu.PopupSubMenuMenuItem {
             add(_("Powered on for"), Health.hoursText(health.hours));
         for (const [label, value] of disk.extraRows)
             add(label, value);
-        add(_("Last self-test"), this._lastTestText());
+        if (health.test) {
+            add(_("Short self-test"), this._lastTestText("short"));
+            add(_("Long self-test"), this._lastTestText("extended"));
+        }
         if (disk.mounts.length)
             add(_("Used as"), disk.mounts.map(shortenPath).join(", "));
         add(_("Connection"), disk.connection);
@@ -561,26 +587,18 @@ class DriveMenuItem extends PopupMenu.PopupSubMenuMenuItem {
         add(_("Firmware"), disk.firmware);
         if (this._applet.showSerial)
             add(_("Serial number"), disk.serial);
-        if (disk.smart && disk.smart.updated)
+        // The time of the last check is at the top of the menu. It only differs for drives that were not reached.
+        if (disk.smart && disk.smart.updated && (disk.asleep || disk.failed || this._applet.needsPassword(disk)))
             add(_("Last checked"), dateText(disk.smart.updated) + " " + timeText(disk.smart.updated));
         return rows;
     }
 
-    _lastTestText() {
-        const test = this._disk.health.test;
-        if (!test)
-            return null;
-        const progress = this._applet.testProgress(this._disk);
-        if (progress)
-            return progress.text;
-        const last = this._applet.stateFor(this._disk).lastTest;
-        if (last && last.status === test.status) {
-            const text = last.type === "extended" ? _("%s (long, %s)")
-                : last.type === "short" ? _("%s (short, %s)") : _("%s (%s)");
-            return text.format(test.text, dateText(last.time));
-        }
-        // Drives report "success" as well if no test was ever run
-        return test.status === "success" ? _("No errors or never run") : test.text;
+    // Drives only tell the result of the last test, not when it was. So this is what the applet has seen itself.
+    _lastTestText(type) {
+        const last = (this._applet.stateFor(this._disk).results || {})[type];
+        if (!last)
+            return _("None recorded");
+        return last.status ? _("%s, %s").format(Health.testResult(last.status).text, ageText(last.time)) : ageText(last.time);
     }
 
     // The overview in two halves side by side, which keeps the menu short
@@ -867,7 +885,7 @@ class DiskHealthApplet extends Applet.TextIconApplet {
     _setPermission(allowed) {
         this._withoutPassword = allowed;
         if (allowed)
-            this._writeFile(this._stateFolder(), "without-password", "").catch(e => global.logWarning("%s: %s".format(UUID, e.message)));
+            this._writeFile(this._stateFolder(), "without-password", "1\n").catch(e => global.logWarning("%s: %s".format(UUID, e.message)));
         else
             Gio.File.new_for_path(this._permissionMarker()).delete_async(GLib.PRIORITY_DEFAULT, null, null);
         this._queueEvaluate();
@@ -901,7 +919,8 @@ class DiskHealthApplet extends Applet.TextIconApplet {
                 this._notify(_("The permission could not be changed"), message, "caution");
         };
         try {
-            const process = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDIN_PIPE | Gio.SubprocessFlags.STDERR_PIPE);
+            const input = allow ? Gio.SubprocessFlags.STDIN_PIPE : Gio.SubprocessFlags.NONE;
+            const process = startProcess(argv, input | Gio.SubprocessFlags.STDERR_PIPE);
             process.communicate_utf8_async(allow ? permissionRule(GLib.get_user_name()) : null, this._cancellable, (source, result) => {
                 try {
                     const [, , errors] = source.communicate_utf8_finish(result);
@@ -1271,7 +1290,6 @@ class DiskHealthApplet extends Applet.TextIconApplet {
         if (this.isCheckingAll)
             return;
         this.isCheckingAll = true;
-        const done = this._checkAll(true);
         const shownLongEnough = new Promise(resolve => {
             this._checkingId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, MIN_CHECKING_MS, () => {
                 this._checkingId = 0;
@@ -1280,11 +1298,14 @@ class DiskHealthApplet extends Applet.TextIconApplet {
                 return GLib.SOURCE_REMOVE;
             });
         });
-        this._evaluate();
-        await Promise.all([done, shownLongEnough]);
+        for (const item of this._items.values())
+            item.updateStatus();
+        this._updateSummary();
+        await Promise.all([this._checkAll(true), shownLongEnough]);
         this.isCheckingAll = false;
         if (this._removed)
             return;
+        this._stopTimer("_evaluateId");
         this._evaluate();
     }
 
@@ -1376,7 +1397,9 @@ class DiskHealthApplet extends Applet.TextIconApplet {
             return;
         this._evaluateId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, EVALUATE_DELAY_MS, () => {
             this._evaluateId = 0;
-            this._evaluate();
+            // As long as "Checking…" is shown for all drives, the timer of it does this at the end
+            if (!this._checkingId)
+                this._evaluate();
             return GLib.SOURCE_REMOVE;
         });
     }
@@ -1965,8 +1988,7 @@ class DiskHealthApplet extends Applet.TextIconApplet {
         if (test.level === "good" && type && state.test.running && state.test.latest && now() - state.test.latest.time < DAY_SECONDS)
             state.durations = Object.assign({}, state.durations, { [type]: now() - state.test.started });
         if (test.level === "good" || test.level === "bad")
-            state.completed = Object.assign({}, state.completed, { [type || "short"]: now() });
-        state.lastTest = { type: state.test.type, status: test.status, time: now() };
+            state.results = Object.assign({}, state.results, { [type || "unknown"]: { status: test.status, time: now() } });
         delete state.test;
         // The failed test is reported right here, not once more as a new problem
         if (test.level === "bad")
@@ -2178,9 +2200,10 @@ class DiskHealthApplet extends Applet.TextIconApplet {
     _isDue(disk, type) {
         if (!(type === "short" ? this.autoShort : this.autoLong))
             return false;
-        const { completed = {} } = this.stateFor(disk);
+        const results = this.stateFor(disk).results || {};
+        const time = name => results[name] ? results[name].time : 0;
         // A long test includes everything that the short one does
-        const last = type === "short" ? Math.max(completed.short || 0, completed.extended || 0) : completed.extended || 0;
+        const last = type === "short" ? Math.max(time("short"), time("extended"), time("unknown")) : time("extended");
         const days = type === "short" ? this.autoShortDays
             : Math.max(MIN_LONG_TEST_DAYS, disk.kind === "ssd" ? this.autoLongDaysSsd : this.autoLongDays);
         return now() - last >= days * DAY_SECONDS;
@@ -2309,7 +2332,7 @@ class DiskHealthApplet extends Applet.TextIconApplet {
             : [this._installer, "install", "--noninteractive", "smartmontools"];
         let process;
         try {
-            process = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_PIPE);
+            process = startProcess(argv, Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_PIPE);
         } catch (e) {
             this._notify(_("smartmontools could not be installed"), e.message, "caution");
             return;
@@ -2363,7 +2386,7 @@ class DiskHealthApplet extends Applet.TextIconApplet {
         const argv = ["pkexec", smartctl, ...options, ...(deviceType ? ["-d", deviceType] : []), disk.device];
         let process;
         try {
-            process = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE);
+            process = startProcess(argv, Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE);
         } catch (e) {
             failed(e.message);
             return;
@@ -2440,8 +2463,13 @@ class DiskHealthApplet extends Applet.TextIconApplet {
                 }
                 for (const disk of Object.values(this._state.disks)) {
                     // Versions before 1.3 only stored the last test
-                    if (!disk.completed && disk.lastTest && disk.lastTest.status === "success")
-                        disk.completed = { [disk.lastTest.type || "short"]: disk.lastTest.time };
+                    // Versions before 1.6.9 only stored the result of the last test
+                    for (const [type, time] of Object.entries(disk.completed || {})) {
+                        const isLast = disk.lastTest && disk.lastTest.type === type && disk.lastTest.time === time;
+                        disk.results = Object.assign({ [type]: { status: isLast ? disk.lastTest.status : "", time } }, disk.results);
+                    }
+                    delete disk.completed;
+                    delete disk.lastTest;
                     // Serious problems are announced again after every login
                     for (const key of Object.keys(disk.seen)) {
                         if (/^(failing|attribute|critical|selftest)/.test(key))
