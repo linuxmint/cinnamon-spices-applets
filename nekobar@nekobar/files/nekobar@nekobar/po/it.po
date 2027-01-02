@@ -1,0 +1,298 @@
+# Nekobar - Italian
+msgid ""
+msgstr ""
+"Project-Id-Version: nekobar@nekobar\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-30 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: applet.js
+#, javascript-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d giorno"
+msgstr[1] "%d giorni"
+
+#: applet.js
+#, javascript-format
+msgid "%s (level %d)"
+msgstr "%s (livello %d)"
+
+#: applet.js
+#, javascript-format
+msgid "%s reached level %d!"
+msgstr "%s è al livello %d!"
+
+#: pet.js
+msgid "*stretches* Good morning!"
+msgstr "*stiracchia* Buongiorno!"
+
+#: json-strings.js
+msgid "A tamagotchi kitty living in your panel"
+msgstr "Un gattino tamagotchi che vive nel pannello"
+
+#: applet.js
+msgid "Accessories"
+msgstr "Accessori"
+
+#: json-strings.js
+msgid "Applet width (horizontal panels only)"
+msgstr "Larghezza dell'applet (solo nei pannelli orizzontali)"
+
+#: sprites.js json-strings.js
+msgid "Black"
+msgstr "Nero"
+
+#: sprites.js
+msgid "Bow"
+msgstr "Fiocco"
+
+#: sprites.js json-strings.js
+msgid "Calico"
+msgstr "Tricolore"
+
+#: pet.js
+msgid "Can I have a cuddle?"
+msgstr "Mi fai due coccole?"
+
+#: json-strings.js
+msgid "Chases the mouse pointer"
+msgstr "Rincorre il puntatore del mouse"
+
+#: applet.js
+msgid "Clean"
+msgstr "Pulisci"
+
+#: json-strings.js
+msgid "Coat"
+msgstr "Manto"
+
+#: sprites.js
+msgid "Crown"
+msgstr "Corona"
+
+#: applet.js
+msgid "Cuddle"
+msgstr "Coccola"
+
+#: pet.js
+msgid "Cuddles"
+msgstr "Coccole"
+
+#: pet.js
+msgid "Energy"
+msgstr "Energia"
+
+#: applet.js
+msgid "Feed"
+msgstr "Pappa"
+
+#: pet.js
+msgid "Food"
+msgstr "Pappa"
+
+#: pet.js
+msgid "Fun"
+msgstr "Gioco"
+
+#: pet.js
+msgid "Good night…"
+msgstr "Buonanotte…"
+
+#: sprites.js json-strings.js
+msgid "Grey tabby"
+msgstr "Grigio tigrato"
+
+#: json-strings.js
+msgid "How demanding it is"
+msgstr "Quanto è esigente"
+
+#: json-strings.js
+msgid "How quickly food, fun, cuddles… run down"
+msgstr "Velocità con cui calano fame, gioco, coccole…"
+
+#: pet.js
+msgid "Hygiene"
+msgstr "Pulizia"
+
+#: pet.js
+msgid "I can't keep my eyes open…"
+msgstr "Mi si chiudono gli occhietti…"
+
+#: pet.js
+msgid "I'm a happy kitty!"
+msgstr "Sono un gattino felice!"
+
+#: pet.js
+msgid "I'm bored… shall we play?"
+msgstr "Mi annoio… giochiamo?"
+
+#: pet.js
+msgid "I'm completely full, thank you!"
+msgstr "Sono pienissimo, grazie!"
+
+#: pet.js
+msgid "I'm hungry as a wolf. Well, as a cat!"
+msgstr "Ho una fame da lupo. Anzi, da gatto!"
+
+#: pet.js
+msgid "I'm not sleepy at all!"
+msgstr "Non ho nemmeno un po' di sonno!"
+
+#: pet.js
+msgid "It's already sparkling clean!"
+msgstr "È già tutto splendente!"
+
+#: applet.js
+msgid "Keep it up!"
+msgstr "Continua così!"
+
+#: applet.js
+#, javascript-format
+msgid "Level %d (%d%%) · %s"
+msgstr "Livello %d (%d%%) · %s"
+
+#: applet.js
+#, javascript-format
+msgid "Level %d!"
+msgstr "Livello %d!"
+
+#: sprites.js
+msgid "Little bell"
+msgstr "Campanellino"
+
+#: sprites.js
+msgid "Little flower"
+msgstr "Fiorellino"
+
+#: pet.js
+msgid "Meow!"
+msgstr "Miao!"
+
+#: pet.js
+msgid "Mmm, it smells so fresh!"
+msgstr "Che profumino di pulito!"
+
+#: json-strings.js
+msgid "Name"
+msgstr "Nome"
+
+#: json-strings.js
+msgid "Nekobar"
+msgstr "Nekobar"
+
+#: applet.js
+#, javascript-format
+msgid "New accessory: %s (right-click the kitty)"
+msgstr "Nuovo accessorio: %s (tasto destro sul gattino)"
+
+#: pet.js
+msgid "Nom nom nom!"
+msgstr "Gnam gnam gnam!"
+
+#: sprites.js
+msgid "None"
+msgstr "Niente"
+
+#: json-strings.js
+msgid "Normal"
+msgstr "Normale"
+
+#: json-strings.js
+msgid "Notify me when it needs something"
+msgstr "Avvisami quando ha bisogno di qualcosa"
+
+#: sprites.js json-strings.js
+msgid "Orange tabby"
+msgstr "Rosso tigrato"
+
+#: json-strings.js
+msgid "Panel"
+msgstr "Pannello"
+
+#: sprites.js
+msgid "Party hat"
+msgstr "Cappellino festa"
+
+#: applet.js
+msgid "Play"
+msgstr "Gioca"
+
+#: pet.js
+msgid "Purrrrr…"
+msgstr "Prrrrrr…"
+
+#: json-strings.js
+msgid "Relaxed"
+msgstr "Rilassato"
+
+#: json-strings.js
+msgid "Room to stroll"
+msgstr "Spazio per passeggiare"
+
+#: sprites.js
+msgid "Santa hat"
+msgstr "Berretto di Natale"
+
+#: sprites.js json-strings.js
+msgid "Siamese"
+msgstr "Siamese"
+
+#: applet.js
+msgid "Sleep"
+msgstr "Nanna"
+
+#: pet.js
+msgid "Sleeping… zzz"
+msgstr "Sta dormendo… zzz"
+
+#: json-strings.js
+msgid "Spoiled"
+msgstr "Viziato"
+
+#: json-strings.js
+msgid "The kitty"
+msgstr "Il gattino"
+
+#: pet.js
+msgid "The yarn ball! Get it!"
+msgstr "Il gomitolo! Prendilo!"
+
+#: pet.js
+msgid "There's a funny smell in here…"
+msgstr "Qui c'è un certo odorino…"
+
+#: pet.js
+msgid "Too tired to play… *yawn*"
+msgstr "Troppo stanco per giocare… *sbadiglio*"
+
+#: sprites.js json-strings.js
+msgid "Tuxedo"
+msgstr "Smoking"
+
+#: applet.js
+msgid "Wake up"
+msgstr "Sveglia"
+
+#: sprites.js json-strings.js
+msgid "White"
+msgstr "Bianco"
+
+#: pet.js
+msgid "Zzz… purr… zzz…"
+msgstr "Ronf… prrr… ronf…"
+
+#: json-strings.js
+msgid "px"
+msgstr "px"
+
+#: applet.js
+#, javascript-format
+msgid "“%s”"
+msgstr "«%s»"

@@ -1,0 +1,8 @@
+{
+    "uuid": "nekobar@nekobar",
+    "name": "Nekobar",
+    "description": "A tamagotchi kitty living in your panel",
+    "version": "1.1.0",
+    "max-instances": 1,
+    "multiversion": false
+}
