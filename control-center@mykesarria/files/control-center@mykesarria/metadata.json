@@ -1,0 +1,8 @@
+{
+  "uuid": "control-center@mykesarria",
+  "name": "Control Center",
+  "description": "Wi-Fi, Bluetooth, sound, brightness, media, notifications and power in one popup that follows your theme.",
+  "version": "1.0.0",
+  "max-instances": -1,
+  "cinnamon-version": ["6.6", "6.8"]
+}

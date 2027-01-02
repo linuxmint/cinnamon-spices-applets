@@ -1,0 +1,468 @@
+{
+    "preferences-layout": {
+        "type": "layout",
+        "pages": [
+            "general",
+            "shortcuts",
+            "custom",
+            "size",
+            "integrations"
+        ],
+        "general": {
+            "type": "page",
+            "title": "General",
+            "sections": [
+                "panel",
+                "header",
+                "appearance"
+            ]
+        },
+        "panel": {
+            "type": "section",
+            "title": "Panel",
+            "keys": [
+                "panel-mode",
+                "show-battery-percentage",
+                "scroll-volume",
+                "key-open"
+            ]
+        },
+        "appearance": {
+            "type": "section",
+            "title": "Appearance",
+            "keys": [
+                "accent-source",
+                "accent-color",
+                "tile-icon-style",
+                "square-media-artwork",
+                "media-timeline-style"
+            ]
+        },
+        "shortcuts": {
+            "type": "page",
+            "title": "Shortcuts",
+            "sections": [
+                "shortcut-order"
+            ]
+        },
+        "shortcut-order": {
+            "type": "section",
+            "title": "Order and visibility",
+            "keys": [
+                "shortcut-order-editor"
+            ]
+        },
+        "integrations": {
+            "type": "page",
+            "title": "More controls",
+            "sections": [
+                "sliders",
+                "integrations-options",
+                "about"
+            ]
+        },
+        "sliders": {
+            "type": "section",
+            "title": "Volume and brightness",
+            "keys": [
+                "show-audio",
+                "show-brightness"
+            ]
+        },
+        "integrations-options": {
+            "type": "section",
+            "title": "Additional controls",
+            "keys": [
+                "show-notification-center",
+                "show-media",
+                "show-printers",
+                "show-displays",
+                "show-drives"
+            ]
+        },
+        "about": {
+            "type": "section",
+            "title": "Availability",
+            "keys": [
+                "availability-note"
+            ]
+        },
+        "size": {
+            "type": "page",
+            "title": "Size",
+            "sections": [
+                "popup-size"
+            ]
+        },
+        "popup-size": {
+            "type": "section",
+            "title": "Dimensions and spacing",
+            "keys": [
+                "popup-width",
+                "popup-gap",
+                "flexible-height",
+                "popup-height",
+                "buttons-per-page",
+                "tile-layout",
+                "footer-button-height",
+                "reset-popup-size",
+                "size-note"
+            ]
+        },
+        "custom": {
+            "type": "page",
+            "title": "Custom buttons",
+            "sections": [
+                "custom-buttons"
+            ]
+        },
+        "custom-buttons": {
+            "type": "section",
+            "title": "Your buttons",
+            "keys": [
+                "custom-shortcuts-editor"
+            ]
+        },
+        "header": {
+            "type": "section",
+            "title": "Header",
+            "keys": [
+                "header-custom",
+                "header-icon",
+                "header-icon-size",
+                "header-text",
+                "header-note"
+            ]
+        }
+    },
+    "panel-mode": {
+        "type": "combobox",
+        "default": "grouped",
+        "description": "Panel appearance",
+        "options": {
+            "Grouped indicators (default)": "grouped",
+            "Compact icon": "compact"
+        }
+    },
+    "show-battery-percentage": {
+        "type": "switch",
+        "default": true,
+        "description": "Show battery percentage on the panel"
+    },
+    "scroll-volume": {
+        "type": "switch",
+        "default": false,
+        "description": "Change volume by scrolling on the panel"
+    },
+    "key-open": {
+        "type": "keybinding",
+        "default": "",
+        "description": "Keyboard shortcut to open Control Center"
+    },
+    "accent-source": {
+        "type": "combobox",
+        "default": "theme",
+        "description": "Accent for active items",
+        "options": {
+            "Theme color": "theme",
+            "Custom color": "custom",
+            "Neutral (no accent)": "none"
+        }
+    },
+    "accent-color": {
+        "type": "colorchooser",
+        "default": "rgb(53,132,228)",
+        "description": "Custom accent color",
+        "dependency": "accent-source=custom",
+        "tooltip": "Also used when the theme has no accent color."
+    },
+    "tile-icon-style": {
+        "type": "combobox",
+        "default": "icon",
+        "description": "Tile icons",
+        "tooltip": "A bare icon keeps tiles clean. Without color, icons follow the theme text (white on dark themes, black on light ones); the tile surface still shows when a control is on. The circle fills with the accent color when the control is on.",
+        "options": {
+            "Icon only": "icon",
+            "Icon only, without color": "mono",
+            "Icon in a circle": "circle"
+        }
+    },
+    "tile-layout": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Tile layout",
+        "options": {
+            "Automatic": "auto",
+            "Tall (roomier spacing)": "tall",
+            "Compact (tighter spacing)": "compact"
+        }
+    },
+    "shortcut-order": {
+        "type": "generic",
+        "default": [
+            {
+                "id": "network"
+            },
+            {
+                "id": "wifi"
+            },
+            {
+                "id": "virtual-networks"
+            },
+            {
+                "id": "bluetooth"
+            },
+            {
+                "id": "vpn"
+            },
+            {
+                "id": "airplane"
+            },
+            {
+                "id": "power-mode"
+            },
+            {
+                "id": "microphone"
+            },
+            {
+                "id": "notifications"
+            },
+            {
+                "id": "nightlight"
+            },
+            {
+                "id": "keyboard"
+            },
+            {
+                "id": "monitors"
+            }
+        ]
+    },
+    "shortcut-order-editor": {
+        "type": "custom",
+        "file": "order-settings.py",
+        "widget": "ShortcutOrder",
+        "description": "Shortcut order"
+    },
+    "show-network": {
+        "type": "switch",
+        "default": true,
+        "description": "Ethernet"
+    },
+    "show-virtual-networks": {
+        "type": "switch",
+        "default": true,
+        "description": "Virtual networks"
+    },
+    "show-bluetooth": {
+        "type": "switch",
+        "default": true,
+        "description": "Bluetooth"
+    },
+    "show-airplane": {
+        "type": "switch",
+        "default": true,
+        "description": "Airplane mode"
+    },
+    "show-printers": {
+        "type": "switch",
+        "default": true,
+        "description": "Printers"
+    },
+    "show-displays": {
+        "type": "switch",
+        "default": true,
+        "description": "External monitor brightness (DDC/CI)"
+    },
+    "show-media": {
+        "type": "switch",
+        "default": true,
+        "description": "Media controls"
+    },
+    "media-timeline-style": {
+        "type": "combobox",
+        "default": "accent",
+        "description": "Media timeline",
+        "tooltip": "Without color, the played part follows the theme text (white on dark themes, black on light ones), like the tile icons without color.",
+        "dependency": "show-media",
+        "options": {
+            "Accent color": "accent",
+            "Without color": "mono"
+        }
+    },
+    "square-media-artwork": {
+        "type": "switch",
+        "default": false,
+        "description": "Square frame for media artwork",
+        "tooltip": "Keep the full image inside a rounded square. When disabled, preserve its original proportions without a frame.",
+        "dependency": "show-media"
+    },
+    "show-vpn": {
+        "type": "switch",
+        "default": true,
+        "description": "VPN"
+    },
+    "show-audio": {
+        "type": "switch",
+        "default": true,
+        "description": "Volume"
+    },
+    "show-microphone": {
+        "type": "switch",
+        "default": true,
+        "description": "Microphone"
+    },
+    "show-notifications": {
+        "type": "switch",
+        "default": true,
+        "description": "Do not disturb"
+    },
+    "show-notification-center": {
+        "type": "switch",
+        "default": true,
+        "description": "Notification center",
+        "tooltip": "Show notification history and the bell in Control Center. Other notification applets remain available."
+    },
+    "show-nightlight": {
+        "type": "switch",
+        "default": true,
+        "description": "Night light"
+    },
+    "show-keyboard": {
+        "type": "switch",
+        "default": true,
+        "description": "Keyboard backlight"
+    },
+    "show-brightness": {
+        "type": "switch",
+        "default": true,
+        "description": "Brightness"
+    },
+    "show-drives": {
+        "type": "switch",
+        "default": true,
+        "description": "Removable devices"
+    },
+    "availability-note": {
+        "type": "label",
+        "description": "Unavailable hardware is hidden automatically. Appearance follows the Cinnamon and icon themes."
+    },
+    "show-wifi": {
+        "type": "switch",
+        "default": true,
+        "description": "Wi-Fi"
+    },
+    "show-power-mode": {
+        "type": "switch",
+        "default": true,
+        "description": "Power mode"
+    },
+    "popup-width": {
+        "type": "spinbutton",
+        "default": 420,
+        "min": 320,
+        "max": 800,
+        "step": 10,
+        "units": "px",
+        "description": "Popup width"
+    },
+    "popup-gap": {
+        "type": "spinbutton",
+        "default": 2,
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "units": "px",
+        "description": "Distance from the panel",
+        "tooltip": "Space between Control Center and the panel. Use 0 to place them next to each other."
+    },
+    "flexible-height": {
+        "type": "switch",
+        "default": true,
+        "description": "Flexible height"
+    },
+    "popup-height": {
+        "type": "spinbutton",
+        "default": 640,
+        "min": 360,
+        "max": 1000,
+        "step": 10,
+        "units": "px",
+        "dependency": "!flexible-height",
+        "description": "Custom minimum height"
+    },
+    "footer-button-height": {
+        "type": "spinbutton",
+        "default": 64,
+        "min": 56,
+        "max": 104,
+        "step": 4,
+        "units": "px",
+        "description": "Minimum session button height"
+    },
+    "reset-popup-size": {
+        "type": "button",
+        "description": "Restore default sizes",
+        "callback": "resetPopupSize"
+    },
+    "size-note": {
+        "type": "label",
+        "description": "Width stays fixed. Flexible height fits the content. Disable it to choose a minimum height; content can still grow without scrolling."
+    },
+    "custom-shortcuts": {
+        "type": "generic",
+        "default": []
+    },
+    "custom-shortcuts-editor": {
+        "type": "custom",
+        "file": "custom-settings.py",
+        "widget": "CustomShortcuts",
+        "description": "Custom buttons"
+    },
+    "buttons-per-page": {
+        "type": "spinbutton",
+        "default": 6,
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "description": "Buttons per page"
+    },
+    "header-custom": {
+        "type": "switch",
+        "default": false,
+        "description": "Customize header icon and text"
+    },
+    "header-icon": {
+        "type": "iconfilechooser",
+        "default": "start-here-symbolic",
+        "default_icon": "start-here-symbolic",
+        "dependency": "header-custom",
+        "description": "Header icon"
+    },
+    "header-icon-size": {
+        "type": "spinbutton",
+        "default": 24,
+        "min": 16,
+        "max": 48,
+        "step": 2,
+        "units": "px",
+        "dependency": "header-custom",
+        "description": "Header icon size",
+        "tooltip": "Between 16 and 48 px to keep the header aligned."
+    },
+    "header-text": {
+        "type": "entry",
+        "default": "",
+        "dependency": "header-custom",
+        "description": "Header text (optional)"
+    },
+    "header-note": {
+        "type": "label",
+        "description": "The automatic icon follows the Cinnamon application menu. Leave text empty to show only the icon."
+    },
+    "show-monitors": {
+        "type": "switch",
+        "default": true,
+        "description": "Monitors"
+    }
+}

@@ -1,0 +1,1527 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr "Project-Id-Version: Control Center\nPO-Revision-Date: 2026-12-28 12:00+0000\nLast-Translator: Control Center maintainers\nLanguage-Team: English\nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d connected"
+msgid_plural "%d connected"
+msgstr[0] "%d connected"
+msgstr[1] "%d connected"
+
+msgid "%d monitor"
+msgid_plural "%d monitors"
+msgstr[0] "%d monitor"
+msgstr[1] "%d monitors"
+
+msgid "%d print job"
+msgid_plural "%d print jobs"
+msgstr[0] "%d print job"
+msgstr[1] "%d print jobs"
+
+msgid "Accent for active items"
+msgstr "Accent for active items"
+
+msgid "Action failed. Check the service or permissions."
+msgstr "Action failed. Check the service or permissions."
+
+msgid "Active device"
+msgstr "Active device"
+
+msgid "Active now"
+msgstr "Active now"
+
+msgid "Add a VPN connection in Network Settings."
+msgstr "Add a VPN connection in Network Settings."
+
+msgid "Adjust the schedule and color temperature in Cinnamon settings."
+msgstr "Adjust the schedule and color temperature in Cinnamon settings."
+
+msgid "Airplane mode"
+msgstr "Airplane mode"
+
+msgid "Appearance"
+msgstr "Appearance"
+
+msgid "Authentication failed. Check the password and try again."
+msgstr "Authentication failed. Check the password and try again."
+
+msgid "Automatic"
+msgstr "Automatic"
+
+msgid "Available"
+msgstr "Available"
+
+msgid "Available networks"
+msgstr "Available networks"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "Blocked"
+msgstr "Blocked"
+
+msgid "Blocked by hardware"
+msgstr "Blocked by hardware"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Bluetooth Manager can manage the adapter and pairing."
+msgstr "Bluetooth Manager can manage the adapter and pairing."
+
+msgid "Bluetooth device"
+msgstr "Bluetooth device"
+
+msgid "Bluetooth is off"
+msgstr "Bluetooth is off"
+
+msgid "Bluetooth is on"
+msgstr "Bluetooth is on"
+
+msgid "Bluetooth must be turned off before enabling Airplane mode."
+msgstr "Bluetooth must be turned off before enabling Airplane mode."
+
+msgid "Bluetooth unavailable"
+msgstr "Bluetooth unavailable"
+
+msgid "Brightness"
+msgstr "Brightness"
+
+msgid "Cable unplugged"
+msgstr "Cable unplugged"
+
+msgid "Change volume by scrolling on the panel"
+msgstr "Change volume by scrolling on the panel"
+
+msgid "Changing..."
+msgstr "Changing..."
+
+msgid "Charging"
+msgstr "Charging"
+
+msgid "Choose which notifications appear in Cinnamon settings."
+msgstr "Choose which notifications appear in Cinnamon settings."
+
+msgid "Compact (tighter spacing)"
+msgstr "Compact (tighter spacing)"
+
+msgid "Compact icon"
+msgstr "Compact icon"
+
+msgid "Configure Control Center"
+msgstr "Configure Control Center"
+
+msgid "Connect"
+msgstr "Connect"
+
+msgid "Connect an audio device or check your sound settings."
+msgstr "Connect an audio device or check your sound settings."
+
+msgid "Connected"
+msgstr "Connected"
+
+msgid "Connecting..."
+msgstr "Connecting..."
+
+msgid "Control Center"
+msgstr "Control Center"
+
+msgid "Could not change external monitor brightness. Check DDC/CI access."
+msgstr "Could not change external monitor brightness. Check DDC/CI access."
+
+msgid "Could not change the Bluetooth state. Open Bluetooth Manager."
+msgstr "Could not change the Bluetooth state. Open Bluetooth Manager."
+
+msgid "Could not change the Wi-Fi state."
+msgstr "Could not change the Wi-Fi state."
+
+msgid "Could not change the audio settings."
+msgstr "Could not change the audio settings."
+
+msgid "Could not change the network state."
+msgstr "Could not change the network state."
+
+msgid "Could not connect or disconnect the Bluetooth device."
+msgstr "Could not connect or disconnect the Bluetooth device."
+
+msgid "Could not connect or disconnect the network."
+msgstr "Could not connect or disconnect the network."
+
+msgid "Could not mount or safely remove the device."
+msgstr "Could not mount or safely remove the device."
+
+msgid "Could not select the audio device."
+msgstr "Could not select the audio device."
+
+msgid "Could not update Do Not Disturb."
+msgstr "Could not update Do Not Disturb."
+
+msgid "Could not update Night Light."
+msgstr "Could not update Night Light."
+
+msgid "Custom accent color (also used when the theme has none)"
+msgstr "Custom accent color (also used when the theme has none)"
+
+msgid "Custom color"
+msgstr "Custom color"
+
+msgid "Detect monitors"
+msgstr "Detect monitors"
+
+msgid "Detecting monitors..."
+msgstr "Detecting monitors..."
+
+msgid "Disconnect"
+msgstr "Disconnect"
+
+msgid "Disconnected"
+msgstr "Disconnected"
+
+msgid "Dismiss"
+msgstr "Dismiss"
+
+msgid "Do not disturb"
+msgstr "Do not disturb"
+
+msgid "Eject"
+msgstr "Eject"
+
+msgid "Enable DDC/CI on your monitor and check access to /dev/i2c."
+msgstr "Enable DDC/CI on your monitor and check access to /dev/i2c."
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "External monitor brightness (DDC/CI)"
+msgstr "External monitor brightness (DDC/CI)"
+
+msgid "External monitors"
+msgstr "External monitors"
+
+msgid "Fully charged"
+msgstr "Fully charged"
+
+msgid "Grouped indicators (default)"
+msgstr "Grouped indicators (default)"
+
+msgid "Hardware blocked"
+msgstr "Hardware blocked"
+
+msgid "Hidden network"
+msgstr "Hidden network"
+
+msgid "Input devices"
+msgstr "Input devices"
+
+msgid "Interfaces"
+msgstr "Interfaces"
+
+msgid "Keyboard shortcut to open Control Center"
+msgstr "Keyboard shortcut to open Control Center"
+
+msgid "Loading print queue..."
+msgstr "Loading print queue..."
+
+msgid "Loading..."
+msgstr "Loading..."
+
+msgid "Lock"
+msgstr "Lock"
+
+msgid "Log out"
+msgstr "Log out"
+
+msgid "Manage VPN connections"
+msgstr "Manage VPN connections"
+
+msgid "Manage printers"
+msgstr "Manage printers"
+
+msgid "Media controls"
+msgstr "Media controls"
+
+msgid "Media player"
+msgstr "Media player"
+
+msgid "Microphone"
+msgstr "Microphone"
+
+msgid "More options"
+msgstr "More options"
+
+msgid "Mount"
+msgstr "Mount"
+
+msgid "Mounted"
+msgstr "Mounted"
+
+msgid "Mounted devices"
+msgstr "Mounted devices"
+
+msgid "Mute"
+msgstr "Mute"
+
+msgid "Muted"
+msgstr "Muted"
+
+msgid "Wi-Fi, Bluetooth, sound, brightness, media, notifications and power in one popup that follows your theme."
+msgstr "Wi-Fi, Bluetooth, sound, brightness, media, notifications and power in one popup that follows your theme."
+
+msgid "Network"
+msgstr "Network"
+
+msgid "Network settings"
+msgstr "Network settings"
+
+msgid "Network unavailable"
+msgstr "Network unavailable"
+
+msgid "NetworkManager is unavailable."
+msgstr "NetworkManager is unavailable."
+
+msgid "Networking"
+msgstr "Networking"
+
+msgid "Networking is off"
+msgstr "Networking is off"
+
+msgid "Neutral (no accent)"
+msgstr "Neutral (no accent)"
+
+msgid "New print jobs will appear here."
+msgstr "New print jobs will appear here."
+
+msgid "Next track"
+msgstr "Next track"
+
+msgid "Night light"
+msgstr "Night light"
+
+msgid "Night light settings"
+msgstr "Night light settings"
+
+msgid "No Bluetooth adapter"
+msgstr "No Bluetooth adapter"
+
+msgid "No DDC/CI monitors detected"
+msgstr "No DDC/CI monitors detected"
+
+msgid "No audio devices"
+msgstr "No audio devices"
+
+msgid "No devices connected"
+msgstr "No devices connected"
+
+msgid "No input device"
+msgstr "No input device"
+
+msgid "No nearby networks"
+msgstr "No nearby networks"
+
+msgid "No network interfaces detected."
+msgstr "No network interfaces detected."
+
+msgid "No output device"
+msgstr "No output device"
+
+msgid "No paired devices"
+msgstr "No paired devices"
+
+msgid "No pending jobs"
+msgstr "No pending jobs"
+
+msgid "No pending print jobs"
+msgstr "No pending print jobs"
+
+msgid "No removable devices"
+msgstr "No removable devices"
+
+msgid "No saved VPN connections"
+msgstr "No saved VPN connections"
+
+msgid "Not mounted"
+msgstr "Not mounted"
+
+msgid "Notification settings"
+msgstr "Notification settings"
+
+msgid "Off"
+msgstr "Off"
+
+msgid "On"
+msgstr "On"
+
+msgid "On battery"
+msgstr "On battery"
+
+msgid "Open network"
+msgstr "Open network"
+
+msgid "Output devices"
+msgstr "Output devices"
+
+msgid "Pair a device using Bluetooth Manager."
+msgstr "Pair a device using Bluetooth Manager."
+
+msgid "Pair or remove Bluetooth devices"
+msgstr "Pair or remove Bluetooth devices"
+
+msgid "Paired"
+msgstr "Paired"
+
+msgid "Paired devices"
+msgstr "Paired devices"
+
+msgid "Panel"
+msgstr "Panel"
+
+msgid "Panel appearance"
+msgstr "Panel appearance"
+
+msgid "Partially disabled"
+msgstr "Partially disabled"
+
+msgid "Paused until tomorrow"
+msgstr "Paused until tomorrow"
+
+msgid "Pending print jobs"
+msgstr "Pending print jobs"
+
+msgid "Permission denied. Check the system authorization."
+msgstr "Permission denied. Check the system authorization."
+
+msgid "Play or pause"
+msgstr "Play or pause"
+
+msgid "Playback devices"
+msgstr "Playback devices"
+
+msgid "Power"
+msgstr "Power"
+
+msgid "Previous track"
+msgstr "Previous track"
+
+msgid "Print queue"
+msgstr "Print queue"
+
+msgid "Printer manager is unavailable. Install system-config-printer."
+msgstr "Printer manager is unavailable. Install system-config-printer."
+
+msgid "Printers"
+msgstr "Printers"
+
+msgid "Printing service unavailable"
+msgstr "Printing service unavailable"
+
+msgid "Queued"
+msgstr "Queued"
+
+msgid "Quick controls"
+msgstr "Quick controls"
+
+msgid "Recording devices"
+msgstr "Recording devices"
+
+msgid "Refresh Wi-Fi networks"
+msgstr "Refresh Wi-Fi networks"
+
+msgid "Refresh print queue"
+msgstr "Refresh print queue"
+
+msgid "Removable device settings"
+msgstr "Removable device settings"
+
+msgid "Removable devices"
+msgstr "Removable devices"
+
+msgid "Removable storage devices will appear when connected."
+msgstr "Removable storage devices will appear when connected."
+
+msgid "Safely remove this device"
+msgstr "Safely remove this device"
+
+msgid "Saved connections"
+msgstr "Saved connections"
+
+msgid "Scheduled"
+msgstr "Scheduled"
+
+msgid "Secured"
+msgstr "Secured"
+
+msgid "Saved"
+msgstr "Saved"
+
+msgid "Signal"
+msgstr "Signal"
+
+msgid "Select"
+msgstr "Select"
+
+msgid "Select output device"
+msgstr "Select output device"
+
+msgid "Selected"
+msgstr "Selected"
+
+msgid "Service unavailable"
+msgstr "Service unavailable"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Sound settings"
+msgstr "Sound settings"
+
+msgid "Tall (roomier spacing)"
+msgstr "Tall (roomier spacing)"
+
+msgid "The operation timed out. Please try again."
+msgstr "The operation timed out. Please try again."
+
+msgid "The required service or device is unavailable."
+msgstr "The required service or device is unavailable."
+
+msgid "Theme color"
+msgstr "Theme color"
+
+msgid "Tile layout"
+msgstr "Tile layout"
+
+msgid "Tile icons"
+msgstr "Tile icons"
+
+msgid "Icon only"
+msgstr "Icon only"
+
+msgid "Icon only, without color"
+msgstr "Icon only, without color"
+
+msgid "Icon in a circle"
+msgstr "Icon in a circle"
+
+msgid "A bare icon keeps tiles clean. Without color, icons follow the theme text (white on dark themes, black on light ones); the tile surface still shows when a control is on. The circle fills with the accent color when the control is on."
+msgstr "A bare icon keeps tiles clean. Without color, icons follow the theme text (white on dark themes, black on light ones); the tile surface still shows when a control is on. The circle fills with the accent color when the control is on."
+
+msgid "Try refreshing the network list."
+msgstr "Try refreshing the network list."
+
+msgid "Turn off"
+msgstr "Turn off"
+
+msgid "Turn off Airplane mode"
+msgstr "Turn off Airplane mode"
+
+msgid "Turn off Bluetooth"
+msgstr "Turn off Bluetooth"
+
+msgid "Turn off networking"
+msgstr "Turn off networking"
+
+msgid "Turn on"
+msgstr "Turn on"
+
+msgid "Turn on Airplane mode"
+msgstr "Turn on Airplane mode"
+
+msgid "Turn on Bluetooth"
+msgstr "Turn on Bluetooth"
+
+msgid "Turn on Bluetooth to see paired devices."
+msgstr "Turn on Bluetooth to see paired devices."
+
+msgid "Turn on networking"
+msgstr "Turn on networking"
+
+msgid "Unavailable hardware is hidden automatically. Appearance follows the Cinnamon and icon themes."
+msgstr "Unavailable hardware is hidden automatically. Appearance follows the Cinnamon and icon themes."
+
+msgid "Unmount"
+msgstr "Unmount"
+
+msgid "Unmute"
+msgstr "Unmute"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Visible modules"
+msgstr "Visible modules"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wi-Fi interface"
+msgstr "Wi-Fi interface"
+
+msgid "Wi-Fi off"
+msgstr "Wi-Fi off"
+
+msgid "Wired interface"
+msgstr "Wired interface"
+
+msgid "Audio device"
+msgstr "Audio device"
+
+msgid "Hide monitor brightness"
+msgstr "Hide monitor brightness"
+
+msgid "Show monitor brightness"
+msgstr "Show monitor brightness"
+
+msgid "All modules are hidden. Configure in applet preferences."
+msgstr "All modules are hidden. Configure in applet preferences."
+
+msgid "Power mode"
+msgstr "Power mode"
+
+msgid "Performance"
+msgstr "Performance"
+
+msgid "Power saver"
+msgstr "Power saver"
+
+msgid "Balanced"
+msgstr "Balanced"
+
+msgid "Cycle power mode"
+msgstr "Cycle power mode"
+
+msgid "Turn off Wi-Fi"
+msgstr "Turn off Wi-Fi"
+
+msgid "Turn on Wi-Fi"
+msgstr "Turn on Wi-Fi"
+
+msgid "Networking off"
+msgstr "Networking off"
+
+
+msgid "Could not change the power mode."
+msgstr "Could not change the power mode."
+
+msgid "Shut Down"
+msgstr "Shut Down"
+
+msgid "Open %s"
+msgstr "Open %s"
+
+msgid "Previous player"
+msgstr "Previous player"
+
+msgid "Next player"
+msgstr "Next player"
+
+msgid "Player %d of %d"
+msgstr "Player %d of %d"
+
+msgid "Bluetooth off"
+msgstr "Bluetooth off"
+
+msgid "Yesterday"
+msgstr "Yesterday"
+
+msgid "Switch to %s"
+msgstr "Switch to %s"
+
+msgid "Power settings"
+msgstr "Power settings"
+
+msgid "Power profiles unavailable"
+msgstr "Power profiles unavailable"
+
+msgid "Check that power-profiles-daemon is running."
+msgstr "Check that power-profiles-daemon is running."
+
+msgid "No wired interfaces detected."
+msgstr "No wired interfaces detected."
+
+msgid "No Wi-Fi adapters detected."
+msgstr "No Wi-Fi adapters detected."
+
+msgid "Shortcut order"
+msgstr "Shortcut order"
+
+msgid "Shortcut"
+msgstr "Shortcut"
+
+msgid "Restore default order"
+msgstr "Restore default order"
+
+msgid "Select a shortcut and use the up and down buttons. Hidden or unavailable modules keep their saved position."
+msgstr "Select a shortcut and use the up and down buttons. Hidden or unavailable modules keep their saved position."
+
+msgid "General"
+msgstr "General"
+
+msgid "Shortcuts"
+msgstr "Shortcuts"
+
+msgid "Order and visibility"
+msgstr "Order and visibility"
+
+msgid "More controls"
+msgstr "More controls"
+
+msgid "Volume and brightness"
+msgstr "Volume and brightness"
+
+msgid "Additional controls"
+msgstr "Additional controls"
+
+msgid "Availability"
+msgstr "Availability"
+
+msgid "Custom accent color"
+msgstr "Custom accent color"
+
+msgid "Also used when the theme has no accent color."
+msgstr "Also used when the theme has no accent color."
+
+msgid "Use the arrows to change the order and the switches to show or hide shortcuts."
+msgstr "Use the arrows to change the order and the switches to show or hide shortcuts."
+
+msgid "Show %s in Control Center"
+msgstr "Show %s in Control Center"
+
+msgid "Move %s up"
+msgstr "Move %s up"
+
+msgid "Move %s down"
+msgstr "Move %s down"
+
+msgid "Order runs from left to right, then top to bottom. Hidden or unavailable shortcuts keep their position."
+msgstr "Order runs from left to right, then top to bottom. Hidden or unavailable shortcuts keep their position."
+
+msgid "Size"
+msgstr "Size"
+
+msgid "Dimensions and spacing"
+msgstr "Dimensions and spacing"
+
+msgid "Popup width"
+msgstr "Popup width"
+
+msgid "Popup height"
+msgstr "Popup height"
+
+msgid "Minimum session button height"
+msgstr "Minimum session button height"
+
+msgid "Restore default sizes"
+msgstr "Restore default sizes"
+
+msgid "Sizes use logical pixels and are limited to the available screen area. All pages keep the same size; long content scrolls."
+msgstr "Sizes use logical pixels and are limited to the available screen area. All pages keep the same size; long content scrolls."
+
+msgid "px"
+msgstr "px"
+
+msgid "Custom buttons"
+msgstr "Custom buttons"
+
+msgid "Your buttons"
+msgstr "Your buttons"
+
+msgid "Enable the controls you want in Control Center. This does not turn system devices on or off."
+msgstr "Enable the controls you want in Control Center. This does not turn system devices on or off."
+
+msgid "Add buttons with your own name and icon. They appear after the system buttons. Sliders and session actions stay separate."
+msgstr "Add buttons with your own name and icon. They appear after the system buttons. Sliders and session actions stay separate."
+
+msgid "Add button"
+msgstr "Add button"
+
+msgid "No custom buttons yet."
+msgstr "No custom buttons yet."
+
+msgid "Enable button"
+msgstr "Enable button"
+
+msgid "Move up"
+msgstr "Move up"
+
+msgid "Move down"
+msgstr "Move down"
+
+msgid "Edit button"
+msgstr "Edit button"
+
+msgid "Remove button"
+msgstr "Remove button"
+
+msgid "Custom button"
+msgstr "Custom button"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Icon"
+msgstr "Icon"
+
+msgid "Command"
+msgstr "Command"
+
+msgid "Enter a name."
+msgstr "Enter a name."
+
+msgid "Enter a command."
+msgstr "Enter a command."
+
+msgid "Run command"
+msgstr "Run command"
+
+msgid "Shell syntax is not supported. Use sh -c '…' for that."
+msgstr "Shell syntax is not supported. Use sh -c '…' for that."
+
+msgid "sudo needs a terminal. Use pkexec to ask for a password."
+msgstr "sudo needs a terminal. Use pkexec to ask for a password."
+
+msgid "Use a program name, a full path or a path starting with ~/."
+msgstr "Use a program name, a full path or a path starting with ~/."
+
+msgid "Program not found."
+msgstr "Program not found."
+
+msgid "The file is not an executable program."
+msgstr "The file is not an executable program."
+
+msgid "The file can be changed by other users."
+msgstr "The file can be changed by other users."
+
+msgid "Application not installed."
+msgstr "Application not installed."
+
+msgid "Could not start."
+msgstr "Could not start."
+
+msgid "The command could not be read."
+msgstr "The command could not be read."
+
+msgid "Open application"
+msgstr "Open application"
+
+msgid "Choose application"
+msgstr "Choose application"
+
+msgid "Search applications"
+msgstr "Search applications"
+
+msgid "Program with optional arguments, e.g. firefox --private-window"
+msgstr "Program with optional arguments, e.g. firefox --private-window"
+
+msgid "Choose application…"
+msgstr "Choose application…"
+
+msgid "Use a command instead"
+msgstr "Use a command instead"
+
+msgid "Opens"
+msgstr "Opens"
+
+msgid "Pick an installed application, or type a program with arguments. It runs as your user, only when clicked, without a shell."
+msgstr "Pick an installed application, or type a program with arguments. It runs as your user, only when clicked, without a shell."
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Reference height"
+msgstr "Reference height"
+
+msgid "Width stays fixed. Height is a reference: Control Center grows vertically to fit expanded content without scrolling."
+msgstr "Width stays fixed. Height is a reference: Control Center grows vertically to fit expanded content without scrolling."
+
+msgid "Buttons per page"
+msgstr "Buttons per page"
+
+msgid "Previous controls"
+msgstr "Previous controls"
+
+msgid "Next controls"
+msgstr "Next controls"
+
+msgid "Page {0} of {1}"
+msgstr "Page {0} of {1}"
+
+msgid "Collapse volume"
+msgstr "Collapse volume"
+
+msgid "Expand volume"
+msgstr "Expand volume"
+
+msgid "Hide output devices"
+msgstr "Hide output devices"
+
+msgid "Hide media player"
+msgstr "Hide media player"
+
+msgid "Width stays fixed. Reference height applies to the main page; detail pages fit their content. Expanded content grows without scrolling."
+msgstr "Width stays fixed. Reference height applies to the main page; detail pages fit their content. Expanded content grows without scrolling."
+
+msgid "Width stays fixed. All pages fit their content and grow without scrolling."
+msgstr "Width stays fixed. All pages fit their content and grow without scrolling."
+
+msgid "Show battery percentage on the panel"
+msgstr "Show battery percentage on the panel"
+
+msgid "Width stays fixed. Flexible height fits the content. Disable it to choose a minimum height; content can still grow without scrolling."
+msgstr "Width stays fixed. Flexible height fits the content. Disable it to choose a minimum height; content can still grow without scrolling."
+
+msgid "Flexible height"
+msgstr "Flexible height"
+
+msgid "Custom minimum height"
+msgstr "Custom minimum height"
+
+msgid "Header"
+msgstr "Header"
+
+msgid "Customize header icon and text"
+msgstr "Customize header icon and text"
+
+msgid "Header icon"
+msgstr "Header icon"
+
+msgid "Header text (optional)"
+msgstr "Header text (optional)"
+
+msgid "The automatic icon follows the Cinnamon application menu. Leave text empty to show only the icon."
+msgstr "The automatic icon follows the Cinnamon application menu. Leave text empty to show only the icon."
+
+msgid "Fully discharged"
+msgstr "Fully discharged"
+
+msgid "Not charging"
+msgstr "Not charging"
+
+msgid "Battery status unavailable"
+msgstr "Battery status unavailable"
+
+msgid "Header icon size"
+msgstr "Header icon size"
+
+msgid "Between 16 and 48 px to keep the header aligned."
+msgstr "Between 16 and 48 px to keep the header aligned."
+
+msgid "Distance from the panel"
+msgstr "Distance from the panel"
+
+msgid "Space between Control Center and the panel. Use 0 to place them next to each other."
+msgstr "Space between Control Center and the panel. Use 0 to place them next to each other."
+
+msgid "Authentication required"
+msgstr "Authentication required"
+
+msgid "Disconnecting..."
+msgstr "Disconnecting..."
+
+msgid "The Wi-Fi network is no longer available. Refresh the list and try again."
+msgstr "The Wi-Fi network is no longer available. Refresh the list and try again."
+
+msgid "Could not obtain a network address. Check the router or network settings."
+msgstr "Could not obtain a network address. Check the router or network settings."
+
+msgid "The network link was lost. Check the cable or Wi-Fi signal."
+msgstr "The network link was lost. Check the cable or Wi-Fi signal."
+
+msgid "Unmanaged"
+msgstr "Unmanaged"
+
+msgid "Firmware missing"
+msgstr "Firmware missing"
+
+msgid "Connection failed"
+msgstr "Connection failed"
+
+msgid "Unavailable"
+msgstr "Unavailable"
+
+msgid "Could not change brightness."
+msgstr "Could not change brightness."
+
+msgid "Could not change the battery charge limit."
+msgstr "Could not change the battery charge limit."
+
+msgid "Performance limited by high temperature"
+msgstr "Performance limited by high temperature"
+
+msgid "Performance limited while the device is on your lap"
+msgstr "Performance limited while the device is on your lap"
+
+msgid "Performance is temporarily limited"
+msgstr "Performance is temporarily limited"
+
+msgid "Performance requested by this application"
+msgstr "Performance requested by this application"
+
+msgid "Power saver requested by this application"
+msgstr "Power saver requested by this application"
+
+msgid "Higher performance and power consumption"
+msgstr "Higher performance and power consumption"
+
+msgid "Balance performance and power consumption"
+msgstr "Balance performance and power consumption"
+
+msgid "Reduce power consumption and performance"
+msgstr "Reduce power consumption and performance"
+
+msgid "Limited"
+msgstr "Limited"
+
+msgid "Waiting to discharge"
+msgstr "Waiting to discharge"
+
+msgid "Low battery"
+msgstr "Low battery"
+
+msgid "Critically low battery"
+msgstr "Critically low battery"
+
+msgid "Battery good"
+msgstr "Battery good"
+
+msgid "Battery almost full"
+msgstr "Battery almost full"
+
+msgid "Battery full"
+msgstr "Battery full"
+
+msgid "Battery level unavailable"
+msgstr "Battery level unavailable"
+
+msgid "Plugged in · charge limit reached"
+msgstr "Plugged in · charge limit reached"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%s until fully charged"
+msgstr "%s until fully charged"
+
+msgid "%s remaining"
+msgstr "%s remaining"
+
+msgid "System battery"
+msgstr "System battery"
+
+msgid "Battery"
+msgstr "Battery"
+
+msgid "UPS"
+msgstr "UPS"
+
+msgid "Mouse"
+msgstr "Mouse"
+
+msgid "Keyboard"
+msgstr "Keyboard"
+
+msgid "Phone"
+msgstr "Phone"
+
+msgid "Tablet"
+msgstr "Tablet"
+
+msgid "Game controller"
+msgstr "Game controller"
+
+msgid "Headset"
+msgstr "Headset"
+
+msgid "Headphones"
+msgstr "Headphones"
+
+msgid "Charge limit enabled"
+msgstr "Charge limit enabled"
+
+msgid "Full charging enabled"
+msgstr "Full charging enabled"
+
+msgid "Device battery"
+msgstr "Device battery"
+
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d hour"
+msgstr[1] "%d hours"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minute"
+msgstr[1] "%d minutes"
+
+msgid "Keyboard backlight"
+msgstr "Keyboard backlight"
+
+msgid "Energy"
+msgstr "Energy"
+
+msgid "Batteries and devices"
+msgstr "Batteries and devices"
+
+msgid "Performance limited"
+msgstr "Performance limited"
+
+msgid "Disable charge limit"
+msgstr "Disable charge limit"
+
+msgid "Enable charge limit"
+msgstr "Enable charge limit"
+
+msgid "No batteries detected"
+msgstr "No batteries detected"
+
+msgid "Battery devices will appear when connected."
+msgstr "Battery devices will appear when connected."
+
+msgid "Updating..."
+msgstr "Updating..."
+
+msgid "Updated"
+msgstr "Updated"
+
+msgid "Refresh failed"
+msgstr "Refresh failed"
+
+msgid "Refresh"
+msgstr "Refresh"
+
+msgid "Could not update the list. Try again."
+msgstr "Could not update the list. Try again."
+
+msgid "Scan requested"
+msgstr "Scan requested"
+
+msgid "Refresh interfaces"
+msgstr "Refresh interfaces"
+
+msgid "Refresh paired devices"
+msgstr "Refresh paired devices"
+
+msgid "Searching for Wi-Fi networks..."
+msgstr "Searching for Wi-Fi networks..."
+
+msgid "Wait for the current operation to finish and try again."
+msgstr "Wait for the current operation to finish and try again."
+
+msgid "Decrease brightness"
+msgstr "Decrease brightness"
+
+msgid "Increase brightness"
+msgstr "Increase brightness"
+
+msgid "Brightness levels"
+msgstr "Brightness levels"
+
+msgid "Keyboard backlight unavailable"
+msgstr "Keyboard backlight unavailable"
+
+msgid "No supported keyboard backlight was detected."
+msgstr "No supported keyboard backlight was detected."
+
+msgid "No internet access"
+msgstr "No internet access"
+
+msgid "Sign in to network"
+msgstr "Sign in to network"
+
+msgid "Limited connectivity"
+msgstr "Limited connectivity"
+
+msgid "Held"
+msgstr "Held"
+
+msgid "Printing"
+msgstr "Printing"
+
+msgid "Stopped"
+msgstr "Stopped"
+
+msgid "State unavailable"
+msgstr "State unavailable"
+
+msgid "Idle"
+msgstr "Idle"
+
+msgid "Out of paper"
+msgstr "Out of paper"
+
+msgid "Paper jam"
+msgstr "Paper jam"
+
+msgid "Printer offline"
+msgstr "Printer offline"
+
+msgid "Low toner"
+msgstr "Low toner"
+
+msgid "Low ink"
+msgstr "Low ink"
+
+msgid "Cover open"
+msgstr "Cover open"
+
+msgid "Paused"
+msgstr "Paused"
+
+msgid "Default printer"
+msgstr "Default printer"
+
+msgid "Not accepting jobs"
+msgstr "Not accepting jobs"
+
+msgid "Printer warning"
+msgstr "Printer warning"
+
+msgid "<1%"
+msgstr "<1%"
+
+msgid "Manage services"
+msgstr "Manage services"
+
+msgid "Adapter is off"
+msgstr "Adapter is off"
+
+msgid "Open this printer queue"
+msgstr "Open this printer queue"
+
+msgid "List limited"
+msgstr "List limited"
+
+msgid "Printers and jobs"
+msgstr "Printers and jobs"
+
+msgid "No printers or pending jobs"
+msgstr "No printers or pending jobs"
+
+msgid "Keyboard light"
+msgstr "Keyboard light"
+
+msgid "Could not register the keyboard shortcut. It may already be in use."
+msgstr "Could not register the keyboard shortcut. It may already be in use."
+
+msgid "Managed by system policy"
+msgstr "Managed by system policy"
+
+msgid "UPower could not write the battery charge limits. Check driver and firmware support."
+msgstr "UPower could not write the battery charge limits. Check driver and firmware support."
+
+msgid "Charge limit disabled"
+msgstr "Charge limit disabled"
+
+msgid "Charge limit unavailable"
+msgstr "Charge limit unavailable"
+
+msgid "Monitors"
+msgstr "Monitors"
+
+msgid "Cinnamon could not apply this display mode. Open Display settings."
+msgstr "Cinnamon could not apply this display mode. Open Display settings."
+
+msgid "Built-in display only"
+msgstr "Built-in display only"
+
+msgid "Use only the notebook screen."
+msgstr "Use only the notebook screen."
+
+msgid "Mirror"
+msgstr "Mirror"
+
+msgid "Show the same content on all displays."
+msgstr "Show the same content on all displays."
+
+msgid "Extend"
+msgstr "Extend"
+
+msgid "Use all displays as one workspace."
+msgstr "Use all displays as one workspace."
+
+msgid "External displays only"
+msgstr "External displays only"
+
+msgid "Use only the connected external displays."
+msgstr "Use only the connected external displays."
+
+msgid "Display settings"
+msgstr "Display settings"
+
+msgid "Keyboard shortcuts"
+msgstr "Keyboard shortcuts"
+
+msgid "Display mode"
+msgstr "Display mode"
+
+msgid "Connected displays"
+msgstr "Connected displays"
+
+msgid "Quick modes use Cinnamon's automatic arrangement. Customize positioning in Display settings."
+msgstr "Quick modes use Cinnamon's automatic arrangement. Customize positioning in Display settings."
+
+msgid "Switch displays"
+msgstr "Switch displays"
+
+msgid "Manage connected displays in Cinnamon settings."
+msgstr "Manage connected displays in Cinnamon settings."
+
+msgid "Scale"
+msgstr "Scale"
+
+msgid "Inactive"
+msgstr "Inactive"
+
+msgid "Refresh monitors"
+msgstr "Refresh monitors"
+
+msgid "Primary display"
+msgstr "Primary display"
+
+msgid "Playback position"
+msgstr "Playback position"
+
+msgid "Could not change the playback position."
+msgstr "Could not change the playback position."
+
+msgid "Screen"
+msgstr "Screen"
+
+msgid "Previous monitor"
+msgstr "Previous monitor"
+
+msgid "Next monitor"
+msgstr "Next monitor"
+
+msgid "Media timeline"
+msgstr "Media timeline"
+
+msgid "Accent color"
+msgstr "Accent color"
+
+msgid "Without color"
+msgstr "Without color"
+
+msgid "Without color, the played part follows the theme text (white on dark themes, black on light ones), like the tile icons without color."
+msgstr "Without color, the played part follows the theme text (white on dark themes, black on light ones), like the tile icons without color."
+
+msgid "Square frame for media artwork"
+msgstr "Square frame for media artwork"
+
+msgid "Keep the full image inside a rounded square. When disabled, preserve its original proportions without a frame."
+msgstr "Keep the full image inside a rounded square. When disabled, preserve its original proportions without a frame."
+
+msgid "Printer stopped"
+msgstr "Printer stopped"
+
+msgid "Printer certificate expired"
+msgstr "Printer certificate expired"
+
+msgid "Printer certificate invalid"
+msgstr "Printer certificate invalid"
+
+msgid "Printer certificate changed"
+msgstr "Printer certificate changed"
+
+msgid "Connecting to printer"
+msgstr "Connecting to printer"
+
+msgid "Printer warming up"
+msgstr "Printer warming up"
+
+msgid "Waiting for printer"
+msgstr "Waiting for printer"
+
+msgid "Needs attention"
+msgstr "Needs attention"
+
+msgid "Last known printer status"
+msgstr "Last known printer status"
+
+msgid "Print job"
+msgstr "Print job"
+
+msgid "Removing device..."
+msgstr "Removing device..."
+
+msgid "Could not remove device"
+msgstr "Could not remove device"
+
+msgid "Device removal cancelled"
+msgstr "Device removal cancelled"
+
+msgid "Device removal interrupted"
+msgstr "Device removal interrupted"
+
+msgid "Device can be safely removed"
+msgstr "Device can be safely removed"
+
+msgid "Media ejected"
+msgstr "Media ejected"
+
+msgid "Volume unmounted"
+msgstr "Volume unmounted"
+
+msgid "Do not disconnect the device until removal is confirmed."
+msgstr "Do not disconnect the device until removal is confirmed."
+
+msgid "Other volumes on this device may still be in use."
+msgstr "Other volumes on this device may still be in use."
+
+msgid "Safe removal was not confirmed."
+msgstr "Safe removal was not confirmed."
+
+msgid "Keep the device connected and try again."
+msgstr "Keep the device connected and try again."
+
+msgid "The device is busy. Close files or applications using it and try again."
+msgstr "The device is busy. Close files or applications using it and try again."
+
+msgid "Could not complete the notification action. Try again."
+msgstr "Could not complete the notification action. Try again."
+
+msgid "Notification"
+msgstr "Notification"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "Clear notifications"
+msgstr "Clear notifications"
+
+msgid "Close notifications"
+msgstr "Close notifications"
+
+msgid "No notifications"
+msgstr "No notifications"
+
+msgid "Show more notifications"
+msgstr "Show more notifications"
+
+msgid "Important notifications"
+msgstr "Important notifications"
+
+msgid "Notification action"
+msgstr "Notification action"
+
+msgid "%d notification"
+msgid_plural "%d notifications"
+msgstr[0] "%d notification"
+msgstr[1] "%d notifications"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Open notification"
+msgstr "Open notification"
+
+msgid "Notification center"
+msgstr "Notification center"
+
+msgid "Show notification history and the bell in Control Center. Other notification applets remain available."
+msgstr "Show notification history and the bell in Control Center. Other notification applets remain available."
+
+msgid "Virtual networks"
+msgstr "Virtual networks"
+
+msgid "No active virtual networks"
+msgstr "No active virtual networks"
+
+msgid "Bridge"
+msgstr "Bridge"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Tunnel"
+msgstr "Tunnel"
+
+msgid "%d active interface"
+msgid_plural "%d active interfaces"
+msgstr[0] "%d active interface"
+msgstr[1] "%d active interfaces"
+
+msgid "Connect Ethernet"
+msgstr "Connect Ethernet"
+
+msgid "Disconnect Ethernet"
+msgstr "Disconnect Ethernet"
+
+msgid "Connect VPN"
+msgstr "Connect VPN"
+
+msgid "Disconnect VPN"
+msgstr "Disconnect VPN"
+
+msgid "On until sunrise"
+msgstr "On until sunrise"
+
+msgid "On until %s"
+msgstr "On until %s"
+
+msgid "Starts at sunset"
+msgstr "Starts at sunset"
+
+msgid "Starts at %s"
+msgstr "Starts at %s"
+
+msgid "Low paper"
+msgstr "Low paper"
+
+msgid "Load paper"
+msgstr "Load paper"
+
+msgid "Paper tray missing"
+msgstr "Paper tray missing"
+
+msgid "Output tray full"
+msgstr "Output tray full"
+
+msgid "Out of toner"
+msgstr "Out of toner"
+
+msgid "Out of ink"
+msgstr "Out of ink"
+
+msgid "Waste ink container full"
+msgstr "Waste ink container full"
+
+msgid "Drum nearly worn out"
+msgstr "Drum nearly worn out"
+
+msgid "Drum worn out"
+msgstr "Drum worn out"
+
+msgid "Printer off"
+msgstr "Printer off"
+
+msgid "Printer not responding"
+msgstr "Printer not responding"
+
+msgid "Print queue full"
+msgstr "Print queue full"
+
+msgid "Printer driver missing"
+msgstr "Printer driver missing"
+
+msgid "The VPN service could not start. Check that the plugin for this VPN is installed."
+msgstr "The VPN service could not start. Check that the plugin for this VPN is installed."
+
+msgid "Scroll up"
+msgstr "Scroll up"
+
+msgid "Scroll down"
+msgstr "Scroll down"
+
+msgid "Manage virtual networks"
+msgstr "Manage virtual networks"
+
+msgid "Created by another program"
+msgstr "Created by another program"

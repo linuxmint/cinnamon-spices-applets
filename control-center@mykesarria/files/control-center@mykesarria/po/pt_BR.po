@@ -1,0 +1,1527 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr "Project-Id-Version: Control Center\nPO-Revision-Date: 2026-12-28 12:00+0000\nLast-Translator: Control Center maintainers\nLanguage-Team: Brazilian Portuguese\nLanguage: pt_BR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d connected"
+msgid_plural "%d connected"
+msgstr[0] "%d conectado"
+msgstr[1] "%d conectados"
+
+msgid "%d monitor"
+msgid_plural "%d monitors"
+msgstr[0] "%d monitor"
+msgstr[1] "%d monitores"
+
+msgid "%d print job"
+msgid_plural "%d print jobs"
+msgstr[0] "%d trabalho de impressão"
+msgstr[1] "%d trabalhos de impressão"
+
+msgid "Accent for active items"
+msgstr "Destaque dos itens ativos"
+
+msgid "Action failed. Check the service or permissions."
+msgstr "Não foi possível concluir. Verifique o serviço ou as permissões."
+
+msgid "Active device"
+msgstr "Dispositivo ativo"
+
+msgid "Active now"
+msgstr "Ativa agora"
+
+msgid "Add a VPN connection in Network Settings."
+msgstr "Adicione uma VPN nas configurações de rede."
+
+msgid "Adjust the schedule and color temperature in Cinnamon settings."
+msgstr "Ajuste o horário e a temperatura de cor nas configurações do Cinnamon."
+
+msgid "Airplane mode"
+msgstr "Modo avião"
+
+msgid "Appearance"
+msgstr "Aparência"
+
+msgid "Authentication failed. Check the password and try again."
+msgstr "A autenticação falhou. Confira a senha e tente novamente."
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Available"
+msgstr "Disponível"
+
+msgid "Available networks"
+msgstr "Redes disponíveis"
+
+msgid "Back"
+msgstr "Voltar"
+
+msgid "Blocked"
+msgstr "Bloqueado"
+
+msgid "Blocked by hardware"
+msgstr "Bloqueado pelo hardware"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Bluetooth Manager can manage the adapter and pairing."
+msgstr "O gerenciador Bluetooth permite controlar o adaptador e o pareamento."
+
+msgid "Bluetooth device"
+msgstr "Dispositivo Bluetooth"
+
+msgid "Bluetooth is off"
+msgstr "Bluetooth desligado"
+
+msgid "Bluetooth is on"
+msgstr "Bluetooth ligado"
+
+msgid "Bluetooth must be turned off before enabling Airplane mode."
+msgstr "É necessário desligar o Bluetooth antes de ativar o modo avião."
+
+msgid "Bluetooth unavailable"
+msgstr "Bluetooth indisponível"
+
+msgid "Brightness"
+msgstr "Brilho"
+
+msgid "Cable unplugged"
+msgstr "Cabo desconectado"
+
+msgid "Change volume by scrolling on the panel"
+msgstr "Ajustar volume ao rolar o mouse sobre o painel"
+
+msgid "Changing..."
+msgstr "Alterando..."
+
+msgid "Charging"
+msgstr "Carregando"
+
+msgid "Choose which notifications appear in Cinnamon settings."
+msgstr "Escolha quais notificações aparecem nas configurações do Cinnamon."
+
+msgid "Compact (tighter spacing)"
+msgstr "Compacto (menos espaço)"
+
+msgid "Compact icon"
+msgstr "Ícone compacto"
+
+msgid "Configure Control Center"
+msgstr "Configurar o Centro de Controle"
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Connect an audio device or check your sound settings."
+msgstr "Conecte um dispositivo ou verifique as configurações de som."
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Connecting..."
+msgstr "Conectando..."
+
+msgid "Control Center"
+msgstr "Centro de Controle"
+
+msgid "Could not change external monitor brightness. Check DDC/CI access."
+msgstr "Não foi possível alterar o brilho do monitor externo. Verifique o acesso DDC/CI."
+
+msgid "Could not change the Bluetooth state. Open Bluetooth Manager."
+msgstr "Não foi possível alterar o Bluetooth. Abra o gerenciador Bluetooth."
+
+msgid "Could not change the Wi-Fi state."
+msgstr "Não foi possível ligar ou desligar o Wi-Fi."
+
+msgid "Could not change the audio settings."
+msgstr "Não foi possível alterar o áudio."
+
+msgid "Could not change the network state."
+msgstr "Não foi possível alterar o estado da rede."
+
+msgid "Could not connect or disconnect the Bluetooth device."
+msgstr "Não foi possível conectar ou desconectar o dispositivo Bluetooth."
+
+msgid "Could not connect or disconnect the network."
+msgstr "Não foi possível conectar ou desconectar a rede."
+
+msgid "Could not mount or safely remove the device."
+msgstr "Não foi possível montar ou remover o dispositivo com segurança."
+
+msgid "Could not select the audio device."
+msgstr "Não foi possível selecionar o dispositivo de áudio."
+
+msgid "Could not update Do Not Disturb."
+msgstr "Não foi possível alterar Não perturbe."
+
+msgid "Could not update Night Light."
+msgstr "Não foi possível alterar a luz noturna."
+
+msgid "Custom accent color (also used when the theme has none)"
+msgstr "Cor de destaque personalizada (também usada quando o tema não tem uma)"
+
+msgid "Custom color"
+msgstr "Cor personalizada"
+
+msgid "Detect monitors"
+msgstr "Detectar monitores"
+
+msgid "Detecting monitors..."
+msgstr "Detectando monitores..."
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Disconnected"
+msgstr "Desconectado"
+
+msgid "Dismiss"
+msgstr "Dispensar"
+
+msgid "Do not disturb"
+msgstr "Não perturbe"
+
+msgid "Eject"
+msgstr "Ejetar"
+
+msgid "Enable DDC/CI on your monitor and check access to /dev/i2c."
+msgstr "Ative o DDC/CI no monitor e verifique o acesso a /dev/i2c."
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "External monitor brightness (DDC/CI)"
+msgstr "Brilho de monitores externos (DDC/CI)"
+
+msgid "External monitors"
+msgstr "Monitores externos"
+
+msgid "Fully charged"
+msgstr "Carga completa"
+
+msgid "Grouped indicators (default)"
+msgstr "Indicadores agrupados (padrão)"
+
+msgid "Hardware blocked"
+msgstr "Bloqueado pelo hardware"
+
+msgid "Hidden network"
+msgstr "Rede oculta"
+
+msgid "Input devices"
+msgstr "Dispositivos de entrada"
+
+msgid "Interfaces"
+msgstr "Interfaces"
+
+msgid "Keyboard shortcut to open Control Center"
+msgstr "Atalho de teclado para abrir o Centro de Controle"
+
+msgid "Loading print queue..."
+msgstr "Carregando fila de impressão..."
+
+msgid "Loading..."
+msgstr "Carregando..."
+
+msgid "Lock"
+msgstr "Bloquear"
+
+msgid "Log out"
+msgstr "Sair"
+
+msgid "Manage VPN connections"
+msgstr "Gerenciar conexões VPN"
+
+msgid "Manage printers"
+msgstr "Gerenciar impressoras"
+
+msgid "Media controls"
+msgstr "Controles multimídia"
+
+msgid "Media player"
+msgstr "Reprodutor de mídia"
+
+msgid "Microphone"
+msgstr "Microfone"
+
+msgid "More options"
+msgstr "Mais opções"
+
+msgid "Mount"
+msgstr "Montar"
+
+msgid "Mounted"
+msgstr "Montado"
+
+msgid "Mounted devices"
+msgstr "Dispositivos montados"
+
+msgid "Mute"
+msgstr "Silenciar"
+
+msgid "Muted"
+msgstr "Silenciado"
+
+msgid "Wi-Fi, Bluetooth, sound, brightness, media, notifications and power in one popup that follows your theme."
+msgstr "Wi-Fi, Bluetooth, som, brilho, música, notificações e energia em uma só janela que segue o seu tema."
+
+msgid "Network"
+msgstr "Rede"
+
+msgid "Network settings"
+msgstr "Configurações de rede"
+
+msgid "Network unavailable"
+msgstr "Rede indisponível"
+
+msgid "NetworkManager is unavailable."
+msgstr "O NetworkManager está indisponível."
+
+msgid "Networking"
+msgstr "Rede"
+
+msgid "Networking is off"
+msgstr "A rede está desligada"
+
+msgid "Neutral (no accent)"
+msgstr "Neutro (sem destaque)"
+
+msgid "New print jobs will appear here."
+msgstr "Novos trabalhos de impressão aparecerão aqui."
+
+msgid "Next track"
+msgstr "Próxima faixa"
+
+msgid "Night light"
+msgstr "Luz noturna"
+
+msgid "Night light settings"
+msgstr "Configurações da luz noturna"
+
+msgid "No Bluetooth adapter"
+msgstr "Sem adaptador Bluetooth"
+
+msgid "No DDC/CI monitors detected"
+msgstr "Nenhum monitor DDC/CI detectado"
+
+msgid "No audio devices"
+msgstr "Nenhum dispositivo de áudio"
+
+msgid "No devices connected"
+msgstr "Nenhum dispositivo conectado"
+
+msgid "No input device"
+msgstr "Nenhum dispositivo de entrada"
+
+msgid "No nearby networks"
+msgstr "Nenhuma rede encontrada"
+
+msgid "No network interfaces detected."
+msgstr "Nenhuma interface de rede detectada."
+
+msgid "No output device"
+msgstr "Nenhum dispositivo de saída"
+
+msgid "No paired devices"
+msgstr "Nenhum dispositivo pareado"
+
+msgid "No pending jobs"
+msgstr "Nenhuma impressão pendente"
+
+msgid "No pending print jobs"
+msgstr "Nenhuma impressão pendente"
+
+msgid "No removable devices"
+msgstr "Nenhum dispositivo removível"
+
+msgid "No saved VPN connections"
+msgstr "Nenhuma conexão VPN salva"
+
+msgid "Not mounted"
+msgstr "Não montado"
+
+msgid "Notification settings"
+msgstr "Configurações de notificações"
+
+msgid "Off"
+msgstr "Desativado"
+
+msgid "On"
+msgstr "Ativado"
+
+msgid "On battery"
+msgstr "Usando bateria"
+
+msgid "Open network"
+msgstr "Rede aberta"
+
+msgid "Output devices"
+msgstr "Dispositivos de saída"
+
+msgid "Pair a device using Bluetooth Manager."
+msgstr "Pareie um dispositivo no gerenciador de Bluetooth."
+
+msgid "Pair or remove Bluetooth devices"
+msgstr "Parear ou remover dispositivos Bluetooth"
+
+msgid "Paired"
+msgstr "Pareado"
+
+msgid "Paired devices"
+msgstr "Dispositivos pareados"
+
+msgid "Panel"
+msgstr "Painel"
+
+msgid "Panel appearance"
+msgstr "Exibição no painel"
+
+msgid "Partially disabled"
+msgstr "Parcialmente desativado"
+
+msgid "Paused until tomorrow"
+msgstr "Pausada até amanhã"
+
+msgid "Pending print jobs"
+msgstr "Impressões pendentes"
+
+msgid "Permission denied. Check the system authorization."
+msgstr "Permissão negada. Verifique a autorização do sistema."
+
+msgid "Play or pause"
+msgstr "Reproduzir ou pausar"
+
+msgid "Playback devices"
+msgstr "Dispositivos de reprodução"
+
+msgid "Power"
+msgstr "Energia"
+
+msgid "Previous track"
+msgstr "Faixa anterior"
+
+msgid "Print queue"
+msgstr "Fila de impressão"
+
+msgid "Printer manager is unavailable. Install system-config-printer."
+msgstr "O gerenciador de impressoras não está disponível. Instale o system-config-printer."
+
+msgid "Printers"
+msgstr "Impressoras"
+
+msgid "Printing service unavailable"
+msgstr "Serviço de impressão indisponível"
+
+msgid "Queued"
+msgstr "Na fila"
+
+msgid "Quick controls"
+msgstr "Controles rápidos"
+
+msgid "Recording devices"
+msgstr "Dispositivos de gravação"
+
+msgid "Refresh Wi-Fi networks"
+msgstr "Atualizar redes Wi-Fi"
+
+msgid "Refresh print queue"
+msgstr "Atualizar fila de impressão"
+
+msgid "Removable device settings"
+msgstr "Configurações de dispositivos removíveis"
+
+msgid "Removable devices"
+msgstr "Dispositivos removíveis"
+
+msgid "Removable storage devices will appear when connected."
+msgstr "Dispositivos de armazenamento removível aparecerão quando conectados."
+
+msgid "Safely remove this device"
+msgstr "Remover este dispositivo com segurança"
+
+msgid "Saved connections"
+msgstr "Conexões salvas"
+
+msgid "Scheduled"
+msgstr "Agendada"
+
+msgid "Secured"
+msgstr "Protegida"
+
+msgid "Saved"
+msgstr "Salva"
+
+msgid "Signal"
+msgstr "Sinal"
+
+msgid "Select"
+msgstr "Selecionar"
+
+msgid "Select output device"
+msgstr "Selecionar dispositivo de saída"
+
+msgid "Selected"
+msgstr "Selecionado"
+
+msgid "Service unavailable"
+msgstr "Serviço indisponível"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Sound settings"
+msgstr "Configurações de som"
+
+msgid "Tall (roomier spacing)"
+msgstr "Alto (mais espaço)"
+
+msgid "The operation timed out. Please try again."
+msgstr "O tempo da operação esgotou. Tente novamente."
+
+msgid "The required service or device is unavailable."
+msgstr "O serviço ou dispositivo necessário está indisponível."
+
+msgid "Theme color"
+msgstr "Cor do tema"
+
+msgid "Tile layout"
+msgstr "Layout dos blocos"
+
+msgid "Tile icons"
+msgstr "Ícones dos blocos"
+
+msgid "Icon only"
+msgstr "Somente o ícone"
+
+msgid "Icon only, without color"
+msgstr "Somente o ícone, sem cor"
+
+msgid "Icon in a circle"
+msgstr "Ícone em um círculo"
+
+msgid "A bare icon keeps tiles clean. Without color, icons follow the theme text (white on dark themes, black on light ones); the tile surface still shows when a control is on. The circle fills with the accent color when the control is on."
+msgstr "O ícone sozinho deixa os blocos mais limpos. Sem cor, os ícones seguem o texto do tema (brancos em temas escuros, pretos em temas claros); o fundo do bloco continua indicando quando o controle está ligado. O círculo é preenchido com a cor de destaque quando o controle está ligado."
+
+msgid "Try refreshing the network list."
+msgstr "Tente atualizar a lista de redes."
+
+msgid "Turn off"
+msgstr "Desligar"
+
+msgid "Turn off Airplane mode"
+msgstr "Desligar modo avião"
+
+msgid "Turn off Bluetooth"
+msgstr "Desligar Bluetooth"
+
+msgid "Turn off networking"
+msgstr "Desligar rede"
+
+msgid "Turn on"
+msgstr "Ligar"
+
+msgid "Turn on Airplane mode"
+msgstr "Ligar modo avião"
+
+msgid "Turn on Bluetooth"
+msgstr "Ligar Bluetooth"
+
+msgid "Turn on Bluetooth to see paired devices."
+msgstr "Ligue o Bluetooth para ver os dispositivos pareados."
+
+msgid "Turn on networking"
+msgstr "Ligar rede"
+
+msgid "Unavailable hardware is hidden automatically. Appearance follows the Cinnamon and icon themes."
+msgstr "Recursos indisponíveis são ocultados automaticamente. O visual segue os temas do Cinnamon e de ícones."
+
+msgid "Unmount"
+msgstr "Desmontar"
+
+msgid "Unmute"
+msgstr "Reativar som"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Visible modules"
+msgstr "Módulos visíveis"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wi-Fi interface"
+msgstr "Interface Wi-Fi"
+
+msgid "Wi-Fi off"
+msgstr "Wi-Fi desativado"
+
+msgid "Wired interface"
+msgstr "Interface cabeada"
+
+msgid "Audio device"
+msgstr "Dispositivo de áudio"
+
+msgid "Hide monitor brightness"
+msgstr "Ocultar brilho dos monitores"
+
+msgid "Show monitor brightness"
+msgstr "Mostrar brilho dos monitores"
+
+msgid "All modules are hidden. Configure in applet preferences."
+msgstr "Todos os módulos estão ocultos. Configure nas preferências do applet."
+
+msgid "Power mode"
+msgstr "Modo de energia"
+
+msgid "Performance"
+msgstr "Desempenho"
+
+msgid "Power saver"
+msgstr "Economia de energia"
+
+msgid "Balanced"
+msgstr "Equilibrado"
+
+msgid "Cycle power mode"
+msgstr "Alternar modo de energia"
+
+msgid "Turn off Wi-Fi"
+msgstr "Desligar Wi-Fi"
+
+msgid "Turn on Wi-Fi"
+msgstr "Ligar Wi-Fi"
+
+msgid "Networking off"
+msgstr "Rede desligada"
+
+
+msgid "Could not change the power mode."
+msgstr "Não foi possível alterar o modo de energia."
+
+msgid "Shut Down"
+msgstr "Desligar"
+
+msgid "Open %s"
+msgstr "Abrir %s"
+
+msgid "Previous player"
+msgstr "Reprodutor anterior"
+
+msgid "Next player"
+msgstr "Próximo reprodutor"
+
+msgid "Player %d of %d"
+msgstr "Reprodutor %d de %d"
+
+msgid "Bluetooth off"
+msgstr "Bluetooth desligado"
+
+msgid "Yesterday"
+msgstr "Ontem"
+
+msgid "Switch to %s"
+msgstr "Mudar para %s"
+
+msgid "Power settings"
+msgstr "Configurações de energia"
+
+msgid "Power profiles unavailable"
+msgstr "Perfis de energia indisponíveis"
+
+msgid "Check that power-profiles-daemon is running."
+msgstr "Verifique se o power-profiles-daemon está em execução."
+
+msgid "No wired interfaces detected."
+msgstr "Nenhuma interface cabeada detectada."
+
+msgid "No Wi-Fi adapters detected."
+msgstr "Nenhum adaptador Wi-Fi detectado."
+
+msgid "Shortcut order"
+msgstr "Ordem dos atalhos"
+
+msgid "Shortcut"
+msgstr "Atalho"
+
+msgid "Restore default order"
+msgstr "Restaurar ordem padrão"
+
+msgid "Select a shortcut and use the up and down buttons. Hidden or unavailable modules keep their saved position."
+msgstr "Selecione um atalho e use os botões de subir e descer. Módulos ocultos ou indisponíveis mantêm sua posição salva."
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Shortcuts"
+msgstr "Atalhos"
+
+msgid "Order and visibility"
+msgstr "Ordem e visibilidade"
+
+msgid "More controls"
+msgstr "Mais controles"
+
+msgid "Volume and brightness"
+msgstr "Volume e brilho"
+
+msgid "Additional controls"
+msgstr "Controles adicionais"
+
+msgid "Availability"
+msgstr "Disponibilidade"
+
+msgid "Custom accent color"
+msgstr "Cor de destaque personalizada"
+
+msgid "Also used when the theme has no accent color."
+msgstr "Também usada quando o tema não tem uma cor de destaque."
+
+msgid "Use the arrows to change the order and the switches to show or hide shortcuts."
+msgstr "Use as setas para mudar a ordem e os interruptores para mostrar ou ocultar atalhos."
+
+msgid "Show %s in Control Center"
+msgstr "Mostrar %s no Centro de Controle"
+
+msgid "Move %s up"
+msgstr "Mover %s para cima"
+
+msgid "Move %s down"
+msgstr "Mover %s para baixo"
+
+msgid "Order runs from left to right, then top to bottom. Hidden or unavailable shortcuts keep their position."
+msgstr "A ordem segue da esquerda para a direita, linha a linha. Atalhos ocultos ou indisponíveis mantêm sua posição."
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Dimensions and spacing"
+msgstr "Dimensões e espaçamento"
+
+msgid "Popup width"
+msgstr "Largura do Centro de Controle"
+
+msgid "Popup height"
+msgstr "Altura do Centro de Controle"
+
+msgid "Minimum session button height"
+msgstr "Altura mínima dos botões de sessão"
+
+msgid "Restore default sizes"
+msgstr "Restaurar tamanhos padrão"
+
+msgid "Sizes use logical pixels and are limited to the available screen area. All pages keep the same size; long content scrolls."
+msgstr "Os tamanhos usam pixels lógicos e respeitam a área disponível da tela. Todas as páginas mantêm o mesmo tamanho; conteúdos longos usam rolagem."
+
+msgid "px"
+msgstr "px"
+
+msgid "Custom buttons"
+msgstr "Botões personalizados"
+
+msgid "Your buttons"
+msgstr "Seus botões"
+
+msgid "Enable the controls you want in Control Center. This does not turn system devices on or off."
+msgstr "Ative os controles que deseja no Centro de Controle. Esta opção não liga nem desliga os dispositivos do sistema."
+
+msgid "Add buttons with your own name and icon. They appear after the system buttons. Sliders and session actions stay separate."
+msgstr "Crie botões com nome e ícone próprios. Eles aparecem após os botões do sistema. Sliders e ações de sessão permanecem separados."
+
+msgid "Add button"
+msgstr "Adicionar botão"
+
+msgid "No custom buttons yet."
+msgstr "Nenhum botão personalizado ainda."
+
+msgid "Enable button"
+msgstr "Ativar botão"
+
+msgid "Move up"
+msgstr "Mover para cima"
+
+msgid "Move down"
+msgstr "Mover para baixo"
+
+msgid "Edit button"
+msgstr "Editar botão"
+
+msgid "Remove button"
+msgstr "Remover botão"
+
+msgid "Custom button"
+msgstr "Botão personalizado"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Save"
+msgstr "Salvar"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Icon"
+msgstr "Ícone"
+
+msgid "Command"
+msgstr "Comando"
+
+msgid "Enter a name."
+msgstr "Informe um nome."
+
+msgid "Enter a command."
+msgstr "Informe um comando."
+
+msgid "Run command"
+msgstr "Executar comando"
+
+msgid "Shell syntax is not supported. Use sh -c '…' for that."
+msgstr "Sintaxe de shell não é suportada. Para isso, use sh -c '…'."
+
+msgid "sudo needs a terminal. Use pkexec to ask for a password."
+msgstr "O sudo precisa de um terminal. Use pkexec para pedir a senha."
+
+msgid "Use a program name, a full path or a path starting with ~/."
+msgstr "Use o nome de um programa, um caminho completo ou um caminho começando com ~/."
+
+msgid "Program not found."
+msgstr "Programa não encontrado."
+
+msgid "The file is not an executable program."
+msgstr "O arquivo não é um programa executável."
+
+msgid "The file can be changed by other users."
+msgstr "O arquivo pode ser alterado por outros usuários."
+
+msgid "Application not installed."
+msgstr "Aplicativo não instalado."
+
+msgid "Could not start."
+msgstr "Não foi possível iniciar."
+
+msgid "The command could not be read."
+msgstr "Não foi possível interpretar o comando."
+
+msgid "Open application"
+msgstr "Abrir aplicativo"
+
+msgid "Choose application"
+msgstr "Escolher aplicativo"
+
+msgid "Search applications"
+msgstr "Pesquisar aplicativos"
+
+msgid "Program with optional arguments, e.g. firefox --private-window"
+msgstr "Programa com argumentos opcionais, ex.: firefox --private-window"
+
+msgid "Choose application…"
+msgstr "Escolher aplicativo…"
+
+msgid "Use a command instead"
+msgstr "Usar um comando"
+
+msgid "Opens"
+msgstr "Abre"
+
+msgid "Pick an installed application, or type a program with arguments. It runs as your user, only when clicked, without a shell."
+msgstr "Escolha um aplicativo instalado ou digite um programa com argumentos. Ele roda com o seu usuário, só ao clicar, sem shell."
+
+msgid "Error"
+msgstr "Erro"
+
+msgid "Reference height"
+msgstr "Altura de referência"
+
+msgid "Width stays fixed. Height is a reference: Control Center grows vertically to fit expanded content without scrolling."
+msgstr "A largura permanece fixa. A altura é uma referência: o Centro de Controle cresce verticalmente para acomodar o conteúdo expandido, sem rolagem."
+
+msgid "Buttons per page"
+msgstr "Botões por página"
+
+msgid "Previous controls"
+msgstr "Página anterior de controles"
+
+msgid "Next controls"
+msgstr "Próxima página de controles"
+
+msgid "Page {0} of {1}"
+msgstr "Página {0} de {1}"
+
+msgid "Collapse volume"
+msgstr "Recolher volume"
+
+msgid "Expand volume"
+msgstr "Expandir volume"
+
+msgid "Hide output devices"
+msgstr "Ocultar saídas de áudio"
+
+msgid "Hide media player"
+msgstr "Ocultar player de mídia"
+
+msgid "Width stays fixed. Reference height applies to the main page; detail pages fit their content. Expanded content grows without scrolling."
+msgstr "A largura permanece fixa. A altura de referência vale para a página principal; páginas de detalhes se ajustam ao conteúdo. O conteúdo expandido cresce sem rolagem."
+
+msgid "Width stays fixed. All pages fit their content and grow without scrolling."
+msgstr "A largura permanece fixa. Todas as páginas se ajustam ao conteúdo e crescem sem rolagem."
+
+msgid "Show battery percentage on the panel"
+msgstr "Mostrar porcentagem da bateria no painel"
+
+msgid "Width stays fixed. Flexible height fits the content. Disable it to choose a minimum height; content can still grow without scrolling."
+msgstr "A largura permanece fixa. A altura flexível se ajusta ao conteúdo. Desative para escolher uma altura mínima; o conteúdo ainda pode crescer sem rolagem."
+
+msgid "Flexible height"
+msgstr "Altura flexível"
+
+msgid "Custom minimum height"
+msgstr "Altura mínima personalizada"
+
+msgid "Header"
+msgstr "Cabeçalho"
+
+msgid "Customize header icon and text"
+msgstr "Personalizar ícone e texto do cabeçalho"
+
+msgid "Header icon"
+msgstr "Ícone do cabeçalho"
+
+msgid "Header text (optional)"
+msgstr "Texto do cabeçalho (opcional)"
+
+msgid "The automatic icon follows the Cinnamon application menu. Leave text empty to show only the icon."
+msgstr "O ícone automático acompanha o menu de aplicativos do Cinnamon. Deixe o texto vazio para mostrar somente o ícone."
+
+msgid "Fully discharged"
+msgstr "Totalmente descarregada"
+
+msgid "Not charging"
+msgstr "Sem carregar"
+
+msgid "Battery status unavailable"
+msgstr "Estado da bateria indisponível"
+
+msgid "Header icon size"
+msgstr "Tamanho do ícone do cabeçalho"
+
+msgid "Between 16 and 48 px to keep the header aligned."
+msgstr "Entre 16 e 48 px para manter o cabeçalho alinhado."
+
+msgid "Distance from the panel"
+msgstr "Distância do painel"
+
+msgid "Space between Control Center and the panel. Use 0 to place them next to each other."
+msgstr "Espaço entre o Centro de Controle e o painel. Use 0 para deixá-los encostados."
+
+msgid "Authentication required"
+msgstr "Autenticação necessária"
+
+msgid "Disconnecting..."
+msgstr "Desconectando..."
+
+msgid "The Wi-Fi network is no longer available. Refresh the list and try again."
+msgstr "A rede Wi-Fi não está mais disponível. Atualize a lista e tente novamente."
+
+msgid "Could not obtain a network address. Check the router or network settings."
+msgstr "Não foi possível obter um endereço de rede. Verifique o roteador ou as configurações de rede."
+
+msgid "The network link was lost. Check the cable or Wi-Fi signal."
+msgstr "A conexão de rede foi perdida. Verifique o cabo ou o sinal Wi-Fi."
+
+msgid "Unmanaged"
+msgstr "Não gerenciada"
+
+msgid "Firmware missing"
+msgstr "Firmware ausente"
+
+msgid "Connection failed"
+msgstr "Falha na conexão"
+
+msgid "Unavailable"
+msgstr "Indisponível"
+
+msgid "Could not change brightness."
+msgstr "Não foi possível alterar o brilho."
+
+msgid "Could not change the battery charge limit."
+msgstr "Não foi possível alterar o limite de carga da bateria."
+
+msgid "Performance limited by high temperature"
+msgstr "Desempenho limitado pela temperatura alta"
+
+msgid "Performance limited while the device is on your lap"
+msgstr "Desempenho limitado enquanto o dispositivo está no colo"
+
+msgid "Performance is temporarily limited"
+msgstr "O desempenho está temporariamente limitado"
+
+msgid "Performance requested by this application"
+msgstr "Desempenho solicitado por este aplicativo"
+
+msgid "Power saver requested by this application"
+msgstr "Economia de energia solicitada por este aplicativo"
+
+msgid "Higher performance and power consumption"
+msgstr "Maior desempenho e consumo de energia"
+
+msgid "Balance performance and power consumption"
+msgstr "Equilibra o desempenho e o consumo de energia"
+
+msgid "Reduce power consumption and performance"
+msgstr "Reduz o consumo de energia e o desempenho"
+
+msgid "Limited"
+msgstr "Limitado"
+
+msgid "Waiting to discharge"
+msgstr "Aguardando descarga"
+
+msgid "Low battery"
+msgstr "Bateria baixa"
+
+msgid "Critically low battery"
+msgstr "Bateria em nível crítico"
+
+msgid "Battery good"
+msgstr "Bateria em bom nível"
+
+msgid "Battery almost full"
+msgstr "Bateria quase cheia"
+
+msgid "Battery full"
+msgstr "Bateria cheia"
+
+msgid "Battery level unavailable"
+msgstr "Nível da bateria indisponível"
+
+msgid "Plugged in · charge limit reached"
+msgstr "Conectado à tomada · limite de carga atingido"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%s until fully charged"
+msgstr "%s até completar a carga"
+
+msgid "%s remaining"
+msgstr "%s restantes"
+
+msgid "System battery"
+msgstr "Bateria do sistema"
+
+msgid "Battery"
+msgstr "Bateria"
+
+msgid "UPS"
+msgstr "Nobreak"
+
+msgid "Mouse"
+msgstr "Mouse"
+
+msgid "Keyboard"
+msgstr "Teclado"
+
+msgid "Phone"
+msgstr "Telefone"
+
+msgid "Tablet"
+msgstr "Tablet"
+
+msgid "Game controller"
+msgstr "Controle de jogos"
+
+msgid "Headset"
+msgstr "Headset"
+
+msgid "Headphones"
+msgstr "Fones de ouvido"
+
+msgid "Charge limit enabled"
+msgstr "Limite de carga ativado"
+
+msgid "Full charging enabled"
+msgstr "Carga completa ativada"
+
+msgid "Device battery"
+msgstr "Bateria do dispositivo"
+
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d hora"
+msgstr[1] "%d horas"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minuto"
+msgstr[1] "%d minutos"
+
+msgid "Keyboard backlight"
+msgstr "Iluminação do teclado"
+
+msgid "Energy"
+msgstr "Energia"
+
+msgid "Batteries and devices"
+msgstr "Baterias e dispositivos"
+
+msgid "Performance limited"
+msgstr "Desempenho limitado"
+
+msgid "Disable charge limit"
+msgstr "Desativar limite de carga"
+
+msgid "Enable charge limit"
+msgstr "Ativar limite de carga"
+
+msgid "No batteries detected"
+msgstr "Nenhuma bateria detectada"
+
+msgid "Battery devices will appear when connected."
+msgstr "As baterias aparecerão quando conectadas."
+
+msgid "Updating..."
+msgstr "Atualizando..."
+
+msgid "Updated"
+msgstr "Atualizado"
+
+msgid "Refresh failed"
+msgstr "Falha ao atualizar"
+
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgid "Could not update the list. Try again."
+msgstr "Não foi possível atualizar a lista. Tente novamente."
+
+msgid "Scan requested"
+msgstr "Busca solicitada"
+
+msgid "Refresh interfaces"
+msgstr "Atualizar interfaces"
+
+msgid "Refresh paired devices"
+msgstr "Atualizar dispositivos pareados"
+
+msgid "Searching for Wi-Fi networks..."
+msgstr "Buscando redes Wi-Fi..."
+
+msgid "Wait for the current operation to finish and try again."
+msgstr "Aguarde a operação atual terminar e tente novamente."
+
+msgid "Decrease brightness"
+msgstr "Diminuir brilho"
+
+msgid "Increase brightness"
+msgstr "Aumentar brilho"
+
+msgid "Brightness levels"
+msgstr "Níveis de brilho"
+
+msgid "Keyboard backlight unavailable"
+msgstr "Iluminação do teclado indisponível"
+
+msgid "No supported keyboard backlight was detected."
+msgstr "Nenhuma iluminação de teclado compatível foi detectada."
+
+msgid "No internet access"
+msgstr "Sem acesso à internet"
+
+msgid "Sign in to network"
+msgstr "Autenticar na rede"
+
+msgid "Limited connectivity"
+msgstr "Conectividade limitada"
+
+msgid "Held"
+msgstr "Retido"
+
+msgid "Printing"
+msgstr "Imprimindo"
+
+msgid "Stopped"
+msgstr "Interrompido"
+
+msgid "State unavailable"
+msgstr "Estado indisponível"
+
+msgid "Idle"
+msgstr "Ociosa"
+
+msgid "Out of paper"
+msgstr "Sem papel"
+
+msgid "Paper jam"
+msgstr "Papel atolado"
+
+msgid "Printer offline"
+msgstr "Impressora desconectada"
+
+msgid "Low toner"
+msgstr "Pouco toner"
+
+msgid "Low ink"
+msgstr "Pouca tinta"
+
+msgid "Cover open"
+msgstr "Tampa aberta"
+
+msgid "Paused"
+msgstr "Pausada"
+
+msgid "Default printer"
+msgstr "Impressora padrão"
+
+msgid "Not accepting jobs"
+msgstr "Não aceita trabalhos"
+
+msgid "Printer warning"
+msgstr "Aviso da impressora"
+
+msgid "<1%"
+msgstr "<1%"
+
+msgid "Manage services"
+msgstr "Gerenciar serviços"
+
+msgid "Adapter is off"
+msgstr "Adaptador desligado"
+
+msgid "Open this printer queue"
+msgstr "Abrir fila desta impressora"
+
+msgid "List limited"
+msgstr "Lista limitada"
+
+msgid "Printers and jobs"
+msgstr "Impressoras e trabalhos"
+
+msgid "No printers or pending jobs"
+msgstr "Nenhuma impressora ou trabalho pendente"
+
+msgid "Keyboard light"
+msgstr "Luz do teclado"
+
+msgid "Could not register the keyboard shortcut. It may already be in use."
+msgstr "Não foi possível registrar o atalho de teclado. Ele pode já estar em uso."
+
+msgid "Managed by system policy"
+msgstr "Gerenciado pela política do sistema"
+
+msgid "UPower could not write the battery charge limits. Check driver and firmware support."
+msgstr "O UPower não conseguiu gravar os limites de carga da bateria. Verifique o suporte do driver e do firmware."
+
+msgid "Charge limit disabled"
+msgstr "Limite de carga desativado"
+
+msgid "Charge limit unavailable"
+msgstr "Limite de carga indisponível"
+
+msgid "Monitors"
+msgstr "Monitores"
+
+msgid "Cinnamon could not apply this display mode. Open Display settings."
+msgstr "O Cinnamon não conseguiu aplicar este modo de exibição. Abra as configurações de tela."
+
+msgid "Built-in display only"
+msgstr "Somente tela embutida"
+
+msgid "Use only the notebook screen."
+msgstr "Usar somente a tela do notebook."
+
+msgid "Mirror"
+msgstr "Espelhar"
+
+msgid "Show the same content on all displays."
+msgstr "Mostrar o mesmo conteúdo em todas as telas."
+
+msgid "Extend"
+msgstr "Estender"
+
+msgid "Use all displays as one workspace."
+msgstr "Usar todas as telas como uma área de trabalho."
+
+msgid "External displays only"
+msgstr "Somente telas externas"
+
+msgid "Use only the connected external displays."
+msgstr "Usar somente as telas externas conectadas."
+
+msgid "Display settings"
+msgstr "Configurações de tela"
+
+msgid "Keyboard shortcuts"
+msgstr "Atalhos do teclado"
+
+msgid "Display mode"
+msgstr "Modo de exibição"
+
+msgid "Connected displays"
+msgstr "Telas conectadas"
+
+msgid "Quick modes use Cinnamon's automatic arrangement. Customize positioning in Display settings."
+msgstr "Os modos rápidos usam a disposição automática do Cinnamon. Personalize as posições nas configurações de tela."
+
+msgid "Switch displays"
+msgstr "Alternar telas"
+
+msgid "Manage connected displays in Cinnamon settings."
+msgstr "Gerencie as telas conectadas nas configurações do Cinnamon."
+
+msgid "Scale"
+msgstr "Escala"
+
+msgid "Inactive"
+msgstr "Inativa"
+
+msgid "Refresh monitors"
+msgstr "Atualizar monitores"
+
+msgid "Primary display"
+msgstr "Tela principal"
+
+msgid "Playback position"
+msgstr "Posição da reprodução"
+
+msgid "Could not change the playback position."
+msgstr "Não foi possível alterar a posição da reprodução."
+
+msgid "Screen"
+msgstr "Tela"
+
+msgid "Previous monitor"
+msgstr "Monitor anterior"
+
+msgid "Next monitor"
+msgstr "Próximo monitor"
+
+msgid "Media timeline"
+msgstr "Linha do tempo da mídia"
+
+msgid "Accent color"
+msgstr "Cor de destaque"
+
+msgid "Without color"
+msgstr "Sem cor"
+
+msgid "Without color, the played part follows the theme text (white on dark themes, black on light ones), like the tile icons without color."
+msgstr "Sem cor, a parte já tocada segue o texto do tema (branca em temas escuros, preta em temas claros), como os ícones dos blocos sem cor."
+
+msgid "Square frame for media artwork"
+msgstr "Moldura quadrada para a capa da mídia"
+
+msgid "Keep the full image inside a rounded square. When disabled, preserve its original proportions without a frame."
+msgstr "Mantém a imagem inteira em um quadrado com cantos arredondados. Desativado, preserva a proporção original sem moldura."
+
+msgid "Printer stopped"
+msgstr "Impressora parada"
+
+msgid "Printer certificate expired"
+msgstr "Certificado da impressora expirado"
+
+msgid "Printer certificate invalid"
+msgstr "Certificado da impressora inválido"
+
+msgid "Printer certificate changed"
+msgstr "Certificado da impressora alterado"
+
+msgid "Connecting to printer"
+msgstr "Conectando à impressora"
+
+msgid "Printer warming up"
+msgstr "Impressora aquecendo"
+
+msgid "Waiting for printer"
+msgstr "Aguardando a impressora"
+
+msgid "Needs attention"
+msgstr "Requer atenção"
+
+msgid "Last known printer status"
+msgstr "Último estado conhecido das impressoras"
+
+msgid "Print job"
+msgstr "Trabalho de impressão"
+
+msgid "Removing device..."
+msgstr "Removendo dispositivo..."
+
+msgid "Could not remove device"
+msgstr "Não foi possível remover o dispositivo"
+
+msgid "Device removal cancelled"
+msgstr "Remoção do dispositivo cancelada"
+
+msgid "Device removal interrupted"
+msgstr "Remoção do dispositivo interrompida"
+
+msgid "Device can be safely removed"
+msgstr "O dispositivo pode ser removido com segurança"
+
+msgid "Media ejected"
+msgstr "Mídia ejetada"
+
+msgid "Volume unmounted"
+msgstr "Volume desmontado"
+
+msgid "Do not disconnect the device until removal is confirmed."
+msgstr "Não desconecte o dispositivo até a confirmação da remoção."
+
+msgid "Other volumes on this device may still be in use."
+msgstr "Outros volumes deste dispositivo ainda podem estar em uso."
+
+msgid "Safe removal was not confirmed."
+msgstr "A remoção segura não foi confirmada."
+
+msgid "Keep the device connected and try again."
+msgstr "Mantenha o dispositivo conectado e tente novamente."
+
+msgid "The device is busy. Close files or applications using it and try again."
+msgstr "O dispositivo está ocupado. Feche os arquivos ou aplicativos que o utilizam e tente novamente."
+
+msgid "Could not complete the notification action. Try again."
+msgstr "Não foi possível concluir a ação da notificação. Tente novamente."
+
+msgid "Notification"
+msgstr "Notificação"
+
+msgid "Notifications"
+msgstr "Notificações"
+
+msgid "Clear notifications"
+msgstr "Limpar notificações"
+
+msgid "Close notifications"
+msgstr "Fechar notificações"
+
+msgid "No notifications"
+msgstr "Nenhuma notificação"
+
+msgid "Show more notifications"
+msgstr "Mostrar mais notificações"
+
+msgid "Important notifications"
+msgstr "Notificações importantes"
+
+msgid "Notification action"
+msgstr "Ação da notificação"
+
+msgid "%d notification"
+msgid_plural "%d notifications"
+msgstr[0] "%d notificação"
+msgstr[1] "%d notificações"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open notification"
+msgstr "Abrir notificação"
+
+msgid "Notification center"
+msgstr "Central de notificações"
+
+msgid "Show notification history and the bell in Control Center. Other notification applets remain available."
+msgstr "Exibir o histórico de notificações e o sino no Centro de Controle. Os outros applets de notificações continuam disponíveis."
+
+msgid "Virtual networks"
+msgstr "Redes virtuais"
+
+msgid "No active virtual networks"
+msgstr "Nenhuma rede virtual ativa"
+
+msgid "Bridge"
+msgstr "Ponte"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Tunnel"
+msgstr "Túnel"
+
+msgid "%d active interface"
+msgid_plural "%d active interfaces"
+msgstr[0] "%d interface ativa"
+msgstr[1] "%d interfaces ativas"
+
+msgid "Connect Ethernet"
+msgstr "Conectar Ethernet"
+
+msgid "Disconnect Ethernet"
+msgstr "Desconectar Ethernet"
+
+msgid "Connect VPN"
+msgstr "Conectar VPN"
+
+msgid "Disconnect VPN"
+msgstr "Desconectar VPN"
+
+msgid "On until sunrise"
+msgstr "Ativa até o nascer do sol"
+
+msgid "On until %s"
+msgstr "Ativa até %s"
+
+msgid "Starts at sunset"
+msgstr "Começa ao pôr do sol"
+
+msgid "Starts at %s"
+msgstr "Começa às %s"
+
+msgid "Low paper"
+msgstr "Pouco papel"
+
+msgid "Load paper"
+msgstr "Coloque papel"
+
+msgid "Paper tray missing"
+msgstr "Bandeja de papel ausente"
+
+msgid "Output tray full"
+msgstr "Bandeja de saída cheia"
+
+msgid "Out of toner"
+msgstr "Sem toner"
+
+msgid "Out of ink"
+msgstr "Sem tinta"
+
+msgid "Waste ink container full"
+msgstr "Reservatório de resíduos cheio"
+
+msgid "Drum nearly worn out"
+msgstr "Cilindro perto do fim da vida útil"
+
+msgid "Drum worn out"
+msgstr "Cilindro no fim da vida útil"
+
+msgid "Printer off"
+msgstr "Impressora desligada"
+
+msgid "Printer not responding"
+msgstr "A impressora não responde"
+
+msgid "Print queue full"
+msgstr "Fila de impressão cheia"
+
+msgid "Printer driver missing"
+msgstr "Driver da impressora ausente"
+
+msgid "The VPN service could not start. Check that the plugin for this VPN is installed."
+msgstr "O serviço de VPN não pôde iniciar. Verifique se o plugin desta VPN está instalado."
+
+msgid "Scroll up"
+msgstr "Rolar para cima"
+
+msgid "Scroll down"
+msgstr "Rolar para baixo"
+
+msgid "Manage virtual networks"
+msgstr "Gerenciar redes virtuais"
+
+msgid "Created by another program"
+msgstr "Criada por outro programa"

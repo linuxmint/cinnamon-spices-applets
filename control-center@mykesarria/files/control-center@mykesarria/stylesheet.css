@@ -1,0 +1,552 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Control Center uses the active Cinnamon theme for text, icons, switch artwork
+ * and slider colors. This file defines geometry and NEUTRAL surfaces only;
+ * the active-state accent is read from the theme at runtime (see widgets.ts).
+ *
+ * Design tokens:
+ *   surfaces  card 0.08 | row 0.10 | hover 0.16 | pressed 0.22 | strong 0.36
+ *   radii     16px popup/tiles | 12px cards | 10px rows | 8px buttons | 20px badges
+ *   spacing   4 / 8 / 12 / 16 / 20
+ *   text      ONE bold level; secondary text dimmed via runtime color
+ */
+
+/* === Panel === */
+.cc-panel-indicators { spacing: 3px; }
+
+/* Keep a gap from panels even when the desktop theme has none. */
+.menu.cc-popup { margin: 2px; }
+
+/* Shield interactive surfaces from desktop theme `.menu StButton` borders/gradients. */
+.cc-battery-indicator,
+.cc-icon-button,
+.cc-notification-action,
+.cc-page-dot,
+.cc-tile,
+.cc-tile-arrow,
+.cc-selectable-row,
+.cc-row-action,
+.cc-toggle-hit,
+.cc-advanced-action,
+.cc-device-selector,
+.cc-monitor-summary,
+.cc-level-summary,
+.cc-drive-summary,
+.cc-session-button {
+    background-image: none;
+    border-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* === Root popup === */
+.cc-root {
+    spacing: 10px;
+    padding: 14px 14px 10px 14px;
+}
+
+/* === Header === */
+/* Alignment grid: rows and cards start at the popup's content edge; every glyph or text
+ * inside them sits 10px further in. The header and pagers have no card, so their glyphs
+ * are inset to that same inner line (ghost buttons keep 7px/5px of symmetric padding). */
+.cc-header {
+    spacing: 8px;
+    padding: 0 3px 8px 3px;
+    margin-bottom: 2px;
+}
+/* The logo has no padding of its own; Back (7px ghost padding) needs none. */
+.cc-home-icon { padding-left: 7px; }
+.cc-pager { padding: 0 5px; }
+.cc-heading { font-weight: bold; font-size: 1.0em; }
+.cc-battery-text { padding: 0; }
+.cc-battery-indicator {
+    padding: 4px 8px;
+    border-radius: 8px;
+    background-color: rgba(127,127,127,0.08);
+}
+.cc-battery-content { spacing: 5px; }
+.cc-battery-indicator:hover,
+.cc-battery-indicator:focus { background-color: rgba(127,127,127,0.16); }
+.cc-battery-indicator:active { background-color: rgba(127,127,127,0.24); }
+
+/* === Icon buttons (header, section actions) === */
+.cc-icon-button {
+    padding: 7px;
+    border-radius: 8px;
+    background-color: rgba(127,127,127,0.06);
+    transition-duration: 100ms;
+}
+.cc-icon-button:hover,
+.cc-icon-button:focus {
+    background-color: rgba(127,127,127,0.16);
+}
+.cc-icon-button:active { background-color: rgba(127,127,127,0.24); }
+
+/* Header buttons are uniform "ghost" buttons: a surface only on hover, focus or press. */
+.cc-header .cc-icon-button,
+.cc-header .cc-battery-indicator { background-color: transparent; }
+.cc-header .cc-icon-button:hover, .cc-header .cc-icon-button:focus,
+.cc-header .cc-battery-indicator:hover, .cc-header .cc-battery-indicator:focus { background-color: rgba(127,127,127,0.16); }
+.cc-header .cc-icon-button:active,
+.cc-header .cc-battery-indicator:active { background-color: rgba(127,127,127,0.24); }
+
+/* === Notifications (inside the existing page and scroll viewport) === */
+.cc-notification-button { padding: 7px; }
+.cc-notification-indicator { spacing: 4px; }
+.cc-notification-count { font-size: 0.85em; padding: 0; }
+.cc-notification-center { spacing: 10px; }
+.cc-notification-header { spacing: 6px; }
+.cc-notification-list { spacing: 8px; }
+.cc-notification-row { padding: 8px 6px 8px 10px; spacing: 6px; background-color: rgba(127,127,127,0.06); border-radius: 10px; }
+.cc-notification-row .cc-icon-button { padding: 4px; background-color: transparent; }
+.cc-notification-row .cc-icon-button:hover, .cc-notification-row .cc-icon-button:focus { background-color: rgba(127,127,127,0.16); }
+.cc-notification-row .cc-icon-button:active { background-color: rgba(127,127,127,0.24); }
+.cc-notification-text { spacing: 3px; }
+.cc-notification-text .cc-notification-body { font-size: 0.9em; }
+.cc-notification-metadata { spacing: 6px; }
+.cc-notification-actions { spacing: 6px; }
+.cc-notification-action {
+    font-size: 0.9em;
+    min-height: 1.5em;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: rgba(127,127,127,0.14);
+}
+.cc-notification-action:hover { background-color: rgba(127,127,127,0.22); }
+.cc-notification-action:focus { background-color: rgba(127,127,127,0.22); box-shadow: inset 0 0 0 1px rgba(127,127,127,0.55); }
+.cc-notification-action:active { background-color: rgba(127,127,127,0.30); }
+.cc-notification-action:insensitive { background-color: rgba(127,127,127,0.05); }
+.cc-notification-empty { padding: 20px 8px; spacing: 10px; }
+
+/* === Home grid === */
+.cc-home { spacing: 12px; }
+.cc-grid { spacing-rows: 8px; spacing-columns: 8px; }
+/* Short screens: tighter rhythm and tiles before the body has to scroll. */
+.cc-home.cc-dense { spacing: 8px; }
+.cc-dense .cc-grid { spacing-rows: 6px; }
+.cc-tile-dense { min-height: 52px; }
+.cc-tile-dense .cc-tile { padding-top: 6px; padding-bottom: 6px; }
+
+/* === Scrolling body ===
+ * Edges fade where content continues; a thin bar sits in the right margin, clear of the cards,
+ * and a reserved arrow row below says more follows. */
+.cc-body { -st-vfade-offset: 32px; }
+.cc-body StScrollBar { min-width: 4px; padding: 0; }
+.cc-body StScrollBar StBin#trough { background-color: transparent; border: none; }
+.cc-body StScrollBar StButton#vhandle { min-width: 4px; border-radius: 8px; border: none; margin: 0; background-color: rgba(127,127,127,0.40); }
+.cc-body StScrollBar StButton#vhandle:hover { background-color: rgba(127,127,127,0.65); }
+.cc-more-hint { padding: 1px 16px; border-radius: 10px; }
+.cc-more-hint:hover { background-color: rgba(127,127,127,0.13); }
+.cc-more-hint:active { background-color: rgba(127,127,127,0.20); }
+.cc-page-dots { spacing: 2px; }
+.cc-page-dot { padding: 8px; border-radius: 8px; }
+.cc-page-dot:hover, .cc-page-dot:focus { background-color: rgba(127,127,127,0.16); }
+.cc-page-dot-mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+    background-color: rgba(127,127,127,0.45);
+}
+.cc-page-dot-mark:active { background-color: rgba(127,127,127,0.95); }
+
+/* Empty grid state (all modules hidden in preferences) */
+.cc-grid-empty {
+    spacing: 8px;
+    padding: 20px 12px;
+    border-radius: 12px;
+    background-color: rgba(127,127,127,0.06);
+}
+
+/* === Tiles ===
+ * Toggle cards have an integrated quick action and a chevron for details. */
+.cc-tile-shell {
+    spacing: 0;
+    min-height: 60px;
+    border-radius: 14px;
+    background-color: rgba(127,127,127,0.10);
+    transition-duration: 150ms;
+}
+.cc-tile-shell:hover { background-color: rgba(127,127,127,0.13); }
+.cc-tile-shell:active { background-color: rgba(127,127,127,0.20); }
+.cc-tile-shell:inactive { background-color: rgba(127,127,127,0.10); }
+
+/* Explicit tall layout (user preference only; auto keeps 60px) */
+.cc-tile-tall { min-height: 88px; }
+
+.cc-tile {
+    padding: 8px 6px 8px 10px;
+    border-radius: 14px;
+    transition-duration: 150ms;
+}
+.cc-tile:hover,
+.cc-tile:focus { background-color: rgba(127,127,127,0.13); }
+.cc-tile-main-tall { padding: 14px 6px 14px 12px; }
+
+/* Toggle: square inner corners so neither half looks like a pill */
+.cc-tile-split { border-radius: 14px 0 0 14px; }
+
+.cc-tile-body { spacing: 10px; }
+.cc-tile-content { spacing: 3px; }
+
+/* Icon badge — round, accented when ON */
+.cc-tile-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    background-color: rgba(127,127,127,0.16);
+    transition-duration: 150ms;
+}
+.cc-tile-badge:active { background-color: rgba(127,127,127,0.38); }
+/* Default: a bare glyph. A filled circle inside a button read as a button within a button. */
+.cc-root:circle-icons .cc-tile-badge { background-color: rgba(127,127,127,0.16); }
+.cc-root:circle-icons .cc-tile-badge:active { background-color: rgba(127,127,127,0.38); }
+.cc-root .cc-tile-badge, .cc-root .cc-tile-badge:active { background-color: transparent; }
+/* A bare glyph takes only its own width, so it lines up with the other rows' content. */
+.cc-root .cc-tile-badge { width: 22px; }
+.cc-root:circle-icons .cc-tile-badge { width: 32px; }
+
+/* Ends on the same line as the arrow of a split tile. */
+.cc-navigate-icon { padding: 0 4px 0 2px; }
+
+.cc-tile-arrow {
+    padding: 0 10px;
+    border-radius: 0 14px 14px 0;
+    border-left: 1px solid rgba(127,127,127,0.20);
+    transition-duration: 150ms;
+}
+.cc-tile-arrow:hover,
+.cc-tile-arrow:focus { background-color: rgba(127,127,127,0.16); }
+.cc-tile-arrow:focus { box-shadow: inset 0 0 0 2px rgba(127,127,127,0.75); }
+
+/* Keep names and state legible in narrow two-column cells. */
+.cc-tile-narrow .cc-tile { padding: 8px 4px 8px 6px; }
+.cc-tile-narrow .cc-tile-body { spacing: 4px; }
+.cc-tile-narrow .cc-tile-badge { width: 24px; height: 24px; border-radius: 12px; }
+.cc-tile-narrow .cc-tile-arrow { padding: 0 6px; }
+.cc-tile-narrow .cc-navigate-icon { padding: 0 2px; }
+
+/* Typography */
+.cc-tile-title,
+.cc-list-name,
+.cc-status-title,
+.cc-empty-title { font-weight: bold; }
+.cc-tile-subtitle,
+.cc-meta-text,
+.cc-subtitle { font-size: 0.82em; }
+
+/* Neutral fallback — runtime replaces with theme color at 68% alpha */
+.cc-dim { color: rgba(127,127,127,1); }
+
+/* Group break: space, not a drawn rule (modern panels separate groups by spacing). */
+.cc-separator {
+    height: 1px;
+    background-color: transparent;
+    margin: 0;
+}
+
+/* === Detail pages === */
+.cc-detail { spacing: 10px; }
+.cc-network-page { spacing: 10px; }
+.cc-section-heading {
+    font-size: 0.8em;
+    padding: 6px 2px 0 2px;
+    letter-spacing: 0.04em;
+}
+.cc-section-row { spacing: 8px; }
+/* Section rows have a fixed width: a margin on the action, not row padding, puts its glyph
+ * on the 10px inner line (5px margin + 5px padding). */
+.cc-section-refresh,
+.cc-section-row .cc-icon-button { padding: 5px; margin-right: 5px; }
+.cc-key-hint { font-size: 0.8em; padding: 4px 7px; border-radius: 8px; background-color: rgba(127,127,127,0.10); }
+
+/* === Status/notice cards (non-interactive) === */
+.cc-status-card {
+    spacing: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: rgba(127,127,127,0.07);
+}
+.cc-status-text { spacing: 2px; }
+.cc-status-info { font-size: 0.82em; }
+
+/* Icon and text on the same lines as a list row. */
+.cc-empty-card {
+    spacing: 14px;
+    padding: 14px 10px;
+    border-radius: 12px;
+    background-color: rgba(127,127,127,0.07);
+}
+.cc-empty-text { spacing: 3px; }
+.cc-help { font-size: 0.82em; padding: 3px 2px; }
+
+/* Error banner */
+.cc-error {
+    spacing: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: rgba(127,127,127,0.32);
+}
+
+/* === List rows ===
+ * Plain info: non-interactive box. Action: real St.Button. */
+.cc-list { spacing: 4px; }
+.cc-list-item,
+.cc-toggle-row {
+    spacing: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background-color: rgba(127,127,127,0.08);
+}
+.cc-list-item:active,
+.cc-toggle-row:active { background-color: rgba(127,127,127,0.15); }
+
+/* Row icons (Wi-Fi networks, Bluetooth devices, monitors, the switch rows) follow the tile
+ * icon style: a bare glyph on the row's 10px line by default (accent-colored when active,
+ * theme-colored "without color"); a round surface only with "Icon in a circle". */
+.cc-list-icon {
+    padding: 7px 7px 7px 0;
+    border-radius: 20px;
+    background-color: transparent;
+}
+.cc-root:circle-icons .cc-list-icon { padding: 7px; background-color: rgba(127,127,127,0.14); }
+.cc-root:circle-icons .cc-list-icon:active { background-color: rgba(127,127,127,0.36); }
+
+/* Selectable row (Wi-Fi, audio device, VPN) */
+.cc-selectable-row {
+    padding: 7px 10px;
+    border-radius: 10px;
+    background-color: rgba(127,127,127,0.08);
+    transition-duration: 150ms;
+}
+.cc-selectable-row:hover,
+.cc-selectable-row:focus { background-color: rgba(127,127,127,0.18); }
+.cc-selectable-row:active { background-color: rgba(127,127,127,0.16); }
+.cc-selectable-body { spacing: 10px; }
+.cc-list-text { spacing: 2px; }
+
+/* Trailing action button */
+.cc-row-action {
+    font-size: 0.82em;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: rgba(127,127,127,0.14);
+}
+.cc-row-action:hover,
+.cc-row-action:focus { background-color: rgba(127,127,127,0.26); }
+.cc-row-action:insensitive { background-color: rgba(127,127,127,0.05); }
+.cc-action-content { spacing: 6px; }
+.cc-status-pill {
+    padding: 5px 4px;
+    border-radius: 8px;
+    font-size: 0.82em;
+}
+
+/* === Native switches === */
+.cc-toggle-hit {
+    padding: 4px;
+    border-radius: 8px;
+}
+.cc-toggle-hit:hover,
+.cc-toggle-hit:focus { background-color: rgba(127,127,127,0.14); }
+.cc-toggle-hit:insensitive { background-color: rgba(127,127,127,0.04); }
+
+/* === Advanced actions (bottom of detail pages) === */
+.cc-detail-actions { spacing: 6px; padding-top: 4px; }
+.cc-advanced-action {
+    padding: 10px;
+    border-radius: 10px;
+    background-color: rgba(127,127,127,0.08);
+    transition-duration: 100ms;
+}
+.cc-advanced-action:hover,
+.cc-advanced-action:focus { background-color: rgba(127,127,127,0.15); }
+.cc-advanced-content { spacing: 10px; }
+.cc-action-name { font-size: 0.92em; }
+
+/* === Level controls (volume, brightness) === */
+.cc-level { spacing: 4px; }
+.cc-home-levels { spacing: 12px; }
+.cc-levels-panel { spacing: 6px; }
+.cc-levels-header { spacing: 8px; }
+.cc-levels-header .cc-icon-button { padding: 6px; }
+.cc-level-vertical, .cc-level-compact { spacing: 6px; padding: 10px 8px; border-radius: 10px; background-color: rgba(127,127,127,0.06); }
+.cc-level-card { border-radius: 10px; background-color: rgba(127,127,127,0.06); }
+.cc-level-card .cc-level { background-color: transparent; }
+.cc-level-vertical .cc-level-heading, .cc-level-compact .cc-level-heading { min-height: 20px; }
+.cc-level-picker { min-height: 32px; }
+.cc-level-picker .cc-device-selector-content { spacing: 4px; }
+.cc-level-vertical .cc-device-name { text-align: center; }
+.cc-level-vertical .cc-slider-row .slider { width: 42px; min-width: 42px; height: 128px; min-height: 128px; -slider-height: 9px; -slider-handle-radius: 9px; }
+.cc-level-heading { spacing: 8px; }
+.cc-level-title { font-size: 0.92em; }
+.cc-detail .cc-level-title { padding: 0 2px; }
+.cc-level-heading .cc-device-selector-content { spacing: 8px; }
+.cc-device-name { font-size: 0.82em; text-align: right; }
+.cc-audio-summary .cc-level-title { font-size: 1em; }
+.cc-output-picker { spacing: 3px; }
+.cc-output-picker .cc-selectable-row { padding: 5px 8px; background-color: transparent; }
+.cc-output-picker .cc-selectable-row:hover,
+.cc-output-picker .cc-selectable-row:focus { background-color: rgba(127,127,127,0.12); }
+.cc-output-picker .cc-list-icon,
+.cc-root:circle-icons .cc-output-picker .cc-list-icon { padding: 2px; background-color: transparent; }
+.cc-output-picker .cc-list-name { font-size: 0.9em; }
+.cc-output-picker .cc-list-text { spacing: 0; }
+.cc-slider-row { spacing: 6px; }
+.cc-slider-row .slider {
+    height: 26px;
+    min-width: 45px;
+    -slider-height: 7px;
+    -slider-handle-radius: 10px;
+}
+.cc-level-value { text-align: right; font-size: 0.82em; }
+.cc-device-selector {
+    min-height: 24px;
+    padding: 4px 7px;
+    border-radius: 8px;
+    background-color: rgba(127,127,127,0.06);
+    transition-duration: 100ms;
+}
+.cc-device-selector:hover,
+.cc-device-selector:focus { background-color: rgba(127,127,127,0.14); }
+
+/* === Secondary section (drives, printers, monitors) === */
+.cc-footer-group .cc-drive-summary {
+    padding: 10px;
+    border-radius: 12px;
+    background-color: rgba(127,127,127,0.08);
+    transition-duration: 100ms;
+}
+.cc-drive-summary:hover,
+.cc-drive-summary:focus { background-color: rgba(127,127,127,0.15); }
+
+.cc-monitor-summary,
+.cc-level-summary {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background-color: rgba(127,127,127,0.05);
+}
+.cc-monitor-summary:hover,
+.cc-monitor-summary:focus { background-color: rgba(127,127,127,0.14); }
+
+.cc-inline { spacing: 8px; }
+
+/* === Footer (session actions) ===
+ * Four buttons: Lock | Settings | (separator) | Logout | Power
+ * Lock + Settings are safe actions; Logout + Power are session-ending. */
+.cc-footer {
+    spacing-columns: 0px;
+    spacing-rows: 0px;
+    padding-top: 6px;
+    margin-top: 2px;
+}
+.cc-footer-group { spacing: 8px; }
+.cc-session-button {
+    padding: 4px 6px;
+    background-color: transparent;
+}
+.cc-session-icon { padding: 8px; border-radius: 20px; background-color: rgba(127,127,127,0.10); transition-duration: 100ms; }
+.cc-session-button:hover .cc-session-icon { background-color: rgba(127,127,127,0.22); }
+.cc-session-button:focus .cc-session-icon { background-color: rgba(127,127,127,0.22); box-shadow: inset 0 0 0 2px rgba(127,127,127,0.65); }
+.cc-session-button:active .cc-session-icon { background-color: rgba(127,127,127,0.32); }
+.cc-session-button:insensitive .cc-session-icon { background-color: rgba(127,127,127,0.04); }
+/* Shut Down: the one deliberate non-grey color. A soft "danger" red only on hover/focus,
+ * the convention for a session-ending action in Mint and GNOME; not the theme accent,
+ * which means "on", not "careful". At rest it matches the other three. */
+.cc-session-button.cc-session-power:hover .cc-session-icon,
+.cc-session-button.cc-session-power:focus .cc-session-icon { background-color: rgba(224,27,36,0.20); color: rgba(224,27,36,1); }
+.cc-session-button.cc-session-power:active .cc-session-icon { background-color: rgba(224,27,36,0.30); color: rgba(224,27,36,1); }
+.cc-session-content { spacing: 4px; }
+.cc-footer-label { font-size: 0.78em; }
+
+/* === Media player === */
+.cc-media-row {
+    padding: 0;
+    border-radius: 10px;
+    background-color: rgba(127,127,127,0.08);
+}
+.cc-media-info { spacing: 4px; }
+/* The player fills its card edge to edge (art, two-line title, times): 18px sides give it
+ * the breathing room the shorter tile content gets from 10px (14px still read as tight). */
+.cc-media-stack { spacing: 6px; padding: 12px 18px; }
+.cc-media-header { spacing: 8px; }
+.cc-media-body { spacing: 12px; }
+.cc-media-art-square { padding: 4px; border-radius: 8px; background-color: rgba(127,127,127,0.12); }
+.cc-media-controls { spacing: 20px; }
+.cc-media-position { spacing: 8px; }
+/* Timeline: a slightly fuller track and handle than the theme's menu slider (4px / ~6.7px),
+ * closer to the level sliders; the accent fill still comes from the view. */
+.cc-media-position .slider { min-width: 48px; height: 20px; -slider-height: 5px; -slider-handle-radius: 7px; }
+.cc-media-time { font-size: 0.8em; }
+/* Skip buttons are bare icons; Play/Pause is the one filled circle (no button-on-button look). */
+.cc-media-controls .cc-icon-button { padding: 8px; border-radius: 20px; background-color: transparent; }
+.cc-media-controls .cc-icon-button.cc-media-toggle { padding: 10px; background-color: rgba(127,127,127,0.16); }
+/* Transparent, so the asymmetric padding only moves the glyph onto the inner line. */
+.cc-media-close { padding: 6px 0 6px 12px; min-width: 12px; min-height: 12px; background-color: transparent; }
+.cc-media-controls .cc-icon-button:hover,
+.cc-media-controls .cc-icon-button:focus { background-color: rgba(127,127,127,0.20); }
+.cc-media-controls .cc-icon-button.cc-media-toggle:hover,
+.cc-media-controls .cc-icon-button.cc-media-toggle:focus { background-color: rgba(127,127,127,0.28); }
+.cc-media-controls .cc-icon-button:active { background-color: rgba(127,127,127,0.36); }
+.cc-media-controls .cc-icon-button:insensitive { background-color: transparent; }
+.cc-media-controls .cc-icon-button.cc-media-toggle:insensitive { background-color: rgba(127,127,127,0.06); }
+/* No side padding: the player's icon stays on the inner line with the artwork and timeline.
+ * Hover/focus underline the name instead of drawing a background around it. */
+.cc-media-source { padding: 2px 0; border-radius: 8px; background-color: transparent; }
+.cc-media-source-box { spacing: 8px; }
+.cc-media-switcher { spacing: 2px; margin-right: 4px; }
+.cc-icon-button.cc-media-switch { padding: 4px; background-color: transparent; }
+.cc-icon-button.cc-media-switch:hover,
+.cc-icon-button.cc-media-switch:focus { background-color: rgba(127,127,127,0.16); }
+.cc-media-source:hover .cc-meta-text,
+.cc-media-source:focus .cc-meta-text { text-decoration: underline; }
+
+/* Themes without `.slider` colors (Mint-X styles only the legacy menu item): neutral track.
+ * The active fill still follows the accent set at runtime. */
+.cc-root:slider-fallback .slider {
+    -slider-background-color: rgba(127,127,127,0.32);
+    -slider-border-color: transparent;
+    -slider-active-background-color: rgba(127,127,127,0.85);
+    -slider-active-border-color: transparent;
+    -slider-border-width: 0;
+}
+
+/* An engaged mute toggle: icon themes draw muted glyphs at ~35% (Papirus), so without a
+ * stronger surface the button reads as disabled rather than "muted is on". */
+.cc-slider-row .cc-icon-button:checked { background-color: rgba(127,127,127,0.20); }
+.cc-slider-row .cc-icon-button:checked:hover,
+.cc-slider-row .cc-icon-button:checked:focus { background-color: rgba(127,127,127,0.28); }
+
+/* Pager arrows: secondary to the dots, ghost until hovered. */
+.cc-icon-button.cc-pager-arrow { padding: 5px; background-color: transparent; }
+.cc-icon-button.cc-pager-arrow:hover, .cc-icon-button.cc-pager-arrow:focus { background-color: rgba(127,127,127,0.16); }
+
+/* Attention (printer problems): full theme text color and bold among dimmed text; the theme's
+ * own error icon carries the color. No fixed hues here (see header). */
+.cc-attention { font-weight: bold; }
+
+/* === External monitor brightness sliders === */
+.cc-monitors { spacing: 10px; }
+.cc-secondary-group { spacing: 6px; }
+
+/* Pointer press differs from hover; keyboard focus remains visible without moving content. */
+.cc-tile:active, .cc-tile-arrow:active, .cc-device-selector:active,
+.cc-toggle-hit:active, .cc-advanced-action:active,
+.cc-selectable-row:active, .cc-page-dot:active { background-color: rgba(127,127,127,0.24); }
+.cc-row-action:active { background-color: rgba(127,127,127,0.30); }
+.cc-refresh-action:busy { background-color: rgba(127,127,127,0.12); }
+.cc-icon-button:focus,
+.cc-battery-indicator:focus,
+.cc-page-dot:focus,
+.cc-tile:focus,
+.cc-selectable-row:focus,
+.cc-toggle-hit:focus,
+.cc-monitor-summary:focus,
+.cc-level-summary:focus,
+.cc-drive-summary:focus,
+.cc-device-selector:focus,
+.cc-row-action:focus, .cc-advanced-action:focus { box-shadow: inset 0 0 0 2px rgba(127,127,127,0.75); }
+.cc-icon-button:insensitive, .cc-tile:insensitive, .cc-tile-arrow:insensitive,
+.cc-device-selector:insensitive, .cc-session-button:insensitive,
+.cc-toggle-hit:insensitive, .cc-advanced-action:insensitive,
+.cc-page-dot:insensitive { background-color: transparent; }
+/* An unavailable row (unplugged cable, unreachable device) is still a list entry: keep its card. */
+.cc-selectable-row:insensitive { background-color: rgba(127,127,127,0.06); }
