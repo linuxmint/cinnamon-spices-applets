@@ -1,9 +1,10 @@
-
 const Applet = imports.ui.applet;
 const St = imports.gi.St;
 const Settings = imports.ui.settings;
+const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 const Gettext = imports.gettext;
+const FileUtils = imports.misc.fileUtils;
 const {
   _sourceIds,
   timeout_add_seconds,
@@ -402,7 +403,7 @@ DownloadAndUploadSpeed.prototype = {
         let network_interfaces = this.list_network_interfaces();
         network_interfaces = network_interfaces.split('\n');
         network_interfaces.splice(network_interfaces.length - 1, 1);
-        return network_interfaces;
+        return network_interfaces.sort();
     },
 
     list_network_interfaces: function () {
@@ -615,18 +616,17 @@ DownloadAndUploadSpeed.prototype = {
         this.hover_popup.close();
     },
 
+    // Called every few seconds, so this must not block Cinnamon
     update_network_interfaces: function () {
-         let updated = this.is_network_interface_updated();
-         if(updated) {
-             this._update_network_properties();
-             this._reload_menu_item_network();
-         }
-    },
-
-    is_network_interface_updated: function () {
-         let network_interfaces = this._init_network_interfaces();
-         let updated = !this.arrays_equal(this.network_interfaces, network_interfaces);
-         return updated;
+         let directory = Gio.File.new_for_path(this.network_directory);
+         FileUtils.listDirAsync(directory, (files) => {
+             let network_interfaces = files.map(file => file.get_name()).sort();
+             let updated = !this.arrays_equal(this.network_interfaces, network_interfaces);
+             if(updated) {
+                 this._update_network_properties(network_interfaces);
+                 this._reload_menu_item_network();
+             }
+         });
     },
 
     arrays_equal: function (array1, array2) {
@@ -634,8 +634,8 @@ DownloadAndUploadSpeed.prototype = {
                array1.every(function(value, index) { return value === array2[index]; });
     },
 
-    _update_network_properties: function () {
-         this.network_interfaces = this._init_network_interfaces();
+    _update_network_properties: function (network_interfaces) {
+         this.network_interfaces = network_interfaces;
          this._init_dictionaries();
          this._add_unplugged_interfaces();
          this.checked_interfaces = this._reset_network_interfaces();
@@ -954,6 +954,3 @@ function main(metadata, orientation, panel_height, instance_id) {
     //~ return myApplet;
     return new DownloadAndUploadSpeed(metadata, orientation, panel_height, instance_id);
 }
-
-
-
