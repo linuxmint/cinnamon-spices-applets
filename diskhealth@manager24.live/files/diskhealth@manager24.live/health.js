@@ -54,8 +54,25 @@ function pluralNumber(value) {
     return pluralRules.select(value) === "one" ? 1 : 2;
 }
 
-function celsius(value) {
-    return _("%s °C").format(num(value));
+// Everything is calculated in °C. This only changes what the user sees.
+var display = { fahrenheit: false };
+
+// Regions that use Fahrenheit: USA, its associated states, and some countries in the Caribbean and Africa
+function regionUsesFahrenheit() {
+    const region = GLib.getenv("LC_ALL") || GLib.getenv("LC_MEASUREMENT") || GLib.getenv("LANG") || "";
+    return /_(US|PR|GU|VI|AS|MP|FM|MH|PW|BS|BZ|KY|LR)\b/.test(region);
+}
+
+function toFahrenheit(celsius) {
+    return celsius * 9 / 5 + 32;
+}
+
+function toCelsius(fahrenheit) {
+    return (fahrenheit - 32) * 5 / 9;
+}
+
+function temperatureText(celsius) {
+    return display.fahrenheit ? _("%s °F").format(num(toFahrenheit(celsius))) : _("%s °C").format(num(celsius));
 }
 
 function hoursText(hours) {
@@ -254,7 +271,7 @@ function prettyValue(attribute) {
                 return hoursText(value / 3600000);
             return _("%s ms").format(num(value));
         case Unit.MKELVIN:
-            return celsius(value / 1000 - 273.15);
+            return temperatureText(value / 1000 - 273.15);
         case Unit.SMALL_PERCENT:
             return _("%s%%").format(num(value / 1000, 3));
         case Unit.PERCENT:
@@ -557,7 +574,7 @@ function assess(disk, limits, known) {
     const limit = known.wasHot ? result.tempLimit - TEMP_HYSTERESIS : result.tempLimit;
     if (result.tempCritical || (result.temp !== null && result.temp >= limit))
         problems.push({ key: "temperature", level: "caution", value: 1,
-            text: result.temp !== null && result.temp >= limit ? _("The drive is too hot: %s").format(celsius(result.temp))
+            text: result.temp !== null && result.temp >= limit ? _("The drive is too hot: %s").format(temperatureText(result.temp))
                 : _("The drive reports that its temperature is out of range.") });
 
     if (result.life !== null && result.life <= limits.life)

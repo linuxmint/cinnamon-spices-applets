@@ -70,21 +70,41 @@
     "head-warnings": { "type": "header", "description": "Warnings" },
     "notify-problems": { "type": "switch", "default": true, "description": "Notify me about drive problems" },
     "notify-tests": { "type": "switch", "default": true, "description": "Notify me when a self-test has finished" },
+    "temperature-unit": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Temperature unit",
+        "options": { "Automatic (by region)": "auto", "Celsius (°C)": "celsius", "Fahrenheit (°F)": "fahrenheit" }
+    },
+    "uses-fahrenheit": { "type": "generic", "default": false },
     "life-limit": {
         "type": "spinbutton", "default": 10, "min": 1, "max": 50, "step": 1, "units": "%",
         "description": "Warn when an SSD has this much life left"
     },
     "temp-hdd": {
         "type": "spinbutton", "default": 55, "min": 35, "max": 80, "step": 1, "units": "°C",
-        "description": "Hard disk temperature limit"
+        "description": "Hard disk temperature limit", "dependency": "!uses-fahrenheit"
+    },
+    "temp-hdd-f": {
+        "type": "spinbutton", "default": 131, "min": 95, "max": 176, "step": 1, "units": "°F",
+        "description": "Hard disk temperature limit", "dependency": "uses-fahrenheit"
     },
     "temp-ssd": {
         "type": "spinbutton", "default": 70, "min": 40, "max": 90, "step": 1, "units": "°C",
-        "description": "SATA SSD temperature limit"
+        "description": "SATA SSD temperature limit", "dependency": "!uses-fahrenheit"
+    },
+    "temp-ssd-f": {
+        "type": "spinbutton", "default": 158, "min": 104, "max": 194, "step": 1, "units": "°F",
+        "description": "SATA SSD temperature limit", "dependency": "uses-fahrenheit"
     },
     "temp-nvme": {
         "type": "spinbutton", "default": 80, "min": 50, "max": 100, "step": 1, "units": "°C",
-        "description": "NVMe SSD temperature limit",
+        "description": "NVMe SSD temperature limit", "dependency": "!uses-fahrenheit",
+        "tooltip": "If the drive reports its own warning temperature, that one is used instead."
+    },
+    "temp-nvme-f": {
+        "type": "spinbutton", "default": 176, "min": 122, "max": 212, "step": 1, "units": "°F",
+        "description": "NVMe SSD temperature limit", "dependency": "uses-fahrenheit",
         "tooltip": "If the drive reports its own warning temperature, that one is used instead."
     }
 }

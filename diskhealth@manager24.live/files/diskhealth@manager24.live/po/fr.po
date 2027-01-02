@@ -1,6 +1,6 @@
 # DISK HEALTH
 # This file is put in the public domain.
-# Manager24live, 2016
+# Manager24live, 2027
 #
 msgid ""
 msgstr ""
@@ -16,233 +16,233 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#. applet.js:117
+#. applet.js:118
 msgid "today"
 msgstr "aujourd’hui"
 
-#. applet.js:118
+#. applet.js:119
 msgid "yesterday"
 msgstr "hier"
 
-#. applet.js:118
+#. applet.js:119
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "il y a %d jour"
 msgstr[1] "il y a %d jours"
 
-#. applet.js:268
+#. applet.js:269
 #, javascript-format
 msgid "%s (the SSD supports %s)"
 msgstr "%s (le SSD prend en charge %s)"
 
-#. applet.js:277
+#. applet.js:278
 #, javascript-format
 msgid "USB 2.0 (%s Mbit/s)"
 msgstr "USB 2.0 (%s Mbit/s)"
 
-#. applet.js:278
+#. applet.js:279
 #, javascript-format
 msgid "USB 3 (%s Gbit/s)"
 msgstr "USB 3 (%s Gbit/s)"
 
-#. applet.js:284
+#. applet.js:285
 #, javascript-format
 msgid "SATA %s (%s Gbit/s)"
 msgstr "SATA %s (%s Gbit/s)"
 
-#. applet.js:349 applet.js:1250 applet.js:1253 applet.js:1254
+#. applet.js:350 applet.js:1285 applet.js:1288 applet.js:1289
 #, javascript-format
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] "%d minute"
 msgstr[1] "%d minutes"
 
-#. applet.js:351 health.js:71
+#. applet.js:352 health.js:88
 #, javascript-format
 msgid "%d hour"
 msgid_plural "%d hours"
 msgstr[0] "%d heure"
 msgstr[1] "%d heures"
 
-#. applet.js:439
+#. applet.js:440
 msgid "Stop self-test"
 msgstr "Arrêter le test"
 
-#. applet.js:441 applet.js:2049
+#. applet.js:442 applet.js:2084
 msgid "Read values (password)"
 msgstr "Lire les valeurs (mot de passe)"
 
-#. applet.js:443
+#. applet.js:444
 msgid "Turn on SMART"
 msgstr "Activer SMART"
 
-#. applet.js:453
+#. applet.js:454
 msgid "Full report"
 msgstr "Rapport complet"
 
-#. applet.js:454
+#. applet.js:455
 msgid "Copy"
 msgstr "Copier"
 
-#. applet.js:457
+#. applet.js:458
 msgid "I know about these warnings"
 msgstr "Je connais ces avertissements"
 
-#. applet.js:479 applet.js:1494
+#. applet.js:480 applet.js:1529
 msgid "Checking…"
 msgstr "Vérification…"
 
-#. applet.js:502 applet.js:572 applet.js:1236 health.js:259 health.js:261
+#. applet.js:503 applet.js:573 applet.js:1271 health.js:276 health.js:278
 #, javascript-format
 msgid "%s%%"
 msgstr "%s %%"
 
-#. applet.js:505
+#. applet.js:506
 #, javascript-format
 msgid "Long test (about %s)"
 msgstr "Test long (environ %s)"
 
-#. applet.js:506
+#. applet.js:507
 #, javascript-format
 msgid "Short test (about %s)"
 msgstr "Test court (environ %s)"
 
-#. applet.js:534
+#. applet.js:535
 #, javascript-format
 msgid "%s (known)"
 msgstr "%s (connu)"
 
-#. applet.js:565 applet.js:804
+#. applet.js:566 applet.js:839
 msgid "Status"
 msgstr "État"
 
-#. applet.js:572
+#. applet.js:573
 msgid "Remaining life"
 msgstr "Durée de vie restante"
 
-#. applet.js:574 applet.js:805 health.js:223
+#. applet.js:575 applet.js:840 health.js:240
 msgid "Temperature"
 msgstr "Température"
 
-#. applet.js:576
+#. applet.js:577
 msgid "Powered on for"
 msgstr "Temps de marche"
 
-#. applet.js:580 applet.js:1589
+#. applet.js:581 applet.js:1624
 msgid "Short self-test"
 msgstr "Autotest court"
 
-#. applet.js:581 applet.js:1589
+#. applet.js:582 applet.js:1624
 msgid "Long self-test"
 msgstr "Autotest long"
 
-#. applet.js:584
+#. applet.js:585
 msgid "Used as"
 msgstr "Utilisé comme"
 
-#. applet.js:585
+#. applet.js:586
 msgid "Connection"
 msgstr "Connexion"
 
-#. applet.js:586
+#. applet.js:587
 msgid "Device"
 msgstr "Périphérique"
 
-#. applet.js:587
+#. applet.js:588
 msgid "Firmware"
 msgstr "Micrologiciel"
 
-#. applet.js:589
+#. applet.js:590
 msgid "Serial number"
 msgstr "Numéro de série"
 
-#. applet.js:592
+#. applet.js:593
 msgid "Last checked"
 msgstr "Dernière vérification"
 
-#. applet.js:600
+#. applet.js:601
 msgid "None recorded"
 msgstr "Aucun connu"
 
-#. applet.js:601
+#. applet.js:602
 #, javascript-format
 msgid "%s, %s"
 msgstr "%s, %s"
 
-#. applet.js:650
+#. applet.js:651
 msgid "ID"
 msgstr "ID"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Name"
 msgstr "Nom"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Reading"
 msgstr "Mesure"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Value"
 msgstr "Valeur"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Worst"
 msgstr "Pire"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Limit"
 msgstr "Limite"
 
-#. applet.js:659
+#. applet.js:660
 msgid "Overview"
 msgstr "Aperçu"
 
-#. applet.js:659
+#. applet.js:660
 msgid "All SMART values"
 msgstr "Toutes les valeurs SMART"
 
-#. applet.js:782
+#. applet.js:817
 msgid "Searching for drives…"
 msgstr "Recherche des disques…"
 
-#. applet.js:799
+#. applet.js:834
 msgid "Shut down the computer when all self-tests are finished"
 msgstr "Éteindre l'ordinateur lorsque tous les autotests sont terminés"
 
-#. applet.js:804
+#. applet.js:839
 msgid "Drive"
 msgstr "Disque"
 
-#. applet.js:804
+#. applet.js:839
 msgid "Life left"
 msgstr "Vie restante"
 
-#. applet.js:813
+#. applet.js:848
 msgid "Check all now"
 msgstr "Tout vérifier"
 
-#. applet.js:814
+#. applet.js:849
 msgid "Short test of all"
 msgstr "Test court de tous"
 
-#. applet.js:818
+#. applet.js:853
 msgid "Long test of all"
 msgstr "Test long de tous"
 
-#. applet.js:830
+#. applet.js:865
 msgid "Settings"
 msgstr "Paramètres"
 
-#. applet.js:847 applet.js:1481
+#. applet.js:882 applet.js:1516
 msgid "The system service UDisks2 is not available."
 msgstr "Le service système UDisks2 n'est pas disponible."
 
-#. applet.js:897
+#. applet.js:932
 msgid "Not possible on this system"
 msgstr "Impossible sur ce système"
 
-#. applet.js:898
+#. applet.js:933
 msgid ""
 "Your system uses an old version of polkit. Self-tests keep asking for the "
 "password."
@@ -250,7 +250,7 @@ msgstr ""
 "Votre système utilise une ancienne version de polkit. Les autotests "
 "demanderont toujours le mot de passe."
 
-#. applet.js:903
+#. applet.js:938
 msgid ""
 "Self-tests and reading SMART values currently work without the password.\n"
 "\n"
@@ -260,7 +260,7 @@ msgstr ""
 "\n"
 "Voulez-vous retirer cette autorisation ?"
 
-#. applet.js:908
+#. applet.js:943
 msgid ""
 "Allow self-tests and reading SMART values without the password?\n"
 "\n"
@@ -280,34 +280,34 @@ msgstr ""
 "Votre système demande une seule fois le mot de passe administrateur.\n"
 "Cette applet ne le voit jamais."
 
-#. applet.js:919
+#. applet.js:954
 msgid "The permission could not be changed"
 msgstr "L'autorisation n'a pas pu être modifiée"
 
-#. applet.js:939
+#. applet.js:974
 msgid "The password is no longer needed"
 msgstr "Le mot de passe n'est plus nécessaire"
 
-#. applet.js:939
+#. applet.js:974
 msgid "The permission was removed"
 msgstr "L'autorisation a été retirée"
 
-#. applet.js:940
+#. applet.js:975
 msgid "Self-tests and the check of USB drives now run by themselves."
 msgstr ""
 "Les autotests et la vérification des disques USB se font maintenant "
 "automatiquement."
 
-#. applet.js:940
+#. applet.js:975
 msgid "Self-tests ask for the password again."
 msgstr "Les autotests demandent à nouveau le mot de passe."
 
-#. applet.js:1057
+#. applet.js:1092
 #, javascript-format
 msgid "Drive has disappeared: %s"
 msgstr "Disque disparu : %s"
 
-#. applet.js:1058
+#. applet.js:1093
 msgid ""
 "The computer can no longer reach this internal drive. If you did not remove "
 "it yourself, it may have failed or its cable is loose."
@@ -315,36 +315,36 @@ msgstr ""
 "L'ordinateur ne trouve plus ce disque interne. Si vous ne l'avez pas retiré "
 "vous-même, il est peut-être en panne ou son câble est mal branché."
 
-#. applet.js:1121
+#. applet.js:1156
 msgid "Unknown drive"
 msgstr "Disque inconnu"
 
-#. applet.js:1128
+#. applet.js:1163
 msgid "NVMe SSD"
 msgstr "SSD NVMe"
 
-#. applet.js:1130
+#. applet.js:1165
 #, javascript-format
 msgid "Hard disk, %d rpm"
 msgstr "Disque dur, %d tr/min"
 
-#. applet.js:1132
+#. applet.js:1167
 msgid "USB SSD"
 msgstr "SSD USB"
 
-#. applet.js:1132
+#. applet.js:1167
 msgid "SSD"
 msgstr "SSD"
 
-#. applet.js:1134
+#. applet.js:1169
 msgid "USB drive"
 msgstr "Disque USB"
 
-#. applet.js:1134
+#. applet.js:1169
 msgid "Hard disk"
 msgstr "Disque dur"
 
-#. applet.js:1146
+#. applet.js:1181
 msgid ""
 "Reading NVMe drives needs UDisks2 version 2.10 or newer. The full smartctl "
 "report still works."
@@ -352,16 +352,16 @@ msgstr ""
 "La lecture des disques NVMe nécessite UDisks2 version 2.10 ou plus récente. "
 "Le rapport smartctl complet fonctionne quand même."
 
-#. applet.js:1148
+#. applet.js:1183
 msgid "This drive or its USB adapter does not provide SMART data."
 msgstr "Ce disque ou son adaptateur USB ne fournit pas de données SMART."
 
-#. applet.js:1150
+#. applet.js:1185
 msgid "The last check failed. These are the last known values."
 msgstr ""
 "La dernière vérification a échoué. Voici les dernières valeurs connues."
 
-#. applet.js:1151
+#. applet.js:1186
 msgid ""
 "The SMART data could not be read. With USB drives, the adapter is often the "
 "reason."
@@ -369,11 +369,11 @@ msgstr ""
 "Les données SMART n'ont pas pu être lues. Avec les disques USB, l'adaptateur"
 " en est souvent la cause."
 
-#. applet.js:1153
+#. applet.js:1188
 msgid "The drive is asleep. These are the last known values."
 msgstr "Le disque est en veille. Voici les dernières valeurs connues."
 
-#. applet.js:1179
+#. applet.js:1214
 msgid ""
 "These values were read with smartctl. They are not updated automatically "
 "because that needs the password."
@@ -381,88 +381,88 @@ msgstr ""
 "Ces valeurs ont été lues avec smartctl. Elles ne sont pas mises à jour "
 "automatiquement, car cela nécessite le mot de passe."
 
-#. applet.js:1186
+#. applet.js:1221
 msgid "This drive does not support SMART."
 msgstr "Ce disque ne prend pas en charge SMART."
 
-#. applet.js:1190
+#. applet.js:1225
 msgid "SMART is turned off for this drive."
 msgstr "SMART est désactivé pour ce disque."
 
-#. applet.js:1208 applet.js:1239 health.js:231
+#. applet.js:1243 applet.js:1274 health.js:248
 msgid "Data written"
 msgstr "Données écrites"
 
-#. applet.js:1208 applet.js:1240 health.js:232
+#. applet.js:1243 applet.js:1275 health.js:249
 msgid "Data read"
 msgstr "Données lues"
 
-#. applet.js:1208 applet.js:1241
+#. applet.js:1243 applet.js:1276
 msgid "Switched on"
 msgstr "Mises en marche"
 
-#. applet.js:1212 applet.js:1241
+#. applet.js:1247 applet.js:1276
 #, javascript-format
 msgid "%d time"
 msgid_plural "%d times"
 msgstr[0] "%d fois"
 msgstr[1] "%d fois"
 
-#. applet.js:1244
+#. applet.js:1279
 msgid "Available reserve"
 msgstr "Réserve disponible"
 
-#. applet.js:1245
+#. applet.js:1280
 msgid "Reserve limit"
 msgstr "Limite de la réserve"
 
-#. applet.js:1246
+#. applet.js:1281
 msgid "Life used"
 msgstr "Vie consommée"
 
-#. applet.js:1247 health.js:216
+#. applet.js:1282 health.js:233
 msgid "Uncorrectable errors"
 msgstr "Erreurs non corrigibles"
 
-#. applet.js:1248
+#. applet.js:1283
 msgid "Error log entries"
 msgstr "Entrées du journal d'erreurs"
 
-#. applet.js:1249 health.js:204
+#. applet.js:1284 health.js:221
 msgid "Unexpected power losses"
 msgstr "Coupures de courant inattendues"
 
-#. applet.js:1250
+#. applet.js:1285
 msgid "Busy time"
 msgstr "Temps d'activité"
 
-#. applet.js:1251
+#. applet.js:1286
 msgid "Warning temperature"
 msgstr "Température d'avertissement"
 
-#. applet.js:1252
+#. applet.js:1287
 msgid "Critical temperature"
 msgstr "Température critique"
 
-#. applet.js:1253
+#. applet.js:1288
 msgid "Time above warning temperature"
 msgstr "Temps au-dessus de la température d'avertissement"
 
-#. applet.js:1254
+#. applet.js:1289
 msgid "Time above critical temperature"
 msgstr "Temps au-dessus de la température critique"
 
-#. applet.js:1258
+#. applet.js:1293
 #, javascript-format
 msgid "Temperature sensor %d"
 msgstr "Capteur de température %d"
 
-#. applet.js:1384
+#. applet.js:1419
 #, javascript-format
 msgid "Drive does not answer: %s"
 msgstr "Le disque ne répond pas : %s"
 
-#. applet.js:1385
+#. applet.js:1420
 msgid ""
 "Its health could not be read several times in a row. Back up your data and "
 "check the cable."
@@ -470,11 +470,11 @@ msgstr ""
 "Son état n'a pas pu être lu plusieurs fois de suite. Sauvegardez vos données"
 " et vérifiez le câble."
 
-#. applet.js:1481
+#. applet.js:1516
 msgid "No drives found."
 msgstr "Aucun disque trouvé."
 
-#. applet.js:1483
+#. applet.js:1518
 #, javascript-format
 msgid "%d drive is failing. Back up your data now."
 msgid_plural "%d drives are failing. Back up your data now."
@@ -485,169 +485,169 @@ msgstr[1] ""
 "%d disques sont en train de tomber en panne. Sauvegardez vos données "
 "maintenant."
 
-#. applet.js:1485
+#. applet.js:1520
 #, javascript-format
 msgid "%d drive needs your attention."
 msgid_plural "%d drives need your attention."
 msgstr[0] "%d disque nécessite votre attention."
 msgstr[1] "%d disques nécessitent votre attention."
 
-#. applet.js:1487
+#. applet.js:1522
 #, javascript-format
 msgid "%d drive is fine."
 msgid_plural "%d drives are fine."
 msgstr[0] "%d disque est en bon état."
 msgstr[1] "%d disques sont en bon état."
 
-#. applet.js:1487
+#. applet.js:1522
 msgid "All drives are fine."
 msgstr "Tous les disques sont en bon état."
 
-#. applet.js:1489
+#. applet.js:1524
 msgid "No drive provides health data."
 msgstr "Aucun disque ne fournit de données de santé."
 
-#. applet.js:1496
+#. applet.js:1531
 #, javascript-format
 msgid "Last checked at %s"
 msgstr "Dernière vérification à %s"
 
-#. applet.js:1498
+#. applet.js:1533
 #, javascript-format
 msgid "%d self-test is running"
 msgid_plural "%d self-tests are running"
 msgstr[0] "%d autotest en cours"
 msgstr[1] "%d autotests en cours"
 
-#. applet.js:1500
+#. applet.js:1535
 #, javascript-format
 msgid "Shutdown at %s"
 msgstr "Arrêt à %s"
 
-#. applet.js:1502
+#. applet.js:1537
 #, javascript-format
 msgid "%d drive without data"
 msgid_plural "%d drives without data"
 msgstr[0] "%d disque sans données"
 msgstr[1] "%d disques sans données"
 
-#. applet.js:1515
+#. applet.js:1550
 #, javascript-format
 msgid "The self-test of %s should be finished."
 msgstr "L'autotest de %s devrait être terminé."
 
-#. applet.js:1515
+#. applet.js:1550
 msgid "Show result (password)"
 msgstr "Afficher le résultat (mot de passe)"
 
-#. applet.js:1520
+#. applet.js:1555
 #, javascript-format
 msgid "Short self-test is due for %d drive"
 msgid_plural "Short self-test is due for %d drives"
 msgstr[0] "Autotest court à faire pour %d disque"
 msgstr[1] "Autotest court à faire pour %d disques"
 
-#. applet.js:1521 applet.js:2255
+#. applet.js:1556 applet.js:2290
 msgid "Start now"
 msgstr "Démarrer maintenant"
 
-#. applet.js:1525
+#. applet.js:1560
 #, javascript-format
 msgid "Long self-test is due for %d drive"
 msgid_plural "Long self-test is due for %d drives"
 msgstr[0] "Autotest long à faire pour %d disque"
 msgstr[1] "Autotest long à faire pour %d disques"
 
-#. applet.js:1526
+#. applet.js:1561
 #, javascript-format
 msgid "Start with %s"
 msgstr "Commencer par %s"
 
-#. applet.js:1533
+#. applet.js:1568
 msgid "Some drives can only be read with “smartmontools”."
 msgstr "Certains disques ne peuvent être lus qu’avec « smartmontools »."
 
-#. applet.js:1533 applet.js:2376
+#. applet.js:1568 applet.js:2411
 msgid "Install"
 msgstr "Installer"
 
-#. applet.js:1534 applet.js:1543
+#. applet.js:1569 applet.js:1578
 msgid "Do not show again"
 msgstr "Ne plus afficher"
 
-#. applet.js:1542
+#. applet.js:1577
 msgid "Self-tests and some USB drives need the password each time."
 msgstr ""
 "Les autotests et certains disques USB demandent à chaque fois le mot de "
 "passe."
 
-#. applet.js:1542
+#. applet.js:1577
 msgid "Change this…"
 msgstr "Modifier…"
 
-#. applet.js:1589
+#. applet.js:1624
 msgid "Self-test"
 msgstr "Autotest"
 
-#. applet.js:1599
+#. applet.js:1634
 #, javascript-format
 msgid "%s is running, about %s left"
 msgstr "%s en cours, encore environ %s"
 
-#. applet.js:1602
+#. applet.js:1637
 #, javascript-format
 msgid "%s: read the values to see the result"
 msgstr "%s : lisez les valeurs pour voir le résultat"
 
-#. applet.js:1607
+#. applet.js:1642
 #, javascript-format
 msgid "%s is running"
 msgstr "%s en cours"
 
-#. applet.js:1610
+#. applet.js:1645
 #, javascript-format
 msgid "%s is running: %d%%"
 msgstr "%s en cours : %d %%"
 
-#. applet.js:1612
+#. applet.js:1647
 #, javascript-format
 msgid "%s is running: %d%%, about %s left"
 msgstr "%s en cours : %d %%, encore environ %s"
 
-#. applet.js:1613
+#. applet.js:1648
 #, javascript-format
 msgid "%s is running: %d%%, about %s left (until about %s)"
 msgstr "%s en cours : %d %%, encore environ %s (jusqu'à %s environ)"
 
-#. applet.js:1693
+#. applet.js:1728
 #, javascript-format
 msgid "Test %d%%"
 msgstr "Test %d %%"
 
-#. applet.js:1693
+#. applet.js:1728
 msgid "Test running"
 msgstr "Test en cours"
 
 #. metadata.json->name
-#. applet.js:1710
+#. applet.js:1745
 msgid "Disk Health"
 msgstr "Santé des disques"
 
-#. applet.js:1759
+#. applet.js:1794
 #, javascript-format
 msgid "Drive is failing: %s"
 msgstr "Disque en train de tomber en panne : %s"
 
-#. applet.js:1759 applet.js:1773
+#. applet.js:1794 applet.js:1808
 #, javascript-format
 msgid "Drive warning: %s"
 msgstr "Avertissement disque : %s"
 
-#. applet.js:1763 applet.js:1775
+#. applet.js:1798 applet.js:1810
 msgid "Only tell me if it gets worse"
 msgstr "Me prévenir seulement si cela s'aggrave"
 
-#. applet.js:1774
+#. applet.js:1809
 #, javascript-format
 msgid ""
 "%d new transfer errors occurred (%d in total). The cable or its connector is"
@@ -656,45 +656,45 @@ msgstr ""
 "%d nouvelles erreurs de transfert (%d au total). Le câble ou son connecteur "
 "en est souvent la cause."
 
-#. applet.js:1810
+#. applet.js:1845
 msgid "Results of the last self-tests"
 msgstr "Résultats des derniers autotests"
 
-#. applet.js:1878 applet.js:1941
+#. applet.js:1913 applet.js:1976
 #, javascript-format
 msgid "The self-test could not be started: %s"
 msgstr "L'autotest n'a pas pu être démarré : %s"
 
-#. applet.js:1899
+#. applet.js:1934
 msgid "Automatic long self-test started"
 msgstr "Autotest long automatique démarré"
 
-#. applet.js:1899 applet.js:1947
+#. applet.js:1934 applet.js:1982
 msgid "Long self-test started"
 msgstr "Autotest long démarré"
 
-#. applet.js:1900
+#. applet.js:1935
 msgid "Automatic short self-test started"
 msgstr "Autotest court automatique démarré"
 
-#. applet.js:1900 applet.js:1947
+#. applet.js:1935 applet.js:1982
 msgid "Short self-test started"
 msgstr "Autotest court démarré"
 
-#. applet.js:1902 applet.js:1949
+#. applet.js:1937 applet.js:1984
 msgid "You can keep working. You will be notified when it is finished."
 msgstr "Vous pouvez continuer à travailler. Vous serez prévenu à la fin."
 
-#. applet.js:1904
+#. applet.js:1939
 msgid "Shut down when finished"
 msgstr "Éteindre une fois terminé"
 
-#. applet.js:1919
+#. applet.js:1954
 #, javascript-format
 msgid "The self-test could not be stopped: %s"
 msgstr "L'autotest n'a pas pu être arrêté : %s"
 
-#. applet.js:1953
+#. applet.js:1988
 #, javascript-format
 msgid ""
 "It takes about %d minutes. Then read the values again to see the result."
@@ -702,16 +702,16 @@ msgstr ""
 "Il dure environ %d minutes. Relisez ensuite les valeurs pour voir le "
 "résultat."
 
-#. applet.js:1954
+#. applet.js:1989
 msgid "Read the values again later to see the result."
 msgstr "Relisez les valeurs plus tard pour voir le résultat."
 
-#. applet.js:1965
+#. applet.js:2000
 #, javascript-format
 msgid "Self-test stopped: %s"
 msgstr "Autotest arrêté : %s"
 
-#. applet.js:1966
+#. applet.js:2001
 msgid ""
 "The drive got too hot during the self-test. The test was stopped to protect "
 "it. Check the cooling."
@@ -719,17 +719,17 @@ msgstr ""
 "Le disque a trop chauffé pendant l'autotest. Le test a été arrêté pour le "
 "protéger. Vérifiez le refroidissement."
 
-#. applet.js:1999
+#. applet.js:2034
 #, javascript-format
 msgid "Self-test failed: %s"
 msgstr "Échec de l'autotest : %s"
 
-#. applet.js:2004
+#. applet.js:2039
 #, javascript-format
 msgid "Self-test not finished: %s"
 msgstr "Autotest non terminé : %s"
 
-#. applet.js:2005
+#. applet.js:2040
 msgid ""
 "The long test has to run through in one go. It stops when the computer is "
 "switched off or restarted."
@@ -737,89 +737,89 @@ msgstr ""
 "Le test long doit s'exécuter d'une seule traite. Il s'arrête si l'ordinateur"
 " est éteint ou redémarré."
 
-#. applet.js:2036
+#. applet.js:2071
 msgid "Self-test passed"
 msgstr "Autotest réussi"
 
-#. applet.js:2036
+#. applet.js:2071
 msgid "No errors were found."
 msgstr "Aucune erreur n'a été trouvée."
 
-#. applet.js:2048
+#. applet.js:2083
 #, javascript-format
 msgid "Self-test should be finished: %s"
 msgstr "L'autotest devrait être terminé : %s"
 
-#. applet.js:2048
+#. applet.js:2083
 msgid "Read the values to see the result."
 msgstr "Lisez les valeurs pour voir le résultat."
 
-#. applet.js:2090
+#. applet.js:2125
 msgid "A self-test is running"
 msgstr "Un autotest est en cours"
 
-#. applet.js:2125
+#. applet.js:2160
 msgid ""
 "The last self-test is almost finished. After that, the computer shuts down."
 msgstr ""
 "Le dernier autotest est presque terminé. Ensuite, l'ordinateur s'éteindra."
 
-#. applet.js:2141
+#. applet.js:2176
 msgid "All self-tests are finished."
 msgstr "Tous les autotests sont terminés."
 
-#. applet.js:2146
+#. applet.js:2181
 #, javascript-format
 msgid "The computer shuts down in about %s"
 msgstr "L'ordinateur s'éteindra dans environ %s"
 
-#. applet.js:2147
+#. applet.js:2182
 msgid "Do not shut down"
 msgstr "Ne pas éteindre"
 
-#. applet.js:2173
+#. applet.js:2208
 msgid "The session manager does not answer."
 msgstr "Le gestionnaire de session ne répond pas."
 
-#. applet.js:2178
+#. applet.js:2213
 msgid "The computer could not be shut down"
 msgstr "L'ordinateur n'a pas pu être éteint"
 
-#. applet.js:2223
+#. applet.js:2258
 msgid "Short and long self-test are due"
 msgstr "Autotests court et long à faire"
 
-#. applet.js:2223
+#. applet.js:2258
 msgid "Short self-test is due"
 msgstr "Autotest court à faire"
 
-#. applet.js:2224
+#. applet.js:2259
 msgid "Long self-test is due"
 msgstr "Autotest long à faire"
 
-#. applet.js:2253
+#. applet.js:2288
 msgid "A long self-test is due"
 msgstr "Un autotest long est à faire"
 
-#. applet.js:2253
+#. applet.js:2288
 msgid "A short self-test is due"
 msgstr "Un autotest court est à faire"
 
-#. applet.js:2254
+#. applet.js:2289
 msgid "Your system asks for the password to start it."
 msgstr "Votre système demande le mot de passe pour le démarrer."
 
-#. applet.js:2265
+#. applet.js:2300
 #, javascript-format
 msgid "SMART could not be turned on: %s"
 msgstr "SMART n'a pas pu être activé : %s"
 
-#. applet.js:2284
+#. applet.js:2319
 #, javascript-format
 msgid "No SMART values: %s"
 msgstr "Aucune valeur SMART : %s"
 
-#. applet.js:2285
+#. applet.js:2320
 msgid ""
 "smartctl cannot read this drive either. The USB adapter probably does not "
 "pass on the data."
@@ -827,306 +827,311 @@ msgstr ""
 "smartctl ne peut pas lire ce disque non plus. L'adaptateur USB ne transmet "
 "probablement pas les données."
 
-#. applet.js:2290
+#. applet.js:2325
 #, javascript-format
 msgid "SMART values read: %s"
 msgstr "Valeurs SMART lues : %s"
 
-#. applet.js:2337 applet.js:2358
+#. applet.js:2372 applet.js:2393
 msgid "smartmontools could not be installed"
 msgstr "Impossible d’installer smartmontools"
 
-#. applet.js:2355
+#. applet.js:2390
 msgid "smartmontools is installed"
 msgstr "smartmontools est installé"
 
-#. applet.js:2355
+#. applet.js:2390
 msgid "The applet can now read more drives and create full reports."
 msgstr ""
 "L’applet peut maintenant lire plus de disques et créer des rapports "
 "complets."
 
-#. applet.js:2375
+#. applet.js:2410
 msgid "smartctl is not installed"
 msgstr "smartctl n'est pas installé"
 
-#. applet.js:2375
+#. applet.js:2410
 msgid "Install the package “smartmontools” to use this function."
 msgstr "Installez le paquet « smartmontools » pour utiliser cette fonction."
 
-#. applet.js:2383
+#. applet.js:2418
 msgid "smartctl could not be run"
 msgstr "smartctl n'a pas pu être exécuté"
 
-#. applet.js:2427
+#. applet.js:2462
 msgid "The report could not be created"
 msgstr "Le rapport n'a pas pu être créé"
 
-#. health.js:58
+#. health.js:75
+#, javascript-format
+msgid "%s °F"
+msgstr "%s °F"
+
+#. health.js:75
 #, javascript-format
 msgid "%s °C"
 msgstr "%s °C"
 
-#. health.js:65
+#. health.js:82
 #, javascript-format
 msgid "%s hours (about %s year)"
 msgid_plural "%s hours (about %s years)"
 msgstr[0] "%s heures (environ %s an)"
 msgstr[1] "%s heures (environ %s ans)"
 
-#. health.js:69
+#. health.js:86
 #, javascript-format
 msgid "%s hours (about %s day)"
 msgid_plural "%s hours (about %s days)"
 msgstr[0] "%s heures (environ %s jour)"
 msgstr[1] "%s heures (environ %s jours)"
 
-#. health.js:81
+#. health.js:98
 msgid "Running"
 msgstr "En cours"
 
-#. health.js:83
+#. health.js:100
 msgid "No errors"
 msgstr "Aucune erreur"
 
-#. health.js:85
+#. health.js:102
 msgid "Failed: electrical error"
 msgstr "Échec : erreur électrique"
 
-#. health.js:87
+#. health.js:104
 msgid "Failed: mechanical error"
 msgstr "Échec : erreur mécanique"
 
-#. health.js:89
+#. health.js:106
 msgid "Failed: read error"
 msgstr "Échec : erreur de lecture"
 
-#. health.js:91
+#. health.js:108
 msgid "Failed: handling damage suspected"
 msgstr "Échec : dommage de manipulation suspecté"
 
-#. health.js:95
+#. health.js:112
 msgid "Failed"
 msgstr "Échec"
 
-#. health.js:98
+#. health.js:115
 msgid "Could not be completed"
 msgstr "N'a pas pu être terminé"
 
-#. health.js:100
+#. health.js:117
 msgid "Stopped before the end"
 msgstr "Arrêté avant la fin"
 
-#. health.js:174
+#. health.js:191
 msgid "The reserve memory of the SSD is used up."
 msgstr "La mémoire de réserve du SSD est épuisée."
 
-#. health.js:176
+#. health.js:193
 msgid "The SSD reports that it is no longer reliable."
 msgstr "Le SSD signale qu'il n'est plus fiable."
 
-#. health.js:178
+#. health.js:195
 msgid "The SSD has switched itself to read-only."
 msgstr "Le SSD est passé en lecture seule."
 
-#. health.js:180
+#. health.js:197
 msgid "The backup of the SSD's cache memory has failed."
 msgstr "La protection de la mémoire cache du SSD est en panne."
 
-#. health.js:182
+#. health.js:199
 msgid "The persistent memory region of the SSD is unreliable."
 msgstr "La zone de mémoire persistante du SSD n'est pas fiable."
 
-#. health.js:184
+#. health.js:201
 #, javascript-format
 msgid "The SSD reports a critical warning: %s"
 msgstr "Le SSD signale un avertissement critique : %s"
 
-#. health.js:189
+#. health.js:206
 msgid "Read error rate"
 msgstr "Taux d'erreurs de lecture"
 
-#. health.js:190
+#. health.js:207
 msgid "Throughput"
 msgstr "Débit"
 
-#. health.js:191
+#. health.js:208
 msgid "Spin-up time"
 msgstr "Temps de démarrage du disque"
 
-#. health.js:192
+#. health.js:209
 msgid "Start/stop count"
 msgstr "Démarrages/arrêts"
 
-#. health.js:193
+#. health.js:210
 msgid "Reallocated sectors"
 msgstr "Secteurs réalloués"
 
-#. health.js:194
+#. health.js:211
 msgid "Seek error rate"
 msgstr "Taux d'erreurs de positionnement"
 
-#. health.js:195
+#. health.js:212
 msgid "Seek performance"
 msgstr "Performance de positionnement"
 
-#. health.js:196
+#. health.js:213
 msgid "Power-on time"
 msgstr "Temps de marche"
 
-#. health.js:197
+#. health.js:214
 msgid "Spin-up retries"
 msgstr "Nouvelles tentatives de démarrage"
 
-#. health.js:198
+#. health.js:215
 msgid "Calibration retries"
 msgstr "Nouvelles tentatives de calibrage"
 
-#. health.js:199
+#. health.js:216
 msgid "Power-on count"
 msgstr "Nombre de mises en marche"
 
-#. health.js:200 health.js:210
+#. health.js:217 health.js:227
 msgid "Write failures (flash)"
 msgstr "Échecs d'écriture (flash)"
 
-#. health.js:201 health.js:211
+#. health.js:218 health.js:228
 msgid "Erase failures (flash)"
 msgstr "Échecs d'effacement (flash)"
 
-#. health.js:202
+#. health.js:219
 msgid "Unused reserve blocks"
 msgstr "Blocs de réserve inutilisés"
 
-#. health.js:203
+#. health.js:220
 msgid "Average erase count"
 msgstr "Nombre moyen d'effacements"
 
-#. health.js:205
+#. health.js:222
 msgid "SATA speed reductions"
 msgstr "Réductions de vitesse SATA"
 
-#. health.js:206
+#. health.js:223
 msgid "Write error rate"
 msgstr "Taux d'erreurs d'écriture"
 
-#. health.js:207
+#. health.js:224
 msgid "Errors repaired by parity"
 msgstr "Erreurs réparées par parité"
 
-#. health.js:208
+#. health.js:225
 msgid "Pages written by the computer"
 msgstr "Pages écrites par l'ordinateur"
 
-#. health.js:209
+#. health.js:226
 msgid "Pages written by the SSD itself"
 msgstr "Pages écrites par le SSD lui-même"
 
-#. health.js:212 health.js:230
+#. health.js:229 health.js:247
 msgid "Flash wear"
 msgstr "Usure de la flash"
 
-#. health.js:213
+#. health.js:230
 msgid "Used reserve blocks"
 msgstr "Blocs de réserve utilisés"
 
-#. health.js:214
+#. health.js:231
 msgid "Bad blocks since start of use"
 msgstr "Blocs défectueux depuis la mise en service"
 
-#. health.js:215
+#. health.js:232
 msgid "Internal transfer errors"
 msgstr "Erreurs de transfert internes"
 
-#. health.js:217
+#. health.js:234
 msgid "Command timeouts"
 msgstr "Commandes expirées"
 
-#. health.js:218
+#. health.js:235
 msgid "Writes at wrong head height"
 msgstr "Écritures à mauvaise hauteur de tête"
 
-#. health.js:219
+#. health.js:236
 msgid "Airflow temperature"
 msgstr "Température de l'air"
 
-#. health.js:220
+#. health.js:237
 msgid "Shock count"
 msgstr "Nombre de chocs"
 
-#. health.js:221
+#. health.js:238
 msgid "Emergency head parkings"
 msgstr "Parcages d'urgence des têtes"
 
-#. health.js:222
+#. health.js:239
 msgid "Head parkings"
 msgstr "Parcages des têtes"
 
-#. health.js:224
+#. health.js:241
 msgid "Corrected errors (ECC)"
 msgstr "Erreurs corrigées (ECC)"
 
-#. health.js:225
+#. health.js:242
 msgid "Reallocation events"
 msgstr "Opérations de réallocation"
 
-#. health.js:226
+#. health.js:243
 msgid "Unstable sectors"
 msgstr "Secteurs instables"
 
-#. health.js:227
+#. health.js:244
 msgid "Unreadable sectors"
 msgstr "Secteurs illisibles"
 
-#. health.js:228
+#. health.js:245
 msgid "Cable transfer errors (CRC)"
 msgstr "Erreurs de transfert du câble (CRC)"
 
-#. health.js:229
+#. health.js:246
 msgid "Write error rate by zone"
 msgstr "Taux d'erreurs d'écriture par zone"
 
-#. health.js:240
+#. health.js:257
 #, javascript-format
 msgid "Manufacturer-specific value %d"
 msgstr "Valeur spécifique au fabricant %d"
 
-#. health.js:251
+#. health.js:268
 #, javascript-format
 msgid "%d sector"
 msgid_plural "%d sectors"
 msgstr[0] "%d secteur"
 msgstr[1] "%d secteurs"
 
-#. health.js:255
+#. health.js:272
 #, javascript-format
 msgid "%s ms"
 msgstr "%s ms"
 
-#. health.js:468
+#. health.js:485
 msgid "The drive itself reports that it is about to fail."
 msgstr "Le disque signale lui-même qu'il va bientôt tomber en panne."
 
-#. health.js:477
+#. health.js:494
 #, javascript-format
 msgid "The value “%s” is below the manufacturer's limit."
 msgstr "La valeur « %s » est inférieure à la limite du fabricant."
 
-#. health.js:487
+#. health.js:504
 #, javascript-format
 msgid "%d sector is unstable and may be unreadable."
 msgid_plural "%d sectors are unstable and may be unreadable."
 msgstr[0] "%d secteur est instable et peut-être illisible."
 msgstr[1] "%d secteurs sont instables et peut-être illisibles."
 
-#. health.js:490
+#. health.js:507
 #, javascript-format
 msgid "%d sector could not be read."
 msgid_plural "%d sectors could not be read."
 msgstr[0] "%d secteur n'a pas pu être lu."
 msgstr[1] "%d secteurs n'ont pas pu être lus."
 
-#. health.js:493
+#. health.js:510
 #, javascript-format
 msgid "%d damaged sector was replaced by a spare one."
 msgid_plural "%d damaged sectors were replaced by spare ones."
@@ -1134,70 +1139,70 @@ msgstr[0] "%d secteur endommagé a été remplacé par un secteur de réserve."
 msgstr[1] ""
 "%d secteurs endommagés ont été remplacés par des secteurs de réserve."
 
-#. health.js:496 health.js:529
+#. health.js:513 health.js:546
 #, javascript-format
 msgid "%d error could not be corrected."
 msgid_plural "%d errors could not be corrected."
 msgstr[0] "%d erreur n'a pas pu être corrigée."
 msgstr[1] "%d erreurs n'ont pas pu être corrigées."
 
-#. health.js:502
+#. health.js:519
 #, javascript-format
 msgid "%d value is below the manufacturer's limit."
 msgid_plural "%d values are below the manufacturer's limit."
 msgstr[0] "%d valeur est inférieure à la limite du fabricant."
 msgstr[1] "%d valeurs sont inférieures à la limite du fabricant."
 
-#. health.js:505
+#. health.js:522
 #, javascript-format
 msgid "%d bad sector was found."
 msgid_plural "%d bad sectors were found."
 msgstr[0] "%d secteur défectueux a été trouvé."
 msgstr[1] "%d secteurs défectueux ont été trouvés."
 
-#. health.js:560
+#. health.js:577
 #, javascript-format
 msgid "The drive is too hot: %s"
 msgstr "Le disque est trop chaud : %s"
 
-#. health.js:561
+#. health.js:578
 msgid "The drive reports that its temperature is out of range."
 msgstr "Le disque signale que sa température est hors limites."
 
-#. health.js:565
+#. health.js:582
 #, javascript-format
 msgid "The SSD is almost worn out: %s%% of its life is left."
 msgstr "Le SSD est presque usé : il lui reste %s %% de sa durée de vie."
 
-#. health.js:569
+#. health.js:586
 msgid "The last self-test found errors."
 msgstr "Le dernier autotest a trouvé des erreurs."
 
-#. health.js:602
+#. health.js:619
 msgid "Good"
 msgstr "Bon"
 
-#. health.js:604
+#. health.js:621
 msgid "Caution"
 msgstr "Attention"
 
-#. health.js:606
+#. health.js:623
 msgid "Bad"
 msgstr "Mauvais"
 
-#. health.js:608
+#. health.js:625
 msgid "No data"
 msgstr "Aucune donnée"
 
-#. health.js:614
+#. health.js:631
 msgid "Back up your data now and replace the drive."
 msgstr "Sauvegardez vos données maintenant et remplacez le disque."
 
-#. health.js:616
+#. health.js:633
 msgid "Check the cooling of your computer."
 msgstr "Vérifiez le refroidissement de votre ordinateur."
 
-#. health.js:617
+#. health.js:634
 msgid "Make sure you have a current backup and keep an eye on this drive."
 msgstr "Assurez-vous d'avoir une sauvegarde récente et surveillez ce disque."
 
@@ -1355,6 +1360,22 @@ msgstr "Me prévenir des problèmes de disque"
 msgid "Notify me when a self-test has finished"
 msgstr "Me prévenir lorsqu'un autotest est terminé"
 
+#. settings-schema.json->temperature-unit->description
+msgid "Temperature unit"
+msgstr "Unité de température"
+
+#. settings-schema.json->temperature-unit->options
+msgid "Automatic (by region)"
+msgstr "Automatique (selon la région)"
+
+#. settings-schema.json->temperature-unit->options
+msgid "Celsius (°C)"
+msgstr "Celsius (°C)"
+
+#. settings-schema.json->temperature-unit->options
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenheit (°F)"
+
 #. settings-schema.json->life-limit->units
 msgid "%"
 msgstr "%"
@@ -1370,18 +1391,28 @@ msgid "°C"
 msgstr "°C"
 
 #. settings-schema.json->temp-hdd->description
+#. settings-schema.json->temp-hdd-f->description
 msgid "Hard disk temperature limit"
 msgstr "Limite de température des disques durs"
 
+#. settings-schema.json->temp-hdd-f->units
+#. settings-schema.json->temp-ssd-f->units
+#. settings-schema.json->temp-nvme-f->units
+msgid "°F"
+msgstr "°F"
+
 #. settings-schema.json->temp-ssd->description
+#. settings-schema.json->temp-ssd-f->description
 msgid "SATA SSD temperature limit"
 msgstr "Limite de température des SSD SATA"
 
 #. settings-schema.json->temp-nvme->description
+#. settings-schema.json->temp-nvme-f->description
 msgid "NVMe SSD temperature limit"
 msgstr "Limite de température des SSD NVMe"
 
 #. settings-schema.json->temp-nvme->tooltip
+#. settings-schema.json->temp-nvme-f->tooltip
 msgid ""
 "If the drive reports its own warning temperature, that one is used instead."
 msgstr ""

@@ -1,6 +1,6 @@
 # DISK HEALTH
 # This file is put in the public domain.
-# Manager24live, 2016
+# Manager24live, 2027
 #
 msgid ""
 msgstr ""
@@ -16,233 +16,233 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. applet.js:117
+#. applet.js:118
 msgid "today"
 msgstr "σήμερα"
 
-#. applet.js:118
+#. applet.js:119
 msgid "yesterday"
 msgstr "χθες"
 
-#. applet.js:118
+#. applet.js:119
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "πριν από %d ημέρα"
 msgstr[1] "πριν από %d ημέρες"
 
-#. applet.js:268
+#. applet.js:269
 #, javascript-format
 msgid "%s (the SSD supports %s)"
 msgstr "%s (ο SSD υποστηρίζει %s)"
 
-#. applet.js:277
+#. applet.js:278
 #, javascript-format
 msgid "USB 2.0 (%s Mbit/s)"
 msgstr "USB 2.0 (%s Mbit/s)"
 
-#. applet.js:278
+#. applet.js:279
 #, javascript-format
 msgid "USB 3 (%s Gbit/s)"
 msgstr "USB 3 (%s Gbit/s)"
 
-#. applet.js:284
+#. applet.js:285
 #, javascript-format
 msgid "SATA %s (%s Gbit/s)"
 msgstr "SATA %s (%s Gbit/s)"
 
-#. applet.js:349 applet.js:1250 applet.js:1253 applet.js:1254
+#. applet.js:350 applet.js:1285 applet.js:1288 applet.js:1289
 #, javascript-format
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] "%d λεπτό"
 msgstr[1] "%d λεπτά"
 
-#. applet.js:351 health.js:71
+#. applet.js:352 health.js:88
 #, javascript-format
 msgid "%d hour"
 msgid_plural "%d hours"
 msgstr[0] "%d ώρα"
 msgstr[1] "%d ώρες"
 
-#. applet.js:439
+#. applet.js:440
 msgid "Stop self-test"
 msgstr "Διακοπή ελέγχου"
 
-#. applet.js:441 applet.js:2049
+#. applet.js:442 applet.js:2084
 msgid "Read values (password)"
 msgstr "Ανάγνωση τιμών (κωδικός)"
 
-#. applet.js:443
+#. applet.js:444
 msgid "Turn on SMART"
 msgstr "Ενεργοποίηση SMART"
 
-#. applet.js:453
+#. applet.js:454
 msgid "Full report"
 msgstr "Πλήρης αναφορά"
 
-#. applet.js:454
+#. applet.js:455
 msgid "Copy"
 msgstr "Αντιγραφή"
 
-#. applet.js:457
+#. applet.js:458
 msgid "I know about these warnings"
 msgstr "Γνωρίζω αυτές τις προειδοποιήσεις"
 
-#. applet.js:479 applet.js:1494
+#. applet.js:480 applet.js:1529
 msgid "Checking…"
 msgstr "Έλεγχος…"
 
-#. applet.js:502 applet.js:572 applet.js:1236 health.js:259 health.js:261
+#. applet.js:503 applet.js:573 applet.js:1271 health.js:276 health.js:278
 #, javascript-format
 msgid "%s%%"
 msgstr "%s %%"
 
-#. applet.js:505
+#. applet.js:506
 #, javascript-format
 msgid "Long test (about %s)"
 msgstr "Πλήρης έλεγχος (περίπου %s)"
 
-#. applet.js:506
+#. applet.js:507
 #, javascript-format
 msgid "Short test (about %s)"
 msgstr "Σύντομος έλεγχος (περίπου %s)"
 
-#. applet.js:534
+#. applet.js:535
 #, javascript-format
 msgid "%s (known)"
 msgstr "%s (γνωστό)"
 
-#. applet.js:565 applet.js:804
+#. applet.js:566 applet.js:839
 msgid "Status"
 msgstr "Κατάσταση"
 
-#. applet.js:572
+#. applet.js:573
 msgid "Remaining life"
 msgstr "Υπόλοιπο ζωής"
 
-#. applet.js:574 applet.js:805 health.js:223
+#. applet.js:575 applet.js:840 health.js:240
 msgid "Temperature"
 msgstr "Θερμοκρασία"
 
-#. applet.js:576
+#. applet.js:577
 msgid "Powered on for"
 msgstr "Χρόνος λειτουργίας"
 
-#. applet.js:580 applet.js:1589
+#. applet.js:581 applet.js:1624
 msgid "Short self-test"
 msgstr "Σύντομος έλεγχος"
 
-#. applet.js:581 applet.js:1589
+#. applet.js:582 applet.js:1624
 msgid "Long self-test"
 msgstr "Πλήρης έλεγχος"
 
-#. applet.js:584
+#. applet.js:585
 msgid "Used as"
 msgstr "Χρήση ως"
 
-#. applet.js:585
+#. applet.js:586
 msgid "Connection"
 msgstr "Σύνδεση"
 
-#. applet.js:586
+#. applet.js:587
 msgid "Device"
 msgstr "Συσκευή"
 
-#. applet.js:587
+#. applet.js:588
 msgid "Firmware"
 msgstr "Υλικολογισμικό"
 
-#. applet.js:589
+#. applet.js:590
 msgid "Serial number"
 msgstr "Σειριακός αριθμός"
 
-#. applet.js:592
+#. applet.js:593
 msgid "Last checked"
 msgstr "Τελευταία ανάγνωση"
 
-#. applet.js:600
+#. applet.js:601
 msgid "None recorded"
 msgstr "Κανένας γνωστός"
 
-#. applet.js:601
+#. applet.js:602
 #, javascript-format
 msgid "%s, %s"
 msgstr "%s, %s"
 
-#. applet.js:650
+#. applet.js:651
 msgid "ID"
 msgstr "ID"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Name"
 msgstr "Όνομα"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Reading"
 msgstr "Μέτρηση"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Value"
 msgstr "Τιμή"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Worst"
 msgstr "Χειρότερη"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Limit"
 msgstr "Όριο"
 
-#. applet.js:659
+#. applet.js:660
 msgid "Overview"
 msgstr "Επισκόπηση"
 
-#. applet.js:659
+#. applet.js:660
 msgid "All SMART values"
 msgstr "Όλες οι τιμές SMART"
 
-#. applet.js:782
+#. applet.js:817
 msgid "Searching for drives…"
 msgstr "Αναζήτηση δίσκων…"
 
-#. applet.js:799
+#. applet.js:834
 msgid "Shut down the computer when all self-tests are finished"
 msgstr "Τερματισμός του υπολογιστή όταν ολοκληρωθούν όλοι οι αυτοέλεγχοι"
 
-#. applet.js:804
+#. applet.js:839
 msgid "Drive"
 msgstr "Δίσκος"
 
-#. applet.js:804
+#. applet.js:839
 msgid "Life left"
 msgstr "Ζωή"
 
-#. applet.js:813
+#. applet.js:848
 msgid "Check all now"
 msgstr "Ανανέωση όλων"
 
-#. applet.js:814
+#. applet.js:849
 msgid "Short test of all"
 msgstr "Σύντομος έλεγχος όλων"
 
-#. applet.js:818
+#. applet.js:853
 msgid "Long test of all"
 msgstr "Πλήρης έλεγχος όλων"
 
-#. applet.js:830
+#. applet.js:865
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#. applet.js:847 applet.js:1481
+#. applet.js:882 applet.js:1516
 msgid "The system service UDisks2 is not available."
 msgstr "Η υπηρεσία συστήματος UDisks2 δεν είναι διαθέσιμη."
 
-#. applet.js:897
+#. applet.js:932
 msgid "Not possible on this system"
 msgstr "Δεν είναι δυνατό σε αυτό το σύστημα"
 
-#. applet.js:898
+#. applet.js:933
 msgid ""
 "Your system uses an old version of polkit. Self-tests keep asking for the "
 "password."
@@ -250,7 +250,7 @@ msgstr ""
 "Το σύστημά σας χρησιμοποιεί παλιά έκδοση του polkit. Οι αυτοέλεγχοι θα "
 "συνεχίσουν να ζητούν τον κωδικό."
 
-#. applet.js:903
+#. applet.js:938
 msgid ""
 "Self-tests and reading SMART values currently work without the password.\n"
 "\n"
@@ -260,7 +260,7 @@ msgstr ""
 "\n"
 "Θέλετε να αφαιρέσετε αυτή την άδεια;"
 
-#. applet.js:908
+#. applet.js:943
 msgid ""
 "Allow self-tests and reading SMART values without the password?\n"
 "\n"
@@ -280,32 +280,32 @@ msgstr ""
 "Το σύστημά σας θα ζητήσει μία φορά τον κωδικό διαχειριστή.\n"
 "Αυτή η μικροεφαρμογή δεν τον βλέπει ποτέ."
 
-#. applet.js:919
+#. applet.js:954
 msgid "The permission could not be changed"
 msgstr "Δεν ήταν δυνατή η αλλαγή της άδειας"
 
-#. applet.js:939
+#. applet.js:974
 msgid "The password is no longer needed"
 msgstr "Ο κωδικός δεν χρειάζεται πλέον"
 
-#. applet.js:939
+#. applet.js:974
 msgid "The permission was removed"
 msgstr "Η άδεια αφαιρέθηκε"
 
-#. applet.js:940
+#. applet.js:975
 msgid "Self-tests and the check of USB drives now run by themselves."
 msgstr "Οι αυτοέλεγχοι και ο έλεγχος των δίσκων USB γίνονται πλέον αυτόματα."
 
-#. applet.js:940
+#. applet.js:975
 msgid "Self-tests ask for the password again."
 msgstr "Οι αυτοέλεγχοι ζητούν ξανά τον κωδικό."
 
-#. applet.js:1057
+#. applet.js:1092
 #, javascript-format
 msgid "Drive has disappeared: %s"
 msgstr "Ο δίσκος εξαφανίστηκε: %s"
 
-#. applet.js:1058
+#. applet.js:1093
 msgid ""
 "The computer can no longer reach this internal drive. If you did not remove "
 "it yourself, it may have failed or its cable is loose."
@@ -313,36 +313,36 @@ msgstr ""
 "Ο υπολογιστής δεν βρίσκει πλέον αυτόν τον εσωτερικό δίσκο. Αν δεν τον "
 "αφαιρέσατε εσείς, ίσως χάλασε ή το καλώδιό του είναι χαλαρό."
 
-#. applet.js:1121
+#. applet.js:1156
 msgid "Unknown drive"
 msgstr "Άγνωστος δίσκος"
 
-#. applet.js:1128
+#. applet.js:1163
 msgid "NVMe SSD"
 msgstr "NVMe SSD"
 
-#. applet.js:1130
+#. applet.js:1165
 #, javascript-format
 msgid "Hard disk, %d rpm"
 msgstr "Σκληρός δίσκος, %d στροφές/λεπτό"
 
-#. applet.js:1132
+#. applet.js:1167
 msgid "USB SSD"
 msgstr "USB SSD"
 
-#. applet.js:1132
+#. applet.js:1167
 msgid "SSD"
 msgstr "SSD"
 
-#. applet.js:1134
+#. applet.js:1169
 msgid "USB drive"
 msgstr "Δίσκος USB"
 
-#. applet.js:1134
+#. applet.js:1169
 msgid "Hard disk"
 msgstr "Σκληρός δίσκος"
 
-#. applet.js:1146
+#. applet.js:1181
 msgid ""
 "Reading NVMe drives needs UDisks2 version 2.10 or newer. The full smartctl "
 "report still works."
@@ -350,16 +350,16 @@ msgstr ""
 "Για την ανάγνωση δίσκων NVMe χρειάζεται το UDisks2 έκδοση 2.10 ή νεότερη. Η "
 "πλήρης αναφορά smartctl λειτουργεί κανονικά."
 
-#. applet.js:1148
+#. applet.js:1183
 msgid "This drive or its USB adapter does not provide SMART data."
 msgstr "Αυτός ο δίσκος ή ο προσαρμογέας USB του δεν παρέχει δεδομένα SMART."
 
-#. applet.js:1150
+#. applet.js:1185
 msgid "The last check failed. These are the last known values."
 msgstr ""
 "Η τελευταία ανάγνωση απέτυχε. Αυτές είναι οι τελευταίες γνωστές τιμές."
 
-#. applet.js:1151
+#. applet.js:1186
 msgid ""
 "The SMART data could not be read. With USB drives, the adapter is often the "
 "reason."
@@ -367,11 +367,11 @@ msgstr ""
 "Δεν ήταν δυνατή η ανάγνωση των δεδομένων SMART. Στους δίσκους USB φταίει "
 "συχνά ο προσαρμογέας."
 
-#. applet.js:1153
+#. applet.js:1188
 msgid "The drive is asleep. These are the last known values."
 msgstr "Ο δίσκος είναι σε αδράνεια. Αυτές είναι οι τελευταίες γνωστές τιμές."
 
-#. applet.js:1179
+#. applet.js:1214
 msgid ""
 "These values were read with smartctl. They are not updated automatically "
 "because that needs the password."
@@ -379,88 +379,88 @@ msgstr ""
 "Αυτές οι τιμές διαβάστηκαν με το smartctl. Δεν ενημερώνονται αυτόματα, "
 "επειδή χρειάζεται ο κωδικός."
 
-#. applet.js:1186
+#. applet.js:1221
 msgid "This drive does not support SMART."
 msgstr "Αυτός ο δίσκος δεν υποστηρίζει SMART."
 
-#. applet.js:1190
+#. applet.js:1225
 msgid "SMART is turned off for this drive."
 msgstr "Το SMART είναι απενεργοποιημένο σε αυτόν τον δίσκο."
 
-#. applet.js:1208 applet.js:1239 health.js:231
+#. applet.js:1243 applet.js:1274 health.js:248
 msgid "Data written"
 msgstr "Έχουν γραφτεί"
 
-#. applet.js:1208 applet.js:1240 health.js:232
+#. applet.js:1243 applet.js:1275 health.js:249
 msgid "Data read"
 msgstr "Έχουν διαβαστεί"
 
-#. applet.js:1208 applet.js:1241
+#. applet.js:1243 applet.js:1276
 msgid "Switched on"
 msgstr "Εκκινήσεις"
 
-#. applet.js:1212 applet.js:1241
+#. applet.js:1247 applet.js:1276
 #, javascript-format
 msgid "%d time"
 msgid_plural "%d times"
 msgstr[0] "%d φορά"
 msgstr[1] "%d φορές"
 
-#. applet.js:1244
+#. applet.js:1279
 msgid "Available reserve"
 msgstr "Διαθέσιμο απόθεμα"
 
-#. applet.js:1245
+#. applet.js:1280
 msgid "Reserve limit"
 msgstr "Όριο αποθέματος"
 
-#. applet.js:1246
+#. applet.js:1281
 msgid "Life used"
 msgstr "Ζωή που αναλώθηκε"
 
-#. applet.js:1247 health.js:216
+#. applet.js:1282 health.js:233
 msgid "Uncorrectable errors"
 msgstr "Μη διορθώσιμα σφάλματα"
 
-#. applet.js:1248
+#. applet.js:1283
 msgid "Error log entries"
 msgstr "Εγγραφές αρχείου σφαλμάτων"
 
-#. applet.js:1249 health.js:204
+#. applet.js:1284 health.js:221
 msgid "Unexpected power losses"
 msgstr "Απρόσμενες διακοπές ρεύματος"
 
-#. applet.js:1250
+#. applet.js:1285
 msgid "Busy time"
 msgstr "Χρόνος εργασίας"
 
-#. applet.js:1251
+#. applet.js:1286
 msgid "Warning temperature"
 msgstr "Θερμοκρασία προειδοποίησης"
 
-#. applet.js:1252
+#. applet.js:1287
 msgid "Critical temperature"
 msgstr "Κρίσιμη θερμοκρασία"
 
-#. applet.js:1253
+#. applet.js:1288
 msgid "Time above warning temperature"
 msgstr "Χρόνος πάνω από τη θερμοκρασία προειδοποίησης"
 
-#. applet.js:1254
+#. applet.js:1289
 msgid "Time above critical temperature"
 msgstr "Χρόνος πάνω από την κρίσιμη θερμοκρασία"
 
-#. applet.js:1258
+#. applet.js:1293
 #, javascript-format
 msgid "Temperature sensor %d"
 msgstr "Αισθητήρας θερμοκρασίας %d"
 
-#. applet.js:1384
+#. applet.js:1419
 #, javascript-format
 msgid "Drive does not answer: %s"
 msgstr "Ο δίσκος δεν απαντά: %s"
 
-#. applet.js:1385
+#. applet.js:1420
 msgid ""
 "Its health could not be read several times in a row. Back up your data and "
 "check the cable."
@@ -468,179 +468,179 @@ msgstr ""
 "Η κατάστασή του δεν μπόρεσε να διαβαστεί αρκετές φορές στη σειρά. Κάντε "
 "αντίγραφο των δεδομένων σας και ελέγξτε το καλώδιο."
 
-#. applet.js:1481
+#. applet.js:1516
 msgid "No drives found."
 msgstr "Δεν βρέθηκαν δίσκοι."
 
-#. applet.js:1483
+#. applet.js:1518
 #, javascript-format
 msgid "%d drive is failing. Back up your data now."
 msgid_plural "%d drives are failing. Back up your data now."
 msgstr[0] "%d δίσκος χαλάει. Κάντε τώρα αντίγραφο των δεδομένων σας."
 msgstr[1] "%d δίσκοι χαλάνε. Κάντε τώρα αντίγραφο των δεδομένων σας."
 
-#. applet.js:1485
+#. applet.js:1520
 #, javascript-format
 msgid "%d drive needs your attention."
 msgid_plural "%d drives need your attention."
 msgstr[0] "%d δίσκος χρειάζεται την προσοχή σας."
 msgstr[1] "%d δίσκοι χρειάζονται την προσοχή σας."
 
-#. applet.js:1487
+#. applet.js:1522
 #, javascript-format
 msgid "%d drive is fine."
 msgid_plural "%d drives are fine."
 msgstr[0] "%d δίσκος είναι εντάξει."
 msgstr[1] "%d δίσκοι είναι εντάξει."
 
-#. applet.js:1487
+#. applet.js:1522
 msgid "All drives are fine."
 msgstr "Όλοι οι δίσκοι είναι εντάξει."
 
-#. applet.js:1489
+#. applet.js:1524
 msgid "No drive provides health data."
 msgstr "Κανένας δίσκος δεν παρέχει δεδομένα υγείας."
 
-#. applet.js:1496
+#. applet.js:1531
 #, javascript-format
 msgid "Last checked at %s"
 msgstr "Τελευταία ανάγνωση στις %s"
 
-#. applet.js:1498
+#. applet.js:1533
 #, javascript-format
 msgid "%d self-test is running"
 msgid_plural "%d self-tests are running"
 msgstr[0] "Εκτελείται %d αυτοέλεγχος"
 msgstr[1] "Εκτελούνται %d αυτοέλεγχοι"
 
-#. applet.js:1500
+#. applet.js:1535
 #, javascript-format
 msgid "Shutdown at %s"
 msgstr "Τερματισμός στις %s"
 
-#. applet.js:1502
+#. applet.js:1537
 #, javascript-format
 msgid "%d drive without data"
 msgid_plural "%d drives without data"
 msgstr[0] "%d δίσκος χωρίς δεδομένα"
 msgstr[1] "%d δίσκοι χωρίς δεδομένα"
 
-#. applet.js:1515
+#. applet.js:1550
 #, javascript-format
 msgid "The self-test of %s should be finished."
 msgstr "Ο αυτοέλεγχος του %s πρέπει να έχει ολοκληρωθεί."
 
-#. applet.js:1515
+#. applet.js:1550
 msgid "Show result (password)"
 msgstr "Εμφάνιση αποτελέσματος (κωδικός)"
 
-#. applet.js:1520
+#. applet.js:1555
 #, javascript-format
 msgid "Short self-test is due for %d drive"
 msgid_plural "Short self-test is due for %d drives"
 msgstr[0] "Εκκρεμεί σύντομος αυτοέλεγχος για %d δίσκο"
 msgstr[1] "Εκκρεμεί σύντομος αυτοέλεγχος για %d δίσκους"
 
-#. applet.js:1521 applet.js:2255
+#. applet.js:1556 applet.js:2290
 msgid "Start now"
 msgstr "Έναρξη τώρα"
 
-#. applet.js:1525
+#. applet.js:1560
 #, javascript-format
 msgid "Long self-test is due for %d drive"
 msgid_plural "Long self-test is due for %d drives"
 msgstr[0] "Εκκρεμεί πλήρης αυτοέλεγχος για %d δίσκο"
 msgstr[1] "Εκκρεμεί πλήρης αυτοέλεγχος για %d δίσκους"
 
-#. applet.js:1526
+#. applet.js:1561
 #, javascript-format
 msgid "Start with %s"
 msgstr "Έναρξη με %s"
 
-#. applet.js:1533
+#. applet.js:1568
 msgid "Some drives can only be read with “smartmontools”."
 msgstr "Ορισμένοι δίσκοι διαβάζονται μόνο με το «smartmontools»."
 
-#. applet.js:1533 applet.js:2376
+#. applet.js:1568 applet.js:2411
 msgid "Install"
 msgstr "Εγκατάσταση"
 
-#. applet.js:1534 applet.js:1543
+#. applet.js:1569 applet.js:1578
 msgid "Do not show again"
 msgstr "Να μην εμφανιστεί ξανά"
 
-#. applet.js:1542
+#. applet.js:1577
 msgid "Self-tests and some USB drives need the password each time."
 msgstr ""
 "Οι αυτοέλεγχοι και ορισμένοι δίσκοι USB χρειάζονται κάθε φορά τον κωδικό."
 
-#. applet.js:1542
+#. applet.js:1577
 msgid "Change this…"
 msgstr "Αλλαγή…"
 
-#. applet.js:1589
+#. applet.js:1624
 msgid "Self-test"
 msgstr "Αυτοέλεγχος"
 
-#. applet.js:1599
+#. applet.js:1634
 #, javascript-format
 msgid "%s is running, about %s left"
 msgstr "%s σε εξέλιξη, απομένουν περίπου %s"
 
-#. applet.js:1602
+#. applet.js:1637
 #, javascript-format
 msgid "%s: read the values to see the result"
 msgstr "%s: διαβάστε τις τιμές για να δείτε το αποτέλεσμα"
 
-#. applet.js:1607
+#. applet.js:1642
 #, javascript-format
 msgid "%s is running"
 msgstr "%s σε εξέλιξη"
 
-#. applet.js:1610
+#. applet.js:1645
 #, javascript-format
 msgid "%s is running: %d%%"
 msgstr "%s σε εξέλιξη: %d %%"
 
-#. applet.js:1612
+#. applet.js:1647
 #, javascript-format
 msgid "%s is running: %d%%, about %s left"
 msgstr "%s σε εξέλιξη: %d %%, απομένουν περίπου %s"
 
-#. applet.js:1613
+#. applet.js:1648
 #, javascript-format
 msgid "%s is running: %d%%, about %s left (until about %s)"
 msgstr "%s σε εξέλιξη: %d %%, απομένουν περίπου %s (έως περίπου %s)"
 
-#. applet.js:1693
+#. applet.js:1728
 #, javascript-format
 msgid "Test %d%%"
 msgstr "Έλεγχος %d %%"
 
-#. applet.js:1693
+#. applet.js:1728
 msgid "Test running"
 msgstr "Έλεγχος σε εξέλιξη"
 
 #. metadata.json->name
-#. applet.js:1710
+#. applet.js:1745
 msgid "Disk Health"
 msgstr "Υγεία δίσκων"
 
-#. applet.js:1759
+#. applet.js:1794
 #, javascript-format
 msgid "Drive is failing: %s"
 msgstr "Ο δίσκος χαλάει: %s"
 
-#. applet.js:1759 applet.js:1773
+#. applet.js:1794 applet.js:1808
 #, javascript-format
 msgid "Drive warning: %s"
 msgstr "Προειδοποίηση δίσκου: %s"
 
-#. applet.js:1763 applet.js:1775
+#. applet.js:1798 applet.js:1810
 msgid "Only tell me if it gets worse"
 msgstr "Ενημέρωση μόνο αν χειροτερέψει"
 
-#. applet.js:1774
+#. applet.js:1809
 #, javascript-format
 msgid ""
 "%d new transfer errors occurred (%d in total). The cable or its connector is"
@@ -649,46 +649,46 @@ msgstr ""
 "Εμφανίστηκαν %d νέα σφάλματα μεταφοράς (%d συνολικά). Συχνά φταίει το "
 "καλώδιο ή ο σύνδεσμός του."
 
-#. applet.js:1810
+#. applet.js:1845
 msgid "Results of the last self-tests"
 msgstr "Αποτελέσματα των τελευταίων αυτοελέγχων"
 
-#. applet.js:1878 applet.js:1941
+#. applet.js:1913 applet.js:1976
 #, javascript-format
 msgid "The self-test could not be started: %s"
 msgstr "Δεν ήταν δυνατή η έναρξη του αυτοελέγχου: %s"
 
-#. applet.js:1899
+#. applet.js:1934
 msgid "Automatic long self-test started"
 msgstr "Ξεκίνησε αυτόματος πλήρης αυτοέλεγχος"
 
-#. applet.js:1899 applet.js:1947
+#. applet.js:1934 applet.js:1982
 msgid "Long self-test started"
 msgstr "Ξεκίνησε πλήρης αυτοέλεγχος"
 
-#. applet.js:1900
+#. applet.js:1935
 msgid "Automatic short self-test started"
 msgstr "Ξεκίνησε αυτόματος σύντομος αυτοέλεγχος"
 
-#. applet.js:1900 applet.js:1947
+#. applet.js:1935 applet.js:1982
 msgid "Short self-test started"
 msgstr "Ξεκίνησε σύντομος αυτοέλεγχος"
 
-#. applet.js:1902 applet.js:1949
+#. applet.js:1937 applet.js:1984
 msgid "You can keep working. You will be notified when it is finished."
 msgstr ""
 "Μπορείτε να συνεχίσετε την εργασία σας. Θα ειδοποιηθείτε όταν ολοκληρωθεί."
 
-#. applet.js:1904
+#. applet.js:1939
 msgid "Shut down when finished"
 msgstr "Τερματισμός μόλις ολοκληρωθεί"
 
-#. applet.js:1919
+#. applet.js:1954
 #, javascript-format
 msgid "The self-test could not be stopped: %s"
 msgstr "Δεν ήταν δυνατή η διακοπή του αυτοελέγχου: %s"
 
-#. applet.js:1953
+#. applet.js:1988
 #, javascript-format
 msgid ""
 "It takes about %d minutes. Then read the values again to see the result."
@@ -696,16 +696,16 @@ msgstr ""
 "Διαρκεί περίπου %d λεπτά. Μετά διαβάστε ξανά τις τιμές για να δείτε το "
 "αποτέλεσμα."
 
-#. applet.js:1954
+#. applet.js:1989
 msgid "Read the values again later to see the result."
 msgstr "Διαβάστε ξανά τις τιμές αργότερα για να δείτε το αποτέλεσμα."
 
-#. applet.js:1965
+#. applet.js:2000
 #, javascript-format
 msgid "Self-test stopped: %s"
 msgstr "Ο αυτοέλεγχος σταμάτησε: %s"
 
-#. applet.js:1966
+#. applet.js:2001
 msgid ""
 "The drive got too hot during the self-test. The test was stopped to protect "
 "it. Check the cooling."
@@ -713,17 +713,17 @@ msgstr ""
 "Ο δίσκος υπερθερμάνθηκε κατά τον αυτοέλεγχο. Ο έλεγχος σταμάτησε για να "
 "προστατευτεί ο δίσκος. Ελέγξτε την ψύξη."
 
-#. applet.js:1999
+#. applet.js:2034
 #, javascript-format
 msgid "Self-test failed: %s"
 msgstr "Ο αυτοέλεγχος απέτυχε: %s"
 
-#. applet.js:2004
+#. applet.js:2039
 #, javascript-format
 msgid "Self-test not finished: %s"
 msgstr "Ο αυτοέλεγχος δεν ολοκληρώθηκε: %s"
 
-#. applet.js:2005
+#. applet.js:2040
 msgid ""
 "The long test has to run through in one go. It stops when the computer is "
 "switched off or restarted."
@@ -731,90 +731,90 @@ msgstr ""
 "Ο πλήρης έλεγχος πρέπει να γίνει χωρίς διακοπή. Σταματά όταν ο υπολογιστής "
 "σβήσει ή επανεκκινηθεί."
 
-#. applet.js:2036
+#. applet.js:2071
 msgid "Self-test passed"
 msgstr "Ο αυτοέλεγχος ήταν επιτυχής"
 
-#. applet.js:2036
+#. applet.js:2071
 msgid "No errors were found."
 msgstr "Δεν βρέθηκαν σφάλματα."
 
-#. applet.js:2048
+#. applet.js:2083
 #, javascript-format
 msgid "Self-test should be finished: %s"
 msgstr "Ο αυτοέλεγχος πρέπει να έχει ολοκληρωθεί: %s"
 
-#. applet.js:2048
+#. applet.js:2083
 msgid "Read the values to see the result."
 msgstr "Διαβάστε τις τιμές για να δείτε το αποτέλεσμα."
 
-#. applet.js:2090
+#. applet.js:2125
 msgid "A self-test is running"
 msgstr "Εκτελείται αυτοέλεγχος"
 
-#. applet.js:2125
+#. applet.js:2160
 msgid ""
 "The last self-test is almost finished. After that, the computer shuts down."
 msgstr ""
 "Ο τελευταίος αυτοέλεγχος σχεδόν ολοκληρώθηκε. Μετά ο υπολογιστής θα "
 "τερματιστεί."
 
-#. applet.js:2141
+#. applet.js:2176
 msgid "All self-tests are finished."
 msgstr "Όλοι οι αυτοέλεγχοι ολοκληρώθηκαν."
 
-#. applet.js:2146
+#. applet.js:2181
 #, javascript-format
 msgid "The computer shuts down in about %s"
 msgstr "Ο υπολογιστής θα τερματιστεί σε περίπου %s"
 
-#. applet.js:2147
+#. applet.js:2182
 msgid "Do not shut down"
 msgstr "Να μη γίνει τερματισμός"
 
-#. applet.js:2173
+#. applet.js:2208
 msgid "The session manager does not answer."
 msgstr "Ο διαχειριστής συνεδρίας δεν απαντά."
 
-#. applet.js:2178
+#. applet.js:2213
 msgid "The computer could not be shut down"
 msgstr "Δεν ήταν δυνατός ο τερματισμός του υπολογιστή"
 
-#. applet.js:2223
+#. applet.js:2258
 msgid "Short and long self-test are due"
 msgstr "Εκκρεμεί σύντομος και πλήρης αυτοέλεγχος"
 
-#. applet.js:2223
+#. applet.js:2258
 msgid "Short self-test is due"
 msgstr "Εκκρεμεί σύντομος αυτοέλεγχος"
 
-#. applet.js:2224
+#. applet.js:2259
 msgid "Long self-test is due"
 msgstr "Εκκρεμεί πλήρης αυτοέλεγχος"
 
-#. applet.js:2253
+#. applet.js:2288
 msgid "A long self-test is due"
 msgstr "Εκκρεμεί ένας πλήρης αυτοέλεγχος"
 
-#. applet.js:2253
+#. applet.js:2288
 msgid "A short self-test is due"
 msgstr "Εκκρεμεί ένας σύντομος αυτοέλεγχος"
 
-#. applet.js:2254
+#. applet.js:2289
 msgid "Your system asks for the password to start it."
 msgstr "Το σύστημά σας ζητά τον κωδικό για να τον ξεκινήσει."
 
-#. applet.js:2265
+#. applet.js:2300
 #, javascript-format
 msgid "SMART could not be turned on: %s"
 msgstr "Δεν ήταν δυνατή η ενεργοποίηση του SMART: %s"
 
-#. applet.js:2284
+#. applet.js:2319
 #, javascript-format
 msgid "No SMART values: %s"
 msgstr "Δεν υπάρχουν τιμές SMART: %s"
 
-#. applet.js:2285
+#. applet.js:2320
 msgid ""
 "smartctl cannot read this drive either. The USB adapter probably does not "
 "pass on the data."
@@ -822,379 +822,384 @@ msgstr ""
 "Ούτε το smartctl μπορεί να διαβάσει αυτόν τον δίσκο. Πιθανώς ο προσαρμογέας "
 "USB δεν μεταβιβάζει τα δεδομένα."
 
-#. applet.js:2290
+#. applet.js:2325
 #, javascript-format
 msgid "SMART values read: %s"
 msgstr "Οι τιμές SMART διαβάστηκαν: %s"
 
-#. applet.js:2337 applet.js:2358
+#. applet.js:2372 applet.js:2393
 msgid "smartmontools could not be installed"
 msgstr "Δεν ήταν δυνατή η εγκατάσταση του smartmontools"
 
-#. applet.js:2355
+#. applet.js:2390
 msgid "smartmontools is installed"
 msgstr "Το smartmontools εγκαταστάθηκε"
 
-#. applet.js:2355
+#. applet.js:2390
 msgid "The applet can now read more drives and create full reports."
 msgstr ""
 "Η μικροεφαρμογή μπορεί πλέον να διαβάζει περισσότερους δίσκους και να "
 "δημιουργεί πλήρεις αναφορές."
 
-#. applet.js:2375
+#. applet.js:2410
 msgid "smartctl is not installed"
 msgstr "Το smartctl δεν είναι εγκατεστημένο"
 
-#. applet.js:2375
+#. applet.js:2410
 msgid "Install the package “smartmontools” to use this function."
 msgstr ""
 "Εγκαταστήστε το πακέτο «smartmontools» για να χρησιμοποιήσετε αυτή τη "
 "λειτουργία."
 
-#. applet.js:2383
+#. applet.js:2418
 msgid "smartctl could not be run"
 msgstr "Δεν ήταν δυνατή η εκτέλεση του smartctl"
 
-#. applet.js:2427
+#. applet.js:2462
 msgid "The report could not be created"
 msgstr "Δεν ήταν δυνατή η δημιουργία της αναφοράς"
 
-#. health.js:58
+#. health.js:75
+#, javascript-format
+msgid "%s °F"
+msgstr "%s °F"
+
+#. health.js:75
 #, javascript-format
 msgid "%s °C"
 msgstr "%s °C"
 
-#. health.js:65
+#. health.js:82
 #, javascript-format
 msgid "%s hours (about %s year)"
 msgid_plural "%s hours (about %s years)"
 msgstr[0] "%s ώρες (περίπου %s έτος)"
 msgstr[1] "%s ώρες (περίπου %s έτη)"
 
-#. health.js:69
+#. health.js:86
 #, javascript-format
 msgid "%s hours (about %s day)"
 msgid_plural "%s hours (about %s days)"
 msgstr[0] "%s ώρες (περίπου %s ημέρα)"
 msgstr[1] "%s ώρες (περίπου %s ημέρες)"
 
-#. health.js:81
+#. health.js:98
 msgid "Running"
 msgstr "Σε εξέλιξη"
 
-#. health.js:83
+#. health.js:100
 msgid "No errors"
 msgstr "Χωρίς σφάλματα"
 
-#. health.js:85
+#. health.js:102
 msgid "Failed: electrical error"
 msgstr "Απέτυχε: ηλεκτρικό σφάλμα"
 
-#. health.js:87
+#. health.js:104
 msgid "Failed: mechanical error"
 msgstr "Απέτυχε: μηχανικό σφάλμα"
 
-#. health.js:89
+#. health.js:106
 msgid "Failed: read error"
 msgstr "Απέτυχε: σφάλμα ανάγνωσης"
 
-#. health.js:91
+#. health.js:108
 msgid "Failed: handling damage suspected"
 msgstr "Απέτυχε: πιθανή ζημιά από κακό χειρισμό"
 
-#. health.js:95
+#. health.js:112
 msgid "Failed"
 msgstr "Απέτυχε"
 
-#. health.js:98
+#. health.js:115
 msgid "Could not be completed"
 msgstr "Δεν μπόρεσε να ολοκληρωθεί"
 
-#. health.js:100
+#. health.js:117
 msgid "Stopped before the end"
 msgstr "Διακόπηκε πριν από το τέλος"
 
-#. health.js:174
+#. health.js:191
 msgid "The reserve memory of the SSD is used up."
 msgstr "Η εφεδρική μνήμη του SSD εξαντλήθηκε."
 
-#. health.js:176
+#. health.js:193
 msgid "The SSD reports that it is no longer reliable."
 msgstr "Ο SSD αναφέρει ότι δεν είναι πλέον αξιόπιστος."
 
-#. health.js:178
+#. health.js:195
 msgid "The SSD has switched itself to read-only."
 msgstr "Ο SSD πέρασε σε λειτουργία μόνο για ανάγνωση."
 
-#. health.js:180
+#. health.js:197
 msgid "The backup of the SSD's cache memory has failed."
 msgstr "Η προστασία της κρυφής μνήμης του SSD απέτυχε."
 
-#. health.js:182
+#. health.js:199
 msgid "The persistent memory region of the SSD is unreliable."
 msgstr "Η περιοχή μόνιμης μνήμης του SSD δεν είναι αξιόπιστη."
 
-#. health.js:184
+#. health.js:201
 #, javascript-format
 msgid "The SSD reports a critical warning: %s"
 msgstr "Ο SSD αναφέρει κρίσιμη προειδοποίηση: %s"
 
-#. health.js:189
+#. health.js:206
 msgid "Read error rate"
 msgstr "Ρυθμός σφαλμάτων ανάγνωσης"
 
-#. health.js:190
+#. health.js:207
 msgid "Throughput"
 msgstr "Απόδοση μεταφοράς"
 
-#. health.js:191
+#. health.js:208
 msgid "Spin-up time"
 msgstr "Χρόνος εκκίνησης δίσκου"
 
-#. health.js:192
+#. health.js:209
 msgid "Start/stop count"
 msgstr "Εκκινήσεις/διακοπές"
 
-#. health.js:193
+#. health.js:210
 msgid "Reallocated sectors"
 msgstr "Τομείς που αντικαταστάθηκαν"
 
-#. health.js:194
+#. health.js:211
 msgid "Seek error rate"
 msgstr "Ρυθμός σφαλμάτων αναζήτησης"
 
-#. health.js:195
+#. health.js:212
 msgid "Seek performance"
 msgstr "Απόδοση αναζήτησης"
 
-#. health.js:196
+#. health.js:213
 msgid "Power-on time"
 msgstr "Χρόνος λειτουργίας"
 
-#. health.js:197
+#. health.js:214
 msgid "Spin-up retries"
 msgstr "Επαναλήψεις εκκίνησης δίσκου"
 
-#. health.js:198
+#. health.js:215
 msgid "Calibration retries"
 msgstr "Επαναλήψεις βαθμονόμησης"
 
-#. health.js:199
+#. health.js:216
 msgid "Power-on count"
 msgstr "Πλήθος ενεργοποιήσεων"
 
-#. health.js:200 health.js:210
+#. health.js:217 health.js:227
 msgid "Write failures (flash)"
 msgstr "Αποτυχίες εγγραφής (flash)"
 
-#. health.js:201 health.js:211
+#. health.js:218 health.js:228
 msgid "Erase failures (flash)"
 msgstr "Αποτυχίες διαγραφής (flash)"
 
-#. health.js:202
+#. health.js:219
 msgid "Unused reserve blocks"
 msgstr "Αχρησιμοποίητα εφεδρικά μπλοκ"
 
-#. health.js:203
+#. health.js:220
 msgid "Average erase count"
 msgstr "Μέσος αριθμός διαγραφών"
 
-#. health.js:205
+#. health.js:222
 msgid "SATA speed reductions"
 msgstr "Μειώσεις ταχύτητας SATA"
 
-#. health.js:206
+#. health.js:223
 msgid "Write error rate"
 msgstr "Ρυθμός σφαλμάτων εγγραφής"
 
-#. health.js:207
+#. health.js:224
 msgid "Errors repaired by parity"
 msgstr "Σφάλματα που διορθώθηκαν με ισοτιμία"
 
-#. health.js:208
+#. health.js:225
 msgid "Pages written by the computer"
 msgstr "Σελίδες που έγραψε ο υπολογιστής"
 
-#. health.js:209
+#. health.js:226
 msgid "Pages written by the SSD itself"
 msgstr "Σελίδες που έγραψε ο ίδιος ο SSD"
 
-#. health.js:212 health.js:230
+#. health.js:229 health.js:247
 msgid "Flash wear"
 msgstr "Φθορά flash"
 
-#. health.js:213
+#. health.js:230
 msgid "Used reserve blocks"
 msgstr "Χρησιμοποιημένα εφεδρικά μπλοκ"
 
-#. health.js:214
+#. health.js:231
 msgid "Bad blocks since start of use"
 msgstr "Κατεστραμμένα μπλοκ από την αρχή χρήσης"
 
-#. health.js:215
+#. health.js:232
 msgid "Internal transfer errors"
 msgstr "Εσωτερικά σφάλματα μεταφοράς"
 
-#. health.js:217
+#. health.js:234
 msgid "Command timeouts"
 msgstr "Λήξεις χρόνου εντολών"
 
-#. health.js:218
+#. health.js:235
 msgid "Writes at wrong head height"
 msgstr "Εγγραφές σε λάθος ύψος κεφαλής"
 
-#. health.js:219
+#. health.js:236
 msgid "Airflow temperature"
 msgstr "Θερμοκρασία αέρα"
 
-#. health.js:220
+#. health.js:237
 msgid "Shock count"
 msgstr "Πλήθος κραδασμών"
 
-#. health.js:221
+#. health.js:238
 msgid "Emergency head parkings"
 msgstr "Αναγκαστικές σταθμεύσεις κεφαλών"
 
-#. health.js:222
+#. health.js:239
 msgid "Head parkings"
 msgstr "Σταθμεύσεις κεφαλών"
 
-#. health.js:224
+#. health.js:241
 msgid "Corrected errors (ECC)"
 msgstr "Διορθωμένα σφάλματα (ECC)"
 
-#. health.js:225
+#. health.js:242
 msgid "Reallocation events"
 msgstr "Συμβάντα αντικατάστασης"
 
-#. health.js:226
+#. health.js:243
 msgid "Unstable sectors"
 msgstr "Ασταθείς τομείς"
 
-#. health.js:227
+#. health.js:244
 msgid "Unreadable sectors"
 msgstr "Μη αναγνώσιμοι τομείς"
 
-#. health.js:228
+#. health.js:245
 msgid "Cable transfer errors (CRC)"
 msgstr "Σφάλματα μεταφοράς καλωδίου (CRC)"
 
-#. health.js:229
+#. health.js:246
 msgid "Write error rate by zone"
 msgstr "Ρυθμός σφαλμάτων εγγραφής ανά ζώνη"
 
-#. health.js:240
+#. health.js:257
 #, javascript-format
 msgid "Manufacturer-specific value %d"
 msgstr "Τιμή κατασκευαστή %d"
 
-#. health.js:251
+#. health.js:268
 #, javascript-format
 msgid "%d sector"
 msgid_plural "%d sectors"
 msgstr[0] "%d τομέας"
 msgstr[1] "%d τομείς"
 
-#. health.js:255
+#. health.js:272
 #, javascript-format
 msgid "%s ms"
 msgstr "%s ms"
 
-#. health.js:468
+#. health.js:485
 msgid "The drive itself reports that it is about to fail."
 msgstr "Ο ίδιος ο δίσκος αναφέρει ότι πρόκειται να χαλάσει."
 
-#. health.js:477
+#. health.js:494
 #, javascript-format
 msgid "The value “%s” is below the manufacturer's limit."
 msgstr "Η τιμή «%s» είναι κάτω από το όριο του κατασκευαστή."
 
-#. health.js:487
+#. health.js:504
 #, javascript-format
 msgid "%d sector is unstable and may be unreadable."
 msgid_plural "%d sectors are unstable and may be unreadable."
 msgstr[0] "%d τομέας είναι ασταθής και ίσως μη αναγνώσιμος."
 msgstr[1] "%d τομείς είναι ασταθείς και ίσως μη αναγνώσιμοι."
 
-#. health.js:490
+#. health.js:507
 #, javascript-format
 msgid "%d sector could not be read."
 msgid_plural "%d sectors could not be read."
 msgstr[0] "%d τομέας δεν μπόρεσε να διαβαστεί."
 msgstr[1] "%d τομείς δεν μπόρεσαν να διαβαστούν."
 
-#. health.js:493
+#. health.js:510
 #, javascript-format
 msgid "%d damaged sector was replaced by a spare one."
 msgid_plural "%d damaged sectors were replaced by spare ones."
 msgstr[0] "%d κατεστραμμένος τομέας αντικαταστάθηκε από εφεδρικό."
 msgstr[1] "%d κατεστραμμένοι τομείς αντικαταστάθηκαν από εφεδρικούς."
 
-#. health.js:496 health.js:529
+#. health.js:513 health.js:546
 #, javascript-format
 msgid "%d error could not be corrected."
 msgid_plural "%d errors could not be corrected."
 msgstr[0] "%d σφάλμα δεν μπόρεσε να διορθωθεί."
 msgstr[1] "%d σφάλματα δεν μπόρεσαν να διορθωθούν."
 
-#. health.js:502
+#. health.js:519
 #, javascript-format
 msgid "%d value is below the manufacturer's limit."
 msgid_plural "%d values are below the manufacturer's limit."
 msgstr[0] "%d τιμή είναι κάτω από το όριο του κατασκευαστή."
 msgstr[1] "%d τιμές είναι κάτω από το όριο του κατασκευαστή."
 
-#. health.js:505
+#. health.js:522
 #, javascript-format
 msgid "%d bad sector was found."
 msgid_plural "%d bad sectors were found."
 msgstr[0] "Βρέθηκε %d κατεστραμμένος τομέας."
 msgstr[1] "Βρέθηκαν %d κατεστραμμένοι τομείς."
 
-#. health.js:560
+#. health.js:577
 #, javascript-format
 msgid "The drive is too hot: %s"
 msgstr "Ο δίσκος έχει υπερθερμανθεί: %s"
 
-#. health.js:561
+#. health.js:578
 msgid "The drive reports that its temperature is out of range."
 msgstr ""
 "Ο δίσκος αναφέρει ότι η θερμοκρασία του είναι εκτός των επιτρεπτών ορίων."
 
-#. health.js:565
+#. health.js:582
 #, javascript-format
 msgid "The SSD is almost worn out: %s%% of its life is left."
 msgstr "Ο SSD έχει σχεδόν φθαρεί: απομένει %s %% της ζωής του."
 
-#. health.js:569
+#. health.js:586
 msgid "The last self-test found errors."
 msgstr "Ο τελευταίος αυτοέλεγχος βρήκε σφάλματα."
 
-#. health.js:602
+#. health.js:619
 msgid "Good"
 msgstr "Καλή"
 
-#. health.js:604
+#. health.js:621
 msgid "Caution"
 msgstr "Προσοχή"
 
-#. health.js:606
+#. health.js:623
 msgid "Bad"
 msgstr "Κακή"
 
-#. health.js:608
+#. health.js:625
 msgid "No data"
 msgstr "Χωρίς δεδομένα"
 
-#. health.js:614
+#. health.js:631
 msgid "Back up your data now and replace the drive."
 msgstr "Κάντε τώρα αντίγραφο των δεδομένων σας και αντικαταστήστε τον δίσκο."
 
-#. health.js:616
+#. health.js:633
 msgid "Check the cooling of your computer."
 msgstr "Ελέγξτε την ψύξη του υπολογιστή σας."
 
-#. health.js:617
+#. health.js:634
 msgid "Make sure you have a current backup and keep an eye on this drive."
 msgstr ""
 "Βεβαιωθείτε ότι έχετε πρόσφατο αντίγραφο ασφαλείας και παρακολουθείτε αυτόν "
@@ -1353,6 +1358,22 @@ msgstr "Ειδοποίηση για προβλήματα δίσκων"
 msgid "Notify me when a self-test has finished"
 msgstr "Ειδοποίηση όταν ολοκληρωθεί ένας αυτοέλεγχος"
 
+#. settings-schema.json->temperature-unit->description
+msgid "Temperature unit"
+msgstr "Μονάδα θερμοκρασίας"
+
+#. settings-schema.json->temperature-unit->options
+msgid "Automatic (by region)"
+msgstr "Αυτόματα (ανά περιοχή)"
+
+#. settings-schema.json->temperature-unit->options
+msgid "Celsius (°C)"
+msgstr "Κελσίου (°C)"
+
+#. settings-schema.json->temperature-unit->options
+msgid "Fahrenheit (°F)"
+msgstr "Φαρενάιτ (°F)"
+
 #. settings-schema.json->life-limit->units
 msgid "%"
 msgstr "%"
@@ -1368,18 +1389,28 @@ msgid "°C"
 msgstr "°C"
 
 #. settings-schema.json->temp-hdd->description
+#. settings-schema.json->temp-hdd-f->description
 msgid "Hard disk temperature limit"
 msgstr "Όριο θερμοκρασίας σκληρών δίσκων"
 
+#. settings-schema.json->temp-hdd-f->units
+#. settings-schema.json->temp-ssd-f->units
+#. settings-schema.json->temp-nvme-f->units
+msgid "°F"
+msgstr "°F"
+
 #. settings-schema.json->temp-ssd->description
+#. settings-schema.json->temp-ssd-f->description
 msgid "SATA SSD temperature limit"
 msgstr "Όριο θερμοκρασίας SSD SATA"
 
 #. settings-schema.json->temp-nvme->description
+#. settings-schema.json->temp-nvme-f->description
 msgid "NVMe SSD temperature limit"
 msgstr "Όριο θερμοκρασίας SSD NVMe"
 
 #. settings-schema.json->temp-nvme->tooltip
+#. settings-schema.json->temp-nvme-f->tooltip
 msgid ""
 "If the drive reports its own warning temperature, that one is used instead."
 msgstr ""

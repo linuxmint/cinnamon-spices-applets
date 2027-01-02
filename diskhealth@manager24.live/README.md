@@ -14,7 +14,7 @@ It works right after you add it. There is nothing to set up.
 - **Self-tests with progress:** short or long, for one drive or all of them, with the time that is left. The computer can shut down when they are finished.
 - **Regular self-tests, if you want them:** both are turned off until you enable them.
 - **Fits your theme:** The colors adapt to light and dark themes by themselves.
-- **Your language:** English, French, German, Greek, Italian, Russian, Spanish and Turkish. Dates, times and numbers follow your system settings.
+- **Your language:** English, French, German, Greek, Italian, Russian, Spanish and Turkish. Dates, times, numbers and temperatures (°C or °F) follow your system settings.
 
 ## When it warns you
 

@@ -1,6 +1,6 @@
 # DISK HEALTH
 # This file is put in the public domain.
-# Manager24live, 2016
+# Manager24live, 2027
 #
 msgid ""
 msgstr ""
@@ -16,233 +16,233 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#. applet.js:117
+#. applet.js:118
 msgid "today"
 msgstr "bugün"
 
-#. applet.js:118
+#. applet.js:119
 msgid "yesterday"
 msgstr "dün"
 
-#. applet.js:118
+#. applet.js:119
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d gün önce"
 msgstr[1] "%d gün önce"
 
-#. applet.js:268
+#. applet.js:269
 #, javascript-format
 msgid "%s (the SSD supports %s)"
 msgstr "%s (SSD, %s destekliyor)"
 
-#. applet.js:277
+#. applet.js:278
 #, javascript-format
 msgid "USB 2.0 (%s Mbit/s)"
 msgstr "USB 2.0 (%s Mbit/s)"
 
-#. applet.js:278
+#. applet.js:279
 #, javascript-format
 msgid "USB 3 (%s Gbit/s)"
 msgstr "USB 3 (%s Gbit/s)"
 
-#. applet.js:284
+#. applet.js:285
 #, javascript-format
 msgid "SATA %s (%s Gbit/s)"
 msgstr "SATA %s (%s Gbit/s)"
 
-#. applet.js:349 applet.js:1250 applet.js:1253 applet.js:1254
+#. applet.js:350 applet.js:1285 applet.js:1288 applet.js:1289
 #, javascript-format
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] "%d dakika"
 msgstr[1] "%d dakika"
 
-#. applet.js:351 health.js:71
+#. applet.js:352 health.js:88
 #, javascript-format
 msgid "%d hour"
 msgid_plural "%d hours"
 msgstr[0] "%d saat"
 msgstr[1] "%d saat"
 
-#. applet.js:439
+#. applet.js:440
 msgid "Stop self-test"
 msgstr "Testi durdur"
 
-#. applet.js:441 applet.js:2049
+#. applet.js:442 applet.js:2084
 msgid "Read values (password)"
 msgstr "Değerleri oku (parola)"
 
-#. applet.js:443
+#. applet.js:444
 msgid "Turn on SMART"
 msgstr "SMART'ı aç"
 
-#. applet.js:453
+#. applet.js:454
 msgid "Full report"
 msgstr "Tam rapor"
 
-#. applet.js:454
+#. applet.js:455
 msgid "Copy"
 msgstr "Kopyala"
 
-#. applet.js:457
+#. applet.js:458
 msgid "I know about these warnings"
 msgstr "Bu uyarıları biliyorum"
 
-#. applet.js:479 applet.js:1494
+#. applet.js:480 applet.js:1529
 msgid "Checking…"
 msgstr "Denetleniyor…"
 
-#. applet.js:502 applet.js:572 applet.js:1236 health.js:259 health.js:261
+#. applet.js:503 applet.js:573 applet.js:1271 health.js:276 health.js:278
 #, javascript-format
 msgid "%s%%"
 msgstr "%%%s"
 
-#. applet.js:505
+#. applet.js:506
 #, javascript-format
 msgid "Long test (about %s)"
 msgstr "Uzun test (yaklaşık %s)"
 
-#. applet.js:506
+#. applet.js:507
 #, javascript-format
 msgid "Short test (about %s)"
 msgstr "Kısa test (yaklaşık %s)"
 
-#. applet.js:534
+#. applet.js:535
 #, javascript-format
 msgid "%s (known)"
 msgstr "%s (biliniyor)"
 
-#. applet.js:565 applet.js:804
+#. applet.js:566 applet.js:839
 msgid "Status"
 msgstr "Durum"
 
-#. applet.js:572
+#. applet.js:573
 msgid "Remaining life"
 msgstr "Kalan ömür"
 
-#. applet.js:574 applet.js:805 health.js:223
+#. applet.js:575 applet.js:840 health.js:240
 msgid "Temperature"
 msgstr "Sıcaklık"
 
-#. applet.js:576
+#. applet.js:577
 msgid "Powered on for"
 msgstr "Çalışma süresi"
 
-#. applet.js:580 applet.js:1589
+#. applet.js:581 applet.js:1624
 msgid "Short self-test"
 msgstr "Kısa öz sınama"
 
-#. applet.js:581 applet.js:1589
+#. applet.js:582 applet.js:1624
 msgid "Long self-test"
 msgstr "Uzun öz sınama"
 
-#. applet.js:584
+#. applet.js:585
 msgid "Used as"
 msgstr "Kullanım yeri"
 
-#. applet.js:585
+#. applet.js:586
 msgid "Connection"
 msgstr "Bağlantı"
 
-#. applet.js:586
+#. applet.js:587
 msgid "Device"
 msgstr "Aygıt"
 
-#. applet.js:587
+#. applet.js:588
 msgid "Firmware"
 msgstr "Aygıt yazılımı"
 
-#. applet.js:589
+#. applet.js:590
 msgid "Serial number"
 msgstr "Seri numarası"
 
-#. applet.js:592
+#. applet.js:593
 msgid "Last checked"
 msgstr "Son denetim"
 
-#. applet.js:600
+#. applet.js:601
 msgid "None recorded"
 msgstr "Bilinen yok"
 
-#. applet.js:601
+#. applet.js:602
 #, javascript-format
 msgid "%s, %s"
 msgstr "%s, %s"
 
-#. applet.js:650
+#. applet.js:651
 msgid "ID"
 msgstr "ID"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Name"
 msgstr "Ad"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Reading"
 msgstr "Ölçüm"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Value"
 msgstr "Değer"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Worst"
 msgstr "En kötü"
 
-#. applet.js:650
+#. applet.js:651
 msgid "Limit"
 msgstr "Sınır"
 
-#. applet.js:659
+#. applet.js:660
 msgid "Overview"
 msgstr "Genel bakış"
 
-#. applet.js:659
+#. applet.js:660
 msgid "All SMART values"
 msgstr "Tüm SMART değerleri"
 
-#. applet.js:782
+#. applet.js:817
 msgid "Searching for drives…"
 msgstr "Diskler aranıyor…"
 
-#. applet.js:799
+#. applet.js:834
 msgid "Shut down the computer when all self-tests are finished"
 msgstr "Tüm öz sınamalar bitince bilgisayarı kapat"
 
-#. applet.js:804
+#. applet.js:839
 msgid "Drive"
 msgstr "Disk"
 
-#. applet.js:804
+#. applet.js:839
 msgid "Life left"
 msgstr "Ömür"
 
-#. applet.js:813
+#. applet.js:848
 msgid "Check all now"
 msgstr "Tümünü denetle"
 
-#. applet.js:814
+#. applet.js:849
 msgid "Short test of all"
 msgstr "Tümüne kısa test"
 
-#. applet.js:818
+#. applet.js:853
 msgid "Long test of all"
 msgstr "Tümüne uzun test"
 
-#. applet.js:830
+#. applet.js:865
 msgid "Settings"
 msgstr "Ayarlar"
 
-#. applet.js:847 applet.js:1481
+#. applet.js:882 applet.js:1516
 msgid "The system service UDisks2 is not available."
 msgstr "UDisks2 sistem hizmeti kullanılamıyor."
 
-#. applet.js:897
+#. applet.js:932
 msgid "Not possible on this system"
 msgstr "Bu sistemde mümkün değil"
 
-#. applet.js:898
+#. applet.js:933
 msgid ""
 "Your system uses an old version of polkit. Self-tests keep asking for the "
 "password."
@@ -250,7 +250,7 @@ msgstr ""
 "Sisteminiz eski bir polkit sürümü kullanıyor. Öz sınamalar parola sormaya "
 "devam edecek."
 
-#. applet.js:903
+#. applet.js:938
 msgid ""
 "Self-tests and reading SMART values currently work without the password.\n"
 "\n"
@@ -260,7 +260,7 @@ msgstr ""
 "\n"
 "Bu izni kaldırmak istiyor musunuz?"
 
-#. applet.js:908
+#. applet.js:943
 msgid ""
 "Allow self-tests and reading SMART values without the password?\n"
 "\n"
@@ -280,32 +280,32 @@ msgstr ""
 "Sisteminiz yönetici parolasını bir kez sorar.\n"
 "Bu uygulamacık parolayı hiçbir zaman görmez."
 
-#. applet.js:919
+#. applet.js:954
 msgid "The permission could not be changed"
 msgstr "İzin değiştirilemedi"
 
-#. applet.js:939
+#. applet.js:974
 msgid "The password is no longer needed"
 msgstr "Artık parola gerekmiyor"
 
-#. applet.js:939
+#. applet.js:974
 msgid "The permission was removed"
 msgstr "İzin kaldırıldı"
 
-#. applet.js:940
+#. applet.js:975
 msgid "Self-tests and the check of USB drives now run by themselves."
 msgstr "Öz sınamalar ve USB disklerin denetimi artık kendiliğinden yapılıyor."
 
-#. applet.js:940
+#. applet.js:975
 msgid "Self-tests ask for the password again."
 msgstr "Öz sınamalar yeniden parola soruyor."
 
-#. applet.js:1057
+#. applet.js:1092
 #, javascript-format
 msgid "Drive has disappeared: %s"
 msgstr "Disk kayboldu: %s"
 
-#. applet.js:1058
+#. applet.js:1093
 msgid ""
 "The computer can no longer reach this internal drive. If you did not remove "
 "it yourself, it may have failed or its cable is loose."
@@ -313,36 +313,36 @@ msgstr ""
 "Bilgisayar bu dahili diske artık ulaşamıyor. Diski siz çıkarmadıysanız "
 "arızalanmış veya kablosu gevşemiş olabilir."
 
-#. applet.js:1121
+#. applet.js:1156
 msgid "Unknown drive"
 msgstr "Bilinmeyen disk"
 
-#. applet.js:1128
+#. applet.js:1163
 msgid "NVMe SSD"
 msgstr "NVMe SSD"
 
-#. applet.js:1130
+#. applet.js:1165
 #, javascript-format
 msgid "Hard disk, %d rpm"
 msgstr "Sabit disk, %d dev/dk"
 
-#. applet.js:1132
+#. applet.js:1167
 msgid "USB SSD"
 msgstr "USB SSD"
 
-#. applet.js:1132
+#. applet.js:1167
 msgid "SSD"
 msgstr "SSD"
 
-#. applet.js:1134
+#. applet.js:1169
 msgid "USB drive"
 msgstr "USB disk"
 
-#. applet.js:1134
+#. applet.js:1169
 msgid "Hard disk"
 msgstr "Sabit disk"
 
-#. applet.js:1146
+#. applet.js:1181
 msgid ""
 "Reading NVMe drives needs UDisks2 version 2.10 or newer. The full smartctl "
 "report still works."
@@ -350,26 +350,26 @@ msgstr ""
 "NVMe diskleri okumak için UDisks2 2.10 veya daha yeni bir sürüm gerekir. Tam"
 " smartctl raporu yine de çalışır."
 
-#. applet.js:1148
+#. applet.js:1183
 msgid "This drive or its USB adapter does not provide SMART data."
 msgstr "Bu disk veya USB bağdaştırıcısı SMART verisi sağlamıyor."
 
-#. applet.js:1150
+#. applet.js:1185
 msgid "The last check failed. These are the last known values."
 msgstr "Son denetim başarısız oldu. Bunlar bilinen son değerler."
 
-#. applet.js:1151
+#. applet.js:1186
 msgid ""
 "The SMART data could not be read. With USB drives, the adapter is often the "
 "reason."
 msgstr ""
 "SMART verileri okunamadı. USB disklerde neden çoğu zaman bağdaştırıcıdır."
 
-#. applet.js:1153
+#. applet.js:1188
 msgid "The drive is asleep. These are the last known values."
 msgstr "Disk uykuda. Bunlar bilinen son değerler."
 
-#. applet.js:1179
+#. applet.js:1214
 msgid ""
 "These values were read with smartctl. They are not updated automatically "
 "because that needs the password."
@@ -377,88 +377,88 @@ msgstr ""
 "Bu değerler smartctl ile okundu. Parola gerektiği için kendiliğinden "
 "güncellenmez."
 
-#. applet.js:1186
+#. applet.js:1221
 msgid "This drive does not support SMART."
 msgstr "Bu disk SMART'ı desteklemiyor."
 
-#. applet.js:1190
+#. applet.js:1225
 msgid "SMART is turned off for this drive."
 msgstr "Bu diskte SMART kapalı."
 
-#. applet.js:1208 applet.js:1239 health.js:231
+#. applet.js:1243 applet.js:1274 health.js:248
 msgid "Data written"
 msgstr "Yazılan veri"
 
-#. applet.js:1208 applet.js:1240 health.js:232
+#. applet.js:1243 applet.js:1275 health.js:249
 msgid "Data read"
 msgstr "Okunan veri"
 
-#. applet.js:1208 applet.js:1241
+#. applet.js:1243 applet.js:1276
 msgid "Switched on"
 msgstr "Açılış sayısı"
 
-#. applet.js:1212 applet.js:1241
+#. applet.js:1247 applet.js:1276
 #, javascript-format
 msgid "%d time"
 msgid_plural "%d times"
 msgstr[0] "%d kez"
 msgstr[1] "%d kez"
 
-#. applet.js:1244
+#. applet.js:1279
 msgid "Available reserve"
 msgstr "Kullanılabilir yedek alan"
 
-#. applet.js:1245
+#. applet.js:1280
 msgid "Reserve limit"
 msgstr "Yedek alan sınırı"
 
-#. applet.js:1246
+#. applet.js:1281
 msgid "Life used"
 msgstr "Tüketilen ömür"
 
-#. applet.js:1247 health.js:216
+#. applet.js:1282 health.js:233
 msgid "Uncorrectable errors"
 msgstr "Düzeltilemeyen hatalar"
 
-#. applet.js:1248
+#. applet.js:1283
 msgid "Error log entries"
 msgstr "Hata günlüğü kayıtları"
 
-#. applet.js:1249 health.js:204
+#. applet.js:1284 health.js:221
 msgid "Unexpected power losses"
 msgstr "Beklenmeyen güç kesintileri"
 
-#. applet.js:1250
+#. applet.js:1285
 msgid "Busy time"
 msgstr "Meşgul süre"
 
-#. applet.js:1251
+#. applet.js:1286
 msgid "Warning temperature"
 msgstr "Uyarı sıcaklığı"
 
-#. applet.js:1252
+#. applet.js:1287
 msgid "Critical temperature"
 msgstr "Kritik sıcaklık"
 
-#. applet.js:1253
+#. applet.js:1288
 msgid "Time above warning temperature"
 msgstr "Uyarı sıcaklığının üstünde geçen süre"
 
-#. applet.js:1254
+#. applet.js:1289
 msgid "Time above critical temperature"
 msgstr "Kritik sıcaklığın üstünde geçen süre"
 
-#. applet.js:1258
+#. applet.js:1293
 #, javascript-format
 msgid "Temperature sensor %d"
 msgstr "Sıcaklık algılayıcısı %d"
 
-#. applet.js:1384
+#. applet.js:1419
 #, javascript-format
 msgid "Drive does not answer: %s"
 msgstr "Disk yanıt vermiyor: %s"
 
-#. applet.js:1385
+#. applet.js:1420
 msgid ""
 "Its health could not be read several times in a row. Back up your data and "
 "check the cable."
@@ -466,178 +466,178 @@ msgstr ""
 "Durumu art arda birkaç kez okunamadı. Verilerinizi yedekleyin ve kabloyu "
 "kontrol edin."
 
-#. applet.js:1481
+#. applet.js:1516
 msgid "No drives found."
 msgstr "Disk bulunamadı."
 
-#. applet.js:1483
+#. applet.js:1518
 #, javascript-format
 msgid "%d drive is failing. Back up your data now."
 msgid_plural "%d drives are failing. Back up your data now."
 msgstr[0] "%d disk arızalanıyor. Verilerinizi hemen yedekleyin."
 msgstr[1] "%d disk arızalanıyor. Verilerinizi hemen yedekleyin."
 
-#. applet.js:1485
+#. applet.js:1520
 #, javascript-format
 msgid "%d drive needs your attention."
 msgid_plural "%d drives need your attention."
 msgstr[0] "%d disk ilginizi bekliyor."
 msgstr[1] "%d disk ilginizi bekliyor."
 
-#. applet.js:1487
+#. applet.js:1522
 #, javascript-format
 msgid "%d drive is fine."
 msgid_plural "%d drives are fine."
 msgstr[0] "%d disk iyi durumda."
 msgstr[1] "%d disk iyi durumda."
 
-#. applet.js:1487
+#. applet.js:1522
 msgid "All drives are fine."
 msgstr "Tüm diskler iyi durumda."
 
-#. applet.js:1489
+#. applet.js:1524
 msgid "No drive provides health data."
 msgstr "Hiçbir disk sağlık verisi sağlamıyor."
 
-#. applet.js:1496
+#. applet.js:1531
 #, javascript-format
 msgid "Last checked at %s"
 msgstr "Son denetim: %s"
 
-#. applet.js:1498
+#. applet.js:1533
 #, javascript-format
 msgid "%d self-test is running"
 msgid_plural "%d self-tests are running"
 msgstr[0] "%d öz sınama sürüyor"
 msgstr[1] "%d öz sınama sürüyor"
 
-#. applet.js:1500
+#. applet.js:1535
 #, javascript-format
 msgid "Shutdown at %s"
 msgstr "Kapanış: %s"
 
-#. applet.js:1502
+#. applet.js:1537
 #, javascript-format
 msgid "%d drive without data"
 msgid_plural "%d drives without data"
 msgstr[0] "%d disk verisiz"
 msgstr[1] "%d disk verisiz"
 
-#. applet.js:1515
+#. applet.js:1550
 #, javascript-format
 msgid "The self-test of %s should be finished."
 msgstr "%s diskinin öz sınaması bitmiş olmalı."
 
-#. applet.js:1515
+#. applet.js:1550
 msgid "Show result (password)"
 msgstr "Sonucu göster (parola)"
 
-#. applet.js:1520
+#. applet.js:1555
 #, javascript-format
 msgid "Short self-test is due for %d drive"
 msgid_plural "Short self-test is due for %d drives"
 msgstr[0] "%d disk için kısa öz sınama zamanı"
 msgstr[1] "%d disk için kısa öz sınama zamanı"
 
-#. applet.js:1521 applet.js:2255
+#. applet.js:1556 applet.js:2290
 msgid "Start now"
 msgstr "Şimdi başlat"
 
-#. applet.js:1525
+#. applet.js:1560
 #, javascript-format
 msgid "Long self-test is due for %d drive"
 msgid_plural "Long self-test is due for %d drives"
 msgstr[0] "%d disk için uzun öz sınama zamanı"
 msgstr[1] "%d disk için uzun öz sınama zamanı"
 
-#. applet.js:1526
+#. applet.js:1561
 #, javascript-format
 msgid "Start with %s"
 msgstr "%s ile başla"
 
-#. applet.js:1533
+#. applet.js:1568
 msgid "Some drives can only be read with “smartmontools”."
 msgstr "Bazı sürücüler yalnızca “smartmontools” ile okunabilir."
 
-#. applet.js:1533 applet.js:2376
+#. applet.js:1568 applet.js:2411
 msgid "Install"
 msgstr "Yükle"
 
-#. applet.js:1534 applet.js:1543
+#. applet.js:1569 applet.js:1578
 msgid "Do not show again"
 msgstr "Bir daha gösterme"
 
-#. applet.js:1542
+#. applet.js:1577
 msgid "Self-tests and some USB drives need the password each time."
 msgstr "Öz sınamalar ve bazı USB diskler her seferinde parola istiyor."
 
-#. applet.js:1542
+#. applet.js:1577
 msgid "Change this…"
 msgstr "Değiştir…"
 
-#. applet.js:1589
+#. applet.js:1624
 msgid "Self-test"
 msgstr "Öz sınama"
 
-#. applet.js:1599
+#. applet.js:1634
 #, javascript-format
 msgid "%s is running, about %s left"
 msgstr "%s sürüyor, yaklaşık %s kaldı"
 
-#. applet.js:1602
+#. applet.js:1637
 #, javascript-format
 msgid "%s: read the values to see the result"
 msgstr "%s: sonucu görmek için değerleri okuyun"
 
-#. applet.js:1607
+#. applet.js:1642
 #, javascript-format
 msgid "%s is running"
 msgstr "%s sürüyor"
 
-#. applet.js:1610
+#. applet.js:1645
 #, javascript-format
 msgid "%s is running: %d%%"
 msgstr "%s sürüyor: %%%d"
 
-#. applet.js:1612
+#. applet.js:1647
 #, javascript-format
 msgid "%s is running: %d%%, about %s left"
 msgstr "%s sürüyor: %%%d, yaklaşık %s kaldı"
 
-#. applet.js:1613
+#. applet.js:1648
 #, javascript-format
 msgid "%s is running: %d%%, about %s left (until about %s)"
 msgstr "%s sürüyor: %%%d, yaklaşık %s kaldı (tahmini bitiş %s)"
 
-#. applet.js:1693
+#. applet.js:1728
 #, javascript-format
 msgid "Test %d%%"
 msgstr "Test %%%d"
 
-#. applet.js:1693
+#. applet.js:1728
 msgid "Test running"
 msgstr "Test sürüyor"
 
 #. metadata.json->name
-#. applet.js:1710
+#. applet.js:1745
 msgid "Disk Health"
 msgstr "Disk Sağlığı"
 
-#. applet.js:1759
+#. applet.js:1794
 #, javascript-format
 msgid "Drive is failing: %s"
 msgstr "Disk arızalanıyor: %s"
 
-#. applet.js:1759 applet.js:1773
+#. applet.js:1794 applet.js:1808
 #, javascript-format
 msgid "Drive warning: %s"
 msgstr "Disk uyarısı: %s"
 
-#. applet.js:1763 applet.js:1775
+#. applet.js:1798 applet.js:1810
 msgid "Only tell me if it gets worse"
 msgstr "Yalnızca kötüleşirse bildir"
 
-#. applet.js:1774
+#. applet.js:1809
 #, javascript-format
 msgid ""
 "%d new transfer errors occurred (%d in total). The cable or its connector is"
@@ -646,61 +646,61 @@ msgstr ""
 "%d yeni aktarım hatası oluştu (toplam %d). Neden çoğu zaman kablo veya "
 "bağlantı ucudur."
 
-#. applet.js:1810
+#. applet.js:1845
 msgid "Results of the last self-tests"
 msgstr "Son öz sınamaların sonuçları"
 
-#. applet.js:1878 applet.js:1941
+#. applet.js:1913 applet.js:1976
 #, javascript-format
 msgid "The self-test could not be started: %s"
 msgstr "Öz sınama başlatılamadı: %s"
 
-#. applet.js:1899
+#. applet.js:1934
 msgid "Automatic long self-test started"
 msgstr "Otomatik uzun öz sınama başladı"
 
-#. applet.js:1899 applet.js:1947
+#. applet.js:1934 applet.js:1982
 msgid "Long self-test started"
 msgstr "Uzun öz sınama başladı"
 
-#. applet.js:1900
+#. applet.js:1935
 msgid "Automatic short self-test started"
 msgstr "Otomatik kısa öz sınama başladı"
 
-#. applet.js:1900 applet.js:1947
+#. applet.js:1935 applet.js:1982
 msgid "Short self-test started"
 msgstr "Kısa öz sınama başladı"
 
-#. applet.js:1902 applet.js:1949
+#. applet.js:1937 applet.js:1984
 msgid "You can keep working. You will be notified when it is finished."
 msgstr "Çalışmaya devam edebilirsiniz. Bittiğinde size haber verilecek."
 
-#. applet.js:1904
+#. applet.js:1939
 msgid "Shut down when finished"
 msgstr "Bitince kapat"
 
-#. applet.js:1919
+#. applet.js:1954
 #, javascript-format
 msgid "The self-test could not be stopped: %s"
 msgstr "Öz sınama durdurulamadı: %s"
 
-#. applet.js:1953
+#. applet.js:1988
 #, javascript-format
 msgid ""
 "It takes about %d minutes. Then read the values again to see the result."
 msgstr ""
 "Yaklaşık %d dakika sürer. Sonra sonucu görmek için değerleri yeniden okuyun."
 
-#. applet.js:1954
+#. applet.js:1989
 msgid "Read the values again later to see the result."
 msgstr "Sonucu görmek için değerleri daha sonra yeniden okuyun."
 
-#. applet.js:1965
+#. applet.js:2000
 #, javascript-format
 msgid "Self-test stopped: %s"
 msgstr "Öz sınama durduruldu: %s"
 
-#. applet.js:1966
+#. applet.js:2001
 msgid ""
 "The drive got too hot during the self-test. The test was stopped to protect "
 "it. Check the cooling."
@@ -708,17 +708,17 @@ msgstr ""
 "Disk öz sınama sırasında fazla ısındı. Diski korumak için test durduruldu. "
 "Soğutmayı kontrol edin."
 
-#. applet.js:1999
+#. applet.js:2034
 #, javascript-format
 msgid "Self-test failed: %s"
 msgstr "Öz sınama başarısız: %s"
 
-#. applet.js:2004
+#. applet.js:2039
 #, javascript-format
 msgid "Self-test not finished: %s"
 msgstr "Öz sınama tamamlanmadı: %s"
 
-#. applet.js:2005
+#. applet.js:2040
 msgid ""
 "The long test has to run through in one go. It stops when the computer is "
 "switched off or restarted."
@@ -726,88 +726,88 @@ msgstr ""
 "Uzun test kesintisiz çalışmalıdır. Bilgisayar kapatılır veya yeniden "
 "başlatılırsa durur."
 
-#. applet.js:2036
+#. applet.js:2071
 msgid "Self-test passed"
 msgstr "Öz sınama başarılı"
 
-#. applet.js:2036
+#. applet.js:2071
 msgid "No errors were found."
 msgstr "Hata bulunamadı."
 
-#. applet.js:2048
+#. applet.js:2083
 #, javascript-format
 msgid "Self-test should be finished: %s"
 msgstr "Öz sınama bitmiş olmalı: %s"
 
-#. applet.js:2048
+#. applet.js:2083
 msgid "Read the values to see the result."
 msgstr "Sonucu görmek için değerleri okuyun."
 
-#. applet.js:2090
+#. applet.js:2125
 msgid "A self-test is running"
 msgstr "Bir öz sınama sürüyor"
 
-#. applet.js:2125
+#. applet.js:2160
 msgid ""
 "The last self-test is almost finished. After that, the computer shuts down."
 msgstr "Son öz sınama bitmek üzere. Ardından bilgisayar kapanacak."
 
-#. applet.js:2141
+#. applet.js:2176
 msgid "All self-tests are finished."
 msgstr "Tüm öz sınamalar bitti."
 
-#. applet.js:2146
+#. applet.js:2181
 #, javascript-format
 msgid "The computer shuts down in about %s"
 msgstr "Bilgisayar yaklaşık %s içinde kapanacak"
 
-#. applet.js:2147
+#. applet.js:2182
 msgid "Do not shut down"
 msgstr "Kapatma"
 
-#. applet.js:2173
+#. applet.js:2208
 msgid "The session manager does not answer."
 msgstr "Oturum yöneticisi yanıt vermiyor."
 
-#. applet.js:2178
+#. applet.js:2213
 msgid "The computer could not be shut down"
 msgstr "Bilgisayar kapatılamadı"
 
-#. applet.js:2223
+#. applet.js:2258
 msgid "Short and long self-test are due"
 msgstr "Kısa ve uzun öz sınama zamanı geldi"
 
-#. applet.js:2223
+#. applet.js:2258
 msgid "Short self-test is due"
 msgstr "Kısa öz sınama zamanı geldi"
 
-#. applet.js:2224
+#. applet.js:2259
 msgid "Long self-test is due"
 msgstr "Uzun öz sınama zamanı geldi"
 
-#. applet.js:2253
+#. applet.js:2288
 msgid "A long self-test is due"
 msgstr "Uzun bir öz sınamanın zamanı geldi"
 
-#. applet.js:2253
+#. applet.js:2288
 msgid "A short self-test is due"
 msgstr "Kısa bir öz sınamanın zamanı geldi"
 
-#. applet.js:2254
+#. applet.js:2289
 msgid "Your system asks for the password to start it."
 msgstr "Başlatmak için sisteminiz parola sorar."
 
-#. applet.js:2265
+#. applet.js:2300
 #, javascript-format
 msgid "SMART could not be turned on: %s"
 msgstr "SMART açılamadı: %s"
 
-#. applet.js:2284
+#. applet.js:2319
 #, javascript-format
 msgid "No SMART values: %s"
 msgstr "SMART değeri yok: %s"
 
-#. applet.js:2285
+#. applet.js:2320
 msgid ""
 "smartctl cannot read this drive either. The USB adapter probably does not "
 "pass on the data."
@@ -815,376 +815,381 @@ msgstr ""
 "smartctl de bu diski okuyamıyor. Büyük olasılıkla USB bağdaştırıcısı "
 "verileri iletmiyor."
 
-#. applet.js:2290
+#. applet.js:2325
 #, javascript-format
 msgid "SMART values read: %s"
 msgstr "SMART değerleri okundu: %s"
 
-#. applet.js:2337 applet.js:2358
+#. applet.js:2372 applet.js:2393
 msgid "smartmontools could not be installed"
 msgstr "smartmontools yüklenemedi"
 
-#. applet.js:2355
+#. applet.js:2390
 msgid "smartmontools is installed"
 msgstr "smartmontools yüklendi"
 
-#. applet.js:2355
+#. applet.js:2390
 msgid "The applet can now read more drives and create full reports."
 msgstr ""
 "Uygulamacık artık daha fazla sürücüyü okuyabilir ve tam rapor oluşturabilir."
 
-#. applet.js:2375
+#. applet.js:2410
 msgid "smartctl is not installed"
 msgstr "smartctl kurulu değil"
 
-#. applet.js:2375
+#. applet.js:2410
 msgid "Install the package “smartmontools” to use this function."
 msgstr "Bu özelliği kullanmak için “smartmontools” paketini kurun."
 
-#. applet.js:2383
+#. applet.js:2418
 msgid "smartctl could not be run"
 msgstr "smartctl çalıştırılamadı"
 
-#. applet.js:2427
+#. applet.js:2462
 msgid "The report could not be created"
 msgstr "Rapor oluşturulamadı"
 
-#. health.js:58
+#. health.js:75
+#, javascript-format
+msgid "%s °F"
+msgstr "%s °F"
+
+#. health.js:75
 #, javascript-format
 msgid "%s °C"
 msgstr "%s °C"
 
-#. health.js:65
+#. health.js:82
 #, javascript-format
 msgid "%s hours (about %s year)"
 msgid_plural "%s hours (about %s years)"
 msgstr[0] "%s saat (yaklaşık %s yıl)"
 msgstr[1] "%s saat (yaklaşık %s yıl)"
 
-#. health.js:69
+#. health.js:86
 #, javascript-format
 msgid "%s hours (about %s day)"
 msgid_plural "%s hours (about %s days)"
 msgstr[0] "%s saat (yaklaşık %s gün)"
 msgstr[1] "%s saat (yaklaşık %s gün)"
 
-#. health.js:81
+#. health.js:98
 msgid "Running"
 msgstr "Sürüyor"
 
-#. health.js:83
+#. health.js:100
 msgid "No errors"
 msgstr "Hata yok"
 
-#. health.js:85
+#. health.js:102
 msgid "Failed: electrical error"
 msgstr "Başarısız: elektriksel hata"
 
-#. health.js:87
+#. health.js:104
 msgid "Failed: mechanical error"
 msgstr "Başarısız: mekanik hata"
 
-#. health.js:89
+#. health.js:106
 msgid "Failed: read error"
 msgstr "Başarısız: okuma hatası"
 
-#. health.js:91
+#. health.js:108
 msgid "Failed: handling damage suspected"
 msgstr "Başarısız: taşıma hasarı şüphesi"
 
-#. health.js:95
+#. health.js:112
 msgid "Failed"
 msgstr "Başarısız"
 
-#. health.js:98
+#. health.js:115
 msgid "Could not be completed"
 msgstr "Tamamlanamadı"
 
-#. health.js:100
+#. health.js:117
 msgid "Stopped before the end"
 msgstr "Bitmeden durduruldu"
 
-#. health.js:174
+#. health.js:191
 msgid "The reserve memory of the SSD is used up."
 msgstr "SSD'nin yedek belleği tükendi."
 
-#. health.js:176
+#. health.js:193
 msgid "The SSD reports that it is no longer reliable."
 msgstr "SSD artık güvenilir olmadığını bildiriyor."
 
-#. health.js:178
+#. health.js:195
 msgid "The SSD has switched itself to read-only."
 msgstr "SSD salt okunur kipe geçti."
 
-#. health.js:180
+#. health.js:197
 msgid "The backup of the SSD's cache memory has failed."
 msgstr "SSD önbelleğinin güç koruması arızalandı."
 
-#. health.js:182
+#. health.js:199
 msgid "The persistent memory region of the SSD is unreliable."
 msgstr "SSD'nin kalıcı bellek bölgesi güvenilir değil."
 
-#. health.js:184
+#. health.js:201
 #, javascript-format
 msgid "The SSD reports a critical warning: %s"
 msgstr "SSD kritik bir uyarı bildiriyor: %s"
 
-#. health.js:189
+#. health.js:206
 msgid "Read error rate"
 msgstr "Okuma hatası oranı"
 
-#. health.js:190
+#. health.js:207
 msgid "Throughput"
 msgstr "Aktarım performansı"
 
-#. health.js:191
+#. health.js:208
 msgid "Spin-up time"
 msgstr "Diskin dönmeye başlama süresi"
 
-#. health.js:192
+#. health.js:209
 msgid "Start/stop count"
 msgstr "Başlatma/durdurma sayısı"
 
-#. health.js:193
+#. health.js:210
 msgid "Reallocated sectors"
 msgstr "Yeniden atanan sektörler"
 
-#. health.js:194
+#. health.js:211
 msgid "Seek error rate"
 msgstr "Konumlama hatası oranı"
 
-#. health.js:195
+#. health.js:212
 msgid "Seek performance"
 msgstr "Konumlama performansı"
 
-#. health.js:196
+#. health.js:213
 msgid "Power-on time"
 msgstr "Çalışma süresi"
 
-#. health.js:197
+#. health.js:214
 msgid "Spin-up retries"
 msgstr "Yinelenen başlatma denemeleri"
 
-#. health.js:198
+#. health.js:215
 msgid "Calibration retries"
 msgstr "Yinelenen kalibrasyonlar"
 
-#. health.js:199
+#. health.js:216
 msgid "Power-on count"
 msgstr "Açılış sayısı"
 
-#. health.js:200 health.js:210
+#. health.js:217 health.js:227
 msgid "Write failures (flash)"
 msgstr "Yazma hataları (flash)"
 
-#. health.js:201 health.js:211
+#. health.js:218 health.js:228
 msgid "Erase failures (flash)"
 msgstr "Silme hataları (flash)"
 
-#. health.js:202
+#. health.js:219
 msgid "Unused reserve blocks"
 msgstr "Kullanılmayan yedek bloklar"
 
-#. health.js:203
+#. health.js:220
 msgid "Average erase count"
 msgstr "Ortalama silme sayısı"
 
-#. health.js:205
+#. health.js:222
 msgid "SATA speed reductions"
 msgstr "SATA hız düşüşleri"
 
-#. health.js:206
+#. health.js:223
 msgid "Write error rate"
 msgstr "Yazma hatası oranı"
 
-#. health.js:207
+#. health.js:224
 msgid "Errors repaired by parity"
 msgstr "Eşlikle onarılan hatalar"
 
-#. health.js:208
+#. health.js:225
 msgid "Pages written by the computer"
 msgstr "Bilgisayarın yazdığı sayfalar"
 
-#. health.js:209
+#. health.js:226
 msgid "Pages written by the SSD itself"
 msgstr "SSD'nin kendi yazdığı sayfalar"
 
-#. health.js:212 health.js:230
+#. health.js:229 health.js:247
 msgid "Flash wear"
 msgstr "Flash aşınması"
 
-#. health.js:213
+#. health.js:230
 msgid "Used reserve blocks"
 msgstr "Kullanılan yedek bloklar"
 
-#. health.js:214
+#. health.js:231
 msgid "Bad blocks since start of use"
 msgstr "Kullanım başından beri bozuk bloklar"
 
-#. health.js:215
+#. health.js:232
 msgid "Internal transfer errors"
 msgstr "İç aktarım hataları"
 
-#. health.js:217
+#. health.js:234
 msgid "Command timeouts"
 msgstr "Zaman aşımına uğrayan komutlar"
 
-#. health.js:218
+#. health.js:235
 msgid "Writes at wrong head height"
 msgstr "Yanlış kafa yüksekliğinde yazmalar"
 
-#. health.js:219
+#. health.js:236
 msgid "Airflow temperature"
 msgstr "Hava sıcaklığı"
 
-#. health.js:220
+#. health.js:237
 msgid "Shock count"
 msgstr "Darbe sayısı"
 
-#. health.js:221
+#. health.js:238
 msgid "Emergency head parkings"
 msgstr "Acil kafa park etmeleri"
 
-#. health.js:222
+#. health.js:239
 msgid "Head parkings"
 msgstr "Kafa park etmeleri"
 
-#. health.js:224
+#. health.js:241
 msgid "Corrected errors (ECC)"
 msgstr "Düzeltilen hatalar (ECC)"
 
-#. health.js:225
+#. health.js:242
 msgid "Reallocation events"
 msgstr "Yeniden atama işlemleri"
 
-#. health.js:226
+#. health.js:243
 msgid "Unstable sectors"
 msgstr "Kararsız sektörler"
 
-#. health.js:227
+#. health.js:244
 msgid "Unreadable sectors"
 msgstr "Okunamayan sektörler"
 
-#. health.js:228
+#. health.js:245
 msgid "Cable transfer errors (CRC)"
 msgstr "Kablo aktarım hataları (CRC)"
 
-#. health.js:229
+#. health.js:246
 msgid "Write error rate by zone"
 msgstr "Bölgeye göre yazma hatası oranı"
 
-#. health.js:240
+#. health.js:257
 #, javascript-format
 msgid "Manufacturer-specific value %d"
 msgstr "Üreticiye özgü değer %d"
 
-#. health.js:251
+#. health.js:268
 #, javascript-format
 msgid "%d sector"
 msgid_plural "%d sectors"
 msgstr[0] "%d sektör"
 msgstr[1] "%d sektör"
 
-#. health.js:255
+#. health.js:272
 #, javascript-format
 msgid "%s ms"
 msgstr "%s ms"
 
-#. health.js:468
+#. health.js:485
 msgid "The drive itself reports that it is about to fail."
 msgstr "Disk, yakında arızalanacağını kendisi bildiriyor."
 
-#. health.js:477
+#. health.js:494
 #, javascript-format
 msgid "The value “%s” is below the manufacturer's limit."
 msgstr "“%s” değeri üreticinin sınırının altında."
 
-#. health.js:487
+#. health.js:504
 #, javascript-format
 msgid "%d sector is unstable and may be unreadable."
 msgid_plural "%d sectors are unstable and may be unreadable."
 msgstr[0] "%d sektör kararsız ve okunamıyor olabilir."
 msgstr[1] "%d sektör kararsız ve okunamıyor olabilir."
 
-#. health.js:490
+#. health.js:507
 #, javascript-format
 msgid "%d sector could not be read."
 msgid_plural "%d sectors could not be read."
 msgstr[0] "%d sektör okunamadı."
 msgstr[1] "%d sektör okunamadı."
 
-#. health.js:493
+#. health.js:510
 #, javascript-format
 msgid "%d damaged sector was replaced by a spare one."
 msgid_plural "%d damaged sectors were replaced by spare ones."
 msgstr[0] "%d hasarlı sektör yedeğiyle değiştirildi."
 msgstr[1] "%d hasarlı sektör yedekleriyle değiştirildi."
 
-#. health.js:496 health.js:529
+#. health.js:513 health.js:546
 #, javascript-format
 msgid "%d error could not be corrected."
 msgid_plural "%d errors could not be corrected."
 msgstr[0] "%d hata düzeltilemedi."
 msgstr[1] "%d hata düzeltilemedi."
 
-#. health.js:502
+#. health.js:519
 #, javascript-format
 msgid "%d value is below the manufacturer's limit."
 msgid_plural "%d values are below the manufacturer's limit."
 msgstr[0] "%d değer üreticinin sınırının altında."
 msgstr[1] "%d değer üreticinin sınırının altında."
 
-#. health.js:505
+#. health.js:522
 #, javascript-format
 msgid "%d bad sector was found."
 msgid_plural "%d bad sectors were found."
 msgstr[0] "%d bozuk sektör bulundu."
 msgstr[1] "%d bozuk sektör bulundu."
 
-#. health.js:560
+#. health.js:577
 #, javascript-format
 msgid "The drive is too hot: %s"
 msgstr "Disk çok sıcak: %s"
 
-#. health.js:561
+#. health.js:578
 msgid "The drive reports that its temperature is out of range."
 msgstr ""
 "Sürücü, sıcaklığının izin verilen aralığın dışında olduğunu bildiriyor."
 
-#. health.js:565
+#. health.js:582
 #, javascript-format
 msgid "The SSD is almost worn out: %s%% of its life is left."
 msgstr "SSD neredeyse tükendi: ömrünün %%%s kadarı kaldı."
 
-#. health.js:569
+#. health.js:586
 msgid "The last self-test found errors."
 msgstr "Son öz sınama hata buldu."
 
-#. health.js:602
+#. health.js:619
 msgid "Good"
 msgstr "İyi"
 
-#. health.js:604
+#. health.js:621
 msgid "Caution"
 msgstr "Dikkat"
 
-#. health.js:606
+#. health.js:623
 msgid "Bad"
 msgstr "Kötü"
 
-#. health.js:608
+#. health.js:625
 msgid "No data"
 msgstr "Veri yok"
 
-#. health.js:614
+#. health.js:631
 msgid "Back up your data now and replace the drive."
 msgstr "Verilerinizi hemen yedekleyin ve diski değiştirin."
 
-#. health.js:616
+#. health.js:633
 msgid "Check the cooling of your computer."
 msgstr "Bilgisayarınızın soğutmasını kontrol edin."
 
-#. health.js:617
+#. health.js:634
 msgid "Make sure you have a current backup and keep an eye on this drive."
 msgstr "Güncel bir yedeğiniz olduğundan emin olun ve bu diski takip edin."
 
@@ -1339,6 +1344,22 @@ msgstr "Disk sorunlarını bana bildir"
 msgid "Notify me when a self-test has finished"
 msgstr "Bir öz sınama bitince bana bildir"
 
+#. settings-schema.json->temperature-unit->description
+msgid "Temperature unit"
+msgstr "Sıcaklık birimi"
+
+#. settings-schema.json->temperature-unit->options
+msgid "Automatic (by region)"
+msgstr "Otomatik (bölgeye göre)"
+
+#. settings-schema.json->temperature-unit->options
+msgid "Celsius (°C)"
+msgstr "Santigrat (°C)"
+
+#. settings-schema.json->temperature-unit->options
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenhayt (°F)"
+
 #. settings-schema.json->life-limit->units
 msgid "%"
 msgstr "%"
@@ -1354,18 +1375,28 @@ msgid "°C"
 msgstr "°C"
 
 #. settings-schema.json->temp-hdd->description
+#. settings-schema.json->temp-hdd-f->description
 msgid "Hard disk temperature limit"
 msgstr "Sabit disk sıcaklık sınırı"
 
+#. settings-schema.json->temp-hdd-f->units
+#. settings-schema.json->temp-ssd-f->units
+#. settings-schema.json->temp-nvme-f->units
+msgid "°F"
+msgstr "°F"
+
 #. settings-schema.json->temp-ssd->description
+#. settings-schema.json->temp-ssd-f->description
 msgid "SATA SSD temperature limit"
 msgstr "SATA SSD sıcaklık sınırı"
 
 #. settings-schema.json->temp-nvme->description
+#. settings-schema.json->temp-nvme-f->description
 msgid "NVMe SSD temperature limit"
 msgstr "NVMe SSD sıcaklık sınırı"
 
 #. settings-schema.json->temp-nvme->tooltip
+#. settings-schema.json->temp-nvme-f->tooltip
 msgid ""
 "If the drive reports its own warning temperature, that one is used instead."
 msgstr "Disk kendi uyarı sıcaklığını bildiriyorsa o değer kullanılır."

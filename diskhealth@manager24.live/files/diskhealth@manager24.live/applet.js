@@ -37,6 +37,7 @@ const IFACE_PARTITION = UDISKS + ".Partition";
 // Everything else, such as the progress of a job, does not matter here and changes very often
 const USED_INTERFACES = [IFACE_DRIVE, IFACE_ATA, IFACE_NVME, IFACE_BLOCK, IFACE_FILESYSTEM, IFACE_PARTITION];
 
+const TEMPERATURE_LIMITS = [["temp-hdd", "tempHdd"], ["temp-ssd", "tempSsd"], ["temp-nvme", "tempNvme"]];
 const TEST_POLL_SECONDS = 20;
 const SMALLEST_USB_DRIVE = 100e9;
 // Several changes in a row lead to one update
@@ -500,7 +501,7 @@ class DriveMenuItem extends PopupMenu.PopupSubMenuMenuItem {
 
         this.updateStatus();
         this._life.set_text(health.life === null ? "" : _("%s%%").format(Health.num(health.life)));
-        this._temperature.set_text(health.temp === null ? "" : Health.celsius(health.temp));
+        this._temperature.set_text(health.temp === null ? "" : Health.temperatureText(health.temp));
 
         this._longTest.textLabel.set_text(_("Long test (about %s)").format(durationText(this._applet.testDuration(disk, "extended"))));
         this._shortTest.textLabel.set_text(_("Short test (about %s)").format(durationText(this._applet.testDuration(disk, "short"))));
@@ -571,7 +572,7 @@ class DriveMenuItem extends PopupMenu.PopupSubMenuMenuItem {
         if (health.life !== null)
             add(_("Remaining life"), _("%s%%").format(Health.num(health.life)));
         if (health.temp !== null)
-            add(_("Temperature"), Health.celsius(health.temp));
+            add(_("Temperature"), Health.temperatureText(health.temp));
         if (health.hours !== null)
             add(_("Powered on for"), Health.hoursText(health.hours));
         for (const [label, value] of disk.extraRows)
@@ -761,9 +762,13 @@ class DiskHealthApplet extends Applet.TextIconApplet {
         this.settings.bind("notify-problems", "notifyProblems");
         this.settings.bind("notify-tests", "notifyTests");
         this.settings.bind("life-limit", "lifeLimit", evaluate);
-        this.settings.bind("temp-hdd", "tempHdd", evaluate);
-        this.settings.bind("temp-ssd", "tempSsd", evaluate);
-        this.settings.bind("temp-nvme", "tempNvme", evaluate);
+        this.settings.bind("temperature-unit", "temperatureUnit", () => this._updateTemperatureUnit());
+        this.settings.bind("uses-fahrenheit", "usesFahrenheit");
+        for (const [key, property] of TEMPERATURE_LIMITS) {
+            this.settings.bind(key, property, () => this._syncLimit(property));
+            this.settings.bind(key + "-f", property + "F", () => this._syncLimit(property));
+        }
+        this._updateTemperatureUnit();
         this.settings.bind("keep-awake", "keepAwake", evaluate);
         this.settings.bind("panel-test", "panelTest", evaluate);
         const schedule = () => {
@@ -775,6 +780,36 @@ class DiskHealthApplet extends Applet.TextIconApplet {
         this.settings.bind("auto-long", "autoLong", schedule);
         this.settings.bind("auto-long-days", "autoLongDays", evaluate);
         this.settings.bind("auto-long-days-ssd", "autoLongDaysSsd", evaluate);
+    }
+
+    _updateTemperatureUnit() {
+        Health.display.fahrenheit = this.temperatureUnit === "auto"
+            ? Health.regionUsesFahrenheit() : this.temperatureUnit === "fahrenheit";
+        if (this.usesFahrenheit !== Health.display.fahrenheit) {
+            for (const [, property] of TEMPERATURE_LIMITS) {
+                if (Health.display.fahrenheit)
+                    this[property + "F"] = Math.round(Health.toFahrenheit(this[property]));
+                else
+                    this[property] = Math.round(Health.toCelsius(this[property + "F"]));
+            }
+            // The settings window shows the limits in this unit
+            this.usesFahrenheit = Health.display.fahrenheit;
+        }
+        this._queueEvaluate();
+    }
+
+    // Each limit is stored in both units, because the settings window cannot convert them.
+    // The one that the user sees counts, and the other one follows.
+    _syncLimit(property) {
+        if (Health.display.fahrenheit)
+            this[property] = Math.round(Health.toCelsius(this[property + "F"]));
+        else
+            this[property + "F"] = Math.round(Health.toFahrenheit(this[property]));
+        this._queueEvaluate();
+    }
+
+    _limit(property) {
+        return Health.display.fahrenheit ? Health.toCelsius(this[property + "F"]) : this[property];
     }
 
     _buildMenu() {
@@ -1234,7 +1269,7 @@ class DiskHealthApplet extends Applet.TextIconApplet {
             return;
         const num = Health.num;
         const percent = value => _("%s%%").format(num(value));
-        const kelvin = value => value > 0 ? Health.celsius(value - 273.15) : "–";
+        const kelvin = value => value > 0 ? Health.temperatureText(value - 273.15) : "–";
         disk.extraRows = [
             [_("Data written"), GLib.format_size(a.total_data_written)],
             [_("Data read"), GLib.format_size(a.total_data_read)],
@@ -1406,7 +1441,7 @@ class DiskHealthApplet extends Applet.TextIconApplet {
 
     _evaluate() {
         this._mapBlocks();
-        const limits = { hdd: this.tempHdd, ssd: this.tempSsd, nvme: this.tempNvme, life: this.lifeLimit };
+        const limits = { hdd: this._limit("tempHdd"), ssd: this._limit("tempSsd"), nvme: this._limit("tempNvme"), life: this.lifeLimit };
         const before = JSON.stringify(this._state);
         let testing = false;
 
@@ -1692,7 +1727,7 @@ class DiskHealthApplet extends Applet.TextIconApplet {
         if (this.panelTest && tests.length)
             label.push(percents.length ? _("Test %d%%").format(Math.min(...percents)) : _("Test running"));
         if (this.panelLabel === "temperature" && temperatures.length)
-            label.push(Health.celsius(Math.max(...temperatures)));
+            label.push(Health.temperatureText(Math.max(...temperatures)));
         const showLabel = label.length > 0 && !vertical;
         this.set_applet_label(showLabel ? label.join(" · ") : "");
         this.hide_applet_label(!showLabel);
@@ -1700,7 +1735,7 @@ class DiskHealthApplet extends Applet.TextIconApplet {
         const lines = disks.map(disk => {
             const parts = [Health.statusText(disk.health.status)];
             if (disk.health.temp !== null)
-                parts.push(Health.celsius(disk.health.temp));
+                parts.push(Health.temperatureText(disk.health.temp));
             const progress = this.testProgress(disk);
             const note = progress ? progress.text : this.dueText(disk);
             if (note)
