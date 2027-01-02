@@ -1,0 +1,1392 @@
+# DISK HEALTH
+# This file is put in the public domain.
+# Manager24live, 2027
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: diskhealth@manager24.live 1.5.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/issues\n"
+"POT-Creation-Date: 2027-01-01 19:18+0100\n"
+"PO-Revision-Date: 2027-01-01 19:30+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. applet.js:240
+#, javascript-format
+msgid "%s (the SSD supports %s)"
+msgstr "%s (SSD поддерживает %s)"
+
+#. applet.js:249
+#, javascript-format
+msgid "USB 2.0 (%s Mbit/s)"
+msgstr "USB 2.0 (%s Мбит/с)"
+
+#. applet.js:250
+#, javascript-format
+msgid "USB 3 (%s Gbit/s)"
+msgstr "USB 3 (%s Гбит/с)"
+
+#. applet.js:256
+#, javascript-format
+msgid "SATA %s (%s Gbit/s)"
+msgstr "SATA %s (%s Гбит/с)"
+
+#. applet.js:312 applet.js:1211 applet.js:1214 applet.js:1215
+#, javascript-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d минута"
+msgstr[1] "%d минуты"
+msgstr[2] "%d минут"
+
+#. applet.js:314 health.js:71
+#, javascript-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d час"
+msgstr[1] "%d часа"
+msgstr[2] "%d часов"
+
+#. applet.js:402
+msgid "Stop self-test"
+msgstr "Остановить тест"
+
+#. applet.js:404 applet.js:2007
+msgid "Read values (password)"
+msgstr "Прочитать данные (пароль)"
+
+#. applet.js:406
+msgid "Turn on SMART"
+msgstr "Включить SMART"
+
+#. applet.js:416
+msgid "Full report"
+msgstr "Полный отчёт"
+
+#. applet.js:417
+msgid "Copy"
+msgstr "Копировать"
+
+#. applet.js:420
+msgid "I know about these warnings"
+msgstr "Я знаю об этих предупреждениях"
+
+#. applet.js:458 applet.js:1451
+msgid "Checking…"
+msgstr "Проверка…"
+
+#. applet.js:460 applet.js:530 applet.js:1197 health.js:259 health.js:261
+#, javascript-format
+msgid "%s%%"
+msgstr "%s %%"
+
+#. applet.js:463
+#, javascript-format
+msgid "Long test (about %s)"
+msgstr "Длинный тест (примерно %s)"
+
+#. applet.js:464
+#, javascript-format
+msgid "Short test (about %s)"
+msgstr "Короткий тест (примерно %s)"
+
+#. applet.js:492
+#, javascript-format
+msgid "%s (known)"
+msgstr "%s (известно)"
+
+#. applet.js:523 applet.js:764
+msgid "Status"
+msgstr "Состояние"
+
+#. applet.js:530
+msgid "Remaining life"
+msgstr "Остаток ресурса"
+
+#. applet.js:532 applet.js:765 health.js:223
+msgid "Temperature"
+msgstr "Температура"
+
+#. applet.js:534
+msgid "Powered on for"
+msgstr "Время работы"
+
+#. applet.js:537
+msgid "Last self-test"
+msgstr "Последний самотест"
+
+#. applet.js:539
+msgid "Used as"
+msgstr "Используется как"
+
+#. applet.js:540
+msgid "Connection"
+msgstr "Подключение"
+
+#. applet.js:541
+msgid "Device"
+msgstr "Устройство"
+
+#. applet.js:542
+msgid "Firmware"
+msgstr "Прошивка"
+
+#. applet.js:544
+msgid "Serial number"
+msgstr "Серийный номер"
+
+#. applet.js:546
+msgid "Last checked"
+msgstr "Последняя проверка"
+
+#. applet.js:559
+#, javascript-format
+msgid "%s (long, %s)"
+msgstr "%s (длинный, %s)"
+
+#. applet.js:560
+#, javascript-format
+msgid "%s (short, %s)"
+msgstr "%s (короткий, %s)"
+
+#. applet.js:560
+#, javascript-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#. applet.js:564
+msgid "No errors or never run"
+msgstr "Нет ошибок или не выполнялся"
+
+#. applet.js:613
+msgid "ID"
+msgstr "ID"
+
+#. applet.js:613
+msgid "Name"
+msgstr "Название"
+
+#. applet.js:613
+msgid "Reading"
+msgstr "Показание"
+
+#. applet.js:613
+msgid "Value"
+msgstr "Значение"
+
+#. applet.js:613
+msgid "Worst"
+msgstr "Худшее"
+
+#. applet.js:613
+msgid "Limit"
+msgstr "Предел"
+
+#. applet.js:622
+msgid "Overview"
+msgstr "Обзор"
+
+#. applet.js:622
+msgid "All SMART values"
+msgstr "Все значения SMART"
+
+#. applet.js:743
+msgid "Searching for drives…"
+msgstr "Поиск дисков…"
+
+#. applet.js:759
+msgid "Shut down the computer when all self-tests are finished"
+msgstr "Выключить компьютер после завершения всех самотестов"
+
+#. applet.js:764
+msgid "Drive"
+msgstr "Диск"
+
+#. applet.js:764
+msgid "Life left"
+msgstr "Ресурс"
+
+#. applet.js:773
+msgid "Check all now"
+msgstr "Проверить все"
+
+#. applet.js:774
+msgid "Short test of all"
+msgstr "Короткий тест всех"
+
+#. applet.js:778
+msgid "Long test of all"
+msgstr "Длинный тест всех"
+
+#. applet.js:790
+msgid "Settings"
+msgstr "Настройки"
+
+#. applet.js:807 applet.js:1438
+msgid "The system service UDisks2 is not available."
+msgstr "Системная служба UDisks2 недоступна."
+
+#. applet.js:857
+msgid "Not possible on this system"
+msgstr "Невозможно в этой системе"
+
+#. applet.js:858
+msgid ""
+"Your system uses an old version of polkit. Self-tests keep asking for the "
+"password."
+msgstr ""
+"В вашей системе старая версия polkit. Самотесты по-прежнему будут "
+"запрашивать пароль."
+
+#. applet.js:863
+msgid ""
+"Self-tests and reading SMART values currently work without the password.\n"
+"\n"
+"Do you want to remove this permission?"
+msgstr ""
+"Самотесты и чтение значений SMART сейчас работают без пароля.\n"
+"\n"
+"Отозвать это разрешение?"
+
+#. applet.js:868
+msgid ""
+"Allow self-tests and reading SMART values without the password?\n"
+"\n"
+"All programs that you start can then run and stop self-tests and read\n"
+"the SMART values of your drives. Nothing else is allowed, and no data\n"
+"on the drives is changed.\n"
+"\n"
+"Your system asks for the administrator password once.\n"
+"This applet never gets to see it."
+msgstr ""
+"Разрешить самотесты и чтение значений SMART без пароля?\n"
+"\n"
+"Все запускаемые вами программы смогут запускать и останавливать самотесты\n"
+"и читать значения SMART ваших дисков. Больше ничего не разрешается, и данные\n"
+"на дисках не изменяются.\n"
+"\n"
+"Система один раз запросит пароль администратора.\n"
+"Этот апплет его никогда не увидит."
+
+#. applet.js:879
+msgid "The permission could not be changed"
+msgstr "Не удалось изменить разрешение"
+
+#. applet.js:898
+msgid "The password is no longer needed"
+msgstr "Пароль больше не нужен"
+
+#. applet.js:898
+msgid "The permission was removed"
+msgstr "Разрешение отозвано"
+
+#. applet.js:899
+msgid "Self-tests and the check of USB drives now run by themselves."
+msgstr "Самотесты и проверка USB-дисков теперь выполняются сами."
+
+#. applet.js:899
+msgid "Self-tests ask for the password again."
+msgstr "Самотесты снова запрашивают пароль."
+
+#. applet.js:1018
+#, javascript-format
+msgid "Drive has disappeared: %s"
+msgstr "Диск исчез: %s"
+
+#. applet.js:1019
+msgid ""
+"The computer can no longer reach this internal drive. If you did not remove "
+"it yourself, it may have failed or its cable is loose."
+msgstr ""
+"Компьютер больше не видит этот внутренний диск. Если вы не извлекали его "
+"сами, возможно, он вышел из строя или отошёл кабель."
+
+#. applet.js:1082
+msgid "Unknown drive"
+msgstr "Неизвестный диск"
+
+#. applet.js:1089
+msgid "NVMe SSD"
+msgstr "NVMe SSD"
+
+#. applet.js:1091
+#, javascript-format
+msgid "Hard disk, %d rpm"
+msgstr "Жёсткий диск, %d об/мин"
+
+#. applet.js:1093
+msgid "USB SSD"
+msgstr "USB SSD"
+
+#. applet.js:1093
+msgid "SSD"
+msgstr "SSD"
+
+#. applet.js:1095
+msgid "USB drive"
+msgstr "USB-диск"
+
+#. applet.js:1095
+msgid "Hard disk"
+msgstr "Жёсткий диск"
+
+#. applet.js:1107
+msgid ""
+"Reading NVMe drives needs UDisks2 version 2.10 or newer. The full smartctl "
+"report still works."
+msgstr ""
+"Для чтения дисков NVMe нужен UDisks2 версии 2.10 или новее. Полный отчёт "
+"smartctl работает и так."
+
+#. applet.js:1109
+msgid "This drive or its USB adapter does not provide SMART data."
+msgstr "Этот диск или его USB-адаптер не передаёт данные SMART."
+
+#. applet.js:1111
+msgid "The last check failed. These are the last known values."
+msgstr "Последняя проверка не удалась. Показаны последние известные значения."
+
+#. applet.js:1112
+msgid ""
+"The SMART data could not be read. With USB drives, the adapter is often the "
+"reason."
+msgstr ""
+"Не удалось прочитать данные SMART. У USB-дисков причина часто в адаптере."
+
+#. applet.js:1114
+msgid "The drive is asleep. These are the last known values."
+msgstr "Диск в режиме сна. Показаны последние известные значения."
+
+#. applet.js:1140
+msgid ""
+"These values were read with smartctl. They are not updated automatically "
+"because that needs the password."
+msgstr ""
+"Эти значения прочитаны с помощью smartctl. Они не обновляются сами, потому "
+"что для этого нужен пароль."
+
+#. applet.js:1147
+msgid "This drive does not support SMART."
+msgstr "Этот диск не поддерживает SMART."
+
+#. applet.js:1151
+msgid "SMART is turned off for this drive."
+msgstr "SMART для этого диска выключен."
+
+#. applet.js:1169 applet.js:1200 health.js:231
+msgid "Data written"
+msgstr "Записано данных"
+
+#. applet.js:1169 applet.js:1201 health.js:232
+msgid "Data read"
+msgstr "Прочитано данных"
+
+#. applet.js:1169 applet.js:1202
+msgid "Switched on"
+msgstr "Включений"
+
+#. applet.js:1173 applet.js:1202
+#, javascript-format
+msgid "%d time"
+msgid_plural "%d times"
+msgstr[0] "%d раз"
+msgstr[1] "%d раза"
+msgstr[2] "%d раз"
+
+#. applet.js:1205
+msgid "Available reserve"
+msgstr "Доступный резерв"
+
+#. applet.js:1206
+msgid "Reserve limit"
+msgstr "Предел резерва"
+
+#. applet.js:1207
+msgid "Life used"
+msgstr "Израсходованный ресурс"
+
+#. applet.js:1208 health.js:216
+msgid "Uncorrectable errors"
+msgstr "Неисправимые ошибки"
+
+#. applet.js:1209
+msgid "Error log entries"
+msgstr "Записи в журнале ошибок"
+
+#. applet.js:1210 health.js:204
+msgid "Unexpected power losses"
+msgstr "Внезапные отключения питания"
+
+#. applet.js:1211
+msgid "Busy time"
+msgstr "Время занятости"
+
+#. applet.js:1212
+msgid "Warning temperature"
+msgstr "Температура предупреждения"
+
+#. applet.js:1213
+msgid "Critical temperature"
+msgstr "Критическая температура"
+
+#. applet.js:1214
+msgid "Time above warning temperature"
+msgstr "Время выше температуры предупреждения"
+
+#. applet.js:1215
+msgid "Time above critical temperature"
+msgstr "Время выше критической температуры"
+
+#. applet.js:1219
+#, javascript-format
+msgid "Temperature sensor %d"
+msgstr "Датчик температуры %d"
+
+#. applet.js:1343
+#, javascript-format
+msgid "Drive does not answer: %s"
+msgstr "Диск не отвечает: %s"
+
+#. applet.js:1344
+msgid ""
+"Its health could not be read several times in a row. Back up your data and "
+"check the cable."
+msgstr ""
+"Его состояние не удалось прочитать несколько раз подряд. Сделайте резервную "
+"копию данных и проверьте кабель."
+
+#. applet.js:1438
+msgid "No drives found."
+msgstr "Диски не найдены."
+
+#. applet.js:1440
+#, javascript-format
+msgid "%d drive is failing. Back up your data now."
+msgid_plural "%d drives are failing. Back up your data now."
+msgstr[0] ""
+"%d диск выходит из строя. Сейчас же сделайте резервную копию данных."
+msgstr[1] ""
+"%d диска выходят из строя. Сейчас же сделайте резервную копию данных."
+msgstr[2] ""
+"%d дисков выходят из строя. Сейчас же сделайте резервную копию данных."
+
+#. applet.js:1442
+#, javascript-format
+msgid "%d drive needs your attention."
+msgid_plural "%d drives need your attention."
+msgstr[0] "%d диск требует внимания."
+msgstr[1] "%d диска требуют внимания."
+msgstr[2] "%d дисков требуют внимания."
+
+#. applet.js:1444
+#, javascript-format
+msgid "%d drive is fine."
+msgid_plural "%d drives are fine."
+msgstr[0] "%d диск в порядке."
+msgstr[1] "%d диска в порядке."
+msgstr[2] "%d дисков в порядке."
+
+#. applet.js:1444
+msgid "All drives are fine."
+msgstr "Все диски в порядке."
+
+#. applet.js:1446
+msgid "No drive provides health data."
+msgstr "Ни один диск не передаёт данные о состоянии."
+
+#. applet.js:1453
+#, javascript-format
+msgid "Last checked at %s"
+msgstr "Последняя проверка в %s"
+
+#. applet.js:1455
+#, javascript-format
+msgid "%d self-test is running"
+msgid_plural "%d self-tests are running"
+msgstr[0] "Выполняется %d самотест"
+msgstr[1] "Выполняются %d самотеста"
+msgstr[2] "Выполняются %d самотестов"
+
+#. applet.js:1457
+#, javascript-format
+msgid "Shutdown at %s"
+msgstr "Выключение в %s"
+
+#. applet.js:1459
+#, javascript-format
+msgid "%d drive without data"
+msgid_plural "%d drives without data"
+msgstr[0] "%d диск без данных"
+msgstr[1] "%d диска без данных"
+msgstr[2] "%d дисков без данных"
+
+#. applet.js:1472
+#, javascript-format
+msgid "The self-test of %s should be finished."
+msgstr "Самотест %s должен быть завершён."
+
+#. applet.js:1472
+msgid "Show result (password)"
+msgstr "Показать результат (пароль)"
+
+#. applet.js:1477
+#, javascript-format
+msgid "Short self-test is due for %d drive"
+msgid_plural "Short self-test is due for %d drives"
+msgstr[0] "Пора выполнить короткий самотест: %d диск"
+msgstr[1] "Пора выполнить короткий самотест: %d диска"
+msgstr[2] "Пора выполнить короткий самотест: %d дисков"
+
+#. applet.js:1478 applet.js:2212
+msgid "Start now"
+msgstr "Запустить"
+
+#. applet.js:1482
+#, javascript-format
+msgid "Long self-test is due for %d drive"
+msgid_plural "Long self-test is due for %d drives"
+msgstr[0] "Пора выполнить длинный самотест: %d диск"
+msgstr[1] "Пора выполнить длинный самотест: %d диска"
+msgstr[2] "Пора выполнить длинный самотест: %d дисков"
+
+#. applet.js:1483
+#, javascript-format
+msgid "Start with %s"
+msgstr "Начать с %s"
+
+#. applet.js:1490
+msgid "Some drives can only be read with “smartmontools”."
+msgstr "Некоторые диски можно прочитать только с помощью «smartmontools»."
+
+#. applet.js:1490 applet.js:2333
+msgid "Install"
+msgstr "Установить"
+
+#. applet.js:1491 applet.js:1500
+msgid "Do not show again"
+msgstr "Больше не показывать"
+
+#. applet.js:1499
+msgid "Self-tests and some USB drives need the password each time."
+msgstr "Самотесты и некоторые USB-диски каждый раз требуют пароль."
+
+#. applet.js:1499
+msgid "Change this…"
+msgstr "Изменить…"
+
+#. applet.js:1546
+msgid "Long self-test"
+msgstr "Длинный самотест"
+
+#. applet.js:1546
+msgid "Short self-test"
+msgstr "Короткий самотест"
+
+#. applet.js:1546
+msgid "Self-test"
+msgstr "Самотест"
+
+#. applet.js:1556
+#, javascript-format
+msgid "%s is running, about %s left"
+msgstr "%s выполняется, осталось примерно %s"
+
+#. applet.js:1559
+#, javascript-format
+msgid "%s: read the values to see the result"
+msgstr "%s: прочитайте значения, чтобы увидеть результат"
+
+#. applet.js:1564
+#, javascript-format
+msgid "%s is running"
+msgstr "%s выполняется"
+
+#. applet.js:1567
+#, javascript-format
+msgid "%s is running: %d%%"
+msgstr "%s выполняется: %d %%"
+
+#. applet.js:1569
+#, javascript-format
+msgid "%s is running: %d%%, about %s left"
+msgstr "%s выполняется: %d %%, осталось примерно %s"
+
+#. applet.js:1570
+#, javascript-format
+msgid "%s is running: %d%%, about %s left (until about %s)"
+msgstr "%s выполняется: %d %%, осталось примерно %s (примерно до %s)"
+
+#. applet.js:1650
+#, javascript-format
+msgid "Test %d%%"
+msgstr "Тест %d %%"
+
+#. applet.js:1650
+msgid "Test running"
+msgstr "Идёт тест"
+
+#. metadata.json->name
+#. applet.js:1667
+msgid "Disk Health"
+msgstr "Здоровье дисков"
+
+#. applet.js:1716
+#, javascript-format
+msgid "Drive is failing: %s"
+msgstr "Диск выходит из строя: %s"
+
+#. applet.js:1716 applet.js:1730
+#, javascript-format
+msgid "Drive warning: %s"
+msgstr "Предупреждение о диске: %s"
+
+#. applet.js:1720 applet.js:1732
+msgid "Only tell me if it gets worse"
+msgstr "Сообщать только при ухудшении"
+
+#. applet.js:1731
+#, javascript-format
+msgid ""
+"%d new transfer errors occurred (%d in total). The cable or its connector is"
+" often the cause."
+msgstr ""
+"Новые ошибки передачи: %d (всего %d). Часто причина в кабеле или разъёме."
+
+#. applet.js:1767
+msgid "Results of the last self-tests"
+msgstr "Результаты последних самотестов"
+
+#. applet.js:1835 applet.js:1898
+#, javascript-format
+msgid "The self-test could not be started: %s"
+msgstr "Не удалось запустить самотест: %s"
+
+#. applet.js:1856
+msgid "Automatic long self-test started"
+msgstr "Запущен автоматический длинный самотест"
+
+#. applet.js:1856 applet.js:1904
+msgid "Long self-test started"
+msgstr "Запущен длинный самотест"
+
+#. applet.js:1857
+msgid "Automatic short self-test started"
+msgstr "Запущен автоматический короткий самотест"
+
+#. applet.js:1857 applet.js:1904
+msgid "Short self-test started"
+msgstr "Запущен короткий самотест"
+
+#. applet.js:1859 applet.js:1906
+msgid "You can keep working. You will be notified when it is finished."
+msgstr "Можно продолжать работу. По окончании вы получите уведомление."
+
+#. applet.js:1861
+msgid "Shut down when finished"
+msgstr "Выключить по окончании"
+
+#. applet.js:1876
+#, javascript-format
+msgid "The self-test could not be stopped: %s"
+msgstr "Не удалось остановить самотест: %s"
+
+#. applet.js:1910
+#, javascript-format
+msgid ""
+"It takes about %d minutes. Then read the values again to see the result."
+msgstr ""
+"Он займёт примерно %d мин. Затем прочитайте значения ещё раз, чтобы увидеть "
+"результат."
+
+#. applet.js:1911
+msgid "Read the values again later to see the result."
+msgstr "Прочитайте значения ещё раз позже, чтобы увидеть результат."
+
+#. applet.js:1922
+#, javascript-format
+msgid "Self-test stopped: %s"
+msgstr "Самотест остановлен: %s"
+
+#. applet.js:1923
+msgid ""
+"The drive got too hot during the self-test. The test was stopped to protect "
+"it. Check the cooling."
+msgstr ""
+"Диск перегрелся во время самотеста. Тест остановлен, чтобы защитить диск. "
+"Проверьте охлаждение."
+
+#. applet.js:1957
+#, javascript-format
+msgid "Self-test failed: %s"
+msgstr "Самотест не пройден: %s"
+
+#. applet.js:1962
+#, javascript-format
+msgid "Self-test not finished: %s"
+msgstr "Самотест не завершён: %s"
+
+#. applet.js:1963
+msgid ""
+"The long test has to run through in one go. It stops when the computer is "
+"switched off or restarted."
+msgstr ""
+"Длинный тест должен пройти без перерыва. Он прерывается, если компьютер "
+"выключить или перезагрузить."
+
+#. applet.js:1994
+msgid "Self-test passed"
+msgstr "Самотест пройден"
+
+#. applet.js:1994
+msgid "No errors were found."
+msgstr "Ошибок не найдено."
+
+#. applet.js:2006
+#, javascript-format
+msgid "Self-test should be finished: %s"
+msgstr "Самотест должен быть завершён: %s"
+
+#. applet.js:2006
+msgid "Read the values to see the result."
+msgstr "Прочитайте значения, чтобы увидеть результат."
+
+#. applet.js:2048
+msgid "A self-test is running"
+msgstr "Выполняется самотест"
+
+#. applet.js:2083
+msgid ""
+"The last self-test is almost finished. After that, the computer shuts down."
+msgstr "Последний самотест почти завершён. После этого компьютер выключится."
+
+#. applet.js:2099
+msgid "All self-tests are finished."
+msgstr "Все самотесты завершены."
+
+#. applet.js:2104
+#, javascript-format
+msgid "The computer shuts down in about %s"
+msgstr "Компьютер выключится. Осталось примерно %s"
+
+#. applet.js:2105
+msgid "Do not shut down"
+msgstr "Не выключать"
+
+#. applet.js:2131
+msgid "The session manager does not answer."
+msgstr "Диспетчер сеансов не отвечает."
+
+#. applet.js:2136
+msgid "The computer could not be shut down"
+msgstr "Не удалось выключить компьютер"
+
+#. applet.js:2180
+msgid "Short and long self-test are due"
+msgstr "Пора выполнить короткий и длинный самотесты"
+
+#. applet.js:2180
+msgid "Short self-test is due"
+msgstr "Пора выполнить короткий самотест"
+
+#. applet.js:2181
+msgid "Long self-test is due"
+msgstr "Пора выполнить длинный самотест"
+
+#. applet.js:2210
+msgid "A long self-test is due"
+msgstr "Пора выполнить длинный самотест"
+
+#. applet.js:2210
+msgid "A short self-test is due"
+msgstr "Пора выполнить короткий самотест"
+
+#. applet.js:2211
+msgid "Your system asks for the password to start it."
+msgstr "Для запуска система запросит пароль."
+
+#. applet.js:2222
+#, javascript-format
+msgid "SMART could not be turned on: %s"
+msgstr "Не удалось включить SMART: %s"
+
+#. applet.js:2241
+#, javascript-format
+msgid "No SMART values: %s"
+msgstr "Нет значений SMART: %s"
+
+#. applet.js:2242
+msgid ""
+"smartctl cannot read this drive either. The USB adapter probably does not "
+"pass on the data."
+msgstr ""
+"smartctl тоже не может прочитать этот диск. Вероятно, USB-адаптер не "
+"передаёт данные."
+
+#. applet.js:2247
+#, javascript-format
+msgid "SMART values read: %s"
+msgstr "Значения SMART прочитаны: %s"
+
+#. applet.js:2294 applet.js:2315
+msgid "smartmontools could not be installed"
+msgstr "Не удалось установить smartmontools"
+
+#. applet.js:2312
+msgid "smartmontools is installed"
+msgstr "Пакет smartmontools установлен"
+
+#. applet.js:2312
+msgid "The applet can now read more drives and create full reports."
+msgstr "Теперь апплет может читать больше дисков и создавать полные отчёты."
+
+#. applet.js:2332
+msgid "smartctl is not installed"
+msgstr "smartctl не установлен"
+
+#. applet.js:2332
+msgid "Install the package “smartmontools” to use this function."
+msgstr "Чтобы использовать эту функцию, установите пакет «smartmontools»."
+
+#. applet.js:2340
+msgid "smartctl could not be run"
+msgstr "Не удалось запустить smartctl"
+
+#. applet.js:2384
+msgid "The report could not be created"
+msgstr "Не удалось создать отчёт"
+
+#. health.js:58
+#, javascript-format
+msgid "%s °C"
+msgstr "%s °C"
+
+#. health.js:65
+#, javascript-format
+msgid "%s hours (about %s year)"
+msgid_plural "%s hours (about %s years)"
+msgstr[0] "%s ч (примерно %s год)"
+msgstr[1] "%s ч (примерно %s года)"
+msgstr[2] "%s ч (примерно %s лет)"
+
+#. health.js:69
+#, javascript-format
+msgid "%s hours (about %s day)"
+msgid_plural "%s hours (about %s days)"
+msgstr[0] "%s ч (примерно %s день)"
+msgstr[1] "%s ч (примерно %s дня)"
+msgstr[2] "%s ч (примерно %s дней)"
+
+#. health.js:81
+msgid "Running"
+msgstr "Выполняется"
+
+#. health.js:83
+msgid "No errors"
+msgstr "Нет ошибок"
+
+#. health.js:85
+msgid "Failed: electrical error"
+msgstr "Не пройден: электрическая ошибка"
+
+#. health.js:87
+msgid "Failed: mechanical error"
+msgstr "Не пройден: механическая ошибка"
+
+#. health.js:89
+msgid "Failed: read error"
+msgstr "Не пройден: ошибка чтения"
+
+#. health.js:91
+msgid "Failed: handling damage suspected"
+msgstr "Не пройден: возможно повреждение при обращении"
+
+#. health.js:95
+msgid "Failed"
+msgstr "Не пройден"
+
+#. health.js:98
+msgid "Could not be completed"
+msgstr "Не удалось завершить"
+
+#. health.js:100
+msgid "Stopped before the end"
+msgstr "Остановлен до завершения"
+
+#. health.js:174
+msgid "The reserve memory of the SSD is used up."
+msgstr "Резервная память SSD исчерпана."
+
+#. health.js:176
+msgid "The SSD reports that it is no longer reliable."
+msgstr "SSD сообщает, что он больше не надёжен."
+
+#. health.js:178
+msgid "The SSD has switched itself to read-only."
+msgstr "SSD перешёл в режим только для чтения."
+
+#. health.js:180
+msgid "The backup of the SSD's cache memory has failed."
+msgstr "Защита кэш-памяти SSD вышла из строя."
+
+#. health.js:182
+msgid "The persistent memory region of the SSD is unreliable."
+msgstr "Область постоянной памяти SSD ненадёжна."
+
+#. health.js:184
+#, javascript-format
+msgid "The SSD reports a critical warning: %s"
+msgstr "SSD сообщает о критическом предупреждении: %s"
+
+#. health.js:189
+msgid "Read error rate"
+msgstr "Частота ошибок чтения"
+
+#. health.js:190
+msgid "Throughput"
+msgstr "Пропускная способность"
+
+#. health.js:191
+msgid "Spin-up time"
+msgstr "Время раскрутки"
+
+#. health.js:192
+msgid "Start/stop count"
+msgstr "Запуски/остановки"
+
+#. health.js:193
+msgid "Reallocated sectors"
+msgstr "Переназначенные секторы"
+
+#. health.js:194
+msgid "Seek error rate"
+msgstr "Частота ошибок позиционирования"
+
+#. health.js:195
+msgid "Seek performance"
+msgstr "Скорость позиционирования"
+
+#. health.js:196
+msgid "Power-on time"
+msgstr "Время работы"
+
+#. health.js:197
+msgid "Spin-up retries"
+msgstr "Повторные попытки раскрутки"
+
+#. health.js:198
+msgid "Calibration retries"
+msgstr "Повторные калибровки"
+
+#. health.js:199
+msgid "Power-on count"
+msgstr "Число включений"
+
+#. health.js:200 health.js:210
+msgid "Write failures (flash)"
+msgstr "Ошибки записи (флеш)"
+
+#. health.js:201 health.js:211
+msgid "Erase failures (flash)"
+msgstr "Ошибки стирания (флеш)"
+
+#. health.js:202
+msgid "Unused reserve blocks"
+msgstr "Свободные резервные блоки"
+
+#. health.js:203
+msgid "Average erase count"
+msgstr "Среднее число стираний"
+
+#. health.js:205
+msgid "SATA speed reductions"
+msgstr "Снижения скорости SATA"
+
+#. health.js:206
+msgid "Write error rate"
+msgstr "Частота ошибок записи"
+
+#. health.js:207
+msgid "Errors repaired by parity"
+msgstr "Ошибки, исправленные по чётности"
+
+#. health.js:208
+msgid "Pages written by the computer"
+msgstr "Страницы, записанные компьютером"
+
+#. health.js:209
+msgid "Pages written by the SSD itself"
+msgstr "Страницы, записанные самим SSD"
+
+#. health.js:212 health.js:230
+msgid "Flash wear"
+msgstr "Износ флеш-памяти"
+
+#. health.js:213
+msgid "Used reserve blocks"
+msgstr "Использованные резервные блоки"
+
+#. health.js:214
+msgid "Bad blocks since start of use"
+msgstr "Сбойные блоки с начала эксплуатации"
+
+#. health.js:215
+msgid "Internal transfer errors"
+msgstr "Внутренние ошибки передачи"
+
+#. health.js:217
+msgid "Command timeouts"
+msgstr "Тайм-ауты команд"
+
+#. health.js:218
+msgid "Writes at wrong head height"
+msgstr "Запись при неверной высоте головки"
+
+#. health.js:219
+msgid "Airflow temperature"
+msgstr "Температура воздуха"
+
+#. health.js:220
+msgid "Shock count"
+msgstr "Число ударов"
+
+#. health.js:221
+msgid "Emergency head parkings"
+msgstr "Аварийные парковки головок"
+
+#. health.js:222
+msgid "Head parkings"
+msgstr "Парковки головок"
+
+#. health.js:224
+msgid "Corrected errors (ECC)"
+msgstr "Исправленные ошибки (ECC)"
+
+#. health.js:225
+msgid "Reallocation events"
+msgstr "Операции переназначения"
+
+#. health.js:226
+msgid "Unstable sectors"
+msgstr "Нестабильные секторы"
+
+#. health.js:227
+msgid "Unreadable sectors"
+msgstr "Нечитаемые секторы"
+
+#. health.js:228
+msgid "Cable transfer errors (CRC)"
+msgstr "Ошибки передачи по кабелю (CRC)"
+
+#. health.js:229
+msgid "Write error rate by zone"
+msgstr "Частота ошибок записи по зонам"
+
+#. health.js:240
+#, javascript-format
+msgid "Manufacturer-specific value %d"
+msgstr "Значение производителя %d"
+
+#. health.js:251
+#, javascript-format
+msgid "%d sector"
+msgid_plural "%d sectors"
+msgstr[0] "%d сектор"
+msgstr[1] "%d сектора"
+msgstr[2] "%d секторов"
+
+#. health.js:255
+#, javascript-format
+msgid "%s ms"
+msgstr "%s мс"
+
+#. health.js:468
+msgid "The drive itself reports that it is about to fail."
+msgstr "Диск сам сообщает, что скоро выйдет из строя."
+
+#. health.js:477
+#, javascript-format
+msgid "The value “%s” is below the manufacturer's limit."
+msgstr "Значение «%s» ниже предела производителя."
+
+#. health.js:487
+#, javascript-format
+msgid "%d sector is unstable and may be unreadable."
+msgid_plural "%d sectors are unstable and may be unreadable."
+msgstr[0] "%d сектор нестабилен и, возможно, не читается."
+msgstr[1] "%d сектора нестабильны и, возможно, не читаются."
+msgstr[2] "%d секторов нестабильны и, возможно, не читаются."
+
+#. health.js:490
+#, javascript-format
+msgid "%d sector could not be read."
+msgid_plural "%d sectors could not be read."
+msgstr[0] "Не удалось прочитать %d сектор."
+msgstr[1] "Не удалось прочитать %d сектора."
+msgstr[2] "Не удалось прочитать %d секторов."
+
+#. health.js:493
+#, javascript-format
+msgid "%d damaged sector was replaced by a spare one."
+msgid_plural "%d damaged sectors were replaced by spare ones."
+msgstr[0] "%d повреждённый сектор заменён резервным."
+msgstr[1] "%d повреждённых сектора заменены резервными."
+msgstr[2] "%d повреждённых секторов заменены резервными."
+
+#. health.js:496 health.js:529
+#, javascript-format
+msgid "%d error could not be corrected."
+msgid_plural "%d errors could not be corrected."
+msgstr[0] "Не удалось исправить %d ошибку."
+msgstr[1] "Не удалось исправить %d ошибки."
+msgstr[2] "Не удалось исправить %d ошибок."
+
+#. health.js:502
+#, javascript-format
+msgid "%d value is below the manufacturer's limit."
+msgid_plural "%d values are below the manufacturer's limit."
+msgstr[0] "%d значение ниже предела производителя."
+msgstr[1] "%d значения ниже предела производителя."
+msgstr[2] "%d значений ниже предела производителя."
+
+#. health.js:505
+#, javascript-format
+msgid "%d bad sector was found."
+msgid_plural "%d bad sectors were found."
+msgstr[0] "Найден %d сбойный сектор."
+msgstr[1] "Найдено %d сбойных сектора."
+msgstr[2] "Найдено %d сбойных секторов."
+
+#. health.js:560
+#, javascript-format
+msgid "The drive is too hot: %s"
+msgstr "Диск перегрелся: %s"
+
+#. health.js:561
+msgid "The drive reports that its temperature is out of range."
+msgstr "Диск сообщает, что его температура вне допустимых пределов."
+
+#. health.js:565
+#, javascript-format
+msgid "The SSD is almost worn out: %s%% of its life is left."
+msgstr "SSD почти изношен: осталось %s %% ресурса."
+
+#. health.js:569
+msgid "The last self-test found errors."
+msgstr "Последний самотест обнаружил ошибки."
+
+#. health.js:602
+msgid "Good"
+msgstr "Хорошее"
+
+#. health.js:604
+msgid "Caution"
+msgstr "Внимание"
+
+#. health.js:606
+msgid "Bad"
+msgstr "Плохое"
+
+#. health.js:608
+msgid "No data"
+msgstr "Нет данных"
+
+#. health.js:614
+msgid "Back up your data now and replace the drive."
+msgstr "Сейчас же сделайте резервную копию данных и замените диск."
+
+#. health.js:616
+msgid "Check the cooling of your computer."
+msgstr "Проверьте охлаждение компьютера."
+
+#. health.js:617
+msgid "Make sure you have a current backup and keep an eye on this drive."
+msgstr ""
+"Убедитесь, что у вас есть свежая резервная копия, и следите за этим диском."
+
+#. metadata.json->description
+msgid ""
+"Watches your SSDs and hard disks and warns you before a drive fails. Shows "
+"health, remaining life and temperature, and runs self-tests."
+msgstr ""
+"Следит за вашими SSD и жёсткими дисками и предупреждает до отказа диска. "
+"Показывает состояние, остаток ресурса и температуру, запускает самотесты."
+
+#. settings-schema.json->head-panel->description
+msgid "Panel"
+msgstr "Панель"
+
+#. settings-schema.json->panel-label->description
+msgid "Text next to the icon"
+msgstr "Текст рядом со значком"
+
+#. settings-schema.json->panel-label->options
+msgid "None"
+msgstr "Нет"
+
+#. settings-schema.json->panel-label->options
+msgid "Highest temperature"
+msgstr "Самая высокая температура"
+
+#. settings-schema.json->panel-test->description
+msgid "Show the progress of self-tests in the panel"
+msgstr "Показывать ход самотестов на панели"
+
+#. settings-schema.json->head-tests->description
+msgid "Automatic self-tests"
+msgstr "Автоматические самотесты"
+
+#. settings-schema.json->auto-short->description
+msgid "Run short self-tests regularly"
+msgstr "Регулярно выполнять короткие самотесты"
+
+#. settings-schema.json->auto-short->tooltip
+msgid "Takes a few minutes per drive. You can keep working."
+msgstr "Занимает несколько минут на диск. Можно продолжать работу."
+
+#. settings-schema.json->auto-short-days->units
+#. settings-schema.json->auto-long-days->units
+#. settings-schema.json->auto-long-days-ssd->units
+msgid "days"
+msgstr "дней"
+
+#. settings-schema.json->auto-short-days->description
+msgid "Short self-test every"
+msgstr "Короткий самотест каждые"
+
+#. settings-schema.json->auto-long->description
+msgid "Run long self-tests regularly"
+msgstr "Регулярно выполнять длинные самотесты"
+
+#. settings-schema.json->auto-long->tooltip
+msgid ""
+"Reads the whole drive, which takes hours. It has to run through in one go."
+msgstr "Читает весь диск, это занимает часы. Тест должен пройти без перерыва."
+
+#. settings-schema.json->auto-long-days->description
+msgid "Long self-test of hard disks every"
+msgstr "Длинный самотест жёстких дисков каждые"
+
+#. settings-schema.json->auto-long-days-ssd->description
+msgid "Long self-test of SSDs every"
+msgstr "Длинный самотест SSD каждые"
+
+#. settings-schema.json->permission-button->description
+msgid "Allow or forbid self-tests without the password…"
+msgstr "Разрешить или запретить самотесты без пароля…"
+
+#. settings-schema.json->permission-button->tooltip
+msgid ""
+"This also concerns USB drives that can only be read with smartctl. The "
+"password is only entered in the dialog of your system."
+msgstr ""
+"Это касается и USB-дисков, которые читает только smartctl. Пароль вводится "
+"только в окне вашей системы."
+
+#. settings-schema.json->keep-awake->description
+msgid "Keep the computer awake while a self-test is running"
+msgstr "Не давать компьютеру засыпать во время самотеста"
+
+#. settings-schema.json->keep-awake->tooltip
+msgid ""
+"Otherwise the test stops when the computer suspends by itself. The screen "
+"can still turn off."
+msgstr ""
+"Иначе тест прервётся, когда компьютер сам перейдёт в спящий режим. Экран при"
+" этом может выключаться."
+
+#. settings-schema.json->head-drives->description
+msgid "Drives"
+msgstr "Диски"
+
+#. settings-schema.json->interval->units
+msgid "minutes"
+msgstr "минут"
+
+#. settings-schema.json->interval->description
+msgid "Check every"
+msgstr "Проверять каждые"
+
+#. settings-schema.json->interval->tooltip
+msgid "Sleeping hard disks are not woken up for a check."
+msgstr "Спящие жёсткие диски не пробуждаются для проверки."
+
+#. settings-schema.json->show-without-smart->description
+msgid "Also list drives without SMART data"
+msgstr "Показывать и диски без данных SMART"
+
+#. settings-schema.json->show-serial->description
+msgid "Show serial numbers"
+msgstr "Показывать серийные номера"
+
+#. settings-schema.json->head-reports->description
+msgid "smartctl reports"
+msgstr "Отчёты smartctl"
+
+#. settings-schema.json->report-location->description
+msgid "Save reports in"
+msgstr "Сохранять отчёты в"
+
+#. settings-schema.json->report-location->options
+msgid "Temporary folder"
+msgstr "Временная папка"
+
+#. settings-schema.json->report-location->options
+msgid "My own folder"
+msgstr "Своя папка"
+
+#. settings-schema.json->report-location->tooltip
+msgid "The temporary folder is emptied when the computer restarts."
+msgstr "Временная папка очищается при перезагрузке компьютера."
+
+#. settings-schema.json->report-folder->description
+msgid "Folder for reports"
+msgstr "Папка для отчётов"
+
+#. settings-schema.json->head-warnings->description
+msgid "Warnings"
+msgstr "Предупреждения"
+
+#. settings-schema.json->notify-problems->description
+msgid "Notify me about drive problems"
+msgstr "Уведомлять о проблемах с дисками"
+
+#. settings-schema.json->notify-tests->description
+msgid "Notify me when a self-test has finished"
+msgstr "Уведомлять о завершении самотеста"
+
+#. settings-schema.json->life-limit->units
+msgid "%"
+msgstr "%"
+
+#. settings-schema.json->life-limit->description
+msgid "Warn when an SSD has this much life left"
+msgstr "Предупреждать, когда у SSD остаётся такой ресурс"
+
+#. settings-schema.json->temp-hdd->units
+#. settings-schema.json->temp-ssd->units
+#. settings-schema.json->temp-nvme->units
+msgid "°C"
+msgstr "°C"
+
+#. settings-schema.json->temp-hdd->description
+msgid "Hard disk temperature limit"
+msgstr "Предел температуры жёстких дисков"
+
+#. settings-schema.json->temp-ssd->description
+msgid "SATA SSD temperature limit"
+msgstr "Предел температуры SSD SATA"
+
+#. settings-schema.json->temp-nvme->description
+msgid "NVMe SSD temperature limit"
+msgstr "Предел температуры SSD NVMe"
+
+#. settings-schema.json->temp-nvme->tooltip
+msgid ""
+"If the drive reports its own warning temperature, that one is used instead."
+msgstr ""
+"Если диск сообщает собственную температуру предупреждения, используется она."

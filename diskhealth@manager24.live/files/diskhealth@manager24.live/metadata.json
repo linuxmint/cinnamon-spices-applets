@@ -1,0 +1,7 @@
+{
+    "uuid": "diskhealth@manager24.live",
+    "name": "Disk Health",
+    "description": "Watches your SSDs and hard disks and warns you before a drive fails. Shows health, remaining life and temperature, and runs self-tests.",
+    "version": "1.6.5",
+    "max-instances": 1
+}
