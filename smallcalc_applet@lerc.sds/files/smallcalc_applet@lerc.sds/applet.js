@@ -271,7 +271,7 @@ function makeApplet(orientation, panel_height, applet_id) {
         }
 
         function evaluateDisplay() {
-            if (textBox.clutter_text.text === "") return; //don't evaluate empty string
+            if (textBox.clutter_text.text.trim() === "") return; //don't evaluate empty or whitespace only string
             //global.log("evaluating "+textBox.clutter_text.text);
 
             var decimalExpression = decimalRepresentation(textBox.clutter_text.text, base);
