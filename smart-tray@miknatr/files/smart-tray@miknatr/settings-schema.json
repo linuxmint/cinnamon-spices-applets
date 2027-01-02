@@ -1,0 +1,133 @@
+{
+    "head-behaviour": {
+        "type": "header",
+        "description": "Behaviour"
+    },
+    "hide-new-icons": {
+        "type": "switch",
+        "default": false,
+        "description": "Hide new icons by default",
+        "tooltip": "This applies only to apps Smart Tray has not seen before. You can pin individual apps under Manage icons."
+    },
+    "icon-color-mode": {
+        "type": "combobox",
+        "default": "color",
+        "description": "Icon colors",
+        "options": {
+            "Original colors": "color",
+            "Grayscale on the panel": "panel",
+            "Grayscale on the panel and in the grid": "all"
+        },
+        "tooltip": "Grayscale can make alerts that rely on color harder to spot."
+    },
+    "head-button": {
+        "type": "header",
+        "description": "Panel button"
+    },
+    "use-custom-icon": {
+        "type": "switch",
+        "default": false,
+        "description": "Use a custom icon"
+    },
+    "button-icon": {
+        "type": "combobox",
+        "default": "arrow",
+        "description": "Icon",
+        "options": {
+            "Arrow (points to the popup)": "arrow",
+            "Three dots": "dots",
+            "Grid": "grid"
+        },
+        "dependency": "!use-custom-icon"
+    },
+    "button-custom-icon": {
+        "type": "iconfilechooser",
+        "default": "",
+        "description": "Custom icon",
+        "dependency": "use-custom-icon"
+    },
+    "show-count": {
+        "type": "switch",
+        "default": false,
+        "description": "Show hidden icon count"
+    },
+    "open-on-hover": {
+        "type": "switch",
+        "default": false,
+        "description": "Open the popup when the mouse is over the button",
+        "tooltip": "The popup closes again when the mouse leaves it (not while an app's menu from the popup is open)."
+    },
+    "hover-delay": {
+        "type": "spinbutton",
+        "default": 300,
+        "min": 0,
+        "max": 1500,
+        "step": 50,
+        "units": "milliseconds",
+        "description": "Delay before opening",
+        "dependency": "open-on-hover"
+    },
+    "close-delay": {
+        "type": "spinbutton",
+        "default": 500,
+        "min": 100,
+        "max": 3000,
+        "step": 100,
+        "units": "milliseconds",
+        "description": "Delay before closing when the mouse leaves",
+        "dependency": "open-on-hover"
+    },
+    "head-look": {
+        "type": "header",
+        "description": "Hidden icons"
+    },
+    "columns": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "units": "icons",
+        "description": "Maximum icons per row"
+    },
+    "overflow-icon-size": {
+        "type": "spinbutton",
+        "default": 22,
+        "min": 16,
+        "max": 48,
+        "step": 2,
+        "units": "px",
+        "description": "Icon size"
+    },
+    "head-troubleshooting": {
+        "type": "header",
+        "description": "Troubleshooting"
+    },
+    "debug-log": {
+        "type": "switch",
+        "default": false,
+        "description": "Write details to the log (Looking Glass)",
+        "tooltip": "Log tray events without app names or identifiers."
+    },
+    "head-reset": {
+        "type": "header",
+        "description": "Reset"
+    },
+    "show-all-button": {
+        "type": "button",
+        "description": "Show all icons in the panel again",
+        "callback": "on_show_all_clicked"
+    },
+    "hidden-list": {
+        "type": "generic",
+        "default": []
+    },
+    "shown-list": {
+        "type": "generic",
+        "default": []
+    },
+    "icon-order": {
+        "type": "generic",
+        "default": []
+    }
+}

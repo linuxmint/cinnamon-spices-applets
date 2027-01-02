@@ -1,0 +1,240 @@
+# Traditional Chinese translation of Smart Tray.
+# This file is distributed under the same license as the Smart Tray package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: smart-tray@miknatr 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-28 00:42+0200\n"
+"PO-Revision-Date: 2026-12-27 23:15+0200\n"
+"Last-Translator: Smart Tray contributors\n"
+"Language-Team: Traditional Chinese\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. identity.js:116
+msgid "Unnamed icon"
+msgstr "未命名的圖示"
+
+#. identity.js:254
+#, javascript-format
+msgid "Steam %s"
+msgstr "Steam %s"
+
+#. popup.js:69
+msgid "Remove the other tray from the panel"
+msgstr "請從面板移除另一個系統匣"
+
+#. popup.js:80
+msgid "No hidden icons"
+msgstr "沒有隱藏的圖示"
+
+#. popup.js:87 popup.js:89 popup.js:118
+msgid "Manage icons"
+msgstr "管理圖示"
+
+#. popup.js:95
+msgid "Show on panel"
+msgstr "顯示於面板"
+
+#. popup.js:96
+msgid "Back to hidden icons"
+msgstr "返回隱藏的圖示"
+
+#. popup.js:123
+msgid "All icons"
+msgstr "所有圖示"
+
+#. popup.js:124
+msgid "Show all on panel"
+msgstr "全部顯示於面板"
+
+#. popup.js:125
+msgid "Hide all"
+msgstr "全部隱藏"
+
+#. popup.js:126
+msgid "Forget inactive apps"
+msgstr "清除未執行應用程式的圖示設定"
+
+#. popup.js:173
+#, javascript-format
+msgid "%d hidden icon"
+msgid_plural "%d hidden icons"
+msgstr[0] "已隱藏 %d 個圖示"
+
+#. popup.js:270
+msgid "No tray icons yet"
+msgstr "系統匣中尚無圖示"
+
+#. popup.js:275
+msgid "Not running"
+msgstr "未執行"
+
+#. popup.js:275
+msgid "Not managed by Smart Tray"
+msgstr "不由 Smart Tray 管理"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, shown on panel"
+msgstr "%s，已顯示於面板"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, hidden"
+msgstr "%s，已隱藏"
+
+#. popup.js:343 popup.js:347
+#, javascript-format
+msgid "Forget %s"
+msgstr "清除「%s」的圖示設定"
+
+#. metadata.json->name
+msgid "Smart Tray"
+msgstr "Smart Tray"
+
+#. metadata.json->description
+msgid ""
+"Pin apps to the panel or tuck them into one compact tray. Supports XApp and "
+"X11 tray icons."
+msgstr ""
+"將應用程式釘選至面板，或將圖示收納在小巧的系統匣中。支援 XApp 和 X11 系統匣圖"
+"示。"
+
+#. settings-schema.json->head-behaviour->description
+msgid "Behaviour"
+msgstr "行為"
+
+#. settings-schema.json->hide-new-icons->description
+msgid "Hide new icons by default"
+msgstr "預設隱藏新圖示"
+
+#. settings-schema.json->hide-new-icons->tooltip
+msgid ""
+"This applies only to apps Smart Tray has not seen before. You can pin "
+"individual apps under Manage icons."
+msgstr ""
+"僅適用於 Smart Tray 首次偵測到的應用程式。您可以在「管理圖示」中個別釘選應用"
+"程式。"
+
+#. settings-schema.json->icon-color-mode->description
+msgid "Icon colors"
+msgstr "圖示色彩"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Original colors"
+msgstr "原始色彩"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel"
+msgstr "面板上的圖示使用灰階"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel and in the grid"
+msgstr "面板和格線中的圖示都使用灰階"
+
+#. settings-schema.json->icon-color-mode->tooltip
+msgid "Grayscale can make alerts that rely on color harder to spot."
+msgstr "使用灰階時，您可能會錯過只透過色彩變化顯示的提醒。"
+
+#. settings-schema.json->head-button->description
+msgid "Panel button"
+msgstr "面板按鈕"
+
+#. settings-schema.json->use-custom-icon->description
+msgid "Use a custom icon"
+msgstr "使用自訂圖示"
+
+#. settings-schema.json->button-icon->description
+msgid "Icon"
+msgstr "圖示"
+
+#. settings-schema.json->button-icon->options
+msgid "Arrow (points to the popup)"
+msgstr "箭頭（指向彈出式視窗）"
+
+#. settings-schema.json->button-icon->options
+msgid "Three dots"
+msgstr "三個點"
+
+#. settings-schema.json->button-icon->options
+msgid "Grid"
+msgstr "格線"
+
+#. settings-schema.json->button-custom-icon->description
+msgid "Custom icon"
+msgstr "自訂圖示"
+
+#. settings-schema.json->show-count->description
+msgid "Show hidden icon count"
+msgstr "顯示隱藏的圖示數量"
+
+#. settings-schema.json->open-on-hover->description
+msgid "Open the popup when the mouse is over the button"
+msgstr "滑鼠游標移至按鈕上時開啟彈出式視窗"
+
+#. settings-schema.json->open-on-hover->tooltip
+msgid ""
+"The popup closes again when the mouse leaves it (not while an app's menu "
+"from the popup is open)."
+msgstr ""
+"游標移出彈出式視窗時，視窗會自動關閉。若從此視窗開啟的應用程式選單仍顯示在畫"
+"面上，視窗就會保持開啟。"
+
+#. settings-schema.json->hover-delay->units
+#. settings-schema.json->close-delay->units
+msgid "milliseconds"
+msgstr "毫秒"
+
+#. settings-schema.json->hover-delay->description
+msgid "Delay before opening"
+msgstr "開啟前的延遲時間"
+
+#. settings-schema.json->close-delay->description
+msgid "Delay before closing when the mouse leaves"
+msgstr "游標移開後的關閉延遲時間"
+
+#. settings-schema.json->head-look->description
+msgid "Hidden icons"
+msgstr "隱藏的圖示"
+
+#. settings-schema.json->columns->units
+msgid "icons"
+msgstr "個圖示"
+
+#. settings-schema.json->columns->description
+msgid "Maximum icons per row"
+msgstr "每列最多顯示的圖示數量"
+
+#. settings-schema.json->overflow-icon-size->units
+msgid "px"
+msgstr "像素"
+
+#. settings-schema.json->overflow-icon-size->description
+msgid "Icon size"
+msgstr "圖示大小"
+
+#. settings-schema.json->head-troubleshooting->description
+msgid "Troubleshooting"
+msgstr "疑難排解"
+
+#. settings-schema.json->debug-log->description
+msgid "Write details to the log (Looking Glass)"
+msgstr "將詳細資訊寫入記錄檔（Looking Glass）"
+
+#. settings-schema.json->debug-log->tooltip
+msgid "Log tray events without app names or identifiers."
+msgstr "記錄系統匣事件，不包含應用程式名稱或識別碼。"
+
+#. settings-schema.json->head-reset->description
+msgid "Reset"
+msgstr "重設"
+
+#. settings-schema.json->show-all-button->description
+msgid "Show all icons in the panel again"
+msgstr "在面板上重新顯示所有圖示"

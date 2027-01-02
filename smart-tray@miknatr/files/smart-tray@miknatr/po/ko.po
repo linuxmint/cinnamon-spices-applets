@@ -1,0 +1,240 @@
+# Korean translation of Smart Tray.
+# This file is distributed under the same license as the Smart Tray package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: smart-tray@miknatr 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-28 00:42+0200\n"
+"PO-Revision-Date: 2026-12-27 23:15+0200\n"
+"Last-Translator: Smart Tray contributors\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. identity.js:116
+msgid "Unnamed icon"
+msgstr "이름 없는 아이콘"
+
+#. identity.js:254
+#, javascript-format
+msgid "Steam %s"
+msgstr "Steam %s"
+
+#. popup.js:69
+msgid "Remove the other tray from the panel"
+msgstr "패널에서 다른 시스템 트레이를 제거하세요"
+
+#. popup.js:80
+msgid "No hidden icons"
+msgstr "숨겨진 아이콘이 없습니다"
+
+#. popup.js:87 popup.js:89 popup.js:118
+msgid "Manage icons"
+msgstr "아이콘 관리"
+
+#. popup.js:95
+msgid "Show on panel"
+msgstr "패널에 표시"
+
+#. popup.js:96
+msgid "Back to hidden icons"
+msgstr "숨겨진 아이콘으로 돌아가기"
+
+#. popup.js:123
+msgid "All icons"
+msgstr "모든 아이콘"
+
+#. popup.js:124
+msgid "Show all on panel"
+msgstr "패널에 모두 표시"
+
+#. popup.js:125
+msgid "Hide all"
+msgstr "모두 숨기기"
+
+#. popup.js:126
+msgid "Forget inactive apps"
+msgstr "실행 중이 아닌 앱의 아이콘 설정 삭제"
+
+#. popup.js:173
+#, javascript-format
+msgid "%d hidden icon"
+msgid_plural "%d hidden icons"
+msgstr[0] "숨겨진 아이콘 %d개"
+
+#. popup.js:270
+msgid "No tray icons yet"
+msgstr "트레이에 아직 아이콘이 없습니다"
+
+#. popup.js:275
+msgid "Not running"
+msgstr "실행 중이 아닌 앱"
+
+#. popup.js:275
+msgid "Not managed by Smart Tray"
+msgstr "Smart Tray에서 관리하지 않는 아이콘"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, shown on panel"
+msgstr "%s, 패널에 표시됨"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, hidden"
+msgstr "%s, 숨겨짐"
+
+#. popup.js:343 popup.js:347
+#, javascript-format
+msgid "Forget %s"
+msgstr "%s 아이콘 설정 삭제"
+
+#. metadata.json->name
+msgid "Smart Tray"
+msgstr "Smart Tray"
+
+#. metadata.json->description
+msgid ""
+"Pin apps to the panel or tuck them into one compact tray. Supports XApp and "
+"X11 tray icons."
+msgstr ""
+"앱을 패널에 고정하거나 아이콘을 작은 트레이 하나에 모아 두세요. XApp 및 X11 "
+"트레이 아이콘을 지원합니다."
+
+#. settings-schema.json->head-behaviour->description
+msgid "Behaviour"
+msgstr "동작"
+
+#. settings-schema.json->hide-new-icons->description
+msgid "Hide new icons by default"
+msgstr "기본적으로 새 아이콘 숨기기"
+
+#. settings-schema.json->hide-new-icons->tooltip
+msgid ""
+"This applies only to apps Smart Tray has not seen before. You can pin "
+"individual apps under Manage icons."
+msgstr ""
+"Smart Tray에서 처음 감지한 앱에만 적용됩니다. ‘아이콘 관리’에서 앱을 개별적으"
+"로 고정할 수 있습니다."
+
+#. settings-schema.json->icon-color-mode->description
+msgid "Icon colors"
+msgstr "아이콘 색상"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Original colors"
+msgstr "원래 색상"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel"
+msgstr "패널에서 회색조로 표시"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel and in the grid"
+msgstr "패널과 격자에서 회색조로 표시"
+
+#. settings-schema.json->icon-color-mode->tooltip
+msgid "Grayscale can make alerts that rely on color harder to spot."
+msgstr "회색조로 표시하면 색상만 바뀌는 알림을 놓치기 쉽습니다."
+
+#. settings-schema.json->head-button->description
+msgid "Panel button"
+msgstr "패널 버튼"
+
+#. settings-schema.json->use-custom-icon->description
+msgid "Use a custom icon"
+msgstr "사용자 지정 아이콘 사용"
+
+#. settings-schema.json->button-icon->description
+msgid "Icon"
+msgstr "아이콘"
+
+#. settings-schema.json->button-icon->options
+msgid "Arrow (points to the popup)"
+msgstr "화살표(팝업 방향을 가리킴)"
+
+#. settings-schema.json->button-icon->options
+msgid "Three dots"
+msgstr "점 세 개"
+
+#. settings-schema.json->button-icon->options
+msgid "Grid"
+msgstr "격자"
+
+#. settings-schema.json->button-custom-icon->description
+msgid "Custom icon"
+msgstr "사용자 지정 아이콘"
+
+#. settings-schema.json->show-count->description
+msgid "Show hidden icon count"
+msgstr "숨겨진 아이콘 수 표시"
+
+#. settings-schema.json->open-on-hover->description
+msgid "Open the popup when the mouse is over the button"
+msgstr "버튼에 마우스를 올리면 팝업 열기"
+
+#. settings-schema.json->open-on-hover->tooltip
+msgid ""
+"The popup closes again when the mouse leaves it (not while an app's menu "
+"from the popup is open)."
+msgstr ""
+"마우스 포인터가 팝업을 벗어나면 팝업이 닫힙니다. 팝업에서 연 앱 메뉴가 표시되"
+"는 동안에는 닫히지 않습니다."
+
+#. settings-schema.json->hover-delay->units
+#. settings-schema.json->close-delay->units
+msgid "milliseconds"
+msgstr "밀리초"
+
+#. settings-schema.json->hover-delay->description
+msgid "Delay before opening"
+msgstr "열기 전 대기 시간"
+
+#. settings-schema.json->close-delay->description
+msgid "Delay before closing when the mouse leaves"
+msgstr "포인터가 벗어난 후 닫기까지 대기 시간"
+
+#. settings-schema.json->head-look->description
+msgid "Hidden icons"
+msgstr "숨겨진 아이콘"
+
+#. settings-schema.json->columns->units
+msgid "icons"
+msgstr "개"
+
+#. settings-schema.json->columns->description
+msgid "Maximum icons per row"
+msgstr "한 줄에 표시할 최대 아이콘 수"
+
+#. settings-schema.json->overflow-icon-size->units
+msgid "px"
+msgstr "픽셀"
+
+#. settings-schema.json->overflow-icon-size->description
+msgid "Icon size"
+msgstr "아이콘 크기"
+
+#. settings-schema.json->head-troubleshooting->description
+msgid "Troubleshooting"
+msgstr "문제 해결"
+
+#. settings-schema.json->debug-log->description
+msgid "Write details to the log (Looking Glass)"
+msgstr "로그에 세부 정보 기록(Looking Glass)"
+
+#. settings-schema.json->debug-log->tooltip
+msgid "Log tray events without app names or identifiers."
+msgstr "앱 이름과 식별자를 제외하고 트레이 이벤트를 기록합니다."
+
+#. settings-schema.json->head-reset->description
+msgid "Reset"
+msgstr "초기화"
+
+#. settings-schema.json->show-all-button->description
+msgid "Show all icons in the panel again"
+msgstr "모든 아이콘을 패널에 다시 표시"

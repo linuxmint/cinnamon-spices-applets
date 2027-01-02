@@ -1,0 +1,245 @@
+# Hungarian translation of Smart Tray.
+# This file is distributed under the same license as the Smart Tray package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: smart-tray@miknatr 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-28 00:42+0200\n"
+"PO-Revision-Date: 2026-12-27 23:13+0200\n"
+"Last-Translator: Smart Tray contributors\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. identity.js:116
+msgid "Unnamed icon"
+msgstr "Névtelen ikon"
+
+#. identity.js:254
+#, javascript-format
+msgid "Steam %s"
+msgstr "Steam %s"
+
+#. popup.js:69
+msgid "Remove the other tray from the panel"
+msgstr "Távolítsa el a másik értesítési területet a panelről"
+
+#. popup.js:80
+msgid "No hidden icons"
+msgstr "Nincsenek rejtett ikonok"
+
+#. popup.js:87 popup.js:89 popup.js:118
+msgid "Manage icons"
+msgstr "Ikonok kezelése"
+
+#. popup.js:95
+msgid "Show on panel"
+msgstr "Megjelenítés a panelen"
+
+#. popup.js:96
+msgid "Back to hidden icons"
+msgstr "Vissza a rejtett ikonokhoz"
+
+#. popup.js:123
+msgid "All icons"
+msgstr "Összes ikon"
+
+#. popup.js:124
+msgid "Show all on panel"
+msgstr "Az összes megjelenítése a panelen"
+
+#. popup.js:125
+msgid "Hide all"
+msgstr "Az összes elrejtése"
+
+#. popup.js:126
+msgid "Forget inactive apps"
+msgstr "Inaktív alkalmazások elfelejtése"
+
+#. popup.js:173
+#, javascript-format
+msgid "%d hidden icon"
+msgid_plural "%d hidden icons"
+msgstr[0] "%d rejtett ikon"
+msgstr[1] "%d rejtett ikon"
+
+#. popup.js:270
+msgid "No tray icons yet"
+msgstr "Még nincs ikon az értesítési területen"
+
+#. popup.js:275
+msgid "Not running"
+msgstr "Nem futó alkalmazások"
+
+#. popup.js:275
+msgid "Not managed by Smart Tray"
+msgstr "A Smart Tray által nem kezelt ikonok"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, shown on panel"
+msgstr "%s, látható a panelen"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, hidden"
+msgstr "%s, rejtett"
+
+#. popup.js:343 popup.js:347
+#, javascript-format
+msgid "Forget %s"
+msgstr "%s elfelejtése"
+
+#. metadata.json->name
+msgid "Smart Tray"
+msgstr "Smart Tray"
+
+#. metadata.json->description
+msgid ""
+"Pin apps to the panel or tuck them into one compact tray. Supports XApp and "
+"X11 tray icons."
+msgstr ""
+"Rögzítse az alkalmazásokat a panelen, vagy gyűjtse össze ikonjaikat egy kis "
+"értesítési területen. Az XApp és az X11 értesítési ikonjait is támogatja."
+
+#. settings-schema.json->head-behaviour->description
+msgid "Behaviour"
+msgstr "Viselkedés"
+
+#. settings-schema.json->hide-new-icons->description
+msgid "Hide new icons by default"
+msgstr "Új ikonok elrejtése alapértelmezés szerint"
+
+#. settings-schema.json->hide-new-icons->tooltip
+msgid ""
+"This applies only to apps Smart Tray has not seen before. You can pin "
+"individual apps under Manage icons."
+msgstr ""
+"Csak azokra az alkalmazásokra vonatkozik, amelyeket a Smart Tray először "
+"észlel. Az egyes alkalmazásokat az „Ikonok kezelése” menüpontban rögzítheti."
+
+#. settings-schema.json->icon-color-mode->description
+msgid "Icon colors"
+msgstr "Ikonok színei"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Original colors"
+msgstr "Eredeti színek"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel"
+msgstr "Szürkeárnyalatos ikonok a panelen"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel and in the grid"
+msgstr "Szürkeárnyalatos ikonok a panelen és a rácson"
+
+#. settings-schema.json->icon-color-mode->tooltip
+msgid "Grayscale can make alerts that rely on color harder to spot."
+msgstr ""
+"Szürkeárnyalatos módban nehezebb észrevenni a csak színváltozással jelzett "
+"értesítéseket."
+
+#. settings-schema.json->head-button->description
+msgid "Panel button"
+msgstr "Panelgomb"
+
+#. settings-schema.json->use-custom-icon->description
+msgid "Use a custom icon"
+msgstr "Egyéni ikon használata"
+
+#. settings-schema.json->button-icon->description
+msgid "Icon"
+msgstr "Ikon"
+
+#. settings-schema.json->button-icon->options
+msgid "Arrow (points to the popup)"
+msgstr "Nyíl (a felugró ablakra mutat)"
+
+#. settings-schema.json->button-icon->options
+msgid "Three dots"
+msgstr "Három pont"
+
+#. settings-schema.json->button-icon->options
+msgid "Grid"
+msgstr "Rács"
+
+#. settings-schema.json->button-custom-icon->description
+msgid "Custom icon"
+msgstr "Egyéni ikon"
+
+#. settings-schema.json->show-count->description
+msgid "Show hidden icon count"
+msgstr "Rejtett ikonok számának megjelenítése"
+
+#. settings-schema.json->open-on-hover->description
+msgid "Open the popup when the mouse is over the button"
+msgstr "Felugró ablak megnyitása, ha a mutató a gomb fölé ér"
+
+#. settings-schema.json->open-on-hover->tooltip
+msgid ""
+"The popup closes again when the mouse leaves it (not while an app's menu "
+"from the popup is open)."
+msgstr ""
+"Az ablak bezárul, amikor a mutató elhagyja. Ha innen megnyitja egy "
+"alkalmazás menüjét, az ablak a menü bezárásáig nyitva marad."
+
+#. settings-schema.json->hover-delay->units
+#. settings-schema.json->close-delay->units
+msgid "milliseconds"
+msgstr "ms"
+
+#. settings-schema.json->hover-delay->description
+msgid "Delay before opening"
+msgstr "Megnyitás késleltetése"
+
+#. settings-schema.json->close-delay->description
+msgid "Delay before closing when the mouse leaves"
+msgstr "Bezárás késleltetése a mutató távozása után"
+
+#. settings-schema.json->head-look->description
+msgid "Hidden icons"
+msgstr "Rejtett ikonok"
+
+#. settings-schema.json->columns->units
+msgid "icons"
+msgstr "ikon"
+
+#. settings-schema.json->columns->description
+msgid "Maximum icons per row"
+msgstr "Ikonok maximális száma soronként"
+
+#. settings-schema.json->overflow-icon-size->units
+msgid "px"
+msgstr "px"
+
+#. settings-schema.json->overflow-icon-size->description
+msgid "Icon size"
+msgstr "Ikonméret"
+
+#. settings-schema.json->head-troubleshooting->description
+msgid "Troubleshooting"
+msgstr "Hibaelhárítás"
+
+#. settings-schema.json->debug-log->description
+msgid "Write details to the log (Looking Glass)"
+msgstr "Részletes naplózás (Looking Glass)"
+
+#. settings-schema.json->debug-log->tooltip
+msgid "Log tray events without app names or identifiers."
+msgstr ""
+"Az értesítési terület eseményeinek naplózása az alkalmazások neve és "
+"azonosítója nélkül."
+
+#. settings-schema.json->head-reset->description
+msgid "Reset"
+msgstr "Visszaállítás"
+
+#. settings-schema.json->show-all-button->description
+msgid "Show all icons in the panel again"
+msgstr "Az összes ikon ismételt megjelenítése a panelen"

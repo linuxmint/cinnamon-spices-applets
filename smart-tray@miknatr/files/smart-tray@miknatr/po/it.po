@@ -1,0 +1,245 @@
+# Italian translation of Smart Tray.
+# This file is distributed under the same license as the Smart Tray package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: smart-tray@miknatr 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-28 00:42+0200\n"
+"PO-Revision-Date: 2026-12-27 23:12+0200\n"
+"Last-Translator: Smart Tray contributors\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. identity.js:116
+msgid "Unnamed icon"
+msgstr "Icona senza nome"
+
+#. identity.js:254
+#, javascript-format
+msgid "Steam %s"
+msgstr "Steam %s"
+
+#. popup.js:69
+msgid "Remove the other tray from the panel"
+msgstr "Rimuovi l’altra area di notifica dal pannello"
+
+#. popup.js:80
+msgid "No hidden icons"
+msgstr "Nessuna icona nascosta"
+
+#. popup.js:87 popup.js:89 popup.js:118
+msgid "Manage icons"
+msgstr "Gestisci icone"
+
+#. popup.js:95
+msgid "Show on panel"
+msgstr "Mostra sul pannello"
+
+#. popup.js:96
+msgid "Back to hidden icons"
+msgstr "Torna alle icone nascoste"
+
+#. popup.js:123
+msgid "All icons"
+msgstr "Tutte le icone"
+
+#. popup.js:124
+msgid "Show all on panel"
+msgstr "Mostra tutte sul pannello"
+
+#. popup.js:125
+msgid "Hide all"
+msgstr "Nascondi tutte"
+
+#. popup.js:126
+msgid "Forget inactive apps"
+msgstr "Dimentica le applicazioni inattive"
+
+#. popup.js:173
+#, javascript-format
+msgid "%d hidden icon"
+msgid_plural "%d hidden icons"
+msgstr[0] "%d icona nascosta"
+msgstr[1] "%d icone nascoste"
+
+#. popup.js:270
+msgid "No tray icons yet"
+msgstr "Ancora nessuna icona nell’area di notifica"
+
+#. popup.js:275
+msgid "Not running"
+msgstr "Applicazioni non in esecuzione"
+
+#. popup.js:275
+msgid "Not managed by Smart Tray"
+msgstr "Icone non gestite da Smart Tray"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, shown on panel"
+msgstr "%s, icona visibile sul pannello"
+
+#. popup.js:316
+#, javascript-format
+msgid "%s, hidden"
+msgstr "%s, icona nascosta"
+
+#. popup.js:343 popup.js:347
+#, javascript-format
+msgid "Forget %s"
+msgstr "Dimentica %s"
+
+#. metadata.json->name
+msgid "Smart Tray"
+msgstr "Smart Tray"
+
+#. metadata.json->description
+msgid ""
+"Pin apps to the panel or tuck them into one compact tray. Supports XApp and "
+"X11 tray icons."
+msgstr ""
+"Fissa le applicazioni sul pannello o raccogli le loro icone in un’area di "
+"notifica compatta. Sono supportate le icone XApp e X11."
+
+#. settings-schema.json->head-behaviour->description
+msgid "Behaviour"
+msgstr "Comportamento"
+
+#. settings-schema.json->hide-new-icons->description
+msgid "Hide new icons by default"
+msgstr "Nascondi le nuove icone per impostazione predefinita"
+
+#. settings-schema.json->hide-new-icons->tooltip
+msgid ""
+"This applies only to apps Smart Tray has not seen before. You can pin "
+"individual apps under Manage icons."
+msgstr ""
+"Si applica solo alle applicazioni rilevate per la prima volta da Smart Tray. "
+"Puoi fissare le singole applicazioni in «Gestisci icone»."
+
+#. settings-schema.json->icon-color-mode->description
+msgid "Icon colors"
+msgstr "Colori delle icone"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Original colors"
+msgstr "Colori originali"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel"
+msgstr "Scala di grigi sul pannello"
+
+#. settings-schema.json->icon-color-mode->options
+msgid "Grayscale on the panel and in the grid"
+msgstr "Scala di grigi sul pannello e nella griglia"
+
+#. settings-schema.json->icon-color-mode->tooltip
+msgid "Grayscale can make alerts that rely on color harder to spot."
+msgstr ""
+"In scala di grigi è più difficile notare gli avvisi segnalati solo da un "
+"cambio di colore."
+
+#. settings-schema.json->head-button->description
+msgid "Panel button"
+msgstr "Pulsante del pannello"
+
+#. settings-schema.json->use-custom-icon->description
+msgid "Use a custom icon"
+msgstr "Usa un’icona personalizzata"
+
+#. settings-schema.json->button-icon->description
+msgid "Icon"
+msgstr "Icona"
+
+#. settings-schema.json->button-icon->options
+msgid "Arrow (points to the popup)"
+msgstr "Freccia (punta alla finestra a comparsa)"
+
+#. settings-schema.json->button-icon->options
+msgid "Three dots"
+msgstr "Tre punti"
+
+#. settings-schema.json->button-icon->options
+msgid "Grid"
+msgstr "Griglia"
+
+#. settings-schema.json->button-custom-icon->description
+msgid "Custom icon"
+msgstr "Icona personalizzata"
+
+#. settings-schema.json->show-count->description
+msgid "Show hidden icon count"
+msgstr "Mostra il numero di icone nascoste"
+
+#. settings-schema.json->open-on-hover->description
+msgid "Open the popup when the mouse is over the button"
+msgstr "Apri la finestra a comparsa al passaggio del puntatore sul pulsante"
+
+#. settings-schema.json->open-on-hover->tooltip
+msgid ""
+"The popup closes again when the mouse leaves it (not while an app's menu "
+"from the popup is open)."
+msgstr ""
+"La finestra si chiude quando il puntatore ne esce. Rimane aperta se è ancora "
+"visibile il menu di un’applicazione aperto dalla finestra."
+
+#. settings-schema.json->hover-delay->units
+#. settings-schema.json->close-delay->units
+msgid "milliseconds"
+msgstr "ms"
+
+#. settings-schema.json->hover-delay->description
+msgid "Delay before opening"
+msgstr "Ritardo di apertura"
+
+#. settings-schema.json->close-delay->description
+msgid "Delay before closing when the mouse leaves"
+msgstr "Ritardo di chiusura all’uscita del puntatore"
+
+#. settings-schema.json->head-look->description
+msgid "Hidden icons"
+msgstr "Icone nascoste"
+
+#. settings-schema.json->columns->units
+msgid "icons"
+msgstr "icone"
+
+#. settings-schema.json->columns->description
+msgid "Maximum icons per row"
+msgstr "Numero massimo di icone per riga"
+
+#. settings-schema.json->overflow-icon-size->units
+msgid "px"
+msgstr "px"
+
+#. settings-schema.json->overflow-icon-size->description
+msgid "Icon size"
+msgstr "Dimensioni delle icone"
+
+#. settings-schema.json->head-troubleshooting->description
+msgid "Troubleshooting"
+msgstr "Risoluzione dei problemi"
+
+#. settings-schema.json->debug-log->description
+msgid "Write details to the log (Looking Glass)"
+msgstr "Scrivi i dettagli nel registro (Looking Glass)"
+
+#. settings-schema.json->debug-log->tooltip
+msgid "Log tray events without app names or identifiers."
+msgstr ""
+"Registra gli eventi dell’area di notifica senza i nomi o gli identificativi "
+"delle applicazioni."
+
+#. settings-schema.json->head-reset->description
+msgid "Reset"
+msgstr "Ripristina"
+
+#. settings-schema.json->show-all-button->description
+msgid "Show all icons in the panel again"
+msgstr "Mostra di nuovo tutte le icone sul pannello"
