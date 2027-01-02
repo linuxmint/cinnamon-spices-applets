@@ -71,13 +71,13 @@ GraphArea.prototype = {
         // borders and space between graphs etc
         if (parent.isHorizontal) {
             this.outer = new Box();
-            this.outer.init(2, 0, width - 4, height - 6);
+            this.outer.init(2, 0, Math.max(width - 4, 0), Math.max(height - 6, 0));
 
             this.inner = new Box();
             this.inner.initFromBox(this.outer, 1);
         } else {
             this.outer = new Box();
-            this.outer.init(0, 3, width - 8, height - 4);
+            this.outer.init(0, 3, Math.max(width - 8, 0), Math.max(height - 4, 0));
 
             this.inner = new Box();
             this.inner.initFromBox(this.outer, 1);

@@ -11,7 +11,7 @@ class Graph {
         this.theme = theme;
         this.show_detail = show_detail;
 
-        this.datas = Array(this.graph.inner.width + 1);
+        this.datas = Array(Math.max(this.graph.inner.width + 1, 1));
 
         for (let i = 0; i < this.datas.length; i++) {
             this.datas[i] = 0;
