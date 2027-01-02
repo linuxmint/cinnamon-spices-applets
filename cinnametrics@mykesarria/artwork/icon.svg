@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+ <!-- SPDX-License-Identifier: GPL-3.0-or-later; original CinnaMetrics artwork. -->
+ <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb5a0"/><stop offset="1" stop-color="#14746b"/></linearGradient></defs>
+ <g fill="#7d858f"><rect x="36" y="4" width="10" height="120" rx="4"/><rect x="59" y="4" width="10" height="120" rx="4"/><rect x="82" y="4" width="10" height="120" rx="4"/><rect x="4" y="36" width="120" height="10" rx="4"/><rect x="4" y="59" width="120" height="10" rx="4"/><rect x="4" y="82" width="120" height="10" rx="4"/></g>
+ <rect x="16" y="16" width="96" height="96" rx="18" fill="url(#g)"/>
+ <path d="M28 68h16l11-28 16 48 10-20h19" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,119 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Inherit colors/fonts from the Cinnamon theme. Keep the popup usable on
+ * narrow/low-resolution displays: labels shrink/ellipsize before values. */
+.cinnametrics-menu { max-width: 380px; }
+.cinnametrics-popup-content { padding-right: 8px; }
+.cinnametrics-popup-footer { padding-top: 2px; }
+/* Themes fade 68px (almost three rows) at the scroll edges, which made the last
+ * visible readings look disabled. A short fade still signals more content. */
+.cinnametrics-menu StScrollView.cinnametrics-scroll.vfade { -st-vfade-offset: 24px; }
+.cinnametrics-menu .cinnametrics-scroll StScrollBar { width: 8px; min-width: 8px; padding: 0; }
+.cinnametrics-menu .popup-menu-item {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 12px;
+  padding-right: 12px;
+  spacing: 6px;
+}
+.cinnametrics-menu .popup-sub-menu .popup-menu-item {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 12px;
+  padding-right: 12px;
+  spacing: 6px;
+}
+.cinnametrics-menu .popup-sub-menu .popup-menu-item:ltr {
+  padding-left: 12px;
+}
+.cinnametrics-menu .popup-sub-menu .popup-menu-item:rtl {
+  padding-right: 12px;
+}
+.cinnametrics-menu .popup-sub-menu {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-width: 0;
+}
+.cinnametrics-section-header { font-weight: bold; }
+.cinnametrics-section-label { max-width: 248px; }
+.cinnametrics-group-label { max-width: 248px; }
+.cinnametrics-row-content { spacing: 6px; }
+.cinnametrics-metric-value { font-weight: bold; min-width: 58px; text-align: right; }
+.cinnametrics-metric-label { max-width: 210px; }
+.cinnametrics-selection { width: 14px; text-align: center; font-weight: bold; }
+.cinnametrics-hint { font-size: 0.9em; }
+.cinnametrics-hint-label { max-width: 310px; }
+.cinnametrics-compact .popup-menu-item { padding-top: 4px; padding-bottom: 4px; spacing: 5px; }
+.cinnametrics-compact .popup-sub-menu .popup-menu-item { padding-top: 4px; padding-bottom: 4px; spacing: 5px; }
+.cinnametrics-compact .cinnametrics-row-content { spacing: 5px; }
+.cinnametrics-menu.cinnametrics-no-icons .popup-menu-item { spacing: 0; }
+.cinnametrics-menu.cinnametrics-no-icons .popup-sub-menu .popup-menu-item { spacing: 0; }
+.cinnametrics-panel { spacing: 8px; }
+.cinnametrics-panel-metric { spacing: 4px; }
+.cinnametrics-panel-value { padding-left: 0; padding-right: 0; }
+.cinnametrics-symbolic-icon { padding: 0; }
+/* Vertical panels use a compact stacked layout. Full metric names and units
+ * remain available through the tooltip/accessibility text. */
+.cinnametrics-panel-vertical { spacing: 4px; }
+.cinnametrics-panel-metric-vertical { spacing: 2px; }
+.cinnametrics-panel-vertical .cinnametrics-panel-value { text-align: center; font-size: 0.85em; }
+
+/* Adaptive visual alerts. Keep selectors in separate rules so St/libcroco
+ * evaluates each rule's full specificity against theme .applet-label and
+ * .popup-menu-item rules (including :hover/:checked/:active states).
+ * Colors meet WCAG 4.5:1 on typical dark (#2b2b2b) and light (#ffffff) theme
+ * backgrounds. The applet adds .cinnametrics-on-light when the theme's own text
+ * color is dark, i.e. the panel/popup background is light. Critical is also
+ * bold, so it does not depend on color alone. */
+
+.cinnametrics-alert-attention { color: #d9a400; }
+.cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-attention { color: #d9a400; }
+.applet-box:hover .cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-attention { color: #d9a400; }
+.applet-box:checked .cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-attention { color: #d9a400; }
+.cinnametrics-menu .cinnametrics-metric-row .cinnametrics-alert-attention { color: #d9a400; }
+.cinnametrics-menu .cinnametrics-metric-row:active .cinnametrics-alert-attention { color: #d9a400; }
+
+.cinnametrics-alert-warning { color: #e67e22; }
+.cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-warning { color: #e67e22; }
+.applet-box:hover .cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-warning { color: #e67e22; }
+.applet-box:checked .cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-warning { color: #e67e22; }
+.cinnametrics-menu .cinnametrics-metric-row .cinnametrics-alert-warning { color: #e67e22; }
+.cinnametrics-menu .cinnametrics-metric-row:active .cinnametrics-alert-warning { color: #e67e22; }
+
+.cinnametrics-alert-critical { color: #ff6b61; font-weight: bold; }
+.cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-critical { color: #ff6b61; font-weight: bold; }
+.applet-box:hover .cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-critical { color: #ff6b61; font-weight: bold; }
+.applet-box:checked .cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-critical { color: #ff6b61; font-weight: bold; }
+.cinnametrics-menu .cinnametrics-metric-row .cinnametrics-alert-critical { color: #ff6b61; font-weight: bold; }
+.cinnametrics-menu .cinnametrics-metric-row:active .cinnametrics-alert-critical { color: #ff6b61; font-weight: bold; }
+
+.cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-attention { color: #7a5900; }
+.applet-box:hover .cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-attention { color: #7a5900; }
+.applet-box:checked .cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-attention { color: #7a5900; }
+.cinnametrics-menu.cinnametrics-on-light .cinnametrics-metric-row .cinnametrics-alert-attention { color: #7a5900; }
+.cinnametrics-menu.cinnametrics-on-light .cinnametrics-metric-row:active .cinnametrics-alert-attention { color: #7a5900; }
+
+.cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-warning { color: #a84300; }
+.applet-box:hover .cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-warning { color: #a84300; }
+.applet-box:checked .cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-warning { color: #a84300; }
+.cinnametrics-menu.cinnametrics-on-light .cinnametrics-metric-row .cinnametrics-alert-warning { color: #a84300; }
+.cinnametrics-menu.cinnametrics-on-light .cinnametrics-metric-row:active .cinnametrics-alert-warning { color: #a84300; }
+
+.cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-critical { color: #c0261f; font-weight: bold; }
+.applet-box:hover .cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-critical { color: #c0261f; font-weight: bold; }
+.applet-box:checked .cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-critical { color: #c0261f; font-weight: bold; }
+.cinnametrics-menu.cinnametrics-on-light .cinnametrics-metric-row .cinnametrics-alert-critical { color: #c0261f; font-weight: bold; }
+.cinnametrics-menu.cinnametrics-on-light .cinnametrics-metric-row:active .cinnametrics-alert-critical { color: #c0261f; font-weight: bold; }
+
+/* Sudden rise: icon and value turn red and bold for a moment, nothing else
+ * (no background or outline, same look as the sustained levels). Bold never
+ * changes the reserved width enough to matter: the slack margin absorbs it. */
+
+.cinnametrics-alert-spike { color: #ff5c5c; font-weight: bold; }
+.cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-spike { color: #ff5c5c; font-weight: bold; }
+.applet-box:hover .cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-spike { color: #ff5c5c; font-weight: bold; }
+.applet-box:checked .cinnametrics-panel .cinnametrics-panel-metric .cinnametrics-alert-spike { color: #ff5c5c; font-weight: bold; }
+.cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-spike { color: #b3001b; font-weight: bold; }
+.applet-box:hover .cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-spike { color: #b3001b; font-weight: bold; }
+.applet-box:checked .cinnametrics-panel.cinnametrics-on-light .cinnametrics-panel-metric .cinnametrics-alert-spike { color: #b3001b; font-weight: bold; }

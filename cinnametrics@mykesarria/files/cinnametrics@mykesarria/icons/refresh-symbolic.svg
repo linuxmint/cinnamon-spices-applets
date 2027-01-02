@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; original CinnaMetrics artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <path d="M13.5 6A5.75 5.75 0 0 0 3.4 3.5" fill="none" stroke="#2e3436" stroke-width="2.35" stroke-linecap="round"/>
+  <path fill="#2e3436" d="M2 1.2v5h5L2 1.2Z"/>
+  <path d="M2.5 10A5.75 5.75 0 0 0 12.6 12.5" fill="none" stroke="#2e3436" stroke-width="2.35" stroke-linecap="round"/>
+  <path fill="#2e3436" d="M14 14.8v-5H9l5 5Z"/>
+</svg>

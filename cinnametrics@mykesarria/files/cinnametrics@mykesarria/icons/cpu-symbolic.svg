@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; original CinnaMetrics artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g fill="#2e3436">
+    <rect x="3.5" y="3.5" width="9" height="9" rx="1.6"/>
+    <rect x="5.3" y="5.3" width="5.4" height="5.4" rx=".8" fill-opacity=".42"/>
+    <rect x="5" y=".5" width="2" height="3.5" rx="1"/>
+    <rect x="9" y=".5" width="2" height="3.5" rx="1"/>
+    <rect x="5" y="12" width="2" height="3.5" rx="1"/>
+    <rect x="9" y="12" width="2" height="3.5" rx="1"/>
+    <rect x=".5" y="5" width="3.5" height="2" rx="1"/>
+    <rect x=".5" y="9" width="3.5" height="2" rx="1"/>
+    <rect x="12" y="5" width="3.5" height="2" rx="1"/>
+    <rect x="12" y="9" width="3.5" height="2" rx="1"/>
+  </g>
+</svg>

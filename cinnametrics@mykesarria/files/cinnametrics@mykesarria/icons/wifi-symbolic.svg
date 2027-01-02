@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; original CinnaMetrics artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g fill="#2e3436"><path d="M.2 5.1C4.4.95 11.6.95 15.8 5.1l-1.7 1.8C10.8 3.6 5.2 3.6 1.9 6.9zM3.5 8.5c2.5-2.4 6.5-2.4 9 0l-1.8 1.8a3.9 3.9 0 0 0-5.4 0z"/>
+<circle cx="8" cy="12.5" r="1.8"/></g>
+</svg>
