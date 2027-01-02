@@ -196,7 +196,7 @@ MyApplet.prototype = {
             // get a terminal used on this system
             this.terminal = this.get_terminal();
 
-            // Check that all dependencies are installed (by presence of sox and xenity)
+            // Check that all dependencies are installed (by presence of sox and xenity (or zenity or yad))
 
             if (this.are_dependencies_installed()) {
                  this.dependenciesMet = true;
@@ -282,7 +282,7 @@ MyApplet.prototype = {
             soxmp3WitnessFile = Gio.file_new_for_path(soxmp3WitnessPath);
             soxmp3Installed = soxmp3WitnessFile.query_exists(null);
         }
-        return (soxmp3Installed && GLib.find_program_in_path("sox") && GLib.find_program_in_path("xenity"))
+        return (soxmp3Installed && GLib.find_program_in_path("sox") && (GLib.find_program_in_path("xenity") || GLib.find_program_in_path("zenity") || GLib.find_program_in_path("yad")))
     }, // End of are_dependencies_installed
 
     execInstallLanguage: function() {

@@ -1,5 +1,8 @@
 ## Changelog
 
+### 3.5.2~20261217
+  * Dependency check: accept zenity or yad when xenity is not available (e.g. Debian 12, which does not package xenity).
+
 ### 3.5.1~20200810
   * Fixes a minor bug.
   * Now can detect usage of Wireguard (but not manage it).
