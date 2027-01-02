@@ -1,0 +1,5 @@
+{
+    "author": "mfreeman72",
+    "name": "Unified Tray",
+    "description": "Replaces both the XApp Status and System Tray applets. Shows all status icons, and renders their menus as native Cinnamon panel menus."
+}
