@@ -1,8 +1,9 @@
 {
-  "uuid": "audio-spectrum@CrazySwede87",
-  "name": "Audio Spectrum",
-  "description": "System audio spectrum visualizer for the Cinnamon panel",
-  "version": "1.4",
-  "author": "CrazySwede87",
-  "website": "https://github.com/CrazySwede87/audio-spectrum-cinnamon"
+    "uuid": "audio-spectrum@CrazySwede87",
+    "name": "Audio Spectrum",
+    "description": "System audio spectrum visualizer for the Cinnamon panel",
+    "version": "2.0",
+    "author": "CrazySwede87",
+    "website": "https://github.com/CrazySwede87/audio-spectrum-cinnamon",
+    "contributors": "claudiux"
 }

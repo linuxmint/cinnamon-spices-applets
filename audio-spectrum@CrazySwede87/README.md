@@ -1,85 +1,101 @@
 # Audio Spectrum
 
-A real-time system audio spectrum visualizer for the Cinnamon desktop.
+Audio Spectrum turns the sound playing on your computer into a live spectrum in the Cinnamon panel. Choose from **19 skins**, from retro LED meters to fine amber lines. CAVA analyzes the audio while you control how it looks.
 
-Audio Spectrum displays the audio currently playing on your system directly in the Cinnamon panel, with multiple visualization styles and configurable animation settings.
+![LED Tower](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/audio-spectrum@CrazySwede87/docs/images/led-tower.gif)
 
-## Features
+## What’s new in v2.0
 
-- Real-time system audio visualization
-- Stereo analysis that avoids phase cancellation
-- 17 visualization styles:
-  - Classic LED
-  - 80s Car Stereo
-  - Dot Matrix
-  - Classic Spectrum
-  - Fire
-  - Neon Line
-  - VU Meter
-  - 1980s Digital
-  - Oscilloscope
-  - Classic Neon
-  - Vacuum Fluorescent
-  - Amber Analyzer
-  - LED Tower
-  - Futuristic Dashboard
-  - Oscilloscope Blocks
-  - Cassette Deck
-  - Pixel Plasma
-- Adjustable number of EQ bars and audio sensitivity
-- Automatic width based on bar count, bar width and spacing
-- Automatic panel-height fitting or manually selected visualizer height
-- Top, center or bottom alignment in manual-height mode
-- Selectable 20, 25, 30 or 60 FPS
-- Adjustable fall speed and optional peak hold
-- Automatic light/dark panel contrast detection with manual Light and Dark overrides
-- Theme-aware outlines and cleaner segmented skins for reliable contrast on light panels
-- Restore-defaults button
+See the left and right channels separately with **Stereo Split**, try two new skins and adjust sensitivity with **Ctrl + mouse wheel**. The animation timer now stops when the display settles during silence.
 
-## Requirements
+**Pulse** · Thin amber lines expand above and below the center of the panel.
 
-Audio Spectrum uses CAVA as its audio analysis backend. CAVA 1.0 or newer is recommended.
+![Pulse](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/audio-spectrum@CrazySwede87/docs/images/pulse.gif)
 
-On Debian, Ubuntu and Linux Mint systems, the distribution package can normally be installed with `sudo apt install cava`.
+**Wide Boys** · Broad LED columns rise from red through orange to warm white.
 
-Audio Spectrum checks the CAVA version at startup and when a CAVA executable changes on Cinnamon's search path. When it detects a new version, it restarts its own CAVA process automatically.
+![Wide Boys](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/audio-spectrum@CrazySwede87/docs/images/wide-boys.gif)
 
-Audio Spectrum remembers separate sensitivity settings for the two analysis engines. CAVA versions before 0.8 start at 23% and support up to 128 frequency bands per channel. CAVA 0.8 and later start at 650%. When switching back to a previously used engine, the applet restores your last sensitivity for that engine.
+## Getting started
 
-**Upgrading from 1.3 with CAVA older than 0.8** resets sensitivity to 23% once, even if you previously adjusted it. This gives you a starting level calibrated for the new frequency balance. You can then adjust sensitivity as usual.
+1. Open Cinnamon’s **Applets** settings, download **Audio Spectrum** and add it to your panel.
+2. If prompted, choose **Install CAVA**. If you choose **Later**, you can start installation from the applet’s right-click menu. On Linux Mint, you can also run `sudo apt install cava`.
+3. Play some music. The spectrum starts automatically once the applet detects CAVA.
+4. Right-click the spectrum and open its settings. Choose a skin under **Spectrum design** and adjust the bar count to fit your panel.
 
-On CAVA 0.7.x, Audio Spectrum also adjusts the frequency balance of the visualization to bring out bass and reduce excessive midrange peaks. Frequency resolution and bar positions can still differ from CAVA 1.0.
+## Stereo Split
 
-Fall speed is controlled by the applet and ranges from 50% to 1000%. The default is 500%. This avoids applying two fall animations on older CAVA versions.
+![LED Tower in Stereo Split with treble in the center and bass at the outer edges](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/audio-spectrum@CrazySwede87/docs/images/stereo-split.gif)
 
-## Usage
+Open **Spectrum channel mode** to choose a layout.
 
-1. Add **Audio Spectrum** to the Cinnamon panel.
-2. Play audio on the system.
-3. The spectrum visualizer will react to the currently playing audio.
-4. Right-click the applet and open its settings to customize the visualization.
+- **Combined** (default) brings both channels together in one spectrum.
+- **Stereo – Treble center** puts the bass at the outer edges and the treble in the middle.
+- **Stereo – Bass center** puts the bass in the middle and the treble at the outer edges.
 
-## Configuration
+In stereo, each channel gets half the panel space. Below **60 bars**, the display temporarily switches to Combined. Your stereo layout returns automatically at 60 bars or more. Use **Stereo center separator** to toggle the dividing line.
 
-The applet settings allow you to select the visualization style and configure the number of bars, sensitivity, bar geometry, height, alignment, panel color mode, animation speed, fall speed and peak hold.
+I recommend **120 bars** for Stereo Split. My favorite is **Pulse** with Treble center and the separator turned off.
 
-The **Panel color mode** setting defaults to **Auto detect**, which reads the panel background and applies the appropriate contrast treatment. **Light panel** and **Dark panel** can be selected manually for transparent or customized themes.
+## Adjust the display
 
-### Audio level and visualization height
+- **Sensitivity** controls how high the bars rise. Enable **Adjust sensitivity with Ctrl + mouse wheel**, place the pointer over the spectrum, hold Ctrl and scroll. A brief readout shows the new value.
+- **Frequency balance** affects the display only. Choose **Original** for the familiar response, **Balanced EQ** for more midrange and treble or **Treble enhanced** for a stronger high end.
+- **Appearance** controls include bar width, spacing, height and alignment. Panel colors adapt automatically. You can also select a light or dark panel manually.
+- **Motion** settings control frame rate, fall speed and how long peak markers stay visible.
+- **Show spectrum details on hover** lets you check the skin, sensitivity, bar count, FPS and software versions.
 
-Audio Spectrum analyzes the audio level produced by the playing application. For the strongest response and full use of the available visualization height, set the volume inside the application—such as YouTube or a media player—to 100%.
+In panel edit mode, the preview turns translucent as you drag the applet so you can see Cinnamon’s green drop target.
 
-Use the system volume to control the actual listening level. Changing or even muting the system volume does not affect the visualization. Lowering the volume inside the playing application, however, reduces the signal received by Audio Spectrum and results in shorter bars.
+![Audio Spectrum settings](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/audio-spectrum@CrazySwede87/docs/images/settings.webp)
 
-The **Audio sensitivity** setting can be used to fine-tune the visual response for different applications and audio sources.
+## More skins
+
+**Cassette Deck**
+
+![Cassette Deck](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/audio-spectrum@CrazySwede87/docs/images/cassette-deck.gif)
+
+**Neon Line**
+
+![Neon Line](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/audio-spectrum@CrazySwede87/docs/images/neon-line.gif)
+
+**Amber Analyzer**
+
+![Amber Analyzer](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/audio-spectrum@CrazySwede87/docs/images/amber-analyzer.gif)
+
+**Pixel Plasma**
+
+![Pixel Plasma](https://raw.githubusercontent.com/linuxmint/cinnamon-spices-applets/master/audio-spectrum@CrazySwede87/docs/images/pixel-plasma.gif)
+
+## CAVA and troubleshooting
+
+I recommend **CAVA 0.10.7 or later** when available from your distribution. Linux Mint 27 already offers 0.10.7. Mint 22.3’s CAVA 0.7.4 works in compatibility mode and can miss brief treble peaks.
+
+If the bars barely move, check the volume in your player and adjust input sensitivity. Audio Spectrum remembers separate sensitivity values for older and newer CAVA versions.
+
+If CAVA exits unexpectedly, the applet tries to restart it. After three failed attempts, right-click and choose **Restart CAVA**. If the display freezes, **Restart Audio Spectrum** reloads the applet and keeps your settings.
+
+### Tested environments
+
+| Linux Mint | Cinnamon | Session | CAVA |
+| --- | --- | --- | --- |
+| 22.3 (installed) | 6.6.9 | X11 | System 0.7.4 |
+| 27 Adrien (live USB) | 6.8.7 | X11 | System 0.10.7 |
+
+Wayland has yet to be tested for this release.
 
 ## Bug reports and feature requests
 
 Report bugs or request features through [GitHub Issues](https://github.com/CrazySwede87/audio-spectrum-cinnamon/issues).
+
+## Contributors
+
+A special thank you to [claudiux](https://github.com/claudiux) for his support, French translation, code contributions and help bringing Audio Spectrum to Cinnamon Spices. His [Enhanced Sound](https://cinnamon-spices.linuxmint.com/applets/view/306) applet also served as a source of inspiration during development.
+
+Thank you to [haggen88](https://github.com/haggen88) for the original Spanish translation of Audio Spectrum.
 
 ## License
 
 Copyright (C) 2026 CrazySwede87
 
 Audio Spectrum is licensed under the GNU General Public License version 3.
-
