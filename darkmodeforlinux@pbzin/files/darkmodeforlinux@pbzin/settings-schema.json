@@ -1,0 +1,29 @@
+{
+    "schedule-enabled": {
+        "type": "switch",
+        "default": true,
+        "description": "Enable automatic switching"
+    },
+    "light-time": {
+        "type": "entry",
+        "default": "07:00",
+        "description": "Enter time (H:MM or HH:MM, 24-hour format)",
+        "tooltip": "Use 24-hour time, for example 08:30."
+    },
+    "dark-time": {
+        "type": "entry",
+        "default": "19:00",
+        "description": "Enter time (H:MM or HH:MM, 24-hour format)",
+        "tooltip": "Use 24-hour time, for example 08:30."
+    },
+    "light-theme": {
+        "type": "entry",
+        "default": "Mint-Y",
+        "description": "Installed Cinnamon/GTK theme for light mode"
+    },
+    "dark-theme": {
+        "type": "entry",
+        "default": "Mint-Y-Dark",
+        "description": "Installed Cinnamon/GTK theme for dark mode"
+    }
+}
